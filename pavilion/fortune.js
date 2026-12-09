@@ -69,17 +69,19 @@ export function fiveDragons(lines) {
 export function classifyTile(best, played, second, brilliant = false) {
   if (!best || !played) return null;
   const loss = fortuneLoss(best.score, played.score);
-  if (brilliant && best.pv[0] === played.pv[0] && best.depth >= 13) return { label: 'Brilliant', loss };
+  if (brilliant && best.pv[0] === played.pv[0] && best.depth >= 13) return { label: 'Brilliant', loss, pointLoss: 0 };
   if (best.pv[0] === played.pv[0]) {
     const great = second && best.depth >= 12 && fortuneLoss(best.score, second.score) >= 150 &&
       fortuneValue(best.score) > -100 && fortuneValue(best.score) < 650;
-    return { label: great ? 'Great' : 'Best', loss };
+    return { label: great ? 'Great' : 'Best', loss, pointLoss: 0 };
   }
   const expectation = score => .5 + .5 * Math.tanh(fortuneValue(score) / 530);
   const pointLoss = Math.max(0, expectation(best.score) - expectation(played.score));
   const allowsMate = played.score.type === 'mate' && played.score.value < 0 &&
     (best.score.type !== 'mate' || best.score.value > 0);
-  const label = allowsMate && (pointLoss >= .13 || played.score.value >= -2) ? 'Blunder'
+  const missedMate = best.score.type === 'mate' && best.score.value > 0 && best.score.value <= 4 &&
+    played.score.type === 'cp' && played.score.value >= 0;
+  const label = missedMate ? 'Miss' : allowsMate && (pointLoss >= .13 || played.score.value >= -2) ? 'Blunder'
     : pointLoss < .027 ? 'Excellent' : pointLoss < .066 ? 'Good' :
       pointLoss < .108 ? 'Inaccuracy' : pointLoss < .205 ? 'Mistake' : 'Blunder';
   return { label, loss, pointLoss };

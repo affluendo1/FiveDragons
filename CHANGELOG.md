@@ -1,5 +1,16 @@
 # Release notes
 
+## 1.0 · 1.0.0
+
+### Workbench
+- Fit the default board, engine lines, preview, spectrum, and tool controls into the viewport across desktop and mobile sizes.
+- Refined arrow shapes, placement, and selection during analysis updates. Move history and tactics open on demand.
+
+### Game review
+- Show review progress, followed by a two-player summary with Endline accuracy, grade counts, and accuracy by game phase.
+- Read player names and Elo from PGN tags. Chess.com imports can load available public avatars, and supported image tags are recognised.
+- Give every reviewed move a dedicated grade card. It explains engine evidence such as a forcing reply, material capture, or change in evaluation and lets you inspect the best alternative.
+
 ## Alpha A.1 · 0.1.1-alpha.a
 
 ### Position analysis

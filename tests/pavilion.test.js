@@ -1,5 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { arrowRoutes } from '../pavilion/tile-table.js';
+import { seatsFor, safePortrait } from '../pavilion/seats.js';
+import { handPhase, ledgerAccuracy, gradeReason } from '../pavilion/ledger.js';
 import { River, pearlLine, handStatus } from '../pavilion/hand.js';
 import { classifyTile, displayFortune, fiveDragons, heavenlyHand } from '../pavilion/fortune.js';
 import { Jade, readJade } from '../pavilion/jade.js';
@@ -120,4 +123,42 @@ test('saved settings use bounded values and Auto is the default', () => {
   assert.equal(normalizePavilion({ darkTile: '#8D5A96', pieceSize: 145 }).darkTile, '#8d5a96');
   assert.equal(normalizePavilion({ darkTile: 'invalid', pieceSize: 145 }).pieceSize, 100);
   assert.ok(windBudget(normalizePavilion()).previewTime < 500);
+});
+
+
+test('arrow geometry keeps shared targets, flipped positions and promotions stable', () => {
+  const routes = arrowRoutes([
+    { code: 'd2d4', tone: 'best' }, { code: 'd3d4', tone: 'alt' },
+    { code: 'e2e4', tone: 'alternate' }, { code: 'e7e8q', tone: 'best' },
+    { code: 'e7e8r', tone: 'alt' }, { code: 'a1a1' }, { code: 'bad' },
+  ], false);
+  assert.equal(routes.length, 4);
+  assert.notDeepEqual(routes[0].badge, routes[1].badge);
+  assert.ok(routes.every(route => !route.d.includes('NaN') && route.d.endsWith('Z')));
+  assert.notEqual(arrowRoutes([{ code: 'd2d4' }], true)[0].d, routes[0].d);
+});
+
+test('PGN identities use a recognised provider and admit safe portrait URLs', () => {
+  const chess = River.fromPGN('[Site "Chess.com"]\n[White "ExampleUser"]\n[WhiteElo "1390"]\n[Black "OtherPlayer"]\n\n1. e4 *');
+  assert.deepEqual(seatsFor(chess.headers)[0], {
+    color: 'White', name: 'ExampleUser', rating: '1390', handle: 'exampleuser', portrait: '',
+  });
+  assert.equal(seatsFor({ Site: 'chess.com.example.org', White: 'ExampleUser' })[0].handle, '');
+  assert.equal(safePortrait('https://images.chesscomfiles.com/portrait.jpg'), 'https://images.chesscomfiles.com/portrait.jpg');
+  assert.equal(safePortrait('http://images.chesscomfiles.com/portrait.jpg'), '');
+  assert.equal(safePortrait('https://images.chesscomfiles.com@evil.example/portrait.jpg'), '');
+});
+
+test('review separates measurable move reasons from missing evidence', () => {
+  const river = River.fromPGN('1. f3 e5 2. g4 Qh4# 0-1');
+  const move = river.tiles[2];
+  const best = line('d2d4', 0);
+  const played = { depth: 14, pv: ['g2g4', 'd8h4'], score: { type: 'mate', value: -1 } };
+  assert.match(gradeReason({ best, played }, move), /Qh4#/);
+  assert.match(gradeReason(undefined, move), /sufficient depth/);
+  assert.equal(handPhase(new River().hand), 'Opening');
+  assert.equal(handPhase(River.fromFEN('7k/P7/8/8/8/8/8/7K w - - 0 1').hand), 'Endgame');
+  assert.equal(ledgerAccuracy([{ pointLoss: 0 }, {}]), '100.0');
+  assert.ok(+ledgerAccuracy([{ pointLoss: .1 }, { pointLoss: .3 }]) < 100);
+  assert.equal(ledgerAccuracy([]), null);
 });

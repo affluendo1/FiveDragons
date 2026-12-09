@@ -1,6 +1,7 @@
 import '@fontsource/cormorant-garamond/latin-600.css';
 import '@fontsource-variable/inter/wght.css';
 import './tiles.css';
+import './workbench.css';
 import releaseText from '../CHANGELOG.md?raw';
 import { Chess } from 'chess.js';
 import { River, handStatus, tileCode } from './hand.js';
@@ -10,6 +11,7 @@ import { normalizePavilion, openPavilion, sealPavilion, windBudget } from './pav
 import { faceSource, paintedArrows, TileTable } from './tile-table.js';
 import { seal } from './icons.js';
 import { describeTile, Lantern, readLine } from './lantern.js';
+import { drawMoveGrade, drawReviewChart, drawReviewOverview } from './review-screen.js';
 
 const byId = id => document.getElementById(id);
 const create = (tag, cls, content) => {
@@ -42,7 +44,8 @@ let mode = 'position';
 let report = { entries: [], total: 0, done: false };
 let reviewAlternative;
 let hover;
-let tacticsAutoOpened;
+let reviewScreen = 'overview';
+let reviewVisited = false;
 let rootFen;
 let view = {};
 let promotion;
@@ -183,13 +186,17 @@ function rankedOption(entry, index) {
 }
 
 function refreshArrows() {
-  const selection = hover ?? (lantern.explicit ? lantern.option : null);
+  if (hover && !hover.button.isConnected) hover = null;
+  const selection = hover?.option ?? (lantern.explicit ? lantern.option : null);
   const choices = (view.lines ?? []).slice(0, pavilion.arrows).map(rankedOption);
   const recommended = choices.map(option => ({ code: option.entry.pv[0], tone: option.tone, label: option.label }));
   if (selection) {
     const code = selection.entry.pv[0];
-    const rest = recommended.filter(option => option.code !== code);
-    paintedArrows(arrowLayer, [{ code, tone: selection.tone, label: selection.label, selected: true }, ...rest], pavilion);
+    const highlight = { code, tone: selection.tone, label: selection.label, selected: true };
+    const index = recommended.findIndex(option => option.code.slice(0, 4) === code.slice(0, 4));
+    if (index === -1) recommended.push(highlight);
+    else recommended[index] = highlight;
+    paintedArrows(arrowLayer, recommended, pavilion);
     board.mark(code, selection.tone);
   } else {
     paintedArrows(arrowLayer, recommended, pavilion);
@@ -223,17 +230,18 @@ function chooseButton(option, label, className) {
   button.dataset.focusCode = option.entry.pv[0] + '/' + option.tone;
   button.dataset.tone = option.tone;
   const select = () => {
+    button.closest('dialog')?.close();
     lantern.load(option, { explicit: true, autoplay: pavilion.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches });
   };
   const spotlight = () => {
-    hover = option;
+    hover = { option, button };
     refreshArrows();
   };
   const dismiss = () => {
-    if (hover === option) hover = null;
+    if (hover?.button === button) hover = null;
     refreshArrows();
   };
-  button.addEventListener('pointerenter', spotlight);
+  button.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') spotlight(); });
   button.addEventListener('pointerleave', dismiss);
   button.addEventListener('focus', spotlight);
   button.addEventListener('blur', dismiss);
@@ -264,13 +272,14 @@ function drawAnalysis() {
   state.lastElementChild.textContent = view.error ? 'Engine offline' : 'Live';
   state.title = view.error ?? (view.status === 'Ready' ? 'Search complete' : 'Scores update as the engine goes deeper');
   lantern.show(fen, strongest ? rankedOption(strongest, 0) : null, pavilion);
-  refreshArrows();
-  paintSection(lineStack, JSON.stringify([fen, lines.slice(0, pavilion.variations), end.ended, view.error, pavilion.pieces]),
+  paintSection(lineStack, JSON.stringify([fen, lines.slice(0, pavilion.variations), end.ended, view.error, pavilion.pieces,
+    lantern.explicit && lantern.option?.entry.pv[0]]),
     container => drawLines(container, lines, end, fen));
   paintSection(spectrumStack, JSON.stringify([fen, view.spectrum, view.ended, pavilion.pieces]),
     container => drawSpectrum(container, fen));
   paintSection(tacticsStack, JSON.stringify([fen, view.tactics, view.ended, pavilion.tactics]),
     container => drawTactics(container, fen));
+  refreshArrows();
 }
 
 function drawLines(container, lines, end, fen) {
@@ -356,13 +365,10 @@ function drawTactics(container, fen) {
   const total = Number(Boolean(tactics?.opportunity)) + (tactics?.discoveries.length ?? 0);
   byId('tactic-indicator').textContent = !pavilion.tactics ? 'Off' : total ? total + (total === 1 ? ' finding' : ' findings') :
     tactics && !tactics.working ? 'None found' : '';
+  byId('tactics-card').classList.toggle('has-findings', Boolean(total));
   if (!pavilion.tactics) {
     container.append(create('p', 'panel-message', 'Turn on tactical alerts in Settings.'));
     return;
-  }
-  if (total && tacticsAutoOpened !== fen) {
-    byId('tactics-card').open = true;
-    tacticsAutoOpened = fen;
   }
   if (tactics?.opportunity) {
     const { entry, confirmed } = tactics.opportunity;
@@ -392,80 +398,47 @@ function drawTactics(container, fen) {
 function drawReview() {
   if (mode !== 'review') return;
   const current = river();
+  const progress = report.entries.length;
+  const interactive = reviewScreen === 'moves' && progress > 0;
+  const loading = report.total > 0 && !report.done && !interactive;
+  const overview = report.done && progress > 0 && !interactive;
+  document.documentElement.dataset.workbench = interactive ? 'review' : 'overview';
+  byId('review-loading').hidden = !loading;
+  byId('review-overview').hidden = !overview;
+  byId('review-body').hidden = !interactive;
+  byId('review-empty').hidden = interactive || loading || overview;
+  byId('review-intro').textContent = report.error ?? 'Play a move or import a PGN to review a game.';
+  byId('review-count').textContent = report.total ? progress + ' / ' + report.total + ' moves' : '';
+  if (loading) {
+    const meter = byId('review-progress');
+    meter.max = report.total;
+    meter.value = progress;
+    byId('review-loading-text').textContent = progress + ' of ' + report.total + ' moves analysed';
+    byId('review-early').hidden = progress === 0;
+    return;
+  }
+  if (overview) {
+    drawReviewOverview(report, current.headers);
+    return;
+  }
+  if (!interactive) return;
+
   const pinned = reviewAlternative === current.index + 1 && report.entries[reviewAlternative - 1];
   const selected = report.entries[current.index - 1];
-  const chart = byId('review-chart');
-  const count = byId('review-count');
-  count.textContent = report.total ? report.entries.length + ' / ' + report.total + ' plies' : '';
-  const intro = byId('review-intro');
-  intro.hidden = Boolean(report.total) && !report.error;
-  intro.textContent = report.error ?? 'Play a few moves or import a PGN to review a game.';
-  byId('review-summary').replaceChildren();
-  byId('review-selection').replaceChildren();
-  chart.replaceChildren();
-  const reviewPath = report.entries.filter(entry => entry.played);
-  if (report.total) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 600 132');
-    svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'White evaluation by move. Select a point or use move history.');
-    const x = index => 16 + 568 * (index - 1) / Math.max(1, report.total - 1);
-    const y = entry => 66 - 53 * Math.tanh(fortuneValue(entry.played.score) * (entry.color === 'w' ? 1 : -1) / 480);
-    const ns = (element, props) => {
-      const node = document.createElementNS(svg.namespaceURI, element);
-      for (const [key, value] of Object.entries(props)) node.setAttribute(key, value);
-      return node;
-    };
-    svg.append(ns('line', { x1: 11, x2: 589, y1: 66, y2: 66, class: 'graph-mid' }));
-    if (reviewPath.length) {
-      const points = reviewPath.map(entry => x(entry.index) + ',' + y(entry)).join(' ');
-      const first = reviewPath[0];
-      const last = reviewPath.at(-1);
-      svg.append(ns('polygon', { points: x(first.index) + ',66 ' + points + ' ' + x(last.index) + ',66', class: 'graph-fill' }));
-      svg.append(ns('polyline', { points, class: 'graph-line' }));
-      for (const entry of reviewPath) {
-        if (entry.index !== current.index && !['Blunder', 'Mistake', 'Brilliant', 'Great'].includes(entry.label)) continue;
-        svg.append(ns('circle', { cx: x(entry.index), cy: y(entry), r: entry.index === current.index ? 7 : 4,
-          'data-quality': entry.label.toLowerCase(), class: 'graph-point' }));
-      }
-    }
-    svg.addEventListener('click', event => {
-      const box = svg.getBoundingClientRect();
-      const part = ((event.clientX - box.left) * 600 / box.width - 16) / 568;
-      seek('seek', 1 + Math.round(part * (report.total - 1)));
-    });
-    chart.append(create('p', 'section-note', 'White evaluation by move'), svg);
-  }
-  const counts = new Map();
-  for (const entry of report.entries) counts.set(entry.label, (counts.get(entry.label) ?? 0) + 1);
-  for (const label of ['Brilliant', 'Great', 'Best', 'Excellent', 'Good', 'Inaccuracy', 'Mistake', 'Blunder', 'Unrated']) {
-    if (!counts.has(label)) continue;
-    const countChip = create('span', 'quality', label + ' ' + counts.get(label));
-    countChip.dataset.quality = label.toLowerCase();
-    byId('review-summary').append(countChip);
-  }
-  if (pinned) {
-    const badge = create('strong', 'quality', 'Best alternative');
-    badge.dataset.quality = 'best';
-    byId('review-selection').append(badge, create('span', '', 'Instead of ' + pinned.move),
-      actionButton('Return to played move', 'review-return', 'button'));
-  } else if (selected) {
-    const badge = create('strong', 'quality', selected.label);
-    badge.dataset.quality = selected.label.toLowerCase();
-    byId('review-selection').append(badge, create('span', 'mono', selected.move));
-    if (selected.best && selected.best.pv[0] !== selected.played.pv[0]) {
-      const button = actionButton('Show best move', 'review-best', 'button');
-      button.dataset.reviewIndex = String(selected.index);
-      byId('review-selection').append(button);
-    }
-  }
-  const entry = pinned || selected;
-  const line = pinned ? entry?.best : entry?.played;
-  const score = line?.score;
-  paintFortune(score, entry?.color === 'b' ? -1 : 1);
+  const inspected = pinned || selected;
+  const move = current.tiles[(inspected?.index ?? current.index) - 1];
+  drawMoveGrade(inspected, move, Boolean(pinned), !report.done && current.index > progress);
+  drawReviewChart(report, inspected?.index ?? current.index, index => {
+    reviewAlternative = null;
+    seek('seek', index);
+  });
+
+  const line = pinned ? pinned.best : selected?.played;
+  paintFortune(line?.score, inspected?.color === 'b' ? -1 : 1);
   const played = current.tiles[current.index - 1];
   const code = pinned ? line?.pv[0] : played && selected ? tileCode(played) : null;
-  const tone = pinned ? 'best' : selected?.label === 'Blunder' ? 'blunder' : selected?.label === 'Mistake' ? 'bad' : 'good';
+  const tone = pinned ? 'best' : selected?.label === 'Blunder' ? 'blunder' :
+    selected?.label === 'Mistake' || selected?.label === 'Miss' ? 'bad' : 'good';
   paintedArrows(arrowLayer, code ? [{ code, tone, selected: true }] : [], pavilion);
   board.mark(code, tone);
   const note = byId('board-caption');
@@ -473,6 +446,17 @@ function drawReview() {
     : played ? describeTile(played) : '';
   note.hidden = !note.textContent;
   delete note.dataset.description;
+}
+
+function startReview() {
+  reviewScreen = 'moves';
+  reviewAlternative = null;
+  document.documentElement.dataset.workbench = 'review';
+  const moment = report.entries.find(entry => ['Brilliant', 'Great', 'Mistake', 'Miss', 'Blunder'].includes(entry.label));
+  const index = reviewVisited ? river().index : moment?.index ?? 1;
+  reviewVisited = true;
+  river().seek(Math.min(Math.max(1, index), report.entries.length));
+  refresh({ reuseReview: true });
 }
 
 function refresh({ keepSelection = false, reuseReview = false } = {}) {
@@ -484,7 +468,7 @@ function refresh({ keepSelection = false, reuseReview = false } = {}) {
     if (!reuseReview) fourWinds.review(current, pavilion, snapshot => {
       report = snapshot;
       drawReview();
-      drawHistory();
+      if (byId('history-dialog').open) drawHistory();
     });
     else drawReview();
     return;
@@ -507,6 +491,10 @@ function setMode(next) {
   mode = next;
   active = 'main';
   reviewAlternative = null;
+  reviewScreen = 'overview';
+  reviewVisited = false;
+  document.documentElement.dataset.workbench = next === 'review' ? 'overview' : 'position';
+  byId('title').textContent = next === 'review' ? 'Game Review' : 'Analysis Board';
   hover = null;
   lantern.pause();
   for (const button of document.querySelectorAll('[data-mode]')) {
@@ -556,6 +544,8 @@ function importScroll() {
       branch = undefined;
     }
     byId('scroll-dialog').close();
+    reviewScreen = 'overview';
+    reviewVisited = false;
     refresh();
   } catch (error) {
     byId('scroll-status').textContent = error.message;
@@ -588,7 +578,8 @@ function seek(action, ply) {
 }
 
 const navigation = ['first', 'previous', 'next', 'last', 'seek'];
-const dialogs = { settings: 'pavilion-dialog', position: 'scroll-dialog', about: 'about-dialog', releases: 'releases-dialog' };
+const dialogs = { settings: 'pavilion-dialog', position: 'scroll-dialog', about: 'about-dialog',
+  releases: 'releases-dialog', tactics: 'tactics-dialog', history: 'history-dialog' };
 
 document.addEventListener('click', event => {
   const button = event.target.closest('button');
@@ -597,6 +588,7 @@ document.addEventListener('click', event => {
   if (nextMode) setMode(nextMode);
   if (navigation.includes(action)) {
     reviewAlternative = null;
+    if (action === 'seek') button.closest('dialog')?.close();
     seek(action, ply);
   }
   if (action === 'study') explore();
@@ -609,6 +601,11 @@ document.addEventListener('click', event => {
   if (action === 'preview-play') {
     if (lantern.timer) lantern.pause();
     else lantern.play();
+  }
+  if (action === 'review-start') startReview();
+  if (action === 'review-overview') {
+    reviewScreen = 'overview';
+    drawReview();
   }
   if (action === 'review-return') {
     const index = reviewAlternative;
@@ -625,6 +622,7 @@ document.addEventListener('click', event => {
       byId('scroll-status').textContent = '';
     }
     byId(dialogs[action]).showModal();
+    if (action === 'history') drawHistory();
   }
   if (action === 'close') button.closest('dialog').close();
   if (action === 'theme') setPavilion('theme', pavilion.theme === 'dark' ? 'light' : 'dark');
@@ -647,6 +645,8 @@ document.addEventListener('click', event => {
     if (active === 'main') {
       main = new River();
       branch = undefined;
+      reviewScreen = 'overview';
+      reviewVisited = false;
     } else {
       branchBase = main.index;
       branch = main.fork();
@@ -665,7 +665,7 @@ document.addEventListener('change', event => {
 });
 
 document.addEventListener('keydown', event => {
-  if (event.defaultPrevented || document.querySelector('dialog[open]') ||
+  if (event.defaultPrevented || (mode === 'review' && reviewScreen !== 'moves') || document.querySelector('dialog[open]') ||
       event.target.closest('input, textarea, select, [contenteditable]')) return;
   const shortcuts = { ArrowLeft: 'previous', ArrowRight: 'next', Home: 'first', End: 'last' };
   if (shortcuts[event.key]) {

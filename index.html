@@ -15,7 +15,7 @@
         <img src="./endline.svg" width="37" height="37" alt="">
         <span>Endline</span>
       </a>
-      <span class="edition">Alpha A.1</span>
+      <span class="edition">1.0</span>
       <div class="header-actions">
         <button class="button releases-button" type="button" data-action="releases"><span data-icon="book"></span> Release notes</button>
         <button id="theme" class="icon-button" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme"><span data-icon="moon"></span></button>
@@ -26,14 +26,13 @@
 
   <main class="shell">
     <section class="workspace-header" aria-labelledby="title">
-      <div><h1 id="title">Analysis Board</h1><p>Explore a position, study a line, or review a game.</p></div>
+      <h1 id="title">Analysis Board</h1>
       <button class="button position-button" type="button" data-action="position"><span data-icon="upload"></span> FEN / PGN</button>
+      <div class="mode-switch" role="group" aria-label="Chess workbench mode">
+        <button type="button" data-mode="position" aria-pressed="true">Position analysis</button>
+        <button type="button" data-mode="review" aria-pressed="false">Game review</button>
+      </div>
     </section>
-
-    <div class="mode-switch" role="group" aria-label="Chess workbench mode">
-      <button type="button" data-mode="position" aria-pressed="true">Position analysis</button>
-      <button type="button" data-mode="review" aria-pressed="false">Game review</button>
-    </div>
     <div class="workspace">
       <section class="board-area" aria-label="Chessboard workspace">
         <div id="study-banner" class="study-banner" hidden><span><span data-icon="branch"></span> Studying a line</span><button type="button" class="button" data-action="main">Back to game</button></div>
@@ -65,14 +64,16 @@
 
       <aside class="details" aria-label="Analysis and history">
         <section id="engine-card" class="card engine-card" aria-labelledby="engine-title">
+          <div class="engine-top">
           <div class="engine-header">
             <span class="engine-icon" data-icon="engine"></span>
             <div><h2 id="engine-title">Engine analysis</h2><p>Stockfish 18 · Local engine</p></div>
             <span class="engine-state" id="engine-state"><i></i><span>Starting</span></span>
           </div>
           <div class="evaluation">
-            <div><span class="field-title">White evaluation</span><strong class="evaluation-value mono" id="evaluation">—</strong></div>
+            <div><span class="field-title" title="White evaluation">White eval</span><strong class="evaluation-value mono" id="evaluation">—</strong></div>
             <div class="depth"><span class="field-title">Depth</span><strong class="mono" id="depth">—</strong></div>
+          </div>
           </div>
           <div class="engine-controls">
             <label for="quick-mode"><span>Search mode</span><select id="quick-mode" data-setting="mode"><option value="auto">Auto</option><option value="fast">Fast</option><option value="balanced">Balanced</option><option value="deep">Deep</option><option value="custom">Custom</option></select></label>
@@ -95,11 +96,12 @@
                 <button class="icon-button" type="button" data-action="preview-play" aria-label="Play preview" title="Play preview"><span data-icon="play"></span></button>
                 <button class="icon-button" type="button" data-action="preview-next" aria-label="Next preview move" title="Next preview move"><span data-icon="right"></span></button>
               </div>
-              <button id="study-line" class="text-button study-line" type="button" data-action="study">Study on board <span data-icon="arrow"></span></button>
             </div>
             <div class="line-detail">
               <p id="preview-caption" class="preview-caption"></p>
-              <div id="preview-notation" class="preview-notation" aria-label="Moves in preview"></div>
+              <div class="preview-line"><div id="preview-notation" class="preview-notation" aria-label="Moves in preview"></div>
+              <button id="study-line" class="text-button study-line" type="button" data-action="study">Study on board <span data-icon="arrow"></span></button>
+              </div>
             </div>
           </section>
         </section>
@@ -109,34 +111,54 @@
           <div id="spectrum-stack" class="spectrum-stack"></div>
         </section>
 
-        <details class="card tactics-card" id="tactics-card">
-          <summary class="section-heading"><span data-icon="bolt"></span><h2>Tactics</h2><span id="tactic-indicator" class="tactic-indicator"></span><span data-icon="down" class="disclosure"></span></summary>
-          <div id="tactics-stack" class="tactics-stack"></div>
-        </details>
+        <div class="workspace-actions">
+          <button class="button utility-button" id="tactics-card" type="button" data-action="tactics"><span data-icon="bolt"></span> Tactics <span id="tactic-indicator" class="tactic-indicator"></span></button>
+          <button class="button utility-button" type="button" data-action="history"><span data-icon="history"></span> Move history <small id="move-count" class="mono"></small></button>
+        </div>
 
         <section class="card game-review" id="game-review" aria-labelledby="game-review-title" hidden>
           <div class="section-heading"><span data-icon="history"></span><h2 id="game-review-title">Game review</h2><span id="review-count" class="section-note"></span></div>
-          <div id="review-body" class="review-body">
-            <p id="review-intro" class="panel-message">Play a few moves or import a PGN to review a game.</p>
-            <div id="review-chart" class="review-chart"></div>
-            <div id="review-summary" class="review-summary"></div>
+          <div id="review-loading" class="review-loading" hidden>
+            <div class="review-loader" aria-hidden="true"><span data-icon="engine"></span></div>
+            <h3>Analysing the game</h3>
+            <p id="review-loading-text" role="status"></p>
+            <progress id="review-progress" aria-label="Game review progress"></progress>
+            <button class="button" type="button" data-action="review-start" id="review-early" hidden>Review analysed moves</button>
+          </div>
+          <div id="review-empty" class="review-empty" hidden>
+            <p id="review-intro">Play a move or import a PGN to review a game.</p>
+            <button class="button" type="button" data-action="position"><span data-icon="upload"></span> Import PGN</button>
+          </div>
+          <div id="review-overview" class="review-overview" hidden>
+            <div id="review-players" class="review-players"></div>
+            <div id="review-summary"></div>
+            <button class="button primary review-start" data-action="review-start" type="button">Start review <span data-icon="right"></span></button>
+          </div>
+          <div id="review-body" class="review-body" hidden>
             <div id="review-selection" class="review-selection"></div>
+            <div id="review-chart" class="review-chart"></div>
+            <div class="review-links">
+              <button class="button" type="button" data-action="review-overview">Game summary</button>
+              <button class="button" type="button" data-action="history">Move history</button>
+            </div>
           </div>
-        </section>
-
-        <section class="card moves-card" aria-labelledby="moves-title">
-          <div class="moves-header">
-            <span data-icon="history"></span><h2 id="moves-title">Move history</h2>
-            <span id="move-count" class="mono">0 plies</span>
-          </div>
-          <div id="branch-note" class="branch-note" hidden></div>
-          <div id="history" class="history" aria-label="Recorded moves"></div>
         </section>
       </aside>
     </div>
 
-    <footer><span>Endline · 0.1.1-alpha.a</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
+    <footer><span>Endline · 1.0.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
   </main>
+
+  <dialog id="history-dialog"><div class="dialog-shell">
+    <div class="dialog-header"><h2>Move history</h2><button class="icon-button" type="button" data-action="close" aria-label="Close move history"><span data-icon="close"></span></button></div>
+    <div id="branch-note" class="branch-note" hidden></div>
+    <div id="history" class="history" aria-label="Recorded moves"></div>
+  </div></dialog>
+
+  <dialog id="tactics-dialog"><div class="dialog-shell">
+    <div class="dialog-header"><h2>Tactics</h2><button class="icon-button" type="button" data-action="close" aria-label="Close tactics"><span data-icon="close"></span></button></div>
+    <div id="tactics-stack" class="tactics-stack"></div>
+  </div></dialog>
 
   <dialog id="pavilion-dialog"><div class="dialog-shell">
     <div class="dialog-header"><h2>Settings</h2><button class="icon-button" type="button" data-action="close" aria-label="Close settings"><span data-icon="close"></span></button></div>
@@ -169,6 +191,7 @@
       <label class="check-setting"><input data-setting="arrowLabels" type="checkbox"> Arrow labels</label>
       <label class="check-setting"><input data-setting="motion" type="checkbox"> Piece animations</label>
     </div></div>
+    <button class="text-button settings-about" type="button" data-action="about">About &amp; licenses</button>
   </div></dialog>
 
   <dialog id="scroll-dialog"><div class="dialog-shell">
@@ -197,7 +220,8 @@
 
   <dialog id="about-dialog"><div class="dialog-shell">
     <div class="dialog-header"><h2>About Endline</h2><button class="icon-button" type="button" data-action="close" aria-label="Close about"><span data-icon="close"></span></button></div>
-    <p>Endline is a free chess workbench for independent practice and post-game review. Analysis runs in your browser.</p>
+    <p>Endline is a free chess workbench for independent practice and post-game review. Analysis runs in your browser. Endline is independently developed.</p>
+    <p>For Chess.com games imported from PGN, Endline may look up public player avatars using the Chess.com Published-Data API. Endline is not affiliated with Chess.com.</p>
     <ul class="credits">
       <li>Stockfish 18 Lite, single-threaded · <a href="./jade/stockfish-GPL-3.0.txt">GPLv3</a> · <a href="./jade/stockfish-AUTHORS.txt">authors</a> · <a href="https://github.com/nmrugg/stockfish.js/tree/v18.0.0">corresponding source</a></li>
       <li>chess.js · <a href="./jade/chess.js-BSD-2-Clause.txt">BSD 2-Clause</a></li>

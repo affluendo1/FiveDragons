@@ -19,58 +19,73 @@ function arrowNode(name, attributes) {
   return element;
 }
 
+export function arrowRoutes(arrows, flipped, style = 'ribbon') {
+  const lanes = new Map();
+  const occupied = new Map();
+  const seen = new Set();
+  const routes = [];
+  for (const arrow of arrows) {
+    const code = arrow.code;
+    if (!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(code)) continue;
+    const pathKey = code.slice(0, 4);
+    if (seen.has(pathKey)) continue;
+    seen.add(pathKey);
+    const origin = code.slice(0, 2);
+    const target = code.slice(2, 4);
+    const [x1, y1] = tilePoint(origin, flipped);
+    const [x2, y2] = tilePoint(target, flipped);
+    const length = Math.hypot(x2 - x1, y2 - y1);
+    if (length === 0) continue;
+    const dx = (x2 - x1) / length;
+    const dy = (y2 - y1) / length;
+    const direction = [origin, dx.toFixed(3), dy.toFixed(3)].join('/');
+    const lane = lanes.get(direction) ?? 0;
+    lanes.set(direction, lane + 1);
+    const offset = lane ? Math.min(34, Math.ceil(lane / 2) * 18) * (lane % 2 ? 1 : -1) : 0;
+    const point = (along, across) => [
+      +(x1 + dx * along - dy * across).toFixed(2),
+      +(y1 + dy * along + dx * across).toFixed(2),
+    ].join(' ');
+    const width = style === 'bold' ? 8.5 : arrow.selected || arrow.tone === 'best' ? 6.2 : 4.6;
+    const neck = length - 38;
+    const tail = 24;
+    const head = width + 6;
+    const d = 'M' + point(tail, -width * .7) +
+      ' Q' + point(length * .58, offset - width) + ' ' + point(neck, offset * .55 - width) +
+      ' L' + point(neck, offset * .55 - head) + ' L' + point(length - 17, offset * .55) +
+      ' L' + point(neck, offset * .55 + head) + ' L' + point(neck, offset * .55 + width) +
+      ' Q' + point(length * .58, offset + width) + ' ' + point(tail, width * .7) + ' Z';
+    const slot = occupied.get(target) ?? 0;
+    occupied.set(target, slot + 1);
+    const [bx, by] = [[28, 28], [-28, 28], [28, -28], [-28, -28], [0, 32]][Math.min(slot, 4)];
+    const badge = { x: x2 + bx, y: y2 + by };
+    routes.push({ ...arrow, d, badge });
+  }
+  return routes;
+}
+
 export function paintedArrows(layer, arrows, pavilion, labels = pavilion.arrowLabels) {
   const signature = JSON.stringify([arrows, pavilion.flipped, pavilion.arrowStyle, labels]);
   if (layer.dataset.signature === signature) return;
   layer.dataset.signature = signature;
   layer.dataset.style = pavilion.arrowStyle;
-  const seen = new Set();
-  const lanes = new Map();
+  const routes = arrowRoutes(arrows, pavilion.flipped, pavilion.arrowStyle);
   const marks = [];
   const badges = [];
-  for (const { code, tone = 'best', label, selected } of arrows) {
-    const pathKey = code.slice(0, 4);
-    if (seen.has(pathKey)) continue;
-    seen.add(pathKey);
-    const [x1, y1] = tilePoint(code.slice(0, 2), pavilion.flipped);
-    const [x2, y2] = tilePoint(code.slice(2, 4), pavilion.flipped);
-    const length = Math.hypot(x2 - x1, y2 - y1);
-    if (!length) continue;
-    const dx = (x2 - x1) / length;
-    const dy = (y2 - y1) / length;
-    const direction = [code.slice(0, 2), dx.toFixed(3), dy.toFixed(3)].join('/');
-    const lane = lanes.get(direction) ?? 0;
-    lanes.set(direction, lane + 1);
-    const offset = lane ? Math.min(40, Math.ceil(lane / 2) * 23) * (lane % 2 ? 1 : -1) : 0;
-    const point = (along, across) => [x1 + dx * along - dy * across, y1 + dy * along + dx * across];
-    const start = point(24, 0);
-    const tip = point(length - 15, offset * .42);
-    const neck = point(length - 37, offset * .60);
-    const mid = point(length * .56, offset * 1.65);
-    const width = selected || tone === 'best' ? 16 : 12;
-    const group = arrowNode('g', { class: 'recommendation' + (selected ? ' is-selected' : ''), 'data-tone': tone });
-    const body = 'M' + start.join(' ') + ' Q' + mid.join(' ') + ' ' + neck.join(' ');
-    group.append(
-      arrowNode('path', { d: body, class: 'arrow-edge', 'stroke-width': width + 4 }),
-      arrowNode('path', { d: body, class: 'arrow-body', 'stroke-width': width }),
-      arrowNode('polygon', {
-        points: [tip, point(length - 40, offset * .62 - width), point(length - 40, offset * .62 + width)]
-          .map(pair => pair.join(',')).join(' '), class: 'arrow-head',
-      })
-    );
-    marks.unshift(group);
-
+  const foreground = [];
+  for (const { code, d, badge, tone = 'best', label, selected } of [...routes].reverse()) {
+    const mark = arrowNode('path', { d, class: 'recommendation' + (selected ? ' is-selected' : ''), 'data-tone': tone, 'data-move': code });
+    if (selected) foreground.push(mark);
+    else marks.push(mark);
     if (labels && label) {
-      const cx = Math.max(18, Math.min(782, x2 + 28));
-      const cy = Math.max(18, Math.min(782, y2 + 27));
-      const badge = arrowNode('g', { class: 'arrow-badge', 'data-tone': tone });
-      const text = arrowNode('text', { x: cx, y: cy + 1, 'dominant-baseline': 'middle', 'text-anchor': 'middle' });
+      const tag = arrowNode('g', { class: 'arrow-badge', 'data-tone': tone });
+      const text = arrowNode('text', { x: badge.x, y: badge.y, 'dominant-baseline': 'central', 'text-anchor': 'middle' });
       text.textContent = label;
-      badge.append(arrowNode('circle', { cx, cy, r: 15 }), text);
-      badges.push(badge);
+      tag.append(arrowNode('circle', { cx: badge.x, cy: badge.y, r: 12.5 }), text);
+      badges.push(tag);
     }
   }
-  layer.replaceChildren(...marks, ...badges);
+  layer.replaceChildren(...marks, ...foreground, ...badges);
 }
 
 const sameFace = (a, b) => a.color === b.color && a.type === b.type;
@@ -166,6 +181,10 @@ export class TileTable {
     const flipped = previousFlip !== pavilion.flipped;
     this.hand = hand;
     this.snapshot = { fen, faces };
+    if (changed || flipped) {
+      paintedArrows(this.layer, [], pavilion);
+      this.mark(null);
+    }
     this.latest = latest;
     this.pavilion = pavilion;
     this.ended = ended;
@@ -197,7 +216,9 @@ export class TileTable {
           { transform: 'translate(0, 0)' },
         ], { duration: flipped ? 290 : 210, easing: 'cubic-bezier(.18,.73,.31,1)' });
         cell.classList.add('moving-piece');
-        animation.finished.catch(() => {}).finally(() => cell.classList.remove('moving-piece'));
+        animation.finished.catch(() => {}).finally(() => {
+          if (!image.getAnimations().length) cell.classList.remove('moving-piece');
+        });
         this.animations.push(animation);
       }
     }

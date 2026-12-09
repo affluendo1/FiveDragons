@@ -1,6 +1,6 @@
 {
   "name": "five-dragons",
-  "version": "0.1.1-alpha.a",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {

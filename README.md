@@ -1,6 +1,6 @@
 # Endline
 
-Endline is a free chess analysis workbench for practice, position exploration and post-game review. Alpha A.1 is version **0.1.1-alpha.a**.
+Endline is a free chess analysis workbench for practice, position exploration and post-game review. The current release is **1.0.0**.
 
 [Open Endline](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md)
 
@@ -15,22 +15,25 @@ npm test
 npm run build
 ```
 
-Use `npm run preview` to serve the production build. Production is a static GitHub Pages site published by [.github/workflows/four-winds.yml](.github/workflows/four-winds.yml). The repository's Pages source is GitHub Actions. Each push to `main` tests, builds and deploys the site. The site uses relative asset paths so that it can run under a project subdirectory.
+Use `npm run preview` to serve the production build. Production is a static GitHub Pages site published by [.github/workflows/four-winds.yml](.github/workflows/four-winds.yml). The repository's Pages source is GitHub Actions. Each push to `main` tests, builds and deploys the site. A successful stable version also publishes release notes and a Git tag. The site uses relative asset paths so that it can run under a project subdirectory.
 
 ## Use the workbench
 
 - Play either colour by clicking or dragging. For keyboard play, tab onto the chessboard, move focus with the arrow keys, then select a square with Enter or Space.
 - Choose a search mode and arrow count under Engine analysis. Select a candidate and watch its continuation on the inline preview. **Study on board** opens a temporary line you can extend, and **Back to game** restores the original game.
 - Import a position or a game's main line through **FEN / PGN**. Copy FEN exports the current position. Copy PGN exports the complete line on the active board.
-- **Move Spectrum** compares the legal roots at a common depth. **Tactics** shows opportunities and conditional replies found with the current budget. **Game review** annotates the recorded moves progressively and shows their evaluation graph. Click the graph or history to jump to a move. Ordinary classifications appear in Game review.
+- **Move Spectrum** compares the legal roots at a common depth. **Tactics** shows opportunities and conditional replies found with the current budget. **Game review** shows progress and a two-player summary first. Start review to open the evaluation graph, grade card, explanations, and best alternatives. Use the graph or Move history to jump to any analysed move.
 - **Release notes** opens the changelog inside the application. Settings persist on the device. Board positions and games remain in the current session, so export a PGN to keep them.
 
-## Alpha A.1 limits
+## Review notes and limits
 
 - Stockfish 18 Lite is single-threaded and downloads roughly 7 MiB on a cold load. Search depths vary with the position, analysis mode and device.
 - The Move Spectrum is a separate, shallower search. It can rank a different move first. Relative samples fill missing middle ranges when distinct ranks are available, and the blunder band requires a qualifying loss. If no complete scan reaches depth four, it shows that the budget ran out.
 - Brilliant and Great are Endline heuristics. Engine-confirmed refers to passing depth and score checks, and even that assessment can change with deeper analysis. Opponent threats are conditional on one of up to three screened moves. PGN import keeps the main line and headers. Comments, NAGs and nested variations are omitted.
 - Analysis supports orthodox chess. Threefold repetition and the 50-move rule are shown when a draw claim is available. Automatic draws, checkmate and stalemate end play on the active line.
+
+- Endline accuracy is an estimate derived from expected-score loss. Phase boundaries use move count and remaining non-pawn material. PGN Elo is the recorded rating.
+- The White and Black PGN tags determine player names. Chess.com PGNs can fetch public avatars via its Published-Data API. A missing or unavailable picture uses player initials. Endline is independently developed.
 
 ## Licensing
 

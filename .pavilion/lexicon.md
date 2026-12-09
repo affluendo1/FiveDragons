@@ -4,6 +4,8 @@
 | --- | --- |
 | Five Dragons | The repository and the five-category Move Spectrum in the Fortune module. |
 | Pavilion | Root application directory and persistent user settings. |
+| Ledger | Move grades, explanations and per-player review metrics. |
+| Seats | Player metadata and optional profile portraits. |
 | Lantern | Inline continuation preview and playback. |
 | Dealer | Connects board state, analysis and interface events. |
 | Hand | A chess position, backed by chess.js. |

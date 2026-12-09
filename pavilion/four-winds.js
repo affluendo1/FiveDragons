@@ -2,14 +2,15 @@ import { Chess } from 'chess.js';
 import { Jade } from './jade.js';
 import { classifyTile, fiveDragons, fortuneLoss, fortuneValue, heavenlyHand, readField } from './fortune.js';
 import { tileCode } from './hand.js';
+import { handPhase } from './ledger.js';
 import { windBudget } from './pavilion.js';
 
 const jadeUrl = import.meta.env.BASE_URL + 'jade/stockfish-18-lite-single.js';
 
-function keep(cache, key, value) {
+function keep(cache, key, value, limit = 64) {
   if (cache.has(key)) cache.delete(key);
   cache.set(key, value);
-  if (cache.size > 64) cache.delete(cache.keys().next().value);
+  if (cache.size > limit) cache.delete(cache.keys().next().value);
 }
 
 function immediateTactics(fen, entries, opportunity = heavenlyHand(fen, entries)) {
@@ -212,7 +213,7 @@ export class FourWinds {
       for (const [index, move] of tiles.entries()) {
         if (signal.aborted) return;
         const code = tileCode(move);
-        const key = [depth, time, river.root, ...prefix, code].join(' ');
+        const key = [depth, time, pavilion.hash, river.root, ...prefix, code].join(' ');
         let result = this.reviewCache.get(key);
         if (!result) {
           const position = { root: river.root, tiles: [...prefix] };
@@ -224,8 +225,8 @@ export class FourWinds {
             const opportunity = heavenlyHand(parent.fen(), options);
             const classification = classifyTile(best, played, options[1], opportunity?.confirmed);
             result = { ...classification, index: index + 1, move: move.san, color: move.color,
-              best, played, depth: Math.min(best.depth, played.depth) };
-            if (result.depth >= 6) keep(this.reviewCache, key, result);
+              best, played, phase: handPhase(parent), depth: Math.min(best.depth, played.depth) };
+            if (result.depth >= 6) keep(this.reviewCache, key, result, 256);
           }
         }
         reviewed.push(result ?? { index: index + 1, color: move.color, move: move.san, label: 'Unrated' });

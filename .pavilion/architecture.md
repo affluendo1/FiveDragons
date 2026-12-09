@@ -1,4 +1,4 @@
-# Alpha A.1 technical notes
+# Endline architecture
 
 ## State and rendering
 
@@ -9,6 +9,10 @@
 `pavilion/jade.js` starts an unmodified Stockfish Web Worker and communicates via UCI. It reports an exact score from the first available principal variation, then publishes complete same-depth MultiPV groups. A new board position aborts the previous search and waits for its `bestmove` acknowledgement before searching again. A watchdog handles an unresponsive engine.
 
 `pavilion/four-winds.js` gives primary recommendations priority. Auto starts with a short primary search and a shallow all-move scan before deeper passes. The spectrum shows measured candidates as results arrive. A bounded shortlist of opposing responses validates early tactical findings. Game review uses the same worker to compare each recorded move against its parent search in order. Completed results use an in-memory cache keyed by rooted position, moves and engine settings. A generation-specific AbortSignal gates all results. Auto targets depth 11 for the first 250 ms primary pass, depth 5 for the 160 ms breadth pass and depth 20 for the longer primary refinement. Fast targets depth 15 and a 1.2-second primary search budget after startup, Balanced targets 19 and 3.6 seconds, and Deep targets 24 and 13 seconds. The first cold load includes the WASM transfer and startup.
+
+## Review presentation
+
+The review screen progresses from analysis to a summary and then move inspection. The ledger calculates move grades, phase scores and plain-language explanations from engine principal variations, move effects and evaluation differences. The phase heuristic uses remaining non-pawn material and move number. Endline accuracy averages an exponential transform of expected-score loss per colour. Player metadata comes from PGN headers, with optional public profile portraits from the documented Chess.com API. PGNs and position analysis stay local.
 
 ## Classification
 
