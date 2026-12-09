@@ -13,6 +13,7 @@ import { faceSource, paintedArrows, TileTable } from './tile-table.js';
 import { seal } from './icons.js';
 import { describeTile, Lantern, readLine } from './lantern.js';
 import { Fan } from './fan.js';
+import { reviewArrows } from './ledger.js';
 import { drawMoveGrade, drawReviewChart, drawReviewOverview } from './review-screen.js';
 
 const byId = id => document.getElementById(id);
@@ -190,7 +191,11 @@ function rankedOption(entry, index) {
 
 function refreshArrows() {
   if (hover && !hover.button.isConnected) hover = null;
-  const selection = hover?.option ?? (lantern.explicit ? lantern.option : null);
+  const explicit = lantern.explicit ? lantern.option : null;
+  const focused = Boolean(explicit?.focus);
+  const selection = focused ? explicit : hover?.option ?? explicit;
+  tiles.toggleAttribute('data-focused-line', focused);
+  arrowLayer.toggleAttribute('data-focused-line', focused);
   const choices = (view.lines ?? []).slice(0, pavilion.arrows).map(rankedOption);
   const recommended = choices.map(option => ({ code: option.entry.pv[0], tone: option.tone, label: option.label }));
   if (selection) {
@@ -209,10 +214,11 @@ function refreshArrows() {
   const defaultLine = choices[0]?.entry ?? view.lines?.[0];
   const described = selection?.entry ?? defaultLine;
   const code = described?.pv[0];
-  const detailKey = code ? rootFen + '|' + code : '';
+  const detailKey = code ? [rootFen, code, focused].join('|') : '';
   if (boardCaption.dataset.description !== detailKey) {
     boardCaption.dataset.description = detailKey;
-    boardCaption.textContent = code ? describeTile(readLine(rootFen, [code])[0]) : '';
+    const move = code && readLine(rootFen, [code])[0];
+    boardCaption.textContent = move ? (focused ? move.san + ' · ' : '') + describeTile(move) : '';
   }
   boardCaption.hidden = !code || (!pavilion.arrows && !selection);
 }
@@ -234,7 +240,7 @@ function chooseButton(option, label, className) {
   button.dataset.tone = option.tone;
   const select = () => {
     button.closest('dialog')?.close();
-    lantern.load(option, { explicit: true, autoplay: pavilion.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches });
+    lantern.load({ ...option, focus: className === 'candidate' }, { explicit: true, autoplay: pavilion.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches });
   };
   const spotlight = () => {
     hover = { option, button };
@@ -422,8 +428,7 @@ function drawReview() {
     drawMoveGrade(undefined, undefined, false);
     drawReviewChart(report, 0, index => startReview(index));
     paintFortune();
-    paintedArrows(arrowLayer, [], pavilion);
-    board.mark(null);
+    drawReviewArrows([]);
     byId('board-caption').hidden = true;
     delete byId('board-caption').dataset.description;
     return;
@@ -443,16 +448,32 @@ function drawReview() {
   const line = pinned ? pinned.best : selected?.played;
   paintFortune(line?.score, inspected?.color === 'b' ? -1 : 1);
   const played = current.tiles[current.index - 1];
-  const code = pinned ? line?.pv[0] : played && selected ? tileCode(played) : null;
-  const tone = pinned ? 'best' : selected?.label === 'Blunder' ? 'blunder' :
-    selected?.label === 'Mistake' || selected?.label === 'Miss' ? 'bad' : 'good';
-  paintedArrows(arrowLayer, code ? [{ code, tone, selected: true }] : [], pavilion);
-  board.mark(code, tone);
+  const arrows = reviewArrows(inspected, move, Boolean(pinned));
+  drawReviewArrows(arrows);
+  const code = arrows[0]?.code;
   const note = byId('board-caption');
   note.textContent = pinned && code ? 'Best move · ' + describeTile(readLine(current.hand.fen(), [code])[0])
     : played ? describeTile(played) : '';
   note.hidden = !note.textContent;
   delete note.dataset.description;
+}
+
+function drawReviewArrows(arrows) {
+  tiles.removeAttribute('data-focused-line');
+  arrowLayer.removeAttribute('data-focused-line');
+  paintedArrows(arrowLayer, arrows, pavilion);
+  board.mark(arrows[0]?.code, arrows[0]?.tone);
+  const legend = byId('review-arrow-key');
+  const signature = JSON.stringify(arrows);
+  legend.hidden = !arrows.length;
+  if (legend.dataset.signature === signature) return;
+  legend.dataset.signature = signature;
+  legend.replaceChildren(...arrows.map(({ label, role, san, tone }) => {
+    const item = create('li');
+    item.dataset.tone = tone;
+    item.append(create('b', '', label), create('span', '', role + ' ' + san));
+    return item;
+  }));
 }
 
 function startReview(target) {
@@ -506,6 +527,7 @@ function setMode(next) {
   for (const button of document.querySelectorAll('[data-mode]')) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   }
+  if (mode !== 'review') byId('review-arrow-key').hidden = true;
   byId('position-dock').hidden = mode === 'review';
   byId('game-review').hidden = mode !== 'review';
   if (mode === 'review') reviewFan.select(2, false);

@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.1.1 · 1.1.1
+
+### Position analysis
+- Selecting a line highlights its two squares and emphasises its arrow and notation.
+
+### Game review
+- Review arrows show the played move, the best alternative when applicable, and the engine’s reply to the played move.
+
 ## 1.1 · 1.1.0
 
 ### Mobile workbench

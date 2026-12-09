@@ -1,5 +1,5 @@
 import { displayFortune } from './fortune.js';
-import { pearlLine } from './hand.js';
+import { pearlLine, tileCode } from './hand.js';
 
 export const ledgerLabels = ['Brilliant', 'Great', 'Best', 'Excellent', 'Good', 'Forced', 'Inaccuracy', 'Mistake', 'Miss', 'Blunder'];
 export const phaseNames = ['Opening', 'Middlegame', 'Endgame'];
@@ -61,4 +61,22 @@ export function gradeReason(entry, move) {
   }
   return alternative + ' keeps ' + displayFortune(entry.best.score) + ' for the mover. After ' +
     move.san + (reply ? ' ' + reply : '') + ', the engine gives ' + displayFortune(score) + '.';
+}
+
+export function reviewArrows(entry, move, pinned = false) {
+  if (!entry || !move) return [];
+  const played = tileCode(move);
+  const preferred = entry.best?.pv[0];
+  const alternative = preferred && preferred !== played && entry.label !== 'Best'
+    ? pearlLine(move.before, [preferred])[0] : null;
+  const best = alternative && { ...alternative, label: 'B', role: 'Best alternative', tone: 'best' };
+  if (pinned) return best ? [{ ...best, selected: true }] : [];
+  const tone = entry.label === 'Blunder' ? 'blunder' :
+    ['Mistake', 'Miss', 'Inaccuracy'].includes(entry.label) ? 'bad' : 'good';
+  const arrows = [{ code: played, san: move.san, label: 'P', role: 'Played', tone, selected: true }];
+  if (best) arrows.push(best);
+  const replyCode = entry.played?.pv[0] === played ? entry.played.pv[1] : null;
+  const reply = replyCode && pearlLine(move.after, [replyCode])[0];
+  if (reply) arrows.push({ ...reply, label: 'R', role: 'Opponent reply', tone: 'alt' });
+  return arrows;
 }

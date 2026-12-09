@@ -1,6 +1,6 @@
 # Endline
 
-Endline is a free chess analysis workbench for practice, position exploration and post-game review. The current release is **1.1.0**.
+Endline is a free chess analysis workbench for practice, position exploration and post-game review. The current release is **1.1.1**.
 
 [Open Endline](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md)
 

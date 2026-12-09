@@ -114,7 +114,7 @@ export function drawMoveGrade(entry, move, pinned, pending) {
     const alternative = pearlLine(move.before, entry.best.pv.slice(0, 1))[0]?.san;
     const scores = node('div', 'grade-scores');
     scores.append(node('span', '', 'Played ' + move.san + ' ' + playedLabel));
-    if (alternative && entry.best.pv[0] !== entry.played.pv[0]) {
+    if (alternative && entry.label !== 'Best' && entry.best.pv[0] !== entry.played.pv[0]) {
       scores.append(node('span', '', 'Best ' + alternative + ' ' + bestLabel));
       const toggle = pinned ? button('Return to played move', 'review-return') : button('Show best move', 'review-best');
       if (!pinned) toggle.dataset.reviewIndex = String(entry.index);

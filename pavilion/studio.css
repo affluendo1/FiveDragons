@@ -209,3 +209,30 @@ body { min-width: 300px; }
 @media (prefers-reduced-motion: reduce) {
   .dock-tabs::before, .rail-fill { transition: none; }
 }
+
+.review-arrow-key {
+  display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 4px 3px 0; padding: 0;
+  list-style: none; font-size: 11px; color: var(--muted-strong);
+}
+.review-arrow-key li { display: flex; align-items: center; gap: 4px; }
+.review-arrow-key b { color: var(--signal); }
+
+.table[data-focused-line] .square[data-mark] {
+  box-shadow: inset 0 0 0 max(3px, 1cqw) var(--signal);
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--signal) 46%, transparent),
+    color-mix(in srgb, var(--signal) 46%, transparent)
+  );
+}
+.arrows[data-focused-line] .recommendation:not(.is-selected) { opacity: .22; }
+.arrows[data-focused-line] .recommendation.is-selected {
+  fill: var(--signal);
+  fill-opacity: .64;
+  stroke: var(--signal);
+  stroke-opacity: 1;
+  stroke-width: 4;
+}
+.candidate[aria-pressed='true'] {
+  border-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 24%, var(--surface));
+}

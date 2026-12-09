@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { arrowRoutes } from '../pavilion/tile-table.js';
 import { seatsFor, safePortrait } from '../pavilion/seats.js';
-import { handPhase, ledgerAccuracy, gradeReason } from '../pavilion/ledger.js';
+import { handPhase, ledgerAccuracy, gradeReason, reviewArrows } from '../pavilion/ledger.js';
 import { River, pearlLine, handStatus } from '../pavilion/hand.js';
 import { classifyTile, displayFortune, fiveDragons, heavenlyHand } from '../pavilion/fortune.js';
 import { Jade, readJade } from '../pavilion/jade.js';
@@ -192,4 +192,17 @@ test('repeated mistakes and blunders cannot produce a high accuracy', () => {
   assert.ok(floor([blunder, blunder]) <= 30);
   assert.ok(floor([best, best, blunder]) < (100 + 100 + 30) / 3);
   assert.equal(floor([best, best]), 100);
+});
+
+test('review arrows follow the played branch for the reply and omit nonexistent alternatives', () => {
+  const game = River.fromPGN('1. f3 e5 2. g4 Qh4# 0-1');
+  const move = game.tiles[2];
+  const entry = {
+    label: 'Blunder', best: { pv: ['d2d4', 'e5d4'] }, played: { pv: ['g2g4', 'd8h4'] },
+  };
+  assert.deepEqual(reviewArrows(entry, move).map(({ label, code }) => [label, code]),
+    [['P', 'g2g4'], ['B', 'd2d4'], ['R', 'd8h4']]);
+  assert.deepEqual(reviewArrows(entry, move, true).map(({ code }) => code), ['d2d4']);
+  assert.deepEqual(reviewArrows({ ...entry, label: 'Best' }, move).map(({ label }) => label), ['P', 'R']);
+  assert.deepEqual(reviewArrows(entry, game.tiles[3]).map(({ label }) => label), ['P']);
 });
