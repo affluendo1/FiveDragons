@@ -3,12 +3,13 @@ import '@fontsource-variable/inter/wght.css';
 import './tiles.css';
 import releaseText from '../CHANGELOG.md?raw';
 import { Chess } from 'chess.js';
-import { River, handStatus, pearlLine, tileCode } from './hand.js';
+import { River, handStatus, tileCode } from './hand.js';
 import { FourWinds } from './four-winds.js';
 import { displayFortune, fortuneValue, spectrumNames } from './fortune.js';
 import { normalizePavilion, openPavilion, sealPavilion, windBudget } from './pavilion.js';
 import { faceSource, paintedArrows, TileTable } from './tile-table.js';
 import { seal } from './icons.js';
+import { describeTile, Lantern, readLine } from './lantern.js';
 
 const byId = id => document.getElementById(id);
 const create = (tag, cls, content) => {
@@ -24,7 +25,11 @@ const actionButton = (label, action, cls = 'button') => {
   return button;
 };
 const river = () => (active === 'main' ? main : branch);
-const notices = byId('analysis-panel');
+const lineStack = byId('line-stack');
+const spectrumStack = byId('spectrum-stack');
+const tacticsStack = byId('tactics-stack');
+const bandTones = ['best', 'good', 'average', 'bad', 'blunder'];
+const relativeNames = ['', 'Next best', 'Middle-ranked', 'Lower-ranked'];
 const tiles = byId('table');
 const arrowLayer = byId('arrows');
 
@@ -33,7 +38,12 @@ let main = new River();
 let branch;
 let branchBase = 0;
 let active = 'main';
-let panel = 'lines';
+let mode = 'position';
+let report = { entries: [], total: 0, done: false };
+let reviewAlternative;
+let hover;
+let tacticsAutoOpened;
+let rootFen;
 let view = {};
 let promotion;
 let paintRequest;
@@ -46,10 +56,29 @@ const fourWinds = new FourWinds(snapshot => {
   cancelAnimationFrame(paintRequest);
   paintRequest = requestAnimationFrame(drawAnalysis);
 });
+const lantern = new Lantern({
+  table: byId('mini-table'), arrows: byId('mini-arrows'), caption: byId('preview-caption'), notation: byId('preview-notation'),
+  controls: { prev: document.querySelector('[data-action="preview-prev"]'),
+    next: document.querySelector('[data-action="preview-next"]'), play: document.querySelector('[data-action="preview-play"]'),
+    study: byId('study-line') },
+  onChange: drawAnalysis,
+});
 
 function updatePavilion() {
   document.documentElement.dataset.theme = pavilion.theme;
   document.documentElement.dataset.palette = pavilion.palette;
+  document.documentElement.dataset.coordinates = String(pavilion.coordinates);
+  const style = document.documentElement.style;
+  style.setProperty('--piece-scale', pavilion.pieceSize + '%');
+  style.setProperty('--custom-light', pavilion.lightTile);
+  style.setProperty('--custom-dark', pavilion.darkTile);
+  const coordinateInk = hex => {
+    const rgb = hex.slice(1).match(/../g).map(value => Number.parseInt(value, 16));
+    return rgb[0] * .299 + rgb[1] * .587 + rgb[2] * .114 > 144 ? '#24302a' : '#fff7e6';
+  };
+  style.setProperty('--custom-light-ink', coordinateInk(pavilion.lightTile));
+  style.setProperty('--custom-dark-ink', coordinateInk(pavilion.darkTile));
+  byId('custom-colours').hidden = pavilion.palette !== 'custom';
   document.querySelector('meta[name="theme-color"]').content = pavilion.theme === 'dark' ? '#101916' : '#f7f0df';
   byId('theme').setAttribute('aria-label', pavilion.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
   byId('theme').firstElementChild.innerHTML = seal(pavilion.theme === 'light' ? 'moon' : 'sun');
@@ -70,7 +99,8 @@ function setPavilion(key, value) {
     refresh({ keepSelection: true });
   } else {
     drawBoard();
-    drawAnalysis();
+    if (mode === 'review') drawReview();
+    else drawAnalysis();
   }
 }
 
@@ -84,15 +114,14 @@ function drawBoard() {
   byId('board-note').textContent = status.note;
   byId('move-number').textContent = 'Move ' + hand.fen().split(' ')[5];
   byId('eval-rail').hidden = !pavilion.evaluation;
-  board.show(hand, move, pavilion, status.ended);
+  board.show(hand, move, pavilion, status.ended || mode === 'review');
+  byId('study-banner').hidden = active !== 'branch';
   const floor = active === 'branch' ? branchBase : 0;
   for (const button of document.querySelectorAll('.navigation button')) {
     button.disabled = ['first', 'previous'].includes(button.dataset.action)
       ? current.index <= floor : current.index === current.tiles.length;
   }
-  for (const button of document.querySelectorAll('[data-board]')) {
-    button.setAttribute('aria-current', String(button.dataset.board === active));
-  }
+
 }
 
 function drawHistory() {
@@ -125,179 +154,366 @@ function drawHistory() {
     button.dataset.ply = String(start + index + 1);
     button.setAttribute('aria-label', (move.color === 'w' ? 'White' : 'Black') + ' move ' + full + ', ' + move.san);
     if (start + index + 1 === current.index) button.setAttribute('aria-current', 'step');
+    if (mode === 'review') {
+      const reviewed = report.entries[start + index];
+      if (reviewed) {
+        button.dataset.quality = reviewed.label.toLowerCase();
+        button.title = reviewed.label;
+        const icon = create('i', 'history-quality');
+        icon.setAttribute('aria-hidden', 'true');
+        button.append(icon);
+        button.setAttribute('aria-label', button.getAttribute('aria-label') + ', ' + reviewed.label);
+      }
+    }
     row.append(button);
   }
   const selected = history.querySelector('[aria-current="step"]');
   if (selected) history.scrollTop = Math.max(0, selected.offsetTop - history.offsetTop - history.clientHeight + selected.offsetHeight + 8);
 }
 
-function drawAnalysis() {
-  const hand = river().hand;
-  const side = hand.turn() === 'w' ? 1 : -1;
-  const lines = view.lines ?? [];
-  const strongest = lines[0];
-  const evaluation = byId('evaluation');
-  const end = handStatus(hand);
-  const score = strongest?.score;
-  const label = end.ended ? (hand.isCheckmate() ? 'Mate' : 'Draw') : displayFortune(score, side);
-  evaluation.textContent = label;
+function paintFortune(score, side, label = displayFortune(score, side), value = score ? fortuneValue(score) * side : 0) {
+  byId('evaluation').textContent = label;
   byId('rail-label').textContent = label;
   byId('eval-rail').setAttribute('aria-label', 'White evaluation ' + (label === '—' ? 'unavailable' : label));
-  const value = score ? fortuneValue(score) * side : (hand.isCheckmate() ? -30000 * side : 0);
   byId('rail-fill').style.height = Math.max(4, Math.min(96, 50 + Math.tanh(value / 420) * 46)) + '%';
-  byId('depth').textContent = strongest ? strongest.depth + ' / ' + windBudget(pavilion).depth : '—';
-  byId('engine-state').dataset.state = view.status ?? '';
-  byId('engine-state').lastElementChild.textContent = view.status ?? 'Starting';
-  paintedArrows(arrowLayer, lines.slice(0, pavilion.arrows).map(line => line.pv[0]), pavilion.flipped);
-
-  const oldFocus = notices.contains(document.activeElement) ? document.activeElement.dataset.focusCode : null;
-  notices.replaceChildren();
-  for (const button of document.querySelectorAll('[data-panel]')) {
-    button.setAttribute('aria-pressed', String(panel === button.dataset.panel));
-  }
-  if (panel === 'lines') drawLines(lines, side, end);
-  if (panel === 'spectrum') drawSpectrum();
-  if (panel === 'tactics') drawTactics();
-  if (oldFocus) {
-    Array.from(notices.querySelectorAll('[data-focus-code]'))
-      .find(button => button.dataset.focusCode === oldFocus)?.focus({ preventScroll: true });
-  }
-
-  const review = byId('review');
-  review.hidden = !view.review;
-  if (view.review) {
-    const move = river().tiles[river().index - 1];
-    const badge = create('strong', 'quality', view.review.label);
-    badge.dataset.quality = view.review.label.toLowerCase();
-    review.replaceChildren(badge, create('span', 'mono', move.san), create('small', 'mono', 'Depth ' + view.review.depth));
-  }
 }
 
-function emptyPanel(text) {
-  notices.append(create('p', 'panel-message', text));
+function rankedOption(entry, index) {
+  return { entry, tone: index === 0 ? 'best' : index === 1 ? 'alt' : 'alternate', label: String(index + 1) };
 }
 
-function openLineButton(entry, step, label, cls, onClick) {
-  const button = create('button', cls, label);
+function refreshArrows() {
+  const selection = hover ?? (lantern.explicit ? lantern.option : null);
+  const choices = (view.lines ?? []).slice(0, pavilion.arrows).map(rankedOption);
+  const recommended = choices.map(option => ({ code: option.entry.pv[0], tone: option.tone, label: option.label }));
+  if (selection) {
+    const code = selection.entry.pv[0];
+    const rest = recommended.filter(option => option.code !== code);
+    paintedArrows(arrowLayer, [{ code, tone: selection.tone, label: selection.label, selected: true }, ...rest], pavilion);
+    board.mark(code, selection.tone);
+  } else {
+    paintedArrows(arrowLayer, recommended, pavilion);
+    board.mark(null);
+  }
+  const boardCaption = byId('board-caption');
+  const defaultLine = choices[0]?.entry ?? view.lines?.[0];
+  const described = selection?.entry ?? defaultLine;
+  const code = described?.pv[0];
+  const detailKey = code ? rootFen + '|' + code : '';
+  if (boardCaption.dataset.description !== detailKey) {
+    boardCaption.dataset.description = detailKey;
+    boardCaption.textContent = code ? describeTile(readLine(rootFen, [code])[0]) : '';
+  }
+  boardCaption.hidden = !code || (!pavilion.arrows && !selection);
+}
+
+function paintSection(container, key, callback) {
+  if (container.paintKey === key) return;
+  container.paintKey = key;
+  const focusKey = container.contains(document.activeElement) && document.activeElement.dataset.focusCode;
+  container.replaceChildren();
+  callback(container);
+  if (focusKey) [...container.querySelectorAll('[data-focus-code]')]
+    .find(button => button.dataset.focusCode === focusKey)?.focus({ preventScroll: true });
+}
+
+function chooseButton(option, label, className) {
+  const button = create('button', className, label);
   button.type = 'button';
-  button.dataset.focusCode = entry.pv[0] + '/' + step + '/' + label;
-  button.addEventListener('click', onClick ?? (() => explore(entry.pv, step)));
+  button.dataset.focusCode = option.entry.pv[0] + '/' + option.tone;
+  button.dataset.tone = option.tone;
+  const select = () => {
+    lantern.load(option, { explicit: true, autoplay: pavilion.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches });
+  };
+  const spotlight = () => {
+    hover = option;
+    refreshArrows();
+  };
+  const dismiss = () => {
+    if (hover === option) hover = null;
+    refreshArrows();
+  };
+  button.addEventListener('pointerenter', spotlight);
+  button.addEventListener('pointerleave', dismiss);
+  button.addEventListener('focus', spotlight);
+  button.addEventListener('blur', dismiss);
+  button.addEventListener('click', select);
   return button;
 }
 
-function drawLines(lines, side, end) {
-  if (view.error) {
-    emptyPanel(view.error);
-    notices.append(actionButton('Retry engine', 'retry', 'button retry'));
-    if (!lines.length) return;
+function drawAnalysis() {
+  if (mode === 'review') return;
+  const hand = river().hand;
+  const fen = hand.fen();
+  if (rootFen !== fen) {
+    rootFen = fen;
+    hover = null;
   }
-  if (end.ended) {
-    emptyPanel(end.title + ' · ' + end.note);
-    return;
-  }
-  if (!lines.length) {
-    emptyPanel('Waiting for the first engine line…');
-    return;
-  }
-  const fen = river().hand.fen();
+  const side = hand.turn() === 'w' ? 1 : -1;
+  const lines = view.lines ?? [];
+  const strongest = lines[0];
+  const end = handStatus(hand);
+  const score = strongest?.score;
+  const label = end.ended ? (hand.isCheckmate() ? 'Mate' : 'Draw') : displayFortune(score, side);
+  paintFortune(score, side, label, score ? fortuneValue(score) * side : hand.isCheckmate() ? -30000 * side : 0);
+  byId('depth').textContent = strongest?.depth ?? '—';
+  byId('score-side').textContent = 'Scores for ' + (side === 1 ? 'White' : 'Black');
+  const state = byId('engine-state');
+  state.dataset.state = view.status ?? '';
+  state.hidden = !strongest && !view.error;
+  state.lastElementChild.textContent = view.error ? 'Engine offline' : 'Live';
+  state.title = view.error ?? (view.status === 'Ready' ? 'Search complete' : 'Scores update as the engine goes deeper');
+  lantern.show(fen, strongest ? rankedOption(strongest, 0) : null, pavilion);
+  refreshArrows();
+  paintSection(lineStack, JSON.stringify([fen, lines.slice(0, pavilion.variations), end.ended, view.error, pavilion.pieces]),
+    container => drawLines(container, lines, end, fen));
+  paintSection(spectrumStack, JSON.stringify([fen, view.spectrum, view.ended, pavilion.pieces]),
+    container => drawSpectrum(container, fen));
+  paintSection(tacticsStack, JSON.stringify([fen, view.tactics, view.ended, pavilion.tactics]),
+    container => drawTactics(container, fen));
+}
+
+function drawLines(container, lines, end, fen) {
+  if (view.error) container.append(create('p', 'panel-message', view.error), actionButton('Retry engine', 'retry', 'button retry'));
+  if (end.ended) container.append(create('p', 'panel-message', end.note));
+  if (!lines.length) return;
   for (const [index, entry] of lines.slice(0, pavilion.variations).entries()) {
-    const row = create('div', 'line-row');
-    const rank = create('span', index === 0 ? 'line-rank best-rank mono' : 'line-rank mono', String(index + 1).padStart(2, '0'));
-    const score = create('span', 'line-score mono', displayFortune(entry.score, side));
-    const moves = create('div', 'line-moves mono');
-    const sideLength = active === 'branch' ? 14 : 8;
-    for (const [ply, move] of pearlLine(fen, entry.pv).slice(0, sideLength).entries()) {
-      const prefix = move.color === 'w' ? move.number + '.' : ply === 0 ? move.number + '…' : '';
-      const button = openLineButton(entry, ply + 1, prefix + move.san, 'line-tile');
-      button.title = 'Explore through ' + move.san + ' on the Variation Board';
-      moves.append(button);
-    }
-    const open = openLineButton(entry, 1, '', 'line-open icon-button');
-    open.innerHTML = seal('arrow');
-    open.setAttribute('aria-label', 'Explore line ' + (index + 1));
-    row.append(rank, score, moves, open);
-    notices.append(row);
+    const move = readLine(fen, entry.pv.slice(0, 1))[0];
+    if (!move) continue;
+    const option = rankedOption(entry, index);
+    const button = chooseButton(option, '', 'candidate');
+    button.setAttribute('aria-label', 'Preview line ' + (index + 1) + ', ' + describeTile(move));
+    button.setAttribute('aria-pressed', String(lantern.explicit && lantern.option?.entry.pv[0] === entry.pv[0]));
+    const image = create('img');
+    image.alt = '';
+    image.src = faceSource({ color: move.color, type: move.piece }, pavilion.pieces);
+    const direction = create('span', 'candidate-direction');
+    direction.append(create('strong', 'mono', move.san), create('small', 'mono', move.from + ' → ' + move.to));
+    button.append(create('span', 'arrow-key mono', String(index + 1)), image, direction,
+      create('span', 'line-score mono', displayFortune(entry.score)));
+    container.append(button);
   }
 }
 
-function drawSpectrum() {
-  if (view.ended) return emptyPanel('This position has no moves to compare.');
-  if (!view.spectrum) return emptyPanel(view.error ? view.error : 'Scanning legal moves after the main search…');
-  const { entries, depth, count, working } = view.spectrum;
-  if (!entries) return emptyPanel('The search budget ended before a complete scan. Try Balanced or Deep.');
-  notices.append(create('p', 'panel-caption', count + ' legal moves compared · Depth ' + depth + (working ? ' · Refining' : '')));
-  const fen = river().hand.fen();
-  for (const [index, label] of spectrumNames.entries()) {
-    const line = entries[index];
-    const row = create('div', 'spectrum-row');
-    const band = create('span', 'spectrum-band', label);
-    band.dataset.band = index;
-    row.append(band);
-    if (line) {
-      const move = pearlLine(fen, line.pv)[0];
-      row.append(openLineButton(line, 1, move.san, 'spectrum-move mono'),
-        create('span', 'line-score mono', displayFortune(line.score, river().hand.turn() === 'w' ? 1 : -1)));
-    } else {
-      row.append(create('span', 'no-match', 'No match'));
-    }
-    notices.append(row);
+function drawSpectrum(container, fen) {
+  const scan = view.spectrum;
+  if (view.ended) {
+    container.append(create('p', 'panel-message', 'Position complete.'));
+    return;
   }
+  const coverage = scan?.entries ? scan.count + ' of ' + view.legalCount + ' legal moves · Depth ' + scan.depth : '';
+  if (coverage) container.append(create('p', 'section-note spectrum-coverage', coverage));
+  if (scan?.field?.length) {
+    const scale = create('div', 'spectrum-scale');
+    scale.setAttribute('aria-hidden', 'true');
+    const track = create('div', 'spectrum-track');
+    const legend = create('div', 'spectrum-legend');
+    legend.append(create('span', '', 'Best'), create('span', '', 'Greater loss'));
+    const tones = new Map(scan.entries.flatMap((entry, index) => entry ? [[entry.fieldRank, bandTones[index]]] : []));
+    for (const [index, loss] of scan.field.entries()) {
+      const tick = create('i', 'spectrum-tick');
+      const tone = tones.get(index + 1);
+      tick.style.left = (2 + 96 * (1 - Math.exp(-loss / 175))) + '%';
+      tick.style.setProperty('--offset', String(index % 3 - 1));
+      if (tone) tick.dataset.tone = tone;
+      track.append(tick);
+    }
+    scale.append(track, legend);
+    container.append(scale);
+  }
+  const grid = create('div', 'spectrum-grid');
+  for (const [index, tone] of bandTones.entries()) {
+    const entry = scan?.entries?.[index];
+    const heading = entry?.relative ? relativeNames[index] : spectrumNames[index];
+    if (!entry) {
+      const slot = create('div', 'spectrum-slot');
+      slot.dataset.tone = tone;
+      slot.append(create('span', 'band-title', heading), create('span', 'spectrum-dash', '—'));
+      if (scan?.entries && scan.count === view.legalCount && index === 4) slot.append(create('small', '', 'None found'));
+      grid.append(slot);
+      continue;
+    }
+    const move = readLine(fen, entry.pv.slice(0, 1))[0];
+    if (!move) continue;
+    const button = chooseButton({ entry, tone, label: ['B', 'G', 'M', 'L', '!'][index] }, '', 'spectrum-slot');
+    button.setAttribute('aria-label', heading + ', ' + describeTile(move) + ', score ' + displayFortune(entry.score) + ' for the side to move');
+    button.title = entry.relative ? 'Relative rank ' + entry.fieldRank + ' of ' + scan.count : describeTile(move);
+    const loss = entry.loss ?? 0;
+    const bar = create('span', 'spectrum-meter');
+    const fill = create('i');
+    fill.style.width = Math.max(4, Math.min(100, (1 - Math.exp(-loss / 175)) * 100)) + '%';
+    bar.append(fill);
+    button.append(create('span', 'band-title', heading),
+      create('strong', 'mono', move.san), create('small', 'mono', move.from + ' → ' + move.to), bar,
+      create('span', 'band-score mono', loss > 999 ? 'Mate swing' : (loss ? '−' : '') + (loss / 100).toFixed(2)));
+    grid.append(button);
+  }
+  container.append(grid);
 }
 
-function drawTactics() {
-  if (!pavilion.tactics) return emptyPanel('Tactical alerts are off. Enable them in Settings.');
-  if (view.ended) return emptyPanel('Tactical analysis is complete for this position.');
+function drawTactics(container, fen) {
   const tactics = view.tactics;
-  if (!tactics) return emptyPanel(view.error ? view.error : 'Checking sacrifices and opponent replies after the main search…');
-  if (tactics.opportunity) {
+  const total = Number(Boolean(tactics?.opportunity)) + (tactics?.discoveries.length ?? 0);
+  byId('tactic-indicator').textContent = !pavilion.tactics ? 'Off' : total ? total + (total === 1 ? ' finding' : ' findings') :
+    tactics && !tactics.working ? 'None found' : '';
+  if (!pavilion.tactics) {
+    container.append(create('p', 'panel-message', 'Turn on tactical alerts in Settings.'));
+    return;
+  }
+  if (total && tacticsAutoOpened !== fen) {
+    byId('tactics-card').open = true;
+    tacticsAutoOpened = fen;
+  }
+  if (tactics?.opportunity) {
     const { entry, confirmed } = tactics.opportunity;
-    const move = pearlLine(river().hand.fen(), entry.pv)[0];
+    const move = readLine(fen, entry.pv.slice(0, 1))[0];
     const row = create('div', 'tactic-row');
-    row.append(create('strong', 'tactic-tag', confirmed ? 'Engine-confirmed opportunity' : 'Provisional opportunity'),
-      openLineButton(entry, 1, 'Explore ' + move.san, 'spectrum-move'),
-      create('p', '', 'The principal variation accepts a material sacrifice and keeps the mover’s position viable. Depth ' + entry.depth + '.'));
-    notices.append(row);
+    row.append(create('strong', 'tactic-tag', confirmed ? 'Brilliant opportunity' : 'Possible brilliant move'),
+      chooseButton({ entry, tone: 'brilliant', label: '★' }, move.san + ' · ' + move.from + ' → ' + move.to, 'tactical-button'),
+      create('p', '', 'A material sacrifice that holds up in the current line · Depth ' + entry.depth));
+    container.append(row);
   }
-  for (const { code, entry, special } of tactics.discoveries) {
+  for (const { code, entry, special, provisional } of tactics?.discoveries ?? []) {
     const continuation = [code, ...entry.pv];
-    const [candidate, response] = pearlLine(river().hand.fen(), continuation);
+    const [candidate, reply] = readLine(fen, continuation.slice(0, 2));
+    if (!reply) continue;
     const row = create('div', 'tactic-row');
-    row.append(create('strong', 'tactic-tag', 'Conditional threat'),
-      openLineButton({ pv: continuation }, 2, candidate.san + ' → ' + response.san, 'spectrum-move'),
-      create('p', '', (special ? (special.confirmed ? 'Engine-confirmed sacrifice' : 'Provisional sacrifice') : 'Forced mate in the engine line') +
-        ' after ' + candidate.san + '. Depth ' + entry.depth + '.'));
-    notices.append(row);
+    row.append(create('strong', 'tactic-tag', 'Conditional threat' + (provisional ? ' · Early find' : '')),
+      chooseButton({ entry: { pv: continuation }, tone: 'blunder', label: '!' }, candidate.san + ' → ' + reply.san, 'tactical-button'),
+      create('p', '', (special ? (special.confirmed ? 'Brilliant reply' : 'Possible sacrifice') : 'Opponent can force mate') +
+        ' after ' + candidate.san + ' · Depth ' + entry.depth));
+    container.append(row);
   }
-  if (!tactics.opportunity && !tactics.discoveries.length) {
-    emptyPanel(tactics.working ? 'Checking opponent replies…' : 'No qualifying tactic found within this search.');
+  if (!total && tactics && !tactics.working) {
+    container.append(create('p', 'panel-message', 'No qualifying tactic in the sampled replies.'));
   }
-  if (!tactics.working) notices.append(create('p', 'panel-caption', 'Opponent replies tested after ' + tactics.checked + (tactics.checked === 1 ? ' candidate move.' : ' candidate moves.')));
 }
 
-function refresh({ keepSelection = false } = {}) {
+function drawReview() {
+  if (mode !== 'review') return;
+  const current = river();
+  const pinned = reviewAlternative === current.index + 1 && report.entries[reviewAlternative - 1];
+  const selected = report.entries[current.index - 1];
+  const chart = byId('review-chart');
+  const count = byId('review-count');
+  count.textContent = report.total ? report.entries.length + ' / ' + report.total + ' plies' : '';
+  const intro = byId('review-intro');
+  intro.hidden = Boolean(report.total) && !report.error;
+  intro.textContent = report.error ?? 'Play a few moves or import a PGN to review a game.';
+  byId('review-summary').replaceChildren();
+  byId('review-selection').replaceChildren();
+  chart.replaceChildren();
+  const reviewPath = report.entries.filter(entry => entry.played);
+  if (report.total) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 600 132');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'White evaluation by move. Select a point or use move history.');
+    const x = index => 16 + 568 * (index - 1) / Math.max(1, report.total - 1);
+    const y = entry => 66 - 53 * Math.tanh(fortuneValue(entry.played.score) * (entry.color === 'w' ? 1 : -1) / 480);
+    const ns = (element, props) => {
+      const node = document.createElementNS(svg.namespaceURI, element);
+      for (const [key, value] of Object.entries(props)) node.setAttribute(key, value);
+      return node;
+    };
+    svg.append(ns('line', { x1: 11, x2: 589, y1: 66, y2: 66, class: 'graph-mid' }));
+    if (reviewPath.length) {
+      const points = reviewPath.map(entry => x(entry.index) + ',' + y(entry)).join(' ');
+      const first = reviewPath[0];
+      const last = reviewPath.at(-1);
+      svg.append(ns('polygon', { points: x(first.index) + ',66 ' + points + ' ' + x(last.index) + ',66', class: 'graph-fill' }));
+      svg.append(ns('polyline', { points, class: 'graph-line' }));
+      for (const entry of reviewPath) {
+        if (entry.index !== current.index && !['Blunder', 'Mistake', 'Brilliant', 'Great'].includes(entry.label)) continue;
+        svg.append(ns('circle', { cx: x(entry.index), cy: y(entry), r: entry.index === current.index ? 7 : 4,
+          'data-quality': entry.label.toLowerCase(), class: 'graph-point' }));
+      }
+    }
+    svg.addEventListener('click', event => {
+      const box = svg.getBoundingClientRect();
+      const part = ((event.clientX - box.left) * 600 / box.width - 16) / 568;
+      seek('seek', 1 + Math.round(part * (report.total - 1)));
+    });
+    chart.append(create('p', 'section-note', 'White evaluation by move'), svg);
+  }
+  const counts = new Map();
+  for (const entry of report.entries) counts.set(entry.label, (counts.get(entry.label) ?? 0) + 1);
+  for (const label of ['Brilliant', 'Great', 'Best', 'Excellent', 'Good', 'Inaccuracy', 'Mistake', 'Blunder', 'Unrated']) {
+    if (!counts.has(label)) continue;
+    const countChip = create('span', 'quality', label + ' ' + counts.get(label));
+    countChip.dataset.quality = label.toLowerCase();
+    byId('review-summary').append(countChip);
+  }
+  if (pinned) {
+    const badge = create('strong', 'quality', 'Best alternative');
+    badge.dataset.quality = 'best';
+    byId('review-selection').append(badge, create('span', '', 'Instead of ' + pinned.move),
+      actionButton('Return to played move', 'review-return', 'button'));
+  } else if (selected) {
+    const badge = create('strong', 'quality', selected.label);
+    badge.dataset.quality = selected.label.toLowerCase();
+    byId('review-selection').append(badge, create('span', 'mono', selected.move));
+    if (selected.best && selected.best.pv[0] !== selected.played.pv[0]) {
+      const button = actionButton('Show best move', 'review-best', 'button');
+      button.dataset.reviewIndex = String(selected.index);
+      byId('review-selection').append(button);
+    }
+  }
+  const entry = pinned || selected;
+  const line = pinned ? entry?.best : entry?.played;
+  const score = line?.score;
+  paintFortune(score, entry?.color === 'b' ? -1 : 1);
+  const played = current.tiles[current.index - 1];
+  const code = pinned ? line?.pv[0] : played && selected ? tileCode(played) : null;
+  const tone = pinned ? 'best' : selected?.label === 'Blunder' ? 'blunder' : selected?.label === 'Mistake' ? 'bad' : 'good';
+  paintedArrows(arrowLayer, code ? [{ code, tone, selected: true }] : [], pavilion);
+  board.mark(code, tone);
+  const note = byId('board-caption');
+  note.textContent = pinned && code ? 'Best move · ' + describeTile(readLine(current.hand.fen(), [code])[0])
+    : played ? describeTile(played) : '';
+  note.hidden = !note.textContent;
+  delete note.dataset.description;
+}
+
+function refresh({ keepSelection = false, reuseReview = false } = {}) {
   const current = river();
   if (!keepSelection) board.selected = null;
   drawBoard();
   drawHistory();
+  if (mode === 'review') {
+    if (!reuseReview) fourWinds.review(current, pavilion, snapshot => {
+      report = snapshot;
+      drawReview();
+      drawHistory();
+    });
+    else drawReview();
+    return;
+  }
   fourWinds.start(current, pavilion, handStatus(current.hand).ended);
   drawAnalysis();
 }
 
-function explore(line, step) {
+function explore() {
+  if (!lantern.moves.length) return;
   const original = river();
   if (active === 'main') branchBase = original.index;
-  branch = original.fork(line, step);
+  branch = original.fork(lantern.moves.map(tileCode), Math.max(1, lantern.cursor));
   active = 'branch';
   refresh();
 }
 
-function selectBoard(boardName) {
-  if (active === boardName) return;
-  if (boardName === 'branch' && !branch) {
-    branchBase = main.index;
-    branch = main.fork();
+function setMode(next) {
+  if (mode === next) return;
+  mode = next;
+  active = 'main';
+  reviewAlternative = null;
+  hover = null;
+  lantern.pause();
+  for (const button of document.querySelectorAll('[data-mode]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   }
-  active = boardName;
+  for (const id of ['engine-card', 'spectrum-card', 'tactics-card']) byId(id).hidden = mode === 'review';
+  byId('game-review').hidden = mode !== 'review';
   refresh();
 }
 
@@ -367,7 +583,7 @@ function seek(action, ply) {
   const index = Math.max(active === 'branch' ? branchBase : 0, Math.min(current.tiles.length, points[action]));
   if (index !== current.index) {
     current.seek(index);
-    refresh();
+    refresh({ reuseReview: true });
   }
 }
 
@@ -377,13 +593,32 @@ const dialogs = { settings: 'pavilion-dialog', position: 'scroll-dialog', about:
 document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
-  const { action, board: boardName, panel: panelName, ply, piece } = button.dataset;
-  if (boardName) selectBoard(boardName);
-  if (panelName) {
-    panel = panelName;
-    drawAnalysis();
+  const { action, mode: nextMode, ply, piece, reviewIndex } = button.dataset;
+  if (nextMode) setMode(nextMode);
+  if (navigation.includes(action)) {
+    reviewAlternative = null;
+    seek(action, ply);
   }
-  if (navigation.includes(action)) seek(action, ply);
+  if (action === 'study') explore();
+  if (action === 'main') {
+    active = 'main';
+    refresh();
+  }
+  if (action === 'preview-prev') lantern.seek(lantern.cursor - 1);
+  if (action === 'preview-next') lantern.seek(lantern.cursor + 1);
+  if (action === 'preview-play') {
+    if (lantern.timer) lantern.pause();
+    else lantern.play();
+  }
+  if (action === 'review-return') {
+    const index = reviewAlternative;
+    reviewAlternative = null;
+    seek('seek', index);
+  }
+  if (action === 'review-best') {
+    reviewAlternative = Number(reviewIndex);
+    seek('seek', reviewAlternative - 1);
+  }
   if (dialogs[action]) {
     if (action === 'position') {
       byId('scroll-input').value = '';
@@ -435,6 +670,7 @@ document.addEventListener('keydown', event => {
   const shortcuts = { ArrowLeft: 'previous', ArrowRight: 'next', Home: 'first', End: 'last' };
   if (shortcuts[event.key]) {
     event.preventDefault();
+    reviewAlternative = null;
     seek(shortcuts[event.key]);
   }
 });

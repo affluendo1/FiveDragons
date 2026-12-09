@@ -1,4 +1,8 @@
 const seals = {
+  book: '<path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-2 15h15M8 7h7m-7 4h7"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  play: '<path d="m8 4 12 8-12 8V4Z"/>',
+  pause: '<path d="M9 5v14m6-14v14"/>',
   moon: '<path d="M20.8 14.5A9 9 0 0 1 9.5 3.2a9 9 0 1 0 11.3 11.3Z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   sliders: '<path d="M4 7h5m4 0h7M4 17h9m4 0h3"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',

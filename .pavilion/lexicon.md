@@ -4,6 +4,7 @@
 | --- | --- |
 | Five Dragons | The repository and the five-category Move Spectrum in the Fortune module. |
 | Pavilion | Root application directory and persistent user settings. |
+| Lantern | Inline continuation preview and playback. |
 | Dealer | Connects board state, analysis and interface events. |
 | Hand | A chess position, backed by chess.js. |
 | River | A rooted move sequence with an independently navigable cursor. |

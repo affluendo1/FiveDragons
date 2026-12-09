@@ -49,6 +49,25 @@ test('spectrum classifies actual score losses and permits empty categories', () 
   assert.equal(classifyTile(entries[0], entries[0], line('a2a3', -80)).label, 'Great');
 });
 
+test('clustered scores give distinct ranked examples without inventing a blunder', () => {
+  const readings = [140, 133, 129, 128, 124, 123, 117, 116, 114, 110]
+    .map((value, index) => line('move-' + index, value));
+  const choices = fiveDragons(readings);
+  assert.equal(choices[2].relative, true);
+  assert.equal(choices[3].relative, true);
+  assert.ok(choices[2].fieldRank < choices[3].fieldRank);
+  assert.equal(new Set(choices.filter(Boolean).map(entry => entry.pv[0])).size, 4);
+  assert.equal(choices[4], null);
+});
+
+test('mate allowed is a blunder and large losses in winning positions can be modest in context', () => {
+  const alternative = line('f2f4', 900);
+  const stillWinning = line('e2e4', 620);
+  assert.equal(classifyTile(alternative, stillWinning).label, 'Good');
+  assert.equal(classifyTile(line('d2d4', 35),
+    { ...line('g2g4', 0), score: { type: 'mate', value: -1 } }).label, 'Blunder');
+});
+
 test('sacrifice screen requires an accepted, sustained sacrifice within a strong line', () => {
   const fen = '3r2k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1';
   const candidate = { ...line('d1d8', 120), pv: ['d1d8', 'd8d1', 'g1f1', 'h7h6'] };
@@ -94,8 +113,11 @@ test('an interrupted UCI search flushes before reuse and drops its later output'
   assert.equal(worker.commands.at(-1), 'stop');
 });
 
-test('saved settings use bounded values and Fast is the default', () => {
-  assert.equal(normalizePavilion({ mode: 'invalid' }).mode, 'fast');
+test('saved settings use bounded values and Auto is the default', () => {
+  assert.equal(normalizePavilion({ mode: 'invalid' }).mode, 'auto');
   assert.equal(windBudget(normalizePavilion({ mode: 'custom', depth: 300, seconds: 0 })).depth, 32);
   assert.equal(windBudget(normalizePavilion({ mode: 'custom', time: 2000, seconds: 0 })).time, 1000);
+  assert.equal(normalizePavilion({ darkTile: '#8D5A96', pieceSize: 145 }).darkTile, '#8d5a96');
+  assert.equal(normalizePavilion({ darkTile: 'invalid', pieceSize: 145 }).pieceSize, 100);
+  assert.ok(windBudget(normalizePavilion()).previewTime < 500);
 });

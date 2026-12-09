@@ -23,19 +23,46 @@ export function displayFortune(score, multiplier = 1) {
   return (value >= 0 ? '+' : '−') + (Math.abs(value) / 100).toFixed(2);
 }
 
+export function readField(lines) {
+  const sorted = [...lines].sort((a, b) => fortuneValue(b.score) - fortuneValue(a.score));
+  const top = sorted[0];
+  return sorted.map((entry, index) => ({
+    ...entry, loss: fortuneLoss(top.score, entry.score), fieldRank: index + 1,
+  }));
+}
+
 export function fiveDragons(lines) {
-  const [best, ...rest] = lines;
+  const field = readField(lines);
+  const [best, ...ranked] = field;
   const dragons = [best ?? null, null, null, null, null];
   if (!best) return dragons;
   const targets = [0, 25, 75, 155, 340];
-  for (const entry of rest) {
-    const loss = fortuneLoss(best.score, entry.score);
-    const rank = loss <= 45 ? 1 : loss <= 105 ? 2 : loss <= 220 ? 3 : 4;
-    const previous = dragons[rank];
-    if (!previous || Math.abs(loss - targets[rank]) < Math.abs(previous.loss - targets[rank])) {
-      dragons[rank] = { ...entry, loss };
+  for (const entry of ranked) {
+    const loss = entry.loss;
+    const band = loss <= 45 ? 1 : loss <= 105 ? 2 : loss <= 220 ? 3 : 4;
+    const previous = dragons[band];
+    if (!previous || Math.abs(loss - targets[band]) < Math.abs(previous.loss - targets[band])) {
+      dragons[band] = entry;
     }
   }
+
+  // Pick ranks across the actual field when absolute loss thresholds leave a gap.
+  // Relative samples get separate labels in the interface.
+  const used = new Set(dragons.filter(Boolean).map(entry => entry.fieldRank));
+  const choose = (band, target, low, high) => {
+    if (dragons[band]) return;
+    const eligible = ranked.filter(entry => entry.fieldRank > low && entry.fieldRank < high && !used.has(entry.fieldRank));
+    const entry = eligible.reduce((closest, candidate) =>
+      !closest || Math.abs(candidate.fieldRank - target) < Math.abs(closest.fieldRank - target)
+        ? candidate : closest, null);
+    if (!entry) return;
+    used.add(entry.fieldRank);
+    dragons[band] = { ...entry, relative: true };
+  };
+  const count = field.length;
+  choose(1, 2, 1, dragons[2]?.fieldRank ?? dragons[3]?.fieldRank ?? dragons[4]?.fieldRank ?? count + 1);
+  choose(2, (count + 1) / 2, dragons[1]?.fieldRank ?? 1, dragons[3]?.fieldRank ?? dragons[4]?.fieldRank ?? count + 1);
+  choose(3, count * .8, dragons[2]?.fieldRank ?? dragons[1]?.fieldRank ?? 1, dragons[4]?.fieldRank ?? count + 1);
   return dragons;
 }
 
@@ -48,9 +75,14 @@ export function classifyTile(best, played, second, brilliant = false) {
       fortuneValue(best.score) > -100 && fortuneValue(best.score) < 650;
     return { label: great ? 'Great' : 'Best', loss };
   }
-  const label = loss <= 28 ? 'Excellent' : loss <= 65 ? 'Good' : loss <= 110 ? 'Inaccuracy' :
-    loss <= 215 ? 'Mistake' : 'Blunder';
-  return { label, loss };
+  const expectation = score => .5 + .5 * Math.tanh(fortuneValue(score) / 530);
+  const pointLoss = Math.max(0, expectation(best.score) - expectation(played.score));
+  const allowsMate = played.score.type === 'mate' && played.score.value < 0 &&
+    (best.score.type !== 'mate' || best.score.value > 0);
+  const label = allowsMate && (pointLoss >= .13 || played.score.value >= -2) ? 'Blunder'
+    : pointLoss < .027 ? 'Excellent' : pointLoss < .066 ? 'Good' :
+      pointLoss < .108 ? 'Inaccuracy' : pointLoss < .205 ? 'Mistake' : 'Blunder';
+  return { label, loss, pointLoss };
 }
 
 export function heavenlyHand(fen, lines) {

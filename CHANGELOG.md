@@ -1,5 +1,20 @@
 # Release notes
 
+## Alpha A.1 · 0.1.1-alpha.a
+
+### Position analysis
+- Best lines, an animated preview board and the colour-coded Move Spectrum share one workspace. Candidate scores follow the side to move, and the evaluation bar follows White.
+- Auto shows the first search data as it arrives and refines lines and the spectrum in the background. Early tactical findings appear when the engine discovers them.
+- Spectrum samples median and lower-ranked candidates when fixed loss ranges have gaps. A blunder needs a substantial loss.
+
+### Game review
+- Review a played or imported game in order, with an evaluation graph, move classifications and the option to reveal the best alternative from the preceding position.
+- The separate Variation Board tab has become the inline preview. Study on board gives a continuation its own temporary line.
+
+### Appearance
+- Added Royal, Coral and custom square colours, two new piece sets, piece sizing, arrow styles and labels, and animation controls.
+- Release Notes is now in the header.
+
 ## Alpha A · 0.1.0-alpha.a
 
 ### Chessboard

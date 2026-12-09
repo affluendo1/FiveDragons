@@ -1,6 +1,6 @@
 # Endline
 
-Endline is a free chess analysis workbench for practice, position exploration and post-game review. Alpha A is version **0.1.0-alpha.a**.
+Endline is a free chess analysis workbench for practice, position exploration and post-game review. Alpha A.1 is version **0.1.1-alpha.a**.
 
 [Open Endline](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md)
 
@@ -20,15 +20,15 @@ Use `npm run preview` to serve the production build. Production is a static GitH
 ## Use the workbench
 
 - Play either colour by clicking or dragging. For keyboard play, tab onto the chessboard, move focus with the arrow keys, then select a square with Enter or Space.
-- Choose a search mode and arrow count under Engine analysis. Select any ply in a principal variation to preview it on the Variation Board. You can extend that line without changing the Main Board.
+- Choose a search mode and arrow count under Engine analysis. Select a candidate and watch its continuation on the inline preview. **Study on board** opens a temporary line you can extend, and **Back to game** restores the original game.
 - Import a position or a game's main line through **FEN / PGN**. Copy FEN exports the current position. Copy PGN exports the complete line on the active board.
-- **Move Spectrum** compares the legal roots at a common depth. **Tactics** shows opportunities and conditional replies found with the current budget. Move history shows the classification of the position's last move once evaluated.
+- **Move Spectrum** compares the legal roots at a common depth. **Tactics** shows opportunities and conditional replies found with the current budget. **Game review** annotates the recorded moves progressively and shows their evaluation graph. Click the graph or history to jump to a move. Ordinary classifications appear in Game review.
 - **Release notes** opens the changelog inside the application. Settings persist on the device. Board positions and games remain in the current session, so export a PGN to keep them.
 
-## Alpha A limits
+## Alpha A.1 limits
 
 - Stockfish 18 Lite is single-threaded and downloads roughly 7 MiB on a cold load. Search depths vary with the position, analysis mode and device.
-- The Move Spectrum is a separate, shallower search. It can rank a different move first and leave entire categories empty. If no complete scan reaches depth four, it shows that the budget ran out.
+- The Move Spectrum is a separate, shallower search. It can rank a different move first. Relative samples fill missing middle ranges when distinct ranks are available, and the blunder band requires a qualifying loss. If no complete scan reaches depth four, it shows that the budget ran out.
 - Brilliant and Great are Endline heuristics. Engine-confirmed refers to passing depth and score checks, and even that assessment can change with deeper analysis. Opponent threats are conditional on one of up to three screened moves. PGN import keeps the main line and headers. Comments, NAGs and nested variations are omitted.
 - Analysis supports orthodox chess. Threefold repetition and the 50-move rule are shown when a draw claim is available. Automatic draws, checkmate and stalemate end play on the active line.
 
@@ -36,4 +36,4 @@ Use `npm run preview` to serve the production build. Production is a static GitH
 
 The unmodified [Stockfish.js 18.0.0 browser release](https://github.com/nmrugg/stockfish.js/releases/tag/v18.0.0) runs in a separate Web Worker. The site serves the GPLv3 license and author notices alongside the engine. The [corresponding source and build scripts](https://github.com/nmrugg/stockfish.js/tree/v18.0.0) are available at the matching upstream tag.
 
-[chess.js](https://github.com/jhlywa/chess.js) uses BSD-2-Clause. Alexis Luengas's [Chessnut](https://github.com/LexLuengas/chessnut-pieces) artwork uses Apache-2.0. The illustrated pieces are [RhosGFX's](https://rhosgfx.itch.io/) CC0 artwork. Both piece sets came from the [Lichess asset collection](https://github.com/lichess-org/lila/blob/768292f8177523dc4b44698d77b3ad0e62722a3a/COPYING.md). Inter and Cormorant Garamond use the SIL Open Font License 1.1. Notices ship with the site.
+[chess.js](https://github.com/jhlywa/chess.js) uses BSD-2-Clause. Alexis Luengas's [Chessnut](https://github.com/LexLuengas/chessnut-pieces) artwork uses Apache-2.0. The illustrated pieces are [RhosGFX's](https://rhosgfx.itch.io/) CC0 artwork. Fantasy and Spatial are by [Maurizio Monge](https://github.com/maurimo/chess-art) under the MIT license. The pieces are distributed using the [Lichess asset collection](https://github.com/lichess-org/lila/blob/768292f8177523dc4b44698d77b3ad0e62722a3a/COPYING.md). Inter and Cormorant Garamond use the SIL Open Font License 1.1. Notices ship with the site.

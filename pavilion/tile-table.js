@@ -1,5 +1,5 @@
 const files = 'abcdefgh';
-const tileNames = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+export const tileNames = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 const svg = 'http://www.w3.org/2000/svg';
 
 export function faceSource(piece, style) {
@@ -13,39 +13,98 @@ function tilePoint(square, flipped) {
     [file * 100 + 50, (8 - rank) * 100 + 50];
 }
 
-export function paintedArrows(layer, codes, flipped) {
+function arrowNode(name, attributes) {
+  const element = document.createElementNS(svg, name);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  return element;
+}
+
+export function paintedArrows(layer, arrows, pavilion, labels = pavilion.arrowLabels) {
+  const signature = JSON.stringify([arrows, pavilion.flipped, pavilion.arrowStyle, labels]);
+  if (layer.dataset.signature === signature) return;
+  layer.dataset.signature = signature;
+  layer.dataset.style = pavilion.arrowStyle;
   const seen = new Set();
-  const directions = new Map();
-  const elements = [];
-  for (const [rank, code] of codes.entries()) {
+  const lanes = new Map();
+  const marks = [];
+  const badges = [];
+  for (const { code, tone = 'best', label, selected } of arrows) {
     const pathKey = code.slice(0, 4);
     if (seen.has(pathKey)) continue;
     seen.add(pathKey);
-    const [x1, y1] = tilePoint(code.slice(0, 2), flipped);
-    const [x2, y2] = tilePoint(code.slice(2, 4), flipped);
+    const [x1, y1] = tilePoint(code.slice(0, 2), pavilion.flipped);
+    const [x2, y2] = tilePoint(code.slice(2, 4), pavilion.flipped);
     const length = Math.hypot(x2 - x1, y2 - y1);
     if (!length) continue;
     const dx = (x2 - x1) / length;
     const dy = (y2 - y1) / length;
     const direction = [code.slice(0, 2), dx.toFixed(3), dy.toFixed(3)].join('/');
-    const lane = directions.get(direction) ?? 0;
-    directions.set(direction, lane + 1);
-    const offset = lane === 0 ? 0 : Math.ceil(lane / 2) * 26 * (lane % 2 ? 1 : -1);
-    const start = 20;
-    const tip = length - 15;
-    const shoulder = tip - 28;
-    const stem = rank === 0 ? 10 : 7.5;
-    const wing = rank === 0 ? 22 : 17;
-    const points = [[start, -stem], [shoulder, -stem], [shoulder, -wing], [tip, 0],
-      [shoulder, wing], [shoulder, stem], [start, stem]];
-    const mark = document.createElementNS(svg, 'polygon');
-    mark.setAttribute('points', points.map(([along, across]) => [
-      x1 + dx * along - dy * (across + offset), y1 + dy * along + dx * (across + offset),
-    ].join(',')).join(' '));
-    mark.setAttribute('class', rank === 0 ? 'best-arrow' : 'alt-arrow');
-    elements.unshift(mark);
+    const lane = lanes.get(direction) ?? 0;
+    lanes.set(direction, lane + 1);
+    const offset = lane ? Math.min(40, Math.ceil(lane / 2) * 23) * (lane % 2 ? 1 : -1) : 0;
+    const point = (along, across) => [x1 + dx * along - dy * across, y1 + dy * along + dx * across];
+    const start = point(24, 0);
+    const tip = point(length - 15, offset * .42);
+    const neck = point(length - 37, offset * .60);
+    const mid = point(length * .56, offset * 1.65);
+    const width = selected || tone === 'best' ? 16 : 12;
+    const group = arrowNode('g', { class: 'recommendation' + (selected ? ' is-selected' : ''), 'data-tone': tone });
+    const body = 'M' + start.join(' ') + ' Q' + mid.join(' ') + ' ' + neck.join(' ');
+    group.append(
+      arrowNode('path', { d: body, class: 'arrow-edge', 'stroke-width': width + 4 }),
+      arrowNode('path', { d: body, class: 'arrow-body', 'stroke-width': width }),
+      arrowNode('polygon', {
+        points: [tip, point(length - 40, offset * .62 - width), point(length - 40, offset * .62 + width)]
+          .map(pair => pair.join(',')).join(' '), class: 'arrow-head',
+      })
+    );
+    marks.unshift(group);
+
+    if (labels && label) {
+      const cx = Math.max(18, Math.min(782, x2 + 28));
+      const cy = Math.max(18, Math.min(782, y2 + 27));
+      const badge = arrowNode('g', { class: 'arrow-badge', 'data-tone': tone });
+      const text = arrowNode('text', { x: cx, y: cy + 1, 'dominant-baseline': 'middle', 'text-anchor': 'middle' });
+      text.textContent = label;
+      badge.append(arrowNode('circle', { cx, cy, r: 15 }), text);
+      badges.push(badge);
+    }
   }
-  layer.replaceChildren(...elements);
+  layer.replaceChildren(...marks, ...badges);
+}
+
+const sameFace = (a, b) => a.color === b.color && a.type === b.type;
+const facesOn = hand => new Map(hand?.board().flat().filter(Boolean).map(face => [face.square, face]));
+
+function flyingTiles(previous, current, move) {
+  const removed = [...previous].filter(([square, face]) => !current.has(square) || !sameFace(face, current.get(square)));
+  const added = [...current].filter(([square, face]) => !previous.has(square) || !sameFace(face, previous.get(square)));
+  const paths = [];
+  if (move) {
+    const from = removed.findIndex(([square]) => square === move.from);
+    const to = added.findIndex(([square]) => square === move.to);
+    if (from !== -1 && to !== -1) {
+      const [[origin]] = removed.splice(from, 1);
+      const [[target]] = added.splice(to, 1);
+      paths.push([origin, target]);
+    }
+  }
+  for (const [target, face] of added) {
+    const [tx, ty] = tilePoint(target, false);
+    let nearest = -1;
+    let distance = Infinity;
+    for (const [index, [origin, before]] of removed.entries()) {
+      if (!sameFace(face, before)) continue;
+      const [ox, oy] = tilePoint(origin, false);
+      const delta = Math.hypot(tx - ox, ty - oy);
+      if (delta < distance) {
+        nearest = index;
+        distance = delta;
+      }
+    }
+    if (nearest !== -1) paths.push([removed.splice(nearest, 1)[0][0], target]);
+  }
+  return paths;
 }
 
 export class TileTable {
@@ -56,6 +115,8 @@ export class TileTable {
     this.selected = null;
     this.tabTile = 'e2';
     this.cells = new Map();
+    this.animations = [];
+    if (!play) return;
     this.table.addEventListener('click', event => {
       if (this.ignoreClick) return;
       const square = event.target.closest('[data-square]')?.dataset.square;
@@ -76,8 +137,8 @@ export class TileTable {
     for (let row = 0; row < 8; row++) {
       for (let column = 0; column < 8; column++) {
         const square = flipped ? files[7 - column] + (row + 1) : files[column] + (8 - row);
-        const button = document.createElement('button');
-        button.type = 'button';
+        const button = document.createElement(this.play ? 'button' : 'div');
+        if (this.play) button.type = 'button';
         button.dataset.square = square;
         button.className = 'square ' + ((row + column) % 2 ? 'square-dark' : 'square-light');
         if (row === 7) button.dataset.file = square[0];
@@ -96,15 +157,62 @@ export class TileTable {
   }
 
   show(hand, latest, pavilion, ended) {
+    const previous = this.snapshot;
+    const fen = hand.fen();
+    const faces = facesOn(hand);
+    const oldMove = this.latest;
+    const previousFlip = this.flipped;
+    const changed = previous?.fen !== fen;
+    const flipped = previousFlip !== pavilion.flipped;
     this.hand = hand;
+    this.snapshot = { fen, faces };
     this.latest = latest;
     this.pavilion = pavilion;
     this.ended = ended;
-    if (this.flipped !== pavilion.flipped) {
+    if (flipped) {
       this.flipped = pavilion.flipped;
       this.build(this.flipped);
     }
     this.paint();
+    if (previous && (changed || flipped)) {
+      for (const animation of this.animations) animation.cancel();
+      this.animations = [];
+      if (!pavilion.motion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const before = previous.fen;
+      const after = fen;
+      const move = latest?.before === before && latest.after === after ? latest :
+        oldMove?.before === after && oldMove.after === before ? { from: oldMove.to, to: oldMove.from } : null;
+      const paths = changed ? flyingTiles(previous.faces, faces, move) :
+        [...faces.keys()].map(square => [square, square]);
+      const cellSize = this.table.clientWidth / 8;
+      for (const [origin, target] of paths) {
+        const [fromX, fromY] = tilePoint(origin, previousFlip);
+        const [toX, toY] = tilePoint(target, this.flipped);
+        const cell = this.cells.get(target);
+        const image = cell.firstElementChild;
+        const dx = (fromX - toX) * cellSize / 100;
+        const dy = (fromY - toY) * cellSize / 100;
+        const animation = image.animate([
+          { transform: 'translate(' + dx + 'px, ' + dy + 'px)' },
+          { transform: 'translate(0, 0)' },
+        ], { duration: flipped ? 290 : 210, easing: 'cubic-bezier(.18,.73,.31,1)' });
+        cell.classList.add('moving-piece');
+        animation.finished.catch(() => {}).finally(() => cell.classList.remove('moving-piece'));
+        this.animations.push(animation);
+      }
+    }
+  }
+
+  mark(code, tone) {
+    const origin = code?.slice(0, 2);
+    const target = code?.slice(2, 4);
+    for (const square of this.markedTiles ?? []) {
+      const cell = this.cells.get(square);
+      if (cell) delete cell.dataset.mark;
+    }
+    this.markedTiles = [origin, target].filter(Boolean);
+    if (this.cells.has(origin)) this.cells.get(origin).dataset.mark = tone;
+    if (this.cells.has(target)) this.cells.get(target).dataset.mark = tone;
   }
 
   paint() {
@@ -115,13 +223,13 @@ export class TileTable {
       const piece = this.hand.get(square);
       const image = button.firstElementChild;
       button.classList.toggle('selected', this.selected === square);
-      button.classList.toggle('last', this.latest?.from === square || this.latest?.to === square);
+      button.classList.toggle('last', this.pavilion.highlights && (this.latest?.from === square || this.latest?.to === square));
       button.classList.toggle('check', check && piece?.type === 'k' && piece.color === this.hand.turn());
       button.classList.toggle('target', options.some(move => move.to === square));
       button.classList.toggle('capture', Boolean(piece));
       button.classList.toggle('grabbable', !this.ended && piece?.color === this.hand.turn());
-      button.tabIndex = square === this.tabTile ? 0 : -1;
-      button.setAttribute('aria-label', piece ? square + ', ' + (piece.color === 'w' ? 'white ' : 'black ') + tileNames[piece.type] : square + ', empty');
+      if (this.play) button.tabIndex = square === this.tabTile ? 0 : -1;
+      if (this.play) button.setAttribute('aria-label', piece ? square + ', ' + (piece.color === 'w' ? 'white ' : 'black ') + tileNames[piece.type] : square + ', empty');
       image.hidden = !piece;
       if (piece) {
         const source = faceSource(piece, this.pavilion.pieces);

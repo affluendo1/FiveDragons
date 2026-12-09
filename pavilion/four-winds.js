@@ -1,6 +1,6 @@
 import { Chess } from 'chess.js';
 import { Jade } from './jade.js';
-import { classifyTile, fiveDragons, fortuneLoss, fortuneValue, heavenlyHand } from './fortune.js';
+import { classifyTile, fiveDragons, fortuneLoss, fortuneValue, heavenlyHand, readField } from './fortune.js';
 import { tileCode } from './hand.js';
 import { windBudget } from './pavilion.js';
 
@@ -12,11 +12,25 @@ function keep(cache, key, value) {
   if (cache.size > 64) cache.delete(cache.keys().next().value);
 }
 
+function immediateTactics(fen, entries, opportunity = heavenlyHand(fen, entries)) {
+  const best = entries[0]?.score;
+  const discoveries = entries
+    .filter(entry => entry.score.type === 'mate' && entry.score.value < 0 && entry.pv.length >= 2 &&
+      (best?.type !== 'mate' || best.value >= 0 || fortuneLoss(best, entry.score) >= 36))
+    .slice(0, 3)
+    .map(entry => ({
+      code: entry.pv[0], entry: { ...entry, score: { type: 'mate', value: -entry.score.value },
+        pv: entry.pv.slice(1) }, provisional: true,
+    }));
+  return { opportunity, discoveries, checked: 0, working: true };
+}
+
 export class FourWinds {
   constructor(publish) {
     this.publish = publish;
     this.cache = new Map();
     this.reviewCache = new Map();
+    this.previewCache = new Map();
   }
 
   start(river, pavilion, ended) {
@@ -25,19 +39,17 @@ export class FourWinds {
     this.controller = controller;
     const hand = river.hand;
     const position = river.position();
-    const previous = river.index ? river.position(river.index - 1) : null;
-    const played = river.tiles[river.index - 1];
     const legal = hand.moves({ verbose: true }).map(tileCode);
     const budget = windBudget(pavilion);
     const count = Math.max(pavilion.arrows, pavilion.variations, pavilion.tactics ? 2 : 1);
     const signature = [pavilion.mode, budget.depth, budget.time, count, pavilion.hash, pavilion.tactics].join('/');
     const key = signature + '|' + position.key;
     const cached = this.cache.get(key);
-    const reviewKey = signature + '|review|' + position.key;
+    const preview = this.previewCache.get(key);
     const view = {
-      status: ended ? 'Complete' : cached ? 'Ready' : this.jade ? 'Searching' : 'Starting Stockfish',
-      lines: cached?.lines ?? [], spectrum: cached?.spectrum ?? null,
-      tactics: cached?.tactics ?? null, review: this.reviewCache.get(reviewKey) ?? null,
+      status: ended ? 'Complete' : cached ? 'Ready' : preview ? 'Refining' : this.jade ? 'Searching' : 'Starting Stockfish',
+      lines: cached?.lines ?? preview?.lines ?? [], spectrum: cached?.spectrum ?? preview?.spectrum ?? null,
+      tactics: cached?.tactics ?? null,
       legalCount: legal.length, ended, error: null,
     };
 
@@ -47,7 +59,7 @@ export class FourWinds {
       this.publish({ ...view });
     };
     update({});
-    if (ended && !previous) return;
+    if (ended || cached) return;
 
     const job = async () => {
       if (!this.jade || this.jade.failed) this.jade = new Jade(jadeUrl);
@@ -56,51 +68,71 @@ export class FourWinds {
         signal: controller.signal, ...options,
       });
 
+      const retainPreview = () => keep(this.previewCache, key, { lines: view.lines, spectrum: view.spectrum });
+      const scanSpectrum = async (depth, time, preliminary = false) => {
+        const show = (entries, working) => {
+          if (entries.length !== legal.length || entries[0]?.depth < 4) return;
+          const existing = view.spectrum;
+          if (existing?.count === legal.length && existing.depth > entries[0].depth) return;
+          update({ spectrum: { entries: fiveDragons(entries), field: readField(entries).map(entry => entry.loss), depth: entries[0].depth,
+            count: entries.length, working: preliminary || working, preliminary } });
+          if (pavilion.tactics && preliminary) {
+            const opportunities = immediateTactics(position.fen, entries, view.tactics?.opportunity);
+            update({ tactics: opportunities });
+          }
+          retainPreview();
+        };
+        const breadth = await search(position, legal.length, depth, time, { progress: entries => show(entries, true) });
+        show(breadth, false);
+        return breadth;
+      };
+
+      let breadth = [];
       if (!cached && !ended) {
-        const lines = await search(position, Math.min(count, legal.length), budget.depth, budget.time, {
-          progress: lines => update({ status: 'Searching', lines }),
-        });
-        if (!lines.length) throw new Error('Stockfish returned no complete search results. Retry the engine.');
-        update({ status: 'Ready', lines });
-      }
+        const lanes = Math.min(count, legal.length);
+        const updateLines = (lines, status) => {
+          const top = view.lines[0];
+          if (!lines.length || (top && lines[0].depth < top.depth) || lines.length < view.lines.length) return;
+          lines = [...lines].sort((a, b) => fortuneValue(b.score) - fortuneValue(a.score));
+          const patch = { status, lines };
+          if (!view.spectrum || view.spectrum.count < legal.length) {
+            patch.spectrum = { entries: fiveDragons(lines), field: readField(lines).map(entry => entry.loss), depth: lines[0].depth,
+              count: lines.length, working: true, preliminary: true };
+          }
+          if (pavilion.tactics) {
+            const quick = immediateTactics(position.fen, lines);
+            if (quick.opportunity || !view.tactics) patch.tactics = quick;
+          }
+          update(patch);
+          retainPreview();
+        };
 
-      if (previous && !view.review) {
-        const parentHand = new Chess(previous.fen);
-        const parentCount = parentHand.moves().length;
-        const reviewDepth = Math.min(16, budget.depth);
-        const parentLines = await search(previous, Math.min(2, parentCount), reviewDepth, budget.tacticTime);
-        const best = parentLines[0];
-        if (best && best.depth >= 5) {
-          const code = tileCode(played);
-          let candidate = parentLines.find(line => line.pv[0] === code);
-          if (!candidate) {
-            [candidate] = await search(previous, 1, best.depth, budget.tacticTime, { roots: [code] });
-          }
-          if (candidate && candidate.depth >= Math.max(5, best.depth - 2)) {
-            const brilliant = pavilion.tactics && heavenlyHand(previous.fen, parentLines)?.confirmed;
-            const review = { ...classifyTile(best, candidate, parentLines[1], brilliant), depth: Math.min(best.depth, candidate.depth) };
-            keep(this.reviewCache, reviewKey, review);
-            update({ review });
-          }
+        if (budget.previewDepth && !preview?.lines?.length) {
+          await search(position, lanes, budget.previewDepth, budget.previewTime, {
+            progress: lines => updateLines(lines, 'Refining'),
+          });
+          await scanSpectrum(budget.quickSpectrumDepth, budget.quickSpectrumTime, true);
         }
+
+        const lines = await search(position, lanes, budget.depth, budget.time, {
+          progress: lines => updateLines(lines, budget.previewDepth ? 'Refining' : 'Searching'),
+        });
+        updateLines(lines, 'Ready');
+        if (!view.lines.length) throw new Error('Stockfish returned no complete search results. Retry the engine.');
+        update({ status: 'Ready' });
+
+        breadth = await scanSpectrum(budget.spectrumDepth, budget.spectrumTime);
+        const previousSpectrum = view.spectrum;
+        update({ spectrum: previousSpectrum?.entries
+          ? { ...previousSpectrum, working: false }
+          : { entries: null, depth: breadth[0]?.depth ?? 0, count: breadth.length, working: false } });
+        retainPreview();
       }
-
-      if (cached || ended) return;
-
-      const breadth = await search(position, legal.length, budget.spectrumDepth, budget.spectrumTime, {
-        progress: entries => {
-          if (entries.length === legal.length && entries[0].depth >= 4) {
-            update({ spectrum: { entries: fiveDragons(entries), depth: entries[0].depth, count: entries.length, working: true } });
-          }
-        },
-      });
-      const spectrum = breadth.length === legal.length && breadth[0]?.depth >= 4
-        ? { entries: fiveDragons(breadth), depth: breadth[0].depth, count: breadth.length, working: false }
-        : { entries: null, depth: breadth[0]?.depth ?? 0, count: breadth.length, working: false };
-      update({ spectrum });
 
       let tactics = null;
       if (pavilion.tactics) {
+        const initialThreats = immediateTactics(position.fen, breadth);
+        const provisional = initialThreats.discoveries.length ? initialThreats.discoveries : view.tactics?.discoveries ?? [];
         const discoveries = [];
         let opportunity = heavenlyHand(position.fen, view.lines);
         if (opportunity && !opportunity.confirmed) {
@@ -114,12 +146,13 @@ export class FourWinds {
           .filter(entry => fortuneLoss(breadth[0].score, entry.score) >= 90)
           .sort((a, b) => fortuneValue(a.score) - fortuneValue(b.score));
         const unique = new Set();
-        const candidates = [shortlist[0], shortlist.at(-1), shortlist[1]].filter(entry => {
+        const urgent = provisional.map(threat => breadth.find(entry => entry.pv[0] === threat.code));
+        const candidates = [...urgent, shortlist[0], shortlist.at(-1), shortlist[1]].filter(entry => {
           if (!entry || unique.has(entry.pv[0])) return false;
           unique.add(entry.pv[0]);
           return true;
-        });
-        update({ tactics: { opportunity, discoveries: [], checked: 0, working: true } });
+        }).slice(0, 3);
+        update({ tactics: { opportunity, discoveries: provisional, checked: 0, working: true } });
         for (const [index, candidate] of candidates.entries()) {
           const code = candidate.pv[0];
           const replyHand = new Chess(position.fen);
@@ -135,13 +168,15 @@ export class FourWinds {
               (special || (strongest.score.type === 'mate' && strongest.score.value > 0))) {
             discoveries.push({ code, entry: strongest, special });
           }
-          tactics = { opportunity, discoveries: [...discoveries], checked: index + 1, working: true };
+          const checked = new Set(candidates.slice(0, index + 1).map(entry => entry.pv[0]));
+          tactics = { opportunity, discoveries: [...discoveries, ...provisional.filter(entry => !checked.has(entry.code))],
+            checked: index + 1, working: true };
           update({ tactics });
         }
         tactics = { opportunity, discoveries, checked: tactics?.checked ?? 0, working: false };
         update({ tactics });
       }
-      keep(this.cache, key, { lines: view.lines, spectrum, tactics });
+      keep(this.cache, key, { lines: view.lines, spectrum: view.spectrum, tactics });
     };
 
     this.queue = (this.queue ?? Promise.resolve()).then(() => {
@@ -150,4 +185,59 @@ export class FourWinds {
       if (!controller.signal.aborted) update({ status: 'Unavailable', error: error.message });
     });
   }
+
+  review(river, pavilion, publish) {
+    this.controller?.abort();
+    const controller = new AbortController();
+    this.controller = controller;
+    const { signal } = controller;
+    const depth = Math.max(12, Math.min(18, windBudget(pavilion).depth));
+    const time = pavilion.mode === 'deep' ? 800 : 420;
+    const reviewed = [];
+    const tiles = [...river.tiles];
+    const prefix = [];
+    const parent = new Chess(river.root);
+    const report = (done = false, error = null) => {
+      if (!signal.aborted) publish({ entries: [...reviewed], total: tiles.length, done, error });
+    };
+    report(!tiles.length);
+    if (!tiles.length) return;
+
+    const job = async () => {
+      if (signal.aborted) return;
+      if (!this.jade || this.jade.failed) this.jade = new Jade(jadeUrl);
+      const search = (position, count, maxDepth, roots) => this.jade.search({
+        position, count, depth: maxDepth, time, signal, hash: pavilion.hash, roots,
+      });
+      for (const [index, move] of tiles.entries()) {
+        if (signal.aborted) return;
+        const code = tileCode(move);
+        const key = [depth, time, river.root, ...prefix, code].join(' ');
+        let result = this.reviewCache.get(key);
+        if (!result) {
+          const position = { root: river.root, tiles: [...prefix] };
+          const options = await search(position, Math.min(2, parent.moves().length), depth);
+          const best = options[0];
+          let played = options.find(entry => entry.pv[0] === code);
+          if (best && !played) [played] = await search(position, 1, best.depth, [code]);
+          if (best && played && Math.min(best.depth, played.depth) >= 5) {
+            const opportunity = heavenlyHand(parent.fen(), options);
+            const classification = classifyTile(best, played, options[1], opportunity?.confirmed);
+            result = { ...classification, index: index + 1, move: move.san, color: move.color,
+              best, played, depth: Math.min(best.depth, played.depth) };
+            if (result.depth >= 6) keep(this.reviewCache, key, result);
+          }
+        }
+        reviewed.push(result ?? { index: index + 1, color: move.color, move: move.san, label: 'Unrated' });
+        parent.move(code);
+        prefix.push(code);
+        report();
+      }
+      report(true);
+    };
+    this.queue = (this.queue ?? Promise.resolve()).then(job).catch(error => {
+      if (!signal.aborted) report(true, error.message);
+    });
+  }
+
 }
