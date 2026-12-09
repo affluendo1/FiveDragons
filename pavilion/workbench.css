@@ -77,13 +77,15 @@ footer .text-button { padding: 3px 0; }
 #tactics-dialog .panel-message { padding: 1px 0; }
 
 .recommendation {
-  opacity: .82; fill: var(--signal, var(--tone-best)); stroke: #172820a8; stroke-width: 2.1;
-  stroke-linejoin: round; paint-order: stroke fill;
+  opacity: .82; stroke: var(--signal, var(--tone-best)); stroke-opacity: .66; stroke-width: 1.6;
+  stroke-linejoin: round;
 }
-.recommendation.is-selected { opacity: 1; stroke-width: 3.2; }
-.arrows[data-style='outline'] .recommendation { fill: #172820c7; stroke: var(--signal, var(--tone-best)); }
-.arrows[data-style='bold'] .recommendation { stroke-width: 3.2; }
-.arrow-badge circle { stroke-width: 1.8; }
+.recommendation.is-selected { opacity: 1; stroke-width: 2.4; stroke-opacity: .88; }
+.arrow-glint { stop-color: #fcfff6; }
+.arrow-tint { stop-color: var(--signal, var(--tone-best)); }
+.arrows[data-style='outline'] .recommendation { fill: #17282040; stroke-width: 2.1; }
+.arrows[data-style='bold'] .recommendation { opacity: 1; stroke-width: 2.8; }
+.arrow-badge circle { stroke-width: 1.4; fill-opacity: .88; }
 .arrow-badge text { font-size: 14px; }
 
 [data-workbench='overview'] .workspace { grid-template-columns: 1fr; }
@@ -167,7 +169,14 @@ footer .text-button { padding: 3px 0; }
   .details { gap: 5px; }
   .board-area { padding: 0 6px 4px; }
   .board-meta { min-height: 25px; }
-  .board-body { width: min(100%, max(132px, calc(100dvh - 426px))); margin-inline: auto; }
+  .board-body {
+    --board-reserve: 455px;
+    width: 100%;
+    max-width: max(245px, calc(100vh - var(--board-reserve)));
+    max-width: max(245px, calc(100dvh - var(--board-reserve)));
+    margin-inline: auto;
+  }
+  [data-workbench='review'] .board-body { --board-reserve: 373px; }
   .board-caption { min-height: 15px; font-size: 10px; padding-top: 2px; }
   .board-controls { padding-top: 2px; }
   .board-controls .icon-button { min-height: 28px; height: 28px; }
@@ -206,10 +215,8 @@ footer .text-button { padding: 3px 0; }
   .utility-button { min-height: 29px; font-size: 11px; }
   footer { margin-top: 4px; font-size: 9px; }
   footer .text-button { font-size: 9px; }
-  [data-workbench='review'] .board-body { width: min(100%, max(145px, calc(100dvh - 373px))); }
 }
 @media (max-width: 735px) and (max-height: 700px) {
-  .board-body { width: min(100%, max(100px, calc(100dvh - 444px))); }
   .line-study { grid-template-columns: minmax(0, 1fr) 60px; }
   .line-study .preview-column h3 { font-size: 14px; }
   .preview-controls .icon-button { width: 18px; flex-basis: 18px; }
@@ -236,11 +243,9 @@ footer .text-button { padding: 3px 0; }
 @media (max-width: 735px) {
   .shell > footer { display: none; }
   .line-study { grid-template-columns: minmax(0, 1fr) 65px; }
-  .board-body { width: min(100%, max(124px, calc(100dvh - 451px))); }
 }
 @media (max-width: 735px) and (max-height: 700px) {
   .line-study { grid-template-columns: minmax(0, 1fr) 56px; }
-  .board-body { width: min(100%, max(104px, calc(100dvh - 448px))); }
   .spectrum-scale { margin-bottom: 0; }
   .candidate { min-height: 23px; }
 }
@@ -268,7 +273,7 @@ footer .text-button { padding: 3px 0; }
   .workspace-header .mode-switch { grid-column: 1; }
   .workspace { grid-template-columns: minmax(0, min(48%, max(160px, calc(100dvh - 124px)))) minmax(0, 1fr); gap: 7px; }
   .board-area { padding-inline: 5px; padding-bottom: 3px; }
-  .board-body { width: 100%; }
+  .board-body { max-width: none; }
   .board-meta { min-height: 22px; }
   .board-caption { min-height: 13px; font-size: 9px; padding-top: 0; }
   .board-controls { padding-top: 2px; }
@@ -301,11 +306,9 @@ footer .text-button { padding: 3px 0; }
 }
 @media (max-width: 735px) {
   .line-study { grid-template-columns: minmax(0, 1fr) 59px; }
-  .board-body { width: min(100%, max(106px, calc(100dvh - 454px))); }
   .candidate { min-height: 23px; }
 }
 @media (max-width: 735px) and (max-height: 700px) {
-  .board-body { width: min(100%, max(100px, calc(100dvh - 474px))); }
   .line-study { grid-template-columns: minmax(0, 1fr) 52px; }
   .spectrum-card .section-heading { min-height: 23px; }
   .line-study .section-note { margin-bottom: 0; }
@@ -314,7 +317,6 @@ footer .text-button { padding: 3px 0; }
   .engine-header .engine-icon { display: none; }
   .engine-top { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
   .engine-header h2 { font-size: 17px; }
-  .board-body { width: min(100%, max(96px, calc(100dvh - 477px))); }
   .shell, .top-inner { width: calc(100% - 20px); }
   .spectrum-card .section-heading { padding-inline: 5px; }
   .spectrum-slot .band-title { font-size: 7.5px; }
@@ -337,11 +339,9 @@ footer .text-button { padding: 3px 0; }
 @media (max-width: 735px) and (max-height: 700px) {
   .candidate { min-height: 21px; }
   .line-study h3 { font-size: 15px; }
-  .board-body { width: min(100%, max(94px, calc(100dvh - 482px))); }
   .candidate .line-score { font-size: 11px; }
 }
 @media (max-width: 345px) and (max-height: 700px) {
-  .board-body { width: min(100%, max(88px, calc(100dvh - 484px))); }
   .engine-controls label { font-size: 8px; }
   .engine-controls select { font-size: 10px; }
   .utility-button { padding-inline: 6px; }

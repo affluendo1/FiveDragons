@@ -73,8 +73,20 @@ export function paintedArrows(layer, arrows, pavilion, labels = pavilion.arrowLa
   const marks = [];
   const badges = [];
   const foreground = [];
-  for (const { code, d, badge, tone = 'best', label, selected } of [...routes].reverse()) {
-    const mark = arrowNode('path', { d, class: 'recommendation' + (selected ? ' is-selected' : ''), 'data-tone': tone, 'data-move': code });
+  const glass = arrowNode('defs', {});
+  for (const [index, { code, d, badge, tone = 'best', label, selected }] of [...routes].reverse().entries()) {
+    const pigment = layer.id + '-glass-' + index;
+    const gradient = arrowNode('linearGradient', {
+      id: pigment, x1: '0%', y1: '0%', x2: '85%', y2: '62%', 'data-tone': tone,
+    });
+    for (const [offset, opacity, tint] of [[0, .66, 'glint'], [.22, .69, 'tint'], [.65, .28, 'tint'], [1, .65, 'tint']]) {
+      gradient.append(arrowNode('stop', { offset, 'stop-opacity': opacity, class: 'arrow-' + tint }));
+    }
+    glass.append(gradient);
+    const mark = arrowNode('path', {
+      d, fill: 'url(#' + pigment + ')', class: 'recommendation' + (selected ? ' is-selected' : ''),
+      'data-tone': tone, 'data-move': code,
+    });
     if (selected) foreground.push(mark);
     else marks.push(mark);
     if (labels && label) {
@@ -85,7 +97,7 @@ export function paintedArrows(layer, arrows, pavilion, labels = pavilion.arrowLa
       badges.push(tag);
     }
   }
-  layer.replaceChildren(...marks, ...foreground, ...badges);
+  layer.replaceChildren(glass, ...marks, ...foreground, ...badges);
 }
 
 const sameFace = (a, b) => a.color === b.color && a.type === b.type;

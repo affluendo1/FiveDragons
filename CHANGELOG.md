@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.0.1 · 1.0.1
+
+### Board
+- Stabilised board sizing in mobile webviews and protected the playable board size on shorter screens.
+- Added translucent glass-style recommendation arrows with colour-coded highlights.
+
 ## 1.0 · 1.0.0
 
 ### Workbench
