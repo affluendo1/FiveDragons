@@ -535,3 +535,11 @@ button.spectrum-slot:hover { background: color-mix(in srgb, var(--signal) 21%, v
 }
 .spectrum-tick[data-tone] { width: 8px; height: 8px; top: calc(3px + var(--offset) * 2px); z-index: 1; background: var(--signal); opacity: 1; box-shadow: 0 0 0 1px var(--surface); }
 .spectrum-legend { display: flex; justify-content: space-between; font-size: 9px; color: var(--muted); }
+@media (max-width: 375px) {
+  .top-inner .brand { font-size: 24px; }
+  .top-inner .brand img { width: 28px; height: 28px; }
+  .header-actions .icon-button { width: 33px; flex-basis: 33px; }
+  .settings-button { width: 34px; min-height: 34px; }
+  .settings-label { display: none; }
+  .top-inner, .header-actions { gap: 4px; }
+}
