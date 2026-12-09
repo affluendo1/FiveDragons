@@ -1,0 +1,101 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { River, pearlLine, handStatus } from '../pavilion/hand.js';
+import { classifyTile, displayFortune, fiveDragons, heavenlyHand } from '../pavilion/fortune.js';
+import { Jade, readJade } from '../pavilion/jade.js';
+import { normalizePavilion, windBudget } from '../pavilion/pavilion.js';
+
+const line = (move, value, depth = 14) => ({ pv: [move], score: { type: 'cp', value }, depth });
+
+test('forking a game keeps the original future and supports keyboard-style navigation', () => {
+  const river = River.fromPGN('[Event "Sample"]\n\n1. e4 e5 2. Nf3 Nc6 *');
+  river.seek(2);
+  const branch = river.fork(['f1c4', 'g8f6'], 1);
+  assert.equal(branch.tiles[2].san, 'Bc4');
+  assert.equal(river.tiles[2].san, 'Nf3');
+  assert.equal(branch.index, 3);
+  assert.equal(river.index, 2);
+  branch.play('f8c5');
+  assert.equal(branch.tiles[3].san, 'Bc5');
+  assert.equal(river.tiles[3].san, 'Nc6');
+  assert.match(river.pgn(), /2\. Nf3 Nc6/);
+});
+
+test('history preserves repetition and standard special moves', () => {
+  const river = new River();
+  for (const move of ['g1f3', 'g8f6', 'f3g1', 'f6g8', 'g1f3', 'g8f6', 'f3g1', 'f6g8']) river.play(move);
+  assert.equal(river.hand.isThreefoldRepetition(), true);
+  assert.match(handStatus(river.hand).note, /draw claim available/);
+  assert.equal(river.position().tiles.length, 8);
+  assert.equal(River.fromPGN('1. e4 h5 2. e5 d5 3. exd6 *').tiles.at(-1).isEnPassant(), true);
+  assert.equal(River.fromFEN('4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1').play('e1g1').san, 'O-O');
+  assert.equal(River.fromFEN('7k/P7/8/8/8/8/8/7K w - - 0 1').play('a7a8n').promotion, 'n');
+  assert.throws(() => River.fromFEN('4k3/8/8/8/8/8/8/4K3 w K - 0 1'), /Castling rights/);
+});
+
+test('terminal, notation and evaluation formatting', () => {
+  const river = River.fromPGN('1. f3 e5 2. g4 Qh4# 0-1');
+  assert.deepEqual(handStatus(river.hand), { title: 'Checkmate', note: 'Black wins', ended: true });
+  const variation = pearlLine(new River().hand.fen(), ['e2e4', 'e7e5', 'bad']);
+  assert.deepEqual(variation.map(tile => tile.san), ['e4', 'e5']);
+  assert.equal(displayFortune({ type: 'mate', value: 2 }, -1), '−M2');
+});
+
+test('spectrum classifies actual score losses and permits empty categories', () => {
+  const entries = [line('e2e4', 100), line('d2d4', 87), line('c2c4', 76), line('g1f3', 29), line('a2a4', -29)];
+  assert.deepEqual(fiveDragons(entries).map(entry => entry?.pv[0]), ['e2e4', 'c2c4', 'g1f3', 'a2a4', undefined]);
+  assert.equal(classifyTile(entries[0], line('a2a3', -251)).label, 'Blunder');
+  assert.equal(classifyTile(entries[0], entries[1]).label, 'Excellent');
+  assert.equal(classifyTile(entries[0], entries[0], line('a2a3', -80)).label, 'Great');
+});
+
+test('sacrifice screen requires an accepted, sustained sacrifice within a strong line', () => {
+  const fen = '3r2k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1';
+  const candidate = { ...line('d1d8', 120), pv: ['d1d8', 'd8d1', 'g1f1', 'h7h6'] };
+  assert.equal(heavenlyHand(fen, [candidate, line('d1d2', -20)]), null);
+  const working = { ...line('d1d3', 160), pv: ['d1d3', 'd8d3', 'h2h3', 'h7h6'] };
+  assert.equal(heavenlyHand(fen, [working, line('d1d2', -20)]).confirmed, true);
+  assert.equal(heavenlyHand(fen, [{ ...working, depth: 9 }, line('d1d2', -20)]).confirmed, false);
+});
+
+test('UCI parsing keeps exact scores and promotion moves', () => {
+  assert.deepEqual(readJade('info depth 15 seldepth 18 multipv 2 score mate -3 nodes 18447 pv a7a8n e8e7'),
+    { depth: 15, rank: 2, score: { type: 'mate', value: -3 }, pv: ['a7a8n', 'e8e7'] });
+  assert.equal(readJade('info depth 15 multipv 1 score cp 80 lowerbound pv a7a8q'), null);
+});
+
+class TestWorker extends EventTarget {
+  send(text) { this.dispatchEvent(new MessageEvent('message', { data: text })); }
+  postMessage(command) {
+    this.commands.push(command);
+    if (command === 'uci') queueMicrotask(() => this.send('uciok'));
+    if (command === 'isready') queueMicrotask(() => this.send('readyok'));
+  }
+  commands = [];
+  terminate() {}
+}
+
+test('an interrupted UCI search flushes before reuse and drops its later output', async () => {
+  const worker = new TestWorker();
+  const jade = new Jade('', () => worker);
+  const aborter = new AbortController();
+  const progress = [];
+  const pending = jade.search({ position: new River().position(), count: 2, depth: 15, time: 1000, hash: 16,
+    signal: aborter.signal, progress: entries => progress.push(entries) });
+  const rejected = assert.rejects(pending, { name: 'AbortError' });
+  await new Promise(resolve => setImmediate(resolve));
+  worker.send('info depth 4 multipv 1 score cp 36 pv e2e4');
+  worker.send('info depth 4 multipv 2 score cp 20 pv d2d4');
+  aborter.abort();
+  worker.send('info depth 5 multipv 1 score cp 19 pv g1f3');
+  worker.send('bestmove e2e4');
+  await rejected;
+  assert.deepEqual(progress.map(entries => entries.length), [1, 2]);
+  assert.equal(worker.commands.at(-1), 'stop');
+});
+
+test('saved settings use bounded values and Fast is the default', () => {
+  assert.equal(normalizePavilion({ mode: 'invalid' }).mode, 'fast');
+  assert.equal(windBudget(normalizePavilion({ mode: 'custom', depth: 300, seconds: 0 })).depth, 32);
+  assert.equal(windBudget(normalizePavilion({ mode: 'custom', time: 2000, seconds: 0 })).time, 1000);
+});

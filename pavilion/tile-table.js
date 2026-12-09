@@ -1,0 +1,208 @@
+const files = 'abcdefgh';
+const tileNames = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+const svg = 'http://www.w3.org/2000/svg';
+
+export function faceSource(piece, style) {
+  return import.meta.env.BASE_URL + 'faces/' + style + '/' + piece.color + piece.type.toUpperCase() + '.svg';
+}
+
+function tilePoint(square, flipped) {
+  const file = files.indexOf(square[0]);
+  const rank = Number(square[1]);
+  return flipped ? [(7 - file) * 100 + 50, (rank - 1) * 100 + 50] :
+    [file * 100 + 50, (8 - rank) * 100 + 50];
+}
+
+export function paintedArrows(layer, codes, flipped) {
+  const seen = new Set();
+  const directions = new Map();
+  const elements = [];
+  for (const [rank, code] of codes.entries()) {
+    const pathKey = code.slice(0, 4);
+    if (seen.has(pathKey)) continue;
+    seen.add(pathKey);
+    const [x1, y1] = tilePoint(code.slice(0, 2), flipped);
+    const [x2, y2] = tilePoint(code.slice(2, 4), flipped);
+    const length = Math.hypot(x2 - x1, y2 - y1);
+    if (!length) continue;
+    const dx = (x2 - x1) / length;
+    const dy = (y2 - y1) / length;
+    const direction = [code.slice(0, 2), dx.toFixed(3), dy.toFixed(3)].join('/');
+    const lane = directions.get(direction) ?? 0;
+    directions.set(direction, lane + 1);
+    const offset = lane === 0 ? 0 : Math.ceil(lane / 2) * 26 * (lane % 2 ? 1 : -1);
+    const start = 20;
+    const tip = length - 15;
+    const shoulder = tip - 28;
+    const stem = rank === 0 ? 10 : 7.5;
+    const wing = rank === 0 ? 22 : 17;
+    const points = [[start, -stem], [shoulder, -stem], [shoulder, -wing], [tip, 0],
+      [shoulder, wing], [shoulder, stem], [start, stem]];
+    const mark = document.createElementNS(svg, 'polygon');
+    mark.setAttribute('points', points.map(([along, across]) => [
+      x1 + dx * along - dy * (across + offset), y1 + dy * along + dx * (across + offset),
+    ].join(',')).join(' '));
+    mark.setAttribute('class', rank === 0 ? 'best-arrow' : 'alt-arrow');
+    elements.unshift(mark);
+  }
+  layer.replaceChildren(...elements);
+}
+
+export class TileTable {
+  constructor(table, layer, play) {
+    this.table = table;
+    this.layer = layer;
+    this.play = play;
+    this.selected = null;
+    this.tabTile = 'e2';
+    this.cells = new Map();
+    this.table.addEventListener('click', event => {
+      if (this.ignoreClick) return;
+      const square = event.target.closest('[data-square]')?.dataset.square;
+      if (square) this.choose(square);
+    });
+    this.table.addEventListener('keydown', event => this.keyboard(event));
+    this.table.addEventListener('pointerdown', event => this.grab(event));
+    window.addEventListener('pointermove', event => this.drag(event), { passive: true });
+    window.addEventListener('pointerup', event => this.drop(event));
+    window.addEventListener('pointercancel', event => {
+      if (event.pointerId === this.grabbed?.pointer) this.endGrab();
+    });
+  }
+
+  build(flipped) {
+    const tiles = [];
+    this.cells.clear();
+    for (let row = 0; row < 8; row++) {
+      for (let column = 0; column < 8; column++) {
+        const square = flipped ? files[7 - column] + (row + 1) : files[column] + (8 - row);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.square = square;
+        button.className = 'square ' + ((row + column) % 2 ? 'square-dark' : 'square-light');
+        if (row === 7) button.dataset.file = square[0];
+        if (column === 0) button.dataset.rank = square[1];
+        const image = document.createElement('img');
+        image.className = 'piece';
+        image.alt = '';
+        image.draggable = false;
+        image.hidden = true;
+        button.append(image);
+        tiles.push(button);
+        this.cells.set(square, button);
+      }
+    }
+    this.table.replaceChildren(...tiles);
+  }
+
+  show(hand, latest, pavilion, ended) {
+    this.hand = hand;
+    this.latest = latest;
+    this.pavilion = pavilion;
+    this.ended = ended;
+    if (this.flipped !== pavilion.flipped) {
+      this.flipped = pavilion.flipped;
+      this.build(this.flipped);
+    }
+    this.paint();
+  }
+
+  paint() {
+    const options = this.selected && !this.ended && this.pavilion.legal
+      ? this.hand.moves({ square: this.selected, verbose: true }) : [];
+    const check = this.hand.inCheck();
+    for (const [square, button] of this.cells) {
+      const piece = this.hand.get(square);
+      const image = button.firstElementChild;
+      button.classList.toggle('selected', this.selected === square);
+      button.classList.toggle('last', this.latest?.from === square || this.latest?.to === square);
+      button.classList.toggle('check', check && piece?.type === 'k' && piece.color === this.hand.turn());
+      button.classList.toggle('target', options.some(move => move.to === square));
+      button.classList.toggle('capture', Boolean(piece));
+      button.classList.toggle('grabbable', !this.ended && piece?.color === this.hand.turn());
+      button.tabIndex = square === this.tabTile ? 0 : -1;
+      button.setAttribute('aria-label', piece ? square + ', ' + (piece.color === 'w' ? 'white ' : 'black ') + tileNames[piece.type] : square + ', empty');
+      image.hidden = !piece;
+      if (piece) {
+        const source = faceSource(piece, this.pavilion.pieces);
+        if (image.getAttribute('src') !== source) image.setAttribute('src', source);
+      }
+    }
+  }
+
+  choose(square) {
+    if (this.ended) return;
+    this.tabTile = square;
+    const piece = this.hand.get(square);
+    if (this.selected === square) {
+      this.selected = null;
+    } else if (piece?.color === this.hand.turn()) {
+      this.selected = square;
+    } else if (this.selected) {
+      const moves = this.hand.moves({ square: this.selected, verbose: true }).filter(move => move.to === square);
+      if (moves.length) {
+        this.play(moves);
+        return;
+      }
+      this.selected = null;
+    }
+    this.paint();
+  }
+
+  keyboard(event) {
+    const from = event.target.closest('[data-square]')?.dataset.square;
+    if (!from) return;
+    const stride = this.flipped ? -1 : 1;
+    const offsets = { ArrowLeft: [-stride, 0], ArrowRight: [stride, 0], ArrowUp: [0, stride], ArrowDown: [0, -stride] };
+    const step = offsets[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const file = files[files.indexOf(from[0]) + step[0]];
+    const rank = Number(from[1]) + step[1];
+    const next = file && this.cells.get(file + rank);
+    if (!next) return;
+    this.tabTile = next.dataset.square;
+    this.paint();
+    next.focus();
+  }
+
+  grab(event) {
+    if (event.button !== 0 || this.grabbed) return;
+    const button = event.target.closest('.grabbable');
+    if (!button) return;
+    this.grabbed = { pointer: event.pointerId, square: button.dataset.square, x: event.clientX, y: event.clientY };
+  }
+
+  drag(event) {
+    const grabbed = this.grabbed;
+    if (!grabbed || event.pointerId !== grabbed.pointer) return;
+    if (!this.ghost && Math.hypot(event.clientX - grabbed.x, event.clientY - grabbed.y) < 7) return;
+    if (!this.ghost) {
+      this.ghost = this.cells.get(grabbed.square).firstElementChild.cloneNode();
+      this.ghost.className = 'drag-piece';
+      this.ghost.style.width = this.cells.get(grabbed.square).offsetWidth * .9 + 'px';
+      document.body.append(this.ghost);
+      this.selected = grabbed.square;
+      this.paint();
+    }
+    this.ghost.style.left = event.clientX + 'px';
+    this.ghost.style.top = event.clientY + 'px';
+  }
+
+  endGrab() {
+    this.grabbed = null;
+    this.ghost?.remove();
+    this.ghost = null;
+  }
+
+  drop(event) {
+    if (event.pointerId !== this.grabbed?.pointer) return;
+    const dragged = Boolean(this.ghost);
+    this.endGrab();
+    if (!dragged) return;
+    this.ignoreClick = true;
+    setTimeout(() => { this.ignoreClick = false; }, 0);
+    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-square]');
+    if (target && this.table.contains(target)) this.choose(target.dataset.square);
+  }
+}

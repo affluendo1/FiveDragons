@@ -1,0 +1,126 @@
+const stopError = () => new DOMException('Position changed', 'AbortError');
+
+export function readJade(line) {
+  if (!line.startsWith('info ') || /\b(?:lowerbound|upperbound)\b/.test(line)) return null;
+  const depth = /\bdepth (\d+)/.exec(line)?.[1];
+  const score = /\bscore (cp|mate) (-?\d+)/.exec(line);
+  const pv = /\bpv ((?:[a-h][1-8][a-h][1-8][qrbn]?(?: |$))+)/.exec(line)?.[1];
+  if (!depth || !score || !pv) return null;
+  return {
+    depth: Number(depth),
+    rank: Number(/\bmultipv (\d+)/.exec(line)?.[1] ?? 1),
+    score: { type: score[1], value: Number(score[2]) },
+    pv: pv.trim().split(' '),
+  };
+}
+
+export class Jade {
+  constructor(url, createWorker = source => new Worker(source)) {
+    this.waiters = new Map();
+    this.worker = createWorker(url);
+    this.worker.addEventListener('message', event => this.read(event.data));
+    this.worker.addEventListener('error', () => this.fail(new Error('The browser could not start Stockfish.')));
+    this.ready = this.handshake('uci', 'uciok');
+    this.ready.catch(() => {});
+    this.hash = 16;
+    this.multi = 1;
+  }
+
+  handshake(command, reply) {
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => this.fail(new Error('Stockfish did not respond in time.')), 20000);
+      this.waiters.set(reply, {
+        resolve: () => { clearTimeout(timer); resolve(); },
+        reject: error => { clearTimeout(timer); reject(error); },
+      });
+      this.worker.postMessage(command);
+    });
+  }
+
+  read(payload) {
+    if (typeof payload !== 'string') return;
+    for (const line of payload.split(/\r?\n/)) {
+      const waiter = this.waiters.get(line);
+      if (waiter) {
+        this.waiters.delete(line);
+        waiter.resolve();
+      } else if (this.searching) {
+        this.searching.read(line);
+      }
+    }
+  }
+
+  fail(error) {
+    if (this.failed) return;
+    this.failed = error;
+    this.worker.terminate();
+    for (const waiter of this.waiters.values()) waiter.reject(error);
+    this.waiters.clear();
+    this.searching?.finish(error);
+  }
+
+  async search({ position, count, depth, time, hash, signal, roots, progress }) {
+    await this.ready;
+    if (this.failed) throw this.failed;
+    if (signal.aborted) throw stopError();
+
+    if (this.hash !== hash) this.worker.postMessage('setoption name Hash value ' + hash);
+    if (this.multi !== count) this.worker.postMessage('setoption name MultiPV value ' + count);
+    this.hash = hash;
+    this.multi = count;
+    await this.handshake('isready', 'readyok');
+    if (signal.aborted) throw stopError();
+
+    return new Promise((resolve, reject) => {
+      const rounds = new Map();
+      let latest = [];
+      let coherent = [];
+      let deadline;
+      let watchdog;
+      let stopping = false;
+      const stop = () => {
+        if (stopping) return;
+        stopping = true;
+        this.worker.postMessage('stop');
+        watchdog = setTimeout(() => this.fail(new Error('Stockfish search could not be stopped.')), 4500);
+      };
+
+      this.searching = {
+        read: line => {
+          if (line.startsWith('bestmove ')) {
+            this.searching.finish();
+            return;
+          }
+          if (signal.aborted) return;
+          const entry = readJade(line);
+          if (!entry) return;
+
+          if (!rounds.has(entry.depth)) rounds.set(entry.depth, new Map());
+          const round = rounds.get(entry.depth);
+          round.set(entry.rank, entry);
+          if (round.size === count && (!coherent.length || coherent[0].depth <= entry.depth)) {
+            coherent = Array.from(round.values()).sort((a, b) => a.rank - b.rank);
+            latest = coherent;
+            progress?.(coherent);
+          } else if (entry.rank === 1 && !coherent.length) {
+            latest = [entry];
+            progress?.(latest);
+          }
+        },
+        finish: error => {
+          clearTimeout(deadline);
+          clearTimeout(watchdog);
+          signal.removeEventListener('abort', stop);
+          this.searching = null;
+          if (error || signal.aborted) reject(error ?? stopError());
+          else resolve(coherent.length ? coherent : latest);
+        },
+      };
+
+      signal.addEventListener('abort', stop, { once: true });
+      this.worker.postMessage('position fen ' + position.root + (position.tiles.length ? ' moves ' + position.tiles.join(' ') : ''));
+      this.worker.postMessage('go depth ' + depth + (roots?.length ? ' searchmoves ' + roots.join(' ') : ''));
+      deadline = setTimeout(stop, time);
+    });
+  }
+}

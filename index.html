@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-palette="tide">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101916">
+  <meta name="description" content="Explore chess positions, compare candidate moves and review games with Stockfish running locally in your browser.">
+  <link rel="icon" href="./endline.svg" type="image/svg+xml">
+  <title>Endline · Chess Analysis</title>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./" aria-label="Endline home">
+        <img src="./endline.svg" width="37" height="37" alt="">
+        <span>Endline</span>
+      </a>
+      <button class="edition" type="button" data-action="releases" aria-label="Alpha A release notes">Alpha A</button>
+      <div class="header-actions">
+        <button id="theme" class="icon-button" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme"><span data-icon="moon"></span></button>
+        <button class="button settings-button" type="button" data-action="settings"><span data-icon="sliders"></span> Settings</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="workspace-header" aria-labelledby="title">
+      <div><h1 id="title">Analysis Board</h1><p>Explore a position, study a line, or review a game.</p></div>
+      <button class="button position-button" type="button" data-action="position"><span data-icon="upload"></span> FEN / PGN</button>
+    </section>
+
+    <nav class="workspace-nav" aria-label="Boards">
+      <button type="button" data-board="main" aria-current="true"><span data-icon="layout"></span> Main Board</button>
+      <button type="button" data-board="branch"><span data-icon="branch"></span> Variation Board</button>
+    </nav>
+
+    <div class="workspace">
+      <section class="board-area" aria-label="Chessboard workspace">
+        <div class="board-meta">
+          <div><span id="turn-icon" class="turn-icon"></span><strong id="turn">White to move</strong><span id="board-note" class="board-note"></span></div>
+          <span id="move-number" class="mono move-number">Move 1</span>
+        </div>
+        <div class="board-body">
+          <div class="eval-rail" id="eval-rail" role="img" aria-label="White evaluation unavailable">
+            <span class="rail-label" id="rail-label">—</span><span class="rail-fill" id="rail-fill"></span><span class="rail-center"></span>
+          </div>
+          <div class="table-frame">
+            <div id="table" class="table" role="group" aria-label="Chessboard"></div>
+            <svg id="arrows" class="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <div class="board-controls">
+          <button class="icon-button" type="button" data-action="flip" aria-label="Flip board" title="Flip board"><span data-icon="flip"></span></button>
+          <div class="navigation" aria-label="Move navigation">
+            <button class="icon-button" type="button" data-action="first" aria-label="First position" title="First position"><span data-icon="first"></span></button>
+            <button class="icon-button" type="button" data-action="previous" aria-label="Previous move" title="Previous move"><span data-icon="left"></span></button>
+            <button class="icon-button" type="button" data-action="next" aria-label="Next move" title="Next move"><span data-icon="right"></span></button>
+            <button class="icon-button" type="button" data-action="last" aria-label="Latest move" title="Latest move"><span data-icon="last"></span></button>
+          </div>
+          <button class="icon-button" type="button" data-action="reset" aria-label="Reset board" title="Reset board"><span data-icon="reset"></span></button>
+        </div>
+      </section>
+
+      <aside class="details" aria-label="Analysis and history">
+        <section class="card engine-card" aria-labelledby="engine-title">
+          <div class="engine-header">
+            <span class="engine-icon" data-icon="engine"></span>
+            <div><h2 id="engine-title">Engine analysis</h2><p>Stockfish 18 · Local engine</p></div>
+            <span class="engine-state" id="engine-state"><i></i><span>Starting</span></span>
+          </div>
+          <div class="evaluation">
+            <div><span class="field-title">White evaluation</span><strong class="evaluation-value mono" id="evaluation">—</strong></div>
+            <div class="depth"><span class="field-title">Depth</span><strong class="mono" id="depth">—</strong></div>
+          </div>
+          <div class="engine-controls">
+            <label for="quick-mode"><span>Search mode</span><select id="quick-mode" data-setting="mode"><option value="fast">Fast</option><option value="balanced">Balanced</option><option value="deep">Deep</option><option value="custom">Custom</option></select></label>
+            <label for="quick-arrows"><span>Board arrows</span><select id="quick-arrows" data-setting="arrows"><option value="0">Off</option><option value="1">Best move</option><option value="3">Top 3</option><option value="5">Top 5</option></select></label>
+          </div>
+          <nav class="analysis-tabs" aria-label="Analysis views">
+            <button type="button" data-panel="lines" aria-pressed="true"><span data-icon="lines"></span> Best Lines</button>
+            <button type="button" data-panel="spectrum" aria-pressed="false"><span data-icon="spectrum"></span> Move Spectrum</button>
+            <button type="button" data-panel="tactics" aria-pressed="false"><span data-icon="bolt"></span> Tactics</button>
+          </nav>
+          <div id="analysis-panel" class="analysis-panel"></div>
+        </section>
+
+        <section class="card moves-card" aria-labelledby="moves-title">
+          <div class="moves-header">
+            <span data-icon="history"></span><h2 id="moves-title">Move history</h2>
+            <span id="move-count" class="mono">0 plies</span>
+          </div>
+          <div id="branch-note" class="branch-note" hidden></div>
+          <div id="history" class="history" aria-label="Recorded moves"></div>
+          <div id="review" class="review" hidden></div>
+        </section>
+      </aside>
+    </div>
+
+    <footer><span>Endline · 0.1.0-alpha.a</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
+  </main>
+
+  <dialog id="pavilion-dialog"><div class="dialog-shell">
+    <div class="dialog-header"><h2>Settings</h2><button class="icon-button" type="button" data-action="close" aria-label="Close settings"><span data-icon="close"></span></button></div>
+    <div class="settings-section"><h3>Analysis</h3><div class="settings-grid">
+      <label>Search mode<select data-setting="mode"><option value="fast">Fast</option><option value="balanced">Balanced</option><option value="deep">Deep</option><option value="custom">Custom</option></select></label>
+      <label>Engine variations<select data-setting="variations"><option value="1">1 line</option><option value="2">2 lines</option><option value="3">3 lines</option><option value="4">4 lines</option><option value="5">5 lines</option></select></label>
+      <div id="custom-options" class="custom-options" hidden>
+        <label>Max depth<input data-setting="depth" type="number" min="8" max="32" step="1"></label>
+        <label>Max search time (s)<input data-setting="seconds" type="number" min="1" max="60" step="1"></label>
+      </div>
+      <label>Engine memory<select data-setting="hash"><option value="8">8 MB</option><option value="16">16 MB</option><option value="32">32 MB</option><option value="64">64 MB</option></select></label>
+      <label>Recommendation arrows<select data-setting="arrows"><option value="0">Off</option><option value="1">Best move</option><option value="3">Top 3</option><option value="5">Top 5</option></select></label>
+      <label class="check-setting"><input data-setting="tactics" type="checkbox"> Tactical alerts</label>
+    </div></div>
+    <div class="settings-section"><h3>Appearance</h3><div class="settings-grid">
+      <label>Theme<select data-setting="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <label>Board colours<select data-setting="palette"><option value="tide">Tide</option><option value="moss">Moss</option><option value="sand">Sand</option><option value="slate">Slate</option></select></label>
+      <label>Piece style<select data-setting="pieces"><option value="classic">Classic</option><option value="outline">Illustrated</option></select></label>
+      <label class="check-setting"><input data-setting="evaluation" type="checkbox"> Evaluation bar</label>
+      <label class="check-setting"><input data-setting="legal" type="checkbox"> Legal move indicators</label>
+    </div></div>
+  </div></dialog>
+
+  <dialog id="scroll-dialog"><div class="dialog-shell">
+    <div class="dialog-header"><h2>Import or export</h2><button class="icon-button" type="button" data-action="close" aria-label="Close import or export"><span data-icon="close"></span></button></div>
+    <label for="scroll-input">Position (FEN) or game (PGN)</label>
+    <textarea id="scroll-input" rows="7" spellcheck="false" placeholder="Paste a FEN or PGN here"></textarea>
+    <p id="scroll-status" class="dialog-status" role="status"></p>
+    <div class="dialog-actions"><button class="button primary" type="button" data-action="import">Load position or game</button><button class="button" type="button" data-action="fen">Copy FEN</button><button class="button" type="button" data-action="pgn">Copy PGN</button></div>
+  </div></dialog>
+
+  <dialog id="promotion-dialog"><div class="dialog-shell">
+    <div class="dialog-header"><h2>Promote pawn</h2><button class="icon-button" type="button" data-action="close" aria-label="Cancel promotion"><span data-icon="close"></span></button></div>
+    <div id="promotion-tiles" class="promotion-tiles"></div>
+  </div></dialog>
+
+  <dialog id="reset-dialog"><div class="dialog-shell">
+    <div class="dialog-header"><h2>Reset board?</h2><button class="icon-button" type="button" data-action="close" aria-label="Cancel reset"><span data-icon="close"></span></button></div>
+    <p id="reset-description"></p>
+    <div class="dialog-actions"><button class="button primary" type="button" data-action="confirm-reset">Reset board</button><button class="button" type="button" data-action="close">Cancel</button></div>
+  </div></dialog>
+
+  <dialog id="releases-dialog"><div class="dialog-shell">
+    <div class="dialog-header"><h2>Release notes</h2><button class="icon-button" type="button" data-action="close" aria-label="Close release notes"><span data-icon="close"></span></button></div>
+    <div id="release-notes" class="release-notes"></div>
+  </div></dialog>
+
+  <dialog id="about-dialog"><div class="dialog-shell">
+    <div class="dialog-header"><h2>About Endline</h2><button class="icon-button" type="button" data-action="close" aria-label="Close about"><span data-icon="close"></span></button></div>
+    <p>Endline is a free chess workbench for independent practice and post-game review. Analysis runs in your browser.</p>
+    <ul class="credits">
+      <li>Stockfish 18 Lite, single-threaded · <a href="./jade/stockfish-GPL-3.0.txt">GPLv3</a> · <a href="./jade/stockfish-AUTHORS.txt">authors</a> · <a href="https://github.com/nmrugg/stockfish.js/tree/v18.0.0">corresponding source</a></li>
+      <li>chess.js · <a href="./jade/chess.js-BSD-2-Clause.txt">BSD 2-Clause</a></li>
+      <li>Classic pieces by Alexis Luengas · <a href="./faces/classic/LICENSE.txt">Apache 2.0</a></li>
+      <li>Illustrated pieces by RhosGFX · <a href="./faces/outline/LICENSE.txt">CC0 1.0</a></li>
+      <li><a href="./jade/Inter-OFL-1.1.txt">Inter</a> and <a href="./jade/Cormorant-Garamond-OFL-1.1.txt">Cormorant Garamond</a> · SIL Open Font License 1.1</li>
+    </ul>
+  </div></dialog>
+  <script type="module" src="./pavilion/dealer.js"></script>
+</body>
+</html>
