@@ -1,6 +1,6 @@
 # Endline
 
-Endline is a free chess analysis workbench for practice, position exploration and post-game review. The current release is **1.0.1**.
+Endline is a free chess analysis workbench for practice, position exploration and post-game review. The current release is **1.1.0**.
 
 [Open Endline](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md)
 
@@ -25,6 +25,8 @@ Use `npm run preview` to serve the production build. Production is a static GitH
 - **Move Spectrum** compares the legal roots at a common depth. **Tactics** shows opportunities and conditional replies found with the current budget. **Game review** shows progress and a two-player summary first. Start review to open the evaluation graph, grade card, explanations, and best alternatives. Use the graph or Move history to jump to any analysed move.
 - **Release notes** opens the changelog inside the application. Settings persist on the device. Board positions and games remain in the current session, so export a PGN to keep them.
 
+Swipe the panel below the board to switch between Lines, Spectrum and Tactics. Game Review has its own Move, Graph and Summary panels. Tabs also work by tapping or with the arrow keys.
+
 ## Review notes and limits
 
 - Stockfish 18 Lite is single-threaded and downloads roughly 7 MiB on a cold load. Search depths vary with the position, analysis mode and device.
@@ -32,7 +34,7 @@ Use `npm run preview` to serve the production build. Production is a static GitH
 - Brilliant and Great are Endline heuristics. Engine-confirmed refers to passing depth and score checks, and even that assessment can change with deeper analysis. Opponent threats are conditional on one of up to three screened moves. PGN import keeps the main line and headers. Comments, NAGs and nested variations are omitted.
 - Analysis supports orthodox chess. Threefold repetition and the 50-move rule are shown when a draw claim is available. Automatic draws, checkmate and stalemate end play on the active line.
 
-- Endline accuracy is an estimate derived from expected-score loss. Phase boundaries use move count and remaining non-pawn material. PGN Elo is the recorded rating.
+- Endline accuracy combines a mean and a softened harmonic mean of expected-score accuracy. Grades cap the contribution of serious mistakes. Positions with a single legal move receive Forced and are excluded from accuracy. Phase boundaries use move count and remaining non-pawn material. PGN Elo is the recorded rating.
 - The White and Black PGN tags determine player names. Chess.com PGNs can fetch public avatars via its Published-Data API. A missing or unavailable picture uses player initials. Endline is independently developed.
 
 ## Licensing

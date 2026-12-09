@@ -1,5 +1,16 @@
 # Release notes
 
+## 1.1 · 1.1.0
+
+### Mobile workbench
+- Rebuilt the workbench around a centred board, a horizontal evaluation bar and swipeable Lines, Spectrum and Tactics panels.
+- Game review keeps the board in view as you swipe between the move explanation, graph and game summary.
+
+### Review and accuracy
+- Added Forced for positions with one legal move. Forced moves do not contribute to accuracy.
+- Review compares candidate scores from the same search depth when possible. Practically equivalent moves can share a Best grade.
+- Recalibrated accuracy to give significant mistakes more weight and account for scores in forced-mate positions.
+
 ## 1.0.1 · 1.0.1
 
 ### Board

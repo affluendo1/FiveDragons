@@ -217,16 +217,26 @@ export class FourWinds {
         let result = this.reviewCache.get(key);
         if (!result) {
           const position = { root: river.root, tiles: [...prefix] };
-          const options = await search(position, Math.min(2, parent.moves().length), depth);
-          const best = options[0];
+          const legalMoves = parent.moves().length;
+          const options = await search(position, Math.min(2, legalMoves), depth);
+          let best = options[0];
           let played = options.find(entry => entry.pv[0] === code);
-          if (best && !played) [played] = await search(position, 1, best.depth, [code]);
-          if (best && played && Math.min(best.depth, played.depth) >= 5) {
+          if (best && !played) {
+            const paired = await search(position, 2, best.depth, [best.pv[0], code]);
+            if (paired.length === 2) {
+              [best] = paired;
+              played = paired.find(entry => entry.pv[0] === code);
+            }
+          }
+          const comparable = best && played && Math.min(best.depth, played.depth) >= 5;
+          if (legalMoves === 1 || comparable) {
             const opportunity = heavenlyHand(parent.fen(), options);
-            const classification = classifyTile(best, played, options[1], opportunity?.confirmed);
+            const initialChoice = best?.pv[0] === options[0]?.pv[0];
+            const classification = classifyTile(best, played, initialChoice ? options[1] : undefined,
+              initialChoice && opportunity?.confirmed, legalMoves);
             result = { ...classification, index: index + 1, move: move.san, color: move.color,
-              best, played, phase: handPhase(parent), depth: Math.min(best.depth, played.depth) };
-            if (result.depth >= 6) keep(this.reviewCache, key, result, 256);
+              best, played, phase: handPhase(parent), depth: comparable ? Math.min(best.depth, played.depth) : null };
+            if (result.depth >= 6 || legalMoves === 1) keep(this.reviewCache, key, result, 256);
           }
         }
         reviewed.push(result ?? { index: index + 1, color: move.color, move: move.san, label: 'Unrated' });

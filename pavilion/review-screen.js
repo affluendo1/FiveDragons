@@ -12,7 +12,7 @@ const node = (tag, className, text) => {
 const id = name => document.getElementById(name);
 const gradeMarks = {
   Brilliant: '✦', Great: '↑', Best: '◆', Excellent: '+', Good: '✓',
-  Inaccuracy: '~', Mistake: '!', Miss: '↶', Blunder: '×', Unrated: '–',
+  Forced: '→', Inaccuracy: '~', Mistake: '!', Miss: '↶', Blunder: '×', Unrated: '–',
 };
 
 function badge(label) {
@@ -157,6 +157,7 @@ export function drawReviewChart(report, index, seek) {
     }
   }
   svg.addEventListener('click', event => {
+    if (!report.entries.length) return;
     const box = svg.getBoundingClientRect();
     const ratio = ((event.clientX - box.left) * 600 / box.width - 16) / 568;
     seek(Math.max(1, Math.min(report.entries.length, 1 + Math.round(ratio * (report.total - 1)))));

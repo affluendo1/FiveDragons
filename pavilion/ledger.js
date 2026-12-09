@@ -1,7 +1,7 @@
 import { displayFortune } from './fortune.js';
 import { pearlLine } from './hand.js';
 
-export const ledgerLabels = ['Brilliant', 'Great', 'Best', 'Excellent', 'Good', 'Inaccuracy', 'Mistake', 'Miss', 'Blunder'];
+export const ledgerLabels = ['Brilliant', 'Great', 'Best', 'Excellent', 'Good', 'Forced', 'Inaccuracy', 'Mistake', 'Miss', 'Blunder'];
 export const phaseNames = ['Opening', 'Middlegame', 'Endgame'];
 
 export function handPhase(hand) {
@@ -11,14 +11,23 @@ export function handPhase(hand) {
   return Number(hand.fen().split(' ')[5]) <= 10 ? 'Opening' : 'Middlegame';
 }
 
+const gradeCeilings = { Inaccuracy: 82, Mistake: 58, Miss: 64, Blunder: 30 };
+
 export function ledgerAccuracy(entries) {
-  const graded = entries.filter(entry => Number.isFinite(entry.pointLoss));
-  if (!graded.length) return null;
-  const average = graded.reduce((sum, entry) => sum + Math.exp(-entry.pointLoss * 4.4), 0) / graded.length;
-  return (100 * average).toFixed(1);
+  const scores = entries
+    .filter(entry => entry.label !== 'Forced' && Number.isFinite(entry.pointLoss))
+    .map(entry => {
+      const score = Math.max(0, 104 * Math.exp(-Math.max(0, entry.pointLoss) * 4.05) - 4);
+      return Math.min(score, gradeCeilings[entry.label] ?? 100);
+    });
+  if (!scores.length) return null;
+  const mean = scores.reduce((sum, score) => sum + score, 0) / scores.length;
+  const guardedMean = scores.length / scores.reduce((sum, score) => sum + 1 / (score + 18), 0) - 18;
+  return Math.max(0, .7 * mean + .3 * guardedMean).toFixed(1);
 }
 
 export function gradeReason(entry, move) {
+  if (entry?.label === 'Forced') return 'This was the only legal move. Forced moves are excluded from accuracy.';
   if (!entry?.best || !entry.played) return 'Stockfish didn’t reach sufficient depth to grade this move.';
   const best = pearlLine(move.before, entry.best.pv.slice(0, 3));
   const played = pearlLine(move.before, entry.played.pv.slice(0, 3));
@@ -43,7 +52,8 @@ export function gradeReason(entry, move) {
     return (effect ? effect + ' ' : '') + 'Stockfish ranks this first' + (reply ? ' against ' + reply : '') + '.';
   }
   if (!alternative) return 'Stockfish compared this move with its preferred continuation.';
-  if (entry.pointLoss < .066) return 'This stays close to ' + alternative + ', Stockfish’s first choice' +
+  if (entry.label === 'Best') return move.san + ' is effectively level with ' + alternative + ' at this search depth.';
+  if (entry.pointLoss < .075) return 'This stays close to ' + alternative + ', Stockfish’s first choice' +
     (reply ? ', after the reply ' + reply : '') + '.';
   if (reply && played[1]?.san.includes('x')) {
     return 'The engine replies with the capture ' + reply + '. Stockfish prefers ' + alternative +

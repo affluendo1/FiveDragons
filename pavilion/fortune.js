@@ -66,24 +66,47 @@ export function fiveDragons(lines) {
   return dragons;
 }
 
-export function classifyTile(best, played, second, brilliant = false) {
+function expectedScore(score) {
+  return .5 + .5 * Math.tanh(fortuneValue(score) / 560);
+}
+
+function standardGrade(pointLoss) {
+  if (pointLoss < .034) return 'Excellent';
+  if (pointLoss < .075) return 'Good';
+  if (pointLoss < .12) return 'Inaccuracy';
+  return pointLoss < .212 ? 'Mistake' : 'Blunder';
+}
+
+export function classifyTile(best, played, second, brilliant = false, legalMoves) {
+  if (legalMoves === 1) return { label: 'Forced', loss: 0, pointLoss: null };
   if (!best || !played) return null;
   const loss = fortuneLoss(best.score, played.score);
-  if (brilliant && best.pv[0] === played.pv[0] && best.depth >= 13) return { label: 'Brilliant', loss, pointLoss: 0 };
   if (best.pv[0] === played.pv[0]) {
+    if (brilliant && best.depth >= 13) return { label: 'Brilliant', loss, pointLoss: 0 };
     const great = second && best.depth >= 12 && fortuneLoss(best.score, second.score) >= 150 &&
       fortuneValue(best.score) > -100 && fortuneValue(best.score) < 650;
     return { label: great ? 'Great' : 'Best', loss, pointLoss: 0 };
   }
-  const expectation = score => .5 + .5 * Math.tanh(fortuneValue(score) / 530);
-  const pointLoss = Math.max(0, expectation(best.score) - expectation(played.score));
-  const allowsMate = played.score.type === 'mate' && played.score.value < 0 &&
-    (best.score.type !== 'mate' || best.score.value > 0);
-  const missedMate = best.score.type === 'mate' && best.score.value > 0 && best.score.value <= 4 &&
-    played.score.type === 'cp' && played.score.value >= 0;
-  const label = missedMate ? 'Miss' : allowsMate && (pointLoss >= .13 || played.score.value >= -2) ? 'Blunder'
-    : pointLoss < .027 ? 'Excellent' : pointLoss < .066 ? 'Good' :
-      pointLoss < .108 ? 'Inaccuracy' : pointLoss < .205 ? 'Mistake' : 'Blunder';
+
+  const baseline = best.score;
+  const actual = played.score;
+  if (baseline.type === 'cp' && actual.type === 'cp' && loss <= 12) {
+    return { label: 'Best', loss, pointLoss: 0 };
+  }
+
+  let pointLoss = Math.max(0, expectedScore(baseline) - expectedScore(actual));
+  if (baseline.type === 'mate' && actual.type === 'mate' && Math.sign(baseline.value) === Math.sign(actual.value)) {
+    const distance = Math.max(0, actual.value - baseline.value);
+    if (distance === 0) return { label: 'Best', loss, pointLoss: 0 };
+    pointLoss = Math.min(.11, distance * .012);
+  }
+  const allowsMate = actual.type === 'mate' && actual.value < 0 &&
+    (baseline.type !== 'mate' || baseline.value > 0);
+  const missedMate = baseline.type === 'mate' && baseline.value > 0 && baseline.value <= 4 &&
+    actual.type === 'cp' && actual.value >= 0 && actual.value < 700;
+  const suddenlyMated = allowsMate && (pointLoss >= .18 ||
+    (actual.value >= -2 && fortuneValue(baseline) > -400));
+  const label = missedMate ? 'Miss' : suddenlyMated ? 'Blunder' : standardGrade(pointLoss);
   return { label, loss, pointLoss };
 }
 

@@ -12,7 +12,7 @@
 
 ## Review presentation
 
-The review screen progresses from analysis to a summary and then move inspection. The ledger calculates move grades, phase scores and plain-language explanations from engine principal variations, move effects and evaluation differences. The phase heuristic uses remaining non-pawn material and move number. Endline accuracy averages an exponential transform of expected-score loss per colour. Player metadata comes from PGN headers, with optional public profile portraits from the documented Chess.com API. PGNs and position analysis stay local.
+The review screen progresses from analysis to a summary and then move inspection. The ledger calculates move grades, phase scores and plain-language explanations from engine principal variations, move effects and evaluation differences. The phase heuristic uses remaining non-pawn material and move number. Endline accuracy blends an ordinary average with a softened harmonic mean of expected-score accuracy per colour. Grade ceilings prevent decisive errors from contributing near-perfect scores. Forced positions are scored independently of engine depth and are excluded from accuracy. Player metadata comes from PGN headers, with optional public profile portraits from the documented Chess.com API. PGNs and position analysis stay local.
 
 ## Classification
 
@@ -31,3 +31,5 @@ The sacrifice screen looks for a heavy immediate capture by the opponent, materi
 ## Reference
 
 [WintrChess](https://github.com/wintrcat/wintrchess) informed the board colour controls, position-linked arrows and expected-score approach to post-game review. Endline implements these independently and evaluates positions using local Stockfish.
+
+The 1.1 calibration references the public WintrChess [classification](https://github.com/WintrCat/wintrchess/blob/d145b20968955ca955cafe3fc3b51305f3bf41f9/shared/src/lib/reporter/classify.ts) and [accuracy](https://github.com/WintrCat/wintrchess/blob/d145b20968955ca955cafe3fc3b51305f3bf41f9/shared/src/lib/reporter/accuracy.ts) implementations for comparison. Endline computes its own grades and aggregate.

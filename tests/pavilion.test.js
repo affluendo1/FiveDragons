@@ -162,3 +162,34 @@ test('review separates measurable move reasons from missing evidence', () => {
   assert.ok(+ledgerAccuracy([{ pointLoss: .1 }, { pointLoss: .3 }]) < 100);
   assert.equal(ledgerAccuracy([]), null);
 });
+
+
+test('one legal move is Forced even without a usable engine score', () => {
+  const river = River.fromFEN('7k/8/6KQ/8/8/8/8/8 b - - 0 1');
+  assert.deepEqual(river.hand.moves(), ['Kg8']);
+  assert.equal(classifyTile(null, null, null, false, river.hand.moves().length).label, 'Forced');
+  const move = river.play('h8g8');
+  assert.match(gradeReason({ label: 'Forced' }, move), /only legal move/);
+  assert.equal(ledgerAccuracy([{ label: 'Forced', pointLoss: 0 }]), null);
+  const blunder = { label: 'Blunder', pointLoss: .35 };
+  assert.equal(ledgerAccuracy([{ label: 'Forced', pointLoss: 0 }, blunder]), ledgerAccuracy([blunder]));
+});
+
+test('practically tied moves are Best and losing mates are graded by survival distance', () => {
+  assert.equal(classifyTile(line('e2e4', 30), line('d2d4', 26)).label, 'Best');
+  const mate = (code, value) => ({ depth: 15, pv: [code], score: { type: 'mate', value } });
+  const earlierMate = classifyTile(mate('e1f1', -7), mate('e1d1', -2));
+  assert.equal(earlierMate.label, 'Good');
+  assert.ok(earlierMate.pointLoss > 0);
+});
+
+test('repeated mistakes and blunders cannot produce a high accuracy', () => {
+  const floor = grades => Number(ledgerAccuracy(grades));
+  const mistake = { label: 'Mistake', pointLoss: .13 };
+  const blunder = { label: 'Blunder', pointLoss: .02 };
+  const best = { label: 'Best', pointLoss: 0 };
+  assert.ok(floor([mistake, mistake, mistake]) <= 58);
+  assert.ok(floor([blunder, blunder]) <= 30);
+  assert.ok(floor([best, best, blunder]) < (100 + 100 + 30) / 3);
+  assert.equal(floor([best, best]), 100);
+});

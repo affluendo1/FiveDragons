@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101916">
+  <meta name="theme-color" content="#101423">
   <meta name="description" content="Explore chess positions, compare candidate moves and review games with Stockfish running locally in your browser.">
   <link rel="icon" href="./endline.svg" type="image/svg+xml">
   <title>Endline · Chess Analysis</title>
@@ -15,9 +15,9 @@
         <img src="./endline.svg" width="37" height="37" alt="">
         <span>Endline</span>
       </a>
-      <span class="edition">1.0.1</span>
+      <span class="edition">1.1</span>
       <div class="header-actions">
-        <button class="button releases-button" type="button" data-action="releases"><span data-icon="book"></span> Release notes</button>
+        <button class="button releases-button" type="button" data-action="releases" aria-label="Release notes"><span data-icon="book"></span><span class="header-label">Release notes</span></button>
         <button id="theme" class="icon-button" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme"><span data-icon="moon"></span></button>
         <button class="button settings-button" type="button" data-action="settings" aria-label="Settings"><span data-icon="sliders"></span><span class="settings-label">Settings</span></button>
       </div>
@@ -26,10 +26,10 @@
 
   <main class="shell">
     <section class="workspace-header" aria-labelledby="title">
-      <h1 id="title">Analysis Board</h1>
-      <button class="button position-button" type="button" data-action="position"><span data-icon="upload"></span> FEN / PGN</button>
+      <h1 id="title">Position analysis</h1>
+      <button class="button position-button" type="button" data-action="position" aria-label="FEN / PGN"><span data-icon="upload"></span> Import</button>
       <div class="mode-switch" role="group" aria-label="Chess workbench mode">
-        <button type="button" data-mode="position" aria-pressed="true">Position analysis</button>
+        <button type="button" data-mode="position" aria-pressed="true">Analyse</button>
         <button type="button" data-mode="review" aria-pressed="false">Game review</button>
       </div>
     </section>
@@ -60,10 +60,20 @@
           </div>
           <button class="icon-button" type="button" data-action="reset" aria-label="Reset board" title="Reset board"><span data-icon="reset"></span></button>
         </div>
+        <button class="text-button board-history" type="button" data-action="history">
+          <span data-icon="history"></span> Move history <small id="move-count" class="mono"></small>
+        </button>
       </section>
 
       <aside class="details" aria-label="Analysis and history">
-        <section id="engine-card" class="card engine-card" aria-labelledby="engine-title">
+        <section class="tide-dock" id="position-dock" aria-label="Position analysis panels">
+          <div class="dock-tabs" role="tablist" aria-label="Position analysis">
+            <button id="position-tab-lines" type="button" role="tab" aria-selected="true" aria-controls="engine-card"><span data-icon="lines"></span>Lines</button>
+            <button id="position-tab-spectrum" type="button" role="tab" aria-selected="false" aria-controls="spectrum-card" tabindex="-1"><span data-icon="spectrum"></span>Spectrum</button>
+            <button id="tactics-card" type="button" role="tab" aria-selected="false" aria-controls="tactics-panel" tabindex="-1"><span data-icon="bolt"></span>Tactics <span id="tactic-indicator" class="tactic-indicator"></span></button>
+          </div>
+          <div class="dock-track">
+        <section id="engine-card" class="dock-slide engine-card" role="tabpanel" aria-labelledby="position-tab-lines">
           <div class="engine-top">
           <div class="engine-header">
             <span class="engine-icon" data-icon="engine"></span>
@@ -106,18 +116,33 @@
           </section>
         </section>
 
-        <section id="spectrum-card" class="card spectrum-card" aria-labelledby="spectrum-title">
-          <div class="section-heading"><span data-icon="spectrum"></span><h2 id="spectrum-title">Move Spectrum</h2></div>
-          <div id="spectrum-stack" class="spectrum-stack"></div>
+            <section id="spectrum-card" class="dock-slide spectrum-card" role="tabpanel" aria-labelledby="position-tab-spectrum">
+              <div class="section-heading"><h2 id="spectrum-title">Move spectrum</h2></div>
+              <div id="spectrum-stack" class="spectrum-stack"></div>
+            </section>
+            <section id="tactics-panel" class="dock-slide" role="tabpanel" aria-labelledby="tactics-card">
+              <div class="section-heading"><h2>Tactical ideas</h2></div>
+              <div id="tactics-stack" class="tactics-stack"></div>
+            </section>
+          </div>
         </section>
 
-        <div class="workspace-actions">
-          <button class="button utility-button" id="tactics-card" type="button" data-action="tactics"><span data-icon="bolt"></span> Tactics <span id="tactic-indicator" class="tactic-indicator"></span></button>
-          <button class="button utility-button" type="button" data-action="history"><span data-icon="history"></span> Move history <small id="move-count" class="mono"></small></button>
-        </div>
-
-        <section class="card game-review" id="game-review" aria-labelledby="game-review-title" hidden>
-          <div class="section-heading"><span data-icon="history"></span><h2 id="game-review-title">Game review</h2><span id="review-count" class="section-note"></span></div>
+        <section class="tide-dock" id="game-review" aria-label="Game review panels" hidden>
+          <div class="dock-tabs" role="tablist" aria-label="Game review">
+            <button id="review-tab-move" type="button" role="tab" aria-selected="false" aria-controls="review-move-panel" tabindex="-1"><span data-icon="layout"></span>Move</button>
+            <button id="review-tab-graph" type="button" role="tab" aria-selected="false" aria-controls="review-graph-panel" tabindex="-1"><span data-icon="spectrum"></span>Graph</button>
+            <button id="review-tab-summary" type="button" role="tab" aria-selected="true" aria-controls="review-summary-panel"><span data-icon="book"></span>Summary</button>
+          </div>
+          <div class="dock-track">
+            <section id="review-move-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-move">
+              <div id="review-selection" class="review-selection"></div>
+            </section>
+            <section id="review-graph-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-graph">
+              <div class="section-heading"><h2>Game graph</h2></div>
+              <div id="review-chart" class="review-chart"></div>
+            </section>
+            <section id="review-summary-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-summary">
+              <div class="section-heading"><h2>Game summary</h2><span id="review-count" class="section-note"></span></div>
           <div id="review-loading" class="review-loading" hidden>
             <div class="review-loader" aria-hidden="true"><span data-icon="engine"></span></div>
             <h3>Analysing the game</h3>
@@ -134,30 +159,19 @@
             <div id="review-summary"></div>
             <button class="button primary review-start" data-action="review-start" type="button">Start review <span data-icon="right"></span></button>
           </div>
-          <div id="review-body" class="review-body" hidden>
-            <div id="review-selection" class="review-selection"></div>
-            <div id="review-chart" class="review-chart"></div>
-            <div class="review-links">
-              <button class="button" type="button" data-action="review-overview">Game summary</button>
-              <button class="button" type="button" data-action="history">Move history</button>
-            </div>
+            </section>
           </div>
         </section>
       </aside>
     </div>
 
-    <footer><span>Endline · 1.0.1</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
+    <footer><span>Endline · 1.1.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
   </main>
 
   <dialog id="history-dialog"><div class="dialog-shell">
     <div class="dialog-header"><h2>Move history</h2><button class="icon-button" type="button" data-action="close" aria-label="Close move history"><span data-icon="close"></span></button></div>
     <div id="branch-note" class="branch-note" hidden></div>
     <div id="history" class="history" aria-label="Recorded moves"></div>
-  </div></dialog>
-
-  <dialog id="tactics-dialog"><div class="dialog-shell">
-    <div class="dialog-header"><h2>Tactics</h2><button class="icon-button" type="button" data-action="close" aria-label="Close tactics"><span data-icon="close"></span></button></div>
-    <div id="tactics-stack" class="tactics-stack"></div>
   </div></dialog>
 
   <dialog id="pavilion-dialog"><div class="dialog-shell">

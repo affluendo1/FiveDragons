@@ -2,6 +2,7 @@ import '@fontsource/cormorant-garamond/latin-600.css';
 import '@fontsource-variable/inter/wght.css';
 import './tiles.css';
 import './workbench.css';
+import './studio.css';
 import releaseText from '../CHANGELOG.md?raw';
 import { Chess } from 'chess.js';
 import { River, handStatus, tileCode } from './hand.js';
@@ -11,6 +12,7 @@ import { normalizePavilion, openPavilion, sealPavilion, windBudget } from './pav
 import { faceSource, paintedArrows, TileTable } from './tile-table.js';
 import { seal } from './icons.js';
 import { describeTile, Lantern, readLine } from './lantern.js';
+import { Fan } from './fan.js';
 import { drawMoveGrade, drawReviewChart, drawReviewOverview } from './review-screen.js';
 
 const byId = id => document.getElementById(id);
@@ -30,6 +32,8 @@ const river = () => (active === 'main' ? main : branch);
 const lineStack = byId('line-stack');
 const spectrumStack = byId('spectrum-stack');
 const tacticsStack = byId('tactics-stack');
+const positionFan = new Fan(byId('position-dock'));
+const reviewFan = new Fan(byId('game-review'));
 const bandTones = ['best', 'good', 'average', 'bad', 'blunder'];
 const relativeNames = ['', 'Next best', 'Middle-ranked', 'Lower-ranked'];
 const tiles = byId('table');
@@ -44,7 +48,6 @@ let mode = 'position';
 let report = { entries: [], total: 0, done: false };
 let reviewAlternative;
 let hover;
-let reviewScreen = 'overview';
 let reviewVisited = false;
 let rootFen;
 let view = {};
@@ -82,7 +85,7 @@ function updatePavilion() {
   style.setProperty('--custom-light-ink', coordinateInk(pavilion.lightTile));
   style.setProperty('--custom-dark-ink', coordinateInk(pavilion.darkTile));
   byId('custom-colours').hidden = pavilion.palette !== 'custom';
-  document.querySelector('meta[name="theme-color"]').content = pavilion.theme === 'dark' ? '#101916' : '#f7f0df';
+  document.querySelector('meta[name="theme-color"]').content = pavilion.theme === 'dark' ? '#101423' : '#f1f4fa';
   byId('theme').setAttribute('aria-label', pavilion.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
   byId('theme').firstElementChild.innerHTML = seal(pavilion.theme === 'light' ? 'moon' : 'sun');
   byId('custom-options').hidden = pavilion.mode !== 'custom';
@@ -178,7 +181,7 @@ function paintFortune(score, side, label = displayFortune(score, side), value = 
   byId('evaluation').textContent = label;
   byId('rail-label').textContent = label;
   byId('eval-rail').setAttribute('aria-label', 'White evaluation ' + (label === '—' ? 'unavailable' : label));
-  byId('rail-fill').style.height = Math.max(4, Math.min(96, 50 + Math.tanh(value / 420) * 46)) + '%';
+  byId('rail-fill').style.width = Math.max(4, Math.min(96, 50 + Math.tanh(value / 420) * 46)) + '%';
 }
 
 function rankedOption(entry, index) {
@@ -363,8 +366,7 @@ function drawSpectrum(container, fen) {
 function drawTactics(container, fen) {
   const tactics = view.tactics;
   const total = Number(Boolean(tactics?.opportunity)) + (tactics?.discoveries.length ?? 0);
-  byId('tactic-indicator').textContent = !pavilion.tactics ? 'Off' : total ? total + (total === 1 ? ' finding' : ' findings') :
-    tactics && !tactics.working ? 'None found' : '';
+  byId('tactic-indicator').textContent = total ? String(total) : '';
   byId('tactics-card').classList.toggle('has-findings', Boolean(total));
   if (!pavilion.tactics) {
     container.append(create('p', 'panel-message', 'Turn on tactical alerts in Settings.'));
@@ -390,8 +392,9 @@ function drawTactics(container, fen) {
         ' after ' + candidate.san + ' · Depth ' + entry.depth));
     container.append(row);
   }
-  if (!total && tactics && !tactics.working) {
-    container.append(create('p', 'panel-message', 'No qualifying tactic in the sampled replies.'));
+  if (!total) {
+    container.append(create('p', 'panel-message', tactics && !tactics.working ?
+      'No qualifying tactic in the sampled replies.' : 'Checking the position for tactics.'));
   }
 }
 
@@ -399,14 +402,12 @@ function drawReview() {
   if (mode !== 'review') return;
   const current = river();
   const progress = report.entries.length;
-  const interactive = reviewScreen === 'moves' && progress > 0;
-  const loading = report.total > 0 && !report.done && !interactive;
-  const overview = report.done && progress > 0 && !interactive;
-  document.documentElement.dataset.workbench = interactive ? 'review' : 'overview';
+  const interactive = progress > 0;
+  const loading = report.total > 0 && !report.done;
+  const overview = report.done && progress > 0;
   byId('review-loading').hidden = !loading;
   byId('review-overview').hidden = !overview;
-  byId('review-body').hidden = !interactive;
-  byId('review-empty').hidden = interactive || loading || overview;
+  byId('review-empty').hidden = loading || overview;
   byId('review-intro').textContent = report.error ?? 'Play a move or import a PGN to review a game.';
   byId('review-count').textContent = report.total ? progress + ' / ' + report.total + ' moves' : '';
   if (loading) {
@@ -415,13 +416,18 @@ function drawReview() {
     meter.value = progress;
     byId('review-loading-text').textContent = progress + ' of ' + report.total + ' moves analysed';
     byId('review-early').hidden = progress === 0;
+  }
+  if (overview) drawReviewOverview(report, current.headers);
+  if (!interactive) {
+    drawMoveGrade(undefined, undefined, false);
+    drawReviewChart(report, 0, index => startReview(index));
+    paintFortune();
+    paintedArrows(arrowLayer, [], pavilion);
+    board.mark(null);
+    byId('board-caption').hidden = true;
+    delete byId('board-caption').dataset.description;
     return;
   }
-  if (overview) {
-    drawReviewOverview(report, current.headers);
-    return;
-  }
-  if (!interactive) return;
 
   const pinned = reviewAlternative === current.index + 1 && report.entries[reviewAlternative - 1];
   const selected = report.entries[current.index - 1];
@@ -431,6 +437,7 @@ function drawReview() {
   drawReviewChart(report, inspected?.index ?? current.index, index => {
     reviewAlternative = null;
     seek('seek', index);
+    reviewFan.select(0);
   });
 
   const line = pinned ? pinned.best : selected?.played;
@@ -448,15 +455,15 @@ function drawReview() {
   delete note.dataset.description;
 }
 
-function startReview() {
-  reviewScreen = 'moves';
+function startReview(target) {
   reviewAlternative = null;
   document.documentElement.dataset.workbench = 'review';
   const moment = report.entries.find(entry => ['Brilliant', 'Great', 'Mistake', 'Miss', 'Blunder'].includes(entry.label));
-  const index = reviewVisited ? river().index : moment?.index ?? 1;
+  const index = target ?? (reviewVisited ? river().index : moment?.index ?? 1);
   reviewVisited = true;
   river().seek(Math.min(Math.max(1, index), report.entries.length));
   refresh({ reuseReview: true });
+  reviewFan.select(0);
 }
 
 function refresh({ keepSelection = false, reuseReview = false } = {}) {
@@ -491,17 +498,18 @@ function setMode(next) {
   mode = next;
   active = 'main';
   reviewAlternative = null;
-  reviewScreen = 'overview';
   reviewVisited = false;
-  document.documentElement.dataset.workbench = next === 'review' ? 'overview' : 'position';
-  byId('title').textContent = next === 'review' ? 'Game Review' : 'Analysis Board';
+  document.documentElement.dataset.workbench = next;
+  byId('title').textContent = next === 'review' ? 'Game review' : 'Position analysis';
   hover = null;
   lantern.pause();
   for (const button of document.querySelectorAll('[data-mode]')) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   }
-  for (const id of ['engine-card', 'spectrum-card', 'tactics-card']) byId(id).hidden = mode === 'review';
+  byId('position-dock').hidden = mode === 'review';
   byId('game-review').hidden = mode !== 'review';
+  if (mode === 'review') reviewFan.select(2, false);
+  else positionFan.select(positionFan.index, false);
   refresh();
 }
 
@@ -544,8 +552,8 @@ function importScroll() {
       branch = undefined;
     }
     byId('scroll-dialog').close();
-    reviewScreen = 'overview';
     reviewVisited = false;
+    if (mode === 'review') reviewFan.select(2, false);
     refresh();
   } catch (error) {
     byId('scroll-status').textContent = error.message;
@@ -574,12 +582,12 @@ function seek(action, ply) {
   if (index !== current.index) {
     current.seek(index);
     refresh({ reuseReview: true });
-  }
+  } else if (mode === 'review') drawReview();
 }
 
 const navigation = ['first', 'previous', 'next', 'last', 'seek'];
 const dialogs = { settings: 'pavilion-dialog', position: 'scroll-dialog', about: 'about-dialog',
-  releases: 'releases-dialog', tactics: 'tactics-dialog', history: 'history-dialog' };
+  releases: 'releases-dialog', history: 'history-dialog' };
 
 document.addEventListener('click', event => {
   const button = event.target.closest('button');
@@ -603,10 +611,6 @@ document.addEventListener('click', event => {
     else lantern.play();
   }
   if (action === 'review-start') startReview();
-  if (action === 'review-overview') {
-    reviewScreen = 'overview';
-    drawReview();
-  }
   if (action === 'review-return') {
     const index = reviewAlternative;
     reviewAlternative = null;
@@ -645,8 +649,8 @@ document.addEventListener('click', event => {
     if (active === 'main') {
       main = new River();
       branch = undefined;
-      reviewScreen = 'overview';
       reviewVisited = false;
+      if (mode === 'review') reviewFan.select(2, false);
     } else {
       branchBase = main.index;
       branch = main.fork();
@@ -665,7 +669,7 @@ document.addEventListener('change', event => {
 });
 
 document.addEventListener('keydown', event => {
-  if (event.defaultPrevented || (mode === 'review' && reviewScreen !== 'moves') || document.querySelector('dialog[open]') ||
+  if (event.defaultPrevented || document.querySelector('dialog[open]') ||
       event.target.closest('input, textarea, select, [contenteditable]')) return;
   const shortcuts = { ArrowLeft: 'previous', ArrowRight: 'next', Home: 'first', End: 'last' };
   if (shortcuts[event.key]) {
