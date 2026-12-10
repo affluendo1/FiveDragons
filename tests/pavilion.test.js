@@ -9,8 +9,41 @@ import { Jade, readJade } from '../pavilion/jade.js';
 import { normalizePavilion, visibleLines, windBudget } from '../pavilion/pavilion.js';
 import { drawDoors, drawWind, materialWind, tilePurpose, windPlans } from '../pavilion/open-wall.js';
 import { FlowerBook } from '../pavilion/flower-book.js';
+import { queuedSteps, resolveQueued, clockText, canMateOnTime } from '../pavilion/sparring-rules.js';
+import { materialBalance } from '../pavilion/seats-bar.js';
+import { collectIdeas } from '../pavilion/tile-ideas.js';
 
 const line = (move, value, depth = 14) => ({ pv: [move], score: { type: 'cp', value }, depth });
+
+test('a premove is resolved against the position after the other side moves', () => {
+  const river = River.fromPGN('1. e4 *');
+  const premove = queuedSteps(river.hand, 'g1', 'w').find(move => move.to === 'f3');
+  assert.equal(resolveQueued(river.hand, premove), null);
+  river.play('d7d5');
+  assert.equal(resolveQueued(river.hand, premove).san, 'Nf3');
+  const inCheck = River.fromPGN('1. f3 e5 2. g4 Qh4# 0-1');
+  assert.equal(resolveQueued(inCheck.hand, premove), null);
+});
+
+test('seat material follows the active ply and the chess clock never shows negative time', () => {
+  const river = River.fromPGN('1. e4 d5 2. exd5 *');
+  assert.equal(materialBalance(river.hand), 1);
+  river.seek(2);
+  assert.equal(materialBalance(river.hand), 0);
+  assert.equal(clockText(-20), '0:00');
+  assert.equal(clockText(60700), '1:01');
+  const ending = River.fromFEN('4k3/8/8/8/8/8/8/4KB2 w - - 0 1');
+  assert.equal(canMateOnTime(ending.hand, 'b'), false);
+  assert.equal(canMateOnTime(ending.hand, 'w'), false);
+});
+
+test('tactics identify a fork and the engine move that creates it', () => {
+  const river = River.fromFEN('4k3/7q/8/3N4/8/8/8/4K3 w - - 0 1');
+  const [fork] = collectIdeas(river.hand.fen(), [line('d5f6', 400)], []);
+  assert.equal(fork.kind, 'Fork');
+  assert.equal(fork.color, 'w');
+  assert.deepEqual(fork.targets, ['e8', 'h7']);
+});
 
 test('five arrows require at least five lines and Off retains the configured variations', () => {
   assert.equal(visibleLines(normalizePavilion({ arrows: 5, variations: 1 })), 5);

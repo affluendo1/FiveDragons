@@ -1,5 +1,17 @@
 # Release notes
 
+## 1.3 · 1.3.0
+
+### Play
+- Added a separate board for local games against the bot with player names, six approximate strength levels, timed play, premoves and board annotations.
+- Optional coaching starts with a prompt and reveals the motif, piece and move in stages. Coaching and suggestion arrows start off.
+- Send a finished game directly to Game review.
+
+### Analysis
+- Player rows show PGN names, captured pieces and the material lead. The near seat is your side.
+- Tactics groups alerts, your opportunities and your opponent’s threats. Open an idea to see the move and its targets on a preview board.
+- Set up a position by placing or erasing pieces and choosing the side to move, castling rights and both names.
+
 ## 1.2 · 1.2.0
 
 ### BestMove Chess

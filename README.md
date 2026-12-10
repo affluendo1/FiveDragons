@@ -1,6 +1,6 @@
 # BestMove Chess
 
-BestMove Chess is a free chess analysis workbench for practice, position exploration and post-game review. The current release is **1.2.0**.
+BestMove Chess is a free chess workbench for bot games, position exploration and post-game review. The current release is **1.3.0**.
 
 [Open BestMove Chess](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md)
 
@@ -24,6 +24,9 @@ Use `npm run preview` to serve the production build. Production is a static GitH
 - Import a position or a game's main line through **FEN / PGN**. Copy FEN exports the current position. Copy PGN exports the complete line on the active board.
 - **Move Spectrum** compares the legal roots at a common depth. On desktop, expand the ranked list to compare individual moves. **Tactics** shows plans for both sides, counters, mate and material alerts, and draw routes. **Game review** shows progress and a two-player summary first. Start review to open the evaluation graph, grade card, explanations, and best alternatives. Use the graph or Move history to jump to any analysed move.
 - **Release notes** opens the changelog inside the application. Settings persist on the device. Board positions and games remain in the current session, so export a PGN to keep them.
+- **Play** keeps its own game against the browser-local bot. Strength labels range from 400 to 2400 and are approximate. Premove during the bot’s turn, right-click a square to highlight it, or right-drag to draw an arrow. On touch, use **Mark board** and select two squares. Coaching and suggestion arrows are optional and start off.
+- **Set up position** lets you arrange pieces freely and choose the names, turn and castling rights. Applying the setup checks that the position can be analysed as standard chess.
+- The **Tactics** perspective follows the near side of the analysis board. Tap an idea to see its move on the preview board. Flip changes which opportunities are yours and which belong to the opponent.
 
 Swipe the panel below the board to switch between Lines, Spectrum and Tactics. Game Review has its own Move, Graph and Summary panels. Tabs also work by tapping or with the arrow keys.
 

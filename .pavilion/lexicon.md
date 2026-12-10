@@ -19,6 +19,8 @@
 | Four Winds | The search scheduler, result cache and deployment workflow. |
 | Open Wall | Board features, concrete plans and legal draw-route checks. |
 | Flower Book | The optional opening-move index used by game review. |
+| Sparring | The local timed bot game and staged coaching. |
+| Tile Ideas | Fork, pin and other recognisable moves distilled from engine lines. |
 | Wind budget | Depth and time allocations for the three search stages. |
 | Fortune | Scores, evaluation labels and centipawn-loss thresholds. |
 | Heavenly Hand | Conservative sacrifice detection within a principal variation. |

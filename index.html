@@ -15,7 +15,7 @@
         <img src="./bestmove.svg" width="37" height="37" alt="">
         <span class="brand-wordmark">BestMove <small>Chess</small></span>
       </a>
-      <span class="edition">1.2.0</span>
+      <span class="edition">1.3.0</span>
       <div class="header-actions">
         <button class="button releases-button" type="button" data-action="releases" aria-label="Release notes"><span data-icon="book"></span><span class="header-label">Release notes</span></button>
         <button id="theme" class="icon-button" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme"><span data-icon="moon"></span></button>
@@ -29,17 +29,19 @@
       <h1 id="title">Position analysis</h1>
       <button class="button position-button" type="button" data-action="position" aria-label="FEN / PGN"><span data-icon="upload"></span> Import</button>
       <div class="mode-switch" role="group" aria-label="Chess workbench mode">
+        <button type="button" data-mode="play" aria-pressed="false">Play</button>
         <button type="button" data-mode="position" aria-pressed="true">Analyse</button>
         <button type="button" data-mode="review" aria-pressed="false">Game review</button>
       </div>
     </section>
-    <div class="workspace">
+    <div class="workspace" id="analysis-workspace">
       <section class="board-area" aria-label="Chessboard workspace">
         <div id="study-banner" class="study-banner" hidden><span><span data-icon="branch"></span> Studying a line</span><button type="button" class="button" data-action="main">Back to game</button></div>
         <div class="board-meta">
           <div><span id="turn-icon" class="turn-icon"></span><strong id="turn">White to move</strong><span id="board-note" class="board-note"></span></div>
           <span id="move-number" class="mono move-number">Move 1</span>
         </div>
+        <div id="analysis-top"></div>
         <div class="board-body">
           <div class="eval-rail" id="eval-rail" role="img" aria-label="Position evaluation unavailable" data-state="empty">
             <span class="rail-side" aria-hidden="true">W</span>
@@ -52,6 +54,7 @@
             <svg id="arrows" class="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
           </div>
         </div>
+        <div id="analysis-bottom"></div>
         <div id="board-caption" class="board-caption" hidden></div>
         <button id="board-alert" class="board-alert" type="button" data-action="tactical-alert" aria-live="polite" hidden></button>
         <ul id="review-arrow-key" class="review-arrow-key" aria-label="Review arrows" hidden></ul>
@@ -65,9 +68,10 @@
           </div>
           <button class="icon-button" type="button" data-action="reset" aria-label="Reset board" title="Reset board"><span data-icon="reset"></span></button>
         </div>
+        <div class="board-tools"><button class="text-button" id="setup-button" type="button" data-action="setup">Set up position</button>
         <button class="text-button board-history" type="button" data-action="history">
           <span data-icon="history"></span> Move history <small id="move-count" class="mono"></small>
-        </button>
+        </button></div>
       </section>
 
       <aside class="details" aria-label="Analysis and history">
@@ -128,6 +132,11 @@
             <section id="tactics-panel" class="dock-slide" role="tabpanel" aria-labelledby="tactics-card">
               <div class="section-heading"><h2>Tactical ideas</h2></div>
               <div id="tactics-stack" class="tactics-stack"></div>
+              <div id="tactic-preview" class="tactic-preview" hidden>
+                <div class="table-frame"><div id="tactic-table" class="table" aria-hidden="true"></div><svg id="tactic-arrows" class="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg></div>
+                <p id="tactic-caption" aria-live="polite"></p>
+                <div class="play-tools"><button id="tactic-prev" class="button" type="button" data-action="tactic-prev">Back</button><button id="tactic-next" class="button" type="button" data-action="tactic-next">Next move</button></div>
+              </div>
             </section>
           </div>
         </section>
@@ -172,7 +181,54 @@
       </aside>
     </div>
 
-    <footer><span>BestMove Chess · 1.2.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
+    <div class="workspace" id="play-workspace" hidden>
+      <section class="board-area play-board" aria-label="Bot game">
+        <div id="play-top"></div>
+        <div class="table-frame">
+          <div id="play-table" class="table" role="group" aria-label="Game chessboard"></div>
+          <svg id="play-arrows" class="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+        </div>
+        <div id="play-bottom"></div>
+        <p id="match-state" class="match-state" role="status"></p>
+        <div class="play-tools">
+          <button type="button" class="button" data-match="mark" aria-pressed="false" title="Tap two squares to draw. Tap the same square twice to highlight it.">Mark board</button>
+          <button type="button" class="button" data-match="clear">Clear marks</button>
+          <button type="button" class="button" data-match="cancel-premove" hidden>Cancel premove</button>
+        </div>
+        <p class="section-note play-instructions">Right-click to highlight, right-drag for arrows. On touch, use Mark board. To premove, move a piece while the bot is thinking.</p>
+      </section>
+      <aside class="play-side" aria-label="Bot game controls">
+        <form id="new-match" class="tide-dock match-card">
+          <h2>Play the bot</h2>
+          <label>Your name <input name="player" placeholder="You" maxlength="24" autocomplete="off"></label>
+          <div class="match-options">
+            <label>Bot level <select name="level">
+              <option value="400">400 · Beginner</option><option value="800" selected>800 · Casual</option>
+              <option value="1200">1200 · Club</option><option value="1600">1600 · Advanced</option>
+              <option value="2000">2000 · Expert</option><option value="2400">2400 · Master</option>
+            </select></label>
+            <label>Play as <select name="color"><option value="w">White</option><option value="b">Black</option><option value="random">Random</option></select></label>
+            <label>Time control <select name="clock"><option value="3+2">3 + 2</option><option value="5+0">5 minutes</option><option value="10+0" selected>10 minutes</option><option value="15+10">15 + 10</option></select></label>
+          </div>
+          <p class="section-note">Levels are approximate Chess.com-style targets. Games run locally.</p>
+          <button class="button primary" type="submit">Start game</button>
+        </form>
+        <section class="tide-dock match-card" aria-label="Game assistance">
+          <label class="match-check"><input type="checkbox" name="coach"> Bot coaching</label>
+          <label class="match-check"><input type="checkbox" name="assist"> Show suggestion arrows</label>
+          <div class="coach-card" hidden>
+            <strong>Coach</strong><p id="coach-text" aria-live="polite"></p>
+            <button type="button" class="button" data-match="hint">Another hint</button>
+          </div>
+          <div class="play-tools">
+            <button type="button" class="button" data-match="resign" disabled>Resign</button>
+            <button type="button" class="button" data-match="draw" hidden>Claim draw</button>
+            <button type="button" class="button" data-match="review" disabled>Review finished game</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <footer><span>BestMove Chess · 1.3.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
   </main>
 
   <dialog id="history-dialog"><div class="dialog-shell">
@@ -223,6 +279,27 @@
     <div class="dialog-actions"><button class="button primary" type="button" data-action="import">Load position or game</button><button class="button" type="button" data-action="fen">Copy FEN</button><button class="button" type="button" data-action="pgn">Copy PGN</button></div>
   </div></dialog>
 
+  <dialog id="setup-dialog">
+    <div class="dialog-shell">
+      <div class="dialog-header"><h2>Set up a position</h2><button type="button" class="icon-button" data-action="close" aria-label="Close position editor"><span data-icon="close"></span></button></div>
+      <div class="setup-pieces" role="group" aria-label="Place or erase a piece"></div>
+      <div class="setup-board table-frame"><div class="table" role="group" aria-label="Editable chessboard"></div><svg class="arrows" aria-hidden="true"></svg></div>
+      <div class="match-options setup-options">
+        <label>White name <input name="setup-white" maxlength="32"></label>
+        <label>Black name <input name="setup-black" maxlength="32"></label>
+        <label>Side to move <select name="setup-turn"><option value="w">White</option><option value="b">Black</option></select></label>
+      </div>
+      <fieldset class="setup-castles"><legend>Castling rights</legend>
+        <label><input type="checkbox" name="castle" value="K"> White kingside</label><label><input type="checkbox" name="castle" value="Q"> White queenside</label>
+        <label><input type="checkbox" name="castle" value="k"> Black kingside</label><label><input type="checkbox" name="castle" value="q"> Black queenside</label>
+      </fieldset>
+      <p class="setup-status" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button" data-setup="clear">Clear board</button><button type="button" class="button" data-setup="start">Starting position</button>
+        <button type="button" class="button primary" data-setup="apply">Analyse position</button>
+      </div>
+    </div>
+  </dialog>
   <dialog id="promotion-dialog"><div class="dialog-shell">
     <div class="dialog-header"><h2>Promote pawn</h2><button class="icon-button" type="button" data-action="close" aria-label="Cancel promotion"><span data-icon="close"></span></button></div>
     <div id="promotion-tiles" class="promotion-tiles"></div>

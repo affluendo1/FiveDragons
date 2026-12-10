@@ -257,9 +257,13 @@ export class TileTable {
     if (this.cells.has(target)) this.cells.get(target).dataset.mark = tone;
   }
 
+  choices(square) {
+    return this.inputMoves ? this.inputMoves(square) : this.hand.moves({ square, verbose: true });
+  }
+
   paint() {
     const options = this.selected && !this.ended && this.pavilion.legal
-      ? this.hand.moves({ square: this.selected, verbose: true }) : [];
+      ? this.choices(this.selected) : [];
     const check = this.hand.inCheck();
     for (const [square, button] of this.cells) {
       const piece = this.hand.get(square);
@@ -269,7 +273,7 @@ export class TileTable {
       button.classList.toggle('check', check && piece?.type === 'k' && piece.color === this.hand.turn());
       button.classList.toggle('target', options.some(move => move.to === square));
       button.classList.toggle('capture', Boolean(piece));
-      button.classList.toggle('grabbable', !this.ended && piece?.color === this.hand.turn());
+      button.classList.toggle('grabbable', !this.ended && piece?.color === (this.inputColor ?? this.hand.turn()));
       if (this.play) button.tabIndex = square === this.tabTile ? 0 : -1;
       if (this.play) button.setAttribute('aria-label', piece ? square + ', ' + (piece.color === 'w' ? 'white ' : 'black ') + tileNames[piece.type] : square + ', empty');
       image.hidden = !piece;
@@ -287,10 +291,10 @@ export class TileTable {
     const piece = this.hand.get(square);
     if (this.selected === square) {
       this.selected = null;
-    } else if (piece?.color === this.hand.turn()) {
+    } else if (piece?.color === (this.inputColor ?? this.hand.turn())) {
       this.selected = square;
     } else if (this.selected) {
-      const moves = this.hand.moves({ square: this.selected, verbose: true }).filter(move => move.to === square);
+      const moves = this.choices(this.selected).filter(move => move.to === square);
       if (moves.length) {
         this.play(moves);
         return;
@@ -371,7 +375,7 @@ export class TileTable {
     const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-square]');
     if (!target || !this.table.contains(target)) return;
     const to = target.dataset.square;
-    const moves = this.hand.moves({ square: grabbed.square, verbose: true }).filter(move => move.to === to);
+    const moves = this.choices(grabbed.square).filter(move => move.to === to);
     if (!moves.length) return;
     this.landing = { from: grabbed.square, to, fen: this.snapshot.fen,
       x: event.clientX + grabbed.offsetX, y: event.clientY + grabbed.offsetY };

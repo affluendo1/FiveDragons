@@ -3,6 +3,7 @@ import '@fontsource-variable/inter/wght.css';
 import './tiles.css';
 import './workbench.css';
 import './studio.css';
+import './sparring.css';
 import releaseText from '../CHANGELOG.md?raw';
 import { Chess } from 'chess.js';
 import { River, handStatus, tileCode } from './hand.js';
@@ -13,8 +14,12 @@ import { faceSource, paintedArrows, TileTable } from './tile-table.js';
 import { seal } from './icons.js';
 import { describeTile, Lantern, readLine } from './lantern.js';
 import { Fan } from './fan.js';
-import { materialWind, tilePurpose, windName } from './open-wall.js';
+import { materialWind } from './open-wall.js';
 import { fullJadeAvailable, fullJadeRequested, recoverReview, switchJadeReview } from './jade-review.js';
+import { Sparring } from './sparring.js';
+import { showSeats, opposite } from './seats-bar.js';
+import { collectIdeas } from './tile-ideas.js';
+import { positionEditor } from './position-editor.js';
 import { reviewArrows } from './ledger.js';
 import { drawMoveGrade, drawReviewChart, drawReviewOverview } from './review-screen.js';
 
@@ -58,11 +63,24 @@ let alertedPosition;
 let spectrumExpanded = false;
 let view = {};
 let promotion;
+let tacticPreview;
 let paintRequest;
 const board = new TileTable(tiles, arrowLayer, moves => {
   if (moves.length === 1) play(moves[0]);
   else askPromotion(moves);
 });
+const sparring = new Sparring(byId('play-workspace'), askPromotion, game => {
+  main = game.fork();
+  active = 'main';
+  setMode('review');
+});
+const openEditor = positionEditor(byId('setup-dialog'), loaded => {
+  active = 'main';
+  main = loaded;
+  branch = undefined;
+  refresh();
+});
+const tacticBoard = new TileTable(byId('tactic-table'), byId('tactic-arrows'));
 const fourWinds = new FourWinds(snapshot => {
   view = snapshot;
   cancelAnimationFrame(paintRequest);
@@ -107,6 +125,7 @@ function setPavilion(key, value) {
   pavilion = next;
   sealPavilion(pavilion);
   updatePavilion();
+  if (mode === 'play') { sparring.show(pavilion); return; }
   if (['mode', 'depth', 'seconds', 'hash', 'arrows', 'variations', 'tactics'].includes(key)) {
     refresh({ keepSelection: true });
   } else {
@@ -121,7 +140,12 @@ function drawBoard() {
   const hand = current.hand;
   const status = handStatus(hand);
   const move = current.tiles[current.index - 1];
-  byId('turn').textContent = status.title;
+  const bottom = pavilion.flipped ? 'b' : 'w';
+  const names = { w: current.headers.White, b: current.headers.Black };
+  for (const color of ['w', 'b']) if (names[color] === '?') names[color] = '';
+  showSeats([byId('analysis-top'), byId('analysis-bottom')], current, bottom, names, pavilion);
+  byId('turn').textContent = status.ended ? status.title : (names[hand.turn()] || (hand.turn() === bottom ? 'Your turn' : 'Opponent to move'));
+  if (!status.ended && names[hand.turn()]) byId('turn').textContent += ' to move';
   byId('turn-icon').dataset.side = hand.turn();
   byId('board-note').textContent = status.note;
   byId('move-number').textContent = 'Move ' + hand.fen().split(' ')[5];
@@ -274,13 +298,14 @@ function chooseButton(option, label, className) {
 }
 
 function drawAnalysis() {
-  if (mode === 'review') return;
+  if (mode !== 'position') return;
   const hand = river().hand;
   const fen = hand.fen();
   if (rootFen !== fen) {
     rootFen = fen;
     hover = null;
     spectrumExpanded = false;
+    tacticPreview = null;
   }
   const side = hand.turn() === 'w' ? 1 : -1;
   const lines = view.lines ?? [];
@@ -300,17 +325,20 @@ function drawAnalysis() {
     container => drawLines(container, lines, end, fen));
   paintSection(spectrumStack, JSON.stringify([fen, view.spectrum, view.ended, pavilion.pieces]),
     container => drawSpectrum(container, fen));
-  const alert = pavilion.tactics && tacticalAlert(hand, strongest, end);
+  const found = pavilion.tactics && tacticalAlert(hand, strongest, end);
+  const bottom = pavilion.flipped ? 'b' : 'w';
+  const alert = found?.side ? { ...found, title: (found.side === bottom ? 'You' : 'Opponent') + found.title } : found;
   const notice = byId('board-alert');
   notice.hidden = !alert;
   notice.textContent = alert?.title ?? '';
   notice.dataset.tone = alert?.tone ?? '';
-  paintSection(tacticsStack, JSON.stringify([fen, view.tactics, view.draws, view.plans, alert, strongest?.pv.slice(0, 2), pavilion.tactics]),
+  paintSection(tacticsStack, JSON.stringify([fen, view.tactics, view.draws, view.plans, alert, lines.map(line => line.pv.slice(0, 2)), pavilion.tactics, pavilion.flipped, pavilion.pieces]),
     container => drawTactics(container, fen, alert));
   if (alert?.urgent && alertedPosition !== fen) {
     alertedPosition = fen;
     positionFan.select(2);
   }
+  drawTacticPreview(fen);
   refreshArrows();
 }
 
@@ -452,8 +480,8 @@ function tacticalAlert(hand, best, end) {
     text: 'The king has no legal escape, block or capture.' } : null;
   const route = view.draws?.routes.find(entry => entry.forced);
   if (best?.score.type === 'mate' && best.depth >= 4 && (best.score.value > 0 || !route)) {
-    const winner = windName(best.score.value > 0 ? hand.turn() : hand.turn() === 'w' ? 'b' : 'w');
-    return { title: winner + ' can force mate', tone: best.score.value > 0 ? 'best' : 'blunder', urgent: true,
+    const winner = best.score.value > 0 ? hand.turn() : opposite(hand.turn());
+    return { title: ' can force mate', side: winner, tone: best.score.value > 0 ? 'best' : 'blunder', urgent: true,
       text: 'Stockfish sees mate in ' + Math.abs(best.score.value) + ' at depth ' + best.depth + '. Follow the checks and replies in the line.',
       pv: best.pv };
   }
@@ -463,84 +491,114 @@ function tacticalAlert(hand, best, end) {
     text: route.pv.length === 1 ? 'This legal move reaches the draw immediately.' :
       'All legal replies in this checked continuation allow a draw. Follow the line to see the defence.', pv: route.pv };
   const gain = materialWind(hand.fen(), best);
-  if (gain) return { title: windName(hand.turn()) + ' can win material', tone: 'good', urgent: true,
+  if (gain) return { title: ' can win material', side: hand.turn(), tone: 'good', urgent: true,
     text: [gain.purpose, gain.capture.san + ' is the key capture. The shown exchanges gain ' + gain.material +
       ' points of material.'].filter(Boolean).join(' '), pv: gain.pv };
   return null;
 }
 
+function drawTacticPreview(fen) {
+  const preview = byId('tactic-preview');
+  preview.hidden = !tacticPreview || !pavilion.tactics;
+  if (preview.hidden) return;
+  const moves = readLine(fen, tacticPreview.pv);
+  const index = tacticPreview.index;
+  const move = moves[index];
+  if (!move) { preview.hidden = true; return; }
+  const hand = new Chess(move.before);
+  tacticBoard.show(hand, undefined, pavilion, true);
+  tacticBoard.mark(tileCode(move), tacticPreview.tone);
+  for (const [square, cell] of tacticBoard.cells) {
+    cell.toggleAttribute('data-tactic-target', tacticPreview.targets?.includes(square));
+  }
+  paintedArrows(byId('tactic-arrows'), [{ code: tileCode(move), tone: tacticPreview.tone, selected: true }], pavilion, false);
+  byId('tactic-caption').textContent = (index ? 'After ' + describeTile(moves[index - 1]) + ' · ' : '') + describeTile(move);
+  byId('tactic-prev').disabled = index === 0;
+  byId('tactic-next').disabled = index + 1 >= moves.length;
+}
+
 function drawTactics(container, fen, alert) {
-  const tactics = view.tactics;
-  const discoveries = tactics?.discoveries ?? [];
-  const traps = (view.draws?.routes ?? []).filter((route, index, routes) => route.pv.join() !== alert?.pv?.join() &&
-    routes.findIndex(candidate => candidate.kind === route.kind && candidate.pv[0] === route.pv[0]) === index);
-  const total = Number(Boolean(alert)) + Number(Boolean(tactics?.opportunity)) + discoveries.length + traps.length;
-  byId('tactic-indicator').textContent = total ? String(total) : '';
-  byId('tactics-card').classList.toggle('has-findings', Boolean(total));
   if (!pavilion.tactics) {
+    byId('tactic-indicator').textContent = '';
     container.append(create('p', 'panel-message', 'Turn on tactical alerts in Settings.'));
     return;
   }
-  const finding = ({ title, tone, text, pv }) => {
-    const card = create('article', 'wind-finding');
-    card.dataset.tone = tone;
-    card.append(create('h3', '', title), create('p', '', text));
-    if (pv?.length) {
-      const line = readLine(fen, pv.slice(0, 4)).map(move => move.san).join(' ');
-      if (line) card.append(chooseButton({ entry: { pv }, tone, label: '!' }, 'Show ' + line, 'tactical-button'));
-    }
-    container.append(card);
+  const bottom = pavilion.flipped ? 'b' : 'w';
+  const mover = river().hand.turn();
+  const tactics = view.tactics;
+  const discoveries = tactics?.discoveries ?? [];
+  const threats = discoveries.map(({ code, entry }) => [code, ...entry.pv]);
+  const ideas = collectIdeas(fen, (view.lines ?? []).filter(line => line.depth >= 5), threats);
+  const groups = Object.fromEntries(['Alerts', 'Your tactics', 'What to watch for'].map(label => {
+    const group = create('section', 'idea-group');
+    group.append(create('h3', 'wind-title', label));
+    container.append(group);
+    return [label, group];
+  }));
+  let count = 0;
+  const card = (group, { title, tone, text, pv, index = 0, targets }) => {
+    const panel = create('article', 'idea-card');
+    panel.dataset.tone = tone;
+    const move = pv && readLine(fen, pv.slice(0, index + 1)).at(-1);
+    const heading = create('strong', '', title);
+    if (move) {
+      const button = create('button', 'idea-open');
+      button.type = 'button';
+      button.dataset.focusCode = pv.join(' ') + '/' + index;
+      const piece = create('img');
+      piece.alt = '';
+      piece.src = faceSource({type: move.piece, color: move.color}, pavilion.pieces);
+      button.append(piece, heading, create('b', 'idea-arrow', '↗'));
+      button.addEventListener('click', () => {
+        tacticPreview = { pv, tone, index, targets };
+        drawTacticPreview(fen);
+        if (matchMedia('(max-width: 735px)').matches) byId('tactic-preview').scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      });
+      panel.append(button);
+    } else panel.append(heading);
+    if (text) panel.append(create('p', '', text));
+    group.append(panel);
+    count++;
   };
-  if (alert) finding(alert);
+  if (alert) card(groups.Alerts, { ...alert,
+    index: alert.side && alert.side !== mover && alert.pv?.length > 1 ? 1 : 0 });
   if (tactics?.opportunity) {
     const { entry, confirmed } = tactics.opportunity;
-    finding({ title: confirmed ? 'Brilliant opportunity' : 'Possible sacrifice', tone: 'brilliant', pv: entry.pv,
-      text: 'Material stays sacrificed after the immediate reply, and the engine still favours the move at depth ' + entry.depth + '.' });
+    card(groups.Alerts, { title: mover === bottom
+      ? confirmed ? 'Brilliant sacrifice available' : 'Possible sacrifice'
+      : confirmed ? 'Watch for a brilliant sacrifice' : 'Watch for a possible sacrifice',
+      tone: 'brilliant', pv: entry.pv, text: 'The engine finds compensation for the material given up.' });
   }
-  for (const trap of traps.slice(0, 3)) {
-    finding({ title: (trap.forced ? 'Draw available by ' : 'Possible trap by ') + drawName(trap.kind), tone: 'average',
-      text: trap.forced ? 'This continuation reaches a draw against the legal replies checked.' :
-        'The shown replies lead to a draw. The opponent may be able to play differently.', pv: trap.pv });
+  for (const [index, discovery] of discoveries.entries()) {
+    card(groups.Alerts, { title: mover === bottom ? discovery.special ? 'Watch for a sacrifice' : 'Watch for a mating trap'
+      : discovery.special ? 'Sacrifice if the opponent slips' : 'Mate if the opponent slips',
+      tone: mover === bottom ? 'blunder' : 'best', pv: threats[index], index: 1,
+      text: discovery.provisional ? 'Possible in the early search.' : 'This needs the first move in the preview.' });
   }
-  for (const { code, entry, special, provisional } of discoveries) {
-    const pv = [code, ...entry.pv];
-    const [candidate, reply] = readLine(fen, pv.slice(0, 2));
-    if (!reply) continue;
-    const safer = readLine(fen, view.lines?.[0]?.pv.slice(0, 1) ?? [])[0];
-    finding({ title: 'Watch out for ' + candidate.san + ' ' + reply.san, tone: 'blunder', pv,
-      text: (special ? 'The opponent has a possible sacrifice after ' : 'The opponent can force mate after ') + candidate.san +
-        (provisional ? ' in the shallow search.' : ' in the checked line.') +
-        (safer && safer.lan !== code ? ' Consider ' + safer.san + ' to avoid entering that line.' : '') });
+  const trap = view.draws?.routes.find(route => !route.forced && route.pv.join() !== alert?.pv?.join());
+  if (trap) card(groups.Alerts, { title: 'Draw trap by ' + drawName(trap.kind), tone: 'average', pv: trap.pv,
+    text: 'This needs the replies shown in the preview.' });
+  for (const idea of ideas.filter(idea => idea.color === bottom).slice(0, 5)) {
+    card(groups['Your tactics'], { ...idea, tone: 'good', text: idea.detail, index: idea.pv.length - 1 });
   }
-  if (view.plans?.length) {
-    const plans = create('div', 'wind-plans');
-    const engineLine = view.lines?.[0];
-    const examples = readLine(fen, engineLine?.pv.slice(0, 2) ?? []);
-    for (const { color, plans: ideas } of view.plans) {
-      const side = create('section', 'wind-side');
-      side.dataset.side = color;
-      side.append(create('h3', 'wind-title', windName(color) + '’s plans'));
-      const example = examples.find(move => move.color === color);
-      const purpose = example && tilePurpose(example);
-      if (purpose) {
-        const line = create('article', 'wind-idea');
-        const label = example === examples[0] ? example.san : example.san + ' after ' + examples[0].san;
-        line.append(create('h4', '', label), create('p', '', purpose),
-          chooseButton({ entry: engineLine, tone: 'best', label: '1', limit: 6 }, 'Show the line', 'tactical-button'));
-        side.append(line);
-      }
-      for (const { title, text, counter } of ideas) {
-        const idea = create('article', 'wind-idea');
-        const answer = create('p');
-        answer.append(create('strong', '', 'How to counter it'), document.createTextNode(' ' + counter));
-        idea.append(create('h4', '', title), create('p', '', text), answer);
-        side.append(idea);
-      }
-      plans.append(side);
+  for (const idea of ideas.filter(idea => idea.color !== bottom).slice(0, 5)) {
+    card(groups['What to watch for'], { ...idea, title: 'Opponent can ' + idea.title[0].toLowerCase() + idea.title.slice(1),
+      tone: 'bad', text: idea.detail, index: idea.pv.length - 1 });
+  }
+  for (const [label, color] of [['Your tactics', bottom], ['What to watch for', opposite(bottom)]]) {
+    const group = groups[label];
+    const plan = view.plans?.find(side => side.color === color)?.plans[0];
+    if (group.children.length === 1 && plan) {
+      const details = create('details', 'idea-plan');
+      details.append(create('summary', '', label === 'Your tactics' ? plan.title : 'Watch for ' + plan.title.toLowerCase()),
+        create('p', '', label === 'Your tactics' ? plan.text : plan.counter));
+      group.append(details);
     }
-    container.append(plans);
   }
-  if (!total && !view.plans?.length) container.append(create('p', 'panel-message', 'No further tactics in this finished position.'));
+  for (const group of Object.values(groups)) if (group.children.length === 1) group.remove();
+  byId('tactic-indicator').textContent = count ? String(count) : '';
+  byId('tactics-card').classList.toggle('has-findings', Boolean(count));
+  if (!container.children.length) container.append(create('p', 'panel-message', 'No tactical ideas found in this position.'));
 }
 
 function drawReview() {
@@ -664,16 +722,26 @@ function explore() {
 function setMode(next) {
   if (mode === next) return;
   paintFortune();
+  const previous = mode;
   mode = next;
-  active = 'main';
+  if (next === 'review' || previous === 'review' && next !== 'play') active = 'main';
   reviewAlternative = null;
   reviewVisited = false;
   document.documentElement.dataset.workbench = next;
-  byId('title').textContent = next === 'review' ? 'Game review' : 'Position analysis';
+  byId('title').textContent = next === 'play' ? 'Play chess' : next === 'review' ? 'Game review' : 'Position analysis';
+  byId('analysis-workspace').hidden = next === 'play';
+  byId('play-workspace').hidden = next !== 'play';
+  document.querySelector('.position-button').hidden = next === 'play';
+  byId('setup-button').hidden = next !== 'position';
   hover = null;
   lantern.pause();
   for (const button of document.querySelectorAll('[data-mode]')) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  }
+  if (mode === 'play') {
+    fourWinds.controller?.abort();
+    sparring.show(pavilion);
+    return;
   }
   if (mode !== 'review') byId('review-arrow-key').hidden = true;
   else byId('board-alert').hidden = true;
@@ -689,8 +757,8 @@ function play(move) {
   refresh();
 }
 
-function askPromotion(moves) {
-  promotion = moves;
+function askPromotion(moves, select = play) {
+  promotion = { moves, select };
   const options = byId('promotion-tiles');
   options.replaceChildren();
   for (const [piece, name] of Object.entries({ q: 'Queen', r: 'Rook', b: 'Bishop', n: 'Knight' })) {
@@ -772,6 +840,11 @@ document.addEventListener('click', event => {
     seek(action, ply);
   }
   if (action === 'study') explore();
+  if (action === 'setup') openEditor(river(), pavilion);
+  if ((action === 'tactic-prev' || action === 'tactic-next') && tacticPreview) {
+    tacticPreview = { ...tacticPreview, index: tacticPreview.index + (action === 'tactic-next' ? 1 : -1), targets: [] };
+    drawTacticPreview(river().hand.fen());
+  }
   if (action === 'tactical-alert') positionFan.select(2);
   if (action === 'main') {
     active = 'main';
@@ -819,7 +892,8 @@ document.addEventListener('click', event => {
   if (action === 'retry') refresh();
   if (action === 'promote') {
     byId('promotion-dialog').close();
-    play(promotion.find(move => move.promotion === piece));
+    const move = promotion.moves.find(move => move.promotion === piece);
+    if (move) promotion.select(move);
   }
   if (action === 'reset') {
     byId('reset-description').textContent = active === 'main'
@@ -853,7 +927,7 @@ document.addEventListener('change', event => {
 });
 
 document.addEventListener('keydown', event => {
-  if (event.defaultPrevented || document.querySelector('dialog[open]') ||
+  if (mode === 'play' || event.defaultPrevented || document.querySelector('dialog[open]') ||
       event.target.closest('input, textarea, select, [contenteditable]')) return;
   const shortcuts = { ArrowLeft: 'previous', ArrowRight: 'next', Home: 'first', End: 'last' };
   if (shortcuts[event.key]) {
