@@ -1,4 +1,4 @@
-name: Test and deploy Endline
+name: Test and deploy BestMove Chess
 
 on:
   push:
@@ -65,7 +65,7 @@ jobs:
           if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             exit 0
           fi
-          notes="$RUNNER_TEMP/endline-release.md"
-          printf '[Open Endline](https://affluendo1.github.io/FiveDragons/)\n\n' > "$notes"
+          notes="$RUNNER_TEMP/bestmove-release.md"
+          printf '[Open BestMove Chess](https://affluendo1.github.io/FiveDragons/)\n\n' > "$notes"
           awk -v version="$version" '/^## / { if (show) exit; show = ($NF == version); next } show { print }' CHANGELOG.md >> "$notes"
-          gh release create "v$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Endline $version" --notes-file "$notes"
+          gh release create "v$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "BestMove Chess $version" --notes-file "$notes"

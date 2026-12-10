@@ -56,7 +56,8 @@ export class Lantern {
     this.option = option;
     this.identity = option?.entry.pv.join(' ') ?? '';
     this.explicit = explicit;
-    this.moves = option ? readLine(this.fen, option.entry.pv.slice(0, 16)) : [];
+    const limit = option?.limit ?? 12;
+    this.moves = option ? readLine(this.fen, option.entry.pv.slice(0, limit)) : [];
     this.cursor = 0;
     this.paint();
     if (autoplay && this.moves.length) this.play();

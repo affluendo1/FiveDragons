@@ -15,20 +15,21 @@ export function readJade(line) {
 }
 
 export class Jade {
-  constructor(url, createWorker = source => new Worker(source)) {
+  constructor(url, createWorker = source => new Worker(source), startupTime = 20000) {
     this.waiters = new Map();
     this.worker = createWorker(url);
     this.worker.addEventListener('message', event => this.read(event.data));
     this.worker.addEventListener('error', () => this.fail(new Error('The browser could not start Stockfish.')));
-    this.ready = this.handshake('uci', 'uciok');
+    this.ready = this.handshake('uci', 'uciok', startupTime);
     this.ready.catch(() => {});
     this.hash = 16;
     this.multi = 1;
+    this.threads = 1;
   }
 
-  handshake(command, reply) {
+  handshake(command, reply, time = 20000) {
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => this.fail(new Error('Stockfish did not respond in time.')), 20000);
+      const timer = setTimeout(() => this.fail(new Error('Stockfish did not respond in time.')), time);
       this.waiters.set(reply, {
         resolve: () => { clearTimeout(timer); resolve(); },
         reject: error => { clearTimeout(timer); reject(error); },
@@ -59,15 +60,17 @@ export class Jade {
     this.searching?.finish(error);
   }
 
-  async search({ position, count, depth, time, hash, signal, roots, progress }) {
+  async search({ position, count, depth, time, hash, signal, roots, progress, threads = 1 }) {
     await this.ready;
     if (this.failed) throw this.failed;
     if (signal.aborted) throw stopError();
 
+    if (this.threads !== threads) this.worker.postMessage('setoption name Threads value ' + threads);
     if (this.hash !== hash) this.worker.postMessage('setoption name Hash value ' + hash);
     if (this.multi !== count) this.worker.postMessage('setoption name MultiPV value ' + count);
     this.hash = hash;
     this.multi = count;
+    this.threads = threads;
     await this.handshake('isready', 'readyok');
     if (signal.aborted) throw stopError();
 

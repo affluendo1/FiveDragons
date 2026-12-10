@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101916">
   <meta name="description" content="Explore chess positions, compare candidate moves and review games with Stockfish running locally in your browser.">
-  <link rel="icon" href="./endline.svg" type="image/svg+xml">
-  <title>Endline · Chess Analysis</title>
+  <link rel="icon" href="./bestmove.svg" type="image/svg+xml">
+  <title>BestMove Chess · Chess Analysis</title>
 </head>
 <body>
   <header class="top">
     <div class="top-inner">
-      <a class="brand" href="./" aria-label="Endline home">
-        <img src="./endline.svg" width="37" height="37" alt="">
-        <span>Endline</span>
+      <a class="brand" href="./" aria-label="BestMove Chess home">
+        <img src="./bestmove.svg" width="37" height="37" alt="">
+        <span class="brand-wordmark">BestMove <small>Chess</small></span>
       </a>
-      <span class="edition">1.1.2</span>
+      <span class="edition">1.2.0</span>
       <div class="header-actions">
         <button class="button releases-button" type="button" data-action="releases" aria-label="Release notes"><span data-icon="book"></span><span class="header-label">Release notes</span></button>
         <button id="theme" class="icon-button" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme"><span data-icon="moon"></span></button>
@@ -53,6 +53,7 @@
           </div>
         </div>
         <div id="board-caption" class="board-caption" hidden></div>
+        <button id="board-alert" class="board-alert" type="button" data-action="tactical-alert" aria-live="polite" hidden></button>
         <ul id="review-arrow-key" class="review-arrow-key" aria-label="Review arrows" hidden></ul>
         <div class="board-controls">
           <button class="icon-button" type="button" data-action="flip" aria-label="Flip board" title="Flip board"><span data-icon="flip"></span></button>
@@ -147,6 +148,8 @@
             </section>
             <section id="review-summary-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-summary">
               <div class="section-heading"><h2>Game summary</h2><span id="review-count" class="section-note"></span></div>
+              <div class="review-engine"><span><span id="review-engine-model" class="section-note" aria-live="polite">Standard engine</span><small id="review-engine-download" class="section-note" hidden> · Full engine downloads 108 MB on first use</small></span>
+                <button id="review-engine-switch" class="button" type="button" data-action="review-engine" hidden>Enable full engine</button></div>
           <div id="review-loading" class="review-loading" hidden>
             <div class="review-loader" aria-hidden="true"><span data-icon="engine"></span></div>
             <h3>Analysing the game</h3>
@@ -169,7 +172,7 @@
       </aside>
     </div>
 
-    <footer><span>Endline · 1.1.2</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
+    <footer><span>BestMove Chess · 1.2.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
   </main>
 
   <dialog id="history-dialog"><div class="dialog-shell">
@@ -237,11 +240,11 @@
   </div></dialog>
 
   <dialog id="about-dialog"><div class="dialog-shell">
-    <div class="dialog-header"><h2>About Endline</h2><button class="icon-button" type="button" data-action="close" aria-label="Close about"><span data-icon="close"></span></button></div>
-    <p>Endline is a free chess workbench for independent practice and post-game review. Analysis runs in your browser. Endline is independently developed.</p>
-    <p>For Chess.com games imported from PGN, Endline may look up public player avatars using the Chess.com Published-Data API. Endline is not affiliated with Chess.com.</p>
+    <div class="dialog-header"><h2>About BestMove Chess</h2><button class="icon-button" type="button" data-action="close" aria-label="Close about"><span data-icon="close"></span></button></div>
+    <p>BestMove Chess is a free chess workbench for independent practice and post-game review. Analysis runs in your browser. BestMove Chess is independently developed.</p>
+    <p>For Chess.com games imported from PGN, BestMove Chess may look up public player avatars using the Chess.com Published-Data API. BestMove Chess is not affiliated with Chess.com.</p>
     <ul class="credits">
-      <li>Stockfish 18 Lite, single-threaded · <a href="./jade/stockfish-GPL-3.0.txt">GPLv3</a> · <a href="./jade/stockfish-AUTHORS.txt">authors</a> · <a href="https://github.com/nmrugg/stockfish.js/tree/v18.0.0">corresponding source</a></li>
+      <li>Stockfish 18 Lite and full Stockfish 18 for compatible review sessions · <a href="./jade/stockfish-GPL-3.0.txt">GPLv3</a> · <a href="./jade/stockfish-AUTHORS.txt">authors</a> · <a href="https://github.com/nmrugg/stockfish.js/tree/v18.0.0">corresponding source</a></li>
       <li>chess.js · <a href="./jade/chess.js-BSD-2-Clause.txt">BSD 2-Clause</a></li>
       <li>Classic pieces by Alexis Luengas · <a href="./faces/classic/LICENSE.txt">Apache 2.0</a></li>
       <li>Illustrated pieces by RhosGFX · <a href="./faces/outline/LICENSE.txt">CC0 1.0</a></li>

@@ -6,9 +6,55 @@ import { handPhase, ledgerAccuracy, gradeReason, reviewArrows } from '../pavilio
 import { River, pearlLine, handStatus } from '../pavilion/hand.js';
 import { classifyTile, displayFortune, fiveDragons, fortuneGauge, heavenlyHand } from '../pavilion/fortune.js';
 import { Jade, readJade } from '../pavilion/jade.js';
-import { normalizePavilion, windBudget } from '../pavilion/pavilion.js';
+import { normalizePavilion, visibleLines, windBudget } from '../pavilion/pavilion.js';
+import { drawDoors, drawWind, materialWind, tilePurpose, windPlans } from '../pavilion/open-wall.js';
+import { FlowerBook } from '../pavilion/flower-book.js';
 
 const line = (move, value, depth = 14) => ({ pv: [move], score: { type: 'cp', value }, depth });
+
+test('five arrows require at least five lines and Off retains the configured variations', () => {
+  assert.equal(visibleLines(normalizePavilion({ arrows: 5, variations: 1 })), 5);
+  assert.equal(visibleLines(normalizePavilion({ arrows: 0, variations: 3 })), 3);
+});
+
+test('the draw scan keeps history, verifies immediate stalemate and flags unproven repetition', () => {
+  const stalemate = River.fromFEN('7k/5K2/8/6Q1/8/8/8/8 w - - 0 1');
+  assert.ok(drawDoors(stalemate.hand).routes.some(route => route.kind === 'stalemate' &&
+    route.pv[0] === 'g5g6' && route.forced));
+  const cycle = River.fromPGN('1. Nf3 Nf6 2. Ng1 Ng8 3. Nf3 Nf6 *');
+  const before = cycle.hand.fen();
+  assert.deepEqual(drawWind(cycle.hand, [{ pv: ['f3g1', 'f6g8'] }]), [
+    { kind: 'repetition', pv: ['f3g1', 'f6g8'], forced: false },
+  ]);
+  assert.equal(cycle.hand.fen(), before);
+  cycle.play('f3g1');
+  assert.deepEqual(drawDoors(cycle.hand).routes, [{ kind: 'repetition', pv: ['f6g8'], forced: true }]);
+  cycle.play('f6g8');
+  assert.equal(drawDoors(cycle.hand).current, 'repetition');
+});
+
+test('plans and review explanations point to actual pieces, squares and exchanges', () => {
+  const river = new River();
+  const plans = windPlans(river.hand);
+  assert.deepEqual(plans.map(side => side.color), ['w', 'b']);
+  assert.match(plans[1].plans[0].title, /b8/);
+  assert.match(tilePurpose(river.play('g1f3')), /d4 and e5/);
+  const fork = River.fromFEN('4k3/7q/8/3N4/8/8/8/4K3 w - - 0 1');
+  assert.match(tilePurpose(fork.play('d5f6')), /checks the king while attacking the queen on h7/);
+  const hanging = River.fromFEN('4k3/8/8/8/8/8/1q6/1R2K3 w - - 0 1');
+  assert.equal(materialWind(hanging.hand.fen(), line('b1b2', 500)).material, 9);
+  assert.equal(materialWind(hanging.hand.fen(), line('b1b2', 500, 5)), null);
+});
+
+test('opening lookups use position keys and identify only the matching legal move', () => {
+  const river = new River();
+  const book = new FlowerBook([{ fen: river.hand.fen(), move: 'e2e4', name: 'King’s Pawn Game', eco: 'B00' }]);
+  assert.deepEqual(book.find(river.hand, 'e2e4'), { name: 'King’s Pawn Game', eco: 'B00' });
+  assert.equal(book.find(river.hand, 'd2d4'), null);
+  const later = River.fromPGN('1. Nf3 Nf6 2. Ng1 Ng8 *');
+  assert.deepEqual(book.find(later.hand, 'e2e4'), book.find(river.hand, 'e2e4'));
+  assert.throws(() => new FlowerBook([{ fen: river.hand.fen(), move: 'e2e5', name: 'Illegal', eco: 'B00' }]));
+});
 
 test('forking a game keeps the original future and supports keyboard-style navigation', () => {
   const river = River.fromPGN('[Event "Sample"]\n\n1. e4 e5 2. Nf3 Nc6 *');

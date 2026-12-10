@@ -17,6 +17,8 @@
 | Seal | A small interface icon or a settings write, according to context. |
 | Jade | The Web Worker UCI adapter and the build script that copies the engine. |
 | Four Winds | The search scheduler, result cache and deployment workflow. |
+| Open Wall | Board features, concrete plans and legal draw-route checks. |
+| Flower Book | The optional opening-move index used by game review. |
 | Wind budget | Depth and time allocations for the three search stages. |
 | Fortune | Scores, evaluation labels and centipawn-loss thresholds. |
 | Heavenly Hand | Conservative sacrifice detection within a principal variation. |

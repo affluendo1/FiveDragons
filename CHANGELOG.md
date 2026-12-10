@@ -1,5 +1,19 @@
 # Release notes
 
+## 1.2 · 1.2.0
+
+### BestMove Chess
+- Renamed the site to BestMove Chess. Existing bookmarks and saved preferences still work.
+- Legal destinations appear as soon as you press a piece. A dragged piece settles from where you release it.
+- Large screens use a larger board beside a wider analysis panel. Five arrows show at least five candidate lines when available. Default line previews show up to three moves per side.
+- On desktop, Move Spectrum adds a labelled loss scale, a clearer card for each band and a ranked comparison of scored moves.
+
+### Tactics and review
+- Added specific plans for both sides and ways to counter them. Tactics separates verified draw routes from conditional traps and shows urgent mates, draw opportunities and material wins on the board.
+- Review compares moves at matching search depths and explains concrete ideas such as forks, development, open files and material exchanges when the line supports them.
+- Full Stockfish 18 is available in Game review on compatible devices. It uses up to four threads and preserves the game when switching engines.
+- Added opening book lookup and review annotations for a future opening dataset.
+
 ## 1.1.2 · 1.1.2
 
 ### Workbench

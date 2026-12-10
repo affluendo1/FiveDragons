@@ -7,12 +7,14 @@ import releaseText from '../CHANGELOG.md?raw';
 import { Chess } from 'chess.js';
 import { River, handStatus, tileCode } from './hand.js';
 import { FourWinds } from './four-winds.js';
-import { displayFortune, fortuneGauge, spectrumNames } from './fortune.js';
-import { normalizePavilion, openPavilion, sealPavilion, windBudget } from './pavilion.js';
+import { displayFortune, fortuneGauge, fortuneValue, spectrumNames } from './fortune.js';
+import { normalizePavilion, openPavilion, sealPavilion, visibleLines, windBudget } from './pavilion.js';
 import { faceSource, paintedArrows, TileTable } from './tile-table.js';
 import { seal } from './icons.js';
 import { describeTile, Lantern, readLine } from './lantern.js';
 import { Fan } from './fan.js';
+import { materialWind, tilePurpose, windName } from './open-wall.js';
+import { fullJadeAvailable, fullJadeRequested, recoverReview, switchJadeReview } from './jade-review.js';
 import { reviewArrows } from './ledger.js';
 import { drawMoveGrade, drawReviewChart, drawReviewOverview } from './review-screen.js';
 
@@ -52,6 +54,8 @@ let reviewAlternative;
 let hover;
 let reviewVisited = false;
 let rootFen;
+let alertedPosition;
+let spectrumExpanded = false;
 let view = {};
 let promotion;
 let paintRequest;
@@ -196,7 +200,7 @@ function paintFortune(reading, pending = false) {
 }
 
 function rankedOption(entry, index) {
-  return { entry, tone: index === 0 ? 'best' : index === 1 ? 'alt' : 'alternate', label: String(index + 1) };
+  return { entry, tone: index === 0 ? 'best' : index === 1 ? 'alt' : 'alternate', label: String(index + 1), limit: 6 };
 }
 
 function refreshArrows() {
@@ -250,7 +254,8 @@ function chooseButton(option, label, className) {
   button.dataset.tone = option.tone;
   const select = () => {
     button.closest('dialog')?.close();
-    lantern.load({ ...option, focus: className === 'candidate' }, { explicit: true, autoplay: pavilion.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches });
+    if (className === 'tactical-button' || className === 'spectrum-move') positionFan.select(0);
+    lantern.load({ ...option, focus: className !== 'spectrum-slot' }, { explicit: true, autoplay: pavilion.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches });
   };
   const spotlight = () => {
     hover = { option, button };
@@ -275,6 +280,7 @@ function drawAnalysis() {
   if (rootFen !== fen) {
     rootFen = fen;
     hover = null;
+    spectrumExpanded = false;
   }
   const side = hand.turn() === 'w' ? 1 : -1;
   const lines = view.lines ?? [];
@@ -289,13 +295,22 @@ function drawAnalysis() {
   state.lastElementChild.textContent = view.error ? 'Engine offline' : 'Live';
   state.title = view.error ?? (view.status === 'Ready' ? 'Search complete' : 'Scores update as the engine goes deeper');
   lantern.show(fen, strongest ? rankedOption(strongest, 0) : null, pavilion);
-  paintSection(lineStack, JSON.stringify([fen, lines.slice(0, pavilion.variations), end.ended, view.error, pavilion.pieces,
+  paintSection(lineStack, JSON.stringify([fen, lines.slice(0, visibleLines(pavilion)), end.ended, view.error, pavilion.pieces,
     lantern.explicit && lantern.option?.entry.pv[0]]),
     container => drawLines(container, lines, end, fen));
   paintSection(spectrumStack, JSON.stringify([fen, view.spectrum, view.ended, pavilion.pieces]),
     container => drawSpectrum(container, fen));
-  paintSection(tacticsStack, JSON.stringify([fen, view.tactics, view.ended, pavilion.tactics]),
-    container => drawTactics(container, fen));
+  const alert = pavilion.tactics && tacticalAlert(hand, strongest, end);
+  const notice = byId('board-alert');
+  notice.hidden = !alert;
+  notice.textContent = alert?.title ?? '';
+  notice.dataset.tone = alert?.tone ?? '';
+  paintSection(tacticsStack, JSON.stringify([fen, view.tactics, view.draws, view.plans, alert, strongest?.pv.slice(0, 2), pavilion.tactics]),
+    container => drawTactics(container, fen, alert));
+  if (alert?.urgent && alertedPosition !== fen) {
+    alertedPosition = fen;
+    positionFan.select(2);
+  }
   refreshArrows();
 }
 
@@ -303,7 +318,7 @@ function drawLines(container, lines, end, fen) {
   if (view.error) container.append(create('p', 'panel-message', view.error), actionButton('Retry engine', 'retry', 'button retry'));
   if (end.ended) container.append(create('p', 'panel-message', end.note));
   if (!lines.length) return;
-  for (const [index, entry] of lines.slice(0, pavilion.variations).entries()) {
+  for (const [index, entry] of lines.slice(0, visibleLines(pavilion)).entries()) {
     const move = readLine(fen, entry.pv.slice(0, 1))[0];
     if (!move) continue;
     const option = rankedOption(entry, index);
@@ -335,16 +350,22 @@ function drawSpectrum(container, fen) {
     const track = create('div', 'spectrum-track');
     const legend = create('div', 'spectrum-legend');
     legend.append(create('span', '', 'Best'), create('span', '', 'Greater loss'));
+    const ruler = create('div', 'spectrum-ruler mono');
+    for (const [loss, label] of [[0, '0'], [50, '−0.5'], [100, '−1'], [200, '−2'], [400, '−4+']]) {
+      const tick = create('span', '', label);
+      tick.style.left = spectrumPoint(loss);
+      ruler.append(tick);
+    }
     const tones = new Map(scan.entries.flatMap((entry, index) => entry ? [[entry.fieldRank, bandTones[index]]] : []));
-    for (const [index, loss] of scan.field.entries()) {
+    for (const [index, { loss }] of scan.field.entries()) {
       const tick = create('i', 'spectrum-tick');
       const tone = tones.get(index + 1);
-      tick.style.left = (2 + 96 * (1 - Math.exp(-loss / 175))) + '%';
+      tick.style.left = spectrumPoint(loss);
       tick.style.setProperty('--offset', String(index % 3 - 1));
       if (tone) tick.dataset.tone = tone;
       track.append(tick);
     }
-    scale.append(track, legend);
+    scale.append(track, ruler, legend);
     container.append(scale);
   }
   const grid = create('div', 'spectrum-grid');
@@ -362,6 +383,9 @@ function drawSpectrum(container, fen) {
     const move = readLine(fen, entry.pv.slice(0, 1))[0];
     if (!move) continue;
     const button = chooseButton({ entry, tone, label: ['B', 'G', 'M', 'L', '!'][index] }, '', 'spectrum-slot');
+    const image = create('img', 'band-piece');
+    image.alt = '';
+    image.src = faceSource({ color: move.color, type: move.piece }, pavilion.pieces);
     button.setAttribute('aria-label', heading + ', ' + describeTile(move) + ', score ' + displayFortune(entry.score) + ' for the side to move');
     button.title = entry.relative ? 'Relative rank ' + entry.fieldRank + ' of ' + scan.count : describeTile(move);
     const loss = entry.loss ?? 0;
@@ -369,47 +393,154 @@ function drawSpectrum(container, fen) {
     const fill = create('i');
     fill.style.width = Math.max(4, Math.min(100, (1 - Math.exp(-loss / 175)) * 100)) + '%';
     bar.append(fill);
+    const icon = create('span', 'band-move');
+    icon.append(image, create('strong', 'mono', move.san));
     button.append(create('span', 'band-title', heading),
-      create('strong', 'mono', move.san), create('small', 'mono', move.from + ' → ' + move.to), bar,
+      icon, create('small', 'mono', move.from + ' → ' + move.to), bar,
       create('span', 'band-score mono', loss > 999 ? 'Mate swing' : (loss ? '−' : '') + (loss / 100).toFixed(2)));
     grid.append(button);
   }
   container.append(grid);
+  if (!scan?.field?.length) return;
+  const expanded = create('details', 'spectrum-ranked');
+  expanded.open = spectrumExpanded;
+  const showMoves = () => {
+    if (!expanded.open || expanded.childElementCount > 1) return;
+    const rows = create('div', 'spectrum-ranked-grid');
+    for (const entry of scan.field) {
+      const moves = readLine(fen, entry.pv.slice(0, 3));
+      if (!moves.length) continue;
+      const button = chooseButton({ entry, tone: entry.fieldRank === 1 ? 'best' : 'alt', label: String(entry.fieldRank) }, '', 'spectrum-move');
+      button.append(create('span', 'mono', String(entry.fieldRank)),
+        create('strong', 'mono', moves[0].san),
+        create('small', 'mono', moves.slice(1).map(move => move.san).join(' ')),
+        create('span', 'mono', displayFortune(entry.score)));
+      rows.append(button);
+    }
+    expanded.append(rows);
+  };
+  expanded.addEventListener('toggle', () => {
+    if (!expanded.isConnected) return;
+    spectrumExpanded = expanded.open;
+    showMoves();
+  });
+  expanded.append(create('summary', '', 'Compare all ' + scan.field.length + ' scored moves'));
+  showMoves();
+  container.append(expanded);
 }
 
-function drawTactics(container, fen) {
+function spectrumPoint(loss) {
+  return (2 + 96 * (1 - Math.exp(-loss / 175))) + '%';
+}
+
+function drawName(kind) {
+  if (kind === 'mixed') return 'stalemate or repetition';
+  return kind === 'stalemate' ? 'stalemate' : 'threefold repetition';
+}
+
+function tacticalAlert(hand, best, end) {
+  if (view.draws?.current) {
+    const kind = view.draws.current;
+    if (end.title === 'Fivefold repetition') return { title: 'Draw by fivefold repetition', tone: 'average', urgent: true,
+      text: 'The same position occurred five times in the recorded line, ending the game.' };
+    return { title: kind === 'repetition' ? 'Draw by repetition available' : 'Stalemate',
+      tone: 'average', urgent: true, text: kind === 'repetition'
+        ? 'This same position has occurred at least three times. The recorded move history supports a draw claim.'
+        : 'The side to move has no legal move and is outside check.' };
+  }
+  if (end.ended) return hand.isCheckmate() ? { title: end.note + ' by checkmate', tone: 'best', urgent: true,
+    text: 'The king has no legal escape, block or capture.' } : null;
+  const route = view.draws?.routes.find(entry => entry.forced);
+  if (best?.score.type === 'mate' && best.depth >= 4 && (best.score.value > 0 || !route)) {
+    const winner = windName(best.score.value > 0 ? hand.turn() : hand.turn() === 'w' ? 'b' : 'w');
+    return { title: winner + ' can force mate', tone: best.score.value > 0 ? 'best' : 'blunder', urgent: true,
+      text: 'Stockfish sees mate in ' + Math.abs(best.score.value) + ' at depth ' + best.depth + '. Follow the checks and replies in the line.',
+      pv: best.pv };
+  }
+  const leading = best && fortuneValue(best.score) >= 130;
+  if (route) return { title: leading ? 'Watch for ' + drawName(route.kind) : 'Draw available by ' + drawName(route.kind),
+    tone: leading ? 'bad' : 'average', urgent: !leading && (Boolean(best) || route.kind === 'repetition'),
+    text: route.pv.length === 1 ? 'This legal move reaches the draw immediately.' :
+      'All legal replies in this checked continuation allow a draw. Follow the line to see the defence.', pv: route.pv };
+  const gain = materialWind(hand.fen(), best);
+  if (gain) return { title: windName(hand.turn()) + ' can win material', tone: 'good', urgent: true,
+    text: [gain.purpose, gain.capture.san + ' is the key capture. The shown exchanges gain ' + gain.material +
+      ' points of material.'].filter(Boolean).join(' '), pv: gain.pv };
+  return null;
+}
+
+function drawTactics(container, fen, alert) {
   const tactics = view.tactics;
-  const total = Number(Boolean(tactics?.opportunity)) + (tactics?.discoveries.length ?? 0);
+  const discoveries = tactics?.discoveries ?? [];
+  const traps = (view.draws?.routes ?? []).filter((route, index, routes) => route.pv.join() !== alert?.pv?.join() &&
+    routes.findIndex(candidate => candidate.kind === route.kind && candidate.pv[0] === route.pv[0]) === index);
+  const total = Number(Boolean(alert)) + Number(Boolean(tactics?.opportunity)) + discoveries.length + traps.length;
   byId('tactic-indicator').textContent = total ? String(total) : '';
   byId('tactics-card').classList.toggle('has-findings', Boolean(total));
   if (!pavilion.tactics) {
     container.append(create('p', 'panel-message', 'Turn on tactical alerts in Settings.'));
     return;
   }
+  const finding = ({ title, tone, text, pv }) => {
+    const card = create('article', 'wind-finding');
+    card.dataset.tone = tone;
+    card.append(create('h3', '', title), create('p', '', text));
+    if (pv?.length) {
+      const line = readLine(fen, pv.slice(0, 4)).map(move => move.san).join(' ');
+      if (line) card.append(chooseButton({ entry: { pv }, tone, label: '!' }, 'Show ' + line, 'tactical-button'));
+    }
+    container.append(card);
+  };
+  if (alert) finding(alert);
   if (tactics?.opportunity) {
     const { entry, confirmed } = tactics.opportunity;
-    const move = readLine(fen, entry.pv.slice(0, 1))[0];
-    const row = create('div', 'tactic-row');
-    row.append(create('strong', 'tactic-tag', confirmed ? 'Brilliant opportunity' : 'Possible brilliant move'),
-      chooseButton({ entry, tone: 'brilliant', label: '★' }, move.san + ' · ' + move.from + ' → ' + move.to, 'tactical-button'),
-      create('p', '', 'A material sacrifice that holds up in the current line · Depth ' + entry.depth));
-    container.append(row);
+    finding({ title: confirmed ? 'Brilliant opportunity' : 'Possible sacrifice', tone: 'brilliant', pv: entry.pv,
+      text: 'Material stays sacrificed after the immediate reply, and the engine still favours the move at depth ' + entry.depth + '.' });
   }
-  for (const { code, entry, special, provisional } of tactics?.discoveries ?? []) {
-    const continuation = [code, ...entry.pv];
-    const [candidate, reply] = readLine(fen, continuation.slice(0, 2));
+  for (const trap of traps.slice(0, 3)) {
+    finding({ title: (trap.forced ? 'Draw available by ' : 'Possible trap by ') + drawName(trap.kind), tone: 'average',
+      text: trap.forced ? 'This continuation reaches a draw against the legal replies checked.' :
+        'The shown replies lead to a draw. The opponent may be able to play differently.', pv: trap.pv });
+  }
+  for (const { code, entry, special, provisional } of discoveries) {
+    const pv = [code, ...entry.pv];
+    const [candidate, reply] = readLine(fen, pv.slice(0, 2));
     if (!reply) continue;
-    const row = create('div', 'tactic-row');
-    row.append(create('strong', 'tactic-tag', 'Conditional threat' + (provisional ? ' · Early find' : '')),
-      chooseButton({ entry: { pv: continuation }, tone: 'blunder', label: '!' }, candidate.san + ' → ' + reply.san, 'tactical-button'),
-      create('p', '', (special ? (special.confirmed ? 'Brilliant reply' : 'Possible sacrifice') : 'Opponent can force mate') +
-        ' after ' + candidate.san + ' · Depth ' + entry.depth));
-    container.append(row);
+    const safer = readLine(fen, view.lines?.[0]?.pv.slice(0, 1) ?? [])[0];
+    finding({ title: 'Watch out for ' + candidate.san + ' ' + reply.san, tone: 'blunder', pv,
+      text: (special ? 'The opponent has a possible sacrifice after ' : 'The opponent can force mate after ') + candidate.san +
+        (provisional ? ' in the shallow search.' : ' in the checked line.') +
+        (safer && safer.lan !== code ? ' Consider ' + safer.san + ' to avoid entering that line.' : '') });
   }
-  if (!total) {
-    container.append(create('p', 'panel-message', tactics && !tactics.working ?
-      'No qualifying tactic in the sampled replies.' : 'Checking the position for tactics.'));
+  if (view.plans?.length) {
+    const plans = create('div', 'wind-plans');
+    const engineLine = view.lines?.[0];
+    const examples = readLine(fen, engineLine?.pv.slice(0, 2) ?? []);
+    for (const { color, plans: ideas } of view.plans) {
+      const side = create('section', 'wind-side');
+      side.dataset.side = color;
+      side.append(create('h3', 'wind-title', windName(color) + '’s plans'));
+      const example = examples.find(move => move.color === color);
+      const purpose = example && tilePurpose(example);
+      if (purpose) {
+        const line = create('article', 'wind-idea');
+        const label = example === examples[0] ? example.san : example.san + ' after ' + examples[0].san;
+        line.append(create('h4', '', label), create('p', '', purpose),
+          chooseButton({ entry: engineLine, tone: 'best', label: '1', limit: 6 }, 'Show the line', 'tactical-button'));
+        side.append(line);
+      }
+      for (const { title, text, counter } of ideas) {
+        const idea = create('article', 'wind-idea');
+        const answer = create('p');
+        answer.append(create('strong', '', 'How to counter it'), document.createTextNode(' ' + counter));
+        idea.append(create('h4', '', title), create('p', '', text), answer);
+        side.append(idea);
+      }
+      plans.append(side);
+    }
+    container.append(plans);
   }
+  if (!total && !view.plans?.length) container.append(create('p', 'panel-message', 'No further tactics in this finished position.'));
 }
 
 function drawReview() {
@@ -431,6 +562,12 @@ function drawReview() {
   byId('review-empty').hidden = loading || overview;
   byId('review-intro').textContent = report.error ?? 'Play a move or import a PGN to review a game.';
   byId('review-count').textContent = report.total ? progress + ' / ' + report.total + ' moves' : '';
+  byId('review-engine-model').textContent = report.engine ?? 'Standard engine';
+  const engineControl = byId('review-engine-switch');
+  engineControl.hidden = !fullJadeRequested() && !fullJadeAvailable();
+  engineControl.textContent = fullJadeRequested() ? 'Use standard engine' : 'Enable full engine';
+  byId('review-engine-download').hidden = engineControl.hidden || fullJadeRequested();
+  engineControl.title = fullJadeRequested() ? 'Reload and preserve this game' : 'Reload and preserve this game. First use downloads about 108 MB.';
   if (loading) {
     const meter = byId('review-progress');
     meter.max = report.total;
@@ -539,6 +676,7 @@ function setMode(next) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   }
   if (mode !== 'review') byId('review-arrow-key').hidden = true;
+  else byId('board-alert').hidden = true;
   byId('position-dock').hidden = mode === 'review';
   byId('game-review').hidden = mode !== 'review';
   if (mode === 'review') reviewFan.select(2, false);
@@ -634,6 +772,7 @@ document.addEventListener('click', event => {
     seek(action, ply);
   }
   if (action === 'study') explore();
+  if (action === 'tactical-alert') positionFan.select(2);
   if (action === 'main') {
     active = 'main';
     refresh();
@@ -645,6 +784,16 @@ document.addEventListener('click', event => {
     else lantern.play();
   }
   if (action === 'review-start') startReview();
+  if (action === 'review-engine') {
+    button.disabled = true;
+    const full = !fullJadeRequested();
+    const game = { pgn: main.pgn(), index: main.index };
+    byId('review-engine-model').textContent = 'Saving the game before reloading…';
+    switchJadeReview(full, game).catch(error => {
+      byId('review-engine-model').textContent = error.message;
+      button.disabled = false;
+    });
+  }
   if (action === 'review-return') {
     const index = reviewAlternative;
     reviewAlternative = null;
@@ -731,4 +880,11 @@ function drawReleases() {
 for (const container of document.querySelectorAll('[data-icon]')) container.innerHTML = seal(container.dataset.icon);
 drawReleases();
 updatePavilion();
-refresh();
+const recovered = recoverReview();
+if (recovered) {
+  try {
+    main = River.fromPGN(recovered.pgn);
+    main.seek(recovered.index);
+    setMode('review');
+  } catch { refresh(); }
+} else refresh();

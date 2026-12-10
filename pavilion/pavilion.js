@@ -1,4 +1,4 @@
-const scrollKey = 'endline.preferences.v1';
+const scrollKey = 'bestmove-chess.preferences.v1';
 
 export const winds = {
   auto: { depth: 20, time: 2300, previewDepth: 11, previewTime: 250, quickSpectrumDepth: 5,
@@ -43,7 +43,7 @@ export function normalizePavilion(raw = {}) {
 
 export function openPavilion() {
   try {
-    return normalizePavilion(JSON.parse(localStorage.getItem(scrollKey)));
+    return normalizePavilion(JSON.parse(localStorage.getItem(scrollKey) ?? localStorage.getItem('endline.preferences.v1')));
   } catch {
     return { ...pavilionDefaults };
   }
@@ -66,4 +66,8 @@ export function windBudget(pavilion) {
     spectrumTime: Math.min(8000, pavilion.seconds * 850),
     tacticTime: Math.min(3000, pavilion.seconds * 350),
   };
+}
+
+export function visibleLines(pavilion) {
+  return Math.max(pavilion.arrows, pavilion.variations);
 }

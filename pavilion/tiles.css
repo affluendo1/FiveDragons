@@ -186,6 +186,7 @@ svg { display: block; width: 19px; height: 19px; }
 .square.target.capture { box-shadow: inset 0 0 0 4px #21392bb5; }
 .arrows { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 2; }
 .drag-piece { position: fixed; z-index: 5; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 4px 4px #141714a0); }
+.drag-source > .piece { visibility: hidden; }
 .board-controls { display: flex; align-items: center; justify-content: space-between; gap: 7px; padding-top: 10px; }
 .navigation { display: flex; gap: 5px; }
 .navigation button { border-color: transparent; }

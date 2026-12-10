@@ -145,7 +145,7 @@ export class TileTable {
     this.animations = [];
     if (!play) return;
     this.table.addEventListener('click', event => {
-      if (this.ignoreClick) return;
+      if (this.ignoreClick && event.detail !== 0) return;
       const square = event.target.closest('[data-square]')?.dataset.square;
       if (square) this.choose(square);
     });
@@ -154,7 +154,10 @@ export class TileTable {
     window.addEventListener('pointermove', event => this.drag(event), { passive: true });
     window.addEventListener('pointerup', event => this.drop(event));
     window.addEventListener('pointercancel', event => {
-      if (event.pointerId === this.grabbed?.pointer) this.endGrab();
+      if (event.pointerId !== this.grabbed?.pointer) return;
+      this.selected = this.grabbed.previousSelection;
+      this.endGrab();
+      this.paint();
     });
   }
 
@@ -193,7 +196,10 @@ export class TileTable {
     const flipped = previousFlip !== pavilion.flipped;
     this.hand = hand;
     this.snapshot = { fen, faces };
+    const landing = this.landing;
     if (changed || flipped) {
+      this.endGrab();
+      this.landing = null;
       paintedArrows(this.layer, [], pavilion);
       this.mark(null);
     }
@@ -221,12 +227,15 @@ export class TileTable {
         const [toX, toY] = tilePoint(target, this.flipped);
         const cell = this.cells.get(target);
         const image = cell.firstElementChild;
-        const dx = (fromX - toX) * cellSize / 100;
-        const dy = (fromY - toY) * cellSize / 100;
+        const dropped = !flipped && landing?.fen === before && origin === landing.from && target === landing.to;
+        const box = dropped && cell.getBoundingClientRect();
+        const dx = dropped ? landing.x - (box.left + box.width / 2) : (fromX - toX) * cellSize / 100;
+        const dy = dropped ? landing.y - (box.top + box.height / 2) : (fromY - toY) * cellSize / 100;
+        if (Math.hypot(dx, dy) < 1) continue;
         const animation = image.animate([
           { transform: 'translate(' + dx + 'px, ' + dy + 'px)' },
           { transform: 'translate(0, 0)' },
-        ], { duration: flipped ? 290 : 210, easing: 'cubic-bezier(.18,.73,.31,1)' });
+        ], { duration: dropped ? 135 : flipped ? 290 : 210, easing: 'cubic-bezier(.18,.73,.31,1)' });
         cell.classList.add('moving-piece');
         animation.finished.catch(() => {}).finally(() => {
           if (!image.getAnimations().length) cell.classList.remove('moving-piece');
@@ -273,6 +282,7 @@ export class TileTable {
 
   choose(square) {
     if (this.ended) return;
+    this.landing = null;
     this.tabTile = square;
     const piece = this.hand.get(square);
     if (this.selected === square) {
@@ -311,7 +321,17 @@ export class TileTable {
     if (event.button !== 0 || this.grabbed) return;
     const button = event.target.closest('.grabbable');
     if (!button) return;
-    this.grabbed = { pointer: event.pointerId, square: button.dataset.square, x: event.clientX, y: event.clientY };
+    const square = button.dataset.square;
+    const box = button.firstElementChild.getBoundingClientRect();
+    this.landing = null;
+    this.grabbed = {
+      button, square, pointer: event.pointerId, previousSelection: this.selected,
+      x: event.clientX, y: event.clientY, width: box.width,
+      offsetX: box.left + box.width / 2 - event.clientX,
+      offsetY: box.top + box.height / 2 - event.clientY,
+    };
+    this.selected = this.tabTile = square;
+    this.paint();
   }
 
   drag(event) {
@@ -319,31 +339,43 @@ export class TileTable {
     if (!grabbed || event.pointerId !== grabbed.pointer) return;
     if (!this.ghost && Math.hypot(event.clientX - grabbed.x, event.clientY - grabbed.y) < 7) return;
     if (!this.ghost) {
-      this.ghost = this.cells.get(grabbed.square).firstElementChild.cloneNode();
+      this.ghost = grabbed.button.firstElementChild.cloneNode();
       this.ghost.className = 'drag-piece';
-      this.ghost.style.width = this.cells.get(grabbed.square).offsetWidth * .9 + 'px';
+      this.ghost.style.width = grabbed.width + 'px';
       document.body.append(this.ghost);
-      this.selected = grabbed.square;
-      this.paint();
+      grabbed.button.classList.add('drag-source');
     }
-    this.ghost.style.left = event.clientX + 'px';
-    this.ghost.style.top = event.clientY + 'px';
+    this.ghost.style.left = event.clientX + grabbed.offsetX + 'px';
+    this.ghost.style.top = event.clientY + grabbed.offsetY + 'px';
   }
 
   endGrab() {
+    this.grabbed?.button.classList.remove('drag-source');
     this.grabbed = null;
     this.ghost?.remove();
     this.ghost = null;
   }
 
   drop(event) {
-    if (event.pointerId !== this.grabbed?.pointer) return;
+    const grabbed = this.grabbed;
+    if (event.pointerId !== grabbed?.pointer) return;
     const dragged = Boolean(this.ghost);
     this.endGrab();
-    if (!dragged) return;
     this.ignoreClick = true;
     setTimeout(() => { this.ignoreClick = false; }, 0);
+    if (!dragged) {
+      if (grabbed.previousSelection === grabbed.square) this.selected = null;
+      this.paint();
+      return;
+    }
     const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-square]');
-    if (target && this.table.contains(target)) this.choose(target.dataset.square);
+    if (!target || !this.table.contains(target)) return;
+    const to = target.dataset.square;
+    const moves = this.hand.moves({ square: grabbed.square, verbose: true }).filter(move => move.to === to);
+    if (!moves.length) return;
+    this.landing = { from: grabbed.square, to, fen: this.snapshot.fen,
+      x: event.clientX + grabbed.offsetX, y: event.clientY + grabbed.offsetY };
+    this.tabTile = to;
+    this.play(moves);
   }
 }

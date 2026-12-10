@@ -36,7 +36,7 @@ function playerCard(seat, accuracy) {
   const details = node('div', 'seat-details');
   details.append(node('strong', 'seat-name', seat.name), node('span', 'seat-side', seat.color + (seat.rating ? ' · ' + seat.rating + ' PGN Elo' : '')));
   const score = node('div', 'seat-accuracy');
-  score.append(node('strong', 'mono', accuracy ?? '—'), node('span', 'section-note', 'Endline accuracy'));
+  score.append(node('strong', 'mono', accuracy ?? '—'), node('span', 'section-note', 'BestMove Chess accuracy'));
   card.append(avatar, details, score);
   seatPortrait(seat).then(source => {
     if (!source || !avatar.isConnected) return;
@@ -89,7 +89,7 @@ export function drawReviewOverview(report, headers) {
 
 export function drawMoveGrade(entry, move, pinned, pending) {
   const panel = id('review-selection');
-  const key = [entry?.index, entry?.label, entry?.depth, move?.lan, pinned, pending].join('/');
+  const key = JSON.stringify([entry, move?.before, move?.lan, pinned, pending]);
   if (panel.dataset.key === key) return;
   panel.dataset.key = key;
   panel.replaceChildren();
@@ -102,16 +102,18 @@ export function drawMoveGrade(entry, move, pinned, pending) {
   panel.dataset.quality = pinned ? 'best' : label.toLowerCase();
   const title = node('div', 'grade-title');
   const heading = node('h3', 'grade-heading', pinned ? 'Best alternative' : label);
-  const san = node('span', 'grade-san mono', move.san);
+  const alternative = entry?.best && pearlLine(move.before, entry.best.pv.slice(0, 1))[0]?.san;
+  const shown = pinned && alternative ? alternative : move.san;
+  const san = node('span', 'grade-san mono', shown);
   const fullMove = move.before.split(' ')[5];
-  san.textContent = fullMove + (move.color === 'w' ? '. ' : '… ') + move.san;
+  san.textContent = fullMove + (move.color === 'w' ? '. ' : '… ') + shown;
   title.append(badge(pinned ? 'Best' : label), heading, san);
-  panel.append(title, node('p', 'grade-reason', pending ? 'The review will score this move when it reaches this position.' : gradeReason(entry, move)));
+  panel.append(title, node('p', 'grade-reason', pending ? 'The review will score this move when it reaches this position.' : gradeReason(entry, move, pinned)));
+  if (entry?.book && !pinned) panel.append(node('p', 'review-book', 'Book move · ' + entry.book.eco + ' ' + entry.book.name));
 
   if (entry?.best && entry.played) {
     const playedLabel = displayFortune(entry.played.score);
     const bestLabel = displayFortune(entry.best.score);
-    const alternative = pearlLine(move.before, entry.best.pv.slice(0, 1))[0]?.san;
     const scores = node('div', 'grade-scores');
     scores.append(node('span', '', 'Played ' + move.san + ' ' + playedLabel));
     if (alternative && entry.label !== 'Best' && entry.best.pv[0] !== entry.played.pv[0]) {
@@ -120,7 +122,14 @@ export function drawMoveGrade(entry, move, pinned, pending) {
       if (!pinned) toggle.dataset.reviewIndex = String(entry.index);
       panel.append(scores, toggle);
     } else panel.append(scores);
-    scores.title = 'Engine scores for the mover at depth ' + entry.depth;
+    scores.title = entry.depth ? 'Engine scores for the mover at depth ' + entry.depth : 'Score from the finished position';
+    const entryLine = pinned ? entry.best : entry.played;
+    const continuation = pearlLine(move.before, entryLine.pv.slice(0, 6));
+    if (continuation.length > 1) {
+      const line = node('p', 'review-continuation');
+      line.append(node('strong', '', 'Engine line'), node('span', 'mono', continuation.map(tile => tile.san).join(' ')));
+      panel.append(line);
+    }
   }
 }
 

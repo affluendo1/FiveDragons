@@ -1,5 +1,6 @@
 import { displayFortune } from './fortune.js';
 import { pearlLine, tileCode } from './hand.js';
+import { readWind, tilePurpose } from './open-wall.js';
 
 export const ledgerLabels = ['Brilliant', 'Great', 'Best', 'Excellent', 'Good', 'Forced', 'Inaccuracy', 'Mistake', 'Miss', 'Blunder'];
 export const phaseNames = ['Opening', 'Middlegame', 'Endgame'];
@@ -26,41 +27,52 @@ export function ledgerAccuracy(entries) {
   return Math.max(0, .7 * mean + .3 * guardedMean).toFixed(1);
 }
 
-export function gradeReason(entry, move) {
+export function gradeReason(entry, move, pinned = false) {
+  if (entry?.terminal && !pinned) {
+    if (entry.terminal === 'mate') return 'This delivers checkmate. The king has no legal escape, block or capture.';
+    if (entry.terminal === 'stalemate') return 'The opponent has no legal move and their king is outside check, so the game is drawn.';
+    return 'This position is drawn by ' + entry.terminal + '.';
+  }
   if (entry?.label === 'Forced') return 'This was the only legal move. Forced moves are excluded from accuracy.';
-  if (!entry?.best || !entry.played) return 'Stockfish didn’t reach sufficient depth to grade this move.';
-  const best = pearlLine(move.before, entry.best.pv.slice(0, 3));
-  const played = pearlLine(move.before, entry.played.pv.slice(0, 3));
-  const alternative = best[0]?.san;
-  const reply = played[1]?.san;
-  const score = entry.played.score;
-  if (move.san.endsWith('#')) return 'This move delivers checkmate.';
-  if (score.type === 'mate' && score.value < 0 && entry.best.score.type !== 'mate') {
-    return 'This allows the opponent to force mate in ' + Math.abs(score.value) + (reply ? ', starting with ' + reply : '') + '.';
+  if (!entry?.best || !entry.played) return 'Stockfish didn’t reach sufficient depth for a reliable comparison. ' + tilePurpose(move);
+  const best = readWind(move.before, entry.best.pv, 6);
+  const played = pinned ? best : readWind(move.before, entry.played.pv, 6);
+  const first = played.moves[0] ?? move;
+  const alternative = best.moves[0];
+  const reply = played.moves[1];
+  const score = (pinned ? entry.best : entry.played).score;
+  const purpose = tilePurpose(first);
+  if (score.type === 'mate') {
+    const sequence = played.moves.filter(tile => /[+#]$/.test(tile.san)).slice(0, 3).map(tile => tile.san).join(', ');
+    const consequence = score.value > 0 ? 'This forces mate in ' + score.value : 'This leaves the opponent a forced mate in ' + Math.abs(score.value);
+    return consequence + (sequence ? ' with the checks ' + sequence : reply ? ' after ' + reply.san : '') + '.';
   }
-  if (entry.label === 'Miss' && alternative) {
-    return alternative + ' forces mate in ' + entry.best.score.value + '. The played move gives up that forcing line.';
+  if (!pinned && entry.label === 'Miss' && alternative) {
+    return alternative.san + ' forces mate in ' + entry.best.score.value + '. ' + first.san + ' gives the king a way out of that mating line.';
   }
-  if (entry.label === 'Brilliant') return 'Stockfish finds that the material sacrifice holds up' +
-    (reply ? ' even after ' + reply : '') + '. It keeps the stronger continuation.';
-  if (entry.best.pv[0] === entry.played.pv[0]) {
-    const effect = move.promotion ? 'The pawn promotes.'
-      : move.isKingsideCastle() || move.isQueensideCastle() ? 'Castling moves the king toward safety and brings the rook out.'
-      : move.captured ? 'The move captures material.' : move.san.endsWith('+') ? 'The move gives check.' : '';
-    if (entry.label === 'Great') return 'This move preserves a clear advantage over the next engine choice.' + (effect ? ' ' + effect : '');
-    if (score.type === 'mate' && score.value > 0) return 'Stockfish finds a forced mate in ' + score.value + ' with this move.';
-    return (effect ? effect + ' ' : '') + 'Stockfish ranks this first' + (reply ? ' against ' + reply : '') + '.';
+  if (!pinned && entry.label === 'Brilliant') {
+    return 'The sacrifice draws the opponent into ' + (reply?.san ?? 'the shown reply') +
+      '. The continuation ' + played.moves.slice(2, 5).map(tile => tile.san).join(' ') + ' keeps the sacrifice viable.';
   }
-  if (!alternative) return 'Stockfish compared this move with its preferred continuation.';
-  if (entry.label === 'Best') return move.san + ' is effectively level with ' + alternative + ' at this search depth.';
-  if (entry.pointLoss < .075) return 'This stays close to ' + alternative + ', Stockfish’s first choice' +
-    (reply ? ', after the reply ' + reply : '') + '.';
-  if (reply && played[1]?.san.includes('x')) {
-    return 'The engine replies with the capture ' + reply + '. Stockfish prefers ' + alternative +
-      ' (' + displayFortune(entry.best.score) + ' instead of ' + displayFortune(score) + ' for the mover).';
+  const materialLoss = played.captures.find(tile => tile.color !== move.color);
+  const materialGain = played.captures.find(tile => tile.color === move.color);
+  const difference = best.material - played.material;
+  if (!pinned && difference >= 2 && played.material <= -2 && materialLoss && (entry.pointLoss ?? 0) >= .05) {
+    return 'After ' + materialLoss.san + ', the shown exchanges leave you down ' + Math.abs(played.material) +
+      ' points of material. ' + (alternative ? alternative.san + ' avoids that material loss in its main line.' : 'Check the capture sequence below.');
   }
-  return alternative + ' keeps ' + displayFortune(entry.best.score) + ' for the mover. After ' +
-    move.san + (reply ? ' ' + reply : '') + ', the engine gives ' + displayFortune(score) + '.';
+  if (played.material >= 2 && materialGain) {
+    return materialGain.san + ' starts a material gain. The shown line leaves you up ' + played.material + ' points from the exchanges.';
+  }
+  if (alternative && alternative.san !== first.san && !pinned) {
+    const bestIdea = tilePurpose(alternative);
+    if (entry.label === 'Best') return [purpose, first.san + ' and ' + alternative.san + ' evaluate nearly the same.'].filter(Boolean).join(' ');
+    if (bestIdea) return [purpose, alternative.san + ' is the stronger line. ' + bestIdea].filter(Boolean).join(' ');
+  }
+  if (purpose) return purpose;
+  if (reply) return 'After ' + first.san + ', ' + reply.san + ' is the strongest reply found. The evaluated line is ' +
+    displayFortune(score) + ' for the mover. A specific tactical cause was not identified.';
+  return 'The evaluated line is ' + displayFortune(score) + ' for the mover.';
 }
 
 export function reviewArrows(entry, move, pinned = false) {
