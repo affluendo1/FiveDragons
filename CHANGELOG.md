@@ -1,5 +1,16 @@
 # Release notes
 
+## 1.1.2 · 1.1.2
+
+### Workbench
+- Restored serif headings, brass accents and an emerald and parchment palette across the mobile and desktop workbenches.
+- Made Release notes easier to spot on phones.
+
+### Evaluation bar
+- Redesigned the bar with marked White and Black ends, an even-position tick and a dedicated score display.
+- The bar holds its last shape while the next position is evaluated, then moves smoothly to the new score.
+- Forced mate and checkmate fill the winner’s side completely. Draws show an even split.
+
 ## 1.1.1 · 1.1.1
 
 ### Position analysis

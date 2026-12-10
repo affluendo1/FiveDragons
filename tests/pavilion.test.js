@@ -4,7 +4,7 @@ import { arrowRoutes } from '../pavilion/tile-table.js';
 import { seatsFor, safePortrait } from '../pavilion/seats.js';
 import { handPhase, ledgerAccuracy, gradeReason, reviewArrows } from '../pavilion/ledger.js';
 import { River, pearlLine, handStatus } from '../pavilion/hand.js';
-import { classifyTile, displayFortune, fiveDragons, heavenlyHand } from '../pavilion/fortune.js';
+import { classifyTile, displayFortune, fiveDragons, fortuneGauge, heavenlyHand } from '../pavilion/fortune.js';
 import { Jade, readJade } from '../pavilion/jade.js';
 import { normalizePavilion, windBudget } from '../pavilion/pavilion.js';
 
@@ -42,6 +42,38 @@ test('terminal, notation and evaluation formatting', () => {
   const variation = pearlLine(new River().hand.fen(), ['e2e4', 'e7e5', 'bad']);
   assert.deepEqual(variation.map(tile => tile.san), ['e4', 'e5']);
   assert.equal(displayFortune({ type: 'mate', value: 2 }, -1), '−M2');
+});
+
+test('the evaluation bar keeps a White perspective and reserves full width for mate', () => {
+  const river = new River();
+  assert.equal(fortuneGauge(river.hand, false), null);
+  const centipawns = { type: 'cp', value: 250 };
+  const whiteScore = fortuneGauge(river.hand, false, centipawns);
+  assert.ok(whiteScore.whiteShare > 50 && whiteScore.whiteShare < 100);
+  assert.equal(whiteScore.label, '+2.50');
+  river.play('e2e4');
+  const blackScore = fortuneGauge(river.hand, false, centipawns);
+  assert.ok(blackScore.whiteShare > 0 && blackScore.whiteShare < 50);
+  assert.equal(blackScore.label, '−2.50');
+  assert.equal(fortuneGauge(river.hand, false, centipawns, 1).whiteShare, whiteScore.whiteShare);
+  assert.equal(fortuneGauge(river.hand, false, { type: 'cp', value: 0 }).whiteShare, 50);
+  assert.equal(fortuneGauge(river.hand, false, { type: 'mate', value: -3 }).whiteShare, 100);
+  assert.deepEqual(fortuneGauge(river.hand, false, { type: 'mate', value: 2 }), {
+    whiteShare: 0, label: '−M2', description: 'Black can force mate in 2', state: 'mate',
+  });
+});
+
+test('on-board checkmate and draws take precedence over any engine score', () => {
+  const blackMate = River.fromPGN('1. f3 e5 2. g4 Qh4# 0-1');
+  const whiteMate = River.fromPGN('1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7# 1-0');
+  const drawn = River.fromFEN('4k3/8/8/8/8/8/8/4K3 w - - 0 1');
+  assert.deepEqual(fortuneGauge(blackMate.hand, true), {
+    whiteShare: 0, label: 'Mate', description: 'Black wins by checkmate', state: 'mate',
+  });
+  assert.equal(fortuneGauge(whiteMate.hand, true).whiteShare, 100);
+  assert.deepEqual(fortuneGauge(drawn.hand, true, { type: 'mate', value: 1 }), {
+    whiteShare: 50, label: 'Draw', description: 'Draw', state: 'draw',
+  });
 });
 
 test('spectrum classifies actual score losses and permits empty categories', () => {

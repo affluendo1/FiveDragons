@@ -158,11 +158,6 @@ svg { display: block; width: 19px; height: 19px; }
 .move-number { color: var(--muted); font-size: 11px; white-space: nowrap; }
 .board-body { display: flex; align-items: stretch; gap: 7px; }
 .board-body > .table-frame { flex: 1 1 0; min-width: 0; }
-.board-body > .eval-rail { flex: none; }
-.eval-rail { position: relative; width: 22px; overflow: hidden; border-radius: 3px; border: 1px solid var(--edge); background: #20241d; }
-.rail-label { position: absolute; inset: 5px 0 auto; writing-mode: vertical-rl; display: flex; align-items: center; color: #fff7df; font: 600 10px ui-monospace, monospace; mix-blend-mode: difference; z-index: 2; }
-.rail-fill { position: absolute; inset: auto 0 0; height: 50%; background: #efe7d1; transition: height .22s ease; }
-.rail-center { position: absolute; top: 50%; inset-inline: 0; height: 1px; background: #9e8558; }
 /* Size the frame in normal flow before laying out the absolute board and arrows. */
 .table-frame { position: relative; border: 1px solid var(--edge); outline: 1px solid var(--frame); }
 .table-frame::before { content: ''; display: block; padding-top: 100%; }
@@ -328,8 +323,6 @@ input[type='checkbox'] { accent-color: var(--gold); }
   .board-area { padding-inline: 7px; padding-bottom: 6px; }
   .board-meta { min-height: 34px; }
   .board-body { gap: 4px; }
-  .eval-rail { width: 16px; }
-  .rail-label { font-size: 8px; }
   .board-controls { padding-top: 5px; }
   .board-controls .icon-button { min-height: 38px; }
   .engine-header { padding-top: 12px; }

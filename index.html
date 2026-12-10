@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101423">
+  <meta name="theme-color" content="#101916">
   <meta name="description" content="Explore chess positions, compare candidate moves and review games with Stockfish running locally in your browser.">
   <link rel="icon" href="./endline.svg" type="image/svg+xml">
   <title>Endline · Chess Analysis</title>
@@ -15,7 +15,7 @@
         <img src="./endline.svg" width="37" height="37" alt="">
         <span>Endline</span>
       </a>
-      <span class="edition">1.1.1</span>
+      <span class="edition">1.1.2</span>
       <div class="header-actions">
         <button class="button releases-button" type="button" data-action="releases" aria-label="Release notes"><span data-icon="book"></span><span class="header-label">Release notes</span></button>
         <button id="theme" class="icon-button" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme"><span data-icon="moon"></span></button>
@@ -41,8 +41,11 @@
           <span id="move-number" class="mono move-number">Move 1</span>
         </div>
         <div class="board-body">
-          <div class="eval-rail" id="eval-rail" role="img" aria-label="White evaluation unavailable">
-            <span class="rail-label" id="rail-label">—</span><span class="rail-fill" id="rail-fill"></span><span class="rail-center"></span>
+          <div class="eval-rail" id="eval-rail" role="img" aria-label="Position evaluation unavailable" data-state="empty">
+            <span class="rail-side" aria-hidden="true">W</span>
+            <span class="rail-track" aria-hidden="true"><span class="rail-scale"><span class="rail-fill" id="rail-fill"></span><span class="rail-center"></span></span></span>
+            <span class="rail-side" aria-hidden="true">B</span>
+            <span class="rail-label" id="rail-label" aria-hidden="true">—</span>
           </div>
           <div class="table-frame">
             <div id="table" class="table" role="group" aria-label="Chessboard"></div>
@@ -166,7 +169,7 @@
       </aside>
     </div>
 
-    <footer><span>Endline · 1.1.1</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
+    <footer><span>Endline · 1.1.2</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
   </main>
 
   <dialog id="history-dialog"><div class="dialog-shell">

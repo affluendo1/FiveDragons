@@ -7,7 +7,7 @@ import releaseText from '../CHANGELOG.md?raw';
 import { Chess } from 'chess.js';
 import { River, handStatus, tileCode } from './hand.js';
 import { FourWinds } from './four-winds.js';
-import { displayFortune, fortuneValue, spectrumNames } from './fortune.js';
+import { displayFortune, fortuneGauge, spectrumNames } from './fortune.js';
 import { normalizePavilion, openPavilion, sealPavilion, windBudget } from './pavilion.js';
 import { faceSource, paintedArrows, TileTable } from './tile-table.js';
 import { seal } from './icons.js';
@@ -39,6 +39,7 @@ const bandTones = ['best', 'good', 'average', 'bad', 'blunder'];
 const relativeNames = ['', 'Next best', 'Middle-ranked', 'Lower-ranked'];
 const tiles = byId('table');
 const arrowLayer = byId('arrows');
+const evaluationRail = byId('eval-rail');
 
 let pavilion = openPavilion();
 let main = new River();
@@ -86,7 +87,7 @@ function updatePavilion() {
   style.setProperty('--custom-light-ink', coordinateInk(pavilion.lightTile));
   style.setProperty('--custom-dark-ink', coordinateInk(pavilion.darkTile));
   byId('custom-colours').hidden = pavilion.palette !== 'custom';
-  document.querySelector('meta[name="theme-color"]').content = pavilion.theme === 'dark' ? '#101423' : '#f1f4fa';
+  document.querySelector('meta[name="theme-color"]').content = pavilion.theme === 'dark' ? '#101916' : '#f4edde';
   byId('theme').setAttribute('aria-label', pavilion.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
   byId('theme').firstElementChild.innerHTML = seal(pavilion.theme === 'light' ? 'moon' : 'sun');
   byId('custom-options').hidden = pavilion.mode !== 'custom';
@@ -120,7 +121,7 @@ function drawBoard() {
   byId('turn-icon').dataset.side = hand.turn();
   byId('board-note').textContent = status.note;
   byId('move-number').textContent = 'Move ' + hand.fen().split(' ')[5];
-  byId('eval-rail').hidden = !pavilion.evaluation;
+  evaluationRail.hidden = !pavilion.evaluation;
   board.show(hand, move, pavilion, status.ended || mode === 'review');
   byId('study-banner').hidden = active !== 'branch';
   const floor = active === 'branch' ? branchBase : 0;
@@ -178,11 +179,20 @@ function drawHistory() {
   if (selected) history.scrollTop = Math.max(0, selected.offsetTop - history.offsetTop - history.clientHeight + selected.offsetHeight + 8);
 }
 
-function paintFortune(score, side, label = displayFortune(score, side), value = score ? fortuneValue(score) * side : 0) {
+function paintFortune(reading, pending = false) {
+  const label = reading?.label ?? (pending ? '…' : '—');
+  evaluationRail.dataset.state = reading?.state ?? (pending ? 'pending' : 'empty');
+  if (reading) {
+    evaluationRail.style.setProperty('--white-share', reading.whiteShare + '%');
+    evaluationRail.setAttribute('data-has-reading', '');
+  } else if (!pending) {
+    evaluationRail.style.removeProperty('--white-share');
+    evaluationRail.removeAttribute('data-has-reading');
+  }
+  evaluationRail.setAttribute('aria-label', reading?.description ??
+    (pending ? 'Evaluating the current position' : 'Position evaluation unavailable'));
   byId('evaluation').textContent = label;
   byId('rail-label').textContent = label;
-  byId('eval-rail').setAttribute('aria-label', 'White evaluation ' + (label === '—' ? 'unavailable' : label));
-  byId('rail-fill').style.width = Math.max(4, Math.min(96, 50 + Math.tanh(value / 420) * 46)) + '%';
 }
 
 function rankedOption(entry, index) {
@@ -270,9 +280,7 @@ function drawAnalysis() {
   const lines = view.lines ?? [];
   const strongest = lines[0];
   const end = handStatus(hand);
-  const score = strongest?.score;
-  const label = end.ended ? (hand.isCheckmate() ? 'Mate' : 'Draw') : displayFortune(score, side);
-  paintFortune(score, side, label, score ? fortuneValue(score) * side : hand.isCheckmate() ? -30000 * side : 0);
+  paintFortune(fortuneGauge(hand, end.ended, strongest?.score), !view.error);
   byId('depth').textContent = strongest?.depth ?? '—';
   byId('score-side').textContent = 'Scores for ' + (side === 1 ? 'White' : 'Black');
   const state = byId('engine-state');
@@ -411,6 +419,13 @@ function drawReview() {
   const interactive = progress > 0;
   const loading = report.total > 0 && !report.done;
   const overview = report.done && progress > 0;
+  const pinned = reviewAlternative === current.index + 1 && report.entries[reviewAlternative - 1];
+  const selected = report.entries[current.index - 1];
+  const next = report.entries[current.index];
+  const scoreEntry = pinned || (selected?.played ? selected : next);
+  const score = selected?.played && !pinned ? selected.played.score : scoreEntry?.best?.score;
+  const hand = current.hand;
+  paintFortune(fortuneGauge(hand, handStatus(hand).ended, score, scoreEntry?.color === 'b' ? -1 : 1), loading);
   byId('review-loading').hidden = !loading;
   byId('review-overview').hidden = !overview;
   byId('review-empty').hidden = loading || overview;
@@ -427,15 +442,12 @@ function drawReview() {
   if (!interactive) {
     drawMoveGrade(undefined, undefined, false);
     drawReviewChart(report, 0, index => startReview(index));
-    paintFortune();
     drawReviewArrows([]);
     byId('board-caption').hidden = true;
     delete byId('board-caption').dataset.description;
     return;
   }
 
-  const pinned = reviewAlternative === current.index + 1 && report.entries[reviewAlternative - 1];
-  const selected = report.entries[current.index - 1];
   const inspected = pinned || selected;
   const move = current.tiles[(inspected?.index ?? current.index) - 1];
   drawMoveGrade(inspected, move, Boolean(pinned), !report.done && current.index > progress);
@@ -445,8 +457,6 @@ function drawReview() {
     reviewFan.select(0);
   });
 
-  const line = pinned ? pinned.best : selected?.played;
-  paintFortune(line?.score, inspected?.color === 'b' ? -1 : 1);
   const played = current.tiles[current.index - 1];
   const arrows = reviewArrows(inspected, move, Boolean(pinned));
   drawReviewArrows(arrows);
@@ -516,6 +526,7 @@ function explore() {
 
 function setMode(next) {
   if (mode === next) return;
+  paintFortune();
   mode = next;
   active = 'main';
   reviewAlternative = null;
@@ -576,6 +587,7 @@ function importScroll() {
     byId('scroll-dialog').close();
     reviewVisited = false;
     if (mode === 'review') reviewFan.select(2, false);
+    paintFortune();
     refresh();
   } catch (error) {
     byId('scroll-status').textContent = error.message;
@@ -668,6 +680,7 @@ document.addEventListener('click', event => {
   }
   if (action === 'confirm-reset') {
     byId('reset-dialog').close();
+    paintFortune();
     if (active === 'main') {
       main = new River();
       branch = undefined;

@@ -23,6 +23,26 @@ export function displayFortune(score, multiplier = 1) {
   return (value >= 0 ? '+' : '−') + (Math.abs(value) / 100).toFixed(2);
 }
 
+export function fortuneGauge(hand, ended, score, multiplier = hand.turn() === 'w' ? 1 : -1) {
+  const mate = (whiteWins, label, description) => ({
+    whiteShare: whiteWins ? 100 : 0, label, description, state: 'mate',
+  });
+  if (ended) {
+    if (!hand.isCheckmate()) return { whiteShare: 50, label: 'Draw', description: 'Draw', state: 'draw' };
+    const whiteWins = hand.turn() === 'b';
+    return mate(whiteWins, 'Mate', (whiteWins ? 'White' : 'Black') + ' wins by checkmate');
+  }
+  if (!score) return null;
+  const value = fortuneValue(score) * multiplier;
+  const label = displayFortune(score, multiplier);
+  if (score.type === 'mate') {
+    const winner = value > 0 ? 'White' : 'Black';
+    const description = score.value ? winner + ' can force mate in ' + Math.abs(score.value) : winner + ' wins by checkmate';
+    return mate(value > 0, label, description);
+  }
+  return { whiteShare: 50 + 48 * Math.tanh(value / 380), label, description: 'White evaluation ' + label, state: 'score' };
+}
+
 export function readField(lines) {
   const sorted = [...lines].sort((a, b) => fortuneValue(b.score) - fortuneValue(a.score));
   const top = sorted[0];
