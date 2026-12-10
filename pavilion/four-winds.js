@@ -1,10 +1,12 @@
 import { Chess } from 'chess.js';
 import { Jade } from './jade.js';
-import { classifyTile, fiveDragons, fortuneLoss, fortuneValue, heavenlyHand, readField } from './fortune.js';
+import { fiveDragons, fortuneLoss, fortuneValue, heavenlyHand, readField } from './fortune.js';
 import { handStatus, tileCode } from './hand.js';
 import { handPhase } from './ledger.js';
+import { ledgerBudget, ledgerPriority, rateLedger } from './ledger-pass.js';
 import { visibleLines, windBudget } from './pavilion.js';
 import { drawDoors, drawWind, windPlans } from './open-wall.js';
+import { offerRoots, offeredTile, judgeOffer } from './tile-offers.js';
 import { FlowerBook } from './flower-book.js';
 import { fullJadeRequested, jadeThreads } from './jade-review.js';
 
@@ -45,6 +47,7 @@ export class FourWinds {
     const controller = new AbortController();
     this.controller = controller;
     const hand = river.hand;
+    const latest = river.tiles[river.index - 1];
     const position = river.position();
     const legal = hand.moves({ verbose: true }).map(tileCode);
     const budget = windBudget(pavilion);
@@ -58,6 +61,7 @@ export class FourWinds {
       status: ended ? 'Complete' : cached ? 'Ready' : preview ? 'Refining' : this.jade ? 'Searching' : 'Starting Stockfish',
       lines: cached?.lines ?? preview?.lines ?? [], spectrum: cached?.spectrum ?? preview?.spectrum ?? null,
       tactics: cached?.tactics ?? null,
+      offers: cached?.offers ?? null,
       plans: tacticsHand && !ended ? windPlans(tacticsHand) : [],
       draws: tacticsHand ? cached?.draws ?? preview?.draws ?? drawDoors(tacticsHand) : null,
       legalCount: legal.length, ended, error: null,
@@ -136,6 +140,27 @@ export class FourWinds {
           retainPreview();
         }
 
+        if (pavilion.tactics) {
+          const offers = { ideas: [], reply: null };
+          const probeTime = Math.min(420, budget.tacticTime);
+          const existing = offeredTile(position.fen, latest, view.lines);
+          if (existing) {
+            const code = tileCode(existing.capture);
+            const measured = view.lines.find(entry => entry.pv[0] === code && entry.depth >= 10)
+              ?? (await search(position, 1, Math.min(14, budget.depth), probeTime, { roots: [code] }))[0];
+            offers.reply = judgeOffer(existing, measured);
+            update({ offers: { ...offers } });
+          }
+          for (const offer of offerRoots(position.fen, view.lines)) {
+            const code = tileCode(offer.move);
+            const [accepted] = await search({ root: position.root, tiles: [...position.tiles, code] },
+              1, Math.min(15, budget.depth), probeTime, { roots: [tileCode(offer.capture)] });
+            const idea = judgeOffer(offer, accepted);
+            if (idea?.kind === 'Sacrifice') offers.ideas.push({ ...idea, pv: [code, ...idea.pv] });
+            update({ offers: { ...offers, ideas: [...offers.ideas] } });
+          }
+        }
+
         breadth = await scanSpectrum(budget.spectrumDepth, budget.spectrumTime);
         if (tacticsHand && !view.draws.current && !view.draws.routes.some(route => route.forced)) {
           const mainRoots = new Set(view.lines.map(entry => entry.pv[0]));
@@ -200,7 +225,7 @@ export class FourWinds {
         tactics = { opportunity, discoveries, checked: tactics?.checked ?? 0, working: false };
         update({ tactics });
       }
-      keep(this.cache, key, { lines: view.lines, spectrum: view.spectrum, tactics, draws: view.draws });
+      keep(this.cache, key, { lines: view.lines, spectrum: view.spectrum, tactics, offers: view.offers, draws: view.draws });
     };
 
     this.queue = (this.queue ?? Promise.resolve()).then(() => {
@@ -217,14 +242,14 @@ export class FourWinds {
     const { signal } = controller;
     const full = fullJadeRequested() && globalThis.crossOriginIsolated && jadeThreads() > 1;
     const depth = Math.max(full ? 16 : 14, Math.min(full ? 24 : 22, windBudget(pavilion).depth));
-    const time = { fast: 360, auto: 570, balanced: 850, deep: 1500, custom: Math.min(1800, pavilion.seconds * 180) }[pavilion.mode];
+    const budget = ledgerBudget(pavilion);
     const reviewed = [];
     const tiles = [...river.tiles];
-    const prefix = [];
-    const parent = new Chess(river.root);
+    let phase = 'quick';
+    let verifyTotal = 0, verified = 0;
     let engine = full ? 'Starting full Stockfish' : fullJadeRequested() ? 'Standard engine · Full engine unavailable' : 'Standard engine';
     const report = (done = false, error = null) => {
-      if (!signal.aborted) publish({ entries: [...reviewed], total: tiles.length, done, error, engine });
+      if (!signal.aborted) publish({ entries: [...reviewed], total: tiles.length, done, error, engine, phase, verifyTotal, verified });
     };
     report(!tiles.length);
     if (!tiles.length) return;
@@ -235,7 +260,7 @@ export class FourWinds {
       let attemptedFull = false;
       const release = () => accelerated?.fail(new DOMException('Review closed', 'AbortError'));
       signal.addEventListener('abort', release, { once: true });
-      const search = async (position, count, maxDepth, roots) => {
+      const search = async (position, count, maxDepth, time, roots) => {
         if (full && !attemptedFull) {
           attemptedFull = true;
           try { accelerated = new Jade(fullJadeUrl, undefined, 90000); }
@@ -262,58 +287,85 @@ export class FourWinds {
         return this.jade.search({ position, count, depth: maxDepth, time, signal, hash: pavilion.hash, roots });
       };
       try {
-        for (const [index, move] of tiles.entries()) {
+        const moves = tiles.map(tileCode);
+        const positionAt = index => ({ root: river.root, tiles: moves.slice(0, index) });
+        const key = JSON.stringify([full, pavilion.mode, pavilion.hash, depth, budget, river.root, moves]);
+        const cached = this.reviewCache.get(key);
+        if (cached) {
+          reviewed.push(...cached.entries);
+          engine = cached.engine;
+          report(true);
+          return;
+        }
+        const parent = new Chess(river.root);
+        const metadata = tiles.map((move, index) => {
+          const legalMoves = parent.moves().length;
+          const book = flowerBook.find(parent, moves[index]);
+          const phase = handPhase(parent);
+          parent.move(moves[index]);
+          const outcome = handStatus(parent);
+          const terminal = outcome.ended ? parent.isCheckmate() ? 'mate' : outcome.title.toLowerCase() : null;
+          return { index: index + 1, move, legalMoves, book, terminal, phase };
+        });
+        const lines = [];
+        let pending = 0;
+        const emit = (limit, nextLine) => {
+          // Forced chains inherit the following evaluation without issuing their own searches.
+          let reply = nextLine;
+          const batch = [];
+          for (let cursor = limit - 1; cursor >= pending; cursor--) {
+            batch.unshift(rateLedger(metadata[cursor], lines[cursor], reply));
+            reply = lines[cursor]?.[0] ?? batch[0].played;
+          }
+          reviewed.push(...batch);
+          pending = limit;
+        };
+        for (const [index, meta] of metadata.entries()) {
           if (signal.aborted) return;
-          const code = tileCode(move);
-          const key = [full, depth, time, pavilion.hash, river.root, ...prefix, code].join(' ');
-          let result = this.reviewCache.get(key);
-          if (!result) {
-            const position = { root: river.root, tiles: [...prefix] };
-            const legalMoves = parent.moves().length;
-            const book = flowerBook.find(parent, code);
-            parent.move(code);
-            const outcome = handStatus(parent);
-            const terminal = outcome.ended ? parent.isCheckmate() ? 'mate' : outcome.title.toLowerCase() : null;
-            parent.undo();
-            const phase = handPhase(parent);
-            const options = await search(position, Math.min(2, legalMoves), depth);
-            let best = options[0];
-            let played = options.find(entry => entry.pv[0] === code);
-            if (best && !played) {
-              const paired = await search(position, 2, depth, [best.pv[0], code]);
-              if (paired.length === 2) {
-                [best] = paired;
-                played = paired.find(entry => entry.pv[0] === code);
-                if (!played) best = options[0];
-              }
-            }
-            const mate = terminal === 'mate';
-            if (mate) {
-              played = { score: { type: 'mate', value: 1 }, depth: played?.depth ?? 0, pv: [code] };
-              if (!best || fortuneValue(best.score) <= fortuneValue(played.score)) best = played;
-            } else if (terminal && played) {
-              played = { ...played, score: { type: 'cp', value: 0 }, pv: [code] };
-              if (best?.pv[0] === code) best = played;
-            }
-            const comparable = best && played && best.depth === played.depth && best.depth >= 8;
-            if (legalMoves === 1 || comparable || mate) {
-              const opportunity = heavenlyHand(parent.fen(), options);
-              const initialChoice = best?.pv[0] === options[0]?.pv[0];
-              const second = initialChoice && options[1]?.depth === best?.depth ? options[1] : undefined;
-              const classification = classifyTile(best, played, second,
-                initialChoice && opportunity?.confirmed, legalMoves);
-              result = { ...classification, index: index + 1, move: move.san, color: move.color,
-                best, played, phase, terminal, book, depth: comparable ? best.depth : null };
-              if (!full || engine.startsWith('Full Stockfish')) keep(this.reviewCache, key, { ...result, engine }, 256);
-            } else {
-              result = { index: index + 1, color: move.color, move: move.san, phase, terminal, book, label: 'Unrated' };
-            }
-          } else if (!attemptedFull) engine = result.engine;
-          reviewed.push(result);
-          parent.move(code);
-          prefix.push(code);
+          if (meta.legalMoves === 1 || meta.terminal === 'mate') continue;
+          lines[index] = await search(positionAt(index), Math.min(2, meta.legalMoves), budget.quickDepth, budget.quickTime);
+          emit(index, lines[index][0]);
           report();
         }
+        const outcome = handStatus(parent);
+        const lastMeta = metadata.at(-1);
+        const rootContinuation = !outcome.ended && (!lines[tiles.length - 1]?.some(line => line.pv[0] === moves.at(-1)) || lastMeta.legalMoves === 1)
+          ? (await search(positionAt(tiles.length), 1, budget.quickDepth, budget.quickTime))[0] : undefined;
+        emit(tiles.length, rootContinuation);
+        const candidates = reviewed.map((entry, index) => ({ index, priority: ledgerPriority(entry) }))
+          .filter(entry => entry.priority > 0)
+          .sort((a, b) => b.priority - a.priority || a.index - b.index)
+          .slice(0, Math.max(4, Math.ceil(tiles.length * budget.share)));
+        phase = 'verify';
+        verifyTotal = candidates.length;
+        report();
+        for (const { index } of candidates) {
+          if (signal.aborted) return;
+          const code = moves[index];
+          const first = lines[index]?.[0];
+          const roots = first?.pv[0] && first.pv[0] !== code ? [first.pv[0], code] : undefined;
+          const options = await search(positionAt(index), 2, depth, budget.verifyTime, roots);
+          let refined = rateLedger(metadata[index], options, undefined, true, !roots);
+          if (refined.matched && ['Best', 'Great', 'Brilliant'].includes(refined.label) &&
+              refined.best?.depth >= 12 && fortuneValue(refined.played.score) >= -45) {
+            const offer = offerRoots(metadata[index].move.before, options).find(idea => tileCode(idea.move) === code);
+            if (offer) {
+              const [response] = await search(positionAt(index + 1), 1, Math.min(depth, 15),
+                Math.min(430, budget.verifyTime), [tileCode(offer.capture)]);
+              const line = judgeOffer(offer, response);
+              if (line?.kind === 'Sacrifice' && response.depth >= 10) {
+                refined = { ...refined, label: 'Brilliant', acceptance: line.pv };
+              }
+            }
+          }
+          if (options.length === 2 && refined.label !== 'Unrated' &&
+              (refined.depth >= (reviewed[index].depth ?? 0) || reviewed[index].label === 'Unrated')) {
+            reviewed[index] = refined;
+          }
+          verified++;
+          report();
+        }
+        if (!full || engine.startsWith('Full Stockfish')) keep(this.reviewCache, key, { entries: [...reviewed], engine }, 12);
         report(true);
       } finally {
         signal.removeEventListener('abort', release);

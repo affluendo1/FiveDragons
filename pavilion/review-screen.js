@@ -1,5 +1,5 @@
 import { displayFortune, fortuneValue } from './fortune.js';
-import { ledgerAccuracy, gradeReason, ledgerLabels, phaseNames } from './ledger.js';
+import { ledgerAccuracy, ledgerPerformance, gradeReason, ledgerLabels, phaseNames } from './ledger.js';
 import { seatsFor, seatPortrait } from './seats.js';
 import { pearlLine } from './hand.js';
 
@@ -29,7 +29,7 @@ function button(label, action) {
   return element;
 }
 
-function playerCard(seat, accuracy) {
+function playerCard(seat, accuracy, performance) {
   const card = node('div', 'seat-card');
   card.dataset.color = seat.color.toLowerCase();
   const avatar = node('span', 'seat-avatar', Array.from(seat.name).slice(0, 2).join('').toUpperCase());
@@ -38,6 +38,10 @@ function playerCard(seat, accuracy) {
   const score = node('div', 'seat-accuracy');
   score.append(node('strong', 'mono', accuracy ?? '—'), node('span', 'section-note', 'BestMove Chess accuracy'));
   card.append(avatar, details, score);
+  const played = node('div', 'seat-accuracy');
+  played.append(node('strong', 'mono', performance ? '≈' + performance : '—'), node('span', 'section-note', 'Played Elo estimate'));
+  played.title = performance ? 'A rough estimate from this game’s engine-scored decisions' : 'Requires at least eight scored decisions per side after the first four moves';
+  card.append(played);
   seatPortrait(seat).then(source => {
     if (!source || !avatar.isConnected) return;
     const image = node('img');
@@ -52,12 +56,12 @@ function playerCard(seat, accuracy) {
 export function drawReviewOverview(report, headers) {
   const players = id('review-players');
   const summary = id('review-summary');
-  const key = JSON.stringify([headers, report.entries.map(entry => [entry.label, entry.pointLoss, entry.phase])]);
+  const key = JSON.stringify([headers, report.entries.map(entry => [entry.label, entry.pointLoss, entry.phase, entry.best?.score])]);
   if (players.dataset.key === key) return;
   players.dataset.key = key;
   const seats = seatsFor(headers);
   const sides = ['w', 'b'].map(color => report.entries.filter(entry => entry.color === color));
-  players.replaceChildren(...seats.map((seat, index) => playerCard(seat, ledgerAccuracy(sides[index]))));
+  players.replaceChildren(...seats.map((seat, index) => playerCard(seat, ledgerAccuracy(sides[index]), ledgerPerformance(sides[index]))));
   const table = node('table', 'grade-table');
   const head = node('thead');
   const row = node('tr');
@@ -110,6 +114,7 @@ export function drawMoveGrade(entry, move, pinned, pending) {
   title.append(badge(pinned ? 'Best' : label), heading, san);
   panel.append(title, node('p', 'grade-reason', pending ? 'The review will score this move when it reaches this position.' : gradeReason(entry, move, pinned)));
   if (entry?.book && !pinned) panel.append(node('p', 'review-book', 'Book move · ' + entry.book.eco + ' ' + entry.book.name));
+  if (entry?.provisional) panel.append(node('small', 'section-note', 'Quick-pass estimate'));
 
   if (entry?.best && entry.played) {
     const playedLabel = displayFortune(entry.played.score);
@@ -135,7 +140,7 @@ export function drawMoveGrade(entry, move, pinned, pending) {
 
 export function drawReviewChart(report, index, seek) {
   const chart = id('review-chart');
-  const key = [report.entries.length, report.total, index, report.entries.at(-1)?.move].join('/');
+  const key = JSON.stringify([report.total, index, report.entries.map(entry => [entry.label, entry.played?.score])]);
   if (chart.dataset.key === key) return;
   chart.dataset.key = key;
   chart.replaceChildren();

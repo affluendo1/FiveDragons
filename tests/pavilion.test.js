@@ -2,7 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { arrowRoutes } from '../pavilion/tile-table.js';
 import { seatsFor, safePortrait } from '../pavilion/seats.js';
-import { handPhase, ledgerAccuracy, gradeReason, reviewArrows } from '../pavilion/ledger.js';
+import { handPhase, ledgerAccuracy, ledgerPerformance, gradeReason, reviewArrows } from '../pavilion/ledger.js';
+import { rateLedger, previousScore, ledgerPriority } from '../pavilion/ledger-pass.js';
+import { offeredTile, judgeOffer } from '../pavilion/tile-offers.js';
+import { botTurnPlan, humanTile } from '../pavilion/sparring-style.js';
+import { archivePath } from '../pavilion/game-scrolls.js';
 import { River, pearlLine, handStatus } from '../pavilion/hand.js';
 import { classifyTile, displayFortune, fiveDragons, fortuneGauge, heavenlyHand } from '../pavilion/fortune.js';
 import { Jade, readJade } from '../pavilion/jade.js';
@@ -14,6 +18,55 @@ import { materialBalance } from '../pavilion/seats-bar.js';
 import { collectIdeas } from '../pavilion/tile-ideas.js';
 
 const line = (move, value, depth = 14) => ({ pv: [move], score: { type: 'cp', value }, depth });
+
+test('review reuses the reply score with the mover perspective and the correct mate distance', () => {
+  assert.deepEqual(previousScore('a1a2', { score: { type: 'mate', value: -2 }, depth: 9, pv: ['h8g8'] }),
+    { score: { type: 'mate', value: 3 }, depth: 10, pv: ['a1a2', 'h8g8'] });
+  const river = new River();
+  const move = river.play('d2d4');
+  const meta = { move, legalMoves: 20, phase: 'Opening', index: 1 };
+  const quick = rateLedger(meta, [line('e2e4', 27, 9)], line('d7d5', 230, 9));
+  assert.equal(quick.played.score.value, -230);
+  assert.equal(quick.provisional, true);
+  assert.ok(ledgerPriority(quick) > 0);
+  const verified = rateLedger(meta, [line('e2e4', 24), line('d2d4', 12)], undefined, true, false);
+  assert.equal(verified.provisional, false);
+  assert.equal(verified.matched, true);
+});
+
+test('played Elo needs a sample of decisions and falls with repeated errors', () => {
+  const entries = Array.from({ length: 16 }, (_, index) => ({ index: 9 + index, label: 'Good', pointLoss: .02,
+    best: line('e2e4', 20) }));
+  assert.equal(ledgerPerformance(entries.slice(0, 7)), null);
+  assert.ok(ledgerPerformance(entries) > ledgerPerformance(entries.map(entry => ({ ...entry, pointLoss: .19 }))));
+});
+
+test('the offer check prioritizes the natural queen grab and separates trades and blunders', () => {
+  const legal = River.fromPGN('1. e4 e5 2. Nf3 Nc6 3. Bc4 d6 4. Nc3 Bg4 5. h3 Bh5 6. Nxe5 *');
+  const offer = offeredTile(legal.hand.fen(), legal.tiles.at(-1), [line('c6e5', -10)]);
+  assert.equal(offer.capture.san, 'Bxd1');
+  assert.equal(judgeOffer(offer, { pv: ['h5d1', 'c4f7', 'e8e7', 'c3d5'], score: { type: 'mate', value: -2 }, depth: 15 }).kind, 'Sacrifice');
+  const trade = River.fromFEN('4k3/8/8/8/rp6/8/8/R3K3 b - - 0 1');
+  const traded = offeredTile(trade.play('a4a3').after, trade.tiles.at(-1), [line('a1a3', 32)]);
+  assert.equal(judgeOffer(traded, { ...line('a1a3', 32), pv: ['a1a3', 'b4a3'] }).kind, 'Trade');
+  const blunder = River.fromFEN('4k3/8/8/8/8/1q6/8/1R2K3 b - - 0 1');
+  const hanging = offeredTile(blunder.play('b3b2').after, blunder.tiles.at(-1), [line('b1b2', 530)]);
+  assert.equal(judgeOffer(hanging, line('b1b2', 530)).kind, 'Blunder');
+});
+
+test('the bot varies normal pace by clock and never waits out a flag by choice', () => {
+  const hand = new River().hand;
+  assert.ok(botTurnPlan(hand, 800, 300000, 0, () => .5).think > 900);
+  assert.ok(botTurnPlan(hand, 800, 1800, 0, () => .5).think < 300);
+  const moves = hand.moves({ verbose: true });
+  assert.equal(humanTile([line('e2e4', 30), line('a2a3', -180)], moves, 2400, { random: () => .5 }).san, 'e4');
+});
+
+test('Chess.com searches build only public player archive URLs', () => {
+  assert.equal(archivePath('Example_User', '2025-01'), 'https://api.chess.com/pub/player/example_user/games/2025/01');
+  assert.throws(() => archivePath('../player', '2025-01'));
+  assert.throws(() => archivePath('player', '2025-13'));
+});
 
 test('a premove is resolved against the position after the other side moves', () => {
   const river = River.fromPGN('1. e4 *');

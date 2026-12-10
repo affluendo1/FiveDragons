@@ -1,5 +1,18 @@
 # Release notes
 
+## 1.4 · 1.4.0
+
+### Game review
+- A quick pass reuses the evaluation from the next position. A second pass spends the full search budget on critical moves.
+- Move comments describe concrete threats, captures and continuations. The summary adds a played Elo estimate once each player has enough scored decisions.
+- Search public Chess.com games by username and month directly from Review.
+
+### Play and tactics
+- Bots vary their move choices with human preferences and spend more time on their decisions when the clock allows.
+- Added clickable move history, game navigation, board flip and PGN copy to Play. A regular board click clears manual annotations.
+- Tactics tests natural captures even when the engine prefers to decline the offer. It can identify a blunder, sacrifice or trade and show the acceptance line.
+- The analysis workspace returns to the previous tab when an automatic tactical alert clears.
+
 ## 1.3 · 1.3.0
 
 ### Play

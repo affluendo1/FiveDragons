@@ -23,6 +23,7 @@
 .seat-bar .seat-clock[data-low] { color: var(--warn); }
 
 .play-side { display: grid; gap: 10px; }
+.play-board .table-frame { overflow: hidden; }
 .match-card { display: grid; gap: 11px; padding: 14px; }
 .match-card h2 { font: 600 29px/1 var(--serif); }
 .match-card label, .setup-options label { display: grid; gap: 4px; font-size: 12px; }
@@ -36,7 +37,20 @@
 .play-tools { display: flex; flex-wrap: wrap; gap: 6px; }
 .play-tools .button { min-height: 34px; }
 .play-tools [aria-pressed='true'] { color: var(--gold-bright); border-color: var(--edge); }
-.play-instructions { margin-top: 7px; }
+.play-history-list { display: grid; grid-template-columns: 3ch repeat(2, minmax(0, 1fr)); gap: 3px; align-items: center; max-height: 150px; overflow-y: auto; }
+.play-history-list > span, .play-history-empty { color: var(--muted); }
+.play-history-empty { grid-column: 1 / -1; }
+[data-match-started] .play-history { order: -1; }
+.play-history .icon-button { min-height: 33px; width: 33px; flex-basis: 33px; }
+#play-copy-status { align-self: center; color: var(--muted); font-size: 11px; }
+.archive-search { margin: 4px 0 8px; }
+.archive-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 8px; margin-bottom: 6px; }
+.archive-form label { display: grid; gap: 4px; }
+.archive-form input { min-width: 0; width: 100%; min-height: 38px; background: var(--bar); border: 1px solid var(--line); border-radius: 5px; padding: 4px 7px; }
+.archive-results { display: grid; gap: 4px; max-height: 44dvh; overflow: auto; }
+.archive-game { display: grid; gap: 2px; text-align: left; padding: 7px; border: 1px solid var(--line); border-radius: 5px; background: var(--bar); }
+.archive-game:hover { border-color: var(--gold); }
+.archive-game small { color: var(--muted); }
 .coach-card { display: grid; justify-items: start; gap: 7px; background: var(--gold-tint); border-radius: 6px; padding: 10px; color: var(--gold-bright); }
 .coach-card .button { min-height: 33px; }
 .square[data-ink] { box-shadow: inset 0 0 0 100px #ca384496; }

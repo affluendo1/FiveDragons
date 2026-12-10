@@ -1,6 +1,6 @@
 # BestMove Chess
 
-BestMove Chess is a free chess workbench for bot games, position exploration and post-game review. The current release is **1.3.0**.
+BestMove Chess is a free chess workbench for bot games, position exploration and post-game review. The current release is **1.4.0**.
 
 [Open BestMove Chess](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md)
 
@@ -24,7 +24,8 @@ Use `npm run preview` to serve the production build. Production is a static GitH
 - Import a position or a game's main line through **FEN / PGN**. Copy FEN exports the current position. Copy PGN exports the complete line on the active board.
 - **Move Spectrum** compares the legal roots at a common depth. On desktop, expand the ranked list to compare individual moves. **Tactics** shows plans for both sides, counters, mate and material alerts, and draw routes. **Game review** shows progress and a two-player summary first. Start review to open the evaluation graph, grade card, explanations, and best alternatives. Use the graph or Move history to jump to any analysed move.
 - **Release notes** opens the changelog inside the application. Settings persist on the device. Board positions and games remain in the current session, so export a PGN to keep them.
-- **Play** keeps its own game against the browser-local bot. Strength labels range from 400 to 2400 and are approximate. Premove during the bot’s turn, right-click a square to highlight it, or right-drag to draw an arrow. On touch, use **Mark board** and select two squares. Coaching and suggestion arrows are optional and start off.
+- **Play** keeps its own timed game against the browser-local bot. Strength labels range from 400 to 2400 and are approximate. Premove during the bot’s turn, right-click a square to highlight it, or right-drag to draw an arrow. Clicking the board normally clears manual markings. Use the history to inspect earlier moves while the clock keeps running. Coaching and suggestion arrows are optional and start off.
+- **Search Chess.com games** in Game review imports a public standard-chess game from the selected username and month. Leave the month blank to use the latest archive. PGN import is available when the archive is unreachable.
 - **Set up position** lets you arrange pieces freely and choose the names, turn and castling rights. Applying the setup checks that the position can be analysed as standard chess.
 - The **Tactics** perspective follows the near side of the analysis board. Tap an idea to see its move on the preview board. Flip changes which opportunities are yours and which belong to the opponent.
 
@@ -37,7 +38,7 @@ Swipe the panel below the board to switch between Lines, Spectrum and Tactics. G
 - Brilliant and Great are BestMove Chess heuristics. Engine-confirmed refers to passing depth and score checks, and even that assessment can change with deeper analysis. Opponent threats are conditional on one of up to three screened moves. PGN import keeps the main line and headers. Comments, NAGs and nested variations are omitted.
 - Analysis supports orthodox chess. Threefold repetition and the 50-move rule are shown when a draw claim is available. Automatic draws, checkmate and stalemate end play on the active line. The tactics panel checks immediate draw moves and can verify short draw routes from searched lines. A conditional preview requires the shown replies. Longer forced draws can escape the bounded scan.
 
-- BestMove Chess accuracy combines a mean and a softened harmonic mean of expected-score accuracy. Grades cap the contribution of serious mistakes. Positions with a single legal move receive Forced and are excluded from accuracy. Phase boundaries use move count and remaining non-pawn material. PGN Elo is the recorded rating.
+- BestMove Chess accuracy combines a mean and a softened harmonic mean of expected-score accuracy. Grades cap the contribution of serious mistakes. Forced moves are excluded from accuracy and skip the root search. Game review verifies selected critical positions with a deeper comparison. Quick-pass grades remain labeled on individual moves. Played Elo is a rough estimate from scored decisions in that game, separate from the rating in the PGN.
 - The White and Black PGN tags determine player names. Chess.com PGNs can fetch public avatars via its Published-Data API. A missing or unavailable picture uses player initials. BestMove Chess is independently developed.
 - Review can annotate known book moves once a dataset is supplied. See the opening book format in the [technical notes](.pavilion/architecture.md#opening-book).
 

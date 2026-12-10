@@ -18,6 +18,7 @@ import { materialWind } from './open-wall.js';
 import { fullJadeAvailable, fullJadeRequested, recoverReview, switchJadeReview } from './jade-review.js';
 import { Sparring } from './sparring.js';
 import { showSeats, opposite } from './seats-bar.js';
+import { openGameScrolls } from './game-scrolls.js';
 import { collectIdeas } from './tile-ideas.js';
 import { positionEditor } from './position-editor.js';
 import { reviewArrows } from './ledger.js';
@@ -60,6 +61,7 @@ let hover;
 let reviewVisited = false;
 let rootFen;
 let alertedPosition;
+let alertReturn;
 let spectrumExpanded = false;
 let view = {};
 let promotion;
@@ -73,6 +75,16 @@ const sparring = new Sparring(byId('play-workspace'), askPromotion, game => {
   main = game.fork();
   active = 'main';
   setMode('review');
+});
+openGameScrolls(byId('archives-dialog'), pgn => {
+  const loaded = River.fromPGN(pgn);
+  if (!loaded.tiles.length) throw new Error('No moves');
+  main = loaded;
+  active = 'main';
+  reviewVisited = false;
+  reviewAlternative = null;
+  reviewFan.select(2, false);
+  refresh();
 });
 const openEditor = positionEditor(byId('setup-dialog'), loaded => {
   active = 'main';
@@ -126,7 +138,8 @@ function setPavilion(key, value) {
   sealPavilion(pavilion);
   updatePavilion();
   if (mode === 'play') { sparring.show(pavilion); return; }
-  if (['mode', 'depth', 'seconds', 'hash', 'arrows', 'variations', 'tactics'].includes(key)) {
+  const engineChanged = ['mode', 'depth', 'seconds', 'hash'].includes(key);
+  if (engineChanged || (mode === 'position' && ['arrows', 'variations', 'tactics'].includes(key))) {
     refresh({ keepSelection: true });
   } else {
     drawBoard();
@@ -327,16 +340,23 @@ function drawAnalysis() {
     container => drawSpectrum(container, fen));
   const found = pavilion.tactics && tacticalAlert(hand, strongest, end);
   const bottom = pavilion.flipped ? 'b' : 'w';
-  const alert = found?.side ? { ...found, title: (found.side === bottom ? 'You' : 'Opponent') + found.title } : found;
+  const alert = found?.side ? { ...found, title: (found.side === bottom ? 'You' : 'Opponent') +
+    (found.side !== bottom && found.title.startsWith(' have') ? found.title.replace(' have', ' has') : found.title) } : found;
   const notice = byId('board-alert');
   notice.hidden = !alert;
   notice.textContent = alert?.title ?? '';
   notice.dataset.tone = alert?.tone ?? '';
-  paintSection(tacticsStack, JSON.stringify([fen, view.tactics, view.draws, view.plans, alert, lines.map(line => line.pv.slice(0, 2)), pavilion.tactics, pavilion.flipped, pavilion.pieces]),
+  paintSection(tacticsStack, JSON.stringify([fen, view.tactics, view.offers, view.draws, view.plans, alert, lines.map(line => line.pv.slice(0, 2)), pavilion.tactics, pavilion.flipped, pavilion.pieces]),
     container => drawTactics(container, fen, alert));
   if (alert?.urgent && alertedPosition !== fen) {
     alertedPosition = fen;
-    positionFan.select(2);
+    if (positionFan.index !== 2) {
+      alertReturn = positionFan.index;
+      positionFan.select(2, false);
+    }
+  } else if (!alert?.urgent && alertReturn !== undefined && (strongest || end.ended || !pavilion.tactics || view.error)) {
+    if (positionFan.index === 2) positionFan.select(alertReturn, false);
+    alertReturn = undefined;
   }
   drawTacticPreview(fen);
   refreshArrows();
@@ -490,6 +510,15 @@ function tacticalAlert(hand, best, end) {
     tone: leading ? 'bad' : 'average', urgent: !leading && (Boolean(best) || route.kind === 'repetition'),
     text: route.pv.length === 1 ? 'This legal move reaches the draw immediately.' :
       'All legal replies in this checked continuation allow a draw. Follow the line to see the defence.', pv: route.pv };
+  const offer = view.offers?.reply;
+  if (offer?.kind === 'Blunder' || offer?.kind === 'Sacrifice') return {
+    title: offer.kind === 'Blunder' ? ' blundered a ' + offer.piece : ' offered a dangerous sacrifice',
+    side: offer.move.color, tone: offer.kind === 'Blunder' ? 'good' : 'brilliant',
+    urgent: true, text: offer.text, pv: offer.pv, rootReply: true,
+  };
+  const candidate = view.offers?.ideas[0];
+  if (candidate) return { title: ' have a possible brilliant sacrifice', side: hand.turn(),
+    tone: 'brilliant', urgent: true, text: candidate.text, pv: candidate.pv };
   const gain = materialWind(hand.fen(), best);
   if (gain) return { title: ' can win material', side: hand.turn(), tone: 'good', urgent: true,
     text: [gain.purpose, gain.capture.san + ' is the key capture. The shown exchanges gain ' + gain.material +
@@ -561,7 +590,16 @@ function drawTactics(container, fen, alert) {
     count++;
   };
   if (alert) card(groups.Alerts, { ...alert,
-    index: alert.side && alert.side !== mover && alert.pv?.length > 1 ? 1 : 0 });
+    index: !alert.rootReply && alert.side && alert.side !== mover && alert.pv?.length > 1 ? 1 : 0 });
+  const offer = view.offers?.reply;
+  if (offer && !alert?.rootReply) card(groups.Alerts, { title: (offer.move.color === bottom ? 'Your offer · ' : 'Opponent’s offer · ') +
+    (offer.kind === 'Sacrifice' ? 'Dangerous sacrifice' : offer.kind), text: offer.text, pv: offer.pv,
+    tone: offer.kind === 'Trade' ? 'average' : offer.kind === 'Blunder' ? 'good' : 'brilliant' });
+  for (const candidate of view.offers?.ideas ?? []) {
+    if (candidate.pv === alert?.pv) continue;
+    card(groups.Alerts, { title: mover === bottom ? 'Try a sacrifice' : 'Watch for a sacrifice',
+      text: candidate.text, pv: candidate.pv, tone: 'brilliant' });
+  }
   if (tactics?.opportunity) {
     const { entry, confirmed } = tactics.opportunity;
     card(groups.Alerts, { title: mover === bottom
@@ -607,7 +645,7 @@ function drawReview() {
   const progress = report.entries.length;
   const interactive = progress > 0;
   const loading = report.total > 0 && !report.done;
-  const overview = report.done && progress > 0;
+  const overview = (report.done || report.phase === 'verify') && progress > 0;
   const pinned = reviewAlternative === current.index + 1 && report.entries[reviewAlternative - 1];
   const selected = report.entries[current.index - 1];
   const next = report.entries[current.index];
@@ -628,10 +666,12 @@ function drawReview() {
   engineControl.title = fullJadeRequested() ? 'Reload and preserve this game' : 'Reload and preserve this game. First use downloads about 108 MB.';
   if (loading) {
     const meter = byId('review-progress');
-    meter.max = report.total;
-    meter.value = progress;
-    byId('review-loading-text').textContent = progress + ' of ' + report.total + ' moves analysed';
-    byId('review-early').hidden = progress === 0;
+    const checking = report.phase === 'verify';
+    meter.max = checking ? Math.max(1, report.verifyTotal) : report.total;
+    meter.value = checking ? report.verified : progress;
+    byId('review-loading-text').textContent = checking ? 'Checking critical moves · ' + report.verified + ' of ' + report.verifyTotal
+      : 'Quick pass · ' + progress + ' of ' + report.total + ' moves';
+    byId('review-early').hidden = progress === 0 || overview;
   }
   if (overview) drawReviewOverview(report, current.headers);
   if (!interactive) {
@@ -827,7 +867,7 @@ function seek(action, ply) {
 
 const navigation = ['first', 'previous', 'next', 'last', 'seek'];
 const dialogs = { settings: 'pavilion-dialog', position: 'scroll-dialog', about: 'about-dialog',
-  releases: 'releases-dialog', history: 'history-dialog' };
+  releases: 'releases-dialog', history: 'history-dialog', archives: 'archives-dialog' };
 
 document.addEventListener('click', event => {
   const button = event.target.closest('button');

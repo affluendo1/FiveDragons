@@ -1,6 +1,6 @@
 import { River, handStatus, tileCode } from './hand.js';
 import { Jade } from './jade.js';
-import { fortuneLoss } from './fortune.js';
+import { botTurnPlan, humanTile } from './sparring-style.js';
 import { describeTile, readLine } from './lantern.js';
 import { materialWind } from './open-wall.js';
 import { opposite, showSeats } from './seats-bar.js';
@@ -40,18 +40,17 @@ export class Sparring {
       if (action === 'draw' && this.live() && this.isTurn() && this.canClaim()) this.finish('Draw claimed');
       if (action === 'review' && this.river.tiles.length) this.analyse(this.river);
       if (action === 'hint') this.hint();
-      if (action === 'clear') { this.ink.clear(); this.highlights.clear(); this.paintMarks(); }
-      if (action === 'mark') {
-        this.marking = !this.marking;
-        this.markFrom = null;
-        event.target.closest('button').setAttribute('aria-pressed', String(this.marking));
-        this.paint();
-      }
+      const history = event.target.closest('[data-play-ply]');
+      if (history) this.seekHistory(Number(history.dataset.playPly));
+      if (['first', 'prev', 'next', 'last'].includes(action)) this.seekHistory(action);
+      if (action === 'flip') { this.flipped = !this.flipped; this.clearInk(); this.paint(); }
+      if (action === 'copy') this.copyGame();
       if (action === 'cancel-premove') this.clearQueue();
     });
     for (const type of ['coach', 'assist']) this.find('[name=' + type + ']').addEventListener('change', () => this.updateHints());
     this.table.addEventListener('contextmenu', event => event.preventDefault());
     this.table.addEventListener('pointerdown', event => {
+      if (event.button === 0) this.clearInk();
       const square = event.target.closest('[data-square]')?.dataset.square;
       if (event.button === 2 && square) this.drawFrom = { square, pointer: event.pointerId };
     });
@@ -64,16 +63,8 @@ export class Sparring {
     window.addEventListener('pointercancel', event => {
       if (event.pointerId === this.drawFrom?.pointer) this.drawFrom = null;
     });
-    this.table.addEventListener('click', event => {
-      if (!this.marking) return;
-      const square = event.target.closest('[data-square]')?.dataset.square;
-      if (!square) return;
-      if (!this.markFrom) this.markFrom = square;
-      else { this.writeMark(this.markFrom, square); this.markFrom = null; }
-      this.paintMarks();
-    });
     this.table.addEventListener('keydown', event => {
-      if (event.key === 'Escape') this.clearQueue();
+      if (event.key === 'Escape') { this.clearInk(); this.clearQueue(); }
     });
   }
 
@@ -101,10 +92,9 @@ export class Sparring {
     this.queue = null;
     this.ink.clear();
     this.highlights.clear();
-    this.markFrom = null;
     this.drawFrom = null;
-    this.marking = false;
-    this.find('[data-match=mark]').setAttribute('aria-pressed', 'false');
+    this.historyPly = null;
+    this.flipped = this.side === 'b';
     this.board.selected = null;
     const [minutes, increment] = String(data.get('clock')).split('+').map(Number);
     this.time = { w: minutes * 60000, b: minutes * 60000 };
@@ -118,10 +108,15 @@ export class Sparring {
   }
 
   paint() {
-    const display = { ...this.pavilion, flipped: this.side === 'b' };
+    this.root.toggleAttribute('data-match-started', Boolean(this.started));
+    const display = { ...this.pavilion, flipped: this.flipped ?? this.side === 'b' };
+    const ply = this.historyPly ?? this.river.index;
+    const shown = this.historyPly === null || this.historyPly === undefined ? this.river
+      : { hand: this.river.replay(ply), tiles: this.river.tiles, index: ply };
     this.board.inputColor = this.side;
-    this.board.show(this.river.hand, this.river.tiles.at(-1), display, !this.live() || this.marking);
-    showSeats([this.find('#play-top'), this.find('#play-bottom')], this.river, this.side, this.names, display, this.started);
+    this.board.show(shown.hand, this.river.tiles[ply - 1], display, !this.live() || shown !== this.river);
+    showSeats([this.find('#play-top'), this.find('#play-bottom')], shown, display.flipped ? 'b' : 'w', this.names, display, this.started);
+    this.paintHistory();
     this.find('#match-state').textContent = this.result || this.error || (!this.started ? 'Choose your opponent and start a game.'
       : this.isTurn() ? 'Your turn' + (this.river.hand.inCheck() ? ' · Check' : '') : 'Bot is thinking…');
     this.find('[data-match=resign]').disabled = !this.live();
@@ -171,13 +166,15 @@ export class Sparring {
   }
 
   clearQueue() {
+    const waiting = this.queue && this.isTurn();
     this.queue = null;
     this.board.selected = null;
     this.paint();
+    if (waiting && this.live()) this.updateHints();
   }
 
   choose(moves) {
-    if (!this.live() || this.marking) return;
+    if (!this.live() || this.historyPly != null) return;
     if (!this.isTurn()) {
       this.queue = moves[0];
       this.board.selected = null;
@@ -254,20 +251,14 @@ export class Sparring {
   }
 
   async searchBot() {
-    const legal = this.river.hand.moves({ verbose: true });
-    const level = this.level;
-    const count = Math.min(legal.length, level <= 1000 ? 12 : level <= 1600 ? 6 : 3);
-    const budget = Math.max(20, Math.min(level < 1500 ? 245 : 410, this.remaining(opposite(this.side)) - 50));
-    const { controller, job } = this.search({ count, depth: level < 1000 ? 6 : level <= 1600 ? 10 : 16, time: budget });
+    const plan = botTurnPlan(this.river.hand, this.level, this.remaining(opposite(this.side)), this.increment);
+    const { controller, job } = this.search(plan.search);
     try {
       const lines = await job;
       if (controller.signal.aborted || !this.live() || this.isTurn()) return;
-      const margin = level <= 400 ? 570 : level <= 800 ? 300 : level <= 1200 ? 150 : level <= 1600 ? 75 : level <= 2000 ? 24 : 0;
-      const choices = lines.filter(line => fortuneLoss(lines[0].score, line.score) <= margin);
-      const index = level >= 2200 || Math.random() < .18 ? 0 : Math.floor(Math.random() * choices.length);
-      const pick = legal.find(move => tileCode(move) === choices[index]?.pv[0]);
+      const pick = humanTile(lines, plan.moves, this.level, { opening: plan.opening, latest: this.river.tiles.at(-1) });
       if (!pick) throw new Error('The engine did not return a move.');
-      const wait = Math.min(460 - (performance.now() - this.since), this.remaining(opposite(this.side)) - 25);
+      const wait = Math.min(plan.think - (performance.now() - this.since), this.remaining(opposite(this.side)) - 25);
       await new Promise(resolve => setTimeout(resolve, Math.max(0, wait)));
       if (!controller.signal.aborted && this.live() && !this.isTurn()) this.commit(pick);
     } catch {
@@ -324,6 +315,64 @@ export class Sparring {
     if (this.hintStage === 3) hint.textContent = describeTile(move) + '.';
   }
 
+  clearInk() {
+    if (!this.ink.size && !this.highlights.size) return;
+    this.ink.clear();
+    this.highlights.clear();
+    this.paintMarks();
+  }
+
+  seekHistory(action) {
+    const current = this.historyPly ?? this.river.index;
+    const points = { first: 0, prev: current - 1, next: current + 1, last: this.river.index };
+    const target = Math.max(0, Math.min(this.river.index, points[action] ?? action));
+    this.historyPly = target === this.river.index ? null : target;
+    this.board.selected = null;
+    this.clearInk();
+    this.paint();
+  }
+
+  paintHistory() {
+    const ply = this.historyPly ?? this.river.index;
+    const panel = this.find('#play-history');
+    const key = this.river.tiles.map(tileCode).join(' ') + '/' + ply;
+    if (panel.dataset.key === key) return;
+    panel.dataset.key = key;
+    for (const step of ['first', 'prev', 'next', 'last']) {
+      this.find('[data-match=' + step + ']').disabled = step === 'first' || step === 'prev' ? !ply : ply === this.river.index;
+    }
+    this.find('[data-match=copy]').disabled = !this.river.index;
+    panel.replaceChildren();
+    if (!this.river.index) {
+      const empty = document.createElement('p');
+      empty.className = 'play-history-empty';
+      empty.textContent = 'Moves appear here as you play.';
+      panel.append(empty);
+      return;
+    }
+    this.river.tiles.forEach((move, index) => {
+      if (move.color === 'w') {
+        const n = document.createElement('span');
+        n.textContent = move.before.split(' ')[5] + '.';
+        panel.append(n);
+      }
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'move-button mono';
+      button.textContent = move.san;
+      button.dataset.playPly = index + 1;
+      if (index + 1 === ply) button.setAttribute('aria-current', 'step');
+      panel.append(button);
+    });
+    if (this.historyPly == null) panel.scrollTop = panel.scrollHeight;
+  }
+
+  async copyGame() {
+    const status = this.find('#play-copy-status');
+    try { await navigator.clipboard.writeText(this.river.pgn()); status.textContent = 'PGN copied'; }
+    catch { status.textContent = 'Clipboard unavailable'; }
+  }
+
   writeMark(from, to) {
     const collection = from === to ? this.highlights : this.ink;
     const mark = from === to ? from : from + to;
@@ -334,14 +383,14 @@ export class Sparring {
 
   paintMarks() {
     for (const [square, cell] of this.board.cells) {
-      cell.toggleAttribute('data-ink', this.highlights.has(square) || this.markFrom === square);
-      cell.toggleAttribute('data-premove', this.queue?.from === square || this.queue?.to === square);
+      cell.toggleAttribute('data-ink', this.highlights.has(square));
+      cell.toggleAttribute('data-premove', this.historyPly == null && (this.queue?.from === square || this.queue?.to === square));
     }
     const arrows = [...this.ink].map(code => ({ code, tone: 'bad' }));
-    if (this.queue) arrows.push({ code: tileCode(this.queue), tone: 'alternate' });
-    if (this.live() && this.isTurn() && this.hintLine && (this.assistOn() || this.coachOn() && this.hintStage === 3)) {
+    if (this.historyPly == null && this.queue) arrows.push({ code: tileCode(this.queue), tone: 'alternate' });
+    if (this.historyPly == null && this.live() && this.isTurn() && this.hintLine && (this.assistOn() || this.coachOn() && this.hintStage === 3)) {
       arrows.push({ code: this.hintLine.line.pv[0], tone: 'best', selected: true });
     }
-    paintedArrows(this.find('#play-arrows'), arrows, { ...this.pavilion, flipped: this.side === 'b' }, false);
+    paintedArrows(this.find('#play-arrows'), arrows, { ...this.pavilion, flipped: this.flipped ?? this.side === 'b' }, false);
   }
 }
