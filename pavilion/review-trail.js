@@ -14,9 +14,13 @@ export function decisionOrder(entry) {
   return decisionSwing(entry);
 }
 
+export function reviewGrade(entry) {
+  return entry?.book && ['Best', 'Excellent', 'Good'].includes(entry.label) ? 'Book' : entry?.label;
+}
+
 export function reviewTrail(entries, side, mode, filter) {
   const included = entries.filter(entry => (side === 'both' || side === entry.color) &&
-    (!filter || filter === entry.label || filter === entry.phase));
+    (!filter || filter === reviewGrade(entry) || filter === entry.phase));
   if (mode === 'all' || filter) return included;
   const moments = included.filter(entry => !entry.decided && (teachable.has(entry.label) || decisionSwing(entry) >= .12));
   if (!moments.length) return included.filter(entry => !entry.exact && entry.label !== 'Unrated').slice(0, 5);

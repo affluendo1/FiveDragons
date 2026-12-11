@@ -1,6 +1,6 @@
 # BestMove Chess
 
-BestMove Chess is a free chess workbench for bot games, position exploration and post-game review. The current release is **1.6.1**.
+BestMove Chess is a free chess workbench for bot games, position exploration and post-game review. The current release is **1.6.2**.
 
 [Open BestMove Chess](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md) · [1.5 audit and benchmarks](.pavilion/review-audit-1.5.md)
 
@@ -21,7 +21,7 @@ Use `npm run preview` to serve the production build. Production is a static GitH
 
 - Play either colour by clicking or dragging. For keyboard play, tab onto the chessboard, move focus with the arrow keys, then select a square with Enter or Space.
 - Choose a search mode and arrow count under Engine analysis. Select a candidate and watch its continuation on the inline preview. **Study on board** opens a temporary line you can extend, and **Back to game** restores the original game.
-- Import a position or a game's main line through **FEN / PGN**. Copy FEN exports the current position. Copy PGN exports the complete line on the active board.
+- Import a position or a game's main line through **FEN / PGN**. Copy FEN exports the current position. **Share** copies or downloads a PGN. While you inspect a Game Review alternative, Share still exports the original game.
 - **Move Spectrum** compares the legal roots at a common depth. Expand the ranked list to preview alternatives and compare their resulting evaluations and losses. Choose Search deeper for more time on the current position. **Tactics** shows plans for both sides, counters, mate and material alerts, and draw routes. **Game review** shows progress and a two-player summary first. Start with Key moments or switch to Every move. Choose a player, use the fixed navigation controls, or jump via the graph, history or grade counts. Try again opens a separate practice board.
 - **Release notes** opens the changelog inside the application. Settings persist on the device. Board positions and games remain in the current session, so export a PGN to keep them.
 - **Play** keeps its own timed game against the browser-local bot. Strength labels range from 400 to 2400 and are approximate. Premove during the bot’s turn, right-click a square to highlight it, or right-drag to draw an arrow. Clicking the board normally clears manual markings. Use the history to inspect earlier moves while the clock keeps running. Coaching and suggestion arrows are optional and start off.
@@ -29,7 +29,7 @@ Use `npm run preview` to serve the production build. Production is a static GitH
 - **Set up position** lets you arrange pieces freely and choose the names, turn and castling rights. Applying the setup checks that the position can be analysed as standard chess.
 - The **Tactics** perspective follows the near side of the analysis board. Tap an idea to see its move on the preview board. Flip changes which opportunities are yours and which belong to the opponent.
 
-On a phone, switch between the Play, Analyse and Game Review workspaces from the bottom bar. Swipe the analysis panel to switch between Lines, Spectrum and Tactics. On desktop the workspaces are in the side rail, with inline move history on wider screens. Game Review starts with a scorecard and clickable momentum graph. Each reviewed move has a grade on its destination square.
+On a phone, switch between the Play, Analyse and Game Review workspaces from the bottom bar. Swipe the analysis panel to switch between Lines, Spectrum and Tactics. On desktop the workspaces are in the side rail, with inline move history on wider screens. Game Review opens with a scorecard and clickable momentum graph. The coach explains the selected move, matching the colour of the badge on its destination square. Desktop has a vertical move list and replay controls, and phones have a swipeable move strip.
 
 ## Review notes and limits
 

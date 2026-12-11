@@ -1,5 +1,14 @@
 # Release notes
 
+## 1.6.2 · 1.6.2
+
+### Game Review and sharing
+
+- Desktop review keeps the board beside a compact scorecard or a coach panel with a move list, graph and replay controls. On phones, the coach sits above the board, with a swipeable move strip below it.
+- The verdict, board highlights and move list use consistent grade colours and familiar chess annotations. Expand Explain for the full coaching note and the engine line.
+- The scorecard compares competitive-position accuracy and estimated game performance, with phase accuracy available separately.
+- Share opens the game’s PGN for copying or downloading across Play, Analyse and Game Review.
+
 ## 1.6 · 1.6.1
 
 ### Workspace redesign

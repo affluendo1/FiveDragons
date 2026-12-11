@@ -15,7 +15,7 @@
         <img src="./bestmove.svg" width="37" height="37" alt="">
         <span class="brand-wordmark">BestMove <small>Chess</small></span>
       </a>
-      <span class="edition">1.6.1</span>
+      <span class="edition">1.6.2</span>
       <div class="header-actions">
         <button class="button releases-button" type="button" data-action="releases" aria-label="Release notes"><span data-icon="book"></span><span class="header-label">Release notes</span></button>
         <button id="theme" class="icon-button" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme"><span data-icon="moon"></span></button>
@@ -33,6 +33,7 @@
     <section class="workspace-header" aria-labelledby="title">
       <h1 id="title">Position analysis</h1>
       <button class="icon-button review-flip" type="button" data-action="flip" aria-label="Flip review board" title="Flip review board"><span data-icon="flip"></span></button>
+      <button class="button workspace-share" type="button" data-action="share"><span data-icon="share"></span> Share</button>
       <button class="button position-button" type="button" data-action="position" aria-label="FEN / PGN"><span data-icon="upload"></span> Import</button>
     </section>
     <div class="workspace" id="analysis-workspace">
@@ -42,8 +43,10 @@
           <div><span id="turn-icon" class="turn-icon"></span><strong id="turn">White to move</strong><span id="board-note" class="board-note"></span></div>
           <span id="move-number" class="mono move-number">Move 1</span>
         </div>
+        <div id="review-eval-slot" hidden></div>
+        <div id="review-card-slot" hidden></div>
         <div id="analysis-top"></div>
-        <div class="board-body">
+        <div id="analysis-board-body" class="board-body">
           <div class="eval-rail" id="eval-rail" role="img" aria-label="Position evaluation unavailable" data-state="empty">
             <span class="rail-side" aria-hidden="true">W</span>
             <span class="rail-track" aria-hidden="true"><span class="rail-scale"><span class="rail-fill" id="rail-fill"></span><span class="rail-center"></span></span></span>
@@ -59,7 +62,7 @@
         <div id="board-caption" class="board-caption" hidden></div>
         <button id="board-alert" class="board-alert" type="button" data-action="tactical-alert" aria-live="polite" hidden></button>
         <ul id="review-arrow-key" class="review-arrow-key" aria-label="Review arrows" hidden></ul>
-        <div id="review-card-slot" hidden></div>
+        <div id="review-tape-slot" hidden></div>
         <div class="board-toolbar">
         <div class="board-controls">
           <button class="icon-button" type="button" data-action="flip" aria-label="Flip board" title="Flip board"><span data-icon="flip"></span></button>
@@ -159,6 +162,16 @@
                 <span id="review-line-position" class="section-note"></span>
                 <button type="button" class="button" data-action="review-step-next">Next line move</button>
               </div></div></div>
+              <div id="review-nav-slot"></div>
+              <div id="review-history-home"><div id="review-history-slot" aria-label="Game moves"></div></div>
+              <div id="review-move-chart"></div>
+              <div class="review-transport" aria-label="Game replay">
+                <button class="icon-button" type="button" data-action="first" aria-label="First position"><span data-icon="first"></span></button>
+                <button class="icon-button" type="button" data-action="previous" aria-label="Previous ply"><span data-icon="left"></span></button>
+                <button class="icon-button" id="review-autoplay" type="button" data-action="review-autoplay" aria-label="Play game"><span data-icon="play"></span></button>
+                <button class="icon-button" type="button" data-action="next" aria-label="Next ply"><span data-icon="right"></span></button>
+                <button class="icon-button" type="button" data-action="last" aria-label="Final position"><span data-icon="last"></span></button>
+              </div>
             </section>
             <section id="review-graph-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-graph">
               <div class="section-heading"><h2>Game graph</h2></div>
@@ -188,31 +201,32 @@
             <button class="button" type="button" data-action="position"><span data-icon="upload"></span> Import PGN</button>
           </div>
           <div id="review-overview" class="review-overview" hidden>
-            <div class="review-matchup">
+            <div class="review-scorecard" tabindex="0" aria-label="Review scorecard">
               <div id="review-result"></div>
-              <div id="review-players" class="review-players"></div>
               <section class="review-plot" aria-labelledby="review-plot-title">
                 <h2 id="review-plot-title">Game momentum</h2>
                 <div id="review-overview-chart"></div>
               </section>
-              <div class="review-entrance">
-                <button class="button primary review-start" data-action="review-start" type="button">Start guided review <span data-icon="right"></span></button>
-                <button class="button" type="button" data-action="review-practice-session"><span data-icon="branch"></span> Practise mistakes</button>
-              </div>
+              <div id="review-players" class="review-players"></div>
+              <div id="review-summary"></div>
               <details class="review-lens">
                 <summary>Choose what to review</summary>
                 <div class="review-choices">
                   <label>Perspective <select id="review-side"><option value="both">Both players</option><option value="w">White</option><option value="b">Black</option></select></label>
                   <label>Review mode <select id="review-pace"><option value="key">Key moments</option><option value="all">Every move</option></select></label>
-                  <label>Filter <select id="review-filter"><option value="">All categories</option><optgroup label="Move grade"><option>Brilliant</option><option>Great</option><option>Best</option><option>Excellent</option><option>Good</option><option>Inaccuracy</option><option>Mistake</option><option>Miss</option><option>Blunder</option><option>Forced</option><option>Unrated</option></optgroup><optgroup label="Game phase"><option>Opening</option><option>Middlegame</option><option>Endgame</option></optgroup></select></label>
+                  <label>Filter <select id="review-filter"><option value="">All categories</option><optgroup label="Move grade"><option>Brilliant</option><option>Great</option><option>Book</option><option>Best</option><option>Excellent</option><option>Good</option><option>Inaccuracy</option><option>Mistake</option><option>Miss</option><option>Blunder</option><option>Forced</option><option>Unrated</option></optgroup><optgroup label="Game phase"><option>Opening</option><option>Middlegame</option><option>Endgame</option></optgroup></select></label>
                 </div>
               </details>
             </div>
-            <div id="review-summary"></div>
+              <div class="review-entrance">
+                <button class="button primary review-start" data-action="review-start" type="button">Start guided review <span data-icon="right"></span></button>
+                <button class="button" type="button" data-action="review-practice-session"><span data-icon="branch"></span> Practise mistakes</button>
+              </div>
           </div>
             </section>
           </div>
         </section>
+        <div id="review-trail-home">
         <nav id="review-trail" aria-label="Review navigation" hidden>
           <button type="button" class="icon-button" data-action="review-prev" aria-label="Previous review position"><span data-icon="left"></span></button>
           <span id="review-trail-count" aria-live="polite"></span>
@@ -220,6 +234,7 @@
           <button type="button" class="icon-button" data-action="history" aria-label="Review move list"><span data-icon="lines"></span></button>
           <button type="button" class="icon-button" data-action="review-summary" aria-label="Review summary"><span data-icon="report"></span></button>
         </nav>
+        </div>
         <section id="hall-history" class="tide-dock" aria-label="Position move list"><h2>Move history</h2><div id="hall-history-slot"></div></section>
       </aside>
     </div>
@@ -281,9 +296,19 @@
         </section>
       </aside>
     </div>
-    <footer><span>BestMove Chess · 1.6.1</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
+    <footer><span>BestMove Chess · 1.6.2</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
   </main>
 
+  <dialog id="share-dialog" aria-labelledby="share-title"><div class="dialog-shell">
+    <div class="dialog-header"><h2 id="share-title">Share game</h2><button type="button" class="icon-button" data-action="close" aria-label="Close share"><span data-icon="close"></span></button></div>
+    <label for="share-pgn">Game PGN</label>
+    <textarea id="share-pgn" rows="6" readonly spellcheck="false"></textarea>
+    <div class="dialog-actions">
+      <button type="button" class="button primary" data-action="share-copy">Copy PGN</button>
+      <button type="button" class="button" data-action="share-download"><span data-icon="download"></span> Download PGN</button>
+    </div>
+    <p id="share-status" class="dialog-status" role="status"></p>
+  </div></dialog>
   <dialog id="archives-dialog"><div class="dialog-shell">
     <div class="dialog-header"><h2>Chess.com games</h2><button class="icon-button" type="button" data-action="close" aria-label="Close game search"><span data-icon="close"></span></button></div>
     <form class="archive-form">

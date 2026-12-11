@@ -10,7 +10,7 @@ import { tileIdea } from '../pavilion/tile-ideas.js';
 import { offeredTile, judgeOffer } from '../pavilion/tile-offers.js';
 import { sacrificeLedger } from '../pavilion/tile-ledger.js';
 import { readJade } from '../pavilion/jade.js';
-import { reviewTrail } from '../pavilion/review-trail.js';
+import { reviewGrade, reviewTrail } from '../pavilion/review-trail.js';
 
 const game = River.fromPGN(readFileSync(new URL('fixtures/analysis-benchmark.pgn', import.meta.url), 'utf8'));
 const line = (pv, value, type = 'cp', depth = 18) => ({ pv: pv.split(' '), score: { type, value }, depth });
@@ -109,4 +109,16 @@ test('guided review skips routine moves and filters the selected player', () => 
   assert.deepEqual(reviewTrail(entries, 'both', 'key', '').map(x => x.index), [1, 2]);
   assert.deepEqual(reviewTrail(entries, 'b', 'all', '').map(x => x.index), [2, 4]);
   assert.deepEqual(reviewTrail(entries, 'w', 'all', 'Forced').map(x => x.index), [3]);
+});
+
+test('book grades reflect verified opening data without hiding mistakes', () => {
+  const book = { name: 'King’s Pawn Game', eco: 'B00' };
+  const entries = [
+    { index: 1, color: 'w', label: 'Good', book },
+    { index: 2, color: 'b', label: 'Mistake', book },
+    { index: 3, color: 'w', label: 'Best' },
+  ];
+  assert.deepEqual(entries.map(reviewGrade), ['Book', 'Mistake', 'Best']);
+  assert.deepEqual(reviewTrail(entries, 'both', 'key', 'Book').map(entry => entry.index), [1]);
+  assert.equal(entries[0].label, 'Good');
 });
