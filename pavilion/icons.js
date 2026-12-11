@@ -30,7 +30,7 @@ const seals = {
   gradeBook: '<path d="M12 6v14M3 5h4c2 0 4 .6 5 2 1-1.4 3-2 5-2h4v13h-4c-2 0-4 .5-5 2-1-1.5-3-2-5-2H3V5Z"/>',
   gradeBrilliant: '<path d="M12 2.8 14.4 9.6 21.2 12l-6.8 2.4-2.4 6.8-2.4-6.8L2.8 12l6.8-2.4 2.4-6.8Z"/><path d="M12 10.7v2.6"/>',
   gradeGreat: '<path d="m5 14 7-8 7 8M8 18l4-4 4 4"/>',
-  gradeBest: '<path d="m12 4 7 4v8l-7 4-7-4V8l7-4Z"/><path d="m9 12 2 2 4-4"/>',
+  gradeBest: '<path d="m12 3 2.3 6.6L21 12l-6.7 2.4L12 21l-2.3-6.6L3 12l6.7-2.4L12 3Z"/>',
   gradeExcellent: '<path d="m4 12 3 3 5-5m-2 6 2 2 8-9"/>',
   gradeGood: '<path d="m5 12 5 5 9-10"/>',
   gradeForced: '<path d="M5 7h8a4 4 0 0 1 4 4v6m-4-3 4 4 4-4"/>',

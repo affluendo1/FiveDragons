@@ -10,7 +10,7 @@ import { tileIdea } from '../pavilion/tile-ideas.js';
 import { offeredTile, judgeOffer } from '../pavilion/tile-offers.js';
 import { sacrificeLedger } from '../pavilion/tile-ledger.js';
 import { readJade } from '../pavilion/jade.js';
-import { reviewGrade, reviewTrail } from '../pavilion/review-trail.js';
+import { reviewGrade, reviewTrail, historyGrade, reviewChartValue } from '../pavilion/review-trail.js';
 
 const game = River.fromPGN(readFileSync(new URL('fixtures/analysis-benchmark.pgn', import.meta.url), 'utf8'));
 const line = (pv, value, type = 'cp', depth = 18) => ({ pv: pv.split(' '), score: { type, value }, depth });
@@ -121,4 +121,25 @@ test('book grades reflect verified opening data without hiding mistakes', () => 
   assert.deepEqual(entries.map(reviewGrade), ['Book', 'Mistake', 'Best']);
   assert.deepEqual(reviewTrail(entries, 'both', 'key', 'Book').map(entry => entry.index), [1]);
   assert.equal(entries[0].label, 'Good');
+});
+
+test('review navigation follows visible marks while preserving routine plies in the game', () => {
+  const entries = [
+    { index: 1, color: 'w', label: 'Best', separation: .01 },
+    { index: 2, color: 'b', label: 'Excellent' },
+    { index: 3, color: 'w', label: 'Inaccuracy' },
+    { index: 4, color: 'b', label: 'Best', separation: .12 },
+    { index: 5, color: 'w', label: 'Best', terminal: 'mate' },
+  ];
+  assert.deepEqual(entries.map(historyGrade), [null, null, 'Inaccuracy', 'Best', 'Best']);
+  assert.deepEqual(reviewTrail(entries, 'both', 'key', '').map(entry => entry.index), [3, 4, 5]);
+  assert.equal(reviewTrail(entries, 'both', 'all', '').length, 5);
+});
+
+test('the review chart distinguishes large leads and mate distance', () => {
+  const value = (amount) => reviewChartValue({ type: 'cp', value: amount }, 2000);
+  assert.equal(value(0), 0);
+  assert.equal(value(-1000), -value(1000));
+  assert.ok(value(1800) - value(900) > .15);
+  assert.ok(reviewChartValue({ type: 'mate', value: 2 }) > reviewChartValue({ type: 'mate', value: 10 }));
 });

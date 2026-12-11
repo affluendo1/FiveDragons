@@ -12,6 +12,10 @@ import { fullJadeRequested, jadeThreads } from './jade-review.js';
 
 const jadeUrl = import.meta.env.BASE_URL + 'jade/stockfish-18-lite-single.js';
 const fullJadeUrl = import.meta.env.BASE_URL + 'jade/stockfish-18.js';
+const nextJade = {
+  '19-lite': { file: 'stockfish-19-lite-single.js', name: 'Stockfish 19 Lite' },
+  '19-full': { file: 'stockfish-19-single.js', name: 'Stockfish 19 Full' },
+};
 const flowerRows = import.meta.glob('./flowers/*.json', { eager: true, import: 'default' });
 const flowerBook = new FlowerBook(Object.values(flowerRows).flat());
 
@@ -255,14 +259,17 @@ export class FourWinds {
     this.controller = controller;
     const { signal } = controller;
     const full = fullJadeRequested() && globalThis.crossOriginIsolated && jadeThreads() > 1;
-    const depth = Math.max(full ? 16 : 14, Math.min(full ? 24 : 22, windBudget(pavilion).depth));
-    const budget = ledgerBudget(pavilion);
+    const next = !full && nextJade[pavilion.reviewEngine];
+    const engineUrl = full ? fullJadeUrl : next ? import.meta.env.BASE_URL + 'jade/' + next.file : jadeUrl;
+    const reviewOptions = { ...pavilion, mode: pavilion.reviewMode ?? pavilion.mode };
+    const depth = Math.max(full ? 16 : 14, Math.min(full || next ? 24 : 22, windBudget(reviewOptions).depth));
+    const budget = ledgerBudget(reviewOptions);
     const reviewed = [];
     const tiles = [...river.tiles];
     let phase = 'quick';
     let verifyTotal = 0, verified = 0;
     const blocked = fullJadeRequested() && !full;
-    let engine = full ? 'Preparing Full Stockfish 18' : blocked ? 'Full engine unavailable' : 'Standard · Stockfish 18 Lite';
+    let engine = full ? 'Preparing Full Stockfish 18' : blocked ? 'Full engine unavailable' : next?.name ?? 'Standard · Stockfish 18 Lite';
     const report = (done = false, error = null) => {
       if (!signal.aborted) publish({ entries: [...reviewed], total: tiles.length, done, error, engine, phase, verifyTotal, verified, method: ledgerMethod });
     };
@@ -276,23 +283,23 @@ export class FourWinds {
       const release = () => accelerated?.fail(new DOMException('Review closed', 'AbortError'));
       signal.addEventListener('abort', release, { once: true });
       const threads = full ? jadeThreads() : 1;
-      const hash = full ? Math.max(32, pavilion.hash) : pavilion.hash;
+      const hash = full || pavilion.reviewEngine === '19-full' ? Math.max(32, pavilion.hash) : pavilion.hash;
       const search = async (position, count, maxDepth, time, roots) => {
         if (signal.aborted) throw new DOMException('Review closed', 'AbortError');
-        if (full && !accelerated) {
-          accelerated = new Jade(fullJadeUrl, undefined, 90000);
+        if ((full || next) && !accelerated) {
+          accelerated = new Jade(engineUrl, undefined, 90000);
           await accelerated.ready;
-          engine = (accelerated.engineName || 'Stockfish 18') + ' Full · ' + threads + ' threads · ' + hash + ' MB hash';
+          if (full) engine = (accelerated.engineName || 'Stockfish 18') + ' Full · ' + threads + ' threads · ' + hash + ' MB hash';
           report();
         }
-        if (!full && (!this.jade || this.jade.failed)) this.jade = new Jade(jadeUrl);
-        const worker = full ? accelerated : this.jade;
+        if (!full && !next && (!this.jade || this.jade.failed)) this.jade = new Jade(jadeUrl);
+        const worker = full || next ? accelerated : this.jade;
         return worker.search({ position, count, depth: maxDepth, time, signal, hash, roots, threads });
       };
       try {
         const moves = tiles.map(tileCode);
         const positionAt = index => ({ root: river.root, tiles: moves.slice(0, index) });
-        const key = JSON.stringify([ledgerMethod, full ? fullJadeUrl : jadeUrl, threads, hash, depth, budget, river.root, moves]);
+        const key = JSON.stringify([ledgerMethod, engineUrl, threads, hash, depth, budget, river.root, moves]);
         const cached = this.reviewCache.get(key);
         if (cached && !target) {
           reviewed.push(...cached.entries);
@@ -382,6 +389,9 @@ export class FourWinds {
           }
           if (options.length >= 2 && refined.label !== 'Unrated' &&
               (refined.depth >= (reviewed[index].depth ?? 0) || reviewed[index].label === 'Unrated')) {
+            if (refined.separation == null && refined.best?.pv[0] === reviewed[index].best?.pv[0]) {
+              refined.separation = reviewed[index].separation;
+            }
             reviewed[index] = refined;
           }
           verified++;

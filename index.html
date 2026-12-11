@@ -15,7 +15,7 @@
         <img src="./bestmove.svg" width="37" height="37" alt="">
         <span class="brand-wordmark">BestMove <small>Chess</small></span>
       </a>
-      <span class="edition">1.6.3</span>
+      <span class="edition">1.7.0</span>
       <div class="header-actions">
         <button class="button releases-button" type="button" data-action="releases" aria-label="Release notes"><span data-icon="book"></span><span class="header-label">Release notes</span></button>
         <button id="theme" class="icon-button" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme"><span data-icon="moon"></span></button>
@@ -62,6 +62,7 @@
         <div id="board-caption" class="board-caption" hidden></div>
         <button id="board-alert" class="board-alert" type="button" data-action="tactical-alert" aria-live="polite" hidden></button>
         <div id="review-tape-slot" hidden></div>
+        <div id="review-mobile-transport" hidden></div>
         <ul id="review-arrow-key" class="review-arrow-key" aria-label="Review arrows" hidden></ul>
         <div class="board-toolbar">
         <div class="board-controls">
@@ -157,21 +158,20 @@
           <div class="dock-track">
             <section id="review-move-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-move">
               <div id="review-card-home"><div id="review-move-content"><div id="review-selection" class="review-selection"></div>
-              <div id="review-alternative-steps" class="play-tools" hidden>
-                <button type="button" class="button" data-action="review-step-back">Previous line move</button>
+              <div id="review-alternative-steps" class="review-preview-note" hidden>
                 <span id="review-line-position" class="section-note"></span>
-                <button type="button" class="button" data-action="review-step-next">Next line move</button>
+                <button type="button" class="text-button" data-action="review-return">Back to game</button>
               </div></div></div>
               <div id="review-nav-slot"></div>
               <div id="review-history-home"><div id="review-history-slot" aria-label="Game moves"></div></div>
               <div id="review-move-chart"></div>
-              <div class="review-transport" aria-label="Game replay">
+              <div id="review-transport-home"><nav class="review-transport" id="review-transport" aria-label="Game replay">
                 <button class="icon-button" type="button" data-action="first" aria-label="First position"><span data-icon="first"></span></button>
                 <button class="icon-button" type="button" data-action="previous" aria-label="Previous ply"><span data-icon="left"></span></button>
                 <button class="icon-button" id="review-autoplay" type="button" data-action="review-autoplay" aria-label="Play game"><span data-icon="play"></span></button>
                 <button class="icon-button" type="button" data-action="next" aria-label="Next ply"><span data-icon="right"></span></button>
                 <button class="icon-button" type="button" data-action="last" aria-label="Final position"><span data-icon="last"></span></button>
-              </div>
+              </nav></div>
             </section>
             <section id="review-graph-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-graph">
               <div class="section-heading"><h2>Game graph</h2></div>
@@ -181,12 +181,8 @@
               <div class="review-summary-tools">
                 <span id="review-count" class="section-note"></span>
                 <button class="button archive-search" type="button" data-action="archives"><span data-icon="search"></span> Find a game</button>
-                <details class="review-settings"><summary><span data-icon="sliders"></span> Review settings</summary>
-              <label>Search depth and time <select data-setting="mode"><option value="fast">Quick</option><option value="auto">Auto</option><option value="balanced">Balanced</option><option value="deep">Deep</option><option value="custom">Custom</option></select></label>
-              <label>Review board <select data-setting="reviewPalette"><option value="parchment">Parchment</option><option value="workspace">Use workspace palette</option></select></label>
-              <label><input id="review-arrows-toggle" type="checkbox" checked> Show arrows</label>
-              <div class="review-engine"><span><span id="review-engine-model" class="section-note" aria-live="polite">Standard engine</span><small id="review-engine-download" class="section-note" hidden> · Full engine downloads 108 MB on first use</small></span>
-                <button id="review-engine-switch" class="button" type="button" data-action="review-engine" hidden>Enable full engine</button></div></details></div>
+                <button class="text-button review-settings-link" type="button" data-action="review-settings">Review settings</button>
+              </div>
           <p id="review-error" class="panel-message" role="status" hidden></p><button type="button" class="button" id="review-resume" data-action="review-resume" hidden>Resume or retry</button>
           <div id="review-loading" class="review-loading" hidden>
             <div class="review-loader" aria-hidden="true"><span data-icon="engine"></span></div>
@@ -218,23 +214,22 @@
                 </div>
               </details>
             </div>
-              <div class="review-entrance">
-                <button class="button primary review-start" data-action="review-start" type="button">Start guided review <span data-icon="right"></span></button>
-                <button class="button" type="button" data-action="review-practice-session"><span data-icon="branch"></span> Practise mistakes</button>
-              </div>
+              <div id="review-start-home"><div class="review-entrance" id="review-entrance">
+                <button class="button primary review-start" id="review-launch-button" data-action="review-start" type="button">Start guided review <span data-icon="right"></span></button>
+                <button class="button" type="button" disabled title="Practise mistakes is currently unavailable"><span data-icon="branch"></span> Practise mistakes</button>
+              </div></div>
           </div>
             </section>
           </div>
         </section>
         <div id="review-trail-home">
-        <nav id="review-trail" aria-label="Review navigation" hidden>
-          <button type="button" class="icon-button" data-action="review-prev" aria-label="Previous review position"><span data-icon="left"></span></button>
-          <span id="review-trail-count" aria-live="polite"></span>
+        <nav id="review-trail" aria-label="Review actions" hidden>
+          <button type="button" class="button" data-action="review-line"><span data-icon="branch"></span> Show line</button>
+          <button type="button" class="button" data-action="review-best"><span data-icon="compass"></span> Best</button>
           <button type="button" class="button primary" data-action="review-next">Next</button>
-          <button type="button" class="icon-button" data-action="history" aria-label="Review move list"><span data-icon="lines"></span></button>
-          <button type="button" class="icon-button" data-action="review-summary" aria-label="Review summary"><span data-icon="report"></span></button>
         </nav>
         </div>
+        <div id="review-mobile-start" hidden></div>
         <section id="hall-history" class="tide-dock" aria-label="Position move list"><h2>Move history</h2><div id="hall-history-slot"></div></section>
       </aside>
     </div>
@@ -296,7 +291,7 @@
         </section>
       </aside>
     </div>
-    <footer><span>BestMove Chess · 1.6.3</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
+    <footer><span>BestMove Chess · 1.7.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
   </main>
 
   <dialog id="share-dialog" aria-labelledby="share-title"><div class="dialog-shell">
@@ -321,6 +316,18 @@
     <p role="status" class="dialog-status"></p>
     <div class="archive-results"></div>
   </div></dialog>
+  <dialog id="review-settings-dialog" aria-labelledby="review-settings-title"><div class="dialog-shell">
+    <div class="dialog-header"><h2 id="review-settings-title">Review settings</h2><button type="button" class="icon-button" data-action="close" aria-label="Close review settings"><span data-icon="close"></span></button></div>
+    <div class="review-settings-fields">
+      <label>Search depth<select data-setting="reviewMode"><option value="deep">Deep (default)</option><option value="balanced">Balanced</option><option value="fast">Quick</option></select></label>
+      <label>Engine<select id="review-engine-picker" data-setting="reviewEngine"><option value="18-lite">Stockfish 18 Lite (default)</option><option value="19-lite">Stockfish 19 Lite</option><option value="19-full">Stockfish 19 Full</option></select></label>
+      <p class="section-note">Stockfish 19 Full uses about 95 MiB on first load. Deep review takes longer on long games.</p>
+      <label>Review board<select data-setting="reviewPalette"><option value="parchment">Parchment</option><option value="workspace">Use workspace palette</option></select></label>
+      <label class="check-setting"><input id="review-arrows-toggle" type="checkbox" checked> Show arrows</label>
+      <div class="review-engine"><span id="review-engine-model" class="section-note" aria-live="polite">Stockfish 18 Lite</span><button type="button" id="review-engine-switch" data-action="review-engine" class="button" hidden>Use selected engine</button></div>
+    </div>
+  </div></dialog>
+
   <dialog id="review-practice"><div class="dialog-shell">
     <div class="dialog-header"><h2>Try again</h2><button type="button" class="icon-button" data-action="close" aria-label="Close exercise"><span data-icon="close"></span></button></div>
     <p id="practice-prompt"></p>
@@ -331,7 +338,7 @@
   <dialog id="review-finish"><div class="dialog-shell">
     <div class="dialog-header"><h2>Review complete</h2><button type="button" class="icon-button" data-action="close" aria-label="Close review completion"><span data-icon="close"></span></button></div>
     <div id="review-finish-text"></div>
-    <div class="dialog-actions"><button type="button" class="button primary" data-action="review-summary">Return to summary</button><button type="button" class="button" data-action="review-practice-session">Practise mistakes</button></div>
+    <div class="dialog-actions"><button type="button" class="button primary" data-action="review-summary">Return to summary</button></div>
   </div></dialog>
   <dialog id="history-dialog"><div class="dialog-shell">
     <div class="dialog-header"><h2>Move history</h2><button class="icon-button" type="button" data-action="close" aria-label="Close move history"><span data-icon="close"></span></button></div>
@@ -424,6 +431,7 @@
     <p>For Chess.com games imported from PGN, BestMove Chess may look up public player avatars using the Chess.com Published-Data API. BestMove Chess is not affiliated with Chess.com.</p>
     <ul class="credits">
       <li>Stockfish 18 Lite and full Stockfish 18 for compatible review sessions · <a href="./jade/stockfish-GPL-3.0.txt">GPLv3</a> · <a href="./jade/stockfish-AUTHORS.txt">authors</a> · <a href="https://github.com/nmrugg/stockfish.js/tree/v18.0.0">corresponding source</a></li>
+      <li>Stockfish 19 Lite and Full · <a href="./jade/stockfish-19-GPL-3.0.txt">GPLv3</a> · <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2">corresponding source</a></li>
       <li>chess.js · <a href="./jade/chess.js-BSD-2-Clause.txt">BSD 2-Clause</a></li>
       <li>Classic pieces by Alexis Luengas · <a href="./faces/classic/LICENSE.txt">Apache 2.0</a></li>
       <li>Illustrated pieces by RhosGFX · <a href="./faces/outline/LICENSE.txt">CC0 1.0</a></li>

@@ -7,6 +7,7 @@
   inset-block: auto 0; height: 2px; background: var(--gold); border-radius: 0;
   box-shadow: none;
 }
+#game-review .dock-track { position: relative; }
 #game-review .dock-slide { padding: 11px 12px; }
 #review-move-panel { display: grid; align-content: start; gap: 8px; }
 #review-history-slot { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -42,38 +43,71 @@
 .grade-title .grade-san { margin: 0; font-size: 13px; }
 .grade-title .grade-label { color: var(--quality, var(--gold-bright)); padding-inline-start: 5px; border-inline-start: 1px solid var(--line); }
 .coach-score { margin-inline-start: auto; padding: 4px 6px; border-radius: 4px; background: var(--bar); font-size: 12px; }
-.grade-reason { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.review-selection:has(.review-depth:not([hidden])) .grade-reason { display: block; }
-.review-selection .review-links { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 5px; }
-.review-links .button { min-height: 36px; margin: 0; }
-.review-links [data-action='review-best'] { background: var(--gold-tint); color: var(--gold-bright); border-color: var(--edge); }
-.review-depth { border: 1px solid var(--line); background: var(--bar); }
-.review-depth > p { padding-top: 4px; }
+.review-preview-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; padding-block: 3px; }
+.review-preview-note .text-button { min-height: 32px; }
+#review-trail { grid-template-columns: repeat(3, minmax(0, 1fr)); border: 0; padding: 0; box-shadow: none; background: transparent; gap: 6px; }
+#review-trail .button { min-width: 0; min-height: 44px; padding-inline: 5px; background: var(--raised); border-radius: 8px; }
+#review-trail .button[aria-pressed='true'] { color: var(--gold-bright); border-color: var(--edge); }
+#review-trail .primary { background: var(--gold); }
+#review-trail .primary:hover { background: var(--gold-bright); }
+#review-trail .button svg { width: 15px; height: 15px; }
+#review-settings-dialog { width: min(410px, calc(100% - 20px)); }
+.review-settings-fields { display: grid; gap: 12px; }
+.review-settings-fields label:not(.check-setting) { display: grid; gap: 4px; }
+.review-settings-fields select { min-height: 42px; }
+.review-settings-link { min-height: 40px; }
 .review-scorecard { display: grid; gap: 8px; align-content: start; min-width: 0; }
 .review-overview { gap: 8px; }
 .review-summary-tools { margin-bottom: 6px; padding-bottom: 7px; }
 .review-plot { border: 0; background: transparent; padding: 0; }
 .review-plot h2 { font-size: 17px; margin-bottom: 2px; }
 #game-review .review-chart svg { min-height: 0; border-radius: 5px; margin-block: 0 4px; }
-#review-move-chart svg { height: clamp(66px, 10vh, 104px); width: 100%; }
-#review-move-chart svg, #review-overview-chart svg { aspect-ratio: 600 / 114; background: var(--bar); }
+#review-move-chart svg { height: clamp(106px, 15vh, 156px); width: 100%; }
+#review-overview-chart svg { height: clamp(108px, 13vh, 142px); width: 100%; }
+#review-graph-panel .review-chart svg { height: clamp(180px, 33vh, 310px); }
+#review-move-chart svg, #review-overview-chart svg { background: var(--bar); }
 #review-move-chart .section-note, #review-overview-chart .section-note { display: none; }
-#review-chart .graph-line { stroke: var(--gold); }
+#review-chart .graph-line { stroke: var(--gold); stroke-width: 2.5; }
 #review-chart .graph-fill { fill: color-mix(in srgb, var(--gold) 24%, transparent); }
+.review-axis { display: flex; justify-content: space-between; margin: 0 3%; color: var(--muted); font-size: 10px; }
 #review-chart .graph-cursor { stroke: var(--muted); stroke-width: 1.4; }
-.review-players { gap: 6px; }
-.seat-card { padding: 7px; grid-template-columns: 29px minmax(0, 1fr); gap: 5px; }
-.seat-avatar { width: 29px; height: 29px; border-radius: 6px; }
-.seat-accuracy:last-child { padding-top: 4px; grid-template-columns: auto 1fr; align-items: center; gap: 7px; }
-.seat-accuracy:last-child strong { font-size: 21px; }
-.review-breakdown { padding: 0 5px; border-radius: 7px; }
-.grade-table .grade-mark { width: 22px; height: 22px; font-size: 11px; margin-inline-end: 6px; }
+.review-players { grid-template-columns: minmax(64px, 36%) minmax(0, 1fr) 12% minmax(0, 1fr); gap: 0; padding-block: 5px; }
+.scorecard-player-label { display: grid; align-content: space-between; font-size: 13px; color: var(--muted-strong); padding-block: 10px 8px; }
+.seat-card { display: grid; align-content: start; justify-items: center; padding: 0 4px; grid-template-columns: minmax(0, 1fr); gap: 5px; border: 0; background: transparent; text-align: center; }
+.seat-card[data-color='black'] { grid-column: 4; }
+.seat-card .seat-name { white-space: nowrap; display: block; max-width: 100%; }
+.seat-card .seat-details { grid-row: 1; width: 100%; }
+.seat-avatar { width: clamp(35px, 9vw, 53px); height: auto; aspect-ratio: 1; border-radius: 9px; }
+.seat-card .seat-accuracy { padding: 0; border: 0; grid-template-columns: 1fr; }
+.seat-card .seat-accuracy strong { padding: 5px 8px; min-width: 55px; font-size: clamp(19px, 5vw, 26px); border-radius: 7px; background: var(--raised); color: var(--ink); }
+.seat-card[data-color='white'] .seat-accuracy strong { color: #24312b; background: #e9ddbf; }
+.review-highlights {
+  background: linear-gradient(115deg, var(--gold-tint), var(--bar)); border-color: var(--edge);
+  padding: 10px; margin: 5px 0; border-radius: 12px;
+}
+.review-highlights h2 { color: var(--gold-bright); font-size: 25px; margin: 0 0 7px; }
+.review-highlights .review-moments { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.review-highlights .button { padding-inline: 5px; gap: 4px; grid-template-columns: auto minmax(0,1fr); }
+.review-moment-caption strong { overflow-wrap: anywhere; }
+.review-moment-arrow { display: none; }
+.review-breakdown { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.review-breakdown .grade-table { table-layout: fixed; }
+.grade-table th:first-child { width: 36%; }
+.grade-table thead th:nth-child(3) { width: 12%; }
+.grade-table thead th { font-size: 10px; color: var(--muted); }
+.grade-table thead th:nth-child(3) { color: transparent; }
+.grade-table .grade-mark { width: 23px; height: 23px; font-size: 11px; margin: 0; }
 .grade-table .grade-mark svg { width: 15px; height: 15px; }
 .grade-table th, .grade-table td { padding-block: 1px; }
-.grade-table td .button { min-height: 31px; border-color: transparent; }
+.grade-table td .button { min-height: 36px; min-width: 36px; border-color: transparent; color: var(--quality); font-size: 16px; }
 .grade-table td .button:hover { border-color: var(--hall-hairline); color: var(--ink); }
-.review-metrics { padding: 4px 0; border-block: 1px solid var(--line); font-size: 12px; }
-.review-metrics .phase-row { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); gap: 3px; align-items: center; }
+.review-breakdown:not(:has(.review-classifications[open])) [data-more-grade] { display: none; }
+.review-classifications > summary { cursor: pointer; color: var(--gold-bright); padding: 10px 4px; text-align: center; font-size: 12px; }
+.review-metrics { padding: 9px; border: 1px solid var(--hall-hairline); border-radius: 11px; background: var(--bar); font-size: 12px; }
+.review-metrics h2 { color: var(--gold-bright); font: 600 23px/1 var(--serif); margin: 0 0 7px; }
+.review-metrics .phase-row { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr); gap: 4px; align-items: center; }
+.rating-value { display: inline-block; border-radius: 5px; padding: 5px 3px; background: var(--raised); color: var(--ink); font-size: 16px; }
+.review-metrics .section-note { margin: 5px 0 0; }
 
 [data-quality='brilliant'] { --quality: #68dbc7; }
 [data-quality='great'] { --quality: #95c8f2; }
@@ -108,14 +142,14 @@
 
 @media (min-width: 736px) {
   [data-review-game][data-workbench='overview'] #analysis-workspace {
-    grid-template-columns: minmax(0, min(57%, max(309px, calc(100dvh - 244px)), 1000px)) minmax(0, 1fr);
+    grid-template-columns: minmax(0, min(62%, max(340px, calc(100dvh - 195px)), 1050px)) minmax(0, 1fr);
   }
   [data-review-game][data-workbench='overview'] #analysis-workspace .board-area { display: grid; }
   :root:is([data-workbench='overview'], [data-workbench='review']) .workspace-header h1 { font-size: clamp(30px, 3.4vw, 48px); }
   :root:is([data-workbench='overview'], [data-workbench='review']) .workspace-header .workspace-share { margin-left: 0; }
   [data-workbench='overview'] #analysis-workspace .review-overview { grid-template-columns: minmax(0,1fr); }
   #game-review #review-summary-panel { padding: 11px 12px; }
-  [data-review-game] .review-scorecard { max-height: max(260px, calc(100dvh - 389px)); overflow-y: auto; padding-inline-end: 4px; }
+  [data-review-game] .review-scorecard { max-height: max(260px, calc(100dvh - 350px)); overflow-y: auto; padding-inline-end: 4px; }
   #review-trail { position: static; }
   [data-workbench='overview'] .review-flip, [data-workbench='review'] .review-flip { display: inline-flex; margin-inline-start: auto; }
   [data-workbench='overview'] .workspace-header .review-flip ~ .position-button,
@@ -127,9 +161,6 @@
   [data-review-move] .workspace-header .review-flip { order: 3; flex-basis: 38px; }
   [data-review-move] .workspace-header .position-button { order: 2; }
   #review-overview .review-scorecard { display: contents; }
-  [data-workbench='overview'] #review-overview .review-entrance { grid-row: 4; margin-block: 4px; }
-  #review-overview .review-lens { grid-row: 5; }
-  #review-overview .review-entrance .button { min-height: 44px; }
   #review-history-slot .history { max-height: 220px; }
   [data-review-move] #review-card-slot .review-selection:not(:empty) { padding: 0; }
   [data-review-move] .review-coach .grade-title .grade-mark { width: 26px; height: 26px; }
@@ -148,10 +179,8 @@
 @media (max-width: 735px) {
   [data-review-move] #review-eval-slot { margin-block: 2px 7px; }
   [data-review-move] #review-card-slot { margin-block: 0 6px; }
-  [data-review-move] #review-card-slot .review-links .button { min-height: 33px; }
   [data-review-move] #review-card-slot .grade-heading { font: 690 14px/1.2 'Inter Variable', sans-serif; }
-  [data-review-move] #review-card-slot .grade-reason { font-size: 12px; }
-  [data-review-move] .board-body { width: min(100%, max(210px, calc(100dvh - 521px))); }
+  [data-review-move] .board-body { width: min(100%, max(244px, calc(100dvh - 472px))); }
   [data-review-move] .seat-bar { min-height: 28px; }
   [data-review-move] .seat-bar small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   [data-review-move] #review-tape-slot { margin-top: 3px; min-width: 0; }
@@ -168,10 +197,21 @@
   [data-workbench='overview'] #analysis-workspace:has(#review-overview:not([hidden])) {
     padding-bottom: 59px;
   }
-  [data-workbench='overview'] #review-overview .review-entrance {
+  #review-mobile-start {
     position: fixed; inset: auto 0 calc(var(--app-rail) + env(safe-area-inset-bottom)); z-index: 5;
     width: min(100%, 520px); margin: 0 auto; padding: 6px 9px;
     border: 1px solid var(--hall-hairline); border-radius: 11px 11px 0 0; background: var(--bar);
   }
-  #review-overview .review-lens { grid-row: auto; }
+  #review-mobile-start .review-entrance .button { min-height: 44px; }
+  [data-review-move] .top-inner { min-height: 45px; }
+  [data-review-move] .workspace-header .position-button { font-size: 11px; }
+  #review-trail { padding: 5px 7px; background: var(--bar); border-top: 1px solid var(--line); }
+  #review-mobile-transport .icon-button { min-height: 39px; }
+  .review-highlights .review-moments { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .review-classifications summary { min-height: 44px; }
+  .grade-table td .button { min-height: 42px; min-width: 42px; }
+}
+@media (max-width: 380px) {
+  .review-moment-caption strong { font-size: 12px; }
+  .review-players .seat-card .seat-name { font-size: 12px; }
 }

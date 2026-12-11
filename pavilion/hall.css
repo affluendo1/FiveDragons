@@ -193,7 +193,7 @@ dialog { border-color: var(--hall-hairline); border-radius: var(--hall-radius); 
   }
   .workspace-header, .workspace, .shell footer { grid-column: 2; }
   .workspace {
-    grid-template-columns: minmax(0, min(57%, max(309px, calc(100dvh - 279px)), 1000px)) minmax(0, 1fr);
+    grid-template-columns: minmax(0, min(62%, max(340px, calc(100dvh - 220px)), 1050px)) minmax(0, 1fr);
     gap: clamp(12px, 1.75vw, 30px);
   }
   .board-area { position: sticky; top: 83px; padding: 10px; }
@@ -221,7 +221,7 @@ dialog { border-color: var(--hall-hairline); border-radius: var(--hall-radius); 
   .match-card { padding: 20px; }
 }
 @media (min-width: 1600px) and (min-height: 820px) {
-  .workspace { grid-template-columns: minmax(0, min(57%, calc(100dvh - 294px), 1000px)) minmax(0, 1fr); }
+  .workspace { grid-template-columns: minmax(0, min(62%, calc(100dvh - 225px), 1050px)) minmax(0, 1fr); }
   .line-study { grid-template-columns: minmax(0, 1fr) clamp(132px, 31%, 228px); }
   .dock-slide { padding: 17px 24px 23px; }
   .candidate { min-height: 50px; font-size: 14px; }
@@ -232,7 +232,7 @@ dialog { border-color: var(--hall-hairline); border-radius: var(--hall-radius); 
 }
 @media (max-width: 735px) {
   :root { --app-rail: 61px; }
-  .top-inner, .shell { width: min(100% - 20px, 520px); }
+  .top-inner, .shell { width: min(100% - 12px, 580px); }
   .top-inner { min-height: 54px; padding-top: env(safe-area-inset-top); gap: 6px; }
   .brand { font-size: 28px; }
   .brand img { width: 31px; height: 31px; }
@@ -321,7 +321,7 @@ dialog { border-color: var(--hall-hairline); border-radius: var(--hall-radius); 
   .top-inner, .shell { width: calc(100% - 28px); }
   .shell { grid-template-columns: 65px minmax(0, 1fr); }
   .hall-nav button { display: grid; justify-content: center; justify-items: center; gap: 4px; padding: 3px; font-size: 10px; text-align: center; }
-  .workspace { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); }
+  .workspace { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
   .line-study { grid-template-columns: minmax(0, 1fr) 74px; gap: 6px; }
   .candidate-direction small { display: none; }
   .engine-controls > label { grid-template-columns: minmax(0, 1fr); }

@@ -1,5 +1,17 @@
 # Release notes
 
+## 1.7 · 1.7.0
+
+### Game Review
+
+- Highlights sit above an expandable classification scorecard. Routine moves remain plain in the move list. Game rating is shown as a rounded one-game estimate.
+- Review starts on move one. Show line animates up to six plies, Best demonstrates the preferred move, and Next plays through every intervening move to the next marked position. The replay arrows still step one ply.
+- Review settings open in a compact dialog. Deep review is the default, with Stockfish 19 Lite and Full available as optional engines. Practise mistakes is paused.
+
+### Boards
+
+- Primary boards are larger in Play, Analyse and Game Review on desktop and mobile.
+
 ## 1.6.3 · 1.6.3
 
 ### Mobile review

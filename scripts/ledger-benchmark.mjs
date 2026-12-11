@@ -69,7 +69,7 @@ try {
   for (const engine of (selection === 'both' ? ['standard', 'full'] : [selection])) {
     globalThis.location = new URL('https://localhost/' + (engine === 'full' ? '?review-engine=full' : ''));
     const winds = new FourWinds(() => {});
-    const config = { ...openPavilion(), mode };
+    const config = { ...openPavilion(), mode, reviewMode: mode };
     telemetry = snapshot();
     let phaseAt;
     const start = performance.now();

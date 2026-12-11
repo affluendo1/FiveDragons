@@ -3,7 +3,7 @@ import { tileCode } from './hand.js';
 import { offerRoots } from './tile-offers.js';
 import { readWind } from './open-wall.js';
 
-export const ledgerMethod = '2.0';
+export const ledgerMethod = '2.1';
 
 const budgets = {
   fast: [70, 13, 290, .24],
@@ -60,6 +60,7 @@ export function rateLedger(meta, options, reply, verified = false, unrestricted 
     best, played, phase, book, terminal, depth, provisional: !verified && !exact && Boolean(grade),
     sacrificeCandidate: Boolean(!decided && (opportunity || naturalOffer)), weight, decided,
     alternativeCount: options?.length ?? 0, constrained: !unrestricted,
+    separation: unrestricted && options?.[1] && best ? Math.max(0, expectedScore(best.score) - expectedScore(options[1].score)) : null,
     matched: Boolean(direct && best?.depth === direct.depth), exact };
 }
 

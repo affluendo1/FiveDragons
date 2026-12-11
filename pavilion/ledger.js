@@ -46,7 +46,7 @@ export function ledgerPerformance(entries, opponentRating) {
   const center = opponentRating + 260 * Math.tanh((.075 - average) / .075);
   const uncertainty = 300 + 180 * Math.sqrt(8 / decisions.length);
   const round = value => Math.max(100, Math.min(3500, Math.round(value / 50) * 50));
-  return { low: round(center - uncertainty), high: round(center + uncertainty), decisions: decisions.length };
+  return { estimate: round(center), low: round(center - uncertainty), high: round(center + uncertainty), decisions: decisions.length };
 }
 
 export function gradeReason(entry, move, pinned = false) {

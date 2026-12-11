@@ -1,6 +1,6 @@
 import { expectedScore } from './fortune.js';
 
-export const teachable = new Set(['Brilliant', 'Great', 'Mistake', 'Miss', 'Blunder']);
+const notable = new Set(['Brilliant', 'Great', 'Book', 'Inaccuracy', 'Mistake', 'Miss', 'Blunder']);
 export const reviewError = new Set(['Inaccuracy', 'Mistake', 'Miss', 'Blunder']);
 
 export function decisionSwing(entry) {
@@ -18,14 +18,24 @@ export function reviewGrade(entry) {
   return entry?.book && ['Best', 'Excellent', 'Good'].includes(entry.label) ? 'Book' : entry?.label;
 }
 
+export function historyGrade(entry) {
+  const label = reviewGrade(entry);
+  if (notable.has(label)) return label;
+  if (label === 'Best' && (entry.terminal === 'mate' || entry.separation >= .08)) return label;
+  return null;
+}
+
 export function reviewTrail(entries, side, mode, filter) {
-  const included = entries.filter(entry => (side === 'both' || side === entry.color) &&
-    (!filter || filter === reviewGrade(entry) || filter === entry.phase));
-  if (mode === 'all' || filter) return included;
-  const moments = included.filter(entry => !entry.decided && (teachable.has(entry.label) || decisionSwing(entry) >= .12));
-  if (!moments.length) return included.filter(entry => !entry.exact && entry.label !== 'Unrated').slice(0, 5);
-  return moments.sort((a, b) => decisionOrder(b) - decisionOrder(a) || Number(a.provisional) - Number(b.provisional) ||
-    a.index - b.index).slice(0, 16).sort((a, b) => a.index - b.index);
+  return entries.filter(entry => (side === 'both' || side === entry.color) &&
+    (!filter || filter === reviewGrade(entry) || filter === entry.phase) &&
+    (mode === 'all' || filter || historyGrade(entry)));
+}
+
+export function reviewChartValue(score, range = 1200) {
+  if (!score) return null;
+  if (score.type === 'mate') return (score.value > 0 ? 1 : -1) *
+    (.99 - Math.min(.07, Math.log1p(Math.abs(score.value)) * .02));
+  return .9 * Math.max(-1, Math.min(1, Math.asinh(score.value / 300) / Math.asinh(range / 300)));
 }
 
 export const momentName = (entry, move) => move
