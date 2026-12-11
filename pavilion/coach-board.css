@@ -119,16 +119,23 @@
 .review-moment-caption strong { overflow-wrap: anywhere; }
 .review-moment-arrow { display: none; }
 .review-breakdown { padding: 0; border: 0; border-radius: 0; background: transparent; }
-.review-breakdown .grade-table { table-layout: fixed; }
-.grade-table th:first-child { width: 36%; }
+.grade-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.grade-table th, .grade-table td { padding: 0 4px; text-align: center; vertical-align: middle; }
+.grade-table th:first-child { width: 36%; text-align: start; }
+.grade-table thead th { padding-block: 4px; color: var(--muted); font-size: 11px; font-weight: 650; }
 .grade-table thead th:nth-child(3) { width: 12%; }
-.grade-table thead th { font-size: 10px; color: var(--muted); }
 .grade-table thead th:nth-child(3) { color: transparent; }
-.grade-table .grade-mark { width: 23px; height: 23px; font-size: 11px; margin: 0; }
+.grade-table tbody tr { height: 44px; }
+.grade-table tbody th { font-size: 14px; font-weight: 600; }
+.grade-table .grade-mark { width: 23px; height: 23px; font-size: 11px; margin: 0; vertical-align: middle; }
 .grade-table .grade-mark svg { width: 15px; height: 15px; }
-.grade-table th, .grade-table td { padding-block: 1px; }
-.grade-table td .button { min-height: 36px; min-width: 36px; border-color: transparent; color: var(--quality); font-size: 16px; }
-.grade-table td .button:hover { border-color: var(--hall-hairline); color: var(--ink); }
+.grade-table .classification-count {
+  display: inline-grid; place-items: center; vertical-align: middle;
+  min-height: 44px; min-width: 44px; padding: 0 4px;
+  color: var(--quality); font-size: 20px; line-height: 1; font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.grade-table button.classification-count { border: 0; }
 .review-breakdown:not(:has(.review-classifications[open])) [data-more-grade] { display: none; }
 .review-classifications > summary {
   display: grid; place-items: center; cursor: pointer; min-height: 44px; color: var(--gold-bright);
@@ -243,7 +250,6 @@
   #review-trail { padding: 5px 7px; background: var(--bar); border-top: 1px solid var(--line); }
   #review-mobile-transport .icon-button { min-height: 42px; }
   .review-highlights .review-moments { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .grade-table td .button { min-height: 42px; min-width: 42px; }
 }
 @media (max-width: 380px) {
   .review-moment-caption strong { font-size: 12px; }

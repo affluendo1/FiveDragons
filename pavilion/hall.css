@@ -123,8 +123,6 @@ dialog { border-color: var(--hall-hairline); border-radius: var(--hall-radius); 
 .review-moment-caption { display: grid; gap: 3px; }
 .review-moment-caption small { color: var(--muted); font-size: 11px; }
 .review-moment-arrow { color: var(--gold); }
-.grade-table th, .grade-table td { padding-block: 6px; }
-.grade-table td .button { min-height: 33px; min-width: 36px; }
 .grade-mark {
   --badge-surface: color-mix(in srgb, var(--quality, var(--gold)) 19%, var(--bar));
   display: inline-grid; place-items: center; margin-right: 0; flex: none;
@@ -135,7 +133,6 @@ dialog { border-color: var(--hall-hairline); border-radius: var(--hall-radius); 
 [data-quality='great'] { --quality: var(--tone-average); }
 [data-quality='excellent'] { --quality: var(--tone-alt); }
 [data-quality='inaccuracy'] { --quality: var(--tone-best); }
-.grade-table .grade-mark { margin-inline-end: 6px; vertical-align: middle; }
 .review-stamp {
   position: absolute; z-index: 2; top: 2px; right: 2px; width: clamp(16px, 5.4cqw, 39px);
   height: auto; aspect-ratio: 1; border-radius: 24%; pointer-events: none; box-shadow: 0 2px 5px #07130ea0;

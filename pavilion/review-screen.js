@@ -89,11 +89,12 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
     const header = node('th', '', label);
     header.scope = 'row';
     const cells = sides.map(({ counts }, index) => {
-      const cell = node('td', 'mono');
+      const cell = node('td', '');
       const total = counts[label] ?? 0;
-      if (!total) cell.textContent = '0';
+      if (!total) cell.append(node('span', 'classification-count', '0'));
       else {
         const jump = button(String(total), 'review-grade-filter');
+        jump.classList.add('classification-count');
         jump.dataset.grade = label;
         jump.dataset.side = ['w', 'b'][index];
         jump.setAttribute('aria-label', total + ' ' + label + ' moves for ' + seats[index].color);

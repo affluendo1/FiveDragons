@@ -10,7 +10,6 @@
 .review-moments { display: flex; flex-wrap: wrap; gap: 5px; margin-block: 6px; }
 .review-moments .button, .review-start + .button { min-height: 36px; }
 .review-start + .button { margin-top: 6px; }
-.grade-table td .button { min-height: 28px; padding: 0 8px; color: inherit; }
 .grade-scores > span { white-space: normal; }
 .graph-axis { fill: var(--muted-strong); font: 10px 'Inter Variable', sans-serif; }
 .practice-frame { overflow: hidden; width: min(100%, 49dvh, 375px); margin: 10px auto; }
