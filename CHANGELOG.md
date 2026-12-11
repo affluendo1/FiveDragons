@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.10 · 1.10.0
+
+### Coach dialogue
+
+- Game Review uses the Coach Dialogue Bible v2 with verified move facts, actor-specific lines, stable phrasing and a game-wide humour limit.
+- The alternative preview, summary, analysis tactics and Play hint reveal share the dialogue engine.
+- The review explanation card now has a bright cream surface and dark text, with more room for the explanation.
+
 ## 1.9 · 1.9.0
 
 ### Game Review

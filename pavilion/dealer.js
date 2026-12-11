@@ -27,6 +27,7 @@ import { positionEditor } from './position-editor.js';
 import { reviewArrows } from './ledger.js';
 import { historyGrade, reviewGrade, reviewTrail } from './review-trail.js';
 import { drawMoveGrade, drawReviewChart, drawReviewOverview, gradeBadge } from './review-screen.js';
+import { coachBoardNote, coachPreview, planCoachReview } from './coach-dialogue.js';
 
 const byId = id => document.getElementById(id);
 const create = (tag, cls, content) => {
@@ -645,7 +646,9 @@ function drawTacticPreview(fen) {
     cell.toggleAttribute('data-tactic-target', tacticPreview.targets?.includes(square));
   }
   paintedArrows(byId('tactic-arrows'), [{ code: tileCode(move), tone: tacticPreview.tone, selected: true }], pavilion, false);
-  byId('tactic-caption').textContent = (index ? 'After ' + describeTile(moves[index - 1]) + ' · ' : '') + describeTile(move);
+  const note = coachBoardNote(move);
+  byId('tactic-caption').textContent = (index ? 'After ' + describeTile(moves[index - 1]) + ' · ' : '') +
+    describeTile(move) + (note ? '. ' + note : '');
   byId('tactic-prev').disabled = index === 0;
   byId('tactic-next').disabled = index + 1 >= moves.length;
 }
@@ -721,11 +724,11 @@ function drawTactics(container, fen, alert) {
   if (trap) card(groups.Alerts, { title: 'Draw trap by ' + drawName(trap.kind), tone: 'average', pv: trap.pv,
     text: 'This needs the replies shown in the preview.' });
   for (const idea of ideas.filter(idea => idea.color === bottom).slice(0, 5)) {
-    card(groups['Your tactics'], { ...idea, tone: 'good', text: idea.detail, index: idea.pv.length - 1 });
+    card(groups['Your tactics'], { ...idea, tone: 'good', text: coachBoardNote(idea.move) ?? idea.detail, index: idea.pv.length - 1 });
   }
   for (const idea of ideas.filter(idea => idea.color !== bottom).slice(0, 5)) {
     card(groups['What to watch for'], { ...idea, title: 'Opponent can ' + idea.title[0].toLowerCase() + idea.title.slice(1),
-      tone: 'bad', text: idea.detail, index: idea.pv.length - 1 });
+      tone: 'bad', text: coachBoardNote(idea.move) ?? idea.detail, index: idea.pv.length - 1 });
   }
   for (const [label, color] of [['Your tactics', bottom], ['What to watch for', opposite(bottom)]]) {
     const group = groups[label];
@@ -903,6 +906,7 @@ function drawReview() {
   const variant = ready && reviewVariant();
   const pinned = Boolean(variant && reviewBranch.startsWith('best'));
   const selected = report.entries[current.index - 1];
+  const viewer = byId('review-side').value;
   const next = report.entries[current.index];
   const summary = reviewFan.index === 2;
   const final = summary && current.tiles.at(-1);
@@ -935,16 +939,20 @@ function drawReview() {
     byId('board-caption').hidden = true;
     byId('review-launch-button').disabled = true;
     if (reviewReveal) {
-      drawReviewOverview(report, current.headers, current.tiles);
+      drawReviewOverview(report, current.headers, current.tiles, viewer);
       drawReviewChart(report, current.tiles.length, index => startReview(index));
     }
     return;
   }
-  if (summary) drawReviewOverview(report, current.headers, current.tiles);
+  if (summary) drawReviewOverview(report, current.headers, current.tiles, viewer);
 
   const inspected = selected;
   const move = current.tiles[current.index - 1];
-  drawMoveGrade(inspected, move, pinned ? 'best' : reviewBranch, false);
+  if (reviewFan.index === 0) {
+    const dialogue = pinned ? coachPreview(move, inspected?.best, viewer)
+      : move ? planCoachReview(report.entries, current.tiles, current.headers, viewer).messages[current.index - 1] : null;
+    drawMoveGrade(inspected, move, pinned ? 'best' : reviewBranch, dialogue);
+  }
   drawReviewChart(report, summary ? current.tiles.length : inspected?.index ?? current.index, index => {
     stopReplay();
     startReview(index);

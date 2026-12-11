@@ -36,13 +36,6 @@
 .review-transport { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px; }
 .review-transport .icon-button { width: 100%; min-height: 43px; border-radius: 8px; background: var(--bar); }
 .review-transport .icon-button[aria-label='Pause game'] { color: var(--gold-bright); background: var(--gold-tint); }
-#review-result, .review-coach { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 9px; }
-.coach-seal {
-  display: grid; place-items: center; width: 37px; aspect-ratio: 1;
-  color: var(--gold-bright); background: var(--gold-tint); border: 1px solid var(--edge);
-  border-radius: 5px 14px 5px 14px;
-}
-.coach-seal svg { width: 23px; height: 23px; }
 .review-callout {
   min-width: 0; padding: 9px 11px; border-radius: 5px 11px 11px 11px;
   border-inline-start: 3px solid var(--gold); background: var(--raised); color: var(--ink);
@@ -50,7 +43,24 @@
 .review-callout p { color: var(--muted-strong); font-size: 13px; line-height: 1.4; margin-top: 3px; }
 .review-result { font: 600 clamp(23px, 3vw, 30px)/1 var(--serif); }
 .review-selection:not(:empty) { border: 0; background: none; padding: 0; gap: 7px; }
-.review-coach .review-callout { border-color: var(--quality, var(--gold)); }
+.review-coach .review-callout {
+  --coach-paper: #fff0d5;
+  --coach-ink: #202820;
+  --coach-grade: color-mix(in srgb, var(--quality, #84561e) 42%, #231b1c);
+  background: var(--coach-paper);
+  color: var(--coach-ink);
+  border-inline-start: 4px solid var(--coach-grade);
+  box-shadow: 0 2px 16px #0003;
+  padding: 12px 14px;
+}
+.review-coach .review-callout .grade-reason {
+  color: #283328;
+  font-size: 15px;
+  line-height: 1.48;
+  margin-top: 6px;
+}
+.review-coach .review-callout .grade-label { color: var(--coach-grade); border-color: #95876f; }
+.review-coach .review-callout .coach-score { background: #223228; color: #fff4dc; }
 .review-coach .grade-title { gap: 7px; }
 .grade-title .grade-mark { width: 26px; height: 26px; font-size: 13px; }
 .grade-title .grade-mark svg { width: 17px; height: 17px; }
@@ -191,9 +201,8 @@
   [data-review-move] #review-card-slot .review-selection:not(:empty) { padding: 0; }
   [data-review-move] .review-coach .grade-title .grade-mark { width: 26px; height: 26px; }
   [data-review-move] .review-coach .grade-title .grade-mark svg { width: 16px; height: 16px; }
-  #analysis-workspace .review-callout { padding: 6px 7px; }
-  .coach-seal { width: 29px; }
-  .coach-seal svg { width: 17px; height: 17px; }
+  #analysis-workspace .review-coach .review-callout { padding: 9px 10px; }
+  .review-coach .review-callout .grade-reason { font-size: 14px; }
 }
 @media (max-width: 380px) {
   .workspace-header h1 { font-size: 25px; }

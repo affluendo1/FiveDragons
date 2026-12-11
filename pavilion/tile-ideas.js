@@ -3,10 +3,10 @@ import { tileCode } from './hand.js';
 import { tileNames } from './tile-table.js';
 import { tileWorth } from './seats-bar.js';
 
-export function tileIdea(move) {
+export function tileIdea(move, previous, resulting) {
   if (!move) return null;
-  const hand = new Chess(move.after);
-  const before = new Chess(move.before);
+  const hand = resulting ?? new Chess(move.after);
+  const before = previous ?? new Chess(move.before);
   const enemies = hand.board().flat().filter(piece => piece && piece.color !== move.color);
   const king = enemies.find(piece => piece.type === 'k');
   if (move.san.endsWith('#')) {

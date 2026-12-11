@@ -1,0 +1,119 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { Chess } from 'chess.js';
+import { River, tileCode } from '../pavilion/hand.js';
+import { boardCases, captureSquare } from '../pavilion/coach-board.js';
+import { planCoachReview, coachPreview } from '../pavilion/coach-dialogue.js';
+import { reviewCases } from '../pavilion/coach-review-facts.js';
+import { changedDefence } from '../pavilion/coach-tactics.js';
+import catalogue from '../pavilion/coach-lines.json' with { type: 'json' };
+
+const line = (hand, moves, value = 20, type = 'cp') => ({
+  depth: 18, score: { type, value }, pv: moves.map(san => tileCode(hand.move(san))),
+});
+const captureGame = () => River.fromPGN('[SetUp "1"]\n[FEN "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1"]\n\n1. exd5 Kd7 2. Ke2 Kd6 *');
+
+test('dialogue catalogue contains audited actor pools from the complete bible', () => {
+  assert.equal(catalogue.sourcePools, 269);
+  assert.equal(catalogue.sourceVariants, 3792);
+  const active = Object.values(catalogue.pools).flat();
+  assert.ok(active.length > 1200);
+  for (const pool of Object.values(catalogue.pools)) {
+    for (const [, actor, tag, text, fields] of pool) {
+      assert.ok(['your', 'opponent', 'shared', 'detail'].includes(actor));
+      assert.ok(['OBS', 'EXPLAIN', 'TEACH', 'HUMOUR', 'REACTION'].includes(tag));
+      assert.doesNotMatch(text, /\[(OBS|HUMOUR|Require)\b/i);
+      assert.deepEqual(fields, [...new Set([...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]))]);
+    }
+  }
+});
+
+test('a pawn actually won changes speaker with perspective and does not change on revisit', () => {
+  const game = captureGame();
+  const played = line(new Chess(game.root), ['exd5', 'Kd7', 'Ke2', 'Kd6'], 190);
+  const entries = [{ color: 'w', label: 'Best', played, best: played, pointLoss: 0, afterChance: .72 }];
+  const white = planCoachReview(entries, game.tiles, game.headers, 'w');
+  const black = planCoachReview(entries, game.tiles, game.headers, 'b');
+  assert.equal(white.messages[0].scenario, 'pawn-lost-actual');
+  assert.equal(white.messages[0].perspective, 'your');
+  assert.equal(black.messages[0].scenario, 'pawn-lost-actual');
+  assert.equal(black.messages[0].perspective, 'opponent');
+  assert.strictEqual(planCoachReview(entries, game.tiles, game.headers, 'w').messages[0], white.messages[0]);
+  assert.doesNotMatch(white.messages[0].text + black.messages[0].text, /\{\w+\}/);
+});
+
+test('a threatened bishop is only described as abandoned if the former legal recapture disappears', () => {
+  const hand = new Chess('4k3/4b3/8/8/7B/5N2/8/4K3 w - - 0 1');
+  const move = hand.move('Nd2');
+  const capture = hand.move('Bxh4+');
+  const facts = changedDefence(move, capture);
+  const causal = facts.find(fact => fact.id === 'abandoned-defender-free-capture');
+  assert.equal(causal.fields.defenderFrom, 'f3');
+  assert.equal(causal.fields.victimSquare, 'h4');
+  assert.equal(causal.fields.captureReply, 'Bxh4+');
+  const defended = new Chess('4k3/4b3/8/8/7B/5NP1/8/4K3 w - - 0 1');
+  const left = defended.move('Nd2');
+  assert.ok(!changedDefence(left, defended.move('Bxh4+')).some(fact => fact.id === 'abandoned-defender-free-capture'));
+});
+
+test('a played recapture and an unplayed preferred branch cannot become an actual gain', () => {
+  const game = captureGame();
+  const move = game.tiles[0];
+  const best = line(new Chess(game.root), ['Kd2', 'Kd7', 'exd5', 'Kd6'], 100);
+  const wrongBranch = { label: 'Inaccuracy', played: best, best };
+  assert.ok(!reviewCases(wrongBranch, move).some(fact => fact.id === 'pawn-lost-actual'));
+  const preview = coachPreview(move, best, 'w');
+  assert.equal(preview.scenario, 'best-preview');
+  assert.doesNotMatch(preview.text, /\bexd5 was played\b/);
+  const trade = River.fromPGN('1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd8 *');
+  const actual = line(new Chess(trade.tiles[2].before), ['exd5', 'Qxd5', 'Nc3', 'Qd8'], 50);
+  const parsed = reviewCases({ label: 'Best', best: actual, played: actual }, trade.tiles[2]);
+  assert.ok(parsed.some(fact => fact.id === 'equivalent-trade'));
+  assert.ok(!parsed.some(fact => fact.id === 'pawn-lost-actual'));
+});
+
+test('legal forced moves, mate length, claims, and actual endings have separate routes', () => {
+  const final = River.fromPGN('1. f3 e5 2. g4 Qh4# 0-1');
+  assert.equal(reviewCases({ label: 'Great', terminal: 'mate' }, final.tiles[3],
+    { moves: final.tiles, index: 3 })[0].id, 'fools-mate');
+  assert.equal(reviewCases({ label: 'Catastrophe', mateRun: 1 }, final.tiles[2])[0].id, 'catastrophe');
+  const capture = captureGame();
+  const cp = line(new Chess(capture.root), ['exd5', 'Kd7', 'Ke2', 'Kd6'], 450);
+  const mate = { ...cp, score: { type: 'mate', value: 3 } };
+  const late = { ...cp, score: { type: 'mate', value: 6 } };
+  const defender = { ...cp, score: { type: 'mate', value: -3 } };
+  const sooner = { ...cp, score: { type: 'mate', value: -2 } };
+  assert.equal(reviewCases({ label: 'Good', best: mate, played: late }, capture.tiles[0])[0].id, 'mate-delayed');
+  assert.equal(reviewCases({ label: 'Good', best: mate, played: cp, afterChance: .92 }, capture.tiles[0])[0].id, 'mate-still-winning');
+  assert.equal(reviewCases({ label: 'Mistake', best: defender, played: sooner }, capture.tiles[0])[0].id, 'defender-mate-shortens');
+  assert.equal(reviewCases({ label: 'Blunder', best: cp, played: { ...mate, score: { type: 'mate', value: -1 } } }, capture.tiles[0])[0].id, 'mate-allowed');
+
+  const repeat = River.fromPGN('1. Nf3 Nf6 2. Ng1 Ng8 3. Nf3 Nf6 4. Ng1 Ng8 *');
+  assert.equal(reviewCases({ label: 'Best' }, repeat.tiles[7], { occurrences: 3 })[0].id, 'threefold');
+  assert.equal(reviewCases({ label: 'Best', terminal: 'fivefold repetition' }, repeat.tiles[7])[0].id, 'fivefold');
+  assert.notEqual(reviewCases({ label: 'Best' }, repeat.tiles[7])[0].id, 'threefold');
+  assert.notEqual(reviewCases({ label: 'Best' }, repeat.tiles[7])[0].id, 'forced');
+
+  const ep = River.fromPGN('1. e4 a6 2. e5 d5 3. exd6 *').tiles.at(-1);
+  assert.equal(captureSquare(ep), 'd5');
+  assert.equal(boardCases(ep).find(item => item.id === 'en-passant').fields.square, 'd5');
+});
+
+test('the full-game allocation is deterministic, keeps jokes apart, and renders only bound placeholders', () => {
+  const game = River.fromPGN(readFileSync(new URL('fixtures/analysis-stress.pgn', import.meta.url), 'utf8'));
+  const entries = game.tiles.map((move, index) => ({ label: 'Best', index: index + 1, color: move.color }));
+  for (const actor of ['w', 'b', 'both']) {
+    const result = planCoachReview(entries, game.tiles, game.headers, actor);
+    assert.equal(result.messages.length, game.tiles.length);
+    assert.ok((result.modes.HUMOUR ?? 0) <= result.humourLimit);
+    assert.ok(result.modes.OBS > 100);
+    for (const [index, message] of result.messages.entries()) {
+      assert.doesNotMatch(message.text, /\{[^}]*\}|\[(?:OBS|EXPLAIN|TEACH|HUMOUR|REACTION)\]/);
+      if (message.mode === 'HUMOUR') assert.notEqual(result.messages[index - 1]?.mode, 'HUMOUR');
+      if (actor === 'both') assert.equal(message.perspective, 'shared');
+      else if (message.perspective === 'your') assert.equal(game.tiles[index].color, actor);
+      else if (message.perspective === 'opponent') assert.notEqual(game.tiles[index].color, actor);
+    }
+  }
+});

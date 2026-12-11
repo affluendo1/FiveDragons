@@ -1,9 +1,10 @@
 import { displayFortune } from './fortune.js';
-import { gradeReason, phaseNames } from './ledger.js';
+import { phaseNames } from './ledger.js';
 import { seatsFor, seatPortrait } from './seats.js';
-import { momentName, reviewGrade, historyGrade, reviewChartValue } from './review-trail.js';
+import { decisionSwing, momentName, reviewGrade, historyGrade, reviewChartValue, reviewError } from './review-trail.js';
 import { pearlLine } from './hand.js';
 import { seal } from './icons.js';
+import { coachHighlight, coachSummary } from './coach-dialogue.js';
 
 const node = (tag, className, text) => {
   const element = document.createElement(tag);
@@ -37,12 +38,6 @@ function button(label, action) {
   return element;
 }
 
-function coachSeal() {
-  const crest = node('span', 'coach-seal');
-  crest.innerHTML = seal('compass');
-  return crest;
-}
-
 function playerCard(seat, accuracy) {
   const card = node('div', 'seat-card');
   card.dataset.color = seat.color.toLowerCase();
@@ -65,10 +60,10 @@ function playerCard(seat, accuracy) {
   return card;
 }
 
-export function drawReviewOverview(report, headers, tiles) {
+export function drawReviewOverview(report, headers, tiles, viewer) {
   const players = id('review-players');
   const summary = id('review-summary');
-  const key = JSON.stringify([headers, report.entries.map(entry => [reviewGrade(entry), entry.pointLoss, entry.phase, entry.decided, entry.best?.score, entry.played?.score])]);
+  const key = JSON.stringify([viewer, headers, report.entries.map(entry => [reviewGrade(entry), entry.pointLoss, entry.phase, entry.decided, entry.best?.score, entry.played?.score])]);
   if (players.dataset.key === key) return;
   players.dataset.key = key;
   const seats = seatsFor(headers);
@@ -124,6 +119,8 @@ export function drawReviewOverview(report, headers, tiles) {
   const result = ({ '1-0': seats[0].name + ' won · 1–0', '0-1': seats[1].name + ' won · 0–1',
     '1/2-1/2': 'Draw · ½–½' })[headers.Result] ?? 'Game in progress';
   const overview = node('h2', 'review-result', result);
+  const swing = report.entries.reduce((largest, entry) => !entry.decided && reviewError.has(entry.label) &&
+    decisionSwing(entry) > (largest ? decisionSwing(largest) : 0) ? entry : largest, null);
   const lessons = node('section', 'review-moments');
   for (const { label, index } of report.highlights) {
     const entry = report.entries[index - 1];
@@ -132,6 +129,8 @@ export function drawReviewOverview(report, headers, tiles) {
     caption.append(node('strong', '', momentName(entry, tiles[entry.index - 1])), node('small', '', label));
     const arrow = node('span', 'review-moment-arrow');
     arrow.innerHTML = seal('right');
+    const coach = coachHighlight(entry, tiles[index - 1], entry === swing, viewer);
+    if (coach) choice.title = coach;
     choice.append(gradeBadge(reviewGrade(entry)), caption, arrow);
     choice.dataset.reviewIndex = entry.index;
     choice.dataset.quality = reviewGrade(entry).toLowerCase();
@@ -139,7 +138,9 @@ export function drawReviewOverview(report, headers, tiles) {
   }
   const overviewText = node('div', 'review-callout');
   overviewText.append(overview);
-  id('review-result').replaceChildren(coachSeal(), overviewText);
+  const summaryNote = coachSummary(report.entries, headers);
+  if (summaryNote) overviewText.append(node('p', '', summaryNote));
+  id('review-result').replaceChildren(overviewText);
   const highlights = node('section', 'review-highlights');
   highlights.append(node('h2', '', 'Highlights'), lessons);
   highlights.hidden = !lessons.children.length;
@@ -173,18 +174,13 @@ export function drawReviewOverview(report, headers, tiles) {
   summary.replaceChildren(highlights, breakdown, metrics, phases);
 }
 
-export function drawMoveGrade(entry, move, preview, loading) {
+export function drawMoveGrade(entry, move, preview, dialogue) {
   const panel = id('review-selection');
   const best = preview === 'best';
-  const label = move ? best ? 'Best' : reviewGrade(entry) ?? (loading ? 'Pending' : 'Unrated') : null;
+  const label = move ? best ? 'Best' : reviewGrade(entry) ?? 'Unrated' : null;
   const score = best ? entry?.best?.score : entry?.played?.score;
   const shown = best && entry?.best ? pearlLine(move.before, entry.best.pv.slice(0, 1))[0] ?? move : move;
-  let reason = '';
-  if (move) {
-    if (label === 'Pending') reason = 'Still analysing this move.';
-    else if (label === 'Book') reason = 'This follows the ' + entry.book.name + '.';
-    else reason = gradeReason(entry, move, best);
-  }
+  const reason = dialogue?.text;
   const key = JSON.stringify([label, move?.before, shown?.san, score, reason]);
   if (panel.dataset.key === key) return;
   panel.dataset.key = key;
@@ -207,8 +203,12 @@ export function drawMoveGrade(entry, move, preview, loading) {
     title.append(number);
   }
   message.append(title);
-  if (reason) message.append(node('p', 'grade-reason', reason));
-  coach.append(coachSeal(), message);
+  if (reason) {
+    const text = node('p', 'grade-reason', reason);
+    text.dataset.coachScenario = dialogue.scenario;
+    message.append(text);
+  }
+  coach.append(message);
   panel.append(coach);
 }
 

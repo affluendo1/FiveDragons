@@ -2,6 +2,7 @@ import { River, handStatus, tileCode } from './hand.js';
 import { Jade } from './jade.js';
 import { botTurnPlan, humanTile } from './sparring-style.js';
 import { describeTile, readLine } from './lantern.js';
+import { coachBoardNote } from './coach-dialogue.js';
 import { materialWind } from './open-wall.js';
 import { opposite, showSeats } from './seats-bar.js';
 import { canMateOnTime, clockText, queuedSteps, resolveQueued } from './sparring-rules.js';
@@ -332,7 +333,10 @@ export class Sparring {
     if (this.hintStage === 0) hint.textContent = kind ? 'Can you spot the tactic?' : 'Ask for a hint if you get stuck.';
     if (this.hintStage === 1) hint.textContent = kind ? 'Look for ' + (kind.startsWith('a ') ? kind : 'a ' + kind) + '.' : 'Compare a move that develops a piece with your forcing moves.';
     if (this.hintStage === 2) hint.textContent = 'Look at the ' + tileNames[move.piece] + ' on ' + move.from + '.';
-    if (this.hintStage === 3) hint.textContent = describeTile(move) + '.';
+    if (this.hintStage === 3) {
+      const note = coachBoardNote(move);
+      hint.textContent = 'Try ' + move.san + '. ' + (note ?? describeTile(move) + '.');
+    }
   }
 
   clearInk() {

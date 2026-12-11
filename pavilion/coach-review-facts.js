@@ -1,0 +1,256 @@
+import { Chess } from 'chess.js';
+import { displayFortune, expectedScore, fortuneLoss } from './fortune.js';
+import { drawWind, readWind } from './open-wall.js';
+import { tileCode } from './hand.js';
+import { reviewGrade } from './review-trail.js';
+import { captureValue, sacrificeLedger } from './tile-ledger.js';
+import { tileNames } from './tile-table.js';
+import { tileWorth } from './seats-bar.js';
+import { boardCases, captureSquare, coachCase, mateCases, recaptures, spoken } from './coach-board.js';
+import { changedDefence, defenceCases, replyCases } from './coach-tactics.js';
+
+const adverse = new Set(['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe']);
+const accurate = new Set(['Best', 'Excellent', 'Good', 'Great', 'Brilliant']);
+const worthwhile = move => tileWorth[move.captured] ?? 0;
+const sanList = moves => moves.map(move => move.san).join(' ');
+const wins = chance => chance >= .83;
+const loses = chance => chance <= .17;
+const even = chance => chance >= .41 && chance <= .59;
+const usable = line => line?.depth >= 10 && line.score && line.pv?.length;
+const terminalDraws = new Map([
+  ['insufficient material', ['material-draw', 'insufficient material']],
+  ['fivefold repetition', ['fivefold', 'fivefold repetition']],
+  ['75-move rule', ['seventy-five-move', 'the 75-move rule']],
+]);
+
+function linesFor(move, entry) {
+  const root = move.before;
+  const code = tileCode(move);
+  const actual = entry?.played?.pv?.[0] === code ? entry.played : null;
+  const preferred = entry?.best;
+  const common = usable(actual) && usable(preferred) && Math.abs(actual.depth - preferred.depth) <= 4;
+  const played = readWind(root, actual?.pv ?? [code], 8);
+  const best = readWind(root, preferred?.pv ?? [], 8);
+  const paired = common && played.moves.length && best.moves.length;
+  const horizon = paired ? Math.floor(Math.min(played.moves.length, best.moves.length) / 2) * 2 : 0;
+  const net = branch => horizon >= 2 ? branch.moves.slice(0, horizon).reduce((sum, tile) =>
+    sum + (tile.color === move.color ? 1 : -1) * captureValue(tile), 0) : null;
+  return { actual, preferred, played, best, paired,
+    actualNet: net(played), bestNet: net(best), horizon };
+}
+
+function drawCase(entry, after, occurrences) {
+  const final = terminalDraws.get(entry?.terminal);
+  if (final) return coachCase(final[0], { drawRule: final[1] });
+  if (after.isStalemate()) return coachCase('stalemate');
+  if (after.isInsufficientMaterial()) return coachCase('material-draw');
+  if (Number(after.fen().split(' ')[4]) >= 150) return coachCase('seventy-five-move');
+  if (occurrences >= 5) return coachCase('fivefold');
+  if (occurrences === 3) return coachCase('threefold');
+  if (Number(after.fen().split(' ')[4]) === 100) return coachCase('fifty-move');
+  return null;
+}
+
+function verifiedCheckingDraw(moves, index, line, side) {
+  if (!usable(line) || line.pv.length < 4) return null;
+  const hand = new Chess(moves[0].before);
+  for (let turn = 0; turn < index; turn++) hand.move(tileCode(moves[turn]));
+  const route = drawWind(hand, [line]).find(path => path.forced && path.kind === 'repetition');
+  if (!route) return null;
+  const checks = readWind(hand.fen(), route.pv, route.pv.length).moves;
+  const attack = checks.filter(move => move.color === side);
+  return attack.length >= 2 && attack.every(move => move.san.endsWith('+')) ? sanList(checks) : null;
+}
+
+function matePaths(entry, prior, move, after, actual, preferred, paired, played, best) {
+  if (!paired) return [];
+  const cases = [];
+  const a = actual.score;
+  const b = preferred.score;
+  const previous = usable(prior?.played) && prior.played.score.type === 'mate' &&
+    Math.abs(prior.played.depth - actual.depth) <= 4 ? prior.played.score.value : null;
+  const previousAttackDistance = previous < 0 ? -previous : null;
+  const activeMate = a.type === 'mate' && a.value > 0;
+  const fields = { checks: spoken(played.moves.filter(tile => tile.color === move.color && /[+#]$/.test(tile.san)).map(tile => tile.san)) };
+  if (a.type === 'mate' && a.value < 0) {
+    if (b.type === 'mate' && b.value < 0) {
+      if (a.value > b.value) cases.push(coachCase('defender-mate-shortens'));
+      else if (a.value === b.value) cases.push(coachCase('defender-mate-resist'));
+    } else cases.push(coachCase('mate-allowed', { distance: -a.value }));
+  } else if (activeMate) {
+    if (b.type === 'mate' && b.value > 0 && a.value > b.value) {
+      if (entry.phase === 'Endgame') cases.push(coachCase('winning-endgame-mate-delayed'));
+      cases.push(coachCase('mate-delayed'));
+    } else if (previousAttackDistance && a.value <= previousAttackDistance && b.type === 'mate' && a.value <= b.value) {
+      if (a.value < previousAttackDistance) cases.push(coachCase('mate-distance-shorter'));
+      if (entry.phase === 'Endgame' && !move.captured && !after.inCheck()) cases.push(coachCase('endgame-mate-quiet-progress'));
+      if (entry.label === 'Great') cases.push(coachCase('great-mate-sequence', { ...fields, distance: a.value - 1 }));
+      cases.push(coachCase('mate-continues', { ...fields, distance: a.value - 1 }));
+    } else {
+      if (a.value === 2 || a.value === 3) cases.push(coachCase(a.value === 2 ? 'mate-two' : 'mate-three', { distance: a.value, best: move.san }));
+      cases.push(coachCase('mate-long', { distance: a.value }));
+    }
+  } else if (b.type === 'mate' && b.value > 0) {
+    if (wins(entry.afterChance ?? expectedScore(a))) cases.push(coachCase('mate-still-winning'));
+    else cases.push(coachCase('missed-mate', { distance: b.value, best: best.moves[0]?.san }));
+  }
+  return cases;
+}
+
+export function reviewCases(entry, move, { prior, previousMove, index = 0, moves = [], headers = {}, occurrences } = {}) {
+  if (!move) return [];
+  const before = new Chess(move.before), after = new Chess(move.after);
+  const label = reviewGrade(entry) ?? 'Unrated';
+  const fallback = coachCase('grade-only-' + label.toLowerCase(), { grade: label });
+  if (after.isCheckmate()) {
+    const cases = mateCases(move, after, before, index === 3 ? moves.slice(0, 3) : []);
+    return label === 'Great' ? cases.toSpliced(cases.length - 1, 0, coachCase('mate-finish')) : cases;
+  }
+  const draw = drawCase(entry, after, occurrences);
+  if (draw) return [draw];
+  const resignation = /\bresign(?:ed|ation|s)?\b/i.test(headers.Termination ?? '');
+  if (resignation && index === moves.length - 1 && headers.Result === (move.color === 'w' ? '1-0' : '0-1')) {
+    return [coachCase('resignation')];
+  }
+  if (label === 'Catastrophe' && entry.mateRun >= 1 && entry.mateRun <= 3) return [coachCase('catastrophe', { distance: entry.mateRun }), fallback];
+  if (label === 'Forced' || before.moves().length === 1) return [coachCase('forced')];
+  if (entry?.book && label === 'Book') return [coachCase('book', { opening: entry.book.name })];
+  const board = boardCases(move, before, after);
+  if (!entry || label === 'Unrated') return [fallback, ...board];
+  const { actual, preferred, played, best, paired, actualNet, bestNet, horizon } = linesFor(move, entry);
+  const critical = adverse.has(label);
+  const good = accurate.has(label);
+  const reply = played.moves[1];
+  const followup = played.moves[2];
+  const alternative = best.moves[0]?.san !== move.san ? best.moves[0] : null;
+  const fields = { move: move.san, best: alternative?.san, reply: reply?.san, followup: followup?.san,
+    playedLine: sanList(played.moves), bestLine: sanList(best.moves),
+    eval: paired ? displayFortune(actual.score) : null, bestEval: paired ? displayFortune(preferred.score) : null };
+  const beforeChance = paired ? entry.beforeChance ?? expectedScore(preferred.score) : null;
+  const afterChance = paired ? entry.afterChance ?? expectedScore(actual.score) : null;
+  const cases = matePaths(entry, prior, move, after, actual, preferred, paired, played, best)
+    .map(item => ({ ...item, fields: { ...fields, ...item.fields } }));
+
+  if (label === 'Brilliant' && usable(actual) && (entry.acceptance || entry.matched)) {
+    const offer = sacrificeLedger(move.before, entry.acceptance ? [tileCode(move), ...entry.acceptance] : actual.pv);
+    if (offer && offer.replies.length && expectedScore(actual.score) >= .37 && entry.pointLoss <= .035) {
+      const offerFields = { ...fields, piece: tileNames[offer.accepted.captured], square: captureSquare(offer.accepted),
+        checks: spoken(offer.checks.map(check => check.san)), reply: offer.accepted.san, followup: offer.replies[0].san };
+      const example = coachCase('takeaway-thread', { move: offer.accepted.san, reply: offer.replies[0].san });
+      if (captureSquare(offer.accepted) !== move.to && offer.checks.length >= 1) cases.push(coachCase('brilliant-counterplay', offerFields, example));
+      if (offer.checks.length >= 2) cases.push(coachCase('sacrifice-checks', offerFields));
+      if (captureSquare(offer.accepted) !== move.to) cases.push(coachCase('sacrifice-exposed', offerFields));
+      cases.push(coachCase('sacrifice-accepted', offerFields), coachCase('brilliant', offerFields));
+    }
+  }
+
+  const recapture = move.captured && previousMove?.captured && move.to === previousMove.to && !move.isEnPassant();
+  if (paired && critical && alternative && fortuneLoss(preferred.score, actual.score) >= 45) {
+    const enoughMaterial = actualNet !== null && actualNet < 0 && bestNet - actualNet >= 1;
+    if (reply && enoughMaterial && !wins(afterChance)) {
+      cases.push(...replyCases(move, reply, before, after, -actualNet, entry.pointLoss >= .07, fields));
+    }
+    if (enoughMaterial && actualNet <= -2) {
+      const loss = played.moves.slice(1, horizon).find(tile => tile.color !== move.color && tile.captured);
+      const retake = played.moves[played.moves.indexOf(loss) + 1];
+      if (loss && retake?.captured && retake.to === loss.to) {
+        const later = played.moves.slice(played.moves.indexOf(retake) + 1, horizon)
+          .find(tile => tile.color !== move.color && tile.captured);
+        if (loss.captured === 'q' && retake.captured === 'q' && later) {
+          cases.push(coachCase('trade-then-loses', { ...fields, followup: later.san, piece: tileNames[later.captured], square: later.to }));
+        }
+        cases.push(coachCase('recapture-still-loses', { ...fields, followup: retake.san, material: -actualNet }));
+      }
+      if (recapture) cases.push(coachCase('forced-recapture-fails', { ...fields, captureReply: reply?.san, material: -actualNet }));
+      cases.push(coachCase('material-loss', { ...fields, material: -actualNet },
+        fields.reply && coachCase('takeaway-count')));
+    }
+    if (label === 'Miss' && bestNet >= 1 && bestNet > (actualNet ?? Infinity)) {
+      const gain = best.moves.slice(0, horizon).find(tile => tile.color === move.color && tile.captured);
+      if (gain) {
+        const capture = { ...fields, piece: tileNames[gain.captured], square: captureSquare(gain) };
+        if (alternative.captured && !recaptures(alternative).length) {
+          const causes = previousMove && changedDefence(previousMove, alternative);
+          if (causes?.some(caseInfo => caseInfo.id === 'abandoned-defender-free-capture')) {
+            cases.push(coachCase('missed-capture-after-defender-left', { ...capture,
+              victim: tileNames[gain.captured], victimSquare: captureSquare(gain) }));
+          }
+          cases.push(coachCase('missed-free-piece', capture));
+        }
+        cases.push(coachCase('miss-tactical', capture));
+      }
+    }
+    if (label === 'Miss' && entry.opportunity === 'drawing-checks') {
+      const cycleLine = moves.length && loses(afterChance) ? verifiedCheckingDraw(moves, index, preferred, move.color) : null;
+      if (cycleLine) cases.push(coachCase('perpetual-available-missed', { ...fields, cycleLine }));
+      cases.push(coachCase('miss-drawing', fields));
+    }
+    if (recapture && alternative.san.endsWith('+') && !alternative.captured && paired && actualNet !== null &&
+        bestNet > actualNet && best.moves.slice(2, horizon).some(tile => tile.color === move.color && tile.captured && tile.to === move.to)) {
+      cases.push(coachCase('missed-intermediate-check', fields));
+    }
+    if (label === 'Blunder' && wins(beforeChance) && loses(afterChance)) cases.push(coachCase('winning-to-losing', fields));
+    if (even(beforeChance) && loses(afterChance)) cases.push(coachCase('equal-to-losing', fields, coachCase('alternative-score', fields)));
+    if (wins(beforeChance) && wins(afterChance)) cases.push(coachCase('winning-but-error', fields));
+    if (loses(beforeChance) && loses(afterChance)) cases.push(coachCase('losing-but-error', fields));
+    if (after.inCheck() && !after.isCheckmate()) cases.push(coachCase('checking-without-benefit', fields));
+    if (reply && (reply.san.endsWith('+') || boardCases(reply).some(item => ['fork', 'pin', 'double-check', 'skewer'].includes(item.id)))) {
+      cases.push(coachCase('opponent-reply', fields, coachCase('alternative-score', fields)));
+    }
+    cases.push(coachCase('evaluation-only', fields));
+  }
+
+  if (paired && good) {
+    const priorBad = adverse.has(reviewGrade(prior)) && usable(prior?.played) && prior.pointLoss >= .18;
+    if (priorBad && wins(afterChance) && prior.beforeChance >= .83) cases.push(coachCase('losing-to-winning', fields));
+    if (priorBad && even(afterChance) && prior.beforeChance >= .83) cases.push(coachCase('losing-to-equal', fields));
+    if (label === 'Great' && priorBad && actualNet >= 2) cases.push(coachCase('great-exploit', fields));
+    if (moves.length && even(afterChance) && move.san.endsWith('+') && played.moves.filter(tile =>
+      tile.color === move.color && tile.san.endsWith('+')).length >= 2) {
+      const cycleLine = verifiedCheckingDraw(moves, index, actual, move.color);
+      if (cycleLine) {
+        if (moves[index - 2]?.san.endsWith('+')) cases.push(coachCase('perpetual-continues', { ...fields, cycleLine }));
+        cases.push(coachCase('perpetual', { ...fields, side: move.color === 'w' ? 'White' : 'Black' }));
+      }
+    }
+    if (move.captured && horizon >= 4 && actual.score.type === 'cp' && afterChance >= .48 &&
+        actualNet >= worthwhile(move) && !recaptures(move).length && !move.promotion) {
+      const id = { p: 'pawn-lost-actual', n: 'minor-lost-actual', b: 'minor-lost-actual', r: 'rook-won-actual', q: 'queen-lost-actual' }[move.captured];
+      if (id) cases.push(coachCase(id, { piece: tileNames[move.captured], square: captureSquare(move) }));
+    }
+    if (move.captured && reply?.captured && reply.to === move.to && actualNet === 0) {
+      if (wins(beforeChance) && wins(afterChance)) cases.push(coachCase('safe-trade-while-ahead'));
+      cases.push(coachCase('equivalent-trade', fields));
+    }
+    if (horizon >= 4 && actualNet >= 2) {
+      const gain = played.moves.slice(2, horizon).find(tile => tile.captured && tile.color === move.color);
+      if (gain) cases.push(coachCase('material-gain', { ...fields, material: actualNet, followup: gain.san }));
+    }
+    cases.push(...defenceCases(move, before, after, good, priorBad || label === 'Great'));
+    if (move.promotion && !after.inCheck() && !reply?.captured && !board.some(item => item.id.includes('fork'))) {
+      cases.push(coachCase('promotion-quiet', { piece: tileNames[move.promotion] }));
+    }
+    if (entry.sparse && entry.phase === 'Endgame' && wins(beforeChance) && wins(afterChance)) {
+      const stalemate = before.moves({ verbose: true }).find(tile => tile.lan !== move.lan && new Chess(tile.after).isStalemate());
+      if (stalemate) cases.push(coachCase('endgame-stalemate-near-miss', { badAlternative: stalemate.san }));
+    }
+    if (alternative && label === 'Best' && fortuneLoss(preferred.score, actual.score) <= 12) cases.push(coachCase('near-tie', fields));
+    if (alternative && label === 'Excellent' && fortuneLoss(preferred.score, actual.score) <= 30) cases.push(coachCase('excellent-near-tie', fields));
+    if (!board.length && !move.captured && entry.phase === 'Endgame' && wins(beforeChance) && wins(afterChance) && actual.score.type !== 'mate') {
+      cases.push(coachCase('winning-endgame-no-mate-proof'));
+    }
+  }
+
+  if (recapture) cases.push(coachCase('ordinary-recapture', { square: move.to }));
+  cases.push(...board);
+  if (prior?.book && !entry.book && entry.phase === 'Opening') cases.push(coachCase('opening-exit'));
+  if (paired && good) {
+    if (wins(beforeChance) && wins(afterChance)) cases.push(coachCase('winning-routine'));
+    if (even(beforeChance) && even(afterChance)) cases.push(coachCase('equal-routine'));
+    if (loses(beforeChance) && loses(afterChance) && ['Best', 'Excellent'].includes(label)) cases.push(coachCase('losing-best'));
+    if (entry.phase === 'Endgame' && !move.captured && !after.inCheck() && actual.score.type === 'cp' &&
+        ['Best', 'Excellent'].includes(label)) cases.push(coachCase('quiet-endgame-best'));
+    cases.push(coachCase('quiet-no-proof', fields));
+  }
+  return [...cases, fallback];
+}

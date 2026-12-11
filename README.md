@@ -1,6 +1,6 @@
 # BestMove Chess
 
-BestMove Chess is a free chess workbench for local games, position exploration and post-game review. The current release is **1.9.0**.
+BestMove Chess is a free chess workbench for local games, position exploration and post-game review. The current release is **1.10.0**.
 
 [Open BestMove Chess](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md) · [Review model](.pavilion/review-model-1.9.md) · [1.9 benchmark](.pavilion/review-benchmark-1.9.md)
 
@@ -49,3 +49,5 @@ The unmodified [Stockfish.js 18.0.0 browser release](https://github.com/nmrugg/s
 [chess.js](https://github.com/jhlywa/chess.js) uses BSD-2-Clause. Alexis Luengas's [Chessnut](https://github.com/LexLuengas/chessnut-pieces) artwork uses Apache-2.0. The illustrated pieces are [RhosGFX's](https://rhosgfx.itch.io/) CC0 artwork. Fantasy and Spatial are by [Maurizio Monge](https://github.com/maurimo/chess-art) under the MIT license. The pieces are distributed using the [Lichess asset collection](https://github.com/lichess-org/lila/blob/768292f8177523dc4b44698d77b3ad0e62722a3a/COPYING.md). Inter and Cormorant Garamond use the SIL Open Font License 1.1. Notices ship with the site.
 
 The [Coach Writing Workbook v2](https://affluendo1.github.io/FiveDragons/BestMove-Coach-Writing-Workbook-v2.html) runs independently. Use `npm run workbook:build` to rebuild it from the `coach-workbook` source.
+
+[Coach dialogue source and integration](coach-dialogue/README.md) documents evidence gates and how to regenerate the runtime catalogue.
