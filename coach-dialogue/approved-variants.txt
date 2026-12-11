@@ -1,26 +1,26 @@
-# Source SHA-256 e75f99380d9945e8f4ef72f11a4c63126a2f5d45dc45c9b31e479565dc55dea3
-# Audited variant IDs by scenario. * means all variants that pass the guard and score-field filters.
-brilliant e.01 e.02 e.03 a.01 a.02 u.01
+# Source SHA-256 bf8f85ea29ef6980e0a85bac9f7a282a33f7323ba0864e7b1b869d8268a9ebbc
+# Existing evidence routes and audited fallbacks. Runtime checks the declared variant guards.
+brilliant *
 great *
-best e.01 e.02 a.01 a.02 u.01
-excellent e.01 a.01 u.01
-good e.01 a.01 u.01
-book e.01 e.02 a.01 a.02 u.01
-forced e.01 a.01 u.01
+best *
+excellent *
+good *
+book *
+forced *
 forced-evasion *
 catastrophe *
-near-tie e.01 e.02 a.01 u.01
+near-tie *
 opponent-reply *
-best-preview e.01 u.01
-mate-delivered e.01 e.02 e.03 e.04 a.01 a.02 a.03 a.04 u.01 u.02 u.03
+best-preview e.01 e.02 e.03 u.01 u.02 u.03 ubi.01
+mate-delivered *
 mate-allowed *
-missed-mate e.01 e.02 e.03 a.01 u.01
+missed-mate *
 mate-long *
-mate-delayed *
+mate-delayed e.02 e.03 u.01 u.02 u.03 ubi.01 ubi.02
 great-mate-sequence *
 mate-continues *
 defender-mate-shortens *
-defender-mate-resist e.01 a.01
+defender-mate-resist e.01 a.01 u.02
 mate-still-winning *
 checkmate-pattern *
 fools-mate *
@@ -41,22 +41,22 @@ fork *
 knight-fork *
 pawn-fork *
 check-fork *
-royal-fork e.01 e.02 u.01
+royal-fork e.01 e.02 e.03 e.04 u.01 u.02 u.03 ubi.01 ubi.02 ubi.03
 double-check *
 discovered-attack *
 discovered-check *
-check-only e.01 a.01 u.01 u.02
+check-only *
 check-evasion *
 passed-pawn *
 protected-passer *
 open-file *
 semi-open-file *
 rook-seventh *
-retreat e.01 a.01
+retreat e.01 e.02 e.03 a.01 u.02 u.03
 en-passant *
 promotion *
 simple-capture *
-ordinary-recapture e.01 a.01 u.01
+ordinary-recapture e.01 e.03 e.04 a.01 u.01 u.02 u.03 e.05 e.06 ubi.01 ubi.02
 equivalent-trade *
 safe-trade-while-ahead *
 pawn-lost-actual *
@@ -75,26 +75,41 @@ reinforced-target *
 attacker-captured-saves-target *
 interpose-attack *
 missed-capture-after-defender-left *
-missed-free-piece u.01
+missed-free-piece u.01 u.02 u.03 u.04 u.05 ubi.01 ubi.02 ubi.03
 miss-tactical *
-blunder-royal-fork a.01 u.01
+blunder-royal-fork a.01 u.01 u.02 u.03 u.04 u.05
 missed-intermediate-check *
-first-move-white e.01 e.02 e.03 e.06 a.01 a.02 u.01
+first-move-white *
 first-move-black *
-first-move-custom a.01 u.01
+first-move-custom *
 last-move-timeout *
 last-move-agreement *
 last-move-unknown *
 last-move-incomplete *
 last-move-adjudication *
 resignation *
-great-unique-unconfirmed e.01 u.01
-board-quiet e.01 a.01 u.01
+great-unique-unconfirmed *
+board-quiet *
 board-new-control *
 board-new-attack *
 board-new-defence *
 board-quiet-king *
 board-quiet-pawn *
-board-grade-factual e.01 e.02 a.01 u.01
+board-grade-factual *
 summary-conversion *
 summary-turning-point *
+grade-only-brilliant *
+grade-only-great *
+grade-only-best *
+grade-only-excellent *
+grade-only-good *
+grade-only-book *
+grade-only-forced *
+grade-only-inaccuracy *
+grade-only-mistake *
+grade-only-miss *
+grade-only-blunder *
+grade-only-catastrophe *
+grade-only-pending *
+grade-only-unrated *
+ubi-missed-gift-after-blunder *

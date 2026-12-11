@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.11.1
+
+- Coach Dialogue Bible v4.1 adds **Uninterested but Interested**, a talkative spectator who celebrates good moves and roasts the occasional blunder.
+- Quiet moves get more varied, shorter reactions. Critical advice uses verified chess facts. The coach avoids repeated jokes and report language across the review.
+
 ## 1.11.0
 
 - Coach Dialogue Bible v3 replaces the v2 dialogue bank. Game Review remembers the selected Enthusiastic, Analytical or Uninterested personality.

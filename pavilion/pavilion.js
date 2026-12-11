@@ -18,7 +18,7 @@ export const pavilionDefaults = {
 };
 
 const selections = {
-  reviewPalette: ['parchment', 'workspace'], coachPersonality: ['uninterested', 'enthusiastic', 'analytical'],
+  reviewPalette: ['parchment', 'workspace'], coachPersonality: ['uninterested', 'enthusiastic', 'uninterested-but-interested', 'analytical'],
   reviewMode: ['fast', 'balanced', 'deep'], reviewEngine: ['18-lite', '19-lite', '19-full'],
   theme: ['light', 'dark'], palette: ['tide', 'moss', 'sand', 'slate', 'royal', 'coral', 'custom'],
   pieces: ['classic', 'outline', 'fantasy', 'spatial'], mode: ['auto', 'fast', 'balanced', 'deep', 'custom'],

@@ -1,16 +1,17 @@
 # BestMove coach dialogue
 
-The v3 Markdown Bible and companion JSON replace v2 as the authoring source. They preserve all 342 scenario and detail pools, 1,164 variants and 195 registered fields. Game Review offers Enthusiastic, Analytical and Uninterested. The default is Enthusiastic.
+The v4.1 Markdown Bible and companion JSON replace the v3 bank. They contain 343 scenario and detail pools, 2,467 variants and 195 registered fields. Game Review offers Enthusiastic, Analytical, Uninterested, and Uninterested but Interested. Enthusiastic is the default.
 
 ## Updating the live catalogue
 
-- Update the Bible and its companion JSON together. The builder checks their IDs, voice coverage, token registry and counts.
-- Audit each variant’s claims against the evidence the site actually collects. Add verified variant IDs to `approved-variants.txt` and update its JSON checksum. The builder excludes additional unsupported guards and numerical evaluation fields.
-- Run `npm run coach:build` and `npm test`. The published catalogue is a compact evidence-gated subset. Adding a pool to the authoring source alone does not activate it.
-- The separate writing workbook is for drafts. Production dialogue comes from the v3 catalogue and score-free wording for application-specific situations.
+- Update the Bible and companion JSON together. The builder checks IDs, persona coverage, registered fields and counts.
+- Review new claims against the facts and variant guards the site can verify. Update `approved-variants.txt` and its source checksum. Unsupported guards and numerical evaluation fields are excluded from the production build.
+- Run `npm run coach:build` and `npm test`. The published catalogue is an evidence-gated subset. Adding a pool to the authoring source alone does not activate it.
 
-## Evidence
+## Selection
 
-`coach-board.js` and `coach-v3-facts.js` supply move facts, boundaries and typed template values. `coach-review-facts.js` distinguishes the played line, the preferred alternative and recorded moves. `coach-position.js` extracts concrete tactics and legal replies from those branches. The selected grades and scores come from the existing review engine. A Great grade establishes no claim of uniqueness by itself. Unsupported scenarios, including unverified only-move claims, stay dormant.
+Game Review classifies each completed ply before choosing how to talk about it. Enthusiastic can use literal observations, reactions and scheduled deadpan on quiet moves. Analytical uses concrete chess facts. Uninterested gives brief responses. Uninterested but Interested uses authored spectator reactions, with the mover and result taken from the actual game.
 
-`coach-dialogue.js` selects perspective- and personality-appropriate wording from cached facts. A line identifies the piece, square, reply, continuation or result when evidence supports a claim. If the exact reason for a preference is unclear, the coach names the preferred move and states that uncertainty. Engine numbers remain available in the evaluation display.
+A deterministic ledger judges recent wording across scenario IDs, including aliased lines and optional sentences. Rendering rejects report-like fragments and raw evaluation numbers. Unsupported uniqueness claims and guarded scenarios stay dormant.
+
+The missed-gift reaction checks the previous actual opponent move and both continuations. The preceding mistake must newly allow an immediate mate or a materially profitable capture, and the played response must substantially lose the opportunity. Available evidence is reused from the completed review.

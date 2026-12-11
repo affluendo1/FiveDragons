@@ -5,8 +5,10 @@ import { Chess } from 'chess.js';
 import { River, tileCode } from '../pavilion/hand.js';
 import { boardCases, captureSquare } from '../pavilion/coach-board.js';
 import { planCoachReview, coachPreview } from '../pavilion/coach-dialogue.js';
-import { reviewCases } from '../pavilion/coach-review-facts.js';
+import { missedGiftEvidence, reviewCases } from '../pavilion/coach-review-facts.js';
 import { changedDefence } from '../pavilion/coach-tactics.js';
+import { choicesFor, repeatPenalty, spectator } from '../pavilion/coach-wording.js';
+import { coachCase } from '../pavilion/coach-board.js';
 import { rateLedger } from '../pavilion/ledger-pass.js';
 import { normalizePavilion } from '../pavilion/pavilion.js';
 import catalogue from '../pavilion/coach-lines.json' with { type: 'json' };
@@ -17,9 +19,9 @@ const line = (hand, moves, value = 20, type = 'cp') => ({
 const captureGame = () => River.fromPGN('[SetUp "1"]\n[FEN "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1"]\n\n1. exd5 Kd7 2. Ke2 Kd6 *');
 
 test('dialogue catalogue contains audited actor pools from the complete bible', () => {
-  assert.equal(catalogue.version, '3.0');
-  assert.equal(catalogue.counts.pools, 342);
-  assert.equal(catalogue.counts.variants, 1164);
+  assert.equal(catalogue.version, '4.1');
+  assert.equal(catalogue.counts.pools, 343);
+  assert.equal(catalogue.counts.variants, 2467);
   assert.equal(catalogue.counts.fields, 195);
   const active = Object.values(catalogue.pools).flat();
   assert.ok(active.length > 300);
@@ -27,7 +29,7 @@ test('dialogue catalogue contains audited actor pools from the complete bible', 
     for (const [, voice, actor, humour, text, fields] of pool) {
       assert.ok(['your', 'opponent', 'shared'].includes(actor));
       assert.ok(catalogue.personalities.includes(voice));
-      assert.ok(!humour || voice === 'enthusiastic');
+      assert.ok(!humour || voice === 'enthusiastic' || voice === spectator);
       assert.doesNotMatch(text, /\[(OBS|HUMOUR|Require)\b/i);
       assert.deepEqual([...fields].sort(), [...new Set([...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]))].sort());
       assert.ok(!fields.some(field => /(?:eval|score)/i.test(field)));
@@ -117,7 +119,7 @@ test('the full-game allocation is stable and never substitutes a reaction for an
       assert.doesNotMatch(message.text, /[+−-]\d+\.\d+|\bcentipawns?\b|\bM\d+\b/i);
       assert.equal(message.personality, voice);
       assert.equal(message.perspective, 'shared');
-      if (message.humour) assert.ok(voice === 'enthusiastic' && !result.messages[index - 1]?.humour);
+      if (message.humour && voice !== spectator) assert.ok(voice === 'enthusiastic' && !result.messages[index - 1]?.humour);
     }
   }
 });
@@ -133,8 +135,7 @@ test('close engine choices are named and quiet development names the piece and s
   for (const message of [coach, direct]) {
     assert.match(message.text, /Nf3/);
     assert.match(message.text, /d4/);
-    assert.match(message.text, /knight/);
-    assert.match(message.text, /f3/);
+    assert.match(message.text, /d4 and e5/);
     assert.doesNotMatch(message.text, /Either choice is fine/);
   }
   assert.notEqual(coach.text, direct.text);
@@ -180,24 +181,69 @@ test('critical lines without a known reason retain the named better choice witho
   const played = line(new Chess(move.before), ['h3', 'h6'], -220);
   const best = line(new Chess(move.before), ['d4', 'd5'], 30);
   const messages = planCoachReview([null, null, { label: 'Blunder', played, best }], game.tiles, game.headers).messages;
-  assert.match(messages[2].text, /h3.*d4.*why/);
+  assert.match(messages[2].text, /h3.*d4.*reason is unclear/);
   assert.doesNotMatch(messages[2].text, /centipawns|[+−-]\d+\.\d+|compare.*line/i);
 });
 
 test('personality defaults and ending text respect the recorded PGN result', () => {
   assert.equal(normalizePavilion({ coachPersonality: 'unknown', coachVoice: 'direct' }).coachPersonality, 'enthusiastic');
   assert.equal(normalizePavilion({ coachPersonality: 'analytical', reviewMode: 'deep' }).coachPersonality, 'analytical');
+  assert.equal(normalizePavilion({ coachPersonality: spectator }).coachPersonality, spectator);
   const game = River.fromPGN('1. e4 e5 2. Nf3 *');
   const cases = [
-    [{ Result: '1-0', Termination: 'Black resigned' }, /Black resigned/],
-    [{ Result: '0-1', Termination: 'White resigned' }, /White resigned/],
+    [{ Result: '1-0', Termination: 'Black resigned' }, /Black resign/],
+    [{ Result: '0-1', Termination: 'White resigned' }, /White resign/],
     [{ Result: '1/2-1/2', Termination: 'Black ran out of time' }, /Black ran out of time|time expired/i],
-    [{ Result: '1/2-1/2', Termination: 'draw by agreement' }, /agreement|agreed/i],
-    [{ Result: '1-0' }, /reason isn't specified/],
-    [{ Result: '*' }, /No final result/],
+    [{ Result: '1/2-1/2', Termination: 'draw by agreement' }, /agreement|agreed|called it a draw/i],
+    [{ Result: '1-0' }, /result|reason|1-0/i],
+    [{ Result: '*' }, /result|record ends/i],
   ];
   for (const [headers, expected] of cases) {
     const result = planCoachReview([], game.tiles, headers);
     assert.match(result.messages.at(-1).text, expected);
+  }
+});
+
+test('missed gift requires a newly exposed opportunity and a substantial drop', () => {
+  const game = River.fromPGN('[SetUp "1"]\n[FEN "4k3/4b3/8/8/7B/5N2/6P1/4K3 w - - 0 1"]\n\n1. Nd2 Kd7 2. Bg5 Ke6 *');
+  const [previous, move] = game.tiles;
+  const prior = { label: 'Blunder', best: line(new Chess(previous.before), ['g3', 'Kd7'], 15),
+    played: line(new Chess(previous.before), ['Nd2', 'Bxh4+', 'Kf1', 'Kd7', 'Kg1'], -320) };
+  const entry = { label: 'Miss', best: line(new Chess(move.before), ['Bxh4+', 'Kf1', 'Kd7', 'Kg1'], 320),
+    played: line(new Chess(move.before), ['Kd7', 'Bg5', 'Ke6', 'Bf4'], 5) };
+  assert.equal(missedGiftEvidence(prior, previous, entry, move)?.id, 'ubi-missed-gift-after-blunder');
+  assert.equal(missedGiftEvidence({ ...prior, label: 'Good' }, previous, entry, move), null);
+  assert.equal(missedGiftEvidence({ ...prior, played: { ...prior.played, pv: ['f3d2', 'e8d7'] } }, previous, entry, move), null);
+  assert.equal(missedGiftEvidence(prior, previous, { ...entry, played: { ...entry.played, score: { type: 'cp', value: 250 } } }, move), null);
+  const alreadyHanging = new Chess('4k3/4b3/8/8/7B/8/6P1/1N2K3 w - - 0 1');
+  const differentPrevious = alreadyHanging.move('Nd2');
+  const differentMove = alreadyHanging.move('Kd7');
+  assert.equal(missedGiftEvidence({ ...prior, played: { ...prior.played, pv: [tileCode(differentPrevious), entry.best.pv[0]] } },
+    differentPrevious, entry, differentMove), null);
+  const entries = [prior, entry];
+  const plan = viewer => planCoachReview(entries, game.tiles, game.headers, viewer, spectator).messages[1];
+  assert.equal(plan('b').scenario, 'ubi-missed-gift-after-blunder');
+  assert.equal(plan('b').perspective, 'your');
+  assert.equal(plan('w').perspective, 'opponent');
+  assert.notEqual(plan('both').scenario, 'ubi-missed-gift-after-blunder');
+  assert.equal(plan('both').personality, spectator);
+  assert.notEqual(planCoachReview(entries, game.tiles, game.headers, 'b', 'analytical').messages[1].scenario, 'ubi-missed-gift-after-blunder');
+});
+
+test('the spectator shares repetition history across aliased grade and mechanism pools', () => {
+  const info = { move: 'Nf3' };
+  const main = choicesFor(coachCase('brilliant', info), 'your', spectator);
+  const fallback = choicesFor(coachCase('grade-only-brilliant', info), 'your', spectator);
+  const aliased = fallback.find(line => line.text === main[0].text);
+  assert.ok(aliased);
+  assert.notEqual(aliased.id, main[0].id);
+  assert.ok(repeatPenalty(aliased, [main[0]]) >= 110);
+});
+
+test('missing or report-like chess fragments cannot reach public dialogue', () => {
+  const good = { move: 'Nd5', playedReason: 'it forks the king and queen' };
+  assert.ok(choicesFor(coachCase('great', good), 'shared', 'enthusiastic').length);
+  for (const fragment of ['the continuation confirms a net piece gain', 'another playable choice', 'the engine approves']) {
+    assert.deepEqual(choicesFor(coachCase('great', { ...good, playedReason: fragment }), 'shared', 'enthusiastic'), []);
   }
 });

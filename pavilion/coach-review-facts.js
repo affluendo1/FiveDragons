@@ -6,7 +6,7 @@ import { reviewGrade } from './review-trail.js';
 import { captureValue, sacrificeLedger } from './tile-ledger.js';
 import { tileNames } from './tile-table.js';
 import { tileWorth } from './seats-bar.js';
-import { boardCases, captureSquare, coachCase, mateCases, recaptures, spoken } from './coach-board.js';
+import { boardCases, captureSquare, coachCase, legalCaptures, mateCases, recaptures, spoken, turnAs } from './coach-board.js';
 import { changedDefence, defenceCases, replyCases } from './coach-tactics.js';
 import { branchEvidence, explainableLine as usable, greatChoice, positionIdea, quietPositionCases, replyContext, saferAlternative } from './coach-position.js';
 
@@ -24,6 +24,7 @@ const terminalDraws = new Map([
   ['fivefold repetition', ['fivefold', 'fivefold repetition']],
   ['75-move rule', ['seventy-five-move', 'the 75-move rule']],
 ]);
+const missedResponseGrades = new Set(['Miss', 'Mistake', 'Blunder']);
 
 function linesFor(move, entry) {
   const root = move.before;
@@ -39,6 +40,34 @@ function linesFor(move, entry) {
     sum + (tile.color === move.color ? 1 : -1) * captureValue(tile), 0) : null;
   return { actual, preferred, played, best, paired,
     actualNet: net(played), bestNet: net(best), horizon };
+}
+
+export function missedGiftEvidence(prior, previousMove, entry, move) {
+  const previousGrade = reviewGrade(prior);
+  if (!previousMove || previousMove.after !== move.before || previousMove.color === move.color ||
+      !missedResponseGrades.has(reviewGrade(entry)) || prior?.provisional || entry?.provisional ||
+      (previousGrade !== 'Blunder' && !(previousGrade === 'Catastrophe' && prior.mateRun >= 1 && prior.mateRun <= 3))) return null;
+  const { actual, preferred, best, paired, actualNet, bestNet, horizon } = linesFor(move, entry);
+  const old = prior.played;
+  const gift = best.moves[0];
+  if (!paired || !usable(old) || !usable(prior.best) || Math.abs(old.depth - preferred.depth) > 4 ||
+      Math.abs(old.depth - prior.best.depth) > 4 || old.pv[0] !== tileCode(previousMove) || old.pv[1] !== tileCode(gift) ||
+      tileCode(gift) === tileCode(move)) return null;
+  const gained = expectedScore(preferred.score), retained = expectedScore(actual.score);
+  if (expectedScore(prior.best.score) < .38 || expectedScore(old.score) > .34 ||
+      gained < .66 || retained > .57 || gained - retained < .18) return null;
+  const previous = new Chess(previousMove.before);
+  if (previous.inCheck()) return null;
+  // Prove that this exact preceding move created the opportunity. A matching evaluation alone is insufficient.
+  const newMate = gift.san.endsWith('#') && old.score.type === 'mate' && old.score.value === -1 &&
+    !turnAs(previous, move.color).moves().some(san => san.endsWith('#'));
+  const freeCapture = gift.captured && !recaptures(gift).length && horizon >= 4 && bestNet >= 2 && actualNet <= 0;
+  const changed = freeCapture && changedDefence(previousMove, gift).some(item =>
+    ['abandoned-defender-free-capture', 'opened-line-own-target'].includes(item.id));
+  const movedIntoAttack = freeCapture && captureSquare(gift) === previousMove.to && !previousMove.promotion &&
+    !legalCaptures(previous, move.color, previousMove.from).some(capture => !recaptures(capture).length);
+  if (!newMate && !changed && !movedIntoAttack) return null;
+  return coachCase('ubi-missed-gift-after-blunder', { best: gift.san });
 }
 
 function drawCase(entry, after, occurrences) {
@@ -268,10 +297,6 @@ export function reviewCases(entry, move, { prior, previousMove, index = 0, moves
       const stalemate = before.moves({ verbose: true }).find(tile => tile.lan !== move.lan && new Chess(tile.after).isStalemate());
       if (stalemate) cases.push(coachCase('endgame-stalemate-near-miss', { badAlternative: stalemate.san }));
     }
-    if (alternative && ['Best', 'Excellent'].includes(label) && reply && best.moves[1] &&
-        fortuneLoss(preferred.score, actual.score) <= (label === 'Best' ? 12 : 30)) {
-      branches.unshift(coachCase('near-tie', { ...fields, bestReply: best.moves[1].san }));
-    }
     if (!board.length && !move.captured && entry.phase === 'Endgame' && wins(beforeChance) && wins(afterChance) && actual.score.type !== 'mate') {
       cases.push(coachCase('winning-endgame-no-mate-proof'));
     }
@@ -302,5 +327,5 @@ export function reviewCases(entry, move, { prior, previousMove, index = 0, moves
         ['Best', 'Excellent'].includes(label)) cases.push(coachCase('quiet-endgame-best'));
     cases.push(coachCase('quiet-no-proof', fields));
   }
-  return [...cases, fallback];
+  return [...cases, coachCase(fallback.id, { ...fields, grade: label })];
 }

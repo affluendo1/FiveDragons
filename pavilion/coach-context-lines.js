@@ -1,24 +1,29 @@
-// App-specific evidence adapters for situations where the v3 library has no score-free variant.
+// App-specific evidence adapters for situations where the v4.1 library has no score-free variant.
 // Profiles are enthusiastic, analytical, and uninterested, with matching chess claims.
 export const positionLines = {
   'position-weaker': [
-    '{move} {boardAction}. I’d look at {best} here. The search prefers it, but hasn’t established exactly why.',
-    '{move} {boardAction}. The search prefers {best}; the specific cause of the gap is unclear.',
+    '{move} {boardAction}. I’d consider {best} here. The exact reason is unclear.',
+    '{move} {boardAction}. I’d consider {best}. The exact reason is unclear.',
     '{best} is preferred to {move}.',
   ],
   'position-close': [
-    '{move} {boardAction}. {best} is another playable choice here.',
-    '{move} {boardAction}. The search ranks {best} similarly.',
+    '{move} {boardAction}. There’s also {best}.',
+    '{move} {boardAction}. {best} offers a different move in much the same position.',
     '{move} and {best} are close.',
   ],
   'position-close-detail': [
-    '{best} is another playable choice.',
+    'There’s also {best}.',
     '{best} is also viable in this position.',
     '{best} is close.',
   ],
+  'position-near-idea': [
+    '{best} would {bestBenefit} instead.',
+    'The alternative {best} would {bestBenefit}.',
+    '{best} is close.',
+  ],
   'position-preferred': [
-    'The stronger choice in the search was {best}.',
-    'The search prefers {best}.',
+    'I’d look at {best} instead.',
+    'Consider {best} here.',
     'Prefer {best}.',
   ],
   'position-alternative-exchange': [
@@ -33,12 +38,12 @@ export const positionLines = {
   ],
   'position-material-compared': [
     '{move} has a material problem. The stronger choice is {best}.',
-    'The checked material balance favours {best} over {move}.',
+    '{best} keeps more material on the board than {move}.',
     '{best} fares better in the exchanges.',
   ],
   'position-actual-effect': [
     'In the line after {move}, {actualEffect}.',
-    'In the played branch, {actualEffect}.',
+    'After {move}, {actualEffect}.',
     'After {move}, {actualEffect}.',
   ],
   'position-best-effect': [
@@ -107,9 +112,9 @@ export const positionLines = {
     '{move} {playedAction}.',
   ],
   'great-unique-unconfirmed': [
-    'The search prefers {move} to {runnerUp}.',
-    '{move} {playedAction} and ranks ahead of {runnerUp}, the next candidate examined.',
-    '{move} ranks ahead of {runnerUp}.',
+    '{move} {playedAction}.',
+    '{move} {playedAction}.',
+    '{move}. Good find.',
   ],
   'position-pawn-support': [
     'The move to {dest} adds support to {supported}.',
@@ -122,8 +127,8 @@ export const positionLines = {
     'Rooks connected on {dest} and {joinedSquare}.',
   ],
   'position-material-gain': [
-    'Follow this through to {followup}. It takes the {victim} on {victimSquare} and {moverColor} comes out ahead in the checked exchanges.',
-    'In the checked line, {followup} takes the {victim} on {victimSquare}. The exchanges gain material for {moverColor}.',
+    'Follow this through to {followup}. It takes the {victim} on {victimSquare} and {moverColor} comes out ahead in the exchange.',
+    'In the example, {followup} takes the {victim} on {victimSquare}. {moverColor} comes out ahead in material.',
     'Material gain in the line with {followup}.',
   ],
   'position-material-loss': [
