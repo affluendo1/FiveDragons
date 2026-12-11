@@ -1,8 +1,8 @@
 # BestMove Chess
 
-BestMove Chess is a free chess workbench for bot games, position exploration and post-game review. The current release is **1.4.0**.
+BestMove Chess is a free chess workbench for bot games, position exploration and post-game review. The current release is **1.5.0**.
 
-[Open BestMove Chess](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md)
+[Open BestMove Chess](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md) · [1.5 audit and benchmarks](.pavilion/review-audit-1.5.md)
 
 ## Run locally
 
@@ -22,7 +22,7 @@ Use `npm run preview` to serve the production build. Production is a static GitH
 - Play either colour by clicking or dragging. For keyboard play, tab onto the chessboard, move focus with the arrow keys, then select a square with Enter or Space.
 - Choose a search mode and arrow count under Engine analysis. Select a candidate and watch its continuation on the inline preview. **Study on board** opens a temporary line you can extend, and **Back to game** restores the original game.
 - Import a position or a game's main line through **FEN / PGN**. Copy FEN exports the current position. Copy PGN exports the complete line on the active board.
-- **Move Spectrum** compares the legal roots at a common depth. On desktop, expand the ranked list to compare individual moves. **Tactics** shows plans for both sides, counters, mate and material alerts, and draw routes. **Game review** shows progress and a two-player summary first. Start review to open the evaluation graph, grade card, explanations, and best alternatives. Use the graph or Move history to jump to any analysed move.
+- **Move Spectrum** compares the legal roots at a common depth. Expand the ranked list to preview alternatives and compare their resulting evaluations and losses. Choose Search deeper for more time on the current position. **Tactics** shows plans for both sides, counters, mate and material alerts, and draw routes. **Game review** shows progress and a two-player summary first. Start with Key moments or switch to Every move. Choose a player, use the fixed navigation controls, or jump via the graph, history or grade counts. Try again opens a separate practice board.
 - **Release notes** opens the changelog inside the application. Settings persist on the device. Board positions and games remain in the current session, so export a PGN to keep them.
 - **Play** keeps its own timed game against the browser-local bot. Strength labels range from 400 to 2400 and are approximate. Premove during the bot’s turn, right-click a square to highlight it, or right-drag to draw an arrow. Clicking the board normally clears manual markings. Use the history to inspect earlier moves while the clock keeps running. Coaching and suggestion arrows are optional and start off.
 - **Search Chess.com games** in Game review imports a public standard-chess game from the selected username and month. Leave the month blank to use the latest archive. PGN import is available when the archive is unreachable.
@@ -33,12 +33,12 @@ Swipe the panel below the board to switch between Lines, Spectrum and Tactics. G
 
 ## Review notes and limits
 
-- Stockfish 18 Lite is the default. It runs on one thread and downloads about 7 MiB on a cold load. **Enable full engine** in Game review opts into the full model on compatible devices. The first download is about 108 MiB and the app reloads while preserving the game. Full review uses two to four threads when supported and falls back to Lite if it cannot start. Search depths vary by position, mode and device.
+- Stockfish 18 Lite is the default. It runs on one thread and downloads about 7 MiB on a cold load. **Enable full engine** in Game review opts into the full model on compatible devices. The first download is about 108 MiB and the app reloads while preserving the game. Full review uses two to four threads when supported. If Full cannot run, review stops and offers a separate Standard review. Search depths vary by position, mode and device.
 - The Move Spectrum is a separate, shallower search. It can rank a different move first. Relative samples fill missing middle ranges when distinct ranks are available, and the blunder band requires a qualifying loss. If no complete scan reaches depth four, it shows that the budget ran out.
 - Brilliant and Great are BestMove Chess heuristics. Engine-confirmed refers to passing depth and score checks, and even that assessment can change with deeper analysis. Opponent threats are conditional on one of up to three screened moves. PGN import keeps the main line and headers. Comments, NAGs and nested variations are omitted.
 - Analysis supports orthodox chess. Threefold repetition and the 50-move rule are shown when a draw claim is available. Automatic draws, checkmate and stalemate end play on the active line. The tactics panel checks immediate draw moves and can verify short draw routes from searched lines. A conditional preview requires the shown replies. Longer forced draws can escape the bounded scan.
 
-- BestMove Chess accuracy combines a mean and a softened harmonic mean of expected-score accuracy. Grades cap the contribution of serious mistakes. Forced moves are excluded from accuracy and skip the root search. Game review verifies selected critical positions with a deeper comparison. Quick-pass grades remain labeled on individual moves. Played Elo is a rough estimate from scored decisions in that game, separate from the rating in the PGN.
+- Accuracy method 2.0 weighs competitive decisions more heavily. Forced moves are excluded, and routine moves in decided endgames have limited influence. Quick-pass grades are marked individually and you can request Check deeper on a selected move. The experimental played Elo band requires enough competitive decisions and a recorded opponent rating. The PGN player rating appears separately.
 - The White and Black PGN tags determine player names. Chess.com PGNs can fetch public avatars via its Published-Data API. A missing or unavailable picture uses player initials. BestMove Chess is independently developed.
 - Review can annotate known book moves once a dataset is supplied. See the opening book format in the [technical notes](.pavilion/architecture.md#opening-book).
 

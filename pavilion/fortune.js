@@ -1,7 +1,6 @@
-import { Chess } from 'chess.js';
+import { sacrificeLedger } from './tile-ledger.js';
 
 export const spectrumNames = ['Best Move', 'Good Move', 'Average Move', 'Bad Move', 'Blunder'];
-const tileValues = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
 
 export function fortuneValue(score) {
   if (score.type === 'cp') return Math.max(-12000, Math.min(12000, score.value));
@@ -86,8 +85,12 @@ export function fiveDragons(lines) {
   return dragons;
 }
 
-function expectedScore(score) {
-  return .5 + .5 * Math.tanh(fortuneValue(score) / 560);
+export function expectedScore(score) {
+  if (score.type === 'mate') return Number(score.value > 0);
+  // Engine WDL models strong self-play. Blend with a wider curve for review decisions.
+  const curve = .5 + .5 * Math.tanh(fortuneValue(score) / 390);
+  if (!score.wdl) return curve;
+  return .55 * curve + .45 * (score.wdl[0] + .5 * score.wdl[1]) / 1000;
 }
 
 function standardGrade(pointLoss) {
@@ -97,61 +100,50 @@ function standardGrade(pointLoss) {
   return pointLoss < .212 ? 'Mistake' : 'Blunder';
 }
 
-export function classifyTile(best, played, second, brilliant = false, legalMoves) {
+export function classifyTile(best, played, second, brilliant = false, legalMoves, evidence = {}) {
   if (legalMoves === 1) return { label: 'Forced', loss: 0, pointLoss: null };
   if (!best || !played) return null;
   const loss = fortuneLoss(best.score, played.score);
-  if (best.pv[0] === played.pv[0]) {
-    if (brilliant && best.depth >= 13) return { label: 'Brilliant', loss, pointLoss: 0 };
-    const great = second && best.depth >= 12 && fortuneLoss(best.score, second.score) >= 150 &&
-      fortuneValue(best.score) > -100 && fortuneValue(best.score) < 650;
-    return { label: great ? 'Great' : 'Best', loss, pointLoss: 0 };
-  }
-
   const baseline = best.score;
   const actual = played.score;
-  if (baseline.type === 'cp' && actual.type === 'cp' && loss <= 12) {
+  const bestChance = expectedScore(baseline);
+  const actualChance = expectedScore(actual);
+  if (best.pv[0] === played.pv[0]) {
+    if (brilliant && best.depth >= 13) return { label: 'Brilliant', loss, pointLoss: 0 };
+    const secondChance = second && expectedScore(second.score);
+    const great = second && best.depth >= 12 && fortuneLoss(baseline, second.score) >= 125 &&
+      bestChance - secondChance >= .14 && bestChance >= .38 && secondChance < .79;
+    return { label: great ? 'Great' : 'Best', loss, pointLoss: 0 };
+  }
+  if (baseline.type === 'cp' && actual.type === 'cp' && loss <= 12 && bestChance - actualChance < .034) {
     return { label: 'Best', loss, pointLoss: 0 };
   }
 
-  let pointLoss = Math.max(0, expectedScore(baseline) - expectedScore(actual));
+  let pointLoss = Math.max(0, bestChance - actualChance);
   if (baseline.type === 'mate' && actual.type === 'mate' && Math.sign(baseline.value) === Math.sign(actual.value)) {
     const distance = Math.max(0, actual.value - baseline.value);
     if (distance === 0) return { label: 'Best', loss, pointLoss: 0 };
     pointLoss = Math.min(.11, distance * .012);
   }
-  const allowsMate = actual.type === 'mate' && actual.value < 0 &&
-    (baseline.type !== 'mate' || baseline.value > 0);
-  const missedMate = baseline.type === 'mate' && baseline.value > 0 && baseline.value <= 4 &&
-    actual.type === 'cp' && actual.value >= 0 && actual.value < 700;
-  const suddenlyMated = allowsMate && (pointLoss >= .18 ||
-    (actual.value >= -2 && fortuneValue(baseline) > -400));
-  const label = missedMate ? 'Miss' : suddenlyMated ? 'Blunder' : standardGrade(pointLoss);
+  const allowsMate = actual.type === 'mate' && actual.value < 0 && (baseline.type !== 'mate' || baseline.value > 0);
+  const suddenlyMated = allowsMate && (pointLoss >= .18 || (actual.value >= -2 && fortuneValue(baseline) > -400));
+  const missedMate = baseline.type === 'mate' && baseline.value > 0 && baseline.value <= 6 &&
+    actual.type === 'cp' && actual.value >= -80 && actualChance < .87;
+  const missedWin = evidence.tacticalWin && bestChance >= .77 && actualChance >= .39 && actualChance <= .63 &&
+    pointLoss >= .17 && loss >= 100;
+  let label = suddenlyMated ? 'Blunder' : missedMate || missedWin ? 'Miss' : standardGrade(pointLoss);
+  if (evidence.materialLoss >= 2 && loss >= 130 && pointLoss < .12) label = pointLoss < .085 ? 'Inaccuracy' : 'Mistake';
   return { label, loss, pointLoss };
 }
 
 export function heavenlyHand(fen, lines) {
   const [best, second] = lines;
   if (!best || best.depth < 8 || best.pv.length < 4 || !second ||
-      fortuneValue(best.score) < -25 || fortuneLoss(best.score, second.score) < 85) return null;
-  const hand = new Chess(fen);
-  const side = hand.turn();
-  let balance = 0;
-  let conceded = 0;
-  let heavyReply = false;
-  let forcingMove = false;
-  for (const [index, code] of best.pv.slice(0, 6).entries()) {
-    let move;
-    try { move = hand.move(code); } catch { return null; }
-    if (index === 0) forcingMove = /[+#]/.test(move.san);
-    const sign = move.color === side ? 1 : -1;
-    balance += (tileValues[move.captured] ?? 0) * sign;
-    if (move.promotion) balance += (tileValues[move.promotion] - 100) * sign;
-    if (index === 1 && (tileValues[move.captured] ?? 0) >= 320) heavyReply = true;
-    if (index >= 2 && index <= 4) conceded = Math.max(conceded, -balance);
-  }
-  const tactical = forcingMove || best.score.type === 'mate' || fortuneValue(best.score) >= 55;
-  if (!heavyReply || conceded < 215 || !tactical) return null;
-  const confirmed = best.depth >= 13 && fortuneLoss(best.score, second.score) >= 120;
-  return { entry: best, confirmed, conceded };
+      fortuneValue(best.score) < -40 || fortuneLoss(best.score, second.score) < 85) return null;
+  let evidence;
+  try { evidence = sacrificeLedger(fen, best.pv); } catch { return null; }
+  if (!evidence || (!evidence.checks.length && !/[+#]$/.test(evidence.offer.san) &&
+      best.score.type !== 'mate' && fortuneValue(best.score) < 65)) return null;
+  const confirmed = best.depth >= 13 && fortuneLoss(best.score, second.score) >= 115;
+  return { entry: best, confirmed, conceded: evidence.given * 100, evidence };
 }

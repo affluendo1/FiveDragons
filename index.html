@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-palette="tide">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101916">
   <meta name="description" content="Explore chess positions, compare candidate moves and review games with Stockfish running locally in your browser.">
   <link rel="icon" href="./bestmove.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
         <img src="./bestmove.svg" width="37" height="37" alt="">
         <span class="brand-wordmark">BestMove <small>Chess</small></span>
       </a>
-      <span class="edition">1.4.0</span>
+      <span class="edition">1.5.0</span>
       <div class="header-actions">
         <button class="button releases-button" type="button" data-action="releases" aria-label="Release notes"><span data-icon="book"></span><span class="header-label">Release notes</span></button>
         <button id="theme" class="icon-button" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme"><span data-icon="moon"></span></button>
@@ -58,6 +58,7 @@
         <div id="board-caption" class="board-caption" hidden></div>
         <button id="board-alert" class="board-alert" type="button" data-action="tactical-alert" aria-live="polite" hidden></button>
         <ul id="review-arrow-key" class="review-arrow-key" aria-label="Review arrows" hidden></ul>
+        <div id="review-card-slot" hidden></div>
         <div class="board-controls">
           <button class="icon-button" type="button" data-action="flip" aria-label="Flip board" title="Flip board"><span data-icon="flip"></span></button>
           <div class="navigation" aria-label="Move navigation">
@@ -149,7 +150,12 @@
           </div>
           <div class="dock-track">
             <section id="review-move-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-move">
-              <div id="review-selection" class="review-selection"></div>
+              <div id="review-card-home"><div id="review-move-content"><div id="review-selection" class="review-selection"></div>
+              <div id="review-alternative-steps" class="play-tools" hidden>
+                <button type="button" class="button" data-action="review-step-back">Previous line move</button>
+                <span id="review-line-position" class="section-note"></span>
+                <button type="button" class="button" data-action="review-step-next">Next line move</button>
+              </div></div></div>
             </section>
             <section id="review-graph-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-graph">
               <div class="section-heading"><h2>Game graph</h2></div>
@@ -158,14 +164,19 @@
             <section id="review-summary-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-summary">
               <div class="section-heading"><h2>Game summary</h2><span id="review-count" class="section-note"></span></div>
               <button class="button archive-search" type="button" data-action="archives"><span data-icon="history"></span> Search Chess.com games</button>
+              <details class="review-settings"><summary>Review settings</summary>
+              <label>Search depth and time <select data-setting="mode"><option value="fast">Quick</option><option value="auto">Auto</option><option value="balanced">Balanced</option><option value="deep">Deep</option><option value="custom">Custom</option></select></label>
+              <label><input id="review-arrows-toggle" type="checkbox" checked> Show arrows</label>
               <div class="review-engine"><span><span id="review-engine-model" class="section-note" aria-live="polite">Standard engine</span><small id="review-engine-download" class="section-note" hidden> · Full engine downloads 108 MB on first use</small></span>
-                <button id="review-engine-switch" class="button" type="button" data-action="review-engine" hidden>Enable full engine</button></div>
+                <button id="review-engine-switch" class="button" type="button" data-action="review-engine" hidden>Enable full engine</button></div></details>
+          <p id="review-error" class="panel-message" role="status" hidden></p><button type="button" class="button" id="review-resume" data-action="review-resume" hidden>Resume or retry</button>
           <div id="review-loading" class="review-loading" hidden>
             <div class="review-loader" aria-hidden="true"><span data-icon="engine"></span></div>
             <h3>Analysing the game</h3>
             <p id="review-loading-text" role="status"></p>
             <progress id="review-progress" aria-label="Game review progress"></progress>
             <button class="button" type="button" data-action="review-start" id="review-early" hidden>Review analysed moves</button>
+            <button class="button" type="button" data-action="review-stop">Cancel analysis</button>
           </div>
           <div id="review-empty" class="review-empty" hidden>
             <p id="review-intro">Play a move or import a PGN to review a game.</p>
@@ -173,13 +184,26 @@
           </div>
           <div id="review-overview" class="review-overview" hidden>
             <div id="review-players" class="review-players"></div>
+            <div class="review-choices">
+              <label>Perspective <select id="review-side"><option value="both">Both players</option><option value="w">White</option><option value="b">Black</option></select></label>
+              <label>Review mode <select id="review-pace"><option value="key">Key moments</option><option value="all">Every move</option></select></label>
+              <label>Filter <select id="review-filter"><option value="">All categories</option><optgroup label="Move grade"><option>Brilliant</option><option>Great</option><option>Best</option><option>Excellent</option><option>Good</option><option>Inaccuracy</option><option>Mistake</option><option>Miss</option><option>Blunder</option><option>Forced</option><option>Unrated</option></optgroup><optgroup label="Game phase"><option>Opening</option><option>Middlegame</option><option>Endgame</option></optgroup></select></label>
+            </div>
             <div id="review-summary"></div>
-            <button class="button primary review-start" data-action="review-start" type="button">Start review <span data-icon="right"></span></button>
+            <button class="button primary review-start" data-action="review-start" type="button">Start guided review <span data-icon="right"></span></button>
+            <button class="button" type="button" data-action="review-practice-session">Practise mistakes</button>
           </div>
             </section>
           </div>
         </section>
       </aside>
+      <nav id="review-trail" aria-label="Review navigation" hidden>
+        <button type="button" class="icon-button" data-action="review-prev" aria-label="Previous review position"><span data-icon="left"></span></button>
+        <span id="review-trail-count" aria-live="polite"></span>
+        <button type="button" class="button primary" data-action="review-next">Next</button>
+        <button type="button" class="icon-button" data-action="history" aria-label="Review move list"><span data-icon="history"></span></button>
+        <button type="button" class="icon-button" data-action="review-summary" aria-label="Review summary"><span data-icon="book"></span></button>
+      </nav>
     </div>
 
     <div class="workspace" id="play-workspace" hidden>
@@ -239,7 +263,7 @@
         </section>
       </aside>
     </div>
-    <footer><span>BestMove Chess · 1.4.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
+    <footer><span>BestMove Chess · 1.5.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
   </main>
 
   <dialog id="archives-dialog"><div class="dialog-shell">
@@ -253,6 +277,18 @@
     <p class="section-note">Leave the month blank for the latest archive.</p>
     <p role="status" class="dialog-status"></p>
     <div class="archive-results"></div>
+  </div></dialog>
+  <dialog id="review-practice"><div class="dialog-shell">
+    <div class="dialog-header"><h2>Try again</h2><button type="button" class="icon-button" data-action="close" aria-label="Close exercise"><span data-icon="close"></span></button></div>
+    <p id="practice-prompt"></p>
+    <div class="table-frame practice-frame"><div id="practice-table" class="table" aria-label="Practice chessboard"></div><svg id="practice-arrows" class="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg></div>
+    <p id="practice-feedback" role="status"></p>
+    <div class="dialog-actions"><button type="button" class="button" data-action="practice-reset">Reset position</button><button type="button" class="button" data-action="practice-reveal">Show solution</button><button type="button" class="button primary" data-action="practice-next" hidden>Next exercise</button></div>
+  </div></dialog>
+  <dialog id="review-finish"><div class="dialog-shell">
+    <div class="dialog-header"><h2>Review complete</h2><button type="button" class="icon-button" data-action="close" aria-label="Close review completion"><span data-icon="close"></span></button></div>
+    <div id="review-finish-text"></div>
+    <div class="dialog-actions"><button type="button" class="button primary" data-action="review-summary">Return to summary</button><button type="button" class="button" data-action="review-practice-session">Practise mistakes</button></div>
   </div></dialog>
   <dialog id="history-dialog"><div class="dialog-shell">
     <div class="dialog-header"><h2>Move history</h2><button class="icon-button" type="button" data-action="close" aria-label="Close move history"><span data-icon="close"></span></button></div>

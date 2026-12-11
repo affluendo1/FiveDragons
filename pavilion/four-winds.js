@@ -3,7 +3,7 @@ import { Jade } from './jade.js';
 import { fiveDragons, fortuneLoss, fortuneValue, heavenlyHand, readField } from './fortune.js';
 import { handStatus, tileCode } from './hand.js';
 import { handPhase } from './ledger.js';
-import { ledgerBudget, ledgerPriority, rateLedger } from './ledger-pass.js';
+import { ledgerBudget, ledgerPriority, rateLedger, ledgerMethod } from './ledger-pass.js';
 import { visibleLines, windBudget } from './pavilion.js';
 import { drawDoors, drawWind, windPlans } from './open-wall.js';
 import { offerRoots, offeredTile, judgeOffer } from './tile-offers.js';
@@ -39,10 +39,11 @@ export class FourWinds {
     this.publish = publish;
     this.cache = new Map();
     this.reviewCache = new Map();
+    this.reviewDrafts = new Map();
     this.previewCache = new Map();
   }
 
-  start(river, pavilion, ended) {
+  start(river, pavilion, ended, spectrumDeep = false) {
     this.controller?.abort();
     const controller = new AbortController();
     this.controller = controller;
@@ -53,18 +54,20 @@ export class FourWinds {
     const budget = windBudget(pavilion);
     const count = Math.max(visibleLines(pavilion), pavilion.tactics ? 2 : 1);
     const signature = [pavilion.mode, budget.depth, budget.time, count, pavilion.hash, pavilion.tactics].join('/');
-    const key = signature + '|' + position.key;
+    const base = signature + '|' + position.key;
+    const key = (spectrumDeep ? 'spectrum|' : '') + base;
     const cached = this.cache.get(key);
-    const preview = this.previewCache.get(key);
+    const preview = this.previewCache.get(key) ?? (spectrumDeep ? this.cache.get(base) ?? this.previewCache.get(base) : undefined);
     const tacticsHand = pavilion.tactics ? river.replay(river.index) : null;
     const view = {
       status: ended ? 'Complete' : cached ? 'Ready' : preview ? 'Refining' : this.jade ? 'Searching' : 'Starting Stockfish',
-      lines: cached?.lines ?? preview?.lines ?? [], spectrum: cached?.spectrum ?? preview?.spectrum ?? null,
+      lines: cached?.lines ?? preview?.lines ?? [], spectrum: cached?.spectrum ??
+        (spectrumDeep && !ended ? { ...preview?.spectrum, working: true } : preview?.spectrum ?? null),
       tactics: cached?.tactics ?? null,
       offers: cached?.offers ?? null,
       plans: tacticsHand && !ended ? windPlans(tacticsHand) : [],
       draws: tacticsHand ? cached?.draws ?? preview?.draws ?? drawDoors(tacticsHand) : null,
-      legalCount: legal.length, ended, error: null,
+      legalCount: legal.length, ended, error: null, spectrumDeep,
     };
 
     const update = patch => {
@@ -128,7 +131,7 @@ export class FourWinds {
           await scanSpectrum(budget.quickSpectrumDepth, budget.quickSpectrumTime, true);
         }
 
-        const lines = await search(position, lanes, budget.depth, budget.time, {
+        const lines = spectrumDeep && preview?.lines?.length ? preview.lines : await search(position, lanes, budget.depth, budget.time, {
           progress: lines => updateLines(lines, budget.previewDepth ? 'Refining' : 'Searching'),
         });
         updateLines(lines, 'Ready');
@@ -161,7 +164,8 @@ export class FourWinds {
           }
         }
 
-        breadth = await scanSpectrum(budget.spectrumDepth, budget.spectrumTime);
+        breadth = await scanSpectrum(spectrumDeep ? Math.min(16, budget.spectrumDepth + 2) : Math.min(6, budget.spectrumDepth),
+          spectrumDeep ? budget.spectrumTime : Math.min(420, budget.spectrumTime));
         if (tacticsHand && !view.draws.current && !view.draws.routes.some(route => route.forced)) {
           const mainRoots = new Set(view.lines.map(entry => entry.pv[0]));
           const drawCandidates = breadth.filter(entry => entry.depth >= 6 && entry.score.type === 'cp' &&
@@ -235,7 +239,17 @@ export class FourWinds {
     });
   }
 
-  review(river, pavilion, publish) {
+  practice(position, roots, signal) {
+    const job = (this.queue ?? Promise.resolve()).then(() => {
+      if (signal.aborted) return [];
+      if (!this.jade || this.jade.failed) this.jade = new Jade(jadeUrl);
+      return this.jade.search({ position, count: roots.length, depth: 18, time: 900, hash: 16, signal, roots });
+    });
+    this.queue = job.catch(() => {});
+    return job;
+  }
+
+  review(river, pavilion, publish, target) {
     this.controller?.abort();
     const controller = new AbortController();
     this.controller = controller;
@@ -247,51 +261,40 @@ export class FourWinds {
     const tiles = [...river.tiles];
     let phase = 'quick';
     let verifyTotal = 0, verified = 0;
-    let engine = full ? 'Starting full Stockfish' : fullJadeRequested() ? 'Standard engine · Full engine unavailable' : 'Standard engine';
+    const blocked = fullJadeRequested() && !full;
+    let engine = full ? 'Preparing Full Stockfish 18' : blocked ? 'Full engine unavailable' : 'Standard · Stockfish 18 Lite';
     const report = (done = false, error = null) => {
-      if (!signal.aborted) publish({ entries: [...reviewed], total: tiles.length, done, error, engine, phase, verifyTotal, verified });
+      if (!signal.aborted) publish({ entries: [...reviewed], total: tiles.length, done, error, engine, phase, verifyTotal, verified, method: ledgerMethod });
     };
+    if (blocked) { report(true, 'Full Stockfish requires browser isolation and a supported device. Choose Standard to continue.'); return; }
     report(!tiles.length);
     if (!tiles.length) return;
 
     const job = async () => {
       if (signal.aborted) return;
       let accelerated;
-      let attemptedFull = false;
       const release = () => accelerated?.fail(new DOMException('Review closed', 'AbortError'));
       signal.addEventListener('abort', release, { once: true });
+      const threads = full ? jadeThreads() : 1;
+      const hash = full ? Math.max(32, pavilion.hash) : pavilion.hash;
       const search = async (position, count, maxDepth, time, roots) => {
-        if (full && !attemptedFull) {
-          attemptedFull = true;
-          try { accelerated = new Jade(fullJadeUrl, undefined, 90000); }
-          catch { engine = 'Standard engine · Full engine unavailable'; }
+        if (signal.aborted) throw new DOMException('Review closed', 'AbortError');
+        if (full && !accelerated) {
+          accelerated = new Jade(fullJadeUrl, undefined, 90000);
+          await accelerated.ready;
+          engine = (accelerated.engineName || 'Stockfish 18') + ' Full · ' + threads + ' threads · ' + hash + ' MB hash';
+          report();
         }
-        if (accelerated && !accelerated.failed) {
-          try {
-            await accelerated.ready;
-            const threads = jadeThreads();
-            if (!engine.startsWith('Full Stockfish')) {
-              engine = 'Full Stockfish 18 · ' + threads + ' threads';
-              report();
-            }
-            return await accelerated.search({ position, count, depth: maxDepth, time, signal,
-              hash: Math.max(32, pavilion.hash), roots, threads });
-          } catch (error) {
-            if (signal.aborted) throw error;
-            accelerated.fail(error);
-            engine = 'Standard engine · Full engine unavailable';
-            report();
-          }
-        }
-        if (!this.jade || this.jade.failed) this.jade = new Jade(jadeUrl);
-        return this.jade.search({ position, count, depth: maxDepth, time, signal, hash: pavilion.hash, roots });
+        if (!full && (!this.jade || this.jade.failed)) this.jade = new Jade(jadeUrl);
+        const worker = full ? accelerated : this.jade;
+        return worker.search({ position, count, depth: maxDepth, time, signal, hash, roots, threads });
       };
       try {
         const moves = tiles.map(tileCode);
         const positionAt = index => ({ root: river.root, tiles: moves.slice(0, index) });
-        const key = JSON.stringify([full, pavilion.mode, pavilion.hash, depth, budget, river.root, moves]);
+        const key = JSON.stringify([ledgerMethod, full ? fullJadeUrl : jadeUrl, threads, hash, depth, budget, river.root, moves]);
         const cached = this.reviewCache.get(key);
-        if (cached) {
+        if (cached && !target) {
           reviewed.push(...cached.entries);
           engine = cached.engine;
           report(true);
@@ -302,12 +305,19 @@ export class FourWinds {
           const legalMoves = parent.moves().length;
           const book = flowerBook.find(parent, moves[index]);
           const phase = handPhase(parent);
+          const material = parent.board().flat().filter(Boolean);
+          const sparse = material.length <= 4 && ['w', 'b'].some(side => material.filter(piece => piece.color === side).length === 1);
           parent.move(moves[index]);
           const outcome = handStatus(parent);
           const terminal = outcome.ended ? parent.isCheckmate() ? 'mate' : outcome.title.toLowerCase() : null;
-          return { index: index + 1, move, legalMoves, book, terminal, phase };
+          return { index: index + 1, move, legalMoves, book, terminal, phase, sparse };
         });
-        const lines = [];
+        const lines = this.reviewDrafts.get(key) ?? [];
+        keep(this.reviewDrafts, key, lines, 4);
+        if (target && cached) {
+          reviewed.push(...cached.entries);
+          engine = cached.engine;
+        }
         let pending = 0;
         const emit = (limit, nextLine) => {
           // Forced chains inherit the following evaluation without issuing their own searches.
@@ -320,19 +330,21 @@ export class FourWinds {
           reviewed.push(...batch);
           pending = limit;
         };
-        for (const [index, meta] of metadata.entries()) {
-          if (signal.aborted) return;
-          if (meta.legalMoves === 1 || meta.terminal === 'mate') continue;
-          lines[index] = await search(positionAt(index), Math.min(2, meta.legalMoves), budget.quickDepth, budget.quickTime);
-          emit(index, lines[index][0]);
-          report();
+        if (!reviewed.length) {
+          for (const [index, meta] of metadata.entries()) {
+            if (signal.aborted) return;
+            if (meta.legalMoves === 1 || meta.terminal === 'mate') continue;
+            lines[index] ??= await search(positionAt(index), Math.min(2, meta.legalMoves), budget.quickDepth, budget.quickTime);
+            emit(index, lines[index][0]);
+            report();
+          }
+          const outcome = handStatus(parent);
+          const lastMeta = metadata.at(-1);
+          const rootContinuation = !outcome.ended && (!lines[tiles.length - 1]?.some(line => line.pv[0] === moves.at(-1)) || lastMeta.legalMoves === 1)
+            ? (await search(positionAt(tiles.length), 1, budget.quickDepth, budget.quickTime))[0] : undefined;
+          emit(tiles.length, rootContinuation);
         }
-        const outcome = handStatus(parent);
-        const lastMeta = metadata.at(-1);
-        const rootContinuation = !outcome.ended && (!lines[tiles.length - 1]?.some(line => line.pv[0] === moves.at(-1)) || lastMeta.legalMoves === 1)
-          ? (await search(positionAt(tiles.length), 1, budget.quickDepth, budget.quickTime))[0] : undefined;
-        emit(tiles.length, rootContinuation);
-        const candidates = reviewed.map((entry, index) => ({ index, priority: ledgerPriority(entry) }))
+        const candidates = target ? [{ index: target - 1 }] : reviewed.map((entry, index) => ({ index, priority: ledgerPriority(entry) }))
           .filter(entry => entry.priority > 0)
           .sort((a, b) => b.priority - a.priority || a.index - b.index)
           .slice(0, Math.max(4, Math.ceil(tiles.length * budget.share)));
@@ -343,29 +355,40 @@ export class FourWinds {
           if (signal.aborted) return;
           const code = moves[index];
           const first = lines[index]?.[0];
-          const roots = first?.pv[0] && first.pv[0] !== code ? [first.pv[0], code] : undefined;
-          const options = await search(positionAt(index), 2, depth, budget.verifyTime, roots);
-          let refined = rateLedger(metadata[index], options, undefined, true, !roots);
-          if (refined.matched && ['Best', 'Great', 'Brilliant'].includes(refined.label) &&
-              refined.best?.depth >= 12 && fortuneValue(refined.played.score) >= -45) {
+          const meta = metadata[index];
+          if (!meta || meta.legalMoves === 1 || meta.terminal === 'mate') { verified++; report(); continue; }
+          let roots = !target && first?.pv[0] && first.pv[0] !== code ? [first.pv[0], code] : undefined;
+          const limit = target ? Math.min(27, depth + 4) : depth;
+          const time = target ? Math.max(1800, budget.verifyTime * 2) : budget.verifyTime;
+          const count = roots ? roots.length : Math.min(target ? 3 : 2, meta.legalMoves);
+          let options = await search(positionAt(index), count, limit, time, roots);
+          if (target && options.length && !options.some(line => line.pv[0] === code)) {
+            roots = [options[0].pv[0], code];
+            options = await search(positionAt(index), roots.length, limit, time, roots);
+          }
+          let refined = rateLedger(meta, options, undefined, true, !roots);
+          if (refined.matched && refined.loss <= 65 &&
+              refined.best?.depth >= 10 && fortuneValue(refined.played.score) >= -45) {
             const offer = offerRoots(metadata[index].move.before, options).find(idea => tileCode(idea.move) === code);
             if (offer) {
               const [response] = await search(positionAt(index + 1), 1, Math.min(depth, 15),
                 Math.min(430, budget.verifyTime), [tileCode(offer.capture)]);
               const line = judgeOffer(offer, response);
-              if (line?.kind === 'Sacrifice' && response.depth >= 10) {
-                refined = { ...refined, label: 'Brilliant', acceptance: line.pv };
+              if (line?.kind === 'Sacrifice' && response.depth >= 9) {
+                const brilliant = refined.loss <= 22 && refined.depth >= 13 && response.depth >= 10;
+                refined = { ...refined, ...(brilliant ? { label: 'Brilliant', pointLoss: 0 } : {}), acceptance: line.pv };
               }
             }
           }
-          if (options.length === 2 && refined.label !== 'Unrated' &&
+          if (options.length >= 2 && refined.label !== 'Unrated' &&
               (refined.depth >= (reviewed[index].depth ?? 0) || reviewed[index].label === 'Unrated')) {
             reviewed[index] = refined;
           }
           verified++;
           report();
         }
-        if (!full || engine.startsWith('Full Stockfish')) keep(this.reviewCache, key, { entries: [...reviewed], engine }, 12);
+        keep(this.reviewCache, key, { entries: [...reviewed], engine }, 12);
+        this.reviewDrafts.delete(key);
         report(true);
       } finally {
         signal.removeEventListener('abort', release);
@@ -373,7 +396,7 @@ export class FourWinds {
       }
     };
     this.queue = (this.queue ?? Promise.resolve()).then(job).catch(error => {
-      if (!signal.aborted) report(true, error.message);
+      if (!signal.aborted) report(true, full ? 'Full review stopped. ' + error.message + ' You can retry or choose Standard.' : error.message);
     });
   }
 

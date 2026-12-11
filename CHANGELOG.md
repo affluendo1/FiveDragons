@@ -1,5 +1,21 @@
 # Release notes
 
+## 1.5 · 1.5.0
+
+### Guided review
+
+- Start with key moments or inspect every move. Filter by player, phase or grade, jump from the graph and keep navigation within reach on phones.
+- Replay the preferred line, retry an error on a separate practice board and check a specific decision more deeply.
+- See a game summary, selectable turning points and a short practice queue at the end of review.
+
+### Analysis
+
+- Show provisional results earlier and spend refinement time on consequential decisions. Pause and resume without discarding completed scans.
+- Distinguish queen trades from genuine offers and recognise when a move exposes a different piece. Prioritise immediate legal tactics and explain their concrete consequences.
+- Weigh competitive decisions more heavily in accuracy. Played Elo is an experimental range where the game provides enough evidence.
+- Compare resulting scores, loss and played rank in Spectrum. A deeper scan is optional and can be cancelled.
+- Keep Standard and Full reviews separate and show an explicit choice if Full cannot continue.
+
 ## 1.4 · 1.4.0
 
 ### Game review

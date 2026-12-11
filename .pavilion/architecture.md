@@ -10,13 +10,25 @@
 
 `pavilion/four-winds.js` gives primary recommendations priority. Auto starts with a short primary search and a shallow all-move scan before deeper passes. The spectrum shows measured candidates as results arrive. A bounded shortlist of opposing responses validates early tactical findings. A generation-specific AbortSignal gates all results. Auto targets depth 11 for the first 250 ms primary pass, depth 5 for the 160 ms breadth pass and depth 20 for the longer primary refinement. Fast targets depth 15 and a 1.2-second primary search budget after startup, Balanced targets 19 and 3.6 seconds, and Deep targets 24 and 13 seconds. The first cold load includes the WASM transfer and startup.
 
-## Review presentation
+## Game Review pipeline · method 2.0
 
-The review screen progresses from analysis to a summary and then move inspection. The ledger calculates move grades, phase scores and plain-language explanations from engine principal variations, move effects and evaluation differences. The phase heuristic uses remaining non-pawn material and move number. BestMove Chess accuracy blends an ordinary average with a softened harmonic mean of expected-score accuracy per colour. Grade ceilings prevent decisive errors from contributing near-perfect scores. Forced positions are scored independently of engine depth and are excluded from accuracy. Player metadata comes from PGN headers, with optional public profile portraits from the documented Chess.com API. PGNs and position analysis stay local.
+`four-winds.js` schedules the search, `ledger-pass.js` matches parent and played lines, `fortune.js` scores them, and `ledger.js` aggregates grades and generates review comments. `tile-ledger.js`, `tile-offers.js` and `tile-ideas.js` derive evidence from legal continuations. `review-screen.js` renders the review. `review-trail.js` navigates a single original-game cursor and `review-practice.js` replays positions separately.
 
-The quick review pass searches each non-forced root once and reuses the next root's score when the played move was absent from the primary lines. Scoring reverses the mover perspective and adjusts mate distance. A capped second pass compares complex and critical moves in a single same-depth search using the previous best line and the played move. Forced moves skip their own search and inherit the next available evaluation. Actual mate and automatic draw outcomes use the board rules. A bounded in-memory cache holds complete game reviews keyed by moves and engine parameters. The played Elo estimate uses engine-measured decisions after the first four moves, excludes lopsided positions, and shrinks smaller samples toward the middle of the scale.
+Every quick-pass root with more than one legal move gets up to two variations. When the played move is outside those variations, the quick pass can reuse the next root's best reply. Lifting the child's result reverses its score and WDL and adjusts mate distance. The comparison requires a compatible depth and is marked as provisional. Targeted verification compares the played and preferred root moves at a shared depth. Plausible offers can get a separate search restricted to a legal natural capture. Forced moves skip the root search and rule-proven outcomes such as checkmate and automatic draws use chess.js.
 
-Full review can opt into the larger Stockfish 18 model and use two to four threads. On Pages, `jade-isolation.js` provides the cross-origin isolation headers for the opt-in page and engine requests. The current game and cursor survive the reload through a one-time session record. The full model downloads on demand. Smaller devices and failed full-engine searches use the standard worker.
+| Review setting | Quick budget per root | Verification budget per root | Targeted share upper bound |
+| --- | ---: | ---: | ---: |
+| Fast | 70 ms / d13 | 290 ms | 24% |
+| Auto | 90 ms / d15 | 490 ms | 30% |
+| Balanced | 150 ms / d16 | 850 ms | 36% |
+| Deep | 220 ms / d18 | 1,500 ms | 43% |
+| Custom | Based on the selected seconds and depth | Up to 1,800 ms | 40% |
+
+The scheduler can use fewer slots than the upper bound and can run separate acceptance searches in eligible positions. Time and depth are limits, with actual depth dependent on engine build, position and device. Check deeper revisits one comparison while retaining the completed game. The UCI adapter records the build name, WDL, nodes and latest complete exact-score group. Bound scores are ignored for review comparisons. Display divides UCI centipawns by 100 and keeps mate as a signed move count. Scores are relative to the root side to move. Review cards use the mover and the graph uses White.
+
+A bounded in-memory cache distinguishes the method version, rooted move history, build, threads, hash and budget. Completed games and quick scan checkpoints can be reused during the session. Navigating away or pausing aborts the active search and waits for its final UCI acknowledgement. Analysis is retained across supported view changes in the session. Reloading can require a fresh review.
+
+The default is Stockfish 18 Lite with one thread. Full is an explicit opt-in to the larger Stockfish 18 WASM model with two to four threads. Pages serves `jade-isolation.js` to enable cross-origin isolation on the opt-in page. The import and cursor survive the reload through a one-time session record. Full downloads on demand and uses the browser HTTP cache. Its failure stops the current review and allows a separate Standard review.
 
 ## Tactical plans and draw routes
 
@@ -30,19 +42,33 @@ Draw analysis replays from the game root to carry the repetition history into th
 
 To supply an opening dataset, add a JSON file under `pavilion/flowers/` containing an array of rows. Each row supplies `fen` before the move, a legal UCI `move`, `name`, and an `eco` code such as `B00`. Include the dataset’s source and licence when adding it. Version 1.2 ships the lookup and review integration with an empty index.
 
-## Classification
+## Interpretation and accuracy
 
-Move Spectrum compares exact scores from the same completed root search iteration. The best line is first. Strong alternatives lose up to 45 centipawns, Average up to 105, Bad up to 220 and Blunder beyond that. Within each absolute category the selected entry is closest to its representative loss target. Unfilled middle bands use distinct ranks from the observed move distribution and display relative labels. Mate scores rank ahead of normal scores and use a distance adjustment when both moves preserve the same mate outcome.
+| Grade | Evidence |
+| --- | --- |
+| Brilliant | Strongest line with sufficient depth, a consequential legal offer and sound compensation. |
+| Great | Strongest line with a significant expected-score and evaluation gap to a viable runner-up. |
+| Best | Preferred line or within the narrow score-equivalence tolerance. |
+| Excellent | Small expected-score loss below 3.4 percentage points. |
+| Good | Expected-score loss below 7.5 points. |
+| Forced | Exactly one legal move. |
+| Inaccuracy | Expected-score loss below 12 points by default. |
+| Mistake | Expected-score loss below 21.2 points by default. |
+| Miss | A missed short forced win, or a sufficiently important transition into a winning advantage supported by concrete material evidence. |
+| Blunder | A decisive expected-score loss or grave tactical outcome, including allowing a new short forced mate in a previously defensible position. |
+| Unrated | No sufficiently deep matched comparison or rule-proven grade. |
 
-Played-move review compares a candidate evaluated at nearly the parent search depth against the parent's strongest line. Brilliant requires the top move to pass the sacrifice screen with sufficient depth, an accepted sacrifice and a significant gap to the second line. Great also uses the parent search depth, gap and absolute evaluation. Other move labels use a bounded expected-score estimate derived from centipawn and mate evaluations. The UI keeps those move labels in Game review.
+Special outcomes and material evidence can change the default grade. Forced has precedence. The Brilliant detector follows legal captures and looks at the material actually offered and recovered. An immediate equal recapture cancels apparent material commitment. A moving piece can offer another piece by removing a defender. Draw-saving checks and recovery of part of the material can provide compensation. Comments use legal continuations and compare material on the same even-length horizon. With limited evidence they describe the observed evaluation or immediate board effect.
 
-The sacrifice screen looks for a heavy immediate capture by the opponent, material that stays conceded beyond the obvious reply and a viable engine score. Continued engine support and a wider runner-up gap distinguish confirmed candidates from provisional ones. The opponent check considers up to three moves drawn from clearly weaker alternatives and looks for sacrifices or winning mate scores after those specific moves.
+Expected score combines 55% of a smooth centipawn curve with 45% of the engine's WDL expected points when supplied. Mate maps to the appropriate endpoint. The per-move accuracy curve is exponential and caps serious grades. Overall accuracy combines a 70% weighted arithmetic mean with a 30% guarded harmonic mean. Most decisions weigh 1, stable decided positions weigh 0.17 and stable decided positions with a bare king weigh 0.04. Forced and unrated moves never enter this calculation. Competitive accuracy excludes the two decided bands entirely. The played Elo range uses average expected-score loss against an opponent-relative prior, requires at least eight scored competitive decisions after the first four full moves and expands when the sample is small. It is experimental and is not a statistically calibrated confidence interval. The player's actual PGN rating remains independent.
 
-## Alpha B priorities
+## Spectrum
 
-1. Create a labelled tactics corpus for true and false positives, plus regression examples for mating sacrifices, quiet tactical moves, forced recaptures and already-won positions.
-2. Improve reply coverage and adaptive search budgets. Benchmark opening, tactical and endgame positions on Safari and lower-end Android.
-3. Add a navigable tree for saved variations and annotated PGN, followed by whole-game analysis with reusable per-position results.
+Spectrum compares exact same-depth lines from a separate breadth search. It orders moves by current engine score, uses mate distance for mate positions and reports the evaluation loss separately. Absolute bands are at 45, 105 and 220 centipawns. A missing middle band can show an explicitly relative rank sample when one exists. A missing blunder stays empty. The complete observed ranked list is selectable and the recorded game move is marked when available. Tight score groups have an approximate rank. Optional deeper breadth uses its own time cap and cancels when the user leaves it. The distribution describes search alternatives and has no calibrated human difficulty score.
+
+## Benchmark and maintenance
+
+See the [1.5 audit](review-audit-1.5.md) for reproducible runs, per-position evidence, verification status and remaining calibration and device work. Increment `ledgerMethod` whenever review semantics change enough to invalidate cached entries.
 
 ## Reference
 

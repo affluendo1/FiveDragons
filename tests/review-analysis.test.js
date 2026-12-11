@@ -1,0 +1,112 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { River, tileCode, handStatus } from '../pavilion/hand.js';
+import { expectedScore, classifyTile, displayFortune, heavenlyHand } from '../pavilion/fortune.js';
+import { previousScore, rateLedger, ledgerPriority } from '../pavilion/ledger-pass.js';
+import { ledgerAccuracy, ledgerPerformance, gradeReason } from '../pavilion/ledger.js';
+import { materialWind } from '../pavilion/open-wall.js';
+import { tileIdea } from '../pavilion/tile-ideas.js';
+import { offeredTile, judgeOffer } from '../pavilion/tile-offers.js';
+import { sacrificeLedger } from '../pavilion/tile-ledger.js';
+import { readJade } from '../pavilion/jade.js';
+import { reviewTrail } from '../pavilion/review-trail.js';
+
+const game = River.fromPGN(readFileSync(new URL('fixtures/analysis-benchmark.pgn', import.meta.url), 'utf8'));
+const line = (pv, value, type = 'cp', depth = 18) => ({ pv: pv.split(' '), score: { type, value }, depth });
+
+test('benchmark reconstructs every exact position, promotion and terminal mate', () => {
+  assert.equal(game.tiles.length, 148);
+  const stroll = new River(game.root);
+  for (const move of game.tiles) {
+    assert.equal(move.before, stroll.hand.fen());
+    assert.equal(move.after, stroll.play(tileCode(move)).after);
+  }
+  assert.equal(game.tiles[107].promotion, 'q');
+  assert.equal(game.tiles[147].san, 'Qa8#');
+  assert.deepEqual(handStatus(stroll.hand), { title: 'Checkmate', note: 'Black wins', ended: true });
+  assert.equal(game.position(14).fen, game.tiles[13].after);
+});
+
+test('tempo and the available knight capture come from the actual board', () => {
+  assert.match(tileIdea(game.tiles[12]).detail, /pawn on e5 attacks the knight on f6/);
+  const attack = materialWind(game.tiles[13].after, line('e5f6 e7f6 d5d1', 400));
+  assert.equal(attack.material, 2);
+  assert.equal(attack.capture.san, 'exf6');
+});
+
+test('a bishop can be sacrificed by moving its queen defender', () => {
+  const position = game.tiles[42];
+  const response = line('h8h7 f6f7 h7h8 f7f6 h8g8', 0);
+  const offer = offeredTile(position.after, position, [response]);
+  assert.equal(offer.capture.san, 'Kxh7');
+  assert.equal(judgeOffer(offer, response).kind, 'Sacrifice');
+  const option = line('f5f6 ' + response.pv.join(' '), 0);
+  const facts = sacrificeLedger(position.before, option.pv);
+  assert.equal(facts.accepted.captured, 'b');
+  assert.ok(facts.checks.length >= 2);
+  assert.match(gradeReason({ label: 'Best', played: option, best: option }, position), /bishop on h7 exposed.*Qxf7\+/);
+});
+
+test('an equal queen trade followed by a second trade is no sacrifice', () => {
+  const move = game.tiles[48];
+  const option = line('g3e3 e8e3 a1e1 e3e1 f1e1 d8d5', 140);
+  assert.equal(sacrificeLedger(move.before, option.pv), null);
+  assert.equal(heavenlyHand(move.before, [option, line('g3f3', -120)]), null);
+  assert.match(gradeReason({ label: 'Great', best: option, played: option }, move), /exchange material evenly/);
+});
+
+test('a pawn fork names both targets directly', () => {
+  const fork = tileIdea(game.tiles[25]);
+  assert.equal(fork.kind, 'Fork');
+  assert.ok(fork.targets.includes('c3'));
+  assert.ok(fork.targets.includes('e3'));
+});
+
+test('equal queen trades do not absorb later material losses', () => {
+  const move = game.tiles[47];
+  const played = line('g8f8 g3e3 e8e3 a1e1 e3e8 e1e8', -143);
+  const best = line('e3g3 h2g3 d8d2 h1h4 d2c2 a1d1', 177);
+  const reason = gradeReason({ label: 'Blunder', pointLoss: .5, best, played }, move);
+  assert.match(reason, /exchange queens evenly.*later takes the rook on e8/);
+});
+
+test('equal outcomes with a long queen conversion do not bury important decisions', () => {
+  const scored = Array.from({ length: 12 }, (_, index) => ({ index: 9 + index, best: line('e2e4', 20),
+    pointLoss: .1, label: 'Inaccuracy', weight: 1 }));
+  const last = game.tiles[108];
+  const quiet = rateLedger({ move: last, legalMoves: 5, index: 109, sparse: true }, [
+    line('g3g4', -4, 'mate'), line('g3h4', -3, 'mate'),
+  ], undefined, true);
+  assert.equal(quiet.weight, .04);
+  assert.equal(ledgerPriority(quiet), 0);
+  const extended = [...scored, ...Array(40).fill({ ...quiet, pointLoss: 0 })];
+  assert.ok(Number(ledgerAccuracy(extended)) - Number(ledgerAccuracy(scored)) < 5);
+  assert.equal(ledgerAccuracy(extended, true), ledgerAccuracy(scored));
+  assert.deepEqual(ledgerPerformance(extended, 900), ledgerPerformance(scored, 900));
+});
+
+test('a missed win differs from a move that turns a draw into a loss', () => {
+  assert.equal(classifyTile(line('f7f8q', 4, 'mate'), line('g4f5', 12)).label, 'Miss');
+  assert.equal(classifyTile(line('f7f8q', 240), line('g4f5', 5), null, false, 18, { tacticalWin: true }).label, 'Miss');
+  assert.equal(classifyTile(line('f7f8q', 0), line('g4f5', -200)).label, 'Blunder');
+  assert.equal(classifyTile(line('f7f8q', 240), line('g4f5', 5), null, false, 1).label, 'Forced');
+});
+
+test('reversing perspective reverses win and loss without changing the display scale', () => {
+  const read = readJade('info depth 18 multipv 1 score cp 228 wdl 985 15 0 nodes 500 pv a7a8q');
+  const reversed = previousScore('b2b3', read);
+  assert.equal(reversed.score.value, -228);
+  assert.deepEqual(reversed.score.wdl, [0, 15, 985]);
+  assert.ok(Math.abs(expectedScore(read.score) + expectedScore(reversed.score) - 1) < 1e-10);
+  assert.equal(displayFortune(reversed.score, -1), '+2.28');
+  assert.equal(readJade('info depth 18 score cp 228 upperbound wdl 985 15 0 pv a7a8q'), null);
+});
+
+test('guided review skips routine moves and filters the selected player', () => {
+  const entries = [{ index: 1, color: 'w', label: 'Blunder' }, { index: 2, color: 'b', label: 'Great' },
+    { index: 3, color: 'w', label: 'Forced' }, { index: 4, color: 'b', label: 'Best' }];
+  assert.deepEqual(reviewTrail(entries, 'both', 'key', '').map(x => x.index), [1, 2]);
+  assert.deepEqual(reviewTrail(entries, 'b', 'all', '').map(x => x.index), [2, 4]);
+  assert.deepEqual(reviewTrail(entries, 'w', 'all', 'Forced').map(x => x.index), [3]);
+});

@@ -6,10 +6,13 @@ export function readJade(line) {
   const score = /\bscore (cp|mate) (-?\d+)/.exec(line);
   const pv = /\bpv ((?:[a-h][1-8][a-h][1-8][qrbn]?(?: |$))+)/.exec(line)?.[1];
   if (!depth || !score || !pv) return null;
+  const wdl = /\bwdl (\d+) (\d+) (\d+)/.exec(line)?.slice(1).map(Number);
+  const nodes = Number(/\bnodes (\d+)/.exec(line)?.[1]);
   return {
     depth: Number(depth),
     rank: Number(/\bmultipv (\d+)/.exec(line)?.[1] ?? 1),
-    score: { type: score[1], value: Number(score[2]) },
+    score: { type: score[1], value: Number(score[2]), ...(wdl?.reduce((a, b) => a + b, 0) === 1000 ? { wdl } : {}) },
+    ...(Number.isFinite(nodes) ? { nodes } : {}),
     pv: pv.trim().split(' '),
   };
 }
@@ -20,7 +23,9 @@ export class Jade {
     this.worker = createWorker(url);
     this.worker.addEventListener('message', event => this.read(event.data));
     this.worker.addEventListener('error', () => this.fail(new Error('The browser could not start Stockfish.')));
-    this.ready = this.handshake('uci', 'uciok', startupTime);
+    this.ready = this.handshake('uci', 'uciok', startupTime).then(() => {
+      this.worker.postMessage('setoption name UCI_ShowWDL value true');
+    });
     this.ready.catch(() => {});
     this.hash = 16;
     this.multi = 1;
@@ -41,6 +46,7 @@ export class Jade {
   read(payload) {
     if (typeof payload !== 'string') return;
     for (const line of payload.split(/\r?\n/)) {
+      if (line.startsWith('id name ')) this.engineName = line.slice(8).trim();
       const waiter = this.waiters.get(line);
       if (waiter) {
         this.waiters.delete(line);
@@ -122,8 +128,9 @@ export class Jade {
 
       signal.addEventListener('abort', stop, { once: true });
       this.worker.postMessage('position fen ' + position.root + (position.tiles.length ? ' moves ' + position.tiles.join(' ') : ''));
-      this.worker.postMessage('go depth ' + depth + (roots?.length ? ' searchmoves ' + roots.join(' ') : ''));
-      deadline = setTimeout(stop, time);
+      this.worker.postMessage('go depth ' + depth + ' movetime ' + Math.max(1, Math.round(time)) +
+        (roots?.length ? ' searchmoves ' + roots.join(' ') : ''));
+      deadline = setTimeout(stop, time + 200);
     });
   }
 }

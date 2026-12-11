@@ -3,12 +3,13 @@ import { fortuneLoss, fortuneValue } from './fortune.js';
 import { tileCode } from './hand.js';
 import { readWind } from './open-wall.js';
 import { tileWorth } from './seats-bar.js';
+import { exposedTile, sacrificeLedger } from './tile-ledger.js';
 import { tileNames } from './tile-table.js';
 
 function naturalCapture(hand, offer, lines = []) {
   const before = new Chess(offer.before);
   const captures = hand.moves({ verbose: true }).filter(move => (tileWorth[move.captured] ?? 0) >= 3 &&
-    (move.to === offer.to || !before.isAttacked(move.to, hand.turn())));
+    exposedTile(before, hand, offer, move.to));
   if (!captures.length) return null;
   const appeal = move => tileWorth[move.captured] * 2 - tileWorth[move.piece] +
     (lines[0]?.pv[0] === tileCode(move) ? .5 : 0);
@@ -44,11 +45,12 @@ export function judgeOffer(offer, response) {
   const immediate = answer?.captured && answer.to === taken.to ? gained - tileWorth[answer.captured] : gained;
   const accepting = fortuneValue(response.score);
   const piece = tileNames[taken.captured];
+  const proof = sacrificeLedger(move.before, [tileCode(move), ...response.pv]);
   let kind, text;
   if (answer?.captured && answer.to === taken.to && Math.abs(immediate) <= 1 && Math.abs(accepting) < 420) {
     kind = 'Trade';
     text = taken.san + ' and ' + answer.san + ' exchange roughly equal material.';
-  } else if (gained >= 2 && immediate >= 2 && accepting <= -130) {
+  } else if (proof && (accepting <= -115 || (Math.abs(accepting) <= 35 && proof.checks.length >= 2))) {
     kind = 'Sacrifice';
     text = 'If ' + taken.san + ' takes the ' + piece + ', ' + (answer ? answer.san + ' is the reply to look for.' : 'there is tactical compensation in this line.');
   } else if (gained >= 2 && accepting >= 110 && line.material - (tileWorth[move.captured] ?? 0) >= 2) {
@@ -58,5 +60,5 @@ export function judgeOffer(offer, response) {
     kind = 'Piece offer';
     text = taken.san + ' is legal. The checked line does not settle whether the offer is sound.';
   }
-  return { kind, text, piece, move, pv: response.pv, score: response.score };
+  return { kind, text, piece, move, pv: response.pv, score: response.score, evidence: proof };
 }

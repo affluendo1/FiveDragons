@@ -45,7 +45,9 @@ export function windPlans(hand) {
         text: 'The ' + describe(rook) + ' has a pawn-free file. Look for an entry on ' + entry + ' or double rooks if it is safe.',
         counter: 'Contest the file with a rook or cover the entry square ' + entry + '.' });
     }
-    const resting = own.filter(piece => 'nb'.includes(piece.type) && piece.square[1] === String(home));
+    const reachable = hand.turn() === color ? new Set(hand.moves({ verbose: true }).map(move => move.from)) : null;
+    const resting = own.filter(piece => 'nb'.includes(piece.type) && piece.square[1] === String(home) &&
+      (reachable ? reachable.has(piece.square) : piece.type === 'n'));
     if (resting.length && pawns.length >= 8) plans.push({ title: 'Develop the ' + describe(resting[0]),
       text: 'Bring it off the back rank to a square that helps control the centre, while checking for loose pawns and pieces.',
       counter: 'Contest its central destination and look for a tempo against it if it develops undefended.' });
@@ -196,9 +198,9 @@ export function drawWind(hand, lines) {
 
 export function materialWind(fen, line) {
   if (!line || line.depth < 8) return null;
-  const evidence = readWind(fen, line.pv);
+  const evidence = readWind(fen, line.pv, Math.min(6, line.pv.length - line.pv.length % 2 || 1));
   const color = evidence.moves[0]?.color;
   const capture = evidence.captures.find(move => move.color === color && worth[move.captured] >= 3);
-  if (!capture || evidence.material < 3 || evidence.moves.indexOf(capture) > 2) return null;
+  if (!capture || evidence.material < 2 || evidence.moves.indexOf(capture) > 2) return null;
   return { capture, material: evidence.material, pv: line.pv, purpose: tilePurpose(evidence.moves[0]) };
 }

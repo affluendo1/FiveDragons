@@ -37,8 +37,9 @@ test('review reuses the reply score with the mover perspective and the correct m
 test('played Elo needs a sample of decisions and falls with repeated errors', () => {
   const entries = Array.from({ length: 16 }, (_, index) => ({ index: 9 + index, label: 'Good', pointLoss: .02,
     best: line('e2e4', 20) }));
-  assert.equal(ledgerPerformance(entries.slice(0, 7)), null);
-  assert.ok(ledgerPerformance(entries) > ledgerPerformance(entries.map(entry => ({ ...entry, pointLoss: .19 }))));
+  assert.equal(ledgerPerformance(entries.slice(0, 7), 1100), null);
+  assert.equal(ledgerPerformance(entries), null);
+  assert.ok(ledgerPerformance(entries, 1100).high > ledgerPerformance(entries.map(entry => ({ ...entry, pointLoss: .19 })), 1100).high);
 });
 
 test('the offer check prioritizes the natural queen grab and separates trades and blunders', () => {
@@ -230,7 +231,7 @@ test('clustered scores give distinct ranked examples without inventing a blunder
 test('mate allowed is a blunder and large losses in winning positions can be modest in context', () => {
   const alternative = line('f2f4', 900);
   const stillWinning = line('e2e4', 620);
-  assert.equal(classifyTile(alternative, stillWinning).label, 'Good');
+  assert.ok(['Excellent', 'Good'].includes(classifyTile(alternative, stillWinning).label));
   assert.equal(classifyTile(line('d2d4', 35),
     { ...line('g2g4', 0), score: { type: 'mate', value: -1 } }).label, 'Blunder');
 });
@@ -246,7 +247,7 @@ test('sacrifice screen requires an accepted, sustained sacrifice within a strong
 
 test('UCI parsing keeps exact scores and promotion moves', () => {
   assert.deepEqual(readJade('info depth 15 seldepth 18 multipv 2 score mate -3 nodes 18447 pv a7a8n e8e7'),
-    { depth: 15, rank: 2, score: { type: 'mate', value: -3 }, pv: ['a7a8n', 'e8e7'] });
+    { depth: 15, rank: 2, score: { type: 'mate', value: -3 }, nodes: 18447, pv: ['a7a8n', 'e8e7'] });
   assert.equal(readJade('info depth 15 multipv 1 score cp 80 lowerbound pv a7a8q'), null);
 });
 

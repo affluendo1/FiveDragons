@@ -1,6 +1,7 @@
 import { displayFortune, fortuneValue } from './fortune.js';
 import { ledgerAccuracy, ledgerPerformance, gradeReason, ledgerLabels, phaseNames } from './ledger.js';
 import { seatsFor, seatPortrait } from './seats.js';
+import { decisionSwing, momentName, reviewError } from './review-trail.js';
 import { pearlLine } from './hand.js';
 
 const node = (tag, className, text) => {
@@ -36,11 +37,11 @@ function playerCard(seat, accuracy, performance) {
   const details = node('div', 'seat-details');
   details.append(node('strong', 'seat-name', seat.name), node('span', 'seat-side', seat.color + (seat.rating ? ' · ' + seat.rating + ' PGN Elo' : '')));
   const score = node('div', 'seat-accuracy');
-  score.append(node('strong', 'mono', accuracy ?? '—'), node('span', 'section-note', 'BestMove Chess accuracy'));
+  score.append(node('strong', 'mono', accuracy === null ? '—' : accuracy + '%'), node('span', 'section-note', 'BestMove Chess accuracy'));
   card.append(avatar, details, score);
   const played = node('div', 'seat-accuracy');
-  played.append(node('strong', 'mono', performance ? '≈' + performance : '—'), node('span', 'section-note', 'Played Elo estimate'));
-  played.title = performance ? 'A rough estimate from this game’s engine-scored decisions' : 'Requires at least eight scored decisions per side after the first four moves';
+  played.append(node('strong', 'mono', performance ? performance.low + '–' + performance.high : '—'), node('span', 'section-note', 'Experimental performance Elo'));
+  played.title = performance ? 'Opponent-relative estimate from ' + performance.decisions + ' scored decisions' : 'Requires the opponent’s recorded rating and at least eight competitive decisions';
   card.append(played);
   seatPortrait(seat).then(source => {
     if (!source || !avatar.isConnected) return;
@@ -53,7 +54,7 @@ function playerCard(seat, accuracy, performance) {
   return card;
 }
 
-export function drawReviewOverview(report, headers) {
+export function drawReviewOverview(report, headers, tiles) {
   const players = id('review-players');
   const summary = id('review-summary');
   const key = JSON.stringify([headers, report.entries.map(entry => [entry.label, entry.pointLoss, entry.phase, entry.best?.score])]);
@@ -61,7 +62,7 @@ export function drawReviewOverview(report, headers) {
   players.dataset.key = key;
   const seats = seatsFor(headers);
   const sides = ['w', 'b'].map(color => report.entries.filter(entry => entry.color === color));
-  players.replaceChildren(...seats.map((seat, index) => playerCard(seat, ledgerAccuracy(sides[index]), ledgerPerformance(sides[index]))));
+  players.replaceChildren(...seats.map((seat, index) => playerCard(seat, ledgerAccuracy(sides[index]), ledgerPerformance(sides[index], Number(seats[1 - index].rating)))));
   const table = node('table', 'grade-table');
   const head = node('thead');
   const row = node('tr');
@@ -75,7 +76,19 @@ export function drawReviewOverview(report, headers) {
     const header = node('th');
     header.scope = 'row';
     header.append(badge(label), node('span', '', label));
-    line.append(header, ...sides.map(entries => node('td', 'mono', String(entries.filter(entry => entry.label === label).length))));
+    line.append(header, ...sides.map((entries, index) => {
+      const cell = node('td', 'mono');
+      const total = entries.filter(entry => entry.label === label).length;
+      if (!total) cell.textContent = '0';
+      else {
+        const jump = button(String(total), 'review-grade-filter');
+        jump.dataset.grade = label;
+        jump.dataset.side = ['w', 'b'][index];
+        jump.setAttribute('aria-label', total + ' ' + label + ' moves for ' + seats[index].color);
+        cell.append(jump);
+      }
+      return cell;
+    }));
     body.append(line);
   }
   table.append(head, body);
@@ -88,12 +101,35 @@ export function drawReviewOverview(report, headers) {
       ledgerAccuracy(entries.filter(entry => entry.phase === phase)) ?? '—')));
     phases.append(row);
   }
-  summary.replaceChildren(table, phases);
+  const result = ({ '1-0': seats[0].name + ' won · 1–0', '0-1': seats[1].name + ' won · 0–1',
+    '1/2-1/2': 'Draw · ½–½' })[headers.Result] ?? 'Game in progress';
+  const overview = node('p', 'review-result', result);
+  const pivotal = report.entries.filter(entry => !entry.decided && reviewError.has(entry.label))
+    .sort((a, b) => decisionSwing(b) - decisionSwing(a));
+  const strong = report.entries.find(entry => entry.label === 'Brilliant') ??
+    report.entries.find(entry => entry.label === 'Great');
+  const turning = pivotal.find(entry => entry.best && entry.played && fortuneValue(entry.best.score) > 70 &&
+    fortuneValue(entry.played.score) < -70);
+  const lessons = node('section', 'review-moments');
+  const picks = [['Strong decision', strong], ['Costly error', pivotal[0]], ['Advantage reversed', turning]];
+  for (const [label, entry] of picks) {
+    if (!entry || lessons.querySelector('[data-review-index="' + entry.index + '"]')) continue;
+    const choice = button(label + ' · ' + momentName(entry, tiles[entry.index - 1]), 'review-jump');
+    choice.dataset.reviewIndex = entry.index;
+    lessons.append(choice);
+  }
+  if (pivotal[0]) overview.append(node('small', '', 'Largest measured mistake: ' + momentName(pivotal[0], tiles[pivotal[0].index - 1]) +
+    ' (' + pivotal[0].phase.toLowerCase() + ').'));
+  const counts = node('details', 'review-phases');
+  counts.append(node('summary', '', 'Move grades'), table);
+  phases.append(node('p', 'section-note', 'Competitive positions · White ' + (ledgerAccuracy(sides[0], true) ?? '—') +
+    '% · Black ' + (ledgerAccuracy(sides[1], true) ?? '—') + '%'));
+  summary.replaceChildren(overview, lessons, counts, phases);
 }
 
-export function drawMoveGrade(entry, move, pinned, pending) {
+export function drawMoveGrade(entry, move, pinned, pending, complete) {
   const panel = id('review-selection');
-  const key = JSON.stringify([entry, move?.before, move?.lan, pinned, pending]);
+  const key = JSON.stringify([entry, move?.before, move?.lan, pinned, pending, complete]);
   if (panel.dataset.key === key) return;
   panel.dataset.key = key;
   panel.replaceChildren();
@@ -115,14 +151,21 @@ export function drawMoveGrade(entry, move, pinned, pending) {
   panel.append(title, node('p', 'grade-reason', pending ? 'The review will score this move when it reaches this position.' : gradeReason(entry, move, pinned)));
   if (entry?.book && !pinned) panel.append(node('p', 'review-book', 'Book move · ' + entry.book.eco + ' ' + entry.book.name));
   if (entry?.provisional) panel.append(node('small', 'section-note', 'Quick-pass estimate'));
+  if (entry && complete && !pinned) {
+    const actions = node('div', 'review-links');
+    if (entry.best && reviewError.has(entry.label)) actions.append(button('Try again', 'review-try'));
+    if (!entry.exact) actions.append(button('Check deeper', 'review-deeper'));
+    if (actions.children.length) panel.append(actions);
+  }
 
   if (entry?.best && entry.played) {
     const playedLabel = displayFortune(entry.played.score);
     const bestLabel = displayFortune(entry.best.score);
     const scores = node('div', 'grade-scores');
-    scores.append(node('span', '', 'Played ' + move.san + ' ' + playedLabel));
+    const color = move.color === 'w' ? 'White' : 'Black';
+    scores.append(node('span', '', color + ' perspective · Best available ' + bestLabel + ' → played ' + playedLabel));
     if (alternative && entry.label !== 'Best' && entry.best.pv[0] !== entry.played.pv[0]) {
-      scores.append(node('span', '', 'Best ' + alternative + ' ' + bestLabel));
+      scores.append(node('span', '', 'Alternative ' + alternative));
       const toggle = pinned ? button('Return to played move', 'review-return') : button('Show best move', 'review-best');
       if (!pinned) toggle.dataset.reviewIndex = String(entry.index);
       panel.append(scores, toggle);
@@ -131,9 +174,14 @@ export function drawMoveGrade(entry, move, pinned, pending) {
     const entryLine = pinned ? entry.best : entry.played;
     const continuation = pearlLine(move.before, entryLine.pv.slice(0, 6));
     if (continuation.length > 1) {
+      const detail = node('details', 'review-depth');
+      detail.append(node('summary', '', 'Engine details'));
       const line = node('p', 'review-continuation');
       line.append(node('strong', '', 'Engine line'), node('span', 'mono', continuation.map(tile => tile.san).join(' ')));
-      panel.append(line);
+      detail.append(line, node('p', 'section-note', 'Depth ' + (entry.depth ?? '—') +
+        (entry.constrained ? ' · Matched comparison of selected moves' : ' · ' + (entry.alternativeCount ?? 1) + ' candidate lines') +
+        (entryLine.nodes ? ' · ' + entryLine.nodes.toLocaleString() + ' nodes' : '')));
+      panel.append(detail);
     }
   }
 }
@@ -158,6 +206,13 @@ export function drawReviewChart(report, index, seek) {
     return shape;
   };
   svg.append(mark('line', { x1: 11, x2: 589, y1: 57, y2: 57, class: 'graph-mid' }));
+  for (const fraction of [0, .25, .5, .75, 1]) {
+    const ply = Math.round(fraction * Math.max(1, report.total - 1)) + 1;
+    const anchor = fraction === 0 ? 'start' : fraction === 1 ? 'end' : 'middle';
+    const label = mark('text', { x: part(ply), y: 112, class: 'graph-axis', 'text-anchor': anchor });
+    label.textContent = Math.ceil(ply / 2);
+    svg.append(label);
+  }
   const paths = report.entries.filter(entry => entry.played);
   if (paths.length) {
     const points = paths.map(entry => part(entry.index) + ',' + height(entry)).join(' ');
@@ -166,8 +221,13 @@ export function drawReviewChart(report, index, seek) {
     for (const entry of paths) {
       const selected = entry.index === index;
       if (!selected && !['Blunder', 'Mistake', 'Miss', 'Brilliant', 'Great'].includes(entry.label)) continue;
-      svg.append(mark('circle', { cx: part(entry.index), cy: height(entry), r: selected ? 7 : 4,
-        'data-quality': entry.label.toLowerCase(), class: 'graph-point' }));
+      const point = mark('circle', { cx: part(entry.index), cy: height(entry), r: selected ? 6 : 3,
+        'data-quality': entry.label.toLowerCase(), class: 'graph-point' });
+      const tip = mark('title', {});
+      tip.textContent = momentName(entry) + ' · ' + entry.label + ' · ' +
+        displayFortune(entry.played.score, entry.color === 'w' ? 1 : -1) + ' for White';
+      point.append(tip);
+      svg.append(point);
     }
   }
   svg.addEventListener('click', event => {
@@ -176,5 +236,6 @@ export function drawReviewChart(report, index, seek) {
     const ratio = ((event.clientX - box.left) * 600 / box.width - 16) / 568;
     seek(Math.max(1, Math.min(report.entries.length, 1 + Math.round(ratio * (report.total - 1)))));
   });
-  chart.append(node('p', 'section-note', 'White evaluation by move'), svg);
+  chart.append(node('p', 'section-note', 'White advantage above the dashed line · Black advantage below'), svg,
+    node('p', 'section-note', 'Move numbers along the bottom. The scale compresses large leads. Mate reaches the edge.'));
 }

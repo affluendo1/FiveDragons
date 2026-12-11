@@ -55,6 +55,7 @@ export class Fan {
 
   activate(index) {
     const focusLeft = this.slides[this.index]?.contains(document.activeElement) && index !== this.index;
+    const changed = this.index !== index;
     this.index = index;
     this.root.style.setProperty('--active-slide', String(index));
     this.tabs.forEach((tab, position) => {
@@ -66,6 +67,7 @@ export class Fan {
     });
     if (focusLeft) this.tabs[index].focus({ preventScroll: true });
     this.size();
+    if (changed) this.root.dispatchEvent(new CustomEvent('fan-change', { detail: index }));
   }
 
   select(index, animate = true) {

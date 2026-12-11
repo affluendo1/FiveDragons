@@ -2,6 +2,7 @@ import { displayFortune, fortuneValue } from './fortune.js';
 import { pearlLine, tileCode } from './hand.js';
 import { readWind, tilePurpose } from './open-wall.js';
 import { tileIdea } from './tile-ideas.js';
+import { sacrificeLedger } from './tile-ledger.js';
 import { tileNames } from './tile-table.js';
 
 export const ledgerLabels = ['Brilliant', 'Great', 'Best', 'Excellent', 'Good', 'Forced', 'Inaccuracy', 'Mistake', 'Miss', 'Blunder'];
@@ -16,29 +17,36 @@ export function handPhase(hand) {
 
 const gradeCeilings = { Inaccuracy: 82, Mistake: 58, Miss: 64, Blunder: 30 };
 
-export function ledgerAccuracy(entries) {
-  const scores = entries
-    .filter(entry => entry.label !== 'Forced' && Number.isFinite(entry.pointLoss))
-    .map(entry => {
-      const score = Math.max(0, 104 * Math.exp(-Math.max(0, entry.pointLoss) * 4.05) - 4);
-      return Math.min(score, gradeCeilings[entry.label] ?? 100);
-    });
-  if (!scores.length) return null;
-  const mean = scores.reduce((sum, score) => sum + score, 0) / scores.length;
-  const guardedMean = scores.length / scores.reduce((sum, score) => sum + 1 / (score + 18), 0) - 18;
-  return Math.max(0, .7 * mean + .3 * guardedMean).toFixed(1);
+function scoredEntries(entries) {
+  return entries.filter(entry => entry.label !== 'Forced' && Number.isFinite(entry.pointLoss));
 }
 
-export function ledgerPerformance(entries) {
-  const measured = entries.filter(entry => entry.index >= 9 && entry.label !== 'Forced' &&
-    Number.isFinite(entry.pointLoss) && entry.best && Math.abs(fortuneValue(entry.best.score)) < 750);
-  if (measured.length < 8) return null;
-  const losses = measured.map(entry => entry.pointLoss);
-  const mean = losses.reduce((total, loss) => total + loss, 0) / losses.length;
-  const serious = losses.filter(loss => loss >= .12).length / losses.length;
-  const sampleWeight = measured.length / (measured.length + 10);
-  const estimate = 2400 - 8700 * mean - 800 * serious;
-  return Math.round(Math.max(200, Math.min(2800, 1450 + (estimate - 1450) * sampleWeight)) / 50) * 50;
+export function ledgerAccuracy(entries, competitive = false) {
+  const scores = scoredEntries(entries).filter(entry => !competitive || !entry.decided);
+  if (!scores.length) return null;
+  let sum = 0, mean = 0, harmonic = 0;
+  for (const entry of scores) {
+    const weight = entry.weight ?? 1;
+    const score = Math.min(Math.max(0, 104 * Math.exp(-Math.max(0, entry.pointLoss) * 4.05) - 4),
+      gradeCeilings[entry.label] ?? 100);
+    sum += weight;
+    mean += weight * score;
+    harmonic += weight / (score + 18);
+  }
+  return Math.max(0, .7 * mean / sum + .3 * (sum / harmonic - 18)).toFixed(1);
+}
+
+export function ledgerPerformance(entries, opponentRating) {
+  if (!(opponentRating >= 100 && opponentRating <= 3500)) return null;
+  const decisions = scoredEntries(entries).filter(entry => entry.index >= 9 && !entry.decided && entry.best);
+  if (decisions.length < 8) return null;
+  const average = decisions.reduce((total, entry) => total + entry.pointLoss, 0) / decisions.length;
+  // An experimental performance band against the recorded opponent. This is a broad comparison,
+  // since a game's quality scores are not a calibrated win probability against people.
+  const center = opponentRating + 260 * Math.tanh((.075 - average) / .075);
+  const uncertainty = 300 + 180 * Math.sqrt(8 / decisions.length);
+  const round = value => Math.max(100, Math.min(3500, Math.round(value / 50) * 50));
+  return { low: round(center - uncertainty), high: round(center + uncertainty), decisions: decisions.length };
 }
 
 export function gradeReason(entry, move, pinned = false) {
@@ -48,11 +56,12 @@ export function gradeReason(entry, move, pinned = false) {
     return 'This position is drawn by ' + entry.terminal + '.';
   }
   if (entry?.label === 'Forced') return 'This was the only legal move. Forced moves are excluded from accuracy.';
-  if (!entry?.best || !entry.played) return 'Stockfish didn’t reach sufficient depth for a reliable comparison. ' + tilePurpose(move);
+  if (!entry?.best || !entry.played || entry.label === 'Unrated') return 'Stockfish didn’t reach sufficient depth for a reliable comparison. ' + (tileIdea(move)?.detail ?? tilePurpose(move));
   const best = readWind(move.before, entry.best.pv, 6);
   const played = pinned ? best : readWind(move.before, entry.played.pv, 6);
   const first = played.moves[0] ?? move;
   const alternative = best.moves[0];
+  const evaluation = displayFortune((pinned ? entry.best : entry.played).score);
   const reply = played.moves[1];
   const score = (pinned ? entry.best : entry.played).score;
   const idea = tileIdea(first);
@@ -65,40 +74,64 @@ export function gradeReason(entry, move, pinned = false) {
     return consequence + (sequence ? ' with the checks ' + sequence : reply ? ' after ' + reply.san : '') + '.';
   }
   if (!pinned && entry.label === 'Miss' && alternative) {
-    return alternative.san + ' forces mate in ' + entry.best.score.value + '. ' + first.san + ' gives the king a way out of that mating line.';
+    if (entry.best.score.type === 'mate') return alternative.san + ' forces mate in ' + entry.best.score.value +
+      '. ' + first.san + ' lets that chance slip.';
+    const gain = best.captures.find(tile => tile.color === move.color);
+    return alternative.san + ' could turn the position into a winning advantage' +
+      (gain ? ' by taking the ' + tileNames[gain.captured] + ' on ' + gain.to + ' in the main line.' : '.') +
+      ' After ' + first.san + ' the engine evaluates the position at ' + evaluation + '.';
   }
-  if (!pinned && entry.label === 'Brilliant') {
-    if (entry.acceptance) {
-      const [capture, answer, defence, followup] = readWind(move.after, entry.acceptance, 4).moves;
-      if (capture && answer) return 'If ' + capture.san + ' accepts the ' + tileNames[capture.captured] + ', ' +
-        answer.san + ' is the key reply.' + (defence && followup ? ' The continuation is ' + defence.san + ' ' + followup.san + '.' : '');
-    }
-    return 'The sacrifice draws the opponent into ' + (reply?.san ?? 'the shown reply') +
-      '. The continuation ' + played.moves.slice(2, 5).map(tile => tile.san).join(' ') + ' keeps the sacrifice viable.';
+  const offer = sacrificeLedger(move.before, entry.acceptance && !pinned
+    ? [tileCode(first), ...entry.acceptance] : (pinned ? entry.best : entry.played).pv);
+  if (offer && (entry.label === 'Brilliant' || (fortuneValue(score) >= -45 && offer.checks.length >= 2))) {
+    const target = tileNames[offer.accepted.captured];
+    const exposed = offer.accepted.to !== first.to ? ' leaves the ' + target + ' on ' + offer.accepted.to + ' exposed' :
+      ' offers the ' + target + ' on ' + offer.accepted.to;
+    const reply = offer.replies[0];
+    return first.san + exposed + '. After ' + offer.accepted.san + ', ' +
+      (offer.checks.length >= 2 ? offer.checks.slice(0, 3).map(check => check.san).join(', ') +
+        ' keep the checks going and the engine evaluates the line at ' + evaluation + '.'
+        : (reply ? reply.san + ' is the follow-up in the engine line.' : 'the engine finds compensation.'));
   }
   const materialLoss = played.captures.find(tile => tile.color !== move.color);
   const materialGain = played.captures.find(tile => tile.color === move.color);
-  const difference = best.material - played.material;
-  if (!pinned && difference >= 2 && played.material <= -2 && materialLoss && (entry.pointLoss ?? 0) >= .05) {
+  const length = Math.min(best.moves.length, played.moves.length, 6);
+  const horizon = length - length % 2;
+  const bestBalance = horizon ? readWind(move.before, entry.best.pv, horizon).material : 0;
+  const playedBalance = horizon ? readWind(move.before, (pinned ? entry.best : entry.played).pv, horizon).material : 0;
+  const difference = bestBalance - playedBalance;
+  if (!pinned && difference >= 2 && playedBalance <= -2 && materialLoss && played.moves.indexOf(materialLoss) < horizon && (entry.pointLoss ?? 0) >= .05) {
     const followup = played.moves[played.moves.indexOf(materialLoss) + 1];
+    const exchangedQueens = materialLoss.captured === 'q' && followup?.captured === 'q' && materialLoss.to === followup.to;
+    const later = exchangedQueens && played.moves.slice(played.moves.indexOf(followup) + 1, horizon)
+      .find(tile => tile.captured && tile.color !== move.color);
+    if (exchangedQueens && later) return materialLoss.san + ' and ' + followup.san + ' exchange queens evenly. ' +
+      later.san + ' later takes the ' + tileNames[later.captured] + ' on ' + later.to + '. Over ' + horizon +
+      ' plies that line loses ' + Math.abs(playedBalance) + ' material points.' +
+      (alternative && alternative.san !== first.san ? ' ' + alternative.san + ' avoids that sequence.' : '');
     const response = followup?.captured && followup.to === materialLoss.to ? ' Even after ' + followup.san + ', the' : ' The';
     return materialLoss.san + ' takes the ' + tileNames[materialLoss.captured] + ' on ' + materialLoss.to + '.' + response +
-      ' shown exchanges lose ' + Math.abs(played.material) + ' material points.' +
+      ' first ' + horizon + ' plies of this line lose ' + Math.abs(playedBalance) + ' material points.' +
       (alternative && alternative.san !== first.san ? ' ' + alternative.san + ' keeps more material in its main line.' : '');
   }
   if (!pinned && replyIdea && (entry.pointLoss ?? 0) >= .05) return reply.san + ' is the critical reply. ' + replyIdea.detail;
-  if (played.material >= 2 && materialGain) {
-    return materialGain.san + ' starts a material gain. The shown line leaves you up ' + played.material + ' points from the exchanges.';
+  if (playedBalance >= 2 && materialGain && played.moves.indexOf(materialGain) < horizon) {
+    return materialGain.san + ' starts a material gain. The first ' + horizon + ' plies gain ' + playedBalance + ' material points.';
   }
   if (alternative && alternative.san !== first.san && !pinned) {
     const bestIdea = tilePurpose(alternative);
     if (entry.label === 'Best') return [purpose, first.san + ' and ' + alternative.san + ' evaluate nearly the same.'].filter(Boolean).join(' ');
     if (bestIdea) return [purpose, alternative.san + ' is the stronger line. ' + bestIdea].filter(Boolean).join(' ');
   }
+  if (first.captured && reply?.captured && reply.to === first.to && Math.abs(playedBalance) < 1 &&
+      ['Best', 'Great', 'Excellent', 'Good'].includes(entry.label)) {
+    return first.san + ' and ' + reply.san + ' exchange material evenly in the shown line. The position evaluates at ' + evaluation + '.';
+  }
   if (purpose) return purpose;
-  if (reply) return 'After ' + first.san + ', ' + reply.san + ' is the strongest reply found. The evaluated line is ' +
-    displayFortune(score) + ' for the mover. A specific tactical cause was not identified.';
-  return 'The evaluated line is ' + displayFortune(score) + ' for the mover.';
+  if (alternative && alternative.san !== first.san && !pinned) return alternative.san + ' evaluates at ' +
+    displayFortune(entry.best.score) + ' for the mover. ' + first.san + (reply ? ' allows ' + reply.san + ' and' : '') +
+    ' evaluates at ' + evaluation + '.';
+  return (reply ? reply.san + ' is the strongest reply found. ' : '') + 'The position evaluates at ' + evaluation + ' for the mover.';
 }
 
 export function reviewArrows(entry, move, pinned = false) {
