@@ -3,6 +3,7 @@ import { ledgerAccuracy, ledgerPerformance, gradeReason, ledgerLabels, phaseName
 import { seatsFor, seatPortrait } from './seats.js';
 import { decisionSwing, momentName, reviewError } from './review-trail.js';
 import { pearlLine } from './hand.js';
+import { seal } from './icons.js';
 
 const node = (tag, className, text) => {
   const element = document.createElement(tag);
@@ -11,13 +12,9 @@ const node = (tag, className, text) => {
   return element;
 };
 const id = name => document.getElementById(name);
-const gradeMarks = {
-  Brilliant: '✦', Great: '↑', Best: '◆', Excellent: '+', Good: '✓',
-  Forced: '→', Inaccuracy: '~', Mistake: '!', Miss: '↶', Blunder: '×', Unrated: '–',
-};
-
-function badge(label) {
-  const mark = node('span', 'grade-mark', gradeMarks[label] ?? '◆');
+export function gradeBadge(label) {
+  const mark = node('span', 'grade-mark');
+  mark.innerHTML = seal('grade' + (label === 'Pending' ? 'Unrated' : label));
   mark.dataset.quality = label.toLowerCase();
   mark.setAttribute('aria-hidden', 'true');
   return mark;
@@ -35,9 +32,9 @@ function playerCard(seat, accuracy, performance) {
   card.dataset.color = seat.color.toLowerCase();
   const avatar = node('span', 'seat-avatar', Array.from(seat.name).slice(0, 2).join('').toUpperCase());
   const details = node('div', 'seat-details');
-  details.append(node('strong', 'seat-name', seat.name), node('span', 'seat-side', seat.color + (seat.rating ? ' · ' + seat.rating + ' PGN Elo' : '')));
+  details.append(node('strong', 'seat-name', seat.name), node('span', 'seat-side', seat.color + (seat.rating ? ' · ' + seat.rating + ' Elo' : '')));
   const score = node('div', 'seat-accuracy');
-  score.append(node('strong', 'mono', accuracy === null ? '—' : accuracy + '%'), node('span', 'section-note', 'BestMove Chess accuracy'));
+  score.append(node('strong', 'mono', accuracy === null ? '—' : accuracy + '%'), node('span', 'section-note', 'Accuracy'));
   card.append(avatar, details, score);
   const played = node('div', 'seat-accuracy');
   played.append(node('strong', 'mono', performance ? performance.low + '–' + performance.high : '—'), node('span', 'section-note', 'Experimental performance Elo'));
@@ -75,7 +72,7 @@ export function drawReviewOverview(report, headers, tiles) {
     line.dataset.quality = label.toLowerCase();
     const header = node('th');
     header.scope = 'row';
-    header.append(badge(label), node('span', '', label));
+    header.append(gradeBadge(label), node('span', '', label));
     line.append(header, ...sides.map((entries, index) => {
       const cell = node('td', 'mono');
       const total = entries.filter(entry => entry.label === label).length;
@@ -103,7 +100,7 @@ export function drawReviewOverview(report, headers, tiles) {
   }
   const result = ({ '1-0': seats[0].name + ' won · 1–0', '0-1': seats[1].name + ' won · 0–1',
     '1/2-1/2': 'Draw · ½–½' })[headers.Result] ?? 'Game in progress';
-  const overview = node('p', 'review-result', result);
+  const overview = node('h2', 'review-result', result);
   const pivotal = report.entries.filter(entry => !entry.decided && reviewError.has(entry.label))
     .sort((a, b) => decisionSwing(b) - decisionSwing(a));
   const strong = report.entries.find(entry => entry.label === 'Brilliant') ??
@@ -114,17 +111,23 @@ export function drawReviewOverview(report, headers, tiles) {
   const picks = [['Strong decision', strong], ['Costly error', pivotal[0]], ['Advantage reversed', turning]];
   for (const [label, entry] of picks) {
     if (!entry || lessons.querySelector('[data-review-index="' + entry.index + '"]')) continue;
-    const choice = button(label + ' · ' + momentName(entry, tiles[entry.index - 1]), 'review-jump');
+    const choice = button('', 'review-jump');
+    const caption = node('span', 'review-moment-caption');
+    caption.append(node('strong', '', momentName(entry, tiles[entry.index - 1])), node('small', '', label));
+    const arrow = node('span', 'review-moment-arrow');
+    arrow.innerHTML = seal('right');
+    choice.append(gradeBadge(entry.label), caption, arrow);
     choice.dataset.reviewIndex = entry.index;
     lessons.append(choice);
   }
-  if (pivotal[0]) overview.append(node('small', '', 'Largest measured mistake: ' + momentName(pivotal[0], tiles[pivotal[0].index - 1]) +
-    ' (' + pivotal[0].phase.toLowerCase() + ').'));
-  const counts = node('details', 'review-phases');
-  counts.append(node('summary', '', 'Move grades'), table);
+  id('review-result').replaceChildren(overview);
+  const breakdown = node('section', 'review-breakdown');
+  breakdown.append(node('h2', '', 'Move breakdown'), table);
   phases.append(node('p', 'section-note', 'Competitive positions · White ' + (ledgerAccuracy(sides[0], true) ?? '—') +
     '% · Black ' + (ledgerAccuracy(sides[1], true) ?? '—') + '%'));
-  summary.replaceChildren(overview, lessons, counts, phases);
+  const highlights = node('section', 'review-highlights');
+  if (lessons.children.length) highlights.append(node('h2', '', 'Highlights'), lessons);
+  summary.replaceChildren(highlights, breakdown, phases);
 }
 
 export function drawMoveGrade(entry, move, pinned, pending, complete) {
@@ -147,42 +150,45 @@ export function drawMoveGrade(entry, move, pinned, pending, complete) {
   const san = node('span', 'grade-san mono', shown);
   const fullMove = move.before.split(' ')[5];
   san.textContent = fullMove + (move.color === 'w' ? '. ' : '… ') + shown;
-  title.append(badge(pinned ? 'Best' : label), heading, san);
+  const verdict = node('div', 'grade-verdict');
+  verdict.append(san, heading);
+  title.append(gradeBadge(pinned ? 'Best' : label), verdict);
   panel.append(title, node('p', 'grade-reason', pending ? 'The review will score this move when it reaches this position.' : gradeReason(entry, move, pinned)));
   if (entry?.book && !pinned) panel.append(node('p', 'review-book', 'Book move · ' + entry.book.eco + ' ' + entry.book.name));
-  if (entry?.provisional) panel.append(node('small', 'section-note', 'Quick-pass estimate'));
-  if (entry && complete && !pinned) {
-    const actions = node('div', 'review-links');
-    if (entry.best && reviewError.has(entry.label)) actions.append(button('Try again', 'review-try'));
-    if (!entry.exact) actions.append(button('Check deeper', 'review-deeper'));
-    if (actions.children.length) panel.append(actions);
+  const actions = node('div', 'review-links');
+  if (entry?.best && complete && !pinned && reviewError.has(entry.label)) {
+    actions.append(button('Try again', 'review-try'));
   }
-
   if (entry?.best && entry.played) {
     const playedLabel = displayFortune(entry.played.score);
     const bestLabel = displayFortune(entry.best.score);
     const scores = node('div', 'grade-scores');
     const color = move.color === 'w' ? 'White' : 'Black';
-    scores.append(node('span', '', color + ' perspective · Best available ' + bestLabel + ' → played ' + playedLabel));
+    scores.append(node('span', 'grade-perspective', color + ' perspective'),
+      node('strong', 'mono', bestLabel + ' → ' + playedLabel));
     if (alternative && entry.label !== 'Best' && entry.best.pv[0] !== entry.played.pv[0]) {
-      scores.append(node('span', '', 'Alternative ' + alternative));
-      const toggle = pinned ? button('Return to played move', 'review-return') : button('Show best move', 'review-best');
+      const toggle = pinned ? button('Return to played move', 'review-return') : button('Show best · ' + alternative, 'review-best');
       if (!pinned) toggle.dataset.reviewIndex = String(entry.index);
-      panel.append(scores, toggle);
-    } else panel.append(scores);
+      actions.append(toggle);
+    }
+    panel.append(scores);
     scores.title = entry.depth ? 'Engine scores for the mover at depth ' + entry.depth : 'Score from the finished position';
     const entryLine = pinned ? entry.best : entry.played;
     const continuation = pearlLine(move.before, entryLine.pv.slice(0, 6));
-    if (continuation.length > 1) {
+    if (actions.children.length) panel.append(actions);
+    if (continuation.length > 1 || complete && !entry.exact) {
       const detail = node('details', 'review-depth');
-      detail.append(node('summary', '', 'Engine details'));
+      detail.append(node('summary', '', entry.provisional ? 'Engine details · Quick-pass estimate' : 'Engine details'));
       const line = node('p', 'review-continuation');
       line.append(node('strong', '', 'Engine line'), node('span', 'mono', continuation.map(tile => tile.san).join(' ')));
       detail.append(line, node('p', 'section-note', 'Depth ' + (entry.depth ?? '—') +
         (entry.constrained ? ' · Matched comparison of selected moves' : ' · ' + (entry.alternativeCount ?? 1) + ' candidate lines') +
         (entryLine.nodes ? ' · ' + entryLine.nodes.toLocaleString() + ' nodes' : '')));
+      if (complete && !pinned && !entry.exact) detail.append(button('Check deeper', 'review-deeper'));
       panel.append(detail);
     }
+  } else if (entry && complete && !pinned && !entry.exact) {
+    panel.append(button('Check deeper', 'review-deeper'));
   }
 }
 

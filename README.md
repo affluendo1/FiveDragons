@@ -1,6 +1,6 @@
 # BestMove Chess
 
-BestMove Chess is a free chess workbench for bot games, position exploration and post-game review. The current release is **1.5.0**.
+BestMove Chess is a free chess workbench for bot games, position exploration and post-game review. The current release is **1.6.0**.
 
 [Open BestMove Chess](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md) · [1.5 audit and benchmarks](.pavilion/review-audit-1.5.md)
 
@@ -29,7 +29,7 @@ Use `npm run preview` to serve the production build. Production is a static GitH
 - **Set up position** lets you arrange pieces freely and choose the names, turn and castling rights. Applying the setup checks that the position can be analysed as standard chess.
 - The **Tactics** perspective follows the near side of the analysis board. Tap an idea to see its move on the preview board. Flip changes which opportunities are yours and which belong to the opponent.
 
-Swipe the panel below the board to switch between Lines, Spectrum and Tactics. Game Review has its own Move, Graph and Summary panels. Tabs also work by tapping or with the arrow keys.
+On a phone, switch between the Play, Analyse and Game Review workspaces from the bottom bar. Swipe the analysis panel to switch between Lines, Spectrum and Tactics. On desktop the workspaces are in the side rail, with inline move history on wider screens. Game Review starts with a scorecard and clickable momentum graph. Each reviewed move has a grade on its destination square.
 
 ## Review notes and limits
 

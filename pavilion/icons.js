@@ -1,4 +1,8 @@
 const seals = {
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.7 8.3-2 5.4-5.4 2 2-5.4 5.4-2Z"/>',
+  knight: '<path d="M4 20h16M6 17h12l-1-3.5 1.5-3.5-3-4.5L11 4l-.5 3L6 12v2h3l3-2-1 3-3 2"/><path d="M13.5 8.25h.1"/>',
+  report: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="m7.5 13 2.5-2.5 2.5 2L16 8m-8 8h8"/>',
+  search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/>',
   book: '<path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-2 15h15M8 7h7m-7 4h7"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   play: '<path d="m8 4 12 8-12 8V4Z"/>',
@@ -21,6 +25,17 @@ const seals = {
   left: '<path d="m15 6-6 6 6 6"/>',
   right: '<path d="m9 6 6 6-6 6"/>',
   arrow: '<path d="M6 18 18 6M7 6h11v11"/>',
+  gradeBrilliant: '<path d="M12 2.8 14.4 9.6 21.2 12l-6.8 2.4-2.4 6.8-2.4-6.8L2.8 12l6.8-2.4 2.4-6.8Z"/><path d="M12 10.7v2.6"/>',
+  gradeGreat: '<path d="m5 14 7-8 7 8M8 18l4-4 4 4"/>',
+  gradeBest: '<path d="m12 4 7 4v8l-7 4-7-4V8l7-4Z"/><path d="m9 12 2 2 4-4"/>',
+  gradeExcellent: '<path d="m4 12 3 3 5-5m-2 6 2 2 8-9"/>',
+  gradeGood: '<path d="m5 12 5 5 9-10"/>',
+  gradeForced: '<path d="M5 7h8a4 4 0 0 1 4 4v6m-4-3 4 4 4-4"/>',
+  gradeInaccuracy: '<path d="M3 13c3.5-8 6.5 6 10 0s5-6 8-3"/>',
+  gradeMistake: '<path d="M12 3 22 20H2L12 3Zm0 7v3m0 3v.1"/>',
+  gradeMiss: '<circle cx="12" cy="12" r="8"/><path d="m6.5 17.5 11-11"/>',
+  gradeBlunder: '<path d="m6 6 12 12M18 6 6 18"/>',
+  gradeUnrated: '<path d="M6 12h12"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
 };
 

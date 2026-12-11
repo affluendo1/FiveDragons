@@ -5,6 +5,7 @@ import './workbench.css';
 import './studio.css';
 import './sparring.css';
 import './review-trail.css';
+import './hall.css';
 import releaseText from '../CHANGELOG.md?raw';
 import { Chess } from 'chess.js';
 import { River, handStatus, tileCode } from './hand.js';
@@ -25,7 +26,7 @@ import { positionEditor } from './position-editor.js';
 import { reviewArrows } from './ledger.js';
 import { momentName, reviewError, reviewTrail, decisionSwing } from './review-trail.js';
 import { ReviewPractice } from './review-practice.js';
-import { drawMoveGrade, drawReviewChart, drawReviewOverview } from './review-screen.js';
+import { drawMoveGrade, drawReviewChart, drawReviewOverview, gradeBadge } from './review-screen.js';
 
 const byId = id => document.getElementById(id);
 const create = (tag, cls, content) => {
@@ -62,6 +63,7 @@ let report = { entries: [], total: 0, done: false };
 let reviewAlternative;
 let reviewStep = 0;
 const reviewMobile = matchMedia('(max-width: 735px)');
+const hallWide = matchMedia('(min-width: 1180px)');
 let hover;
 let reviewVisited = false;
 let rootFen;
@@ -106,7 +108,12 @@ const fourWinds = new FourWinds(snapshot => {
 const practice = new ReviewPractice(byId('review-practice'), askPromotion,
   (position, roots, signal) => fourWinds.practice(position, roots, signal));
 reviewMobile.addEventListener('change', syncReviewLayout);
-byId('game-review').addEventListener('fan-change', syncReviewLayout);
+hallWide.addEventListener('change', syncHallHistory);
+byId('history-dialog').addEventListener('close', syncHallHistory);
+byId('game-review').addEventListener('fan-change', () => {
+  syncReviewLayout();
+  if (mode === 'review' && reviewMobile.matches) window.scrollTo(0, 0);
+});
 byId('position-dock').addEventListener('fan-change', event => {
   if (event.detail !== 1 && mode === 'position' && view.spectrumDeep && view.spectrum?.working) {
     fourWinds.start(river(), pavilion, handStatus(river().hand).ended);
@@ -123,6 +130,7 @@ const lantern = new Lantern({
 function updatePavilion() {
   document.documentElement.dataset.theme = pavilion.theme;
   document.documentElement.dataset.palette = pavilion.palette;
+  document.documentElement.dataset.reviewPalette = pavilion.reviewPalette;
   document.documentElement.dataset.coordinates = String(pavilion.coordinates);
   const style = document.documentElement.style;
   style.setProperty('--piece-scale', pavilion.pieceSize + '%');
@@ -180,6 +188,7 @@ function drawBoard() {
   byId('board-note').textContent = status.note;
   byId('move-number').textContent = 'Move ' + hand.fen().split(' ')[5];
   evaluationRail.hidden = !pavilion.evaluation;
+  evaluationRail.toggleAttribute('data-flipped', pavilion.flipped);
   board.show(hand, move, pavilion, status.ended || mode === 'review');
   byId('study-banner').hidden = active !== 'branch';
   const floor = active === 'branch' ? branchBase : 0;
@@ -190,7 +199,17 @@ function drawBoard() {
 
 }
 
+function syncHallHistory() {
+  const panel = byId('hall-history');
+  const inline = mode === 'position' && hallWide.matches;
+  const target = inline && !byId('history-dialog').open ? byId('hall-history-slot') : byId('history-home');
+  const history = byId('history');
+  if (history.parentElement !== target) target.append(history);
+  panel.hidden = !inline;
+}
+
 function drawHistory() {
+  syncHallHistory();
   const current = river();
   const history = byId('history');
   history.replaceChildren();
@@ -691,6 +710,9 @@ function syncReviewLayout() {
     reviewFan.size();
   }
   slot.hidden = !compact;
+  const plot = byId('review-chart');
+  const plotSlot = byId(reviewFan.index === 2 ? 'review-overview-chart' : 'review-chart-home');
+  if (plot.parentElement !== plotSlot) plotSlot.append(plot);
   byId('review-trail').hidden = !active;
   if (mode === 'review') {
     document.documentElement.dataset.workbench = reviewFan.index === 2 ? 'overview' : 'review';
@@ -796,6 +818,7 @@ function drawReview() {
     drawMoveGrade(undefined, undefined, false);
     drawReviewChart(report, 0, index => startReview(index));
     drawReviewArrows([]);
+    stampReviewTile();
     byId('board-caption').hidden = true;
     delete byId('board-caption').dataset.description;
     return;
@@ -815,12 +838,27 @@ function drawReview() {
   const arrows = variant ? (lineMove ? [{ code: tileCode(lineMove), tone: 'best', label: 'B', role: 'Alternative', san: lineMove.san }] : [])
     : reviewArrows(inspected, move, Boolean(pinned));
   drawReviewArrows(arrows);
+  const stampSquare = variant ? variant.move?.to : played?.to;
+  stampReviewTile(inspected, stampSquare, Boolean(variant));
   const code = arrows[0]?.code;
   const note = byId('board-caption');
   note.textContent = pinned && code ? 'Best move · ' + describeTile(readLine(current.hand.fen(), [code])[0])
     : played ? describeTile(played) : '';
   note.hidden = !note.textContent;
   delete note.dataset.description;
+}
+
+function stampReviewTile(entry, square, alternative) {
+  const label = alternative ? 'Best' : entry?.label;
+  const marker = tiles.querySelector('.review-stamp');
+  const cell = board.cells.get(square);
+  if (marker && marker.parentElement === cell && marker.dataset.quality === label?.toLowerCase()) return;
+  marker?.remove();
+  if (label && cell) {
+    const badge = gradeBadge(label);
+    badge.classList.add('review-stamp');
+    cell.append(badge);
+  }
 }
 
 function drawReviewArrows(arrows) {
@@ -890,6 +928,7 @@ function setMode(next) {
   paintFortune();
   const previous = mode;
   mode = next;
+  window.scrollTo(0, 0);
   if (next === 'review' || previous === 'review' && next !== 'play') active = 'main';
   reviewAlternative = null;
   reviewVisited = false;
@@ -905,13 +944,16 @@ function setMode(next) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   }
   if (mode === 'play') {
+    stampReviewTile();
     syncReviewLayout();
     fourWinds.controller?.abort();
     sparring.show(pavilion);
     return;
   }
-  if (mode !== 'review') byId('review-arrow-key').hidden = true;
-  else byId('board-alert').hidden = true;
+  if (mode !== 'review') {
+    byId('review-arrow-key').hidden = true;
+    stampReviewTile();
+  } else byId('board-alert').hidden = true;
   byId('position-dock').hidden = mode === 'review';
   byId('game-review').hidden = mode !== 'review';
   if (mode === 'review') {

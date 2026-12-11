@@ -1,5 +1,18 @@
 # Release notes
 
+## 1.6 · 1.6.0
+
+### Workspace redesign
+
+- Desktop has a dedicated navigation rail, a larger board on tall displays and an inline move list on wide screens. The evaluation bar sits beside the board and follows board orientation.
+- Mobile has an app-style bottom bar, full-width board controls and bottom sheets for settings and move history. Play puts setup first before the game begins.
+
+### Game Review
+
+- The scorecard puts both players and accuracy above the clickable game-momentum graph. Open highlights directly or start the guided review.
+- Original grade symbols appear on the board and in the move breakdown. The review board has a parchment and evergreen palette with an option to use your workspace colours. Reviewed moves put the verdict and explanation above the available actions, with engine details expandable.
+- Mobile review keeps the board, grade card and pinned step controls together.
+
 ## 1.5 · 1.5.0
 
 ### Guided review

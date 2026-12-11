@@ -215,19 +215,22 @@ export class TileTable {
       for (const animation of this.animations) animation.cancel();
       this.animations = [];
       if (!pavilion.motion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (flipped) {
+        this.animations.push(this.table.animate([{ opacity: .73 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' }));
+        return;
+      }
       const before = previous.fen;
       const after = fen;
       const move = latest?.before === before && latest.after === after ? latest :
         oldMove?.before === after && oldMove.after === before ? { from: oldMove.to, to: oldMove.from } : null;
-      const paths = changed ? flyingTiles(previous.faces, faces, move) :
-        [...faces.keys()].map(square => [square, square]);
+      const paths = flyingTiles(previous.faces, faces, move);
       const cellSize = this.table.clientWidth / 8;
       for (const [origin, target] of paths) {
-        const [fromX, fromY] = tilePoint(origin, previousFlip);
+        const [fromX, fromY] = tilePoint(origin, this.flipped);
         const [toX, toY] = tilePoint(target, this.flipped);
         const cell = this.cells.get(target);
         const image = cell.firstElementChild;
-        const dropped = !flipped && landing?.fen === before && origin === landing.from && target === landing.to;
+        const dropped = landing?.fen === before && origin === landing.from && target === landing.to;
         const box = dropped && cell.getBoundingClientRect();
         const dx = dropped ? landing.x - (box.left + box.width / 2) : (fromX - toX) * cellSize / 100;
         const dy = dropped ? landing.y - (box.top + box.height / 2) : (fromY - toY) * cellSize / 100;
@@ -235,7 +238,7 @@ export class TileTable {
         const animation = image.animate([
           { transform: 'translate(' + dx + 'px, ' + dy + 'px)' },
           { transform: 'translate(0, 0)' },
-        ], { duration: dropped ? 135 : flipped ? 290 : 210, easing: 'cubic-bezier(.18,.73,.31,1)' });
+        ], { duration: dropped ? 135 : 210, easing: 'cubic-bezier(.18,.73,.31,1)' });
         cell.classList.add('moving-piece');
         animation.finished.catch(() => {}).finally(() => {
           if (!image.getAnimations().length) cell.classList.remove('moving-piece');

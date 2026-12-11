@@ -9,7 +9,7 @@ export const winds = {
 };
 
 export const pavilionDefaults = {
-  theme: 'dark', palette: 'tide', pieces: 'classic', mode: 'auto', depth: 19,
+  theme: 'dark', palette: 'tide', reviewPalette: 'parchment', pieces: 'classic', mode: 'auto', depth: 19,
   lightTile: '#eadcb9', darkTile: '#5b7866', pieceSize: 91, arrowStyle: 'ribbon',
   coordinates: true, motion: true, highlights: true, arrowLabels: true, previewSpeed: 650,
   seconds: 5, hash: 16, arrows: 3, variations: 3, evaluation: true, legal: true,
@@ -17,6 +17,7 @@ export const pavilionDefaults = {
 };
 
 const selections = {
+  reviewPalette: ['parchment', 'workspace'],
   theme: ['light', 'dark'], palette: ['tide', 'moss', 'sand', 'slate', 'royal', 'coral', 'custom'],
   pieces: ['classic', 'outline', 'fantasy', 'spatial'], mode: ['auto', 'fast', 'balanced', 'deep', 'custom'],
   arrowStyle: ['ribbon', 'outline', 'bold'], previewSpeed: [400, 650, 1000],
