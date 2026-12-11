@@ -1,4 +1,4 @@
-# Source SHA-256 bf8f85ea29ef6980e0a85bac9f7a282a33f7323ba0864e7b1b869d8268a9ebbc
+# Source SHA-256 dafb006009444ef2cae7dfc2fee3f8d9a4fba17658bbe2cb4ba93ef1605b711d
 # Existing evidence routes and audited fallbacks. Runtime checks the declared variant guards.
 brilliant *
 great *
@@ -113,3 +113,34 @@ grade-only-catastrophe *
 grade-only-pending *
 grade-only-unrated *
 ubi-missed-gift-after-blunder *
+event-draw-accepted *
+event-resigned *
+event-abandoned *
+event-timeout *
+event-timeout-draw *
+event-draw-claimed *
+event-draw-unknown *
+event-result-correction *
+draw-last-queens *
+draw-win-lost-actual *
+draw-stalemate-win *
+draw-repetition-claim-available *
+draw-fifty-claim-available *
+mate-converted-clean *
+mate-converted-after-delay *
+underpromotion-mate *
+en-passant-discovery *
+en-passant-mate *
+castle-mate *
+promotion-stalemate *
+tactic-pin-created *
+tactic-discovered-created *
+tactic-fork-created *
+underpromotion-knight-fork *
+underpromotion-avoids-stalemate *
+uninterested-departure *
+uninterested-return *
+uninterested-return-terminal *
+underpromotion-actual *
+event-draw-offered *
+event-draw-declined *

@@ -6,7 +6,7 @@ import { reviewGrade } from './review-trail.js';
 import { captureValue, sacrificeLedger } from './tile-ledger.js';
 import { tileNames } from './tile-table.js';
 import { tileWorth } from './seats-bar.js';
-import { boardCases, captureSquare, coachCase, legalCaptures, mateCases, recaptures, spoken, turnAs } from './coach-board.js';
+import { boardCases, captureSquare, coachCase, forkAt, legalCaptures, mateCases, recaptures, spoken, turnAs } from './coach-board.js';
 import { changedDefence, defenceCases, replyCases } from './coach-tactics.js';
 import { branchEvidence, explainableLine as usable, greatChoice, positionIdea, quietPositionCases, replyContext, saferAlternative } from './coach-position.js';
 
@@ -263,6 +263,15 @@ export function reviewCases(entry, move, { prior, previousMove, index = 0, moves
   }
 
   if (paired && good) {
+    const fork = actualNet >= 1 && horizon >= 4 && forkAt(move, after, before);
+    if (fork && played.moves.slice(2, horizon).some(tile => tile.color === move.color && tile.captured &&
+        fork.targets.some(target => target.square === captureSquare(tile) && target.type === tile.captured))) {
+      const fields = { targetA: 'the ' + fork.targetA, targetB: 'the ' + fork.targetB,
+        targetASquare: fork.targets[0].square, targetBSquare: fork.targets[1].square,
+        attackerPiece: tileNames[move.promotion ?? move.piece], attackerSquare: move.to };
+      cases.push({ ...coachCase(move.promotion === 'n' ? 'underpromotion-knight-fork' : 'tactic-fork-created', fields),
+        proof: move.promotion === 'n' ? 'knightPromotionFork' : 'forkCreated' });
+    }
     const priorBad = adverse.has(reviewGrade(prior)) && usable(prior?.played) && prior.pointLoss >= .18;
     if (priorBad && wins(afterChance) && prior.beforeChance >= .83) cases.push(coachCase('losing-to-winning', fields));
     if (priorBad && even(afterChance) && prior.beforeChance >= .83) cases.push(coachCase('losing-to-equal', fields));
@@ -310,6 +319,18 @@ export function reviewCases(entry, move, { prior, previousMove, index = 0, moves
     if (comparison && !cases.includes(comparison)) cases.push(comparison);
   }
   if (recapture) cases.push(coachCase('ordinary-recapture', { square: move.to }));
+  if (!critical) {
+    const pin = board.find(item => item.id === 'pin');
+    if (pin) cases.push({ ...coachCase('tactic-pin-created', {
+      attackerPiece: tileNames[move.promotion ?? move.piece], attackerSquare: move.to,
+      frontTarget: pin.fields.piece, frontSquare: pin.fields.square, rearSquare: pin.fields.kingSquare,
+    }), proof: 'absolutePinCreated' });
+    const discovered = board.find(item => item.id === 'discovered-attack' || item.id === 'discovered-check');
+    if (discovered) cases.push({ ...coachCase('tactic-discovered-created', {
+      revealedAttacker: discovered.fields.attackerAt.split(' on ')[0],
+      revealedTarget: 'the ' + discovered.fields.piece, revealedSquare: discovered.fields.square,
+    }), proof: 'discoveredAttackCreated' });
+  }
   cases.push(...board.filter(item => label !== 'Great' || !decisiveBoard.has(item.id)),
     ...quiet.filter(item => label !== 'Great' || item.id !== 'position-reinforces'));
   if (label === 'Great' && !comparison && entry.separation >= .16 && usable(actual) && reply && followup) {

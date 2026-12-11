@@ -249,3 +249,18 @@
   .review-moment-caption strong { font-size: 12px; }
   .review-players .seat-card .seat-name { font-size: 12px; }
 }
+
+.settings-tabs { display: flex; gap: 6px; }
+.settings-tabs [aria-selected='true'] { background: var(--raised); border-color: var(--gold); color: var(--ink); }
+#review-find-game { min-height: 42px; white-space: nowrap; }
+#review-coach-summary { margin-block: 8px 0; }
+.review-terminal-event { margin: 0; padding: 8px 10px; color: var(--ink); background: var(--bar); border-radius: 6px; }
+@media (max-width: 735px) {
+  [data-review-move] .workspace-header #review-find-game { order: 3; }
+  [data-review-move] .workspace-header .review-flip { order: 4; }
+  #review-find-game { min-height: 44px; padding-inline: 7px; font-size: 12px; }
+}
+@media (max-width: 460px) {
+  .workspace-header:has(#review-find-game:not([hidden])) h1 { flex-basis: 100%; }
+  .workspace-header:has(#review-find-game:not([hidden])) .workspace-share { margin-left: 0; }
+}

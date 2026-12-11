@@ -2,17 +2,20 @@ import { Chess } from 'chess.js';
 import catalogue from './coach-lines.json' with { type: 'json' };
 import { boardCases, coachCase, colorName, mateCases } from './coach-board.js';
 import { missedGiftEvidence, reviewCases } from './coach-review-facts.js';
-import { choicesFor, composeWording, hash, repeatPenalty, selectWording, spectator } from './coach-wording.js';
+import { choicesFor, composeWording, hash, repeatPenalty, safeWording, selectWording, spectator } from './coach-wording.js';
 import { dialogueEvidence, endingEvidence, literalEvidence, openingEvidence } from './coach-v3-facts.js';
 import { moveFields, positionIdea, quietPositionCases } from './coach-position.js';
 import { readWind } from './open-wall.js';
-import { expectedScore } from './fortune.js';
+import { gameSummaryEvidence, matingRun, positionKey, provenCase, rareMoveCases, recordedDrawEvents, recordedEnding } from './coach-game.js';
+import { absencePool, scheduleAbsence, selectGameSummary } from './coach-timeline.js';
 import { reviewGrade } from './review-trail.js';
 
 const plans = new WeakMap();
 const criticalGrades = new Set(['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe', 'Brilliant', 'Great']);
 const terminalCases = new Set(['fools-mate', 'checkmate-pattern', 'discovered-mate', 'back-rank', 'smothered-mate',
-  'mate-delivered', 'stalemate', 'material-draw', 'fivefold', 'seventy-five-move']);
+  'mate-delivered', 'stalemate', 'material-draw', 'fivefold', 'seventy-five-move', 'en-passant-mate', 'castle-mate',
+  'underpromotion-mate', 'promotion-stalemate', 'mate-converted-clean', 'mate-converted-after-delay',
+  'draw-stalemate-win', 'draw-last-queens', 'draw-win-lost-actual']);
 const contrastCases = new Set(['position-weaker', 'position-material-compared', 'near-tie', 'position-close']);
 const quietOverlays = new Set(catalogue.quietOverlays);
 const significantCases = new Set(['blunder-royal-fork', 'royal-fork', 'check-fork', 'fork', 'pawn-fork', 'knight-fork',
@@ -24,7 +27,8 @@ const significantCases = new Set(['blunder-royal-fork', 'royal-fork', 'check-for
 const spectatorCases = new Set([...significantCases, 'great-only-winning', 'great-only-mate', 'great-only-good',
   'great-only-resistance', 'catastrophe', 'great', 'brilliant', 'abandoned-defender-free-capture',
   'missed-capture-after-defender-left', 'hanging-piece', 'queen-hang', 'rook-hang', 'miss-tactical',
-  'missed-free-piece', 'skewer', 'pin', 'discovered-check', 'discovered-attack']);
+  'missed-free-piece', 'skewer', 'pin', 'discovered-check', 'discovered-attack', 'underpromotion-actual',
+  'en-passant-discovery', 'underpromotion-avoids-stalemate', 'underpromotion-knight-fork', 'draw-repetition-claim-available', 'draw-fifty-claim-available']);
 
 function actorFor(viewer, mover) {
   return viewer === 'w' || viewer === 'b' ? viewer === mover ? 'your' : 'opponent' : 'shared';
@@ -37,17 +41,10 @@ function wording(evidence, actor, voice, seed, state = {}) {
 function bind(evidence, move, fields) {
   let id = evidence.id;
   if (id === 'material-gain' || id === 'material-loss') id = 'position-' + id;
-  return dialogueEvidence({ ...evidence, id }, move, fields);
+  return { ...dialogueEvidence({ ...evidence, id }, move, fields), proof: evidence.proof };
 }
 
-function positionKey(fen) {
-  const fields = fen.split(' ');
-  // Only a legally available en passant capture changes position identity.
-  if (fields[3] !== '-' && !new Chess(fen).moves({ verbose: true }).some(tile => tile.isEnPassant())) fields[3] = '-';
-  return fields.slice(0, 4).join(' ');
-}
-
-function gameFacts(entries, moves, headers) {
+function gameFacts(entries, moves, headers, run, events) {
   const repeated = new Map();
   if (moves[0]) repeated.set(positionKey(moves[0].before), 1);
   return moves.map((move, index) => {
@@ -59,23 +56,44 @@ function gameFacts(entries, moves, headers) {
     const fields = { ...moveFields(move), grade };
     const prior = entries[index - 1];
     const previousMove = moves[index - 1];
+    const final = index === moves.length - 1;
     const cases = reviewCases(entry, move, { prior, previousMove, index, moves, occurrences });
+    const rare = rareMoveCases(move, entry, occurrences, final ? run : null, moves, previousMove);
+    const severe = criticalGrades.has(grade) && ['Blunder', 'Catastrophe', 'Miss', 'Mistake'].includes(grade);
+    // Decisive evidence beats novelty on a nonterminal ply.
+    if (!severe || cases.some(item => terminalCases.has(item.id))) cases.unshift(...rare);
+    else cases.push(...rare);
+    const finishedRecord = final && ['1-0', '0-1', '1/2-1/2'].includes(headers.Result);
+    for (const [id, alternate, proof] of [
+      ['threefold', 'draw-repetition-claim-available', 'threefoldClaimAvailable'],
+      ['fifty-move', 'draw-fifty-claim-available', 'fiftyMoveClaimAvailable'],
+    ]) {
+      const at = cases.findIndex(item => item.id === id);
+      if (at >= 0) {
+        if (finishedRecord) cases.splice(at, 1);
+        else cases.splice(at, 0, provenCase(alternate, proof));
+      }
+    }
     const terminal = cases.some(item => terminalCases.has(item.id));
     const critical = terminal || criticalGrades.has(grade) || cases.some(item => significantCases.has(item.id));
     const opening = !critical && openingEvidence(move, index, moves, cases);
     const literal = literalEvidence(move, grade);
-    const ending = index === moves.length - 1 && !terminal && endingEvidence(move, headers);
-    const gift = !terminal && !ending && missedGiftEvidence(prior, previousMove, entry, move);
+    const atPly = events.get(index + 1) ?? [];
+    const event = final && !terminal && !atPly.some(item => item.id === 'event-draw-accepted') &&
+      recordedEnding(headers, new Chess(move.after), occurrences);
+    const ending = final && !terminal && !atPly.length && !event && endingEvidence(move, headers);
+    const gift = !terminal && !ending && !event && missedGiftEvidence(prior, previousMove, entry, move);
     const gradeFallback = coachCase('grade-only-' + grade.toLowerCase());
     return {
       cases: [...cases, literal, gradeFallback, coachCase('position-literal')].map(item => bind(item, move, fields)),
       opening: opening && bind(opening, move, fields),
       ending: ending && bind(ending, move, fields),
+      events: [...atPly, ...(event ? [event] : [])].map(item => bind(item, move, fields)), finishedRecord,
       gift: gift && bind(gift, move, fields),
       actualReply: moves[index + 1]?.san,
       claimOpen: !terminal && !ending && cases.some(item => ['threefold', 'fifty-move'].includes(item.id)),
       critical, terminal, grade,
-      quiet: !critical && !opening && !ending && !(entry?.decided && entry.afterChance < .12) &&
+      quiet: !critical && !opening && !ending && !atPly.length && !event && !(entry?.decided && entry.afterChance < .12) &&
         ['Best', 'Excellent', 'Good', 'Book', 'Unrated'].includes(grade),
       adverse: ['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe'].includes(grade),
     };
@@ -102,13 +120,18 @@ function routineDelivery(salt, facts) {
   return targets;
 }
 
-function buildPlan(moves, facts, viewer, voice) {
+function buildPlan(moves, facts, viewer, voice, timeline) {
   const salt = [catalogue.version, moves[0]?.before, moves.map(move => move.lan).join(' '), viewer, voice].join('/');
   const ledger = [];
   const scenarios = {};
   const delivery = voice === 'enthusiastic' ? routineDelivery(salt, facts) : new Map();
   const humourLimit = voice === spectator ? moves.length : Math.floor(moves.length * .25);
   let humour = 0, nearTies = 0, quietDeadpan = 0;
+  const final = facts.at(-1);
+  const absence = voice === 'uninterested' ? scheduleAbsence({
+    gameId: [moves[0]?.before, moves.map(move => move.lan).join(' ')].join('/'),
+    plyCount: moves.length, terminalPly: final?.terminal || final?.finishedRecord ? moves.length : null,
+  }) : null;
   const messages = facts.map((fact, index) => {
     const { cases, opening, ending, gift, quiet, critical, terminal, adverse, grade } = fact;
     const actor = actorFor(viewer, moves[index].color);
@@ -132,6 +155,11 @@ function buildPlan(moves, facts, viewer, voice) {
     const literal = byId('board-quiet', 'board-quiet-pawn', 'board-quiet-king', 'position-literal');
     const close = !nearTies && byId('near-tie');
     const finish = boundary(ending);
+    const events = fact.events.map(boundary).filter(Boolean);
+    const phase = absence?.[index + 1];
+    const absenceLine = absencePool[phase] && best(from(provenCase(absencePool[phase], 'scheduledCoachAbsenceEvent'), {
+      boundary: true, humour: true,
+    }));
     let line;
     if (voice === spectator) {
       const major = cases.filter(item => spectatorCases.has(item.id));
@@ -190,26 +218,39 @@ function buildPlan(moves, facts, viewer, voice) {
         notes.push(best(from(coachCase('position-near-idea', close.fields))));
       }
     }
-    const picked = composeWording(line, notes, ledger);
-    if (picked.humour) humour++;
+    const picked = phase === 'silent' ? { ...line, text: '', canonical: '', silent: true }
+      : phase === 'return-terminal' && absenceLine ? { ...line, text: [absenceLine.text, line.text].join(' ') }
+        : absenceLine || composeWording(line, notes, ledger);
+    if (events.length) picked.events = events;
+    if (absenceLine) picked.absence = phase;
+    if (picked.humour && !absenceLine && !picked.silent) humour++;
     if (quiet && picked.quietDeadpan) quietDeadpan++;
     if (picked.scenario === 'near-tie' || picked.note?.scenario === 'position-near-idea') nearTies++;
-    ledger.push(picked);
+    if (!picked.silent) ledger.push(picked);
     scenarios[picked.scenario] = (scenarios[picked.scenario] ?? 0) + 1;
     return picked;
   });
-  return { messages, scenarios, humour, humourLimit, quietDeadpan, quietMoves: facts.filter(fact => fact.quiet).length };
+  const openingEvents = (timeline.get(0) ?? []).map(item => wording(item, 'shared', voice, salt, { boundary: true })).filter(Boolean);
+  return { messages, openingEvents, scenarios, humour, humourLimit, quietDeadpan, quietMoves: facts.filter(fact => fact.quiet).length };
+}
+
+function coachGame(entries, moves, headers) {
+  let game = plans.get(entries);
+  if (!game || game.moves !== moves || game.headers !== headers) {
+    const run = matingRun(entries, moves, headers);
+    const events = recordedDrawEvents(headers, moves);
+    game = { moves, headers, perspectives: new Map(), summaries: new Map(), run, events,
+      facts: gameFacts(entries, moves, headers, run, events) };
+    plans.set(entries, game);
+  }
+  return game;
 }
 
 export function planCoachReview(entries, moves, headers = {}, viewer = 'both', personality = catalogue.defaultPersonality) {
   const voice = catalogue.personalities.includes(personality) ? personality : catalogue.defaultPersonality;
-  let game = plans.get(entries);
-  if (!game || game.moves !== moves || game.headers !== headers) {
-    game = { moves, headers, perspectives: new Map(), facts: gameFacts(entries, moves, headers) };
-    plans.set(entries, game);
-  }
+  const game = coachGame(entries, moves, headers);
   const lens = viewer + '/' + voice;
-  if (!game.perspectives.has(lens)) game.perspectives.set(lens, buildPlan(moves, game.facts, viewer, voice));
+  if (!game.perspectives.has(lens)) game.perspectives.set(lens, buildPlan(moves, game.facts, viewer, voice, game.events));
   return game.perspectives.get(lens);
 }
 
@@ -252,19 +293,16 @@ export function coachBoardNote(move) {
 }
 
 export function coachSummary(entries, headers, moves, voice = catalogue.defaultPersonality) {
-  const winner = headers.Result === '1-0' ? 'w' : headers.Result === '0-1' ? 'b' : null;
-  const tail = entries.slice(-12);
-  if (!winner || tail.length < 8 || !tail.every(entry => {
-    if (entry.terminal) return entry.terminal === 'mate' && entry.color === winner;
-    if (entry.played?.depth < 10 || !entry.played?.score) return false;
-    const chance = entry.afterChance ?? expectedScore(entry.played.score);
-    return (entry.color === winner ? chance : 1 - chance) >= .86;
-  })) return null;
-  const first = moves[moves.length - tail.length], last = moves.at(-1);
-  if (!first || !last) return null;
-  const fields = { ...moveFields(last), turningMove: moveFields(first).numberedMove, winnerColor: colorName(winner),
-    result: headers.Result, playedGoal: last.san.endsWith('#') ? 'checkmate' : null };
-  return wording(coachCase('summary-conversion', fields), 'shared', voice, first.before)?.text;
+  const game = coachGame(entries, moves, headers);
+  game.summaryEvidence ??= gameSummaryEvidence(entries, headers, moves, game);
+  if (!game.summaries.has(voice)) {
+    const bank = { ...catalogue, gameSummaries: catalogue.gameSummaries.filter(preset => {
+      const template = preset.variants[voice] ?? preset.variants[catalogue.defaultPersonality];
+      return safeWording(template.replace(/\{\w+\}/g, 'field'));
+    }) };
+    game.summaries.set(voice, selectGameSummary(bank, { ...game.summaryEvidence, personality: voice }));
+  }
+  return game.summaries.get(voice);
 }
 
 export function coachHighlight(entry, move, largestSwing, viewer, voice = catalogue.defaultPersonality) {

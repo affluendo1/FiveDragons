@@ -2,24 +2,24 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const root = new URL('../coach-dialogue/', import.meta.url);
-const source = readFileSync(new URL('dialogue-library-v4.1.json', root));
-const bible = readFileSync(new URL('dialogue-bible-v4.1.md', root), 'utf8');
+const source = readFileSync(new URL('dialogue-library-v4.2.json', root));
+const bible = readFileSync(new URL('dialogue-bible-v4.2.md', root), 'utf8');
 const audit = readFileSync(new URL('approved-variants.txt', root), 'utf8');
 const sourceProof = /^# Source SHA-256 (\w+)$/m.exec(audit)?.[1];
 if (createHash('sha256').update(source).digest('hex') !== sourceProof) {
   throw new Error('Audit the dialogue variants before building a changed source.');
 }
-const { version, counts, fields, scenarios, personalities, defaultPersonality, dialoguePolicy } = JSON.parse(source);
+const { version, counts, fields, scenarios, personalities, defaultPersonality, dialoguePolicy, gameSummaries, summaryFeatureDefinitions } = JSON.parse(source);
 const markdownPools = [...bible.matchAll(/^### `([^`]+)`/gm)].map(([, id]) => id);
 const markdownVariants = new Set([...bible.matchAll(/^- `([\w.-]+\.(?:[eau]|ubi)\.\d+)`/gm)].map(([, id]) => id));
 const byId = new Map(scenarios.map(scenario => [scenario.id, scenario]));
-if (byId.size !== counts.pools || byId.size !== markdownPools.length || markdownPools.some(id => !byId.has(id)) ||
+if (byId.size !== counts.pools || new Set(markdownPools.filter(id => byId.has(id))).size !== byId.size ||
     Object.keys(fields).length !== counts.fields) throw new Error('Dialogue source counts or scenario IDs disagree.');
 const allIds = new Set();
 const totals = Object.fromEntries(personalities.map(voice => [voice, 0]));
 for (const { id, variants } of scenarios) {
-  const requiredVoices = id === 'ubi-missed-gift-after-blunder'
-    ? ['uninterested-but-interested'] : ['enthusiastic', 'analytical', 'uninterested'];
+  const requiredVoices = id === 'ubi-missed-gift-after-blunder' ? ['uninterested-but-interested']
+    : variants.some(variant => variant.id.includes('.42.')) ? [] : ['enthusiastic', 'analytical', 'uninterested'];
   for (const voice of requiredVoices) {
     if (!variants.some(variant => variant.personality === voice)) throw new Error('Missing ' + voice + ' in ' + id);
   }
@@ -27,7 +27,7 @@ for (const { id, variants } of scenarios) {
     const tokens = [...new Set([...variant.text.matchAll(/\{(\w+)\}/g)].map(([, token]) => token))].sort();
     if (allIds.has(variant.id) || !markdownVariants.has(variant.id) || !variant.id.startsWith(id + '.') ||
         !personalities.includes(variant.personality) ||
-        (variant.humour && !['enthusiastic', 'uninterested-but-interested'].includes(variant.personality)) ||
+        (variant.humour && variant.personality === 'analytical') ||
         !['shared', 'your', 'opponent'].includes(variant.perspective) ||
         tokens.some(token => !(token in fields)) ||
         tokens.join() !== [...variant.requiredFields].sort().join()) throw new Error('Invalid dialogue variant ' + variant.id);
@@ -52,6 +52,22 @@ const supportedGuards = new Map([
   ['ubiDrawClaimAvailableNotEnded', 'ubiDrawClaimAvailableNotEnded'],
   ['ubiPreviousBlunderOpportunityMissed', 'ubiPreviousBlunderOpportunityMissed'],
 ]);
+const evidenceGuards = new Set([
+  'recordedDrawOffer', 'recordedDrawDecline', 'recordedDrawAcceptance', 'recordedResignation', 'recordedAbandonment', 'recordedTimeForfeit', 'recordedTimeDraw',
+  'recordedValidDrawClaim', 'unknownDrawTermination', 'recordedAdjudication', 'lastQueensDeadPosition', 'winningMoveEndsDraw',
+  'winningSideStalemates', 'threefoldClaimAvailable', 'fiftyMoveClaimAvailable', 'cleanMateConversion', 'mateConversionWithDetour',
+  'underpromotionActualMate', 'epDiscoveredAttack', 'epActualMate', 'castleActualMate', 'promotionActualStalemate',
+  'absolutePinCreated', 'discoveredAttackCreated', 'forkCreated', 'knightPromotionFork', 'underpromotionAvoidsStalemate',
+  'scheduledCoachAbsenceEvent', 'actualUnderpromotion',
+]);
+for (const guard of evidenceGuards) supportedGuards.set(guard, 'proof:' + guard);
+
+if (gameSummaries.length !== counts.summaryPresets || new Set(gameSummaries.map(preset => preset.id)).size !== gameSummaries.length ||
+    gameSummaries.some(preset => [...preset.allOf, ...preset.noneOf ?? []].some(flag => !(flag in summaryFeatureDefinitions)) ||
+      personalities.some(voice => !preset.variants[voice]?.trim() ||
+        [...preset.variants[voice].matchAll(/\{(\w+)\}/g)].some(([, token]) => !(token in fields) || /(?:eval|score)/i.test(token))))) {
+  throw new Error('Invalid game summary catalogue.');
+}
 const pools = {};
 for (const rule of audit.split(/\r?\n/)) {
   if (!rule.trim() || rule.startsWith('#')) continue;
@@ -68,7 +84,7 @@ for (const rule of audit.split(/\r?\n/)) {
         [...new Set(extraGuards.map(guard => supportedGuards.get(guard)))]]);
 }
 
-const data = { version, counts, defaultPersonality, personalities, pools,
+const data = { version, counts, defaultPersonality, personalities, pools, gameSummaries,
   quietOverlays: dialoguePolicy.enthusiastic.quietOverlayScenarioIds,
   metaPatterns: dialoguePolicy.enthusiastic.noMetaLanguagePatterns,
 };

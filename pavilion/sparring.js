@@ -41,9 +41,10 @@ export class Sparring {
       const action = event.target.closest('[data-match]')?.dataset.match;
       if (action === 'resign' && this.live()) {
         const side = this.local ? this.river.hand.turn() : this.side;
-        this.finish((this.local ? this.names[side] : 'You') + ' resigned', opposite(side));
+        this.finish((this.local ? this.names[side] : 'You') + ' resigned', opposite(side),
+          (side === 'w' ? 'White' : 'Black') + ' resigned');
       }
-      if (action === 'draw' && this.live() && this.isTurn() && this.canClaim()) this.finish('Draw claimed');
+      if (action === 'draw' && this.live() && this.isTurn() && this.canClaim()) this.claimDraw('Draw claimed');
       if (action === 'review' && this.river.tiles.length) this.analyse(this.river);
       if (action === 'hint') this.hint();
       const history = event.target.closest('[data-play-ply]');
@@ -168,17 +169,25 @@ export class Sparring {
     if (this.live() && this.remaining(ticking, now) <= 0) {
       this.time[ticking] = 0;
       const winner = opposite(ticking);
-      if (canMateOnTime(this.river.hand, winner)) this.finish(names[ticking] + ' ran out of time · ' + names[winner] + ' wins', winner);
-      else this.finish('Draw on time · Insufficient mating material');
+      const termination = (ticking === 'w' ? 'White' : 'Black') + ' ran out of time';
+      if (canMateOnTime(this.river.hand, winner)) this.finish(names[ticking] + ' ran out of time · ' + names[winner] + ' wins', winner, termination);
+      else this.finish('Draw on time · Insufficient mating material', null, termination);
     }
   }
 
-  finish(message, winner) {
+  claimDraw(message) {
+    const hand = this.river.hand;
+    const rule = hand.isThreefoldRepetition() ? 'threefold repetition' : 'fifty-move rule';
+    this.finish(message, null, (hand.turn() === 'w' ? 'White' : 'Black') + ' claimed a draw by ' + rule);
+  }
+
+  finish(message, winner, termination) {
     if (!this.live()) return;
     const active = this.river.hand.turn();
     this.time[active] = Math.max(0, this.remaining(active));
     this.result = message;
     this.river.headers.Result = winner === 'w' ? '1-0' : winner === 'b' ? '0-1' : winner === 'abort' ? '*' : '1/2-1/2';
+    if (termination) this.river.headers.Termination = termination;
     this.queue = null;
     this.controller?.abort();
     clearInterval(this.timer);
@@ -254,7 +263,7 @@ export class Sparring {
       if (!this.queue) this.updateHints();
       return;
     }
-    if (this.canClaim()) { this.finish('Bot claimed a draw'); return; }
+    if (this.canClaim()) { this.claimDraw('Bot claimed a draw'); return; }
     this.searchBot();
   }
 

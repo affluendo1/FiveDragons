@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.12.0
+
+- Coach Bible v4.2 brings personality-specific whole-game summaries, rare-move commentary and recorded termination events.
+- Uninterested can step away for six plies and return. Review navigation continues during the absence.
+- Find a game sits beside Import. Engine, analysis and coaching preferences live in Settings under Models & review.
+
 ## 1.11.1
 
 - Coach Dialogue Bible v4.1 adds **Uninterested but Interested**, a talkative spectator who celebrates good moves and roasts the occasional blunder.

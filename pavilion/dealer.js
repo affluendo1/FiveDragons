@@ -949,8 +949,9 @@ function drawReview() {
   const inspected = selected;
   const move = current.tiles[current.index - 1];
   if (reviewFan.index === 0) {
+    const plan = pinned ? null : planCoachReview(report.entries, current.tiles, current.headers, viewer, pavilion.coachPersonality);
     const dialogue = pinned ? coachPreview(move, inspected?.best, viewer, pavilion.coachPersonality)
-      : move ? planCoachReview(report.entries, current.tiles, current.headers, viewer, pavilion.coachPersonality).messages[current.index - 1] : null;
+      : move ? plan.messages[current.index - 1] : { events: plan.openingEvents };
     drawMoveGrade(inspected, move, pinned ? 'best' : reviewBranch, dialogue);
   }
   drawReviewChart(report, summary ? current.tiles.length : inspected?.index ?? current.index, index => {
@@ -1162,6 +1163,7 @@ function setMode(next) {
   byId('analysis-workspace').hidden = next === 'play';
   byId('play-workspace').hidden = next !== 'play';
   document.querySelector('.position-button').hidden = next === 'play';
+  byId('review-find-game').hidden = next !== 'review';
   byId('setup-button').hidden = next !== 'position';
   hover = null;
   lantern.pause();
@@ -1308,8 +1310,27 @@ function downloadSharedGame() {
 
 const navigation = ['first', 'previous', 'next', 'last', 'seek'];
 const dialogs = { settings: 'pavilion-dialog', position: 'scroll-dialog', about: 'about-dialog',
-  releases: 'releases-dialog', history: 'history-dialog', archives: 'archives-dialog',
-  'review-settings': 'review-settings-dialog' };
+  releases: 'releases-dialog', history: 'history-dialog', archives: 'archives-dialog' };
+
+const settingsTabs = [...byId('pavilion-dialog').querySelectorAll('[role="tab"]')];
+function selectSettingsTab(tab, focus = false) {
+  for (const item of settingsTabs) {
+    const active = item === tab;
+    item.setAttribute('aria-selected', String(active));
+    item.tabIndex = active ? 0 : -1;
+    byId(item.getAttribute('aria-controls')).hidden = !active;
+  }
+  if (focus) tab.focus();
+}
+for (const [index, tab] of settingsTabs.entries()) {
+  tab.addEventListener('click', () => selectSettingsTab(tab));
+  tab.addEventListener('keydown', event => {
+    const next = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    selectSettingsTab(settingsTabs[next], true);
+  });
+}
 
 document.addEventListener('click', event => {
   const button = event.target.closest('button');
@@ -1382,6 +1403,7 @@ document.addEventListener('click', event => {
       byId('scroll-input').value = '';
       byId('scroll-status').textContent = '';
     }
+    if (action === 'settings') selectSettingsTab(settingsTabs[mode === 'review' ? 1 : 0]);
     byId(dialogs[action]).showModal();
     if (action === 'history') drawHistory();
   }

@@ -31,7 +31,7 @@ function shapeOf(text) {
   return normal(masked);
 }
 
-function safeWording(text) {
+export function safeWording(text) {
   const value = normal(text);
   return !/[{}]/.test(text) && !evaluation.test(text) && !meta.some(phrase => value.includes(phrase));
 }
@@ -61,7 +61,7 @@ export function choicesFor(evidence, actor, voice, state = {}) {
     personality === voice && (perspective === 'shared' || perspective === actor) &&
     (!humour || state.humour || voice === spectator) &&
     (voice !== 'enthusiastic' || delivery !== 'reaction' || state.reaction || state.boundary) &&
-    required.every(guard => guards[guard]?.(state, evidence.fields)));
+    required.every(guard => guard.startsWith('proof:') ? evidence.proof === guard.slice(6) : guards[guard]?.(state, evidence.fields)));
   const choices = matching.map(variant => render(evidence, variant, voice)).filter(Boolean);
   if (choices.length) return choices;
   const template = voice === spectator ? spectatorFallback[evidence.id] : positionLines[evidence.id]?.[voiceIndex[voice]];

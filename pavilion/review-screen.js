@@ -139,7 +139,10 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
   const overviewText = node('div', 'review-callout');
   overviewText.append(overview);
   const summaryNote = coachSummary(report.entries, headers, tiles, personality);
-  if (summaryNote) overviewText.append(node('p', '', summaryNote));
+  const coachParagraph = id('review-coach-summary');
+  coachParagraph.textContent = summaryNote?.text ?? '';
+  coachParagraph.dataset.coachScenario = summaryNote?.id ?? '';
+  coachParagraph.hidden = !summaryNote;
   id('review-result').replaceChildren(overviewText);
   const highlights = node('section', 'review-highlights');
   highlights.append(node('h2', '', 'Highlights'), lessons);
@@ -181,7 +184,7 @@ export function drawMoveGrade(entry, move, preview, dialogue) {
   const score = best ? entry?.best?.score : entry?.played?.score;
   const shown = best && entry?.best ? pearlLine(move.before, entry.best.pv.slice(0, 1))[0] ?? move : move;
   const reason = dialogue?.text;
-  const key = JSON.stringify([label, move?.before, shown?.san, score, reason]);
+  const key = JSON.stringify([label, move?.before, shown?.san, score, reason, dialogue?.personality, dialogue?.events, dialogue?.absence]);
   if (panel.dataset.key === key) return;
   panel.dataset.key = key;
   panel.replaceChildren();
@@ -212,6 +215,11 @@ export function drawMoveGrade(entry, move, preview, dialogue) {
   }
   coach.append(message);
   panel.append(coach);
+  for (const item of dialogue?.events ?? []) {
+    const event = node('p', 'review-terminal-event', item.text);
+    event.dataset.coachScenario = item.scenario;
+    panel.append(event);
+  }
 }
 
 let reviewPlot;

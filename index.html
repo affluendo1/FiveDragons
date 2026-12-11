@@ -15,7 +15,7 @@
         <img src="./bestmove.svg" width="37" height="37" alt="">
         <span class="brand-wordmark">BestMove <small>Chess</small></span>
       </a>
-      <span class="edition">1.11.1</span>
+      <span class="edition">1.12.0</span>
       <div class="header-actions">
         <button class="button releases-button" type="button" data-action="releases" aria-label="Release notes"><span data-icon="book"></span><span class="header-label">Release notes</span></button>
         <button id="theme" class="icon-button" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme"><span data-icon="moon"></span></button>
@@ -35,6 +35,7 @@
       <button class="icon-button review-flip" type="button" data-action="flip" aria-label="Flip review board" title="Flip review board"><span data-icon="flip"></span></button>
       <button class="button workspace-share" type="button" data-action="share"><span data-icon="share"></span> Share</button>
       <button class="button position-button" type="button" data-action="position" aria-label="FEN / PGN"><span data-icon="upload"></span> Import</button>
+      <button class="button archive-search" id="review-find-game" type="button" data-action="archives" hidden><span data-icon="search"></span> Find a game</button>
     </section>
     <div class="workspace" id="analysis-workspace">
       <section class="board-area" aria-label="Chessboard workspace">
@@ -180,10 +181,6 @@
               <div id="review-chart-home"><div id="review-chart" class="review-chart"></div></div>
             </section>
             <section id="review-summary-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-summary">
-              <div class="review-summary-tools">
-                <button class="button archive-search" type="button" data-action="archives"><span data-icon="search"></span> Find a game</button>
-                <button class="text-button review-settings-link" type="button" data-action="review-settings">Review settings</button>
-              </div>
           <p id="review-error" class="panel-message" role="status" hidden></p><button type="button" class="button" id="review-resume" data-action="review-resume" hidden>Resume or retry</button>
           <div id="review-loading" class="review-loading" hidden>
             <div class="review-loader" id="review-progress" role="progressbar" aria-label="Game review progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -204,6 +201,7 @@
               <section class="review-plot" aria-labelledby="review-plot-title">
                 <h2 id="review-plot-title">Game momentum</h2>
                 <div id="review-overview-chart"></div>
+                <p class="review-callout" id="review-coach-summary" hidden></p>
               </section>
               <div id="review-players" class="review-players"></div>
               <div id="review-summary"></div>
@@ -294,7 +292,7 @@
         </section>
       </aside>
     </div>
-    <footer><span>BestMove Chess · 1.10.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
+    <footer><span>BestMove Chess · 1.12.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
   </main>
 
   <dialog id="share-dialog" aria-labelledby="share-title"><div class="dialog-shell">
@@ -319,19 +317,6 @@
     <p role="status" class="dialog-status"></p>
     <div class="archive-results"></div>
   </div></dialog>
-  <dialog id="review-settings-dialog" aria-labelledby="review-settings-title"><div class="dialog-shell">
-    <div class="dialog-header"><h2 id="review-settings-title">Review settings</h2><button type="button" class="icon-button" data-action="close" aria-label="Close review settings"><span data-icon="close"></span></button></div>
-    <div class="review-settings-fields">
-      <label>Search depth<select data-setting="reviewMode"><option value="deep">Deep (default)</option><option value="balanced">Balanced</option><option value="fast">Quick</option></select></label>
-      <label>Engine<select id="review-engine-picker" data-setting="reviewEngine"><option value="18-lite">Stockfish 18 Lite (default)</option><option value="19-lite">Stockfish 19 Lite</option><option value="19-full">Stockfish 19 Full</option></select></label>
-      <p class="section-note">Stockfish 19 Full uses about 95 MiB on first load. Deep review takes longer on long games.</p>
-      <label>Review board<select data-setting="reviewPalette"><option value="parchment">Parchment</option><option value="workspace">Use workspace palette</option></select></label>
-      <label>Coach personality<select data-setting="coachPersonality"><option value="uninterested">Uninterested</option><option value="enthusiastic" selected>Enthusiastic</option><option value="uninterested-but-interested">Uninterested but Interested</option><option value="analytical">Analytical</option></select></label>
-      <label class="check-setting"><input id="review-arrows-toggle" type="checkbox" checked> Show arrows</label>
-      <div class="review-engine"><span id="review-engine-model" class="section-note" aria-live="polite">Stockfish 18 Lite</span><button type="button" id="review-engine-switch" data-action="review-engine" class="button" hidden>Use selected engine</button></div>
-    </div>
-  </div></dialog>
-
   <dialog id="review-practice"><div class="dialog-shell">
     <div class="dialog-header"><h2>Try again</h2><button type="button" class="icon-button" data-action="close" aria-label="Close exercise"><span data-icon="close"></span></button></div>
     <p id="practice-prompt"></p>
@@ -352,6 +337,22 @@
 
   <dialog id="pavilion-dialog"><div class="dialog-shell">
     <div class="dialog-header"><h2>Settings</h2><button class="icon-button" type="button" data-action="close" aria-label="Close settings"><span data-icon="close"></span></button></div>
+    <div class="settings-tabs" role="tablist" aria-label="Settings sections">
+      <button class="button" role="tab" id="settings-tab-appearance" aria-controls="settings-appearance" aria-selected="true" type="button">Appearance</button>
+      <button class="button" role="tab" id="settings-tab-models" aria-controls="settings-models" aria-selected="false" tabindex="-1" type="button">Models &amp; review</button>
+    </div>
+    <div id="settings-models" role="tabpanel" aria-labelledby="settings-tab-models" hidden>
+    <div class="settings-section"><h3>Game review</h3>
+    <div class="review-settings-fields">
+      <label>Search depth<select data-setting="reviewMode"><option value="deep">Deep (default)</option><option value="balanced">Balanced</option><option value="fast">Quick</option></select></label>
+      <label>Engine<select id="review-engine-picker" data-setting="reviewEngine"><option value="18-lite">Stockfish 18 Lite (default)</option><option value="19-lite">Stockfish 19 Lite</option><option value="19-full">Stockfish 19 Full</option></select></label>
+      <p class="section-note">Stockfish 19 Full uses about 95 MiB on first load. Deep review takes longer on long games.</p>
+      <label>Review board<select data-setting="reviewPalette"><option value="parchment">Parchment</option><option value="workspace">Use workspace palette</option></select></label>
+      <label>Coach personality<select data-setting="coachPersonality"><option value="uninterested">Uninterested</option><option value="enthusiastic" selected>Enthusiastic</option><option value="uninterested-but-interested">Uninterested but Interested</option><option value="analytical">Analytical</option></select></label>
+      <label class="check-setting"><input id="review-arrows-toggle" type="checkbox" checked> Show arrows</label>
+      <div class="review-engine"><span id="review-engine-model" class="section-note" aria-live="polite">Stockfish 18 Lite</span><button type="button" id="review-engine-switch" data-action="review-engine" class="button" hidden>Use selected engine</button></div>
+    </div>
+    </div>
     <div class="settings-section"><h3>Analysis</h3><div class="settings-grid">
       <label>Search mode<select data-setting="mode"><option value="auto">Auto</option><option value="fast">Fast</option><option value="balanced">Balanced</option><option value="deep">Deep</option><option value="custom">Custom</option></select></label>
       <label>Engine variations<select data-setting="variations"><option value="1">1 line</option><option value="2">2 lines</option><option value="3">3 lines</option><option value="4">4 lines</option><option value="5">5 lines</option></select></label>
@@ -363,6 +364,8 @@
       <label>Recommendation arrows<select data-setting="arrows"><option value="0">Off</option><option value="1">Best move</option><option value="3">Top 3</option><option value="5">Top 5</option></select></label>
       <label class="check-setting"><input data-setting="tactics" type="checkbox"> Tactical alerts</label>
     </div></div>
+    </div>
+    <div id="settings-appearance" role="tabpanel" aria-labelledby="settings-tab-appearance">
     <div class="settings-section"><h3>Appearance</h3><div class="settings-grid">
       <label>Theme<select data-setting="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
       <label>Board palette<select data-setting="palette"><option value="tide">Tide</option><option value="moss">Moss</option><option value="sand">Sand</option><option value="slate">Slate</option><option value="royal">Royal</option><option value="coral">Coral</option><option value="custom">Custom colours</option></select></label>
@@ -381,6 +384,7 @@
       <label class="check-setting"><input data-setting="arrowLabels" type="checkbox"> Arrow labels</label>
       <label class="check-setting"><input data-setting="motion" type="checkbox"> Piece animations</label>
     </div></div>
+    </div>
     <button class="text-button settings-about" type="button" data-action="about">About &amp; licenses</button>
   </div></dialog>
 

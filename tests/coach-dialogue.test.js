@@ -4,10 +4,12 @@ import { readFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 import { River, tileCode } from '../pavilion/hand.js';
 import { boardCases, captureSquare } from '../pavilion/coach-board.js';
-import { planCoachReview, coachPreview } from '../pavilion/coach-dialogue.js';
+import { planCoachReview, coachPreview, coachSummary } from '../pavilion/coach-dialogue.js';
 import { missedGiftEvidence, reviewCases } from '../pavilion/coach-review-facts.js';
 import { changedDefence } from '../pavilion/coach-tactics.js';
 import { choicesFor, repeatPenalty, spectator } from '../pavilion/coach-wording.js';
+import { gameSummaryEvidence, matingRun, recordedDrawEvents } from '../pavilion/coach-game.js';
+import { scheduleAbsence } from '../pavilion/coach-timeline.js';
 import { coachCase } from '../pavilion/coach-board.js';
 import { rateLedger } from '../pavilion/ledger-pass.js';
 import { normalizePavilion } from '../pavilion/pavilion.js';
@@ -19,17 +21,17 @@ const line = (hand, moves, value = 20, type = 'cp') => ({
 const captureGame = () => River.fromPGN('[SetUp "1"]\n[FEN "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1"]\n\n1. exd5 Kd7 2. Ke2 Kd6 *');
 
 test('dialogue catalogue contains audited actor pools from the complete bible', () => {
-  assert.equal(catalogue.version, '4.1');
-  assert.equal(catalogue.counts.pools, 343);
-  assert.equal(catalogue.counts.variants, 2467);
-  assert.equal(catalogue.counts.fields, 195);
+  assert.equal(catalogue.version, '4.2');
+  assert.equal(catalogue.counts.pools, 400);
+  assert.equal(catalogue.counts.variants, 3457);
+  assert.equal(catalogue.counts.fields, 278);
   const active = Object.values(catalogue.pools).flat();
   assert.ok(active.length > 300);
   for (const pool of Object.values(catalogue.pools)) {
-    for (const [, voice, actor, humour, text, fields] of pool) {
+    for (const [variant, voice, actor, humour, text, fields] of pool) {
       assert.ok(['your', 'opponent', 'shared'].includes(actor));
       assert.ok(catalogue.personalities.includes(voice));
-      assert.ok(!humour || voice === 'enthusiastic' || voice === spectator);
+      assert.ok(!humour || voice === 'enthusiastic' || voice === spectator || variant.startsWith('uninterested-'));
       assert.doesNotMatch(text, /\[(OBS|HUMOUR|Require)\b/i);
       assert.deepEqual([...fields].sort(), [...new Set([...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]))].sort());
       assert.ok(!fields.some(field => /(?:eval|score)/i.test(field)));
@@ -119,7 +121,7 @@ test('the full-game allocation is stable and never substitutes a reaction for an
       assert.doesNotMatch(message.text, /[+−-]\d+\.\d+|\bcentipawns?\b|\bM\d+\b/i);
       assert.equal(message.personality, voice);
       assert.equal(message.perspective, 'shared');
-      if (message.humour && voice !== spectator) assert.ok(voice === 'enthusiastic' && !result.messages[index - 1]?.humour);
+      if (message.humour && voice !== spectator && !message.absence && !message.silent) assert.ok(voice === 'enthusiastic' && !result.messages[index - 1]?.humour);
     }
   }
 });
@@ -134,8 +136,7 @@ test('close engine choices are named and quiet development names the piece and s
   const direct = planCoachReview(entries, game.tiles, game.headers, 'both', 'analytical').messages[0];
   for (const message of [coach, direct]) {
     assert.match(message.text, /Nf3/);
-    assert.match(message.text, /d4/);
-    assert.match(message.text, /d4 and e5/);
+    assert.match(message.text, /d4 and e5|knight from g1 to f3/);
     assert.doesNotMatch(message.text, /Either choice is fine/);
   }
   assert.notEqual(coach.text, direct.text);
@@ -193,14 +194,15 @@ test('personality defaults and ending text respect the recorded PGN result', () 
   const cases = [
     [{ Result: '1-0', Termination: 'Black resigned' }, /Black resign/],
     [{ Result: '0-1', Termination: 'White resigned' }, /White resign/],
-    [{ Result: '1/2-1/2', Termination: 'Black ran out of time' }, /Black ran out of time|time expired/i],
-    [{ Result: '1/2-1/2', Termination: 'draw by agreement' }, /agreement|agreed|called it a draw/i],
+    [{ Result: '1/2-1/2', Termination: 'Black ran out of time' }, /White runs out of time|Black ran out of time|clock|time expired|time expires/i],
+    [{ Result: '1/2-1/2', Termination: 'draw by agreement' }, /agreement|agreed|called it a draw| agree/i],
     [{ Result: '1-0' }, /result|reason|1-0/i],
     [{ Result: '*' }, /result|record ends/i],
   ];
   for (const [headers, expected] of cases) {
     const result = planCoachReview([], game.tiles, headers);
-    assert.match(result.messages.at(-1).text, expected);
+    const final = result.messages.at(-1);
+    assert.match([final.text, ...(final.events ?? []).map(event => event.text)].join(' '), expected);
   }
 });
 
@@ -246,4 +248,72 @@ test('missing or report-like chess fragments cannot reach public dialogue', () =
   for (const fragment of ['the continuation confirms a net piece gain', 'another playable choice', 'the engine approves']) {
     assert.deepEqual(choicesFor(coachCase('great', { ...good, playedReason: fragment }), 'shared', 'enthusiastic'), []);
   }
+});
+
+test('Uninterested departs once, stays silent for six plies and returns before terminal commentary', () => {
+  const setup = { gameId: 'test', plyCount: 13, probability: 1 };
+  const schedule = scheduleAbsence(setup);
+  assert.equal(schedule[1], 'departure');
+  assert.deepEqual(schedule.slice(2, 8), Array(6).fill('silent'));
+  assert.equal(schedule[8], 'return');
+  assert.equal(scheduleAbsence({ ...setup, terminalPly: 5 })[5], 'return-terminal');
+  assert.ok(scheduleAbsence({ ...setup, probability: 0 }).every(status => status === 'normal'));
+  const game = River.fromPGN(readFileSync(new URL('fixtures/analysis-stress.pgn', import.meta.url), 'utf8'));
+  const plan = side => planCoachReview([], game.tiles, game.headers, side, 'uninterested');
+  assert.deepEqual(plan('w').messages.map(move => [move.absence, Boolean(move.silent)]),
+    plan('b').messages.map(move => [move.absence, Boolean(move.silent)]));
+  assert.ok(plan('w').messages.filter(move => move.silent).every(move => move.text === ''));
+});
+
+test('v4.2 gives rare board events and actual mate their own paragraph and summary', () => {
+  const castle = River.fromPGN('[SetUp "1"]\n[FEN "5k2/R7/8/1B6/2B5/8/8/4K2R w K - 0 1"]\n\n1. O-O# 1-0');
+  const move = castle.tiles[0];
+  assert.equal(move.san, 'O-O#');
+  for (const voice of catalogue.personalities) {
+    assert.equal(planCoachReview([], castle.tiles, castle.headers, 'both', voice).messages[0].scenario, 'castle-mate');
+    assert.equal(coachSummary([], castle.headers, castle.tiles, voice).id, 'castle-mate');
+  }
+  const ep = River.fromPGN('[SetUp "1"]\n[FEN "4k3/8/8/4Pp2/8/8/8/4R1K1 w - f6 0 1"]\n\n1. exf6+ *');
+  const review = planCoachReview([], ep.tiles, ep.headers);
+  assert.equal(review.messages[0].scenario, 'en-passant-discovery');
+  for (const promotion of ['R', 'N', 'B']) {
+    const game = River.fromPGN('[SetUp "1"]\n[FEN "7k/P7/8/8/8/8/7P/4K3 w - - 0 1"]\n\n1. a8=' + promotion + ' *');
+    assert.equal(planCoachReview([], game.tiles, game.headers).messages[0].scenario, 'underpromotion-actual');
+  }
+  const queens = River.fromPGN('[SetUp "1"]\n[FEN "4k3/4q3/8/8/8/8/4Q3/4K3 w - - 0 1"]\n\n1. Qxe7+ Kxe7 1/2-1/2');
+  assert.equal(coachSummary([], queens.headers, queens.tiles).id, 'last-queens-draw');
+});
+
+test('draw offer and acceptance are event lines and a claim is separate from a draw result', () => {
+  const game = River.fromPGN('1. Nf3 Nf6 2. Ng1 Ng8 3. Nf3 Nf6 4. Ng1 Ng8 5. e4 *');
+  const plain = { Result: '1/2-1/2' };
+  assert.equal(coachSummary([], plain, game.tiles).id, 'unknown-draw');
+  assert.equal(planCoachReview([], game.tiles, game.headers).messages[7].scenario, 'draw-repetition-claim-available');
+  const moves = game.tiles.slice(0, 8);
+  const claimed = { ...plain, Termination: 'White claimed a draw by threefold repetition' };
+  const last = planCoachReview([], moves, claimed).messages[7];
+  assert.notEqual(last.scenario, 'draw-repetition-claim-available');
+  assert.equal(last.events[0].scenario, 'event-draw-claimed');
+  assert.equal(coachSummary([], claimed, moves).id, 'threefold');
+  const agreement = { ...plain, BestMoveDrawEvents: '2:White:offer,2:Black:decline,8:Black:offer,8:White:accept' };
+  const timeline = recordedDrawEvents(agreement, moves);
+  assert.deepEqual(timeline.get(2).map(event => event.id), ['event-draw-offered', 'event-draw-declined']);
+  assert.deepEqual(timeline.get(8).map(event => event.id), ['event-draw-offered', 'event-draw-accepted']);
+  assert.equal(planCoachReview([], moves, agreement).messages.length, 8);
+  assert.equal(coachSummary([], agreement, moves).id, 'accepted-after-offer');
+  assert.equal(recordedDrawEvents({ ...agreement, Result: '1-0' }, moves).size, 0);
+});
+
+test('whole-game mate tracking compares attacker turns and rejects a lengthened route', () => {
+  const game = River.fromPGN('1. f3 e5 2. g4 Qh4# 0-1');
+  const start = game.tiles[1];
+  const mate = line(new Chess(start.before), ['e5', 'g4', 'Qh4#'], 2, 'mate');
+  const entries = [{}, { best: mate, played: mate }, {}, {}];
+  const { segment } = matingRun(entries, game.tiles);
+  assert.equal(segment.turns, 2);
+  assert.equal(segment.distance, 2);
+  const longer = [{}, { best: mate, played: { ...mate, score: { type: 'mate', value: 3 } } }, {}, {}];
+  assert.equal(matingRun(longer, game.tiles).detour, true);
+  assert.equal(matingRun(longer, game.tiles).segment, undefined);
+  assert.equal(gameSummaryEvidence([], game.headers, game.tiles).verifiedFlags.foolsMate, true);
 });
