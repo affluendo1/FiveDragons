@@ -19,7 +19,7 @@ body { background: radial-gradient(ellipse 80% 40rem at 28% -12rem, var(--page-t
 .workspace-header h1 { position: static; width: auto; height: auto; clip-path: none; font: 600 clamp(36px, 4.8vw, 67px)/.94 var(--serif); }
 .workspace-header .position-button { margin-left: auto; min-height: 42px; border-radius: 10px; }
 .review-flip { display: none; }
-.hall-nav { display: flex; padding: 0; border: 0; background: transparent; margin: 0; }
+.hall-nav { display: flex; width: auto; padding: 0; border: 0; border-radius: 0; background: transparent; margin: 0; }
 .hall-nav button {
   position: relative; display: flex; align-items: center; gap: 11px; justify-content: flex-start;
   color: var(--muted-strong); border: 1px solid transparent; background: transparent;

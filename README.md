@@ -1,6 +1,6 @@
 # BestMove Chess
 
-BestMove Chess is a free chess workbench for bot games, position exploration and post-game review. The current release is **1.6.0**.
+BestMove Chess is a free chess workbench for bot games, position exploration and post-game review. The current release is **1.6.1**.
 
 [Open BestMove Chess](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md) · [1.5 audit and benchmarks](.pavilion/review-audit-1.5.md)
 
