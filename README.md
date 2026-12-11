@@ -1,6 +1,6 @@
 # BestMove Chess
 
-BestMove Chess is a free chess workbench for bot games, position exploration and post-game review. The current release is **1.7.0**.
+BestMove Chess is a free chess workbench for local games, position exploration and post-game review. The current release is **1.8.0**.
 
 [Open BestMove Chess](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md) · [1.5 audit and benchmarks](.pavilion/review-audit-1.5.md)
 
@@ -24,12 +24,12 @@ Use `npm run preview` to serve the production build. Production is a static GitH
 - Import a position or a game's main line through **FEN / PGN**. Copy FEN exports the current position. **Share** copies or downloads a PGN. While you inspect a Game Review alternative, Share still exports the original game.
 - **Move Spectrum** compares the legal roots at a common depth. Expand the ranked list to preview alternatives and compare their resulting evaluations and losses. Choose Search deeper for more time on the current position. **Tactics** shows plans for both sides, counters, mate and material alerts, and draw routes. **Game review** shows progress and a two-player summary first. Start at move one. Next plays through to the next marked move, Show line plays up to six plies, and Best demonstrates the preferred move. The transport arrows move one ply at a time. Choose Every move for the Next action to do the same.
 - **Release notes** opens the changelog inside the application. Settings persist on the device. Board positions and games remain in the current session, so export a PGN to keep them.
-- **Play** keeps its own timed game against the browser-local bot. Strength labels range from 400 to 2400 and are approximate. Premove during the bot’s turn, right-click a square to highlight it, or right-drag to draw an arrow. Clicking the board normally clears manual markings. Use the history to inspect earlier moves while the clock keeps running. Coaching and suggestion arrows are optional and start off.
+- **Play** offers timed games against the bot or both sides on one device. Bot strength labels range from 400 to 2400 and are approximate. Premove during the bot’s turn, right-click a square to highlight it, or right-drag to draw an arrow. Clicking the board normally clears manual markings. Use the history to inspect earlier moves while the clock keeps running. Bot coaching and suggestion arrows are optional and start off.
 - **Search Chess.com games** in Game review imports a public standard-chess game from the selected username and month. Leave the month blank to use the latest archive. PGN import is available when the archive is unreachable.
 - **Set up position** lets you arrange pieces freely and choose the names, turn and castling rights. Applying the setup checks that the position can be analysed as standard chess.
 - The **Tactics** perspective follows the near side of the analysis board. Tap an idea to see its move on the preview board. Flip changes which opportunities are yours and which belong to the opponent.
 
-On a phone, switch between the Play, Analyse and Game Review workspaces from the bottom bar. Swipe the analysis panel to switch between Lines, Spectrum and Tactics. On desktop the workspaces are in the side rail, with inline move history on wider screens. Game Review opens with a scorecard and clickable momentum graph. The coach explains the selected move, matching the colour of the badge on its destination square. Desktop has a vertical move list and replay controls, and phones have a swipeable move strip.
+On a phone, switch between the Play, Analyse and Game Review workspaces from the bottom bar. Swipe the analysis panel to switch between Lines, Spectrum and Tactics. On desktop the workspaces are in the side rail, with inline move history on wider screens. Game Review opens on the final position with a scorecard and clickable momentum graph. The coach explains the selected move, matching the colour of the badge on its destination square. Desktop has a vertical move list and replay controls, and phones have a swipeable move strip.
 
 ## Review notes and limits
 

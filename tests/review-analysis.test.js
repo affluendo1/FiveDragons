@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { River, tileCode, handStatus } from '../pavilion/hand.js';
 import { expectedScore, classifyTile, displayFortune, heavenlyHand } from '../pavilion/fortune.js';
-import { previousScore, rateLedger, ledgerPriority } from '../pavilion/ledger-pass.js';
+import { confirmMatingRuns, previousScore, rateLedger, ledgerPriority } from '../pavilion/ledger-pass.js';
 import { ledgerAccuracy, ledgerPerformance, gradeReason } from '../pavilion/ledger.js';
 import { materialWind } from '../pavilion/open-wall.js';
 import { tileIdea } from '../pavilion/tile-ideas.js';
@@ -14,6 +14,37 @@ import { reviewGrade, reviewTrail, historyGrade, reviewChartValue } from '../pav
 
 const game = River.fromPGN(readFileSync(new URL('fixtures/analysis-benchmark.pgn', import.meta.url), 'utf8'));
 const line = (pv, value, type = 'cp', depth = 18) => ({ pv: pv.split(' '), score: { type, value }, depth });
+
+const mate = value => ({ score: { type: 'mate', value } });
+const mateInTwo = [
+  { color: 'w', label: 'Blunder', best: { score: { type: 'cp', value: -80 } }, played: mate(-2) },
+  { color: 'b', label: 'Good', best: mate(2), played: mate(2) },
+  { color: 'w', label: 'Forced', best: mate(-1), played: mate(-1) },
+  { color: 'b', label: 'Best', terminal: 'mate', best: mate(1), played: mate(1) },
+];
+
+test('confirmed short mate grades the blunder, mating moves and checkmate without changing defence', () => {
+  const grades = confirmMatingRuns(mateInTwo);
+  assert.deepEqual(grades.map(entry => entry.label), ['Catastrophe', 'Best', 'Forced', 'Great']);
+  assert.equal(grades[0].mateRun, 2);
+  assert.equal(historyGrade(grades[0]), 'Catastrophe');
+  assert.equal(grades[2], mateInTwo[2]);
+  assert.equal(mateInTwo[0].label, 'Blunder');
+});
+
+test('an unconverted or delayed mate preserves every original grade', () => {
+  const [mistake, first, defence, finish] = mateInTwo;
+  const delayed = [mistake, { ...first, played: mate(3) }, defence, finish];
+  const missedFasterMate = [mistake, { ...first, best: mate(1) }, defence, finish];
+  const resigned = [mistake, first, defence];
+  const noMate = [mistake, first, defence, { ...finish, terminal: 'stalemate' }];
+  const alreadyLosing = [{ ...mistake, best: { score: { type: 'cp', value: -300 } } }, first, defence, finish];
+  const stalled = [{ ...mistake, played: mate(-3) }, { ...first, best: mate(3), played: mate(3) },
+    defence, { ...first, best: mate(3), played: mate(3) }, defence, finish];
+  for (const game of [delayed, missedFasterMate, resigned, noMate, alreadyLosing, stalled]) {
+    assert.equal(confirmMatingRuns(game), game);
+  }
+});
 
 test('benchmark reconstructs every exact position, promotion and terminal mate', () => {
   assert.equal(game.tiles.length, 148);

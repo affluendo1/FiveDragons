@@ -15,7 +15,7 @@
         <img src="./bestmove.svg" width="37" height="37" alt="">
         <span class="brand-wordmark">BestMove <small>Chess</small></span>
       </a>
-      <span class="edition">1.7.0</span>
+      <span class="edition">1.8.0</span>
       <div class="header-actions">
         <button class="button releases-button" type="button" data-action="releases" aria-label="Release notes"><span data-icon="book"></span><span class="header-label">Release notes</span></button>
         <button id="theme" class="icon-button" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme"><span data-icon="moon"></span></button>
@@ -61,8 +61,10 @@
         <div id="analysis-bottom"></div>
         <div id="board-caption" class="board-caption" hidden></div>
         <button id="board-alert" class="board-alert" type="button" data-action="tactical-alert" aria-live="polite" hidden></button>
-        <div id="review-tape-slot" hidden></div>
-        <div id="review-mobile-transport" hidden></div>
+        <div id="review-mobile-replay" hidden>
+          <div id="review-tape-slot"></div>
+          <div id="review-mobile-transport"></div>
+        </div>
         <ul id="review-arrow-key" class="review-arrow-key" aria-label="Review arrows" hidden></ul>
         <div class="board-toolbar">
         <div class="board-controls">
@@ -235,7 +237,7 @@
     </div>
 
     <div class="workspace" id="play-workspace" hidden>
-      <section class="board-area play-board" aria-label="Bot game">
+      <section class="board-area play-board" aria-label="Chess game">
         <div id="play-top"></div>
         <div class="table-frame">
           <div id="play-table" class="table" role="group" aria-label="Game chessboard"></div>
@@ -248,20 +250,21 @@
           <button type="button" class="button" data-match="cancel-premove" hidden>Cancel premove</button>
         </div>
       </section>
-      <aside class="play-side" aria-label="Bot game controls">
+      <aside class="play-side" aria-label="Game controls">
         <form id="new-match" class="tide-dock match-card">
-          <h2>Play the bot</h2>
-          <label>Your name <input name="player" placeholder="You" maxlength="24" autocomplete="off"></label>
+          <h2>New game</h2>
+          <label>Opponent <select name="opponent"><option value="bot">BestMove bot</option><option value="local">Local two-player / Play both sides</option></select></label>
+          <label><span id="play-player-label">Your name</span><input name="player" placeholder="You" maxlength="24" autocomplete="off"></label>
+          <label data-local-option hidden>Black name <input name="blackPlayer" placeholder="Black" maxlength="24" autocomplete="off"></label>
           <div class="match-options">
-            <label>Bot level <select name="level">
+            <label data-bot-option title="Approximate Elo strength">Bot level <select name="level">
               <option value="400">400 · Beginner</option><option value="800" selected>800 · Casual</option>
               <option value="1200">1200 · Club</option><option value="1600">1600 · Advanced</option>
               <option value="2000">2000 · Expert</option><option value="2400">2400 · Master</option>
             </select></label>
-            <label>Play as <select name="color"><option value="w">White</option><option value="b">Black</option><option value="random">Random</option></select></label>
+            <label data-bot-option>Play as <select name="color"><option value="w">White</option><option value="b">Black</option><option value="random">Random</option></select></label>
             <label>Time control <select name="clock"><option value="3+2">3 + 2</option><option value="5+0">5 minutes</option><option value="10+0" selected>10 minutes</option><option value="15+10">15 + 10</option></select></label>
           </div>
-          <p class="section-note">Levels are approximate Chess.com-style targets. Games run locally.</p>
           <button class="button primary" type="submit">Start game</button>
         </form>
         <section class="tide-dock match-card play-history" aria-label="Play move history">
@@ -276,7 +279,7 @@
           </div>
           <div class="play-history-list" id="play-history"></div>
         </section>
-        <section class="tide-dock match-card" aria-label="Game assistance">
+        <section class="tide-dock match-card" aria-label="Game actions">
           <label class="match-check"><input type="checkbox" name="coach"> Bot coaching</label>
           <label class="match-check"><input type="checkbox" name="assist"> Show suggestion arrows</label>
           <div class="coach-card" hidden>
@@ -291,7 +294,7 @@
         </section>
       </aside>
     </div>
-    <footer><span>BestMove Chess · 1.7.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
+    <footer><span>BestMove Chess · 1.8.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
   </main>
 
   <dialog id="share-dialog" aria-labelledby="share-title"><div class="dialog-shell">

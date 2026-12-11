@@ -28,9 +28,7 @@
 .spectrum-ranked { display: block; }
 .spectrum-move[data-recorded] { outline: 2px solid var(--gold); outline-offset: -2px; }
 @media (max-width: 735px) {
-  [data-review-move] #analysis-workspace { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
   [data-review-move] .board-area { min-width: 0; }
-  [data-review-move] .board-body { width: min(100%, max(235px, calc(100dvh - 365px))); margin-inline: auto; }
   [data-review-move] .board-meta, [data-review-move] .board-controls, [data-review-move] .board-tools,
   [data-review-move] #board-caption { display: none !important; }
   [data-review-move] .seat-bar { min-height: 31px; }

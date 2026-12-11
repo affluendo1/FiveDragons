@@ -29,6 +29,8 @@ export class Sparring {
       : queuedSteps(this.river.hand, square, this.side);
     const form = this.find('#new-match');
     try { form.elements.player.value = localStorage.getItem('bestmove.player') ?? ''; } catch {}
+    form.elements.opponent.addEventListener('change', () => this.syncOpponent(form));
+    this.syncOpponent(form);
     form.addEventListener('submit', event => {
       event.preventDefault();
       if (this.live() && !confirm('Start a new game and end the current one?')) return;
@@ -36,7 +38,10 @@ export class Sparring {
     });
     root.addEventListener('click', event => {
       const action = event.target.closest('[data-match]')?.dataset.match;
-      if (action === 'resign' && this.live()) this.finish('You resigned', opposite(this.side));
+      if (action === 'resign' && this.live()) {
+        const side = this.local ? this.river.hand.turn() : this.side;
+        this.finish((this.local ? this.names[side] : 'You') + ' resigned', opposite(side));
+      }
       if (action === 'draw' && this.live() && this.isTurn() && this.canClaim()) this.finish('Draw claimed');
       if (action === 'review' && this.river.tiles.length) this.analyse(this.river);
       if (action === 'hint') this.hint();
@@ -69,11 +74,20 @@ export class Sparring {
   }
 
   live() { return this.started && !this.result; }
-  isTurn() { return this.river.hand.turn() === this.side; }
-  coachOn() { return this.find('[name=coach]').checked; }
-  assistOn() { return this.find('[name=assist]').checked; }
+  isTurn() { return this.local || this.river.hand.turn() === this.side; }
+  coachOn() { return !this.local && this.find('[name=coach]').checked; }
+  assistOn() { return !this.local && this.find('[name=assist]').checked; }
   canClaim() { return handStatus(this.river.hand).note.includes('draw claim available'); }
   show(pavilion) { this.pavilion = pavilion; this.paint(); }
+
+  syncOpponent(form) {
+    const local = form.elements.opponent.value === 'local';
+    for (const field of form.querySelectorAll('[data-bot-option]')) field.hidden = local;
+    form.querySelector('[data-local-option]').hidden = !local;
+    form.querySelector('#play-player-label').textContent = local ? 'White name' : 'Your name';
+    form.elements.player.placeholder = local ? 'White' : 'You';
+    form.toggleAttribute('data-local-options', local);
+  }
 
   start(data) {
     this.controller?.abort();
@@ -81,10 +95,14 @@ export class Sparring {
     clearInterval(this.timer);
     const siteName = String(data.get('player')).trim();
     try { localStorage.setItem('bestmove.player', siteName); } catch {}
-    this.side = data.get('color') === 'random' ? (Math.random() < .5 ? 'w' : 'b') : data.get('color');
+    this.local = data.get('opponent') === 'local';
+    const color = data.get('color');
+    this.side = this.local ? 'w' : color === 'random' ? (Math.random() < .5 ? 'w' : 'b') : color;
     this.level = +data.get('level');
-    this.names = { [this.side]: siteName || 'You', [opposite(this.side)]: 'BestMove ' + this.level };
-    this.river = new River(undefined, [], { White: this.names.w, Black: this.names.b, Event: 'BestMove bot game' });
+    this.names = this.local ? { w: siteName || 'White', b: String(data.get('blackPlayer')).trim() || 'Black' } :
+      { [this.side]: siteName || 'You', [opposite(this.side)]: 'BestMove ' + this.level };
+    this.river = new River(undefined, [], { White: this.names.w, Black: this.names.b,
+      Event: this.local ? 'BestMove local game' : 'BestMove bot game' });
     this.result = null;
     this.error = '';
     this.started = true;
@@ -109,16 +127,18 @@ export class Sparring {
 
   paint() {
     this.root.toggleAttribute('data-match-started', Boolean(this.started));
+    this.root.toggleAttribute('data-local-match', Boolean(this.local));
     const display = { ...this.pavilion, flipped: this.flipped ?? this.side === 'b' };
     const ply = this.historyPly ?? this.river.index;
     const shown = this.historyPly === null || this.historyPly === undefined ? this.river
       : { hand: this.river.replay(ply), tiles: this.river.tiles, index: ply };
-    this.board.inputColor = this.side;
+    this.board.inputColor = this.local ? this.river.hand.turn() : this.side;
     this.board.show(shown.hand, this.river.tiles[ply - 1], display, !this.live() || shown !== this.river);
     showSeats([this.find('#play-top'), this.find('#play-bottom')], shown, display.flipped ? 'b' : 'w', this.names, display, this.started);
     this.paintHistory();
-    this.find('#match-state').textContent = this.result || this.error || (!this.started ? 'Choose your opponent and start a game.'
-      : this.isTurn() ? 'Your turn' + (this.river.hand.inCheck() ? ' · Check' : '') : 'Bot is thinking…');
+    const mover = this.local ? this.names[this.river.hand.turn()] + ' to move' : 'Your turn';
+    this.find('#match-state').textContent = this.result || this.error || (!this.started ? ''
+      : this.isTurn() ? mover + (this.river.hand.inCheck() ? ' · Check' : '') : 'Bot is thinking…');
     this.find('[data-match=resign]').disabled = !this.live();
     this.find('[data-match=review]').disabled = !this.result || !this.river.index;
     this.find('[data-match=draw]').hidden = !this.live() || !this.isTurn() || !this.canClaim();
@@ -228,7 +248,7 @@ export class Sparring {
 
   next() {
     this.controller?.abort();
-    if (!this.live()) return;
+    if (!this.live() || this.local) return;
     if (this.isTurn()) {
       if (!this.queue) this.updateHints();
       return;
@@ -343,13 +363,7 @@ export class Sparring {
     }
     this.find('[data-match=copy]').disabled = !this.river.index;
     panel.replaceChildren();
-    if (!this.river.index) {
-      const empty = document.createElement('p');
-      empty.className = 'play-history-empty';
-      empty.textContent = 'Moves appear here as you play.';
-      panel.append(empty);
-      return;
-    }
+    if (!this.river.index) return;
     this.river.tiles.forEach((move, index) => {
       if (move.color === 'w') {
         const n = document.createElement('span');

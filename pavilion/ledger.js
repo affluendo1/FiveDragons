@@ -15,7 +15,7 @@ export function handPhase(hand) {
   return Number(hand.fen().split(' ')[5]) <= 10 ? 'Opening' : 'Middlegame';
 }
 
-const gradeCeilings = { Inaccuracy: 82, Mistake: 58, Miss: 64, Blunder: 30 };
+const gradeCeilings = { Inaccuracy: 82, Mistake: 58, Miss: 64, Blunder: 30, Catastrophe: 30 };
 
 function scoredEntries(entries) {
   return entries.filter(entry => entry.label !== 'Forced' && Number.isFinite(entry.pointLoss));
@@ -50,12 +50,16 @@ export function ledgerPerformance(entries, opponentRating) {
 }
 
 export function gradeReason(entry, move, pinned = false) {
+  if (!pinned && entry?.label === 'Catastrophe') {
+    const attacker = entry.color === 'w' ? 'Black' : 'White';
+    return 'From a roughly equal position, this gave ' + attacker + ' a forced mate in ' + entry.mateRun + ', which they found.';
+  }
   if (entry?.terminal && !pinned) {
-    if (entry.terminal === 'mate') return 'This delivers checkmate. The king has no legal escape, block or capture.';
+    if (entry.terminal === 'mate') return 'This move delivers checkmate.';
     if (entry.terminal === 'stalemate') return 'The opponent has no legal move and their king is outside check, so the game is drawn.';
     return 'This position is drawn by ' + entry.terminal + '.';
   }
-  if (entry?.label === 'Forced') return 'This was the only legal move. Forced moves are excluded from accuracy.';
+  if (entry?.label === 'Forced') return 'This was the only legal move.';
   if (!entry?.best || !entry.played || entry.label === 'Unrated') return 'Stockfish didn’t reach sufficient depth for a reliable comparison. ' + (tileIdea(move)?.detail ?? tilePurpose(move));
   const best = readWind(move.before, entry.best.pv, 6);
   const played = pinned ? best : readWind(move.before, entry.played.pv, 6);
@@ -142,7 +146,7 @@ export function reviewArrows(entry, move, pinned = false) {
     ? pearlLine(move.before, [preferred])[0] : null;
   const best = alternative && { ...alternative, label: 'B', role: 'Best alternative', tone: 'best' };
   if (pinned) return best ? [{ ...best, selected: true }] : [];
-  const tone = entry.label === 'Blunder' ? 'blunder' :
+  const tone = ['Blunder', 'Catastrophe'].includes(entry.label) ? 'blunder' :
     ['Mistake', 'Miss', 'Inaccuracy'].includes(entry.label) ? 'bad' : 'good';
   const arrows = [{ code: played, san: move.san, label: 'P', role: 'Played', tone, selected: true }];
   if (best) arrows.push(best);

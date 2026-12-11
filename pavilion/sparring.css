@@ -33,13 +33,15 @@
 }
 .match-card .match-check { display: flex; align-items: center; gap: 6px; }
 .match-options { display: grid; gap: 7px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#new-match[data-local-options] .match-options { grid-template-columns: 1fr; }
+[data-local-match] .match-card .match-check { display: none; }
 .match-state { padding: 7px 2px; font-size: 13px; color: var(--gold-bright); }
+.match-state:empty { display: none; }
 .play-tools { display: flex; flex-wrap: wrap; gap: 6px; }
 .play-tools .button { min-height: 34px; }
 .play-tools [aria-pressed='true'] { color: var(--gold-bright); border-color: var(--edge); }
 .play-history-list { display: grid; grid-template-columns: 3ch repeat(2, minmax(0, 1fr)); gap: 3px; align-items: center; max-height: 150px; overflow-y: auto; }
-.play-history-list > span, .play-history-empty { color: var(--muted); }
-.play-history-empty { grid-column: 1 / -1; }
+.play-history-list > span { color: var(--muted); }
 [data-match-started] .play-history { order: -1; }
 .play-history .icon-button { min-height: 33px; width: 33px; flex-basis: 33px; }
 #play-copy-status { align-self: center; color: var(--muted); font-size: 11px; }

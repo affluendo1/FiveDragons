@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.8 · 1.8.0
+
+- Every reviewed move has a verdict and coaching note. The move list marks selected categories, and the scorecard expands with a single chevron.
+- Catastrophe marks an approximately equal position that gives up a short forced mate which the opponent actually delivers on schedule. The mating sequence is graded Best through the final checkmate, which is Great.
+- The review summary opens on the final position. Adjacent moves animate forward and back, while jumps render the destination immediately.
+- Play supports local two-player games on the same device, including clocks, history, PGN sharing and review.
+- Play, Analyse and Game Review use larger, borderless boards and consistent footer placement on desktop and mobile.
+
 ## 1.7 · 1.7.0
 
 ### Game Review

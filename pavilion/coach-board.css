@@ -66,7 +66,6 @@
 #review-overview-chart svg { height: clamp(108px, 13vh, 142px); width: 100%; }
 #review-graph-panel .review-chart svg { height: clamp(180px, 33vh, 310px); }
 #review-move-chart svg, #review-overview-chart svg { background: var(--bar); }
-#review-move-chart .section-note, #review-overview-chart .section-note { display: none; }
 #review-chart .graph-line { stroke: var(--gold); stroke-width: 2.5; }
 #review-chart .graph-fill { fill: color-mix(in srgb, var(--gold) 24%, transparent); }
 .review-axis { display: flex; justify-content: space-between; margin: 0 3%; color: var(--muted); font-size: 10px; }
@@ -82,7 +81,7 @@
 .seat-card .seat-accuracy strong { padding: 5px 8px; min-width: 55px; font-size: clamp(19px, 5vw, 26px); border-radius: 7px; background: var(--raised); color: var(--ink); }
 .seat-card[data-color='white'] .seat-accuracy strong { color: #24312b; background: #e9ddbf; }
 .review-highlights {
-  background: linear-gradient(115deg, var(--gold-tint), var(--bar)); border-color: var(--edge);
+  background: var(--gold-tint); border-color: var(--edge);
   padding: 10px; margin: 5px 0; border-radius: 12px;
 }
 .review-highlights h2 { color: var(--gold-bright); font-size: 25px; margin: 0 0 7px; }
@@ -102,7 +101,12 @@
 .grade-table td .button { min-height: 36px; min-width: 36px; border-color: transparent; color: var(--quality); font-size: 16px; }
 .grade-table td .button:hover { border-color: var(--hall-hairline); color: var(--ink); }
 .review-breakdown:not(:has(.review-classifications[open])) [data-more-grade] { display: none; }
-.review-classifications > summary { cursor: pointer; color: var(--gold-bright); padding: 10px 4px; text-align: center; font-size: 12px; }
+.review-classifications > summary {
+  display: grid; place-items: center; cursor: pointer; min-height: 44px; color: var(--gold-bright);
+  list-style: none;
+}
+.review-classifications > summary::-webkit-details-marker { display: none; }
+.review-classifications[open] > summary svg { transform: rotate(180deg); }
 .review-metrics { padding: 9px; border: 1px solid var(--hall-hairline); border-radius: 11px; background: var(--bar); font-size: 12px; }
 .review-metrics h2 { color: var(--gold-bright); font: 600 23px/1 var(--serif); margin: 0 0 7px; }
 .review-metrics .phase-row { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr); gap: 4px; align-items: center; }
@@ -119,6 +123,7 @@
 [data-quality='mistake'] { --quality: #f3ac7a; }
 [data-quality='miss'] { --quality: #f3a5a9; }
 [data-quality='blunder'] { --quality: #ff9190; }
+[data-quality='catastrophe'] { --quality: #d4a3ff; }
 :root[data-theme='light'] [data-quality='brilliant'] { --quality: #126d61; }
 :root[data-theme='light'] [data-quality='great'] { --quality: #315d89; }
 :root[data-theme='light'] [data-quality='book'] { --quality: #78501e; }
@@ -129,9 +134,12 @@
 :root[data-theme='light'] [data-quality='mistake'] { --quality: #984216; }
 :root[data-theme='light'] [data-quality='miss'] { --quality: #973d50; }
 :root[data-theme='light'] [data-quality='blunder'] { --quality: #a82c36; }
+:root[data-theme='light'] [data-quality='catastrophe'] { --quality: #7723ad; }
 .grade-mark {
   border-radius: 5px 10px 5px 10px; background: var(--badge-surface); font-weight: 800;
 }
+.grade-mark.has-art { border: 0; border-radius: 0; background: none; box-shadow: none; }
+.grade-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
 #analysis-workspace .review-stamp { z-index: 3; font-size: clamp(10px, 4cqw, 21px); line-height: 1; }
 #analysis-workspace .square[data-reviewed]:not(.check) {
   background-image: linear-gradient(color-mix(in srgb, var(--quality) 58%, transparent), color-mix(in srgb, var(--quality) 58%, transparent));
@@ -139,12 +147,12 @@
 }
 [data-workbench='overview'] #analysis-workspace :is(.board-meta, .board-toolbar, .board-caption),
 [data-workbench='review'] #analysis-workspace .board-toolbar { display: none !important; }
+[data-review-game][data-workbench='overview'] #analysis-workspace .board-area { display: grid; }
 
 @media (min-width: 736px) {
   [data-review-game][data-workbench='overview'] #analysis-workspace {
-    grid-template-columns: minmax(0, min(62%, max(340px, calc(100dvh - 195px)), 1050px)) minmax(0, 1fr);
+    grid-template-columns: minmax(0, min(66%, max(370px, calc(100dvh - 155px)), 1120px)) minmax(0, 1fr);
   }
-  [data-review-game][data-workbench='overview'] #analysis-workspace .board-area { display: grid; }
   :root:is([data-workbench='overview'], [data-workbench='review']) .workspace-header h1 { font-size: clamp(30px, 3.4vw, 48px); }
   :root:is([data-workbench='overview'], [data-workbench='review']) .workspace-header .workspace-share { margin-left: 0; }
   [data-workbench='overview'] #analysis-workspace .review-overview { grid-template-columns: minmax(0,1fr); }
@@ -180,10 +188,20 @@
   [data-review-move] #review-eval-slot { margin-block: 2px 7px; }
   [data-review-move] #review-card-slot { margin-block: 0 6px; }
   [data-review-move] #review-card-slot .grade-heading { font: 690 14px/1.2 'Inter Variable', sans-serif; }
-  [data-review-move] .board-body { width: min(100%, max(244px, calc(100dvh - 472px))); }
+  [data-review-move] .board-body { width: 100%; }
   [data-review-move] .seat-bar { min-height: 28px; }
   [data-review-move] .seat-bar small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  [data-review-move] #review-tape-slot { margin-top: 3px; min-width: 0; }
+  #review-mobile-replay {
+    display: grid; grid-template-columns: 38px repeat(3, minmax(0, 1fr)) 38px;
+    align-items: center; gap: 3px; margin-block: 4px;
+  }
+  #review-tape-slot { grid-area: 1 / 2 / auto / 5; min-width: 0; }
+  #review-mobile-transport, #review-mobile-transport .review-transport { display: contents; }
+  #review-mobile-transport [data-action='previous'] { grid-area: 1 / 1; }
+  #review-mobile-transport [data-action='next'] { grid-area: 1 / 5; }
+  #review-mobile-transport [data-action='first'] { grid-area: 2 / 2; }
+  #review-mobile-transport #review-autoplay { grid-area: 2 / 3; }
+  #review-mobile-transport [data-action='last'] { grid-area: 2 / 4; }
   #review-tape-slot #review-history-slot { border: 0; }
   #review-tape-slot .history {
     display: flex; gap: 2px; overflow: auto hidden; scrollbar-width: thin;
@@ -194,21 +212,16 @@
     min-height: 41px; border: 0; background: transparent;
   }
   #review-tape-slot .move-button { min-height: 40px; padding-inline: 6px; }
-  [data-workbench='overview'] #analysis-workspace:has(#review-overview:not([hidden])) {
-    padding-bottom: 59px;
-  }
   #review-mobile-start {
     position: fixed; inset: auto 0 calc(var(--app-rail) + env(safe-area-inset-bottom)); z-index: 5;
     width: min(100%, 520px); margin: 0 auto; padding: 6px 9px;
     border: 1px solid var(--hall-hairline); border-radius: 11px 11px 0 0; background: var(--bar);
   }
   #review-mobile-start .review-entrance .button { min-height: 44px; }
-  [data-review-move] .top-inner { min-height: 45px; }
   [data-review-move] .workspace-header .position-button { font-size: 11px; }
   #review-trail { padding: 5px 7px; background: var(--bar); border-top: 1px solid var(--line); }
-  #review-mobile-transport .icon-button { min-height: 39px; }
+  #review-mobile-transport .icon-button { min-height: 42px; }
   .review-highlights .review-moments { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .review-classifications summary { min-height: 44px; }
   .grade-table td .button { min-height: 42px; min-width: 42px; }
 }
 @media (max-width: 380px) {

@@ -1,5 +1,5 @@
 import { displayFortune, fortuneValue } from './fortune.js';
-import { ledgerAccuracy, ledgerPerformance, phaseNames } from './ledger.js';
+import { gradeReason, ledgerAccuracy, ledgerPerformance, phaseNames } from './ledger.js';
 import { seatsFor, seatPortrait } from './seats.js';
 import { decisionSwing, momentName, reviewError, reviewGrade, historyGrade, reviewChartValue } from './review-trail.js';
 import { pearlLine } from './hand.js';
@@ -12,12 +12,20 @@ const node = (tag, className, text) => {
   return element;
 };
 const id = name => document.getElementById(name);
-const annotations = { Brilliant: '!!', Great: '!', Inaccuracy: '?!', Mistake: '?', Blunder: '??' };
+const gradeLabels = ['Brilliant', 'Great', 'Book', 'Best', 'Excellent', 'Good', 'Forced', 'Inaccuracy', 'Mistake', 'Miss', 'Blunder'];
 
 export function gradeBadge(label) {
-  const mark = node('span', 'grade-mark', annotations[label]);
-  if (!annotations[label]) mark.innerHTML = seal('grade' + (label === 'Pending' ? 'Unrated' : label));
-  mark.dataset.quality = label.toLowerCase();
+  const mark = node('span', 'grade-mark');
+  const quality = label.toLowerCase();
+  if (gradeLabels.includes(label) || label === 'Catastrophe') {
+    const art = node('img');
+    art.alt = '';
+    art.draggable = false;
+    art.src = import.meta.env.BASE_URL + 'grades/' + quality + '.webp';
+    mark.classList.add('has-art');
+    mark.append(art);
+  } else mark.innerHTML = seal('gradeUnrated');
+  mark.dataset.quality = quality;
   mark.setAttribute('aria-hidden', 'true');
   return mark;
 }
@@ -76,8 +84,9 @@ export function drawReviewOverview(report, headers, tiles) {
   row.append(node('th', '', 'Classification'), node('th', '', 'White'), node('th', '', 'Symbol'), node('th', '', 'Black'));
   head.append(row);
   const body = node('tbody');
-  const labels = ['Brilliant', 'Great', 'Book', 'Best', 'Excellent', 'Good', 'Inaccuracy', 'Mistake', 'Miss', 'Blunder'];
-  const collapsed = new Set(['Brilliant', 'Great', 'Best', 'Mistake', 'Miss', 'Blunder']);
+  const labels = report.entries.some(entry => entry.label === 'Catastrophe')
+    ? [...gradeLabels, 'Catastrophe'] : gradeLabels;
+  const collapsed = new Set(['Brilliant', 'Great', 'Best', 'Mistake', 'Miss', 'Blunder', 'Catastrophe']);
   for (const label of labels) {
     const line = node('tr');
     line.dataset.quality = label.toLowerCase();
@@ -137,18 +146,20 @@ export function drawReviewOverview(report, headers, tiles) {
   }
   const overviewText = node('div', 'review-callout');
   overviewText.append(overview);
-  if (pivotal.length) overviewText.append(node('p', '', 'Start with ' + momentName(pivotal[0], tiles[pivotal[0].index - 1]) + ', the biggest missed chance.'));
-  else if (strong) overviewText.append(node('p', '', 'Look for ' + momentName(strong, tiles[strong.index - 1]) + ', one of the strongest moves.'));
   id('review-result').replaceChildren(coachSeal(), overviewText);
   const highlights = node('section', 'review-highlights');
-  highlights.append(node('h2', '', 'Highlights'));
-  highlights.append(lessons.children.length ? lessons : node('p', 'section-note', 'No critical moments found in the analysed moves.'));
+  highlights.append(node('h2', '', 'Highlights'), lessons);
+  highlights.hidden = !lessons.children.length;
 
   const breakdown = node('section', 'review-breakdown');
   breakdown.append(table);
   const classification = node('details', 'review-classifications');
   classification.open = expanded;
-  classification.append(node('summary', '', 'All classifications'));
+  const disclosure = node('summary');
+  disclosure.setAttribute('aria-label', 'Toggle all classifications');
+  disclosure.title = 'Toggle all classifications';
+  disclosure.innerHTML = seal('down');
+  classification.append(disclosure);
   breakdown.append(classification);
 
   const metrics = node('section', 'review-metrics');
@@ -160,19 +171,27 @@ export function drawReviewOverview(report, headers, tiles) {
     ['Game rating', performance.map(value => value ? '≈' + value.estimate : '—')],
   ]) {
     const row = node('div', 'phase-row');
-    row.append(node('span', '', name), ...values.map(value => node('strong', 'rating-value mono', value)));
+    const label = node('span', '', name);
+    if (name === 'Game rating') label.title = 'Rough performance estimate from one game against the recorded opponent.';
+    row.append(label, ...values.map(value => node('strong', 'rating-value mono', value)));
     metrics.append(row);
   }
-  metrics.append(node('p', 'section-note', 'Game rating is a rough estimate from one game.'));
   summary.replaceChildren(highlights, breakdown, metrics, phases);
 }
 
-export function drawMoveGrade(entry, move, preview) {
+export function drawMoveGrade(entry, move, preview, loading) {
   const panel = id('review-selection');
-  const label = preview === 'best' ? 'Best' : historyGrade(entry);
-  const score = preview === 'best' ? entry?.best?.score : entry?.played?.score;
-  const shown = preview === 'best' && entry?.best ? pearlLine(move.before, entry.best.pv.slice(0, 1))[0] : move;
-  const key = JSON.stringify([label, move?.before, shown?.san, score, preview]);
+  const best = preview === 'best';
+  const label = move ? best ? 'Best' : reviewGrade(entry) ?? (loading ? 'Pending' : 'Unrated') : null;
+  const score = best ? entry?.best?.score : entry?.played?.score;
+  const shown = best && entry?.best ? pearlLine(move.before, entry.best.pv.slice(0, 1))[0] ?? move : move;
+  let reason = '';
+  if (move) {
+    if (label === 'Pending') reason = 'Still analysing this move.';
+    else if (label === 'Book') reason = 'This follows the ' + entry.book.name + '.';
+    else reason = gradeReason(entry, move, best);
+  }
+  const key = JSON.stringify([label, move?.before, shown?.san, score, reason]);
   if (panel.dataset.key === key) return;
   panel.dataset.key = key;
   panel.replaceChildren();
@@ -185,7 +204,7 @@ export function drawMoveGrade(entry, move, preview) {
     const fullMove = move.before.split(' ')[5];
     heading.append(node('span', 'grade-san mono', fullMove + (shown.color === 'w' ? '. ' : '… ') + shown.san));
   } else heading.textContent = 'Starting position';
-  if (label) heading.append(node('span', 'grade-label', preview === 'best' ? 'Best move' : label));
+  if (label) heading.append(node('span', 'grade-label', best ? 'Best move' : label));
   title.append(heading);
   panel.dataset.quality = label?.toLowerCase() ?? '';
   if (score && move) {
@@ -194,6 +213,7 @@ export function drawMoveGrade(entry, move, preview) {
     title.append(number);
   }
   message.append(title);
+  if (reason) message.append(node('p', 'grade-reason', reason));
   coach.append(coachSeal(), message);
   panel.append(coach);
 }
@@ -210,7 +230,7 @@ export function drawReviewChart(report, index, seek) {
   svg.setAttribute('viewBox', '0 0 600 108');
   svg.setAttribute('preserveAspectRatio', 'none');
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', 'White evaluation by move. Select a point or use move history.');
+  svg.setAttribute('aria-label', 'Evaluation by move from White’s perspective');
   const part = entry => 16 + 568 * (entry - 1) / Math.max(1, report.total - 1);
   const range = report.entries.reduce((max, entry) => entry.played?.score.type === 'cp'
     ? Math.max(max, Math.abs(entry.played?.score.value)) : max, 1200);
@@ -249,5 +269,5 @@ export function drawReviewChart(report, index, seek) {
   const moveTotal = Math.ceil(report.total / 2);
   const ticks = new Set([0, .25, .5, .75, 1].map(fraction => Math.round(fraction * (moveTotal - 1)) + 1));
   for (const tick of ticks) axis.append(node('span', '', String(tick)));
-  chart.append(svg, axis, node('p', 'section-note', 'White above the centre line · Black below'));
+  chart.append(svg, axis);
 }

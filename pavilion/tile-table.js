@@ -186,7 +186,7 @@ export class TileTable {
     this.table.replaceChildren(...tiles);
   }
 
-  show(hand, latest, pavilion, ended) {
+  show(hand, latest, pavilion, ended, animate = true) {
     const previous = this.snapshot;
     const fen = hand.fen();
     const faces = facesOn(hand);
@@ -214,7 +214,7 @@ export class TileTable {
     if (previous && (changed || flipped)) {
       for (const animation of this.animations) animation.cancel();
       this.animations = [];
-      if (!pavilion.motion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!animate || !pavilion.motion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (flipped) {
         this.animations.push(this.table.animate([{ opacity: .73 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' }));
         return;
@@ -223,6 +223,7 @@ export class TileTable {
       const after = fen;
       const move = latest?.before === before && latest.after === after ? latest :
         oldMove?.before === after && oldMove.after === before ? { from: oldMove.to, to: oldMove.from } : null;
+      if (!move) return;
       const paths = flyingTiles(previous.faces, faces, move);
       const cellSize = this.table.clientWidth / 8;
       for (const [origin, target] of paths) {

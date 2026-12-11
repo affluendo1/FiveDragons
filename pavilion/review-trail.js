@@ -1,7 +1,7 @@
 import { expectedScore } from './fortune.js';
 
-const notable = new Set(['Brilliant', 'Great', 'Book', 'Inaccuracy', 'Mistake', 'Miss', 'Blunder']);
-export const reviewError = new Set(['Inaccuracy', 'Mistake', 'Miss', 'Blunder']);
+const notable = new Set(['Brilliant', 'Great', 'Book', 'Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe']);
+export const reviewError = new Set(['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe']);
 
 export function decisionSwing(entry) {
   if (!entry.best || !entry.played) return 0;

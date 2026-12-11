@@ -241,7 +241,6 @@ footer .text-button { padding: 3px 0; }
 }
 
 @media (max-width: 735px) {
-  .shell > footer { display: none; }
   .line-study { grid-template-columns: minmax(0, 1fr) 65px; }
 }
 @media (max-width: 735px) and (max-height: 700px) {
@@ -290,7 +289,6 @@ footer .text-button { padding: 3px 0; }
   .spectrum-slot { min-height: 39px; }
   .spectrum-scale { margin: 0; }
   .utility-button { min-height: 26px; }
-  .shell > footer { display: none; }
 }
 .preview-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .preview-line .preview-notation { flex: 1; }

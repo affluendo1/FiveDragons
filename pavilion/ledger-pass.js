@@ -74,3 +74,37 @@ export function ledgerPriority(entry) {
   const gap = (entry.played && entry.best) ? fortuneValue(entry.played.score) - fortuneValue(entry.best.score) : 0;
   return severity + (!entry.matched && gap >= 45 ? 4 : 0);
 }
+
+
+export function confirmMatingRuns(entries) {
+  const changes = new Map();
+  for (let index = 0; index < entries.length; index++) {
+    const mistake = entries[index];
+    const before = mistake.best?.score;
+    const after = mistake.played?.score;
+    if (before?.type !== 'cp' || Math.abs(before.value) > 125 ||
+        after?.type !== 'mate' || after.value < -3 || after.value >= 0) continue;
+    const distance = -after.value;
+    const attack = [];
+    let remaining = distance;
+    for (let turn = 0; turn < distance; turn++) {
+      const offset = index + 1 + turn * 2;
+      const entry = entries[offset];
+      const score = entry?.played?.score;
+      if (entry?.color === mistake.color || score?.type !== 'mate' ||
+          score.value < 1 || score.value > remaining) break;
+      const best = entry.best?.score;
+      if (best?.type === 'mate' && best.value > 0 && score.value > best.value) break;
+      attack.push(offset);
+      if (entry.terminal === 'mate') {
+        changes.set(index, { ...mistake, label: 'Catastrophe', mateRun: distance });
+        attack.forEach((ply, order) => {
+          changes.set(ply, { ...entries[ply], label: order === attack.length - 1 ? 'Great' : 'Best' });
+        });
+        break;
+      }
+      remaining = score.value - 1;
+    }
+  }
+  return changes.size ? entries.map((entry, index) => changes.get(index) ?? entry) : entries;
+}
