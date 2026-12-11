@@ -1,0 +1,35 @@
+move|Played move|PGN / River.tiles|SAN|Qh4+
+grade|Displayed classification|finalReview / reviewGrade|grade label|Miss
+best|First move of the preferred legal line|rateLedger.best.pv|SAN|Qxf7+
+reply|Reply in the specific branch being described|readWind / best or played PV|SAN|Kxh8
+followup|Later move in the same verified branch|readWind|SAN|Qf6+
+piece|Named piece with the role fixed by the component|Move piece type, capture or detector target|single piece name|bishop
+pieces|Named pieces participating in the plan|Proposed motif evidence|plural piece name|rooks
+target|A named target tied to a role and square|tileIdea targeted piece or a proposed threat|noun phrase|queen on d8
+target1|First verified target|tileIdea.targets or proposed motif data|noun phrase|king on e8
+target2|Second verified target|tileIdea.targets or proposed motif data|noun phrase|queen on d8
+square|Relevant board square|Move or motif evidence|algebraic square|f7
+squares|List of relevant squares|tilePurpose or proposed geometry detector|conjoined squares|d4 and e5
+from|Origin of move or attack ray|Move.from or tileIdea.targets|algebraic square|f6
+file|File of the verified plan|tilePurpose / square file|lowercase a–h|d
+rank|Rank of the verified plan|Move.to or geometry|1–8|7
+side|Colour responsible for the named action|Move color or mate owner|colour name|White
+opponent|Other colour relative to side|Derived from the mover|colour name|Black
+material|Absolute material delta for the named outcome|readWind material, equal comparison horizon|nonnegative piece points|3
+eval|Played-line evaluation from the mover’s perspective|rateLedger.played.score / displayFortune|signed pawn count or mate|−2.10
+bestEval|Best-line evaluation from the same mover’s perspective|rateLedger.best.score / displayFortune|signed pawn count or mate|0.00
+previousEval|Evaluation before the stated change|Comparable analysed position, with same perspective|signed pawn count or mate|+0.16
+evaluationChange|Signed difference from comparable scores|Derived from before/after; omit mate arithmetic|signed pawn count|−2.26
+distance|Mate distance when a mate is claimed|UCI mate score or verified mating run|attacker moves as integer|2
+checks|List of legal checking moves in the same line|readWind moves / confirmed offer checks|comma-separated SAN|Qxf7+, Qf6+
+opening|Matched verified opening name|FlowerBook.find|opening name|King’s Pawn Game
+motif|Chess mechanism supported by facts|tileIdea or proposed structured detector|noun phrase|a royal fork
+threat|Concrete move or plan prevented or allowed|Proposed counterfactual verification|short phrase|mate on h7
+advantage|Named positional or tactical benefit|tilePurpose or proposed positional detector|short phrase|control of the open file
+idea|Specific point the prose will describe|tileIdea detail or tilePurpose, normalised for grammar|short phrase|a check on f7
+playedIdea|A phrase describing the played branch|Proposed structured composition from verified facts|short phrase|trading queens
+bestIdea|A phrase describing the alternative branch|Proposed structured composition from verified facts|short phrase|maintaining the checking route
+drawRule|Exact applicable rule or qualified resource|handStatus, drawWind or verified game history|rule name|threefold repetition
+result|The relevant result or outcome band|PGN headers or independently verified ending|result or short outcome|a draw
+move1|First reference move for a recurring theme|Proposed reviewed-game motif aggregation|numbered SAN|14. Ne4
+move2|Second reference move for a recurring theme|Proposed reviewed-game motif aggregation|numbered SAN|22. Qxf6+

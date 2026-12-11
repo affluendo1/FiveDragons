@@ -1,0 +1,724 @@
+[
+  {
+    "name": "Review grades",
+    "note": "These can set the voice of a note. Pair a grade with a specific reason from the sections below.",
+    "rows": [
+      {
+        "id": "brilliant",
+        "title": "Brilliant",
+        "trigger": "The review verified a sound sacrifice with sufficient compensation.",
+        "sample": "{move} puts the {piece} on the menu. If {reply} takes it, {followup} is the point.",
+        "coverage": "covered"
+      },
+      {
+        "id": "great",
+        "title": "Great",
+        "trigger": "The game awarded Great. Use a concrete tactical reason if one was found.",
+        "sample": "{move} is the move that keeps {idea} alive. The game turns on that detail.",
+        "coverage": "covered"
+      },
+      {
+        "id": "best",
+        "title": "Best",
+        "trigger": "The played move matches the top choice or is effectively tied with it.",
+        "sample": "{move} is right up there. Its main point is {idea}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "excellent",
+        "title": "Excellent",
+        "trigger": "A strong move with only a small gap to the preferred option.",
+        "sample": "{move} gets plenty done. {best} squeezes a little more out of the position.",
+        "coverage": "covered"
+      },
+      {
+        "id": "good",
+        "title": "Good",
+        "trigger": "A playable move with a modest cost.",
+        "sample": "{move} is a reasonable choice. The detail worth checking next time is {idea}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "book",
+        "title": "Book",
+        "trigger": "The move matches a recognised opening-book position and entry.",
+        "sample": "Still in the book. {move} follows the {opening}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "forced",
+        "title": "Forced",
+        "trigger": "The mover had exactly one legal choice.",
+        "sample": "Only one door open here. {move} was the sole legal move.",
+        "coverage": "covered"
+      },
+      {
+        "id": "inaccuracy",
+        "title": "Inaccuracy",
+        "trigger": "The move gives up a modest edge and there is a meaningful better option.",
+        "sample": "{move} lets some of the advantage slip. Look at what {best} changes about {idea}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "mistake",
+        "title": "Mistake",
+        "trigger": "The grade shows a meaningful loss with a verified reason or reply.",
+        "sample": "{move} gives the other side time for {reply}. {best} handles that problem first.",
+        "coverage": "covered"
+      },
+      {
+        "id": "miss",
+        "title": "Miss",
+        "trigger": "The position offered a winning chance and the played move passed it up.",
+        "sample": "The chance was there. {best} starts the winning line after {reply}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "blunder",
+        "title": "Blunder",
+        "trigger": "The move causes a major drop in the position.",
+        "sample": "{reply} is the move to rewind for. After {move}, it wins the {piece} on {square}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "catastrophe",
+        "title": "Catastrophe",
+        "trigger": "A roughly equal position conceded mate in one to three and the opponent converted in time.",
+        "sample": "The game went from roughly level to forced mate in {distance}. {side} found it.",
+        "coverage": "covered"
+      },
+      {
+        "id": "pending",
+        "title": "Pending",
+        "trigger": "The move has yet to be reviewed.",
+        "sample": "Still checking {move}. Give the engine a moment to see what comes after it.",
+        "coverage": "covered"
+      },
+      {
+        "id": "unrated",
+        "title": "Unrated",
+        "trigger": "The search did not produce a reliable comparison.",
+        "sample": "{move} is on the board. The engine needs a deeper look before it can put a reliable grade on it.",
+        "coverage": "covered"
+      }
+    ]
+  },
+  {
+    "name": "Choosing a line",
+    "note": "",
+    "rows": [
+      {
+        "id": "near-tie",
+        "title": "Two moves effectively tied",
+        "trigger": "Best and the played move are similarly strong.",
+        "sample": "{move} and {best} both get the job done. Pick the plan that makes more sense to you.",
+        "coverage": "covered"
+      },
+      {
+        "id": "better-plan",
+        "title": "The alternative improves the plan",
+        "trigger": "The preferred move has an independently verified purpose.",
+        "sample": "{move} does {playedIdea}. {best} goes one step further by {bestIdea}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "evaluation-only",
+        "title": "The engine prefers another move",
+        "trigger": "Both scores are available but a concrete mechanism has yet to be identified.",
+        "sample": "The engine has {best} at {bestEval} and {move} at {eval} for the mover. Compare what happens after {reply}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "opponent-reply",
+        "title": "A tactical reply swings the line",
+        "trigger": "The best reply has a detected tactic and the played move incurred a meaningful loss.",
+        "sample": "{reply} is the reply that changes things. It {idea}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "best-preview",
+        "title": "Preview of the engine move",
+        "trigger": "The user is viewing the candidate line instead of the recorded move.",
+        "sample": "Try following {best} with {reply}. The idea becomes clearer after {followup}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "quiet-no-proof",
+        "title": "Quiet position with no clear tactic",
+        "trigger": "The score is available but there is no specific idea to assert.",
+        "sample": "The position is around {eval} after {move}. {reply} leads the engine's reply list.",
+        "coverage": "covered"
+      },
+      {
+        "id": "forcing-order",
+        "title": "The order of moves changes the result",
+        "trigger": "Verify that the same moves in reverse order lose the chance.",
+        "sample": "Start with {best}. If you play {move} first, {reply} gives them a way out.",
+        "coverage": "planned"
+      },
+      {
+        "id": "only-holds",
+        "title": "Only one move keeps the game level",
+        "trigger": "Verify all other legal options worsen the outcome. This is different from one legal move.",
+        "sample": "{best} is the only move that keeps this level. Everything else gives {opponent} a way to press.",
+        "coverage": "planned"
+      },
+      {
+        "id": "only-wins",
+        "title": "Only one move keeps a winning position",
+        "trigger": "Verify that all credible alternatives lose the winning edge.",
+        "sample": "{best} is the one move that keeps the win. The whole point is {idea}.",
+        "coverage": "planned"
+      },
+      {
+        "id": "bait",
+        "title": "An attractive move has a refutation",
+        "trigger": "Check the specific tempting move and the reply that refutes it.",
+        "sample": "{move} looks inviting until {reply}. Run that reply before committing.",
+        "coverage": "planned"
+      }
+    ]
+  },
+  {
+    "name": "Mate and draw",
+    "note": "",
+    "rows": [
+      {
+        "id": "mate-delivered",
+        "title": "Checkmate delivered",
+        "trigger": "The board is checkmate after the played move.",
+        "sample": "{move} is checkmate. The king is out of squares and out of replies.",
+        "coverage": "covered"
+      },
+      {
+        "id": "mate-continues",
+        "title": "Mate kept on schedule",
+        "trigger": "The review verified an intermediate attacking move in a Catastrophe sequence.",
+        "sample": "{move} keeps the mate going. {side} is still on track to finish in {distance}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "mate-finish",
+        "title": "Checkmate in a confirmed sequence",
+        "trigger": "The final mate closes out the game on schedule and is graded Great.",
+        "sample": "And that finishes it. {move} is the checkmate {side} was aiming for.",
+        "coverage": "covered"
+      },
+      {
+        "id": "mate-forced",
+        "title": "A forced mate was found",
+        "trigger": "The played line has a verified positive mate score.",
+        "sample": "{move} starts a forced mate in {distance}. Watch how {followup} takes away the king's last escape.",
+        "coverage": "covered"
+      },
+      {
+        "id": "mate-allowed",
+        "title": "A forced mate is available to the opponent",
+        "trigger": "The opponent has a verified mate after the played move.",
+        "sample": "{move} leaves the king in real trouble. {reply} starts a forced mate in {distance}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "missed-mate",
+        "title": "A forced mate was available but missed",
+        "trigger": "The preferred line forces mate and the played move drops the chance.",
+        "sample": "{best} forces mate in {distance}. {move} gives the king a way back into the game.",
+        "coverage": "covered"
+      },
+      {
+        "id": "back-rank",
+        "title": "Back-rank mate detail",
+        "trigger": "The mate detector finds the king trapped on its home rank behind supporting pawns.",
+        "sample": "{move} finishes it on the back rank. The king's own pawns are in the way.",
+        "coverage": "covered"
+      },
+      {
+        "id": "stalemate",
+        "title": "Stalemate",
+        "trigger": "The other side is out of legal moves and is outside check.",
+        "sample": "{move} takes away the last legal move without giving check. That's stalemate.",
+        "coverage": "covered"
+      },
+      {
+        "id": "board-draw",
+        "title": "Other drawn board outcome",
+        "trigger": "Use the verified board rule or known draw reason.",
+        "sample": "{move} ends the game in a draw by {drawRule}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "missed-conversion",
+        "title": "A forced mate was allowed but the attacker let it slip",
+        "trigger": "Verify a subsequent attacking move loses the forced mate or lengthens the shortest route.",
+        "sample": "{move} gave {side} a forced mate. {reply} let that exact sequence get away.",
+        "coverage": "planned"
+      },
+      {
+        "id": "perpetual",
+        "title": "Perpetual check",
+        "trigger": "Verify a repeatable checking cycle and no way to escape without worsening the result.",
+        "sample": "After {move}, the checks can repeat. {side} can hold the draw by cycling back to {square}.",
+        "coverage": "planned"
+      },
+      {
+        "id": "draw-to-win",
+        "title": "A drawn position suddenly becomes winning",
+        "trigger": "Verify both score bands and the realistic line.",
+        "sample": "That changes the result. After {move}, {best} is the way to turn an even game into a winning one.",
+        "coverage": "planned"
+      },
+      {
+        "id": "win-to-draw",
+        "title": "A winning position slips to a draw",
+        "trigger": "Verify the position was winning and the reply establishes a draw.",
+        "sample": "{move} gives away the win. After {reply}, {opponent} can steer it to a draw.",
+        "coverage": "planned"
+      },
+      {
+        "id": "mate-net",
+        "title": "A move constricts a king before mate is forced",
+        "trigger": "Verify the exact escape squares covered and avoid claiming a forced win.",
+        "sample": "{move} takes {square} away from the king. Even without a check, that cuts down its routes out.",
+        "coverage": "planned"
+      },
+      {
+        "id": "smothered-mate",
+        "title": "Smothered mate",
+        "trigger": "Confirm a knight delivers mate and the victim's own pieces block its escapes.",
+        "sample": "{move} is smothered mate. The king's own pieces have boxed it in.",
+        "coverage": "planned"
+      },
+      {
+        "id": "ladder-mate",
+        "title": "Ladder mate",
+        "trigger": "Confirm two long-range pieces take turns cutting off ranks or files.",
+        "sample": "{move} closes another rank. The two {pieces} take turns pushing the king to the edge.",
+        "coverage": "planned"
+      }
+    ]
+  },
+  {
+    "name": "Tactics and material",
+    "note": "",
+    "rows": [
+      {
+        "id": "fork",
+        "title": "Fork",
+        "trigger": "The moving piece attacks two named targets in the resulting position.",
+        "sample": "Two targets, one move. The {piece} on {square} hits {target1} and {target2}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "check-fork",
+        "title": "Fork with check",
+        "trigger": "The mover checks the king while attacking a valuable piece.",
+        "sample": "The check buys the tempo. After {move}, the {target} on {square} is also under attack.",
+        "coverage": "covered"
+      },
+      {
+        "id": "pin",
+        "title": "Absolute pin",
+        "trigger": "The piece is lined up in front of its king.",
+        "sample": "The {piece} is pinned to the king. Moving it would open the line from {square}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "skewer",
+        "title": "Skewer",
+        "trigger": "The move checks a king with another valuable target behind it.",
+        "sample": "The king has to answer the check. Once it steps away, the {piece} on {square} is next in line.",
+        "coverage": "covered"
+      },
+      {
+        "id": "discovered-attack",
+        "title": "Discovered attack",
+        "trigger": "Moving one piece uncovers a previously blocked line to a target.",
+        "sample": "{move} clears the line. The {piece} on {square} is the one doing the attacking now.",
+        "coverage": "covered"
+      },
+      {
+        "id": "discovered-check",
+        "title": "Discovered check",
+        "trigger": "Moving one piece uncovers a previously blocked line to the king.",
+        "sample": "{move} steps aside and the check comes from {square}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "loose-piece",
+        "title": "Loose piece captured",
+        "trigger": "The moved piece captures a minor piece or greater, with no immediate recapture on its square.",
+        "sample": "{move} takes the {piece} on {square} cleanly. There is no immediate recapture on that square.",
+        "coverage": "covered"
+      },
+      {
+        "id": "tempo",
+        "title": "Attacking a more valuable piece",
+        "trigger": "The moved piece creates a new direct threat against the named target.",
+        "sample": "The {piece} gets to {square} with tempo. Now the {target} has to think about moving.",
+        "coverage": "covered"
+      },
+      {
+        "id": "simple-capture",
+        "title": "Straight capture",
+        "trigger": "The move captured a named piece but no stronger tactical claim is available.",
+        "sample": "{move} takes the {piece} on {square}. Check how the other side can respond before counting the gain.",
+        "coverage": "covered"
+      },
+      {
+        "id": "sacrifice-accepted",
+        "title": "Sacrifice has a concrete follow-up",
+        "trigger": "The accepted sacrifice was verified and has a known continuation.",
+        "sample": "{move} offers the {piece}. After {reply} accepts it, {followup} keeps the idea going.",
+        "coverage": "covered"
+      },
+      {
+        "id": "sacrifice-exposed",
+        "title": "Sacrifice exposes a different piece",
+        "trigger": "The sacrificed piece is exposed by the move and taken on a different square.",
+        "sample": "Watch the {piece} on {square}. {move} leaves it open so that {followup} becomes possible.",
+        "coverage": "covered"
+      },
+      {
+        "id": "sacrifice-checks",
+        "title": "Sacrifice creates a sequence of checks",
+        "trigger": "The accepted line contains multiple verified checks.",
+        "sample": "Taking the offer leads right into {checks}. Those checks are the reason {move} works.",
+        "coverage": "covered"
+      },
+      {
+        "id": "material-loss",
+        "title": "The reply wins material",
+        "trigger": "A verified line shows a meaningful net material loss over a shared comparison horizon.",
+        "sample": "{reply} takes the {piece} on {square}. Follow the line to {followup} before counting what was lost.",
+        "coverage": "covered"
+      },
+      {
+        "id": "recapture-still-loses",
+        "title": "The recapture fails to recover material",
+        "trigger": "A recapture occurs on the same square but the line still loses material.",
+        "sample": "{followup} takes back on {square}, but keep following the line. The trade still costs {material} points of material.",
+        "coverage": "covered"
+      },
+      {
+        "id": "trade-then-loses",
+        "title": "An equal trade precedes a real loss",
+        "trigger": "Queens exchange evenly and a later capture causes the loss.",
+        "sample": "The queens come off evenly. The real loss is {followup}, when the {piece} on {square} falls.",
+        "coverage": "covered"
+      },
+      {
+        "id": "material-gain",
+        "title": "The line wins material",
+        "trigger": "The engine's continuation ends ahead by at least two material points over the measured horizon.",
+        "sample": "The payoff comes after {followup}. By then, the line has gained {material} material points.",
+        "coverage": "covered"
+      },
+      {
+        "id": "equivalent-trade",
+        "title": "The pieces trade evenly",
+        "trigger": "The capture and recapture balance out, with no meaningful material swing in the checked line.",
+        "sample": "{move} and {reply} swap material evenly. The resulting position is around {eval}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "hanging-piece",
+        "title": "A move leaves a piece hanging",
+        "trigger": "Verify a legal profitable capture after the move and rule out compensation.",
+        "sample": "The {piece} on {square} needed guarding. After {move}, {reply} takes it.",
+        "coverage": "planned"
+      },
+      {
+        "id": "defender-removed",
+        "title": "Remove the defender",
+        "trigger": "Identify the defender, target and winning follow-up.",
+        "sample": "{move} takes out the piece that was guarding {square}. Now {followup} gets through.",
+        "coverage": "planned"
+      },
+      {
+        "id": "deflection",
+        "title": "Deflect a defender",
+        "trigger": "Verify a forced or strong reply moves a defender away from its job.",
+        "sample": "After {move}, the {piece} gets pulled away from {square}. {followup} takes advantage.",
+        "coverage": "planned"
+      },
+      {
+        "id": "decoy",
+        "title": "Lure a piece onto a square",
+        "trigger": "Verify that the response places the piece on the tactical target square.",
+        "sample": "{move} invites the {piece} onto {square}. Once it goes there, {followup} lands.",
+        "coverage": "planned"
+      },
+      {
+        "id": "overloaded-defender",
+        "title": "A defender has two incompatible jobs",
+        "trigger": "Verify each defensive job and the line where one must be abandoned.",
+        "sample": "The {piece} on {square} is guarding both {target1} and {target2}. {move} makes it choose.",
+        "coverage": "planned"
+      },
+      {
+        "id": "interference",
+        "title": "Interfere with a line of defence",
+        "trigger": "Verify that the move blocks a defender from reaching the target.",
+        "sample": "{move} cuts the connection between {target1} and {target2}. That's what makes {followup} possible.",
+        "coverage": "planned"
+      },
+      {
+        "id": "zwischenzug",
+        "title": "An in-between move",
+        "trigger": "Verify an inserted forcing move improves the line before an expected recapture.",
+        "sample": "The recapture can wait. {move} gets in a useful forcing move first.",
+        "coverage": "planned"
+      },
+      {
+        "id": "trapped-piece",
+        "title": "A trapped piece",
+        "trigger": "Check all relevant retreats and whether material is lost in the verified line.",
+        "sample": "After {move}, the {piece} on {square} has no safe retreat. {reply} is the squeeze.",
+        "coverage": "planned"
+      },
+      {
+        "id": "double-check",
+        "title": "Double check",
+        "trigger": "Verify two distinct checkers after the move.",
+        "sample": "{move} gives double check. The king itself has to move.",
+        "coverage": "planned"
+      },
+      {
+        "id": "clearance",
+        "title": "Clear a square for a piece",
+        "trigger": "Verify the destination is freed and occupied by a later tactical move.",
+        "sample": "{move} clears {square} so {followup} can use it.",
+        "coverage": "planned"
+      },
+      {
+        "id": "x-ray",
+        "title": "Pressure through a piece",
+        "trigger": "Verify an actual shared line and its resulting tactical consequence.",
+        "sample": "The {piece} on {square} is looking straight through {target1} toward {target2}.",
+        "coverage": "planned"
+      },
+      {
+        "id": "pawn-breakthrough",
+        "title": "Pawn breakthrough",
+        "trigger": "Prove that the pawn move or sacrifice produces an unstoppable passer.",
+        "sample": "{move} breaks the blockade. After {reply}, the pawn on {square} is the one to watch.",
+        "coverage": "planned"
+      }
+    ]
+  },
+  {
+    "name": "Strategy and special moves",
+    "note": "",
+    "rows": [
+      {
+        "id": "castling",
+        "title": "Castling connects king safety and rook activity",
+        "trigger": "The move is legal castling. A claim of greater safety needs board evidence.",
+        "sample": "{move} gets the king away from the centre and brings the rook toward the game.",
+        "coverage": "covered"
+      },
+      {
+        "id": "development",
+        "title": "Develop a minor piece and control the centre",
+        "trigger": "A knight or bishop leaves its home rank and gains verified central control.",
+        "sample": "The {piece} is finally in play. From {square}, it adds control of {squares}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "pawn-centre",
+        "title": "Claim the centre with a pawn",
+        "trigger": "A central pawn advances from home and occupies or attacks central squares.",
+        "sample": "{move} puts a pawn in the fight for {squares}. That gives your pieces something to build around.",
+        "coverage": "covered"
+      },
+      {
+        "id": "open-file",
+        "title": "Rook enters an open file",
+        "trigger": "The rook changes files and the new file has no pawns.",
+        "sample": "The {file}-file is open, and {move} puts a rook on it. Now it has room to work.",
+        "coverage": "covered"
+      },
+      {
+        "id": "passed-pawn",
+        "title": "Advance a passed pawn",
+        "trigger": "Confirm no enemy pawn in front on the same or adjacent files.",
+        "sample": "{move} pushes the passer to {square}. One square closer to getting a new piece.",
+        "coverage": "covered"
+      },
+      {
+        "id": "retreat",
+        "title": "Move a piece out of attack",
+        "trigger": "The moving piece was attacked on its original square and is outside direct attack on the new one.",
+        "sample": "The {piece} was under fire on {from}. {move} gets it out and onto {square}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "promotion",
+        "title": "Promotion",
+        "trigger": "The pawn reaches the back rank and the actual promotion piece is known.",
+        "sample": "The pawn made it. {move} brings a {piece} onto {square}.",
+        "coverage": "covered"
+      },
+      {
+        "id": "underpromotion",
+        "title": "Underpromotion is important",
+        "trigger": "Verify why a queen fails or why another piece improves the line.",
+        "sample": "A {piece} does the job a queen can't here. After {move}, {followup} shows why.",
+        "coverage": "planned"
+      },
+      {
+        "id": "en-passant",
+        "title": "En passant capture",
+        "trigger": "Confirm the move flag and use the captured pawn's original square.",
+        "sample": "{move} takes en passant. The pawn removed is the one that had just passed through {square}.",
+        "coverage": "planned"
+      },
+      {
+        "id": "king-safety",
+        "title": "An actual threat is neutralised",
+        "trigger": "Compare the threatened checks or entry squares before and after the move.",
+        "sample": "{move} takes {square} away from the attack. That's the square the other pieces were aiming for.",
+        "coverage": "planned"
+      },
+      {
+        "id": "rook-seventh",
+        "title": "Rook invades the seventh rank",
+        "trigger": "Verify relative rank and a concrete threat or restriction.",
+        "sample": "{move} puts the rook on the seventh. From there it puts pressure on {target}.",
+        "coverage": "planned"
+      },
+      {
+        "id": "rook-behind-pawn",
+        "title": "Rook supports or restrains a passed pawn from behind",
+        "trigger": "Verify colour, file, relative rank and clear line.",
+        "sample": "The rook goes behind the passer with {move}. Now its influence runs along the same file.",
+        "coverage": "planned"
+      },
+      {
+        "id": "outpost",
+        "title": "Stable outpost",
+        "trigger": "Verify a protected square without a realistic enemy pawn challenge.",
+        "sample": "{move} plants the {piece} on {square}, where an enemy pawn can't easily drive it out.",
+        "coverage": "planned"
+      },
+      {
+        "id": "pawn-structure",
+        "title": "Change the pawn structure",
+        "trigger": "Verify the exact change and a concrete benefit or cost.",
+        "sample": "{move} leaves the pawn on {square} isolated. It will need piece support if it comes under pressure.",
+        "coverage": "planned"
+      },
+      {
+        "id": "pawn-break",
+        "title": "Open or threaten a new line with a pawn",
+        "trigger": "Verify which line actually opens after the credible response.",
+        "sample": "{move} challenges the pawn chain. After {reply}, the {file}-file opens up.",
+        "coverage": "planned"
+      },
+      {
+        "id": "prophylaxis",
+        "title": "Prevent an opponent's specific idea",
+        "trigger": "Verify the threatened line before the move and its refutation afterwards.",
+        "sample": "{move} is about stopping {threat}. After {reply}, {followup} makes that plan fail.",
+        "coverage": "planned"
+      },
+      {
+        "id": "improve-worst-piece",
+        "title": "Improve a passive piece",
+        "trigger": "Confirm measurable improvement in mobility or a named useful square.",
+        "sample": "{move} gives the {piece} a job. From {square}, it can help with {idea}.",
+        "coverage": "planned"
+      },
+      {
+        "id": "simplify",
+        "title": "Trade into a favourable ending",
+        "trigger": "Compare the material and resulting position, rather than treating all trades as good.",
+        "sample": "{move} makes the position easier to handle. After {reply}, {advantage} is still there.",
+        "coverage": "planned"
+      }
+    ]
+  },
+  {
+    "name": "Endgame and game summary",
+    "note": "",
+    "rows": [
+      {
+        "id": "opposition",
+        "title": "King opposition",
+        "trigger": "Verify the pawn-ending geometry and which side has the move.",
+        "sample": "{move} takes the opposition. {opponent} has to give way first.",
+        "coverage": "planned"
+      },
+      {
+        "id": "king-activity",
+        "title": "Join the endgame with the king",
+        "trigger": "Verify the king can enter without walking into an actual tactic.",
+        "sample": "{move} brings the king closer to {target}. With the queens off, it can do some of the work itself.",
+        "coverage": "planned"
+      },
+      {
+        "id": "pawn-race",
+        "title": "Promotion race",
+        "trigger": "Calculate legal ply order and checks. Verify who queens first and what it changes.",
+        "sample": "{move} wins the pawn race by {distance}. The timing of {followup} decides it.",
+        "coverage": "planned"
+      },
+      {
+        "id": "blockade",
+        "title": "Blockade a passed pawn",
+        "trigger": "Verify that a specific piece establishes a sustainable block on the advance square.",
+        "sample": "The {piece} lands on {square}, right in front of the passer. The pawn needs help getting through.",
+        "coverage": "planned"
+      },
+      {
+        "id": "fortress",
+        "title": "Hold a fortress",
+        "trigger": "Use a proved defensive setup or a reliable tablebase result.",
+        "sample": "{move} holds the defensive setup. {opponent} has no verified way in.",
+        "coverage": "planned"
+      },
+      {
+        "id": "zugzwang",
+        "title": "Zugzwang",
+        "trigger": "Verify that the obligation to move worsens the side's outcome.",
+        "sample": "{move} hands them the turn. Every legal move gives up something they need.",
+        "coverage": "planned"
+      },
+      {
+        "id": "tablebase",
+        "title": "Exact endgame result",
+        "trigger": "Use a legal tablebase result for the position, with applicable draw rules.",
+        "sample": "This is an exact {result} with best play. {move} is the way to preserve it.",
+        "coverage": "planned"
+      },
+      {
+        "id": "summary-turning-point",
+        "title": "Review highlight with the largest competitive swing",
+        "trigger": "Verify the move changed the most from an undecided position.",
+        "sample": "If you only revisit one move, make it {move}. That's where the game's balance shifted most.",
+        "coverage": "planned"
+      },
+      {
+        "id": "summary-conversion",
+        "title": "Winning advantage converted",
+        "trigger": "Verify the lead stayed winning through the final stretch.",
+        "sample": "Once {side} got the edge, they kept it. {move} is the point worth studying.",
+        "coverage": "planned"
+      },
+      {
+        "id": "summary-comeback",
+        "title": "A losing position recovered",
+        "trigger": "Verify which side was losing and the specific move that reversed the result.",
+        "sample": "{side} was in trouble until {move}. After that, {followup} changed the shape of the game.",
+        "coverage": "planned"
+      },
+      {
+        "id": "summary-repeated-theme",
+        "title": "Several important moments share a detected motif",
+        "trigger": "Link exact move numbers and the same verified motif.",
+        "sample": "{motif} turns up more than once. Compare {move1} with {move2} to see the pattern.",
+        "coverage": "planned"
+      }
+    ]
+  }
+]

@@ -1,0 +1,61 @@
+# Assessment
+assessment-grade|Assessment|board|{move} earns {grade} here.
+assessment-forced|Assessment|legality|{move} was the only legal move.
+assessment-book|Assessment|book|{move} follows the {opening}.
+assessment-uncertain|Assessment|evaluation|The search prefers {best}, with the evaluation around {bestEval}.
+# Consequence
+consequence-capture|Board consequence|board|{move} takes the {piece} on {square}.
+consequence-attacked|Board consequence|motif|{move} creates pressure against {target}.
+consequence-line|Board consequence|position|The move opens the line from {from} to {square}.
+consequence-king|Board consequence|checks|The king has to deal with check after {move}.
+consequence-restrict|Board consequence|position|The move takes {square} away from the other side.
+# Motif roles
+motif-create|Creates a motif|motif|{move} creates {motif} against {target}.
+motif-threaten|Threatens a motif|motif,line|{move} threatens {motif} next, aimed at {target}.
+motif-exploit|Allows a motif|motif,line|{reply} uses {motif} against {target}.
+motif-alternate|Alternative uses a motif|motif,line|{best} uses {motif} instead.
+motif-prevent|Prevents a motif|motif,line|{move} prevents {motif} by controlling {square}.
+motif-overlook|Overlooks a motif|motif,line|{move} overlooks {motif}, which {best} could use.
+motif-later|Occurs later in the line|motif,line|The {motif} appears later, after {followup}.
+motif-possible|Possible continuation|line|{followup} is worth looking at in the sample line.
+# Opponent reply
+reply-capture|Opponent reply|line,material|{reply} takes the {piece} on {square}.
+reply-check|Opponent reply|line,checks|{reply} comes with check.
+reply-fork|Opponent reply|line,motif|{reply} forks {target1} and {target2}.
+reply-pin|Opponent reply|line,motif|{reply} pins the {piece} on {square}.
+reply-sacrifice|Opponent reply|line,sacrifice|{reply} offers the {piece}.
+reply-defence|Opponent reply|line,threat|{reply} neutralises {threat}.
+reply-position|Opponent reply|line,position|{reply} improves {advantage}.
+reply-mate|Opponent reply|line,mate|{reply} starts a forced mate in {distance}.
+reply-draw|Opponent reply|line,draw|{reply} preserves a route to a draw under {drawRule}.
+reply-quiet|Opponent reply|line|{reply} is the move to follow in the sample line.
+reply-uncertain|Opponent reply|evaluation,line|The current search prefers {reply}; other replies may be close.
+# Continuation
+line-follow|Continuation|line|After {reply}, {followup} is the continuation to watch.
+line-checks|Continuation|checks,line|Look at the sequence of checks {checks}.
+line-mate|Continuation|mate,line|The route leads to mate in {distance}.
+line-draw|Continuation|draw,line|The checked continuation can return to a position governed by {drawRule}.
+# Material
+material-pawn|Material consequence|material,line|The line wins a pawn on {square}.
+material-minor|Material consequence|material,line|The line wins a {piece} on {square}.
+material-exchange|Material consequence|material,line|The line wins the exchange after {followup}.
+material-rook|Material consequence|material,line|The rook on {square} falls after {followup}.
+material-queen|Material consequence|material,line|The queen on {square} falls after {followup}.
+material-even|Material consequence|material,line|The material trade is even after {reply}.
+material-temporary|Material consequence|material,sacrifice,line|The {piece} goes temporarily; {followup} recovers the material.
+material-compensation|Material consequence|sacrifice,position,line|The {piece} is given up to get {advantage}.
+material-insufficient|Material consequence|sacrifice,evaluation,line|After {reply} takes the {piece}, the engine sees too little compensation at {eval}.
+material-recapture-loss|Material consequence|material,line|The recapture comes on {square}, but the whole line still costs {material} points.
+material-none|Material consequence|material,line|The checked moves leave the material balance unchanged.
+# Alternative
+alternative-plan|Better alternative|position,line|{best} goes after {bestIdea} instead.
+alternative-tactic|Better alternative|motif,line|{best} sets up {motif} after {reply}.
+alternative-score|Better alternative|evaluation|The engine has {best} at {bestEval} and {move} at {eval}, both from the mover’s perspective.
+alternative-draw|Better alternative|draw,line|{best} keeps the drawing route open after {reply}.
+alternative-only|Better alternative|all-roots,line|{best} is the only move that preserves {result}.
+# Takeaway
+takeaway-check|Takeaway|checks,line|Before you settle on {move}, compare the available checks starting with {best}.
+takeaway-count|Takeaway|material,line|Count through {followup} before deciding who won the trade.
+takeaway-target|Takeaway|motif,line|Look for a move that attacks both {target1} and {target2}.
+takeaway-thread|Takeaway|line|Follow {move} through {reply} to see why {followup} matters.
+takeaway-fallback|Takeaway|board|Compare what changes on {square} after {move}.

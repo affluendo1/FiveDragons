@@ -15,7 +15,8 @@ class CommandWorker extends EventTarget {
   constructor(url) {
     super();
     this.build = basename(url);
-    this.child = spawn(process.execPath, [resolve(workspace, 'node_modules/stockfish/src', this.build)], {
+    const packageName = this.build.startsWith('stockfish-19') ? 'stockfish-next' : 'stockfish';
+    this.child = spawn(process.execPath, [resolve(workspace, 'node_modules', packageName, 'src', this.build)], {
       stdio: ['pipe', 'pipe', 'inherit'],
     });
     workers.add(this);
@@ -55,21 +56,28 @@ class CommandWorker extends EventTarget {
 }
 
 const snapshot = () => ({ startupMs: [], ids: new Set(), networks: new Set(), settings: new Set(), searches: [] });
-const marks = [2, 12, 13, 14, 15, 26, 27, 31, 37, 40, 43, 44, 48, 49, 51, 56, 57, 64, 80, 82, 108, 109, 128, 148];
+const marks = [1, 2, 12, 13, 14, 15, 26, 27, 29, 30, 31, 33, 37, 39, 40, 43, 44, 45, 48, 49, 51, 56, 57, 64, 67, 80, 82, 108, 109, 128, 148];
 globalThis.Worker = CommandWorker;
 globalThis.crossOriginIsolated = true;
-Object.defineProperty(globalThis, 'navigator', { value: { hardwareConcurrency: 8, deviceMemory: 8 }, configurable: true });
+Object.defineProperty(globalThis, 'navigator', { value: { hardwareConcurrency: Number(process.env.BESTMOVE_CPUS ?? 8), deviceMemory: Number(process.env.BESTMOVE_RAM ?? 8) }, configurable: true });
 const results = {};
 try {
   const { FourWinds } = await server.ssrLoadModule('/pavilion/four-winds.js');
   const { River } = await server.ssrLoadModule('/pavilion/hand.js');
   const { openPavilion } = await server.ssrLoadModule('/pavilion/pavilion.js');
   const { ledgerAccuracy, ledgerPerformance, gradeReason } = await server.ssrLoadModule('/pavilion/ledger.js');
-  const game = River.fromPGN(pgn);
+  let game = River.fromPGN(pgn);
+  const length = Number(process.env.BESTMOVE_PLIES);
+  if (Number.isInteger(length) && length > 0 && length < game.tiles.length) {
+    const truncated = new River(game.root, [], { ...game.headers, Result: '*' });
+    for (const move of game.tiles.slice(0, length)) truncated.play(move.lan);
+    game = truncated;
+  }
   for (const engine of (selection === 'both' ? ['standard', 'full'] : [selection])) {
     globalThis.location = new URL('https://localhost/' + (engine === 'full' ? '?review-engine=full' : ''));
     const winds = new FourWinds(() => {});
-    const config = { ...openPavilion(), mode, reviewMode: mode };
+    const config = { ...openPavilion(), mode, reviewMode: mode,
+      ...(engine.startsWith('19-') ? { reviewEngine: engine } : {}) };
     telemetry = snapshot();
     let phaseAt;
     const start = performance.now();
@@ -87,7 +95,8 @@ try {
     const bySide = ['w', 'b'].map((color, slot) => {
       const entries = report.entries.filter(entry => entry.color === color);
       const ratings = [Number(game.headers.WhiteElo), Number(game.headers.BlackElo)];
-      return { accuracy: ledgerAccuracy(entries), elo: ledgerPerformance(entries, ratings[1 - slot]), counts: Object.fromEntries(
+      if (report.sides) return report.sides[slot];
+      return { accuracy: ledgerAccuracy(entries), competitive: ledgerAccuracy(entries, true), elo: ledgerPerformance(entries, ratings[1 - slot]), counts: Object.fromEntries(
         [...new Set(entries.map(entry => entry.label))].sort().map(label => [label, entries.filter(entry => entry.label === label).length])),
       };
     });
@@ -101,6 +110,10 @@ try {
       averageDepth: original.searches.reduce((sum, job) => sum + job.depth, 0) / Math.max(1, original.searches.length),
       startupMs: original.startupMs, ids: [...original.ids], networks: [...original.networks], settings: [...original.settings],
       searches: original.searches,
+      phase: report.phase, versions: report.versions, highlights: report.highlights,
+      moves: report.entries.map(({ index, move, color, best, played, label, pointLoss, conversionLoss, opportunity, depth }) =>
+        ({ index, move, color, best, played, label, pointLoss, conversionLoss, opportunity, depth })),
+      averageSearchMs: original.searches.reduce((sum, search) => sum + (search.ms ?? 0), 0) / Math.max(1, original.searches.length),
     };
     console.log(engine, Math.round(durationMs), original.searches.length, JSON.stringify(bySide));
     for (const worker of workers) worker.terminate();

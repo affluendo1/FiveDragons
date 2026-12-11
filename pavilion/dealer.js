@@ -26,7 +26,6 @@ import { collectIdeas } from './tile-ideas.js';
 import { positionEditor } from './position-editor.js';
 import { reviewArrows } from './ledger.js';
 import { historyGrade, reviewGrade, reviewTrail } from './review-trail.js';
-import { confirmMatingRuns } from './ledger-pass.js';
 import { drawMoveGrade, drawReviewChart, drawReviewOverview, gradeBadge } from './review-screen.js';
 
 const byId = id => document.getElementById(id);
@@ -60,7 +59,11 @@ let branch;
 let branchBase = 0;
 let active = 'main';
 let mode = 'position';
-let report = { entries: [], total: 0, done: false };
+let report = { entries: [], total: 0, state: 'idle' };
+let reviewReveal;
+let reviewEffectPly;
+const reviewReady = () => report.state === 'complete' && !reviewReveal;
+const motionAllowed = () => pavilion.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let reviewBranch;
 let reviewStep = 0;
 let replayTimer;
@@ -209,8 +212,8 @@ function drawBoard() {
   byId('study-banner').hidden = active !== 'branch';
   const floor = active === 'branch' ? branchBase : 0;
   for (const button of document.querySelectorAll('.navigation button, .review-transport button:not(#review-autoplay)')) {
-    button.disabled = ['first', 'previous'].includes(button.dataset.action)
-      ? current.index <= floor : current.index === current.tiles.length;
+    button.disabled = mode === 'review' && !reviewReady() || (['first', 'previous'].includes(button.dataset.action)
+      ? current.index <= floor : current.index === current.tiles.length);
   }
 
 }
@@ -234,6 +237,7 @@ function syncHallHistory() {
 
 function drawHistory() {
   const moved = syncHallHistory();
+  if (mode === 'review' && !reviewReady()) return;
   const current = river();
   const history = byId('history');
   const review = mode === 'review';
@@ -756,7 +760,7 @@ function currentTrail() {
 
 function syncReviewLayout() {
   const dock = byId('review-move-content');
-  const active = mode === 'review' && reviewFan.index === 0;
+  const active = mode === 'review' && reviewReady() && reviewFan.index === 0;
   const compact = active && reviewMobile.matches;
   const slot = byId('review-card-slot');
   if (dock.parentElement !== (compact ? slot : byId('review-card-home'))) {
@@ -784,7 +788,7 @@ function syncReviewLayout() {
   const entrance = byId('review-entrance');
   const startHome = mobileSummary ? mobileStart : byId('review-start-home');
   if (entrance.parentElement !== startHome) startHome.append(entrance);
-  mobileStart.hidden = !mobileSummary || byId('review-overview').hidden;
+  mobileStart.hidden = !mobileSummary || !reviewReady() || byId('review-overview').hidden;
   const trail = byId('review-trail');
   const trailHome = active && !compact ? byId('review-nav-slot') : byId('review-trail-home');
   if (trail.parentElement !== trailHome) trailHome.append(trail);
@@ -893,11 +897,10 @@ function drawReview() {
   syncReviewLayout();
   paintReviewTrail();
   const current = river();
-  const progress = report.entries.length;
-  const interactive = progress > 0;
-  const loading = report.total > 0 && !report.done;
-  const overview = (report.done || report.phase === 'verify') && progress > 0;
-  const variant = reviewVariant();
+  const ready = reviewReady();
+  const loading = !report.done && report.total > 0;
+  const overview = ready || Boolean(reviewReveal);
+  const variant = ready && reviewVariant();
   const pinned = Boolean(variant && reviewBranch.startsWith('best'));
   const selected = report.entries[current.index - 1];
   const next = report.entries[current.index];
@@ -906,48 +909,42 @@ function drawReview() {
   const scoreEntry = summary ? report.entries[current.tiles.length - 1] : selected ?? next;
   const score = pinned && !summary ? scoreEntry?.best?.score : scoreEntry?.played?.score ?? scoreEntry?.best?.score;
   const hand = final ? new Chess(final.after) : variant?.hand ?? current.hand;
-  paintFortune(fortuneGauge(hand, handStatus(hand).ended, score, scoreEntry?.color === 'b' ? -1 : 1), loading);
-  byId('review-loading').hidden = !loading;
+  if (ready) paintFortune(fortuneGauge(hand, handStatus(hand).ended, score, scoreEntry?.color === 'b' ? -1 : 1));
+  else paintFortune();
+  evaluationRail.hidden = !ready || !pavilion.evaluation;
+  byId('review-loading').hidden = !(loading || reviewReveal);
   byId('review-overview').hidden = !overview;
-  byId('review-mobile-start').hidden = !summary || !reviewMobile.matches || !overview;
-  byId('review-empty').hidden = loading || overview;
+  byId('review-overview').inert = !ready;
+  byId('review-mobile-start').hidden = !summary || !reviewMobile.matches || !ready;
+  byId('review-empty').hidden = report.state !== 'idle';
   byId('review-error').hidden = !report.error;
   byId('review-error').textContent = report.error ?? '';
-  byId('review-resume').hidden = !(report.stopped || report.error);
+  byId('review-resume').hidden = !['failed', 'cancelled'].includes(report.state);
   byId('review-alternative-steps').hidden = !variant;
   if (variant) {
     byId('review-line-position').textContent = reviewBranch === 'best' ? 'Best move preview' :
       'Line preview · first ' + variant.moves.length + ' plies · ' + reviewStep + '/' + variant.moves.length;
   }
-  byId('review-intro').textContent = report.error ?? 'Play a move or import a PGN to review a game.';
-  byId('review-count').textContent = report.total ? progress + ' / ' + report.total + ' plies' : '';
   byId('review-engine-model').textContent = report.engine ?? 'Standard engine';
   const legacyFull = fullJadeRequested();
   byId('review-engine-switch').hidden = !legacyFull;
   byId('review-engine-picker').disabled = legacyFull;
-  if (loading) {
-    const meter = byId('review-progress');
-    const checking = report.phase === 'verify';
-    meter.max = checking ? Math.max(1, report.verifyTotal) : report.total;
-    meter.value = checking ? report.verified : progress;
-    byId('review-loading-text').textContent = checking ? 'Checking critical moves · ' + report.verified + ' of ' + report.verifyTotal
-      : 'Analysing moves · ' + progress + ' of ' + report.total + ' plies';
-    byId('review-early').hidden = progress === 0 || overview;
-  }
-  if (overview) drawReviewOverview(report, current.headers, current.tiles);
-  if (!interactive) {
-    drawMoveGrade(undefined, current.tiles[current.index - 1], null, loading);
-    drawReviewChart(report, 0, index => startReview(index));
+  if (!ready) {
     drawReviewArrows([]);
     stampReviewTile();
     byId('board-caption').hidden = true;
-    delete byId('board-caption').dataset.description;
+    byId('review-launch-button').disabled = true;
+    if (reviewReveal) {
+      drawReviewOverview(report, current.headers, current.tiles);
+      drawReviewChart(report, current.tiles.length, index => startReview(index));
+    }
     return;
   }
+  if (summary) drawReviewOverview(report, current.headers, current.tiles);
 
   const inspected = selected;
   const move = current.tiles[current.index - 1];
-  drawMoveGrade(inspected, move, pinned ? 'best' : reviewBranch, loading);
+  drawMoveGrade(inspected, move, pinned ? 'best' : reviewBranch, false);
   drawReviewChart(report, summary ? current.tiles.length : inspected?.index ?? current.index, index => {
     stopReplay();
     startReview(index);
@@ -968,6 +965,13 @@ function drawReview() {
   if (!variant) stampReviewTile(inspected, played);
   else if (pinned && reviewStep === 1) stampReviewTile(inspected, variant.move, true);
   else stampReviewTile();
+  if (!variant && reviewFan.index === 0 && reviewEffectPly !== current.index) {
+    reviewEffectPly = current.index;
+    if (motionAllowed() && played) {
+      const cell = board.cells.get(played.to);
+      board.effects.classification(cell, reviewGrade(inspected), cell?.querySelector('.review-stamp'));
+    }
+  }
   const playedTitle = byId('board-caption');
   playedTitle.textContent = pinned ? 'Best move · ' + describeTile(variant.moves[0]) : describeTile(played);
   playedTitle.hidden = !playedTitle.textContent;
@@ -1016,6 +1020,7 @@ function drawReviewArrows(arrows) {
 }
 
 function startReview(target) {
+  if (!reviewReady()) return;
   stopReplay();
   reviewBranch = null;
   reviewStep = 0;
@@ -1030,26 +1035,93 @@ function startReview(target) {
   reviewFan.select(0, false);
 }
 
+function updateReviewProgress(percent) {
+  const meter = byId('review-progress');
+  meter.style.setProperty('--progress', percent);
+  meter.setAttribute('aria-valuenow', percent);
+  byId('review-percent').textContent = percent + '%';
+}
+
+function lockReview(locked) {
+  byId('game-review').toggleAttribute('data-review-locked', locked);
+  reviewFan.tabs.forEach((tab, index) => { tab.disabled = locked && index !== 2; });
+  if (locked && reviewFan.index !== 2) reviewFan.select(2, false);
+}
+
 function publishReview(snapshot) {
-  report = snapshot.done && !snapshot.stopped && !snapshot.error
-    ? { ...snapshot, entries: confirmMatingRuns(snapshot.entries) } : snapshot;
-  const filter = byId('review-filter');
-  const category = filter.querySelector('[value="Catastrophe"]');
-  if (report.entries.some(entry => entry.label === 'Catastrophe')) {
-    if (!category) filter.querySelector('optgroup').append(new Option('Catastrophe', 'Catastrophe'));
-  } else if (category) category.remove();
-  drawReview();
-  if (reviewFan.index === 0 || byId('history-dialog').open) drawHistory();
+  const previous = report;
+  report = snapshot;
+  if (snapshot.state === 'complete') {
+    updateReviewProgress(100);
+    const filter = byId('review-filter');
+    const category = filter.querySelector('[value="Catastrophe"]');
+    if (report.entries.some(entry => entry.label === 'Catastrophe')) {
+      if (!category) filter.querySelector('optgroup').append(new Option('Catastrophe', 'Catastrophe'));
+    } else if (category) category.remove();
+    const loader = byId('review-loading');
+    if (!snapshot.cached && !loader.hidden && motionAllowed()) {
+      const restoreFocus = loader.contains(document.activeElement);
+      loader.inert = true;
+      const animation = loader.animate([
+        { height: loader.offsetHeight + 'px', opacity: 1 },
+        { height: '0px', paddingBlock: 0, opacity: 0 },
+      ], { duration: 260, delay: 85, easing: 'ease', fill: 'both' });
+      reviewReveal = animation;
+      drawReview();
+      animation.finished.then(() => {
+        if (reviewReveal !== animation || report !== snapshot) return;
+        reviewReveal = null;
+        loader.hidden = true;
+        loader.inert = false;
+        animation.cancel();
+        lockReview(false);
+        drawReview();
+        drawHistory();
+        if (restoreFocus) byId('review-launch-button').focus({ preventScroll: true });
+      }).catch(() => {});
+      return;
+    }
+    lockReview(false);
+    drawReview();
+    drawHistory();
+    return;
+  }
+  if (snapshot.total) updateReviewProgress(snapshot.percent ?? 0);
+  if (previous.state === 'complete' || previous.total !== snapshot.total || snapshot.state === 'preparing' ||
+      ['idle', 'failed', 'cancelled'].includes(snapshot.state)) {
+    reviewReveal?.cancel();
+    reviewReveal = null;
+    reviewEffectPly = null;
+    byId('review-loading').inert = false;
+    stopReplay();
+    reviewBranch = null;
+    lockReview(true);
+    for (const id of ['review-summary', 'review-players', 'review-result', 'review-selection', 'review-chart', 'history']) {
+      const node = byId(id);
+      node.replaceChildren();
+      delete node.dataset.key;
+      delete node.dataset.signature;
+    }
+    drawReview();
+  }
 }
 
 function refresh({ keepSelection = false, reuseReview = false } = {}) {
   const current = river();
   if (!keepSelection) board.selected = null;
+  if (mode === 'review' && !reuseReview) {
+    reviewReveal?.cancel();
+    reviewReveal = null;
+    byId('review-loading').inert = false;
+    fourWinds.review(current, pavilion, publishReview);
+    drawBoard();
+    drawReview();
+    return;
+  }
   drawBoard();
   drawHistory();
   if (mode === 'review') {
-    if (!reuseReview) fourWinds.review(current, pavilion, publishReview);
-    else drawReview();
+    drawReview();
     return;
   }
   fourWinds.start(current, pavilion, handStatus(current.hand).ended);
@@ -1070,6 +1142,9 @@ function setMode(next) {
   stopReplay();
   paintFortune();
   const previous = mode;
+  reviewReveal?.cancel();
+  reviewReveal = null;
+  byId('review-loading').inert = false;
   mode = next;
   if (next === 'review' || previous === 'review' && next !== 'play') active = 'main';
   reviewBranch = null;
@@ -1180,6 +1255,7 @@ async function exportScroll(type) {
 }
 
 function seek(action, ply) {
+  if (mode === 'review' && !reviewReady()) return;
   const current = river();
   const points = { first: active === 'branch' ? branchBase : 0, previous: current.index - 1,
     next: current.index + 1, last: current.tiles.length, seek: Number(ply) };
@@ -1232,6 +1308,9 @@ document.addEventListener('click', event => {
   if (!button) return;
   const { action, mode: nextMode, ply, piece, reviewIndex } = button.dataset;
   if (nextMode) setMode(nextMode);
+  if (mode === 'review' && !reviewReady() && (navigation.includes(action) ||
+      ['history', 'review-best', 'review-line', 'review-next', 'review-jump', 'review-start',
+        'review-autoplay', 'review-return', 'review-grade-filter'].includes(action))) return;
   if (navigation.includes(action)) {
     stopReplay();
     leaveReviewLine();
@@ -1274,7 +1353,7 @@ document.addEventListener('click', event => {
   if (action === 'review-summary') { button.closest('dialog')?.close(); reviewFan.select(2, false); }
   if (action === 'review-stop') {
     fourWinds.controller?.abort();
-    publishReview({ ...report, done: true, stopped: true, error: 'Review paused. Resume to finish the analysis.' });
+    publishReview({ ...report, done: true, state: 'cancelled', error: 'Review paused. Resume to finish the analysis.' });
   }
   if (action === 'review-resume') fourWinds.review(river(), pavilion, publishReview);
   if (action === 'review-engine') {

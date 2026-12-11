@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BestMove Chess · Coach Writing Workbook v2</title>
+<style>
+:root{color-scheme:dark;--page:#121b17;--card:#1c2821;--line:#3d4a40;--text:#f7efdf;--muted:#c3c9bc;--gold:#eac984}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{width:min(100% - 32px,1060px);margin:35px auto 70px}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(36px,7vw,62px);line-height:1.04;letter-spacing:-.035em;margin:4px 0 11px}h2{font-size:30px}
+a,code,.brand{color:var(--gold)}code{overflow-wrap:anywhere}.brand{font-weight:700}.intro{max-width:70ch;color:var(--muted)}
+nav,.controls,.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-block:14px}
+nav a{padding:6px 9px;border:1px solid var(--line);border-radius:7px}
+section{margin-block:25px}label{display:grid;gap:4px;color:var(--muted);font-size:.9rem}
+input,select,button,textarea{font:inherit;color:var(--text);border:1px solid var(--line);border-radius:7px;min-height:41px}
+input,select,textarea{background:#101813;padding:7px 9px;width:100%}
+button{background:var(--gold);color:#261d11;padding:5px 12px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}textarea{min-height:67px;resize:vertical}summary{cursor:pointer;padding:10px 0;font-weight:650}
+article,.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px;margin-block:8px}
+article header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+.badge{border:1px solid var(--line);border-radius:12px;color:var(--gold);font-size:.76rem;padding:2px 7px}
+.sample,#rendered{border-inline-start:2px solid var(--gold);padding:6px 10px;margin:7px 0}
+#checks,#status,.sub,.rules{color:var(--muted);font-size:.9rem}#checks{min-height:25px}.sub{margin:2px 0 8px}.rules{margin:8px 0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px}
+.controls label{flex:1 1 155px}.part{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:8px;margin:8px 0}
+.part input[type=checkbox]{width:18px;min-height:18px;margin-top:13px}.part textarea{min-height:45px}
+.part-buttons{display:flex;gap:3px}.part-buttons button{padding-inline:7px}.catalog{max-height:320px;overflow:auto}
+details.group{border-top:1px solid var(--line);padding-bottom:8px}table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{text-align:left;padding:8px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+.table-wrap{overflow:auto;display:block;max-width:100%}
+[hidden]{display:none!important}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:430px){main{margin-top:20px}.part{grid-template-columns:auto minmax(0,1fr)}.part-buttons{grid-column:2}}
+</style>
+<main>
+<header><p class="brand">BestMove Chess</p><h1>Coach Writing Workbook v2</h1>
+<p class="intro">Draft a voice for Game Review using verified chess facts. Build a message from individual sentences, check what the evidence supports, and export the versions you want to share.</p></header>
+<nav aria-label="Workbook"><a href="#library">Scenarios</a><a href="#constructor">Constructor</a><a href="#components">Sentence components</a><a href="#placeholders">Placeholders</a><a href="#examples">Worked examples</a></nav>
+<aside class="panel"><div class="buttons">
+<button id="download-json">Export JSON</button><button id="download-md">Export Markdown</button>
+<label>Import drafts <input id="import" type="file" accept=".json,.md,.txt"></label></div>
+<p class="sub">Import merges different versions by stable scenario or component ID. For drafts from the first workbook, import its Markdown export. Drafts also save in this browser when local storage is available.</p><p id="status" role="status"></p></aside>
+<section id="library">
+<h2>Scenario library</h2>
+<div class="controls">
+<label>Search <input type="search" id="search" placeholder="A move, motif, or rule"></label>
+<label>Grade <select id="grade-filter"></select></label><label>Motif <select id="motif-filter"></select></label>
+<label>Evidence status <select id="coverage-filter"></select></label><label>Component <select id="component-filter"></select></label>
+<label>Drafts <select id="draft-filter"><option value="">Any</option><option value="written">Drafted</option><option value="empty">Undrafted</option></select></label>
+</div>
+<label>Scenario index <select id="jump"></select></label>
+<p id="counts" class="sub" aria-live="polite"></p><progress id="completion" aria-label="Workbook draft completion"></progress>
+<div id="scenarios"></div>
+</section>
+<section id="constructor">
+<h2>Explanation constructor</h2>
+<div class="panel">
+<div class="fields">
+  <label>Grade <select id="construct-grade"></select></label>
+  <label>Assessment <select id="tone"><option>Neutral</option><option>Positive</option><option>Negative</option></select></label>
+  <label>Primary motif <input id="motif-input" list="motifs"></label>
+  <label>Additional motifs <input id="other-motifs"></label>
+  <label>Resulting position <select id="outcome"><option value="">Unknown</option><option>Winning</option><option>Equal</option><option>Losing</option></select></label>
+  <label>Length <select id="length"><option>Concise</option><option>Standard</option><option>Detailed</option></select></label>
+  <label>Verified line preset <select id="preset"><option value="">Choose an example</option><option value="perpetual">23. Qh4+ checking resource</option><option value="fork">16. Nxf6+ royal fork</option><option value="mate">Fool’s mate</option></select></label>
+</div>
+<datalist id="motifs"></datalist>
+<p class="rules">Select only the evidence you have checked. The constructor validates claims against these selections. It has no engine of its own.</p>
+<div id="evidence" class="fields"></div>
+<div id="values" class="fields"></div>
+<div class="controls"><label>Add a sentence <select id="choose-component"></select></label><button id="add-component">Add</button>
+<button id="starter-components">Use length preset</button></div>
+<div id="parts"></div><h3>Live preview</h3><p id="rendered" aria-live="polite"></p><p id="checks" role="status"></p>
+</div>
+</section>
+<section id="components"><h2>Authorable sentence components</h2><p class="sub">Write one variation per line. Constructor edits are for the current preview. Add variants here to include them in downloads.</p><div id="component-cards"></div></section>
+<section id="placeholders"><h2>Placeholder reference</h2><p class="sub">A field is required when an enabled sentence uses it. Omit that sentence when the fact is unavailable. Signed evaluations must share the mover’s perspective. Unsupported fields appear in the compatibility report.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Meaning and source</th><th>Format and value</th><th>Availability and roles</th></tr></thead><tbody id="reference"></tbody></table></div></section>
+<section id="examples"><h2>Worked examples</h2>
+<article><h3>23. Qh4+ · A checking resource slips</h3>
+<p><strong>Minimal.</strong> Qxf7+ was the stronger alternative.</p>
+<p><strong>Tactical.</strong> Qxf7+ keeps White’s checks going. Qh4+ allows Kg8 and the engine’s evaluation drops.</p>
+<p><strong>Educational.</strong> Look beyond the pawn capture. Qxf7+ Kh8 Qf6+ keeps the attack going and the search near equal, giving White a defensive resource.</p>
+<p><strong>Detailed.</strong> Compare the checking line with Qh4+ Kg8. There is evidence for a continued attack and roughly equal evaluation. Proving perpetual check requires verifying the defences and the repetition route.</p></article>
+<article><h3>15…Bf5 · More than the first capture</h3><p><strong>Minimal.</strong> Nxf6+ is the critical reply.</p><p><strong>Tactical.</strong> Nxf6+ hits the king and queen. In Nxf6+ gxf6 Bxf5, White then takes the second bishop.</p><p><strong>Multi-motif.</strong> The fork forces a response, and the recapture puts a pawn on f6 while leaving the bishop on f5 available in this line.</p><p><strong>Fallback.</strong> The engine prefers another move to Bf5. Check the legal continuation before claiming a forced material win.</p></article>
+</section>
+</main>
+<script id="workbook-data" type="application/json">__WORKBOOK_DATA__</script>
+<script>__WORKBOOK_RUNTIME__</script>

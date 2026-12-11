@@ -1,5 +1,18 @@
 # Release notes
 
+## 1.9 · 1.9.0
+
+### Game Review
+
+- Review opens after all moves, refinements and totals are ready. The completion ring fades out and closes the gap above the scorecard.
+- An updated outcome model distinguishes tactical misses, major errors and slower winning conversions. Accuracy follows the measured loss, and game rating draws on decision quality and rating context.
+- Stockfish workers, raw readings and finished reviews are reused. Supported devices can refine critical positions with two workers.
+- Shared board motion now shows captures, check and checkmate. Brilliant, Great and Catastrophe each have a distinct review effect.
+
+### Coach authoring
+
+- The standalone workbook includes a sentence constructor, 191 scenarios, evidence checks and JSON or Markdown draft exchange.
+
 ## 1.8 · 1.8.0
 
 - Every reviewed move has a verdict and coaching note. The move list marks selected categories, and the scorecard expands with a single chevron.

@@ -1,3 +1,5 @@
+import { BoardEffects, boardMoveEvents } from './board-effects.js';
+
 const files = 'abcdefgh';
 export const tileNames = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 const svg = 'http://www.w3.org/2000/svg';
@@ -143,6 +145,7 @@ export class TileTable {
     this.tabTile = 'e2';
     this.cells = new Map();
     this.animations = [];
+    this.effects = new BoardEffects();
     if (!play) return;
     this.table.addEventListener('click', event => {
       if (this.ignoreClick && event.detail !== 0) return;
@@ -191,6 +194,7 @@ export class TileTable {
     const fen = hand.fen();
     const faces = facesOn(hand);
     const oldMove = this.latest;
+    const appearance = this.pavilion?.pieces !== pavilion.pieces || this.pavilion?.palette !== pavilion.palette;
     const previousFlip = this.flipped;
     const changed = previous?.fen !== fen;
     const flipped = previousFlip !== pavilion.flipped;
@@ -211,6 +215,7 @@ export class TileTable {
       this.build(this.flipped);
     }
     this.paint();
+    if (changed || flipped || appearance || !pavilion.motion) this.effects.cancel();
     if (previous && (changed || flipped)) {
       for (const animation of this.animations) animation.cancel();
       this.animations = [];
@@ -221,7 +226,8 @@ export class TileTable {
       }
       const before = previous.fen;
       const after = fen;
-      const move = latest?.before === before && latest.after === after ? latest :
+      const forward = latest?.before === before && latest.after === after;
+      const move = forward ? latest :
         oldMove?.before === after && oldMove.after === before ? { from: oldMove.to, to: oldMove.from } : null;
       if (!move) return;
       const paths = flyingTiles(previous.faces, faces, move);
@@ -245,6 +251,12 @@ export class TileTable {
           if (!image.getAnimations().length) cell.classList.remove('moving-piece');
         });
         this.animations.push(animation);
+      }
+      if (forward) {
+        const { capture, mate, king } = boardMoveEvents(move, hand);
+        const victim = capture && previous.faces.get(capture);
+        if (victim) this.effects.capture(this.cells.get(capture), faceSource(victim, pavilion.pieces));
+        if (king) this.effects.check(this.cells.get(king), mate, capture ? 125 : 75);
       }
     }
   }

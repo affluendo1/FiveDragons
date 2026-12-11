@@ -85,19 +85,20 @@ export function fiveDragons(lines) {
   return dragons;
 }
 
-export function expectedScore(score) {
+export function expectedScore(score, rating) {
   if (score.type === 'mate') return Number(score.value > 0);
   // Engine WDL models strong self-play. Blend with a wider curve for review decisions.
-  const curve = .5 + .5 * Math.tanh(fortuneValue(score) / 390);
+  const level = Math.max(400, Math.min(2400, rating || 1200));
+  const curve = .5 + .5 * Math.tanh(fortuneValue(score) / (485 - (level - 400) * .07));
   if (!score.wdl) return curve;
-  return .55 * curve + .45 * (score.wdl[0] + .5 * score.wdl[1]) / 1000;
+  return .76 * curve + .24 * (score.wdl[0] + .5 * score.wdl[1]) / 1000;
 }
 
 function standardGrade(pointLoss) {
-  if (pointLoss < .034) return 'Excellent';
-  if (pointLoss < .075) return 'Good';
-  if (pointLoss < .12) return 'Inaccuracy';
-  return pointLoss < .212 ? 'Mistake' : 'Blunder';
+  if (pointLoss < .03) return 'Excellent';
+  if (pointLoss < .064) return 'Good';
+  if (pointLoss < .115) return 'Inaccuracy';
+  return pointLoss < .28 ? 'Mistake' : 'Blunder';
 }
 
 export function classifyTile(best, played, second, brilliant = false, legalMoves, evidence = {}) {
@@ -106,34 +107,41 @@ export function classifyTile(best, played, second, brilliant = false, legalMoves
   const loss = fortuneLoss(best.score, played.score);
   const baseline = best.score;
   const actual = played.score;
-  const bestChance = expectedScore(baseline);
-  const actualChance = expectedScore(actual);
+  const bestChance = expectedScore(baseline, evidence.rating);
+  const actualChance = expectedScore(actual, evidence.rating);
   if (best.pv[0] === played.pv[0]) {
     if (brilliant && best.depth >= 13) return { label: 'Brilliant', loss, pointLoss: 0 };
-    const secondChance = second && expectedScore(second.score);
-    const great = second && best.depth >= 12 && fortuneLoss(baseline, second.score) >= 125 &&
-      bestChance - secondChance >= .14 && bestChance >= .38 && secondChance < .79;
+    const secondChance = second && expectedScore(second.score, evidence.rating);
+    const great = second && best.depth >= 12 && best.depth === second.depth &&
+      fortuneLoss(baseline, second.score) >= 125 &&
+      bestChance - secondChance >= .16 && bestChance >= .38 && secondChance < .76;
     return { label: great ? 'Great' : 'Best', loss, pointLoss: 0 };
   }
   if (baseline.type === 'cp' && actual.type === 'cp' && loss <= 12 && bestChance - actualChance < .034) {
     return { label: 'Best', loss, pointLoss: 0 };
   }
 
-  let pointLoss = Math.max(0, bestChance - actualChance);
+  const pointLoss = Math.max(0, bestChance - actualChance);
+  let conversionLoss = 0;
   if (baseline.type === 'mate' && actual.type === 'mate' && Math.sign(baseline.value) === Math.sign(actual.value)) {
     const distance = Math.max(0, actual.value - baseline.value);
     if (distance === 0) return { label: 'Best', loss, pointLoss: 0 };
-    pointLoss = Math.min(.11, distance * .012);
+    conversionLoss = Math.min(.075, distance * .012);
+  } else if (baseline.type === 'mate' && baseline.value > 0 && actualChance >= .9) {
+    conversionLoss = .04;
   }
   const allowsMate = actual.type === 'mate' && actual.value < 0 && (baseline.type !== 'mate' || baseline.value > 0);
-  const suddenlyMated = allowsMate && (pointLoss >= .18 || (actual.value >= -2 && fortuneValue(baseline) > -400));
+  const suddenlyMated = allowsMate && (pointLoss >= .28 || (actual.value >= -2 && fortuneValue(baseline) > -400));
   const missedMate = baseline.type === 'mate' && baseline.value > 0 && baseline.value <= 6 &&
     actual.type === 'cp' && actual.value >= -80 && actualChance < .87;
-  const missedWin = evidence.tacticalWin && bestChance >= .77 && actualChance >= .39 && actualChance <= .63 &&
+  const missedWin = evidence.tacticalWin && bestChance >= .70 && actualChance >= .25 && actualChance <= .63 &&
     pointLoss >= .17 && loss >= 100;
-  let label = suddenlyMated ? 'Blunder' : missedMate || missedWin ? 'Miss' : standardGrade(pointLoss);
+  const missedDraw = evidence.drawingChecks && baseline.type === 'cp' && Math.abs(baseline.value) <= 55 &&
+    actualChance <= .31 && pointLoss >= .16;
+  const opportunity = missedDraw ? 'drawing-checks' : missedMate ? 'mate' : missedWin ? 'material' : undefined;
+  let label = suddenlyMated ? 'Blunder' : opportunity ? 'Miss' : standardGrade(pointLoss + conversionLoss);
   if (evidence.materialLoss >= 2 && loss >= 130 && pointLoss < .12) label = pointLoss < .085 ? 'Inaccuracy' : 'Mistake';
-  return { label, loss, pointLoss };
+  return { label, loss, pointLoss, conversionLoss, opportunity };
 }
 
 export function heavenlyHand(fen, lines) {

@@ -1,7 +1,7 @@
-import { displayFortune, fortuneValue } from './fortune.js';
-import { gradeReason, ledgerAccuracy, ledgerPerformance, phaseNames } from './ledger.js';
+import { displayFortune } from './fortune.js';
+import { gradeReason, phaseNames } from './ledger.js';
 import { seatsFor, seatPortrait } from './seats.js';
-import { decisionSwing, momentName, reviewError, reviewGrade, historyGrade, reviewChartValue } from './review-trail.js';
+import { momentName, reviewGrade, historyGrade, reviewChartValue } from './review-trail.js';
 import { pearlLine } from './hand.js';
 import { seal } from './icons.js';
 
@@ -72,20 +72,20 @@ export function drawReviewOverview(report, headers, tiles) {
   if (players.dataset.key === key) return;
   players.dataset.key = key;
   const seats = seatsFor(headers);
-  const sides = ['w', 'b'].map(color => report.entries.filter(entry => entry.color === color));
+  const sides = report.sides;
   const expanded = summary.querySelector('.review-classifications')?.open ?? false;
   const phaseExpanded = summary.querySelector('.review-phases')?.open ?? false;
   const playerLabels = node('div', 'scorecard-player-label');
   playerLabels.append(node('span', '', 'Players'), node('span', '', 'Accuracy'));
-  players.replaceChildren(playerLabels, ...seats.map((seat, index) => playerCard(seat, ledgerAccuracy(sides[index]))));
+  players.replaceChildren(playerLabels, ...seats.map((seat, index) => playerCard(seat, sides[index].accuracy)));
   const table = node('table', 'grade-table');
   const head = node('thead');
   const row = node('tr');
   row.append(node('th', '', 'Classification'), node('th', '', 'White'), node('th', '', 'Symbol'), node('th', '', 'Black'));
   head.append(row);
   const body = node('tbody');
-  const labels = report.entries.some(entry => entry.label === 'Catastrophe')
-    ? [...gradeLabels, 'Catastrophe'] : gradeLabels;
+  const extra = ['Catastrophe', 'Unrated'].filter(label => sides.some(side => side.counts[label]));
+  const labels = [...gradeLabels, ...extra];
   const collapsed = new Set(['Brilliant', 'Great', 'Best', 'Mistake', 'Miss', 'Blunder', 'Catastrophe']);
   for (const label of labels) {
     const line = node('tr');
@@ -93,9 +93,9 @@ export function drawReviewOverview(report, headers, tiles) {
     line.toggleAttribute('data-more-grade', !collapsed.has(label));
     const header = node('th', '', label);
     header.scope = 'row';
-    const counts = sides.map((entries, index) => {
+    const cells = sides.map(({ counts }, index) => {
       const cell = node('td', 'mono');
-      const total = entries.filter(entry => reviewGrade(entry) === label).length;
+      const total = counts[label] ?? 0;
       if (!total) cell.textContent = '0';
       else {
         const jump = button(String(total), 'review-grade-filter');
@@ -108,7 +108,7 @@ export function drawReviewOverview(report, headers, tiles) {
     });
     const symbol = node('td', 'classification-symbol');
     symbol.append(gradeBadge(label));
-    line.append(header, counts[0], symbol, counts[1]);
+    line.append(header, cells[0], symbol, cells[1]);
     body.append(line);
   }
   table.append(head, body);
@@ -118,23 +118,15 @@ export function drawReviewOverview(report, headers, tiles) {
   phases.append(heading);
   for (const phase of phaseNames) {
     const row = node('div', 'phase-row');
-    row.append(node('span', '', phase), ...sides.map(entries => node('strong', 'mono',
-      ledgerAccuracy(entries.filter(entry => entry.phase === phase)) ?? '—')));
+    row.append(node('span', '', phase), ...sides.map(side => node('strong', 'mono', side.phases[phase] ?? '—')));
     phases.append(row);
   }
   const result = ({ '1-0': seats[0].name + ' won · 1–0', '0-1': seats[1].name + ' won · 0–1',
     '1/2-1/2': 'Draw · ½–½' })[headers.Result] ?? 'Game in progress';
   const overview = node('h2', 'review-result', result);
-  const pivotal = report.entries.filter(entry => !entry.decided && reviewError.has(entry.label))
-    .sort((a, b) => decisionSwing(b) - decisionSwing(a));
-  const strong = report.entries.find(entry => entry.label === 'Brilliant') ??
-    report.entries.find(entry => entry.label === 'Great');
-  const turning = pivotal.find(entry => entry.best && entry.played && fortuneValue(entry.best.score) > 70 &&
-    fortuneValue(entry.played.score) < -70);
   const lessons = node('section', 'review-moments');
-  const picks = [['Strong decision', strong], ['Costly error', pivotal[0]], ['Advantage reversed', turning]];
-  for (const [label, entry] of picks) {
-    if (!entry || lessons.querySelector('[data-review-index="' + entry.index + '"]')) continue;
+  for (const { label, index } of report.highlights) {
+    const entry = report.entries[index - 1];
     const choice = button('', 'review-jump');
     const caption = node('span', 'review-moment-caption');
     caption.append(node('strong', '', momentName(entry, tiles[entry.index - 1])), node('small', '', label));
@@ -142,6 +134,7 @@ export function drawReviewOverview(report, headers, tiles) {
     arrow.innerHTML = seal('right');
     choice.append(gradeBadge(reviewGrade(entry)), caption, arrow);
     choice.dataset.reviewIndex = entry.index;
+    choice.dataset.quality = reviewGrade(entry).toLowerCase();
     lessons.append(choice);
   }
   const overviewText = node('div', 'review-callout');
@@ -163,8 +156,8 @@ export function drawReviewOverview(report, headers, tiles) {
   breakdown.append(classification);
 
   const metrics = node('section', 'review-metrics');
-  const competitive = sides.map(entries => ledgerAccuracy(entries, true));
-  const performance = sides.map((entries, index) => ledgerPerformance(entries, Number(seats[1 - index].rating)));
+  const competitive = sides.map(side => side.competitive);
+  const performance = sides.map(side => side.performance);
   metrics.append(node('h2', '', 'Game performance'));
   for (const [name, values] of [
     ['Competitive accuracy', competitive.map(value => value == null ? '—' : value + '%')],
@@ -172,7 +165,8 @@ export function drawReviewOverview(report, headers, tiles) {
   ]) {
     const row = node('div', 'phase-row');
     const label = node('span', '', name);
-    if (name === 'Game rating') label.title = 'Rough performance estimate from one game against the recorded opponent.';
+    if (name === 'Game rating') label.title = 'A rough single-game estimate based on decision quality and available rating context.';
+    else label.title = 'Weights consequential and difficult decisions more heavily, including challenging conversions.';
     row.append(label, ...values.map(value => node('strong', 'rating-value mono', value)));
     metrics.append(row);
   }
@@ -218,13 +212,19 @@ export function drawMoveGrade(entry, move, preview, loading) {
   panel.append(coach);
 }
 
+let reviewPlot;
+
 export function drawReviewChart(report, index, seek) {
   const chart = id('review-chart');
-  const key = JSON.stringify([report.total, index, report.entries.map(entry => [entry.label, entry.played?.score])]);
-  if (chart.dataset.key === key) return;
-  chart.dataset.key = key;
-  chart.replaceChildren();
-  if (!report.total) return;
+  if (reviewPlot?.entries !== report.entries || !chart.firstElementChild) {
+    chart.replaceChildren();
+    reviewPlot = buildReviewChart(chart, report, seek);
+  }
+  reviewPlot?.position(index);
+}
+
+function buildReviewChart(chart, report, seek) {
+  if (!report.total) return null;
   const namespace = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(namespace, 'svg');
   svg.setAttribute('viewBox', '0 0 600 108');
@@ -242,15 +242,13 @@ export function drawReviewChart(report, index, seek) {
   };
   svg.append(mark('line', { x1: 11, x2: 589, y1: 56, y2: 56, class: 'graph-mid' }));
   const paths = report.entries.filter(entry => entry.played);
-  if (index > 0) svg.append(mark('line', { x1: part(index), x2: part(index), y1: 10, y2: 102, class: 'graph-cursor' }));
   if (paths.length) {
     const points = paths.map(entry => part(entry.index) + ',' + height(entry)).join(' ');
     svg.append(mark('polygon', { points: part(paths[0].index) + ',56 ' + points + ' ' + part(paths.at(-1).index) + ',56', class: 'graph-fill' }),
       mark('polyline', { points, class: 'graph-line' }));
     for (const entry of paths) {
-      const selected = entry.index === index;
-      if (!selected && !historyGrade(entry)) continue;
-      const point = mark('circle', { cx: part(entry.index), cy: height(entry), r: selected ? 6 : 3,
+      if (!historyGrade(entry)) continue;
+      const point = mark('circle', { cx: part(entry.index), cy: height(entry), r: 3,
         'data-quality': historyGrade(entry)?.toLowerCase() ?? '', class: 'graph-point' });
       const tip = mark('title', {});
       tip.textContent = momentName(entry) + ' · ' + (historyGrade(entry) ?? 'Evaluation') + ' · ' +
@@ -269,5 +267,25 @@ export function drawReviewChart(report, index, seek) {
   const moveTotal = Math.ceil(report.total / 2);
   const ticks = new Set([0, .25, .5, .75, 1].map(fraction => Math.round(fraction * (moveTotal - 1)) + 1));
   for (const tick of ticks) axis.append(node('span', '', String(tick)));
+  const cursor = mark('line', { y1: 10, y2: 102, class: 'graph-cursor' });
+  const selected = mark('circle', { r: 6, class: 'graph-point' });
+  svg.append(cursor, selected);
   chart.append(svg, axis);
+  let previous;
+  return {
+    entries: report.entries,
+    position(index) {
+      if (previous === index) return;
+      previous = index;
+      const entry = report.entries[index - 1];
+      cursor.setAttribute('visibility', index > 0 ? 'visible' : 'hidden');
+      cursor.setAttribute('transform', 'translate(' + part(index) + ' 0)');
+      selected.setAttribute('visibility', entry?.played ? 'visible' : 'hidden');
+      if (entry?.played) {
+        selected.setAttribute('cx', part(index));
+        selected.setAttribute('cy', height(entry));
+        selected.setAttribute('data-quality', historyGrade(entry)?.toLowerCase() ?? '');
+      }
+    },
+  };
 }

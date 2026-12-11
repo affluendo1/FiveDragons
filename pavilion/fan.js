@@ -32,6 +32,7 @@ export class Fan {
     this.tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => this.select(index));
       tab.addEventListener('keydown', event => {
+        if (this.root.hasAttribute('data-review-locked')) return;
         let next;
         if (event.key === 'ArrowRight') next = (index + 1) % this.tabs.length;
         if (event.key === 'ArrowLeft') next = (index + this.tabs.length - 1) % this.tabs.length;
@@ -71,6 +72,7 @@ export class Fan {
   }
 
   select(index, animate = true) {
+    if (this.tabs[index].disabled) return;
     this.activate(index);
     const smooth = animate && document.documentElement.dataset.motion !== 'false' &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -85,6 +87,7 @@ export class Fan {
     const width = this.track.clientWidth;
     if (!width) return;
     const index = Math.max(0, Math.min(this.tabs.length - 1, Math.round(this.track.scrollLeft / width)));
-    if (index !== this.index) this.activate(index);
+    if (this.tabs[index].disabled) this.select(this.index, false);
+    else if (index !== this.index) this.activate(index);
   }
 }

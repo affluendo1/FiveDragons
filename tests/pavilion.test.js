@@ -345,17 +345,19 @@ test('practically tied moves are Best and losing mates are graded by survival di
   const mate = (code, value) => ({ depth: 15, pv: [code], score: { type: 'mate', value } });
   const earlierMate = classifyTile(mate('e1f1', -7), mate('e1d1', -2));
   assert.equal(earlierMate.label, 'Good');
-  assert.ok(earlierMate.pointLoss > 0);
+  assert.equal(earlierMate.pointLoss, 0);
+  assert.ok(earlierMate.conversionLoss > 0);
 });
 
-test('repeated mistakes and blunders cannot produce a high accuracy', () => {
+test('accuracy penalises competitive loss rather than grade labels', () => {
   const floor = grades => Number(ledgerAccuracy(grades));
   const mistake = { label: 'Mistake', pointLoss: .13 };
-  const blunder = { label: 'Blunder', pointLoss: .02 };
+  const blunder = { label: 'Blunder', pointLoss: .32 };
   const best = { label: 'Best', pointLoss: 0 };
   assert.ok(floor([mistake, mistake, mistake]) <= 58);
   assert.ok(floor([blunder, blunder]) <= 30);
   assert.ok(floor([best, best, blunder]) < (100 + 100 + 30) / 3);
+  assert.equal(floor([blunder]), floor([{ ...blunder, label: 'Miss' }]));
   assert.equal(floor([best, best]), 100);
 });
 

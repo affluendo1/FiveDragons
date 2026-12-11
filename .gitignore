@@ -3,3 +3,6 @@ dist/
 public/jade/
 test-results/
 playwright-report/
+
+# Generated standalone workbook
+public/BestMove-Coach-Writing-Workbook-v2.html

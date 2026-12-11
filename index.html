@@ -15,7 +15,7 @@
         <img src="./bestmove.svg" width="37" height="37" alt="">
         <span class="brand-wordmark">BestMove <small>Chess</small></span>
       </a>
-      <span class="edition">1.8.0</span>
+      <span class="edition">1.9.0</span>
       <div class="header-actions">
         <button class="button releases-button" type="button" data-action="releases" aria-label="Release notes"><span data-icon="book"></span><span class="header-label">Release notes</span></button>
         <button id="theme" class="icon-button" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme"><span data-icon="moon"></span></button>
@@ -181,17 +181,17 @@
             </section>
             <section id="review-summary-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-summary">
               <div class="review-summary-tools">
-                <span id="review-count" class="section-note"></span>
                 <button class="button archive-search" type="button" data-action="archives"><span data-icon="search"></span> Find a game</button>
                 <button class="text-button review-settings-link" type="button" data-action="review-settings">Review settings</button>
               </div>
           <p id="review-error" class="panel-message" role="status" hidden></p><button type="button" class="button" id="review-resume" data-action="review-resume" hidden>Resume or retry</button>
           <div id="review-loading" class="review-loading" hidden>
-            <div class="review-loader" aria-hidden="true"><span data-icon="engine"></span></div>
-            <h3>Analysing the game</h3>
-            <p id="review-loading-text" role="status"></p>
-            <progress id="review-progress" aria-label="Game review progress"></progress>
-            <button class="button" type="button" data-action="review-start" id="review-early" hidden>Review analysed moves</button>
+            <div class="review-loader" id="review-progress" role="progressbar" aria-label="Game review progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <svg viewBox="0 0 80 80" aria-hidden="true"><circle class="review-ring-track" cx="40" cy="40" r="34"/>
+                <circle class="review-ring-value" cx="40" cy="40" r="34" pathLength="100"/></svg>
+              <span id="review-percent" aria-hidden="true">0%</span>
+            </div>
+            <h3>Analysing game</h3>
             <button class="button" type="button" data-action="review-stop">Cancel analysis</button>
           </div>
           <div id="review-empty" class="review-empty" hidden>
@@ -294,7 +294,7 @@
         </section>
       </aside>
     </div>
-    <footer><span>BestMove Chess · 1.8.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
+    <footer><span>BestMove Chess · 1.9.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
   </main>
 
   <dialog id="share-dialog" aria-labelledby="share-title"><div class="dialog-shell">

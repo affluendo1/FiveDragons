@@ -1,0 +1,6 @@
+[Event "Efficient queen-and-king conversion"]
+[SetUp "1"]
+[FEN "7k/8/6KQ/8/8/8/8/8 b - - 0 1"]
+[Result "1-0"]
+
+1... Kg8 2. Qg7# 1-0

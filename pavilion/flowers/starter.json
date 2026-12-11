@@ -1,0 +1,362 @@
+[
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "move": "e2e4",
+    "name": "King’s Pawn Game",
+    "eco": "B00"
+  },
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "move": "e7e5",
+    "name": "Ruy Lopez",
+    "eco": "C60"
+  },
+  {
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move": "g1f3",
+    "name": "Ruy Lopez",
+    "eco": "C60"
+  },
+  {
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "move": "b8c6",
+    "name": "Ruy Lopez",
+    "eco": "C60"
+  },
+  {
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "move": "f1b5",
+    "name": "Ruy Lopez",
+    "eco": "C60"
+  },
+  {
+    "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "move": "a7a6",
+    "name": "Ruy Lopez",
+    "eco": "C60"
+  },
+  {
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "move": "f1c4",
+    "name": "Italian Game",
+    "eco": "C50"
+  },
+  {
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "move": "f8c5",
+    "name": "Italian Game",
+    "eco": "C50"
+  },
+  {
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "move": "d2d4",
+    "name": "Scotch Game",
+    "eco": "C45"
+  },
+  {
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+    "move": "e5d4",
+    "name": "Scotch Game",
+    "eco": "C45"
+  },
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "move": "c7c5",
+    "name": "Sicilian Defence",
+    "eco": "B50"
+  },
+  {
+    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move": "g1f3",
+    "name": "Sicilian Defence",
+    "eco": "B50"
+  },
+  {
+    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "move": "d7d6",
+    "name": "Sicilian Defence",
+    "eco": "B50"
+  },
+  {
+    "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+    "move": "d2d4",
+    "name": "Sicilian Defence",
+    "eco": "B50"
+  },
+  {
+    "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+    "move": "c5d4",
+    "name": "Sicilian Defence",
+    "eco": "B50"
+  },
+  {
+    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "move": "b8c6",
+    "name": "Sicilian Defence",
+    "eco": "B30"
+  },
+  {
+    "fen": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "move": "d2d4",
+    "name": "Sicilian Defence",
+    "eco": "B30"
+  },
+  {
+    "fen": "r1bqkbnr/pp1ppppp/2n5/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+    "move": "c5d4",
+    "name": "Sicilian Defence",
+    "eco": "B30"
+  },
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "move": "e7e6",
+    "name": "French Defence",
+    "eco": "C10"
+  },
+  {
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move": "d2d4",
+    "name": "French Defence",
+    "eco": "C10"
+  },
+  {
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+    "move": "d7d5",
+    "name": "French Defence",
+    "eco": "C10"
+  },
+  {
+    "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+    "move": "b1c3",
+    "name": "French Defence",
+    "eco": "C10"
+  },
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "move": "c7c6",
+    "name": "Caro–Kann Defence",
+    "eco": "B18"
+  },
+  {
+    "fen": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move": "d2d4",
+    "name": "Caro–Kann Defence",
+    "eco": "B18"
+  },
+  {
+    "fen": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+    "move": "d7d5",
+    "name": "Caro–Kann Defence",
+    "eco": "B18"
+  },
+  {
+    "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+    "move": "b1c3",
+    "name": "Caro–Kann Defence",
+    "eco": "B18"
+  },
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "move": "d7d5",
+    "name": "Scandinavian Defence",
+    "eco": "B01"
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move": "e4d5",
+    "name": "Scandinavian Defence",
+    "eco": "B01"
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+    "move": "d8d5",
+    "name": "Scandinavian Defence",
+    "eco": "B01"
+  },
+  {
+    "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+    "move": "b1c3",
+    "name": "Scandinavian Defence",
+    "eco": "B01"
+  },
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "move": "d7d6",
+    "name": "Pirc Defence",
+    "eco": "B07"
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move": "d2d4",
+    "name": "Pirc Defence",
+    "eco": "B07"
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+    "move": "g8f6",
+    "name": "Pirc Defence",
+    "eco": "B07"
+  },
+  {
+    "fen": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "move": "b1c3",
+    "name": "Pirc Defence",
+    "eco": "B07"
+  },
+  {
+    "fen": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+    "move": "g7g6",
+    "name": "Pirc Defence",
+    "eco": "B07"
+  },
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "move": "d2d4",
+    "name": "Queen’s Pawn Game",
+    "eco": "D00"
+  },
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+    "move": "d7d5",
+    "name": "Queen’s Gambit Declined",
+    "eco": "D30"
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+    "move": "c2c4",
+    "name": "Queen’s Gambit Declined",
+    "eco": "D30"
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+    "move": "e7e6",
+    "name": "Queen’s Gambit Declined",
+    "eco": "D30"
+  },
+  {
+    "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+    "move": "b1c3",
+    "name": "Queen’s Gambit Declined",
+    "eco": "D30"
+  },
+  {
+    "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+    "move": "g8f6",
+    "name": "Queen’s Gambit Declined",
+    "eco": "D30"
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+    "move": "d5c4",
+    "name": "Queen’s Gambit Accepted",
+    "eco": "D20"
+  },
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+    "move": "g8f6",
+    "name": "King’s Indian Defence",
+    "eco": "E60"
+  },
+  {
+    "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+    "move": "c2c4",
+    "name": "King’s Indian Defence",
+    "eco": "E60"
+  },
+  {
+    "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+    "move": "g7g6",
+    "name": "King’s Indian Defence",
+    "eco": "E60"
+  },
+  {
+    "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+    "move": "b1c3",
+    "name": "King’s Indian Defence",
+    "eco": "E60"
+  },
+  {
+    "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+    "move": "f8g7",
+    "name": "King’s Indian Defence",
+    "eco": "E60"
+  },
+  {
+    "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+    "move": "e7e6",
+    "name": "Nimzo-Indian Defence",
+    "eco": "E20"
+  },
+  {
+    "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+    "move": "b1c3",
+    "name": "Nimzo-Indian Defence",
+    "eco": "E20"
+  },
+  {
+    "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+    "move": "f8b4",
+    "name": "Nimzo-Indian Defence",
+    "eco": "E20"
+  },
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "move": "c2c4",
+    "name": "English Opening",
+    "eco": "A10"
+  },
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+    "move": "e7e5",
+    "name": "English Opening",
+    "eco": "A20"
+  },
+  {
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+    "move": "b1c3",
+    "name": "English Opening",
+    "eco": "A20"
+  },
+  {
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+    "move": "g8f6",
+    "name": "English Opening",
+    "eco": "A20"
+  },
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "move": "g1f3",
+    "name": "Réti Opening",
+    "eco": "A04"
+  },
+  {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
+    "move": "d7d5",
+    "name": "Réti Opening",
+    "eco": "A06"
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 0 2",
+    "move": "d2d4",
+    "name": "Réti Opening",
+    "eco": "A06"
+  },
+  {
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R b KQkq - 0 2",
+    "move": "g8f6",
+    "name": "Réti Opening",
+    "eco": "A06"
+  },
+  {
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 1 3",
+    "move": "c2c4",
+    "name": "Réti Opening",
+    "eco": "A06"
+  },
+  {
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 0 3",
+    "move": "e7e6",
+    "name": "Réti Opening",
+    "eco": "A06"
+  }
+]

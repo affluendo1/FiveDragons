@@ -4,6 +4,7 @@ const notable = new Set(['Brilliant', 'Great', 'Book', 'Inaccuracy', 'Mistake', 
 export const reviewError = new Set(['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe']);
 
 export function decisionSwing(entry) {
+  if (Number.isFinite(entry.pointLoss)) return entry.pointLoss;
   if (!entry.best || !entry.played) return 0;
   return Math.max(0, expectedScore(entry.best.score) - expectedScore(entry.played.score));
 }

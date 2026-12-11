@@ -1,0 +1,100 @@
+# Combined explanations
+brilliant-perpetual|Brilliant|perpetual checks|sacrifice,checks|Requires a sound accepted offer and a verified repeatable checking line.|{move} offers the {piece}. After {reply}, {checks} keep the game level.
+brilliant-counterplay|Brilliant|counterattack|sacrifice,line|Confirm the exposed piece was previously defensible and the counterattack compensates.|{move} leaves the {piece} on {square} exposed. {followup} is the counterattack that makes it work.
+brilliant-exchange-position|Brilliant|exchange sacrifice|sacrifice,position|Verify durable positional compensation and the most natural acceptance.|After {reply} takes the exchange, {advantage} is the reason {move} works.
+great-only-draw|Great|only drawing move|all-roots,line|All legal alternatives must be compared or the drawing route proved.|{move} is the one move that holds. {reply} is met by {followup}.
+great-defence|Great|difficult defence|line,threat|Verify the threat and the line defeating it.|{move} stops {threat}. After {reply}, {followup} covers the remaining weakness.
+great-exploit|Great|punishing an error|history,line|Compare the position before and after the opponent’s last move.|The chance appeared on the previous move. {move} finds it, with {followup} next.
+great-mate-sequence|Great|mating sequence|mate,line|Verify the shortest attack and that the move preserves it.|{move} keeps the mate on schedule. {followup} is the final point.
+miss-perpetual|Miss|perpetual checks|checks,line|Verify the checking route and an independently supported draw outcome.|{best} keeps the checks going after {reply}. {move} gives that resource up.
+miss-tactical|Miss|winning tactic|line,material|The alternative must show a material gain on a comparable line.|{best} wins the {piece} on {square} in the checked continuation.
+miss-drawing|Miss|draw resource|line,draw|Verify a meaningful outcome drop and the defensive alternative.|{best} keeps the drawing resource alive. After {move}, {reply} changes the evaluation.
+miss-endgame|Miss|endgame transition|line,position|Compare the actual ending with the ending after the alternative.|{best} heads for an ending where {advantage} matters. {move} misses the chance.
+blunder-royal-fork|Blunder|royal fork|motif,material|The opponent must be able to fork king and queen legally.|{reply} forks king and queen. Once the check is answered, the queen on {square} falls.
+blunder-overload|Blunder|overloaded defender|motif,line|Verify both defensive jobs and the failing reply.|After {move}, the {piece} has to choose between {target1} and {target2}.
+blunder-king-shield|Blunder|king safety|threat,line|Link the weakened pawn shield to a concrete attack.|{move} opens the route to {square}. {reply} is the check that gets through.
+mistake-pawn-structure|Mistake|Pawn structure|position,line|Verify the new structural weakness has a relevant consequence.|{move} leaves {square} weak. {reply} gives the other side a way to use it.
+mistake-positional-edge|Mistake|positional advantage|position,line|Show the relevant positional advantage and how the move relinquishes it.|After {move}, {reply} takes away {advantage}.
+inaccuracy-slow-development|Inaccuracy|development|position,line|Compare time to development and the practical consequence.|{move} spends a tempo without helping development. {best} gets the {piece} into play.
+catastrophe-conversion|Catastrophe|mating conversion|mate,history|Confirm roughly equal prior evaluation and a mate in one to three actually converted on schedule.|{move} conceded mate in {distance}. {side} found the whole route.
+best-quiet|Best|quiet positional move|position,line|Verify why the quiet move improves the position.|{move} quietly improves {advantage}. There is no rush to force the position.
+excellent-near-tie|Excellent|near-equivalent moves|evaluation,line|Require comparable scores and stable alternatives.|{move} is close to {best}. The difference is what happens after {reply}.
+forced-evasion|Forced|check evasion|legality,checks|The mover is in check and exactly one legal response exists.|{move} is the only legal way out of check.
+book-transposition|Book|opening transposition|book,history|Match the position and move in the opening book despite different move order.|The move order changed, but {move} lands in the {opening}.
+checkmate-pattern|Great|mating pattern|mate,motif|Check actual mate and every necessary feature of the named pattern.|{move} finishes with {motif}. {square} is the escape that was taken away.
+alternate-motifs|Mistake|competing ideas|motif,line|Identify each motif on its own branch without mixing positions.|{move} plays for {playedIdea}. {best} uses {bestIdea} first.
+
+# Tactical motifs
+royal-fork|Any|royal fork|motif|A single attacking piece legally threatens the king and queen.|{move} forks the king and queen on {squares}.
+pawn-fork|Any|pawn fork|motif|The same pawn attacks two relevant targets after the move.|The pawn on {square} attacks both {target1} and {target2}.
+knight-fork|Any|knight fork|motif|The same knight attacks both named targets.|{move} puts the knight where it hits {target1} and {target2}.
+relative-pin|Any|relative pin|motif,line|Moving the pinned piece is legal but exposes a more valuable target on the same ray.|The {piece} can move, but that gives up {target} behind it.
+attraction|Any|attraction|motif,line|Verify a reply that moves the target onto the critical square.|{move} draws the {piece} to {square}, where {followup} works.
+poisoned-material|Any|poisoned material|line,material|A plausible legal capture is refuted with a verified continuation.|Taking with {reply} looks tempting. {followup} is why it costs more than it wins.
+exchange-sacrifice|Brilliant|exchange sacrifice|sacrifice,line|Verify a rook-for-minor imbalance and meaningful compensation.|{move} gives up the exchange to secure {advantage}.
+temporary-sacrifice|Any|temporary sacrifice|sacrifice,material|Verify later recovery along a credible response line.|The {piece} goes first. {followup} is where the material comes back.
+queen-sacrifice|Brilliant|queen sacrifice|sacrifice,line|Verify legal queen capture and adequate compensation, without assuming acceptance is forced.|After {reply} takes the queen, {followup} is the reason the offer holds together.
+counterattack|Any|counterattack|motif,line|An opponent already threatens something and the played move answers with a concrete new threat.|{move} meets the threat with one of its own against {target}.
+tactical-retreat|Any|tactical retreat|motif,line|Verify the retreat creates or preserves a concrete follow-up.|{move} steps back so that {followup} can land.
+pawn-shield|Any|pawn shield|position,threat|Verify a file or diagonal opened toward the king with a specific follow-up.|{move} opens the line to {square}. That gives {opponent} a route to the king.
+open-diagonal|Any|open diagonal|position,motif|A specific cleared diagonal links a long-range piece to the target.|{move} opens the diagonal from {from} towards {square}.
+repetition-resource|Any|repetition|history,draw|Reconstruct matching board states including turn, castling rights and effective en passant rights.|The line after {move} can return to the same position.
+promotion-tactic|Any|promotion tactic|line,material|Verify the promotion and its tactical effect on the following reply.|{move} promotes with a threat against {target}.
+defensive-sacrifice|Any|defensive sacrifice|sacrifice,threat|Verify material is offered and the threat is neutralised against the best reply.|{move} gives up the {piece} to remove {threat}.
+counter-sacrifice|Any|counter-sacrifice|sacrifice,line|Verify both offers and the reply reversing the pressure.|Instead of accepting, {move} offers the {piece}. After {reply}, {followup} answers the threat.
+
+# Mate and draw
+mate-one|Any|mate in one|mate|Prove a legal move immediately produces mate.|{best} is mate in one.
+mate-two|Any|mate in two|mate,all-roots|Verify an attack and mate on the next attacking turn against every legal defence.|{best} forces mate in two.
+mate-three|Any|mate in three|mate,all-roots|Verify a forced route with a three-turn maximum against the best defence.|{best} starts mate in three. The critical continuation is {followup}.
+mate-long|Any|forced mate|mate|Reliable multi-ply mate proof or coherent mate score with appropriate uncertainty.|{best} begins a forced mate in {distance}.
+mate-prevented|Any|mate prevented|mate,line|Verify the previous mate threat and show how the played move defeats it.|{move} stops the mating idea by covering {square}.
+mate-delayed|Any|mate delay|mate,line|Compare shortest reliable distances in comparable searches with outcome unchanged.|{move} keeps the win, but may take longer to deliver mate.
+mate-escaped|Any|mate escaped|mate,history|Verify a previously available forced mate was missed and the later position is no longer forced.|After {reply}, the king has a way out through {square}.
+discovered-mate|Any|discovered mate|mate,motif|A piece steps off the checking ray and the revealed check is mate.|{move} uncovers the check from {square}, and it is mate.
+scholars-mate|Any|Scholar’s mate|mate,motif|Verify early queen/bishop coordination against f7 or f2 and actual mate.|{move} is Scholar’s mate. The queen and bishop both point at {square}.
+fools-mate|Any|Fool’s mate|mate,history|Verify the first two White pawn moves open the queen’s mating diagonal and Black delivers actual mate.|{move} is Fool’s mate. The diagonal to the king was open.
+anastasias-mate|Any|Anastasia’s mate|mate,motif|A knight limits an edge king while the rook or queen delivers mate and own material blocks escape.|The knight cuts off the escape. {move} is Anastasia’s mate.
+arabian-mate|Any|Arabian mate|mate,motif|Verify the corner king, mating rook and knight protection of the relevant squares.|{move} gives Arabian mate. The knight covers the escape and protects the rook.
+bodens-mate|Any|Boden’s mate|mate,motif|Two bishops use crossing diagonals and the mated king is restricted by its own material.|{move} delivers Boden’s mate across the two bishop diagonals.
+dovetail-mate|Any|Dovetail mate|mate,motif|Verify the adjacent diagonal queen and two own blockers outside the queen’s line.|{move} is dovetail mate. Two of the king’s own pieces close the remaining squares.
+hook-mate|Any|Hook mate|mate,motif|Verify rook and knight support, plus the pawns or pieces shutting the king in.|{move} finishes the hook mate with the rook and knight working together.
+king-hunt|Any|king hunt|checks,line|Verify a sequence of checks driving the king away from shelter.|{checks} pull the king out towards {square}.
+threefold|Any|threefold repetition|history,draw|Three identical positions with the same legal rights permit a claim.|After {move}, the position has appeared three times and a draw can be claimed.
+fivefold|Any|fivefold repetition|history,draw|Five identical legal positions trigger an automatic draw.|{move} brings back the same position for the fifth time. That ends the game in a draw.
+material-draw|Any|insufficient material|draw,legality|Identify materials for which mate is impossible according to the supported rules.|After {move}, there is insufficient material to give mate.
+fifty-move|Any|50-move rule|draw,history|At least 100 plies without a pawn move or capture; title it a claim when the game has not ended.|{move} makes a 50-move draw claim available.
+seventy-five-move|Any|75-move rule|draw,history|150 plies without pawn move or capture and precedence of checkmate checked.|{move} ends the game under the 75-move rule.
+drawing-sacrifice|Any|drawing sacrifice|sacrifice,draw|Verify accepted material offer and a reliable resulting draw.|{move} offers the {piece} so {followup} can secure the draw.
+lost-draw|Miss|losing a forced draw|draw,line|Verify a drawable baseline and a missing save with reliable evidence.|{best} holds the draw. {move} loses it after {reply}.
+save-lost-looking|Great|drawing resource|draw,line|Distinguish a position with a verified drawing resource from a theoretically lost one.|The position looks difficult until {move}. {followup} is the drawing resource.
+
+# Strategy and endgames
+space|Any|space advantage|position|Show which controlled squares give more legal, safe manoeuvring room.|{move} gains room on {squares}, where the pieces can operate.
+delayed-castle|Any|delayed castling|position,threat|Compare whether the king is genuinely threatened and castling is legal.|{move} delays castling. That matters because {threat} is becoming real.
+semi-open-file|Any|semi-open file|position|Confirm the mover has no pawns on that file and show a useful target.|{move} brings the rook onto the semi-open {file}-file with {target} in sight.
+rook-lift|Any|rook lift|position,line|Verify a lateral rook manoeuvre and a credible target on the third or fourth rank.|{move} lifts the rook so it can swing towards {square}.
+doubled-rooks|Any|doubled rooks|position|Verify both rooks share a useful file or rank with a concrete target.|The rooks double up on the {file}-file and put pressure on {target}.
+bishop-pair|Any|bishop pair|position|Verify a bishop pair and open lines that support a practical advantage.|{move} keeps both bishops and opens the line towards {square}.
+bad-bishop|Any|bad bishop|position|Check pawn colour restrictions and real mobility, including outside-the-chain bishops.|The bishop on {square} is restricted by its own pawns. {best} gives it more room.
+mobility|Any|piece mobility|position|Compare safe squares or reachable roles before and after the move.|After {move}, the {piece} can work on {squares}.
+coordination|Any|piece coordination|position|Verify the pieces support one another or converge on a meaningful target.|{move} brings the pieces together around {square}.
+overextended|Any|overextension|position,threat|Identify an advanced piece or pawn that is difficult to support and give a credible reply.|{move} goes further than the rest of the position can support. {reply} goes after {target}.
+doubled-pawns|Any|doubled pawns|position|Check same-colour pawns on a file and the actual consequence.|{move} doubles the pawns on the {file}-file. {opponent} can put pressure on the one at {square}.
+backward-pawn|Any|backward pawn|position|Check neighbouring pawns, safe advance squares and pressure on the resulting weakness.|The pawn on {square} can’t easily advance or get help from a neighbouring pawn.
+connected-passers|Any|connected passed pawns|position|Check both passers and neighbouring files, then show mutual support.|{move} creates two connected passers. The one on {square} has help.
+outside-passer|Any|outside passed pawn|position,line|Verify outside passer geometry and a concrete way to draw the opposing king away.|{move} gives the king an outside passer to chase while {followup} works elsewhere.
+protected-passer|Any|protected passed pawn|position|Verify the passer is currently protected by another pawn.|{move} pushes the protected passer to {square}.
+pawn-majority|Any|pawn majority|position|Count pawns on the flank and verify a way to use the extra pawn.|{move} starts using the pawn majority on the {file}-side.
+pawn-minority|Any|minority attack|position,line|Identify fewer advancing pawns against a greater number and the weakness the exchange creates.|{move} uses the smaller pawn group to create a target on {square}.
+weak-square|Any|weak square|position|Check inability to contest the square with pawns and practical access.|After {move}, {square} is hard to contest with a pawn.
+structural-exchange|Any|structural exchange|material,position|Compare pawn recaptures and resulting structure rather than material alone.|After {reply}, {square} becomes the weakness that matters.
+bad-simplification|Mistake|unfavourable simplification|line,position|Compare the proposed ending with the starting advantage.|{move} trades into an ending where {advantage} no longer gives enough play.
+distant-opposition|Any|distant opposition|position,all-roots|Verify aligned kings, relevant odd-square opposition and equivalent resources.|{move} takes distant opposition. {opponent} must give up the route to {square}.
+triangulation|Any|triangulation|position,line|Verify the move sequence restores the position with the opposite side to move.|{move} starts a route back to the same position with the other side to move.
+rook-ending|Any|rook-and-pawn ending|position,tablebase|Verify an exact ending or state the limits of the engine line.|{move} places the rook where it can work on {square} while keeping contact with the pawn.
+queen-ending|Any|queen ending|checks,line|Compare checks, shelter and pawn racing without assuming an exact result.|{move} keeps access to the checks along {squares}.
+minor-ending|Any|minor-piece ending|position,line|Verify the bishop or knight’s access to both sides and the relevant pawn threats.|The {piece} reaches {square} and can still get to {target}.
+opposite-bishops|Any|opposite-coloured bishops|position,tablebase|Verify square colours and a supported defensive block or winning plan.|The bishops work on different colours. {move} uses that to defend {square}.
+basic-mate|Any|basic theoretical mate|mate,tablebase|Verify exact material, actual board rules and the mating plan.|{move} brings the king closer to the edge while {piece} cuts off the escape.
+technical-conversion|Any|conversion efficiency|mate,line|Separate slower mate distance from a changed theoretical outcome.|{move} keeps the win. {best} is the quicker route if you see {followup}.

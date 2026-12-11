@@ -15,36 +15,67 @@ export function handPhase(hand) {
   return Number(hand.fen().split(' ')[5]) <= 10 ? 'Opening' : 'Middlegame';
 }
 
-const gradeCeilings = { Inaccuracy: 82, Mistake: 58, Miss: 64, Blunder: 30, Catastrophe: 30 };
+export const accuracyMethod = 'outcome-3';
+export const ratingMethod = 'performance-3';
 
 function scoredEntries(entries) {
-  return entries.filter(entry => entry.label !== 'Forced' && Number.isFinite(entry.pointLoss));
+  return entries.filter(entry => entry.label !== 'Forced' && entry.label !== 'Book' && Number.isFinite(entry.pointLoss));
+}
+
+function decisionWeight(entry) {
+  const distinction = Math.min(1, (entry.separation ?? 0) / .22);
+  if (entry.decided) return entry.sparse ? 0 : distinction * .3;
+  return .8 + distinction * .65 + Math.min(.55, (entry.pointLoss ?? 0) * 1.7);
+}
+
+function moveAccuracy(entry, competitive) {
+  return 100 * Math.exp(-(competitive ? 4.6 : 6) * Math.max(0, entry.pointLoss) -
+    1.5 * Math.max(0, entry.conversionLoss ?? 0));
 }
 
 export function ledgerAccuracy(entries, competitive = false) {
-  const scores = scoredEntries(entries).filter(entry => !competitive || !entry.decided);
-  if (!scores.length) return null;
   let sum = 0, mean = 0, harmonic = 0;
-  for (const entry of scores) {
-    const weight = entry.weight ?? 1;
-    const score = Math.min(Math.max(0, 104 * Math.exp(-Math.max(0, entry.pointLoss) * 4.05) - 4),
-      gradeCeilings[entry.label] ?? 100);
+  for (const entry of scoredEntries(entries)) {
+    const weight = competitive ? decisionWeight(entry) : entry.weight ?? 1;
+    if (!weight) continue;
+    const score = moveAccuracy(entry, competitive);
     sum += weight;
     mean += weight * score;
     harmonic += weight / (score + 18);
   }
-  return Math.max(0, .7 * mean / sum + .3 * (sum / harmonic - 18)).toFixed(1);
+  return sum ? Math.max(0, Math.min(100, .8 * mean / sum + .2 * (sum / harmonic - 18))).toFixed(1) : null;
 }
 
-export function ledgerPerformance(entries, opponentRating) {
-  if (!(opponentRating >= 100 && opponentRating <= 3500)) return null;
-  const decisions = scoredEntries(entries).filter(entry => entry.index >= 9 && !entry.decided && entry.best);
+const ratingOrNull = value => +value >= 100 && +value <= 3500 ? +value : null;
+
+export function performanceContext(headers, side) {
+  const white = side === 'w';
+  return {
+    player: headers[white ? 'WhiteElo' : 'BlackElo'],
+    opponent: headers[white ? 'BlackElo' : 'WhiteElo'],
+    result: headers.Result === '1/2-1/2' ? .5 :
+      headers.Result === '1-0' ? Number(white) : headers.Result === '0-1' ? Number(!white) : null,
+    seconds: /^(\d+)(?:\+\d+)?$/.test(headers.TimeControl ?? '') ? Number(headers.TimeControl.split('+')[0]) : null,
+  };
+}
+
+export function ledgerPerformance(entries, context) {
+  const { player, opponent, result, seconds } = typeof context === 'number' ? { opponent: context } : context ?? {};
+  const own = ratingOrNull(player), other = ratingOrNull(opponent);
+  if (own === null && other === null) return null;
+  const decisions = scoredEntries(entries).filter(entry => entry.index >= 5 && entry.best && decisionWeight(entry) >= .5);
   if (decisions.length < 8) return null;
-  const average = decisions.reduce((total, entry) => total + entry.pointLoss, 0) / decisions.length;
-  // An experimental performance band against the recorded opponent. This is a broad comparison,
-  // since a game's quality scores are not a calibrated win probability against people.
-  const center = opponentRating + 260 * Math.tanh((.075 - average) / .075);
-  const uncertainty = 300 + 180 * Math.sqrt(8 / decisions.length);
+  const weights = decisions.map(entry => decisionWeight(entry));
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  const sample = total ** 2 / weights.reduce((sum, weight) => sum + weight ** 2, 0);
+  const quality = +ledgerAccuracy(decisions, true);
+  const anchor = .7 * (own ?? other) + .3 * (other ?? own);
+  const expectedQuality = 65 + .009 * (anchor - 800) + (seconds < 180 && seconds !== null ? -5 : seconds >= 1200 ? 3 : 0);
+  const confidence = sample / (sample + 12);
+  const expectedResult = own !== null && other !== null ? 1 / (1 + 10 ** ((other - own) / 400)) : .5;
+  const resultSignal = Number.isFinite(result) ? 335 * (result - expectedResult) : 0;
+  const center = anchor + confidence * (1050 * Math.tanh((quality - expectedQuality) / 26) + resultSignal);
+  const uncertainty = 240 + 220 * Math.sqrt(8 / sample) + (own === null || other === null ? 100 : 0);
   const round = value => Math.max(100, Math.min(3500, Math.round(value / 50) * 50));
   return { estimate: round(center), low: round(center - uncertainty), high: round(center + uncertainty), decisions: decisions.length };
 }
@@ -80,6 +111,8 @@ export function gradeReason(entry, move, pinned = false) {
   if (!pinned && entry.label === 'Miss' && alternative) {
     if (entry.best.score.type === 'mate') return alternative.san + ' forces mate in ' + entry.best.score.value +
       '. ' + first.san + ' lets that chance slip.';
+    if (entry.opportunity === 'drawing-checks') return alternative.san + ' keeps the evaluation near equal with a sequence of checks. ' +
+      first.san + ' gives up that defensive resource.';
     const gain = best.captures.find(tile => tile.color === move.color);
     return alternative.san + ' could turn the position into a winning advantage' +
       (gain ? ' by taking the ' + tileNames[gain.captured] + ' on ' + gain.to + ' in the main line.' : '.') +

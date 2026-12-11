@@ -2,12 +2,14 @@ import { Chess } from 'chess.js';
 import { Jade } from './jade.js';
 import { fiveDragons, fortuneLoss, fortuneValue, heavenlyHand, readField } from './fortune.js';
 import { handStatus, tileCode } from './hand.js';
-import { handPhase } from './ledger.js';
+import { accuracyMethod, handPhase, ratingMethod } from './ledger.js';
 import { ledgerBudget, ledgerPriority, rateLedger, ledgerMethod } from './ledger-pass.js';
 import { visibleLines, windBudget } from './pavilion.js';
 import { drawDoors, drawWind, windPlans } from './open-wall.js';
 import { offerRoots, offeredTile, judgeOffer } from './tile-offers.js';
 import { FlowerBook } from './flower-book.js';
+import { finalReview } from './review-results.js';
+import { readReview, saveReview } from './review-cache.js';
 import { fullJadeRequested, jadeThreads } from './jade-review.js';
 
 const jadeUrl = import.meta.env.BASE_URL + 'jade/stockfish-18-lite-single.js';
@@ -44,6 +46,7 @@ export class FourWinds {
     this.cache = new Map();
     this.reviewCache = new Map();
     this.reviewDrafts = new Map();
+    this.reviewWorkers = new Map();
     this.previewCache = new Map();
   }
 
@@ -266,63 +269,101 @@ export class FourWinds {
     const budget = ledgerBudget(reviewOptions);
     const reviewed = [];
     const tiles = [...river.tiles];
-    let phase = 'quick';
+    const headers = { ...river.headers };
+    const ratings = { w: Number(headers.WhiteElo), b: Number(headers.BlackElo) };
+    const ratingContext = [ratings.w, ratings.b, headers.Result, headers.TimeControl];
+    let phase = 'preparing', percent = 0;
     let verifyTotal = 0, verified = 0;
+    let lastProgress = -1;
     const blocked = fullJadeRequested() && !full;
-    let engine = full ? 'Preparing Full Stockfish 18' : blocked ? 'Full engine unavailable' : next?.name ?? 'Standard · Stockfish 18 Lite';
-    const report = (done = false, error = null) => {
-      if (!signal.aborted) publish({ entries: [...reviewed], total: tiles.length, done, error, engine, phase, verifyTotal, verified, method: ledgerMethod });
+    let engine = full ? 'Full Stockfish 18' : blocked ? 'Full engine unavailable' : next?.name ?? 'Standard · Stockfish 18 Lite';
+    const report = (state, error, result, cached = false) => {
+      if (signal.aborted || (!state && percent === lastProgress)) return;
+      lastProgress = percent;
+      publish({ ...result, entries: result?.entries ?? [], total: tiles.length, state: state ?? phase,
+        percent, done: Boolean(state), error, engine, phase, verifyTotal, verified, cached, method: ledgerMethod });
     };
-    if (blocked) { report(true, 'Full Stockfish requires browser isolation and a supported device. Choose Standard to continue.'); return; }
-    report(!tiles.length);
-    if (!tiles.length) return;
+    if (blocked) { report('failed', 'Full Stockfish requires browser isolation and a supported device. Choose Standard to continue.'); return; }
+    if (!tiles.length) { report('idle'); return; }
+    const threads = full ? jadeThreads() : 1;
+    const hash = full || pavilion.reviewEngine === '19-full' ? Math.max(32, pavilion.hash) : pavilion.hash;
+    const moves = tiles.map(tileCode);
+    const rawKey = JSON.stringify([engineUrl, threads, hash, river.root, moves]);
+    const modelKey = JSON.stringify([ledgerMethod, accuracyMethod, ratingMethod, depth, budget, ratingContext]);
+    const key = rawKey + modelKey;
+    const cached = this.reviewCache.get(key);
+    if (cached && !target) {
+      percent = 100;
+      engine = cached.engine;
+      report('complete', null, cached.result, true);
+      return;
+    }
+    report();
 
     const job = async () => {
       if (signal.aborted) return;
-      let accelerated;
-      const release = () => accelerated?.fail(new DOMException('Review closed', 'AbortError'));
-      signal.addEventListener('abort', release, { once: true });
-      const threads = full ? jadeThreads() : 1;
-      const hash = full || pavilion.reviewEngine === '19-full' ? Math.max(32, pavilion.hash) : pavilion.hash;
-      const search = async (position, count, maxDepth, time, roots) => {
-        if (signal.aborted) throw new DOMException('Review closed', 'AbortError');
-        if ((full || next) && !accelerated) {
-          accelerated = new Jade(engineUrl, undefined, 90000);
-          await accelerated.ready;
-          if (full) engine = (accelerated.engineName || 'Stockfish 18') + ' Full · ' + threads + ' threads · ' + hash + ' MB hash';
-          report();
-        }
-        if (!full && !next && (!this.jade || this.jade.failed)) this.jade = new Jade(jadeUrl);
-        const worker = full || next ? accelerated : this.jade;
-        return worker.search({ position, count, depth: maxDepth, time, signal, hash, roots, threads });
-      };
-      try {
-        const moves = tiles.map(tileCode);
-        const positionAt = index => ({ root: river.root, tiles: moves.slice(0, index) });
-        const key = JSON.stringify([ledgerMethod, engineUrl, threads, hash, depth, budget, river.root, moves]);
-        const cached = this.reviewCache.get(key);
-        if (cached && !target) {
-          reviewed.push(...cached.entries);
-          engine = cached.engine;
-          report(true);
+      let raw = this.reviewDrafts.get(rawKey);
+      if (!raw) {
+        const stored = await readReview(rawKey);
+        if (signal.aborted) return;
+        if (stored?.modelKey === modelKey && stored.result?.entries.length === tiles.length && !target) {
+          percent = 100;
+          engine = stored.engine;
+          keep(this.reviewCache, key, stored, 12);
+          report('complete', null, stored.result, true);
           return;
         }
+        raw = new Map(stored?.raw);
+        keep(this.reviewDrafts, rawKey, raw, 4);
+      }
+      for (const [workerKey, worker] of this.reviewWorkers) {
+        if (!workerKey.startsWith(engineUrl + ':')) {
+          worker.fail(new DOMException('Review engine changed', 'AbortError'));
+          this.reviewWorkers.delete(workerKey);
+        }
+      }
+      const positionAt = index => ({ root: river.root, tiles: moves.slice(0, index), gameIndex: index });
+      const search = async (position, count, maxDepth, time, roots, lane = 0) => {
+        if (signal.aborted) throw new DOMException('Review closed', 'AbortError');
+        const searchKey = JSON.stringify([position.gameIndex, count, maxDepth, time, roots]);
+        if (!target && raw.has(searchKey)) return raw.get(searchKey);
+        const alternate = lane || full || next;
+        const workerKey = engineUrl + ':' + lane;
+        let worker = alternate ? this.reviewWorkers.get(workerKey) : this.jade;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          if (!worker || worker.failed) {
+            worker = new Jade(engineUrl, undefined, full || next ? 90000 : 20000);
+            if (alternate) keep(this.reviewWorkers, workerKey, worker, 4);
+            else this.jade = worker;
+          }
+          try {
+            const options = await worker.search({ position, count, depth: maxDepth, time, signal, hash, roots, threads });
+            if (options.length && !signal.aborted) raw.set(searchKey, options);
+            return options;
+          } catch (error) {
+            if (signal.aborted || attempt || !worker.failed) throw error;
+          }
+        }
+        return [];
+      };
+      try {
         const parent = new Chess(river.root);
+        let inBook = true;
         const metadata = tiles.map((move, index) => {
           const legalMoves = parent.moves().length;
-          const book = flowerBook.find(parent, moves[index]);
+          const book = inBook ? flowerBook.find(parent, moves[index]) : null;
+          inBook = Boolean(book);
           const phase = handPhase(parent);
           const material = parent.board().flat().filter(Boolean);
           const sparse = material.length <= 4 && ['w', 'b'].some(side => material.filter(piece => piece.color === side).length === 1);
           parent.move(moves[index]);
           const outcome = handStatus(parent);
           const terminal = outcome.ended ? parent.isCheckmate() ? 'mate' : outcome.title.toLowerCase() : null;
-          return { index: index + 1, move, legalMoves, book, terminal, phase, sparse };
+          return { index: index + 1, move, legalMoves, book, terminal, phase, sparse, rating: ratings[move.color] };
         });
-        const lines = this.reviewDrafts.get(key) ?? [];
-        keep(this.reviewDrafts, key, lines, 4);
+        const lines = [];
         if (target && cached) {
-          reviewed.push(...cached.entries);
+          reviewed.push(...cached.result.entries);
           engine = cached.engine;
         }
         let pending = 0;
@@ -338,10 +379,17 @@ export class FourWinds {
           pending = limit;
         };
         if (!reviewed.length) {
+          phase = 'analysing';
+          percent = 4;
+          report();
           for (const [index, meta] of metadata.entries()) {
             if (signal.aborted) return;
             if (meta.legalMoves === 1 || meta.terminal === 'mate') continue;
-            lines[index] ??= await search(positionAt(index), Math.min(2, meta.legalMoves), budget.quickDepth, budget.quickTime);
+            const quietEnding = meta.sparse && meta.move.before.split(' ')[4] < 80;
+            const count = quietEnding ? 1 : Math.min(2, meta.legalMoves);
+            const time = quietEnding ? Math.round(budget.quickTime * .48) : budget.quickTime;
+            lines[index] = await search(positionAt(index), count, budget.quickDepth, time);
+            percent = 4 + Math.floor((index + 1) / tiles.length * 55);
             emit(index, lines[index][0]);
             report();
           }
@@ -356,22 +404,29 @@ export class FourWinds {
           .sort((a, b) => b.priority - a.priority || a.index - b.index)
           .slice(0, Math.max(4, Math.ceil(tiles.length * budget.share)));
         phase = 'verify';
+        percent = 60;
         verifyTotal = candidates.length;
         report();
-        for (const { index } of candidates) {
+        const advance = () => {
+          verified++;
+          percent = 60 + Math.floor(verified / verifyTotal * 35);
+          report();
+        };
+        const refine = async ({ index }, lane) => {
           if (signal.aborted) return;
           const code = moves[index];
           const first = lines[index]?.[0];
           const meta = metadata[index];
-          if (!meta || meta.legalMoves === 1 || meta.terminal === 'mate') { verified++; report(); continue; }
+          if (!meta || meta.legalMoves === 1 || meta.terminal === 'mate') { advance(); return; }
           let roots = !target && first?.pv[0] && first.pv[0] !== code ? [first.pv[0], code] : undefined;
           const limit = target ? Math.min(27, depth + 4) : depth;
           const time = target ? Math.max(1800, budget.verifyTime * 2) : budget.verifyTime;
           const count = roots ? roots.length : Math.min(target ? 3 : 2, meta.legalMoves);
-          let options = await search(positionAt(index), count, limit, time, roots);
-          if (target && options.length && !options.some(line => line.pv[0] === code)) {
+          let options = await search(positionAt(index), count, limit, time, roots, lane);
+          if (!roots && options.length && !options.some(line => line.pv[0] === code) &&
+              (target || reviewed[index].label === 'Unrated')) {
             roots = [options[0].pv[0], code];
-            options = await search(positionAt(index), roots.length, limit, time, roots);
+            options = await search(positionAt(index), roots.length, limit, time, roots, lane);
           }
           let refined = rateLedger(meta, options, undefined, true, !roots);
           if (refined.matched && refined.loss <= 65 &&
@@ -379,11 +434,11 @@ export class FourWinds {
             const offer = offerRoots(metadata[index].move.before, options).find(idea => tileCode(idea.move) === code);
             if (offer) {
               const [response] = await search(positionAt(index + 1), 1, Math.min(depth, 15),
-                Math.min(430, budget.verifyTime), [tileCode(offer.capture)]);
+                Math.min(430, budget.verifyTime), [tileCode(offer.capture)], lane);
               const line = judgeOffer(offer, response);
               if (line?.kind === 'Sacrifice' && response.depth >= 9) {
                 const brilliant = refined.loss <= 22 && refined.depth >= 13 && response.depth >= 10;
-                refined = { ...refined, ...(brilliant ? { label: 'Brilliant', pointLoss: 0 } : {}), acceptance: line.pv };
+                refined = { ...refined, ...(brilliant ? { label: 'Brilliant' } : {}), acceptance: line.pv };
               }
             }
           }
@@ -394,19 +449,35 @@ export class FourWinds {
             }
             reviewed[index] = refined;
           }
-          verified++;
-          report();
+          advance();
+        };
+        const lanes = !full && !next && candidates.length >= 10 && navigator.hardwareConcurrency >= 8 &&
+          navigator.deviceMemory >= 8 ? 2 : 1;
+        let nextCandidate = 0;
+        const refinements = await Promise.allSettled(Array.from({ length: lanes }, async (_, lane) => {
+          while (!signal.aborted && nextCandidate < candidates.length) await refine(candidates[nextCandidate++], lane);
+        }));
+        for (const refinement of refinements) if (refinement.status === 'rejected') throw refinement.reason;
+        if (signal.aborted) return;
+        phase = 'finalising';
+        percent = 98;
+        report();
+        if (reviewed.length !== tiles.length || reviewed.some((entry, index) => entry.index !== index + 1 || !entry.label)) {
+          throw new Error('The review could not account for every move.');
         }
-        keep(this.reviewCache, key, { entries: [...reviewed], engine }, 12);
-        this.reviewDrafts.delete(key);
-        report(true);
+        const result = finalReview(reviewed, headers);
+        keep(this.reviewCache, key, { result, engine }, 12);
+        void saveReview(rawKey, { raw: [...raw], modelKey, result, engine });
+        percent = 100;
+        report('complete', null, result);
       } finally {
-        signal.removeEventListener('abort', release);
-        release();
+        for (const [workerKey, worker] of this.reviewWorkers) {
+          if (worker.failed) this.reviewWorkers.delete(workerKey);
+        }
       }
     };
     this.queue = (this.queue ?? Promise.resolve()).then(job).catch(error => {
-      if (!signal.aborted) report(true, full ? 'Full review stopped. ' + error.message + ' You can retry or choose Standard.' : error.message);
+      if (!signal.aborted) report('failed', full ? 'Full review stopped. ' + error.message + ' You can retry or choose Standard.' : error.message);
     });
   }
 

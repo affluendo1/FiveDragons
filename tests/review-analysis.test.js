@@ -11,6 +11,8 @@ import { offeredTile, judgeOffer } from '../pavilion/tile-offers.js';
 import { sacrificeLedger } from '../pavilion/tile-ledger.js';
 import { readJade } from '../pavilion/jade.js';
 import { reviewGrade, reviewTrail, historyGrade, reviewChartValue } from '../pavilion/review-trail.js';
+import { finalReview } from '../pavilion/review-results.js';
+import { boardMoveEvents } from '../pavilion/board-effects.js';
 
 const game = River.fromPGN(readFileSync(new URL('fixtures/analysis-benchmark.pgn', import.meta.url), 'utf8'));
 const line = (pv, value, type = 'cp', depth = 18) => ({ pv: pv.split(' '), score: { type, value }, depth });
@@ -113,15 +115,39 @@ test('equal outcomes with a long queen conversion do not bury important decision
   assert.equal(ledgerPriority(quiet), 0);
   const extended = [...scored, ...Array(40).fill({ ...quiet, pointLoss: 0 })];
   assert.ok(Number(ledgerAccuracy(extended)) - Number(ledgerAccuracy(scored)) < 5);
-  assert.equal(ledgerAccuracy(extended, true), ledgerAccuracy(scored));
+  assert.equal(ledgerAccuracy(extended, true), ledgerAccuracy(scored, true));
   assert.deepEqual(ledgerPerformance(extended, 900), ledgerPerformance(scored, 900));
 });
 
 test('a missed win differs from a move that turns a draw into a loss', () => {
   assert.equal(classifyTile(line('f7f8q', 4, 'mate'), line('g4f5', 12)).label, 'Miss');
   assert.equal(classifyTile(line('f7f8q', 240), line('g4f5', 5), null, false, 18, { tacticalWin: true }).label, 'Miss');
-  assert.equal(classifyTile(line('f7f8q', 0), line('g4f5', -200)).label, 'Blunder');
+  assert.equal(classifyTile(line('f7f8q', 0), line('g4f5', -200)).label, 'Mistake');
   assert.equal(classifyTile(line('f7f8q', 240), line('g4f5', 5), null, false, 1).label, 'Forced');
+});
+
+test('a supported draw-saving check sequence can take precedence over ordinary severity', () => {
+  const best = line('f6f7 h7h8 f7f6 h8g8', 0);
+  const played = line('f6h4 h7g8', -260);
+  const result = classifyTile(best, played, null, false, 20, { drawingChecks: true });
+  assert.equal(result.label, 'Miss');
+  assert.equal(result.opportunity, 'drawing-checks');
+  assert.notEqual(classifyTile(best, played, null, false, 20).label, 'Miss');
+});
+
+test('final review accounts for each move and applies rare grades before publishing', () => {
+  const complete = finalReview(mateInTwo.map((entry, index) => ({ ...entry, index: index + 1 })), {});
+  assert.equal(complete.entries[0].label, 'Catastrophe');
+  assert.equal(complete.sides[0].counts.Forced, 1);
+  assert.equal(complete.sides[0].counts.Catastrophe, 1);
+  assert.deepEqual(complete.sides[1].counts, { Best: 1, Great: 1 });
+});
+
+test('board events use the actual king and en passant capture square', () => {
+  const river = River.fromPGN('1. e4 a6 2. e5 d5 3. exd6 *');
+  assert.deepEqual(boardMoveEvents(river.tiles.at(-1), river.hand), { capture: 'd5', mate: false, king: null });
+  const mateGame = River.fromPGN('1. f3 e5 2. g4 Qh4# 0-1');
+  assert.deepEqual(boardMoveEvents(mateGame.tiles.at(-1), mateGame.hand), { capture: null, mate: true, king: 'e1' });
 });
 
 test('reversing perspective reverses win and loss without changing the display scale', () => {
