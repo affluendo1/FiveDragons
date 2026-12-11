@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.6.3 · 1.6.3
+
+### Mobile review
+
+- Keep the nearby move strip in view above the fixed review controls on typical phone screens.
+
 ## 1.6.2 · 1.6.2
 
 ### Game Review and sharing
