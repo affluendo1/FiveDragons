@@ -113,7 +113,10 @@ reviewMobile.addEventListener('change', () => {
   scrollHistory();
 });
 hallWide.addEventListener('change', syncHallHistory);
-byId('history-dialog').addEventListener('close', syncHallHistory);
+byId('history-dialog').addEventListener('close', () => {
+  syncHallHistory();
+  scrollHistory();
+});
 byId('game-review').addEventListener('fan-change', () => {
   stopReplay();
   if (mode !== 'review') return;
@@ -141,6 +144,7 @@ function updatePavilion() {
   document.documentElement.dataset.palette = pavilion.palette;
   document.documentElement.dataset.reviewPalette = pavilion.reviewPalette;
   document.documentElement.dataset.coordinates = String(pavilion.coordinates);
+  document.documentElement.dataset.motion = String(pavilion.motion);
   const style = document.documentElement.style;
   style.setProperty('--piece-scale', pavilion.pieceSize + '%');
   style.setProperty('--custom-light', pavilion.lightTile);
@@ -221,70 +225,83 @@ function syncHallHistory() {
     else if (inline) target = byId('hall-history-slot');
   }
   const history = byId('history');
-  if (history.parentElement !== target) target.append(history);
+  const moved = history.parentElement !== target;
+  if (moved) target.append(history);
   panel.hidden = !inline;
   byId('review-tape-slot').hidden = !reviewMoves || !reviewMobile.matches || byId('history-dialog').open;
+  return moved;
 }
 
 function drawHistory() {
-  syncHallHistory();
+  const moved = syncHallHistory();
   const current = river();
   const history = byId('history');
   const review = mode === 'review';
-  const signature = JSON.stringify([current.root, current.index, current.tiles.map(tileCode), active, branchBase,
-    review, review ? report.entries.map(historyGrade) : []]);
-  if (history.dataset.signature === signature) { scrollHistory(); return; }
-  history.dataset.signature = signature;
-  history.replaceChildren();
-  const note = byId('branch-note');
-  note.hidden = active !== 'branch';
-  if (!note.hidden) {
-    const root = current.position(branchBase).fen.split(' ');
-    note.textContent = 'Branch from move ' + root[5] + (root[1] === 'w' ? ' · White to move' : ' · Black to move');
-  }
   const start = active === 'branch' ? branchBase : 0;
   const moves = current.tiles.slice(start);
-  byId('move-count').textContent = moves.length + (moves.length === 1 ? ' ply' : ' plies');
-  if (!moves.length) {
-    history.append(create('p', 'empty-history', 'No moves yet.'));
-    return;
-  }
-  let row;
-  for (const [index, move] of moves.entries()) {
-    const full = move.before.split(' ')[5];
-    if (move.color === 'w' || !row) {
-      row = create('div', 'move-row');
-      row.append(create('span', 'move-index mono', full + '.'));
-      if (move.color === 'b') row.append(create('span', 'move-gap', '…'));
-      history.append(row);
+  const signature = JSON.stringify([current.root, moves.map(tileCode), active, start]);
+  const rebuilt = history.dataset.signature !== signature;
+  if (rebuilt) {
+    history.dataset.signature = signature;
+    history.replaceChildren();
+    const note = byId('branch-note');
+    note.hidden = active !== 'branch';
+    if (!note.hidden) {
+      const root = current.position(branchBase).fen.split(' ');
+      note.textContent = 'Branch from move ' + root[5] + (root[1] === 'w' ? ' · White to move' : ' · Black to move');
     }
-    const button = actionButton(move.san, 'seek', 'move-button mono');
-    button.dataset.ply = String(start + index + 1);
-    button.setAttribute('aria-label', (move.color === 'w' ? 'White' : 'Black') + ' move ' + full + ', ' + move.san);
-    if (start + index + 1 === current.index) button.setAttribute('aria-current', 'step');
-    if (mode === 'review') {
-      const reviewed = report.entries[start + index];
-      const label = historyGrade(reviewed);
-      if (label) {
-        button.dataset.quality = label.toLowerCase();
-        button.title = label;
-        button.prepend(gradeBadge(label));
-        button.setAttribute('aria-label', button.getAttribute('aria-label') + ', ' + label);
+    byId('move-count').textContent = moves.length + (moves.length === 1 ? ' ply' : ' plies');
+    if (!moves.length) history.append(create('p', 'empty-history', 'No moves yet.'));
+    let row;
+    for (const [index, move] of moves.entries()) {
+      const full = move.before.split(' ')[5];
+      if (move.color === 'w' || !row) {
+        row = create('div', 'move-row');
+        row.append(create('span', 'move-index mono', full + '.'));
+        if (move.color === 'b') row.append(create('span', 'move-gap', '…'));
+        history.append(row);
       }
+      const button = actionButton(move.san, 'seek', 'move-button mono');
+      button.dataset.ply = String(start + index + 1);
+      button.dataset.moveLabel = (move.color === 'w' ? 'White' : 'Black') + ' move ' + full + ', ' + move.san;
+      button.setAttribute('aria-label', button.dataset.moveLabel);
+      row.append(button);
     }
-    row.append(button);
   }
-  scrollHistory();
+  const previous = history.querySelector('[aria-current="step"]');
+  const selected = history.querySelector('[data-ply="' + current.index + '"]');
+  if (selected !== previous) {
+    previous?.removeAttribute('aria-current');
+    selected?.setAttribute('aria-current', 'step');
+  }
+  for (const button of history.querySelectorAll('[data-ply]')) {
+    const label = review ? historyGrade(report.entries[Number(button.dataset.ply) - 1]) : null;
+    const quality = label?.toLowerCase();
+    if (button.dataset.quality === quality) continue;
+    button.querySelector('.grade-mark')?.remove();
+    if (label) {
+      button.dataset.quality = quality;
+      button.title = label;
+      button.prepend(gradeBadge(label));
+    } else {
+      delete button.dataset.quality;
+      button.removeAttribute('title');
+    }
+    button.setAttribute('aria-label', button.dataset.moveLabel + (label ? ', ' + label : ''));
+  }
+  if (rebuilt || moved || selected !== previous) scrollHistory(!rebuilt && !moved);
 }
 
-function scrollHistory() {
+function scrollHistory(animate = false) {
   const history = byId('history');
   const selected = history.querySelector('[aria-current="step"]');
   if (!selected || !history.clientHeight) return;
   const bounds = history.getBoundingClientRect();
   const item = selected.getBoundingClientRect();
   if (history.closest('#review-tape-slot')) {
-    history.scrollLeft += item.left - bounds.left - (history.clientWidth - item.width) / 2;
+    const left = history.scrollLeft + item.left - bounds.left - (history.clientWidth - item.width) / 2;
+    const smooth = animate && pavilion.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    history.scrollTo({ left, behavior: smooth ? 'smooth' : 'instant' });
   } else if (item.top < bounds.top || item.bottom > bounds.bottom) {
     history.scrollTop += item.top - bounds.top - (history.clientHeight - item.height) / 2;
   }

@@ -72,9 +72,11 @@ export class Fan {
 
   select(index, animate = true) {
     this.activate(index);
+    const smooth = animate && document.documentElement.dataset.motion !== 'false' &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.track.scrollTo({
       left: this.track.clientWidth * index,
-      behavior: animate && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant',
+      behavior: smooth ? 'smooth' : 'instant',
     });
   }
 

@@ -331,4 +331,24 @@ dialog { border-color: var(--hall-hairline); border-radius: var(--hall-radius); 
   .engine-controls > label { grid-template-columns: minmax(0, 1fr); }
   [data-workbench='overview'] .review-overview { grid-template-columns: 1fr; }
 }
+:root[data-motion='false'] .dock-tabs::before, :root[data-motion='false'] .rail-fill { transition: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion='true'] :is(.button, .icon-button, .hall-nav button, .move-button) {
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease, translate .16s ease;
+  }
+  :root[data-motion='true'] :is(.button, .icon-button):active:not(:disabled) { translate: 0 1px; }
+  :root[data-motion='true'] dialog[open] { animation: panel-appear .22s ease-out; }
+  :root[data-motion='true'] dialog[open]::backdrop { animation: backdrop-appear .22s ease-out; }
+  :root[data-motion='true'] .review-coach .grade-reason { animation: panel-appear .18s ease-out; }
+}
+
+@keyframes panel-appear {
+  from { opacity: .65; translate: 0 5px; }
+}
+
+@keyframes backdrop-appear {
+  from { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) { .rail-fill { transition: none; } }
