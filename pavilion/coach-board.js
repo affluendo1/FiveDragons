@@ -56,6 +56,7 @@ export function mateCases(move, hand, before, history = []) {
   const square = hand.findPiece({ type: 'k', color: hand.turn() })[0];
   const options = [];
   const checkers = hand.attackers(square, move.color);
+  const fields = { kingSquare: square, checkers: spoken(checkers.map(checker => pieceAt({ ...hand.get(checker), square: checker }))) };
   const neighbors = [];
   for (const file of 'abcdefgh') for (const rank of '12345678') {
     if (file + rank !== square && fileDistance(file, square) <= 1 && Math.abs(rank - square[1]) <= 1) neighbors.push(file + rank);
@@ -75,11 +76,11 @@ export function mateCases(move, hand, before, history = []) {
     options.push(coachCase('discovered-mate', { square: checkers[0] }));
   }
   const opening = history.slice(-3);
-  if (history.length === 3 && move.color === 'b' && move.san === 'Qh4#' &&
+  if (history.length === 3 && move.color === 'b' && move.san === 'Qh4#' && square === 'e1' && checkers.includes('h4') &&
       opening[0].piece === 'p' && opening[2].piece === 'p' &&
       [opening[0].to, opening[2].to].includes('g4') &&
       [opening[0].to, opening[2].to].some(to => to === 'f3' || to === 'f4')) options.unshift(coachCase('fools-mate'));
-  return [...options, coachCase('mate-delivered')];
+  return [...options.map(option => ({ ...option, fields: { ...fields, ...option.fields } })), coachCase('mate-delivered', fields)];
 }
 
 export function boardCases(move, before = new Chess(move.before), after = new Chess(move.after)) {
@@ -90,20 +91,22 @@ export function boardCases(move, before = new Chess(move.before), after = new Ch
   const enemy = otherSide(color);
   const king = after.findPiece({ type: 'k', color: enemy })[0];
   const checking = after.inCheck();
-  if (checking && after.attackers(king, color).length > 1) add('double-check');
+  const checkers = checking ? after.attackers(king, color).map(square => pieceAt({ ...after.get(square), square })) : [];
+  const checkFields = { kingSquare: king, checkers: spoken(checkers) };
+  if (checkers.length > 1) add('double-check', checkFields);
   const fork = forkAt(move, after, before);
   if (fork) {
     if (move.promotion) add('promotion-tactic', fork);
     if (fork.royal) add('royal-fork', fork);
-    if (checking && after.attackers(king, color).includes(to)) add('check-fork', fork);
+    if (checking && after.attackers(king, color).includes(to)) add('check-fork', { ...fork, kingSquare: king });
     add(move.piece === 'n' ? 'knight-fork' : move.piece === 'p' ? 'pawn-fork' : 'fork', fork);
     add('fork', fork);
   }
   const idea = tileIdea(move, before, after);
   if (idea?.kind === 'Pin') {
-    const [target] = idea.targets;
+    const [target, pinnedKing] = idea.targets;
     if (!before.attackers(target, move.color).includes(from)) {
-      add('pin', { piece: tileNames[after.get(target)?.type], square: target });
+      add('pin', { piece: tileNames[after.get(target)?.type], square: target, kingSquare: pinnedKing });
     }
   }
   if (idea?.kind === 'Skewer') {
@@ -111,14 +114,24 @@ export function boardCases(move, before = new Chess(move.before), after = new Ch
     add('skewer', { piece: tileNames[after.get(target)?.type], square: target });
   }
   if (idea?.kind === 'Discovered attack' || idea?.kind === 'Discovered check') {
-    const square = idea.targets[0];
-    add(idea.kind === 'Discovered check' ? 'discovered-check' : 'discovered-attack', { square, piece: tileNames[after.get(square)?.type] });
+    const [attackerSquare, square] = idea.targets;
+    add(idea.kind === 'Discovered check' ? 'discovered-check' : 'discovered-attack', {
+      target: pieceAt({ ...after.get(square), square }),
+      attackerAt: pieceAt({ ...after.get(attackerSquare), square: attackerSquare }),
+      square, piece: tileNames[after.get(square)?.type],
+    });
   }
   if (move.isEnPassant()) add('en-passant', { square: captureSquare(move) });
   if (move.promotion) add('promotion', { piece: name, square: to });
-  if (move.isKingsideCastle() || move.isQueensideCastle()) add('castling');
-  if (checking && !after.isCheckmate()) add('check-only');
-  if (before.inCheck() && before.moves().length > 1) add('check-evasion');
+  if (move.isKingsideCastle() || move.isQueensideCastle()) {
+    add('castling', { kingSquare: to, rookSquare: (move.isKingsideCastle() ? 'f' : 'd') + to[1] });
+  }
+  if (checking && !after.isCheckmate()) add('check-only', checkFields);
+  if (before.inCheck()) {
+    const kingSquare = before.findPiece({ type: 'k', color })[0];
+    const threats = before.attackers(kingSquare, enemy).map(square => pieceAt({ ...before.get(square), square }));
+    add('check-evasion', { kingSquare: after.findPiece({ type: 'k', color })[0], checkers: spoken(threats) });
+  }
   const control = central.filter(square => square === to || after.attackers(square, color).includes(to));
   const onHomeRank = from[1] === (color === 'w' ? '1' : '8');
   const opening = pieces(before).filter(piece => piece.type === 'p').length >= 10;

@@ -949,8 +949,8 @@ function drawReview() {
   const inspected = selected;
   const move = current.tiles[current.index - 1];
   if (reviewFan.index === 0) {
-    const dialogue = pinned ? coachPreview(move, inspected?.best, viewer)
-      : move ? planCoachReview(report.entries, current.tiles, current.headers, viewer).messages[current.index - 1] : null;
+    const dialogue = pinned ? coachPreview(move, inspected?.best, viewer, pavilion.coachVoice)
+      : move ? planCoachReview(report.entries, current.tiles, current.headers, viewer, pavilion.coachVoice).messages[current.index - 1] : null;
     drawMoveGrade(inspected, move, pinned ? 'best' : reviewBranch, dialogue);
   }
   drawReviewChart(report, summary ? current.tiles.length : inspected?.index ?? current.index, index => {

@@ -2,6 +2,8 @@ import { Chess } from 'chess.js';
 import catalogue from './coach-lines.json' with { type: 'json' };
 import { boardCases, coachCase, colorName, mateCases, otherSide } from './coach-board.js';
 import { reviewCases } from './coach-review-facts.js';
+import { positionLines } from './coach-context-lines.js';
+import { moveFields, quietPositionCases } from './coach-position.js';
 import { readWind } from './open-wall.js';
 import { expectedScore } from './fortune.js';
 import { reviewGrade } from './review-trail.js';
@@ -10,6 +12,10 @@ import { tileNames } from './tile-table.js';
 const library = catalogue.pools;
 const plans = new WeakMap();
 const severe = new Set(['Mistake', 'Miss', 'Blunder', 'Catastrophe']);
+const observable = new Set(['defenderFrom', 'defenderSquare', 'victimSquare', 'targetSquare', 'pawnSquare', 'blockSquare',
+  'target', 'target1', 'target2', 'squares', 'square', 'file', 'checks', 'cycleLine', 'distance', 'opening', 'motif', 'material']);
+const exactEvents = new Set(['stalemate', 'material-draw', 'fivefold', 'threefold', 'fifty-move', 'seventy-five-move', 'resignation']);
+const comparisonCases = new Set(['near-tie', 'position-close', 'position-close-lines', 'position-weaker', 'position-weaker-lines']);
 const weights = {
   critical: { OBS: 20, EXPLAIN: 40, TEACH: 35, REACTION: 5 },
   routine: { OBS: 65, EXPLAIN: 15, TEACH: 15, REACTION: 5 },
@@ -79,12 +85,27 @@ function chooseCase(cases, actor, fields, seed, recent = [], profile = 'routine'
   return choose(compatible.flat(), seed, recent, profile, false, actor, totals, false);
 }
 
-function factual(move, label) {
-  const side = colorName(move.color);
-  const piece = tileNames[move.piece];
-  const text = label === 'Unrated' ? side + ' plays ' + move.san + '. There is no reliable comparison for this move.'
-    : side + ' moves the ' + piece + ' from ' + move.from + ' to ' + move.to + '.';
-  return { id: 'board/' + move.san, scenario: 'board-fallback', perspective: 'shared', mode: 'OBS', text };
+function authored(scenario, fields, voice) {
+  const versions = positionLines[scenario.id];
+  if (!versions) return null;
+  const facts = { ...fields, ...scenario.fields };
+  const template = versions[voice === 'direct' ? 1 : 0];
+  const tokens = [...template.matchAll(/\{(\w+)\}/g)];
+  if (tokens.some(([, token]) => facts[token] == null || !String(facts[token]).trim())) return null;
+  const text = template.replaceAll(/\{(\w+)\}/g, (_, token) => facts[token]);
+  return { id: scenario.id + '/' + voice, scenario: scenario.id, perspective: 'shared', mode: 'EXPLAIN', text };
+}
+
+function groundedChoices(scenario, actor, fields, voice) {
+  const custom = authored(scenario, fields, voice);
+  if (custom) return [custom];
+  const eligibleIds = new Set((library[scenario.id] ?? []).filter(([, , mode, , tokens]) =>
+    mode !== 'HUMOUR' && mode !== 'REACTION' && (voice !== 'direct' || mode !== 'TEACH') &&
+    (exactEvents.has(scenario.id) || tokens.some(token => observable.has(token)) ||
+      tokens.includes('captureReply') && tokens.includes('victim') ||
+      tokens.includes('reply') && tokens.includes('followup') && !comparisonCases.has(scenario.id)))
+    .map(([variant]) => scenario.id + '/' + variant));
+  return eligible(scenario, actor, fields).filter(line => eligibleIds.has(line.id));
 }
 
 function neutralEvent(scenario, move) {
@@ -115,40 +136,45 @@ function gameFacts(entries, moves, headers) {
     const critical = severe.has(grade) || grade === 'Brilliant' || Boolean(entry?.terminal) || /#$/.test(move.san) ||
       cases.some(item => ['mate-allowed', 'catastrophe', 'stalemate', 'resignation', 'queen-lost-actual'].includes(item.id));
     const profile = critical ? 'critical' : entry?.phase === 'Endgame' ? 'endgame' : 'routine';
-    return { cases, fields: { move: move.san, grade }, profile };
+    return { cases, fields: { ...moveFields(move), grade }, profile };
   });
 }
 
-function buildPlan(moves, facts, viewer) {
+function buildPlan(moves, facts, viewer, voice) {
   const salt = [catalogue.version, moves[0]?.before, moves.map(move => move.lan).join(' '), viewer].join('/');
-  const scripts = facts.map(({ cases, fields, profile }, index) => {
-    const actor = actorFor(viewer, moves[index].color);
-    const humour = profile !== 'critical' && cases.slice(0, 3).some(item =>
-      eligible(item, actor, fields).some(line => line.mode === 'HUMOUR')) &&
-      hash(salt + '/chance/' + index) < (profile === 'endgame' ? .5 : .26);
-    return { actor, cases, fields, humour, profile };
-  });
-  const humour = new Set();
-  const quota = Math.floor(moves.length * .10);
-  const draft = scripts.map((script, index) => ({ ...script, index, order: hash(salt + '/slots/' + index) }))
-    .filter(script => script.humour).sort((a, b) => a.order - b.order);
-  for (const { index } of draft) {
-    if (humour.size >= quota) break;
-    if (!humour.has(index - 1) && !humour.has(index + 1)) humour.add(index);
-  }
-
   const recent = [];
   const modes = {};
   const scenarios = {};
-  const reactionLimit = Math.max(1, Math.floor(scripts.length * .05));
-  const messages = scripts.map(({ cases, actor, fields, profile }, index) => {
+  const messages = facts.map(({ cases, fields, profile }, index) => {
+    const actor = actorFor(viewer, moves[index].color);
     const seed = salt + '/' + (index + 1);
-    const neutral = actor === 'shared' && cases[0] ? neutralEvent(cases[0], moves[index]) : null;
-    const line = neutral || chooseCase(cases, actor, fields, seed, recent, profile, humour.has(index), modes, reactionLimit) ||
-      factual(moves[index], fields.grade);
-    if (line.follow && profile === 'critical' && line.mode !== 'HUMOUR' && line.text.length < 100) {
-      const addition = choose(eligible(line.follow, actor, fields, true), seed + '/detail', recent, profile, false, actor, modes, true);
-      if (addition && !line.text.includes(addition.text) && phrase(addition.text) !== phrase(line.text)) line.text += ' ' + addition.text;
+    let line;
+    for (const evidence of cases) {
+      const neutral = actor === 'shared' ? neutralEvent(evidence, moves[index]) : null;
+      line = neutral || choose(groundedChoices(evidence, actor, fields, voice), seed, recent, profile, false, actor, modes, true);
+      if (line) break;
+    }
+    line ??= authored(coachCase('board-fallback'), fields, voice);
+    const defence = cases.find(item => item.id === 'position-alternative-defends');
+    const contrast = (severe.has(fields.grade) || fields.grade === 'Inaccuracy') &&
+      !comparisonCases.has(line.scenario) && cases.find(item => item.id.startsWith('position-weaker'));
+    if (defence && !comparisonCases.has(line.scenario)) {
+      line.text += ' ' + authored(defence, fields, voice).text;
+    } else if (contrast && !line.text.includes(contrast.fields.bestScore)) {
+      const detail = authored(coachCase('review-alternative', contrast.fields), fields, voice);
+      if (detail) line.text += ' ' + detail.text;
+    }
+    const great = fields.grade === 'Great' && !line.scenario.startsWith('great-') &&
+      cases.find(item => item.id.startsWith('great-') && item.fields.runner);
+    if (great) line.text += ' ' + authored(coachCase('great-gap', great.fields), fields, voice).text;
+    if (['book', 'near-tie', 'position-close-lines'].includes(line.scenario)) {
+      const board = cases.find(item => ['development', 'pawn-centre', 'castling', 'position-reinforces',
+        'position-central-control', 'open-file', 'retreat', 'tempo'].includes(item.id));
+      const detail = board && authored(board, fields, voice);
+      if (detail) line.text += ' ' + detail.text;
+    } else if (!comparisonCases.has(line.scenario)) {
+      const near = cases.find(item => item.id === 'near-tie');
+      if (near) line.text += ' ' + authored(coachCase('close-alternative', near.fields), fields, voice).text;
     }
     recent.push(line);
     if (recent.length > 10) recent.shift();
@@ -156,37 +182,50 @@ function buildPlan(moves, facts, viewer) {
     scenarios[line.scenario] = (scenarios[line.scenario] ?? 0) + 1;
     return line;
   });
-  return { messages, modes, scenarios, humourLimit: quota };
+  return { messages, modes, scenarios };
 }
 
-export function planCoachReview(entries, moves, headers = {}, viewer = 'both') {
+export function planCoachReview(entries, moves, headers = {}, viewer = 'both', voice = 'coach') {
   let game = plans.get(entries);
   if (!game || game.moves !== moves || game.headers !== headers) {
     game = { moves, headers, perspectives: new Map(), facts: gameFacts(entries, moves, headers) };
     plans.set(entries, game);
   }
-  if (!game.perspectives.has(viewer)) game.perspectives.set(viewer, buildPlan(moves, game.facts, viewer));
-  return game.perspectives.get(viewer);
+  const lens = viewer + '/' + voice;
+  if (!game.perspectives.has(lens)) game.perspectives.set(lens, buildPlan(moves, game.facts, viewer, voice));
+  return game.perspectives.get(lens);
 }
 
-export function coachPreview(move, line, viewer = 'both') {
+export function coachPreview(move, line, viewer = 'both', voice = 'coach') {
   if (!move) return null;
   const variation = readWind(move.before, line?.pv ?? [move.lan], 5);
   const best = variation.moves[0];
   if (!best) return null;
-  const actor = best.lan === move.lan ? 'shared' : actorFor(viewer, best.color);
-  const fields = { move: best.san, best: best.san, reply: variation.moves[1]?.san, followup: variation.moves[2]?.san };
-  const candidates = eligible(coachCase('best-preview', fields), actor, fields);
-  const compatible = best.lan === move.lan ? candidates.filter(item => item.id !== 'best-preview/shared-3') : candidates;
-  return choose(compatible, 'preview/' + best.before + best.san, [], 'routine', false, actor, {}, false);
+  const [, reply, followup] = variation.moves;
+  const fields = { ...moveFields(best), reply: reply?.san, followup: followup?.san };
+  const base = authored(coachCase(followup ? 'preview-line' : reply ? 'preview-reply' : 'preview-move'), fields, voice);
+  const position = boardNote(best, viewer, voice);
+  return { ...base, scenario: 'best-preview', text: base.text + (position && reply ? ' ' + position.text : '') };
+}
+
+function boardNote(move, viewer = 'both', voice = 'coach') {
+  const before = new Chess(move.before);
+  const after = new Chess(move.after);
+  const actor = actorFor(viewer, move.color);
+  const cases = after.isCheckmate() ? mateCases(move, after, before)
+    : [...boardCases(move, before, after), ...quietPositionCases(move, before, after)];
+  const fields = moveFields(move);
+  for (const scenario of cases) {
+    const line = choose(groundedChoices(scenario, actor, fields, voice), 'board/' + move.before + move.san, [],
+      'routine', false, actor, {}, false);
+    if (line) return line;
+  }
+  return null;
 }
 
 export function coachBoardNote(move) {
   if (!move) return null;
-  const after = new Chess(move.after);
-  const cases = after.isCheckmate() ? mateCases(move, after, new Chess(move.before)) : boardCases(move, new Chess(move.before), after);
-  const fields = { move: move.san };
-  return chooseCase(cases, 'shared', fields, 'board/' + move.before + move.san)?.text ?? null;
+  return boardNote(move)?.text ?? null;
 }
 
 export function coachSummary(entries, headers) {

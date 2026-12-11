@@ -53,13 +53,14 @@
   box-shadow: 0 2px 16px #0003;
   padding: 12px 14px;
 }
+.review-coach .review-callout :is(.grade-heading, .grade-san, .grade-reason) { color: var(--coach-ink); }
 .review-coach .review-callout .grade-reason {
-  color: #283328;
   font-size: 15px;
   line-height: 1.48;
   margin-top: 6px;
 }
 .review-coach .review-callout .grade-label { color: var(--coach-grade); border-color: #95876f; }
+.review-coach .review-callout .grade-mark:not(.has-art) { background: #e8d7b9; color: var(--coach-ink); border-color: #95876f; }
 .review-coach .review-callout .coach-score { background: #223228; color: #fff4dc; }
 .review-coach .grade-title { gap: 7px; }
 .grade-title .grade-mark { width: 26px; height: 26px; font-size: 13px; }

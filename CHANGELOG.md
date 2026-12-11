@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.10.1
+
+- Review explains the board effect or named continuation behind a grade. Great moves include the nearest verified alternative and the reason it falls short when the evidence shows one.
+- A Coach voice setting switches between conversational and direct wording. Move numbers, notation, verdicts and evaluations use high-contrast colours on the cream coaching card.
+
 ## 1.10 · 1.10.0
 
 ### Coach dialogue
