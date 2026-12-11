@@ -60,10 +60,10 @@ function playerCard(seat, accuracy) {
   return card;
 }
 
-export function drawReviewOverview(report, headers, tiles, viewer) {
+export function drawReviewOverview(report, headers, tiles, viewer, personality) {
   const players = id('review-players');
   const summary = id('review-summary');
-  const key = JSON.stringify([viewer, headers, report.entries.map(entry => [reviewGrade(entry), entry.pointLoss, entry.phase, entry.decided, entry.best?.score, entry.played?.score])]);
+  const key = JSON.stringify([viewer, personality, headers, report.entries.map(entry => [reviewGrade(entry), entry.pointLoss, entry.phase, entry.decided, entry.best?.score, entry.played?.score])]);
   if (players.dataset.key === key) return;
   players.dataset.key = key;
   const seats = seatsFor(headers);
@@ -129,7 +129,7 @@ export function drawReviewOverview(report, headers, tiles, viewer) {
     caption.append(node('strong', '', momentName(entry, tiles[entry.index - 1])), node('small', '', label));
     const arrow = node('span', 'review-moment-arrow');
     arrow.innerHTML = seal('right');
-    const coach = coachHighlight(entry, tiles[index - 1], entry === swing, viewer);
+    const coach = coachHighlight(entry, tiles[index - 1], entry === swing, viewer, personality);
     if (coach) choice.title = coach;
     choice.append(gradeBadge(reviewGrade(entry)), caption, arrow);
     choice.dataset.reviewIndex = entry.index;
@@ -138,7 +138,7 @@ export function drawReviewOverview(report, headers, tiles, viewer) {
   }
   const overviewText = node('div', 'review-callout');
   overviewText.append(overview);
-  const summaryNote = coachSummary(report.entries, headers);
+  const summaryNote = coachSummary(report.entries, headers, tiles, personality);
   if (summaryNote) overviewText.append(node('p', '', summaryNote));
   id('review-result').replaceChildren(overviewText);
   const highlights = node('section', 'review-highlights');
@@ -206,6 +206,8 @@ export function drawMoveGrade(entry, move, preview, dialogue) {
   if (reason) {
     const text = node('p', 'grade-reason', reason);
     text.dataset.coachScenario = dialogue.scenario;
+    text.dataset.coachVariant = dialogue.id;
+    text.dataset.coachPersonality = dialogue.personality;
     message.append(text);
   }
   coach.append(message);

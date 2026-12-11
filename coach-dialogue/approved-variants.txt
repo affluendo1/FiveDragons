@@ -1,206 +1,100 @@
-# Source SHA-256 dc34de3a42764cb3b156f58c437b0b844fc2910231b48e462320b3c651b7e9f4
-# Explicit review of legacy lines by pool, primary voice, actor and one-based source ordinal.
-# Tagged rows are enabled only when their detector verifies the scenario criteria.
-grade-only-best REACTION your:1-4 opponent:1-4
-grade-only-good REACTION your:1-3 opponent:1-3
-grade-only-great REACTION your:1-3 opponent:1-3
-grade-only-brilliant REACTION your:1-3 opponent:1-3
-grade-only-excellent REACTION your:1-2 opponent:1-2
-grade-only-inaccuracy REACTION your:1-3 opponent:1-3
-grade-only-mistake REACTION your:2-3 opponent:1-3
-grade-only-miss REACTION your:1-3 opponent:1-3
-grade-only-blunder REACTION your:1,3 opponent:1-3
-grade-only-catastrophe REACTION your:1-2 opponent:1-2
-grade-only-pending OBS your:1 opponent:1
-grade-only-unrated OBS your:1 opponent:1
-assessment-grade REACTION detail:1-8
-brilliant EXPLAIN your:1,5 opponent:5,7-8 shared:2-7,11,13,17,19,36
-forced OBS your:1-4 opponent:1-2 shared:1-6,8-9,13-14
-forced HUMOUR shared:17,23,27
-book OBS your:1-2 opponent:1-3 shared:1-6,8-12,14-17,26-27
-book HUMOUR shared:18,23,25,28
-evaluation-only EXPLAIN your:1 opponent:1 shared:1-3,7
-evaluation-only TEACH shared:4
-quiet-no-proof OBS shared:3,7
-quiet-no-proof TEACH shared:6
-best-preview OBS your:1 opponent:1 shared:1-3
-best-preview TEACH shared:4,6-7
-mate-delivered OBS your:1-2 opponent:1-2 shared:1-9,11-12,15-16,19-20,27,37
-mate-finish OBS your:1-2 opponent:1-2 shared:2-5,7,10-11,14,19-20,23-25,28-29
-mate-still-winning EXPLAIN your:1-3 opponent:1-3
-mate-distance-shorter OBS your:1-3 opponent:1-3
-defender-mate-resist OBS your:1-3 opponent:1-3
-defender-mate-shortens EXPLAIN your:1-3 opponent:1-3
-mate-allowed EXPLAIN your:1-3 opponent:1 shared:1-4,6,8
-mate-allowed TEACH shared:5
-missed-mate EXPLAIN your:1 opponent:1 shared:1-4,6-8,10
-mate-long OBS your:1 opponent:1 shared:1,3,5,7
-mate-long TEACH shared:8
-mate-continues OBS your:1-3 opponent:1-5,8-9,13 shared:1-6,8-11,14,17-18,21,25-26,31-32,34,40,47-48,55
-mate-continues HUMOUR shared:35-36,54,56
-catastrophe EXPLAIN your:1,3-7,9-10,13 opponent:1-5,7 shared:1-6,8,10-11,21
-back-rank OBS your:1 opponent:1 shared:1,3-4,6-7
-back-rank TEACH shared:8
-smothered-mate OBS your:1 opponent:1 shared:1-5,7-8
-fools-mate EXPLAIN your:1 opponent:1 shared:1,3-5,8
-fools-mate TEACH shared:6
-stalemate EXPLAIN your:1 opponent:1 shared:1-6,9,13,15,18
-stalemate TEACH shared:8
-board-draw OBS your:1 opponent:1 shared:1-8
-material-draw OBS your:1 opponent:1 shared:1-8
-threefold EXPLAIN your:1 opponent:1 shared:2,4-7
-fivefold OBS your:1 opponent:1 shared:1-8
-fifty-move EXPLAIN your:1 opponent:1 shared:1-5,7-8
-seventy-five-move OBS your:1 opponent:1 shared:1-8
-resignation OBS your:1-2 opponent:1-2
-check-only OBS your:1,4 opponent:1-2,4
-check-only HUMOUR your:3 opponent:3
-check-evasion OBS your:1-3 opponent:1-3
-ordinary-recapture OBS your:1-3 opponent:1-3
-simple-capture OBS your:1 opponent:1 shared:1-3,6-7
-simple-capture TEACH shared:5,8
-fork OBS your:1-2 opponent:1 shared:2-3,5-6,13
-fork TEACH shared:7
-fork HUMOUR shared:4,8-12,14
-check-fork EXPLAIN your:1-2 opponent:1 shared:1-5,7,9-12,14-15
-check-fork TEACH shared:6
-check-fork HUMOUR shared:8,13
-pin OBS your:1 opponent:1 shared:1-3,6-7,9,14,16
-pin EXPLAIN shared:4,10
-pin TEACH shared:5,12
-skewer EXPLAIN your:1 opponent:1 shared:1-2,4-8
-skewer TEACH shared:3
-discovered-attack OBS your:1 opponent:1 shared:1-3,5-8
-discovered-attack TEACH shared:4
-discovered-check EXPLAIN your:1 opponent:1 shared:1-3,5-8
-discovered-check TEACH shared:4
-tempo OBS shared:1-2,4-5,7
-double-check OBS your:1 opponent:1 shared:1-4,6,8
-double-check EXPLAIN shared:5,7
-castling OBS your:1 opponent:1 shared:1,3-5,7
-castling TEACH shared:8
-development OBS your:1 opponent:1 shared:1,3-7
-pawn-centre OBS your:1 opponent:1 shared:1-3,5,7
-pawn-centre TEACH shared:8
-open-file OBS your:1 opponent:1 shared:1-3,6
-open-file TEACH shared:5,8
-passed-pawn OBS your:1 opponent:1 shared:1-6
-passed-pawn TEACH shared:7
-retreat OBS your:1 opponent:1 shared:1-3,5-6,8
-promotion OBS your:1 opponent:1 shared:1-8
-en-passant OBS your:1 opponent:1 shared:1-5
-en-passant EXPLAIN shared:7-8
-equivalent-trade EXPLAIN your:1 opponent:1 shared:2,5
-equivalent-trade TEACH shared:6,8
-material-loss EXPLAIN your:1-2 opponent:1 shared:1-2,4-5,7,11,13-15
-material-loss TEACH shared:3,6,12
-recapture-still-loses EXPLAIN your:1 opponent:1 shared:1-2,4-7
-recapture-still-loses TEACH shared:3,8
-trade-then-loses EXPLAIN your:1 opponent:1 shared:1-6
-trade-then-loses TEACH shared:7-8
-material-gain EXPLAIN your:1 opponent:1 shared:1-4,6-7,11,14-16
-material-gain TEACH shared:5,8
-hanging-piece EXPLAIN your:1-2 opponent:1 shared:1-4,7,12
-hanging-piece TEACH shared:6
-blunder-royal-fork EXPLAIN your:1 opponent:1 shared:4,6
-blunder-royal-fork TEACH shared:8
-opponent-reply TEACH your:1 opponent:1 shared:1,5-6
-opponent-reply EXPLAIN your:2 shared:4
-sacrifice-exposed EXPLAIN your:1 opponent:1 shared:1-5,7
-sacrifice-accepted EXPLAIN your:1 opponent:1 shared:1-4,7
-sacrifice-accepted TEACH shared:6,8
-sacrifice-checks EXPLAIN your:1 opponent:1 shared:1-2,4-5,7-8
-sacrifice-checks TEACH shared:3,6
-pawn-loss-threat EXPLAIN your:1-4,7 opponent:1-3 shared:2-4,6-10,12
-pawn-lost-actual OBS your:2-8,11-15 opponent:3-8,10-11,13,16-18
-pawn-lost-actual HUMOUR your:1 opponent:1
-queen-hang EXPLAIN your:1-2 opponent:1-3
-rook-hang EXPLAIN your:1-2 opponent:1-2
-minor-lost-actual OBS your:1-3 opponent:1-4,7,9-11,15-19
-rook-won-actual OBS your:2-3 opponent:3
-rook-won-actual HUMOUR your:1 opponent:2
-queen-lost-actual OBS your:4 opponent:3-8,10-11,13,15-19
-queen-lost-actual HUMOUR your:1 opponent:1-2
-quiet-endgame-best OBS your:1 opponent:1,3-5,7 shared:1,4,6,8,10,14-17,19
-quiet-endgame-best HUMOUR your:2 shared:3,5,9
-winning-routine OBS your:1-2,6 opponent:1-2,5-6,8-9 shared:1,3,5,8-10,14-15,17-18,20,22
-winning-routine TEACH your:3
-equal-routine OBS your:1-2 opponent:1-2 shared:1-3,5-8,11-12,14-15,17,19-20
-equal-routine HUMOUR shared:4
-losing-best OBS your:1,3-4,6 opponent:1,3 shared:1-6,9-10,12-14
-losing-best TEACH shared:11,17
-summary-turning-point OBS your:1 opponent:1 shared:1-4
-summary-conversion OBS your:1 opponent:1 shared:1-3,5-6
-summary-conversion TEACH shared:7
-alternative-score EXPLAIN detail:1
-consequence-capture OBS detail:1-3
-takeaway-count TEACH detail:1-4
-abandoned-defender-free-capture TAGGED
-weakened-defence-not-free TAGGED
-pinned-defender-cannot-recapture TAGGED
-opened-line-own-target TAGGED
-missed-capture-after-defender-left TAGGED
-attacker-captured-saves-target TAGGED
-reinforced-target TAGGED
-interpose-attack TAGGED
-forced-recapture-fails TAGGED
-checking-without-benefit TAGGED
-missed-fork-by-moving-target TAGGED
-passed-pawn-lost-support TAGGED
-endgame-mate-quiet-progress TAGGED
-winning-endgame-no-mate-proof TAGGED
-winning-endgame-mate-delayed TAGGED
-near-tie OBS your:1 opponent:1 shared:1-4,6-7
-near-tie TEACH your:2 shared:5
-excellent-near-tie OBS your:1-2 opponent:1 shared:2-4,6
-better-plan EXPLAIN shared:1,3
-missed-free-piece EXPLAIN your:1-3 opponent:1-3
-miss-tactical EXPLAIN your:1 opponent:1 shared:2-6
-miss-tactical TEACH shared:7-8
-miss-drawing EXPLAIN shared:3,7
-miss-drawing TEACH shared:6,8
-winning-but-error EXPLAIN your:1,3 opponent:1-2 shared:1-2,4,7-8,10-11
-losing-but-error EXPLAIN your:1-3 opponent:1-2 shared:1-6,8-11
-winning-to-losing EXPLAIN your:1-2 opponent:1-2
-equal-to-losing EXPLAIN your:1-3 opponent:1-3
-losing-to-equal EXPLAIN your:1-2 opponent:1-3
-losing-to-winning EXPLAIN your:1-3 opponent:1-3
-opening-exit OBS your:1,3 opponent:1-3
-promotion-quiet OBS opponent:1-3
-promotion-quiet HUMOUR your:1-3
-safe-trade-while-ahead OBS your:1-2 opponent:1-3
-quiet-defence OBS your:1,3 opponent:1,3
-royal-fork OBS shared:2-5,8
-royal-fork TEACH shared:7
-royal-fork HUMOUR your:1 opponent:1
-pawn-fork OBS your:1 opponent:1 shared:3-4,8
-pawn-fork TEACH shared:7
-pawn-fork HUMOUR shared:1-2,5
-knight-fork OBS shared:2-5,8
-knight-fork TEACH shared:7
-knight-fork HUMOUR your:1 opponent:1 shared:1,6
-great-mate-sequence OBS your:1-2 opponent:1 shared:2,4-5,7
-great-exploit EXPLAIN your:1,3 opponent:1 shared:2-5
-mate-two OBS your:1 opponent:1 shared:1-4,6-7
-mate-two TEACH shared:8
-mate-three OBS your:1 opponent:1 shared:2-4,6,8
-mate-three TEACH shared:7
-mate-delayed EXPLAIN your:2 opponent:1-5 shared:2-5,6-8,10,13,16-17
-discovered-mate OBS your:1 opponent:1 shared:2-4,6-8
-promotion-tactic EXPLAIN your:1 opponent:1 shared:2-3,5-7
-semi-open-file OBS your:1 opponent:1 shared:1-3,6-8
-protected-passer OBS shared:2-4,6,8
-protected-passer HUMOUR your:1 opponent:1 shared:1,5
-rook-seventh OBS your:1 opponent:1 shared:1-4,6
-rook-seventh TEACH shared:5,8
-reply-capture EXPLAIN detail:6-7
-takeaway-thread TEACH detail:1,5-8
-material-temporary EXPLAIN detail:1-3,5-8
-checkmate-pattern OBS your:1 opponent:1 shared:2-4,6-7
-checkmate-pattern TEACH shared:8
-brilliant-counterplay EXPLAIN your:1 opponent:1 shared:3-5,7-8
-perpetual OBS your:1-2 opponent:1 shared:1-2,4-5,7-9
-perpetual-continues TAGGED your:1-3 opponent:1-2 shared:1
-perpetual-available-missed TAGGED
-missed-intermediate-check TAGGED
-endgame-stalemate-near-miss TAGGED your:2-3 opponent:2-3 shared:1
+# Source SHA-256 e75f99380d9945e8f4ef72f11a4c63126a2f5d45dc45c9b31e479565dc55dea3
+# Audited variant IDs by scenario. * means all variants that pass the guard and score-field filters.
+brilliant e.01 e.02 e.03 a.01 a.02 u.01
+great *
+best e.01 e.02 a.01 a.02 u.01
+excellent e.01 a.01 u.01
+good e.01 a.01 u.01
+book e.01 e.02 a.01 a.02 u.01
+forced e.01 a.01 u.01
+forced-evasion *
+catastrophe *
+near-tie e.01 e.02 a.01 u.01
+opponent-reply *
+best-preview e.01 u.01
+mate-delivered e.01 e.02 e.03 e.04 a.01 a.02 a.03 a.04 u.01 u.02 u.03
+mate-allowed *
+missed-mate e.01 e.02 e.03 a.01 u.01
+mate-long *
+mate-delayed *
+great-mate-sequence *
+mate-continues *
+defender-mate-shortens *
+defender-mate-resist e.01 a.01
+mate-still-winning *
+checkmate-pattern *
+fools-mate *
+stalemate *
+material-draw *
+threefold *
+fivefold *
+fifty-move *
+seventy-five-move *
+perpetual *
+perpetual-continues *
+perpetual-available-missed *
+castling *
+development *
+pawn-centre *
+pin *
+fork *
+knight-fork *
+pawn-fork *
+check-fork *
+royal-fork e.01 e.02 u.01
+double-check *
+discovered-attack *
+discovered-check *
+check-only e.01 a.01 u.01 u.02
+check-evasion *
+passed-pawn *
+protected-passer *
+open-file *
+semi-open-file *
+rook-seventh *
+retreat e.01 a.01
+en-passant *
+promotion *
+simple-capture *
+ordinary-recapture e.01 a.01 u.01
+equivalent-trade *
+safe-trade-while-ahead *
+pawn-lost-actual *
+minor-lost-actual *
+rook-won-actual *
+queen-lost-actual *
+pawn-loss-threat *
+queen-hang *
+rook-hang *
+hanging-piece *
+abandoned-defender-free-capture *
+weakened-defence-not-free *
+pinned-defender-cannot-recapture *
+opened-line-own-target *
+reinforced-target *
+attacker-captured-saves-target *
+interpose-attack *
+missed-capture-after-defender-left *
+missed-free-piece u.01
+miss-tactical *
+blunder-royal-fork a.01 u.01
+missed-intermediate-check *
+first-move-white e.01 e.02 e.03 e.06 a.01 a.02 u.01
+first-move-black *
+first-move-custom a.01 u.01
+last-move-timeout *
+last-move-agreement *
+last-move-unknown *
+last-move-incomplete *
+last-move-adjudication *
+resignation *
+great-unique-unconfirmed e.01 u.01
+board-quiet e.01 a.01 u.01
+board-new-control *
+board-new-attack *
+board-new-defence *
+board-quiet-king *
+board-quiet-pawn *
+board-grade-factual e.01 e.02 a.01 u.01
+summary-conversion *
+summary-turning-point *

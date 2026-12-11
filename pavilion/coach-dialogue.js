@@ -1,26 +1,21 @@
 import { Chess } from 'chess.js';
 import catalogue from './coach-lines.json' with { type: 'json' };
-import { boardCases, coachCase, colorName, mateCases, otherSide } from './coach-board.js';
-import { reviewCases } from './coach-review-facts.js';
+import { boardCases, coachCase, colorName, mateCases } from './coach-board.js';
 import { positionLines } from './coach-context-lines.js';
-import { moveFields, quietPositionCases } from './coach-position.js';
+import { reviewCases } from './coach-review-facts.js';
+import { dialogueEvidence, endingEvidence, literalEvidence, openingEvidence } from './coach-v3-facts.js';
+import { moveFields, positionIdea, quietPositionCases } from './coach-position.js';
 import { readWind } from './open-wall.js';
 import { expectedScore } from './fortune.js';
 import { reviewGrade } from './review-trail.js';
-import { tileNames } from './tile-table.js';
 
-const library = catalogue.pools;
 const plans = new WeakMap();
-const severe = new Set(['Mistake', 'Miss', 'Blunder', 'Catastrophe']);
-const observable = new Set(['defenderFrom', 'defenderSquare', 'victimSquare', 'targetSquare', 'pawnSquare', 'blockSquare',
-  'target', 'target1', 'target2', 'squares', 'square', 'file', 'checks', 'cycleLine', 'distance', 'opening', 'motif', 'material']);
-const exactEvents = new Set(['stalemate', 'material-draw', 'fivefold', 'threefold', 'fifty-move', 'seventy-five-move', 'resignation']);
-const comparisonCases = new Set(['near-tie', 'position-close', 'position-close-lines', 'position-weaker', 'position-weaker-lines']);
-const weights = {
-  critical: { OBS: 20, EXPLAIN: 40, TEACH: 35, REACTION: 5 },
-  routine: { OBS: 65, EXPLAIN: 15, TEACH: 15, REACTION: 5 },
-  endgame: { OBS: 65, EXPLAIN: 15, TEACH: 15, REACTION: 5 },
-};
+const criticalGrades = new Set(['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe', 'Brilliant', 'Great']);
+const voiceIndex = { enthusiastic: 0, analytical: 1, uninterested: 2 };
+const terminalCases = new Set(['fools-mate', 'checkmate-pattern', 'discovered-mate', 'back-rank', 'smothered-mate',
+  'mate-delivered', 'stalemate', 'material-draw', 'fivefold', 'seventy-five-move']);
+const contrastCases = new Set(['position-weaker', 'position-material-compared', 'near-tie', 'position-close']);
+const tokenPattern = /\{(\w+)\}/g;
 
 function hash(value) {
   let result = 2166136261;
@@ -32,160 +27,127 @@ function actorFor(viewer, mover) {
   return viewer === 'w' || viewer === 'b' ? viewer === mover ? 'your' : 'opponent' : 'shared';
 }
 
-function eligible(scenario, actor, fields, detail = false) {
-  const facts = { ...fields, ...scenario.fields };
-  return (library[scenario.id] ?? []).flatMap(([variant, perspective, mode, template, tokens]) => {
-    const legalActor = perspective === actor || perspective === 'shared' || detail && perspective === 'detail';
-    if (!legalActor || tokens.some(token => facts[token] == null || !String(facts[token]).trim())) return [];
-    const text = template.replaceAll(/\{(\w+)\}/g, (_, token) => String(facts[token]));
-    return [{ id: scenario.id + '/' + variant, scenario: scenario.id, perspective, mode, text, follow: scenario.detail }];
+function rendered(evidence, variant, actor, humour, template, tokens, voice) {
+  if (tokens.some(token => typeof evidence.fields[token] !== 'string' && typeof evidence.fields[token] !== 'number' ||
+      !String(evidence.fields[token]).trim())) return null;
+  return { id: variant, scenario: evidence.id, perspective: actor, personality: voice, humour,
+    text: template.replaceAll(tokenPattern, (_, key) => String(evidence.fields[key])) };
+}
+
+function wording(evidence, actor, voice, seed, recent, allowHumour) {
+  const variants = (catalogue.pools[evidence.id] ?? []).flatMap(([id, personality, perspective, humour, template, tokens]) => {
+    if (personality !== voice || perspective !== 'shared' && perspective !== actor || humour && !allowHumour) return [];
+    const message = rendered(evidence, id, perspective, humour, template, tokens, voice);
+    if (!message) return [];
+    const family = message.text.toLowerCase().replace(/\b[a-h][1-8]\b/g, 'square').split(/\s+/).slice(0, 3).join(' ');
+    const repeated = recent.some(previous => previous.id === id || previous.text === message.text);
+    const priority = hash(seed + '/' + id) * 6 + Math.min(10, tokens.length) +
+      (perspective !== 'shared' ? 7 : 0) - (repeated ? 24 : 0) - (recent.some(previous => previous.family === family) ? 4 : 0);
+    return [{ ...message, family, priority }];
   });
+  if (variants.length) return variants.reduce((best, next) => best.priority >= next.priority ? best : next);
+  const local = positionLines[evidence.id]?.[voiceIndex[voice]];
+  return local ? rendered(evidence, evidence.id + '/' + voice, 'shared', false, local,
+    [...local.matchAll(tokenPattern)].map(([, field]) => field), voice) : null;
 }
 
-function phrase(text) {
-  return text.toLowerCase().replace(/[’']/g, '').replace(/\b[a-h][1-8]\b/g, 'square')
-    .split(/[.!?]/)[0].match(/[a-z]+/g)?.slice(0, 4).join(' ') ?? '';
+function bind(evidence, move, fields) {
+  let id = evidence.id;
+  if (id === 'material-gain' || id === 'material-loss') id = 'position-' + id;
+  return dialogueEvidence({ ...evidence, id }, move, fields);
 }
 
-function choose(choices, seed, recent, profile, humour, actor, totals, balanced) {
-  const allowed = choices.filter(line => (line.mode === 'HUMOUR') === humour);
-  if (!allowed.length) return null;
-  const mostRecent = recent.at(-1);
-  const actorPreferred = actor !== 'shared' && hash(seed + '/actor') < .7;
-  let result;
-  let highest = -Infinity;
-  for (const line of allowed) {
-    const family = phrase(line.text);
-    const repeated = recent.some(last => last.text === line.text || last.id === line.id);
-    const recentFamily = recent.some(last => phrase(last.text) === family);
-    const sameOpening = family && mostRecent && phrase(mostRecent.text).split(' ').slice(0, 2).join(' ') === family.split(' ').slice(0, 2).join(' ');
-    const observed = totals[line.mode] ?? 0;
-    const preference = weights[profile][line.mode] ?? 8;
-    const score = hash(seed + '/' + line.id) * 32 + (actorPreferred && actor === line.perspective ? 16 : 0) +
-      (balanced ? Math.min(12, preference / (observed + 2)) : preference / 12) -
-      (repeated ? 120 : 0) - (recentFamily ? 35 : 0) - (sameOpening ? 30 : 0);
-    if (score > highest) { result = line; highest = score; }
-  }
-  return result;
-}
-
-function chooseCase(cases, actor, fields, seed, recent = [], profile = 'routine', humour = false, totals = {}, reactionLimit = Infinity) {
-  const compatible = cases.map(item => eligible(item, actor, fields).filter(line =>
-    line.mode !== 'REACTION' || (totals.REACTION ?? 0) < reactionLimit)).filter(list => list.length);
-  if (humour) {
-    const funny = choose(compatible.slice(0, 3).flat(), seed, recent, profile, true, actor, totals, true);
-    if (funny) return funny;
-  }
-  // Prefer a second compatible reason to an exact repeat, but keep decisive events on their own evidence.
-  const near = profile === 'critical' ? compatible.slice(0, 1) : compatible.slice(0, 3);
-  for (const lines of near) {
-    const result = choose(lines, seed, recent, profile, false, actor, totals, true);
-    if (result && !recent.some(item => item.id === result.id || item.text === result.text)) return result;
-  }
-  return choose(compatible.flat(), seed, recent, profile, false, actor, totals, false);
-}
-
-function authored(scenario, fields, voice) {
-  const versions = positionLines[scenario.id];
-  if (!versions) return null;
-  const facts = { ...fields, ...scenario.fields };
-  const template = versions[voice === 'direct' ? 1 : 0];
-  const tokens = [...template.matchAll(/\{(\w+)\}/g)];
-  if (tokens.some(([, token]) => facts[token] == null || !String(facts[token]).trim())) return null;
-  const text = template.replaceAll(/\{(\w+)\}/g, (_, token) => facts[token]);
-  return { id: scenario.id + '/' + voice, scenario: scenario.id, perspective: 'shared', mode: 'EXPLAIN', text };
-}
-
-function groundedChoices(scenario, actor, fields, voice) {
-  const custom = authored(scenario, fields, voice);
-  if (custom) return [custom];
-  const eligibleIds = new Set((library[scenario.id] ?? []).filter(([, , mode, , tokens]) =>
-    mode !== 'HUMOUR' && mode !== 'REACTION' && (voice !== 'direct' || mode !== 'TEACH') &&
-    (exactEvents.has(scenario.id) || tokens.some(token => observable.has(token)) ||
-      tokens.includes('captureReply') && tokens.includes('victim') ||
-      tokens.includes('reply') && tokens.includes('followup') && !comparisonCases.has(scenario.id)))
-    .map(([variant]) => scenario.id + '/' + variant));
-  return eligible(scenario, actor, fields).filter(line => eligibleIds.has(line.id));
-}
-
-function neutralEvent(scenario, move) {
-  const fields = scenario.fields;
-  const side = colorName(move.color), opponent = colorName(otherSide(move.color));
-  let text;
-  if (['pawn-lost-actual', 'minor-lost-actual', 'rook-won-actual', 'queen-lost-actual'].includes(scenario.id)) {
-    text = side + ' wins the ' + fields.piece + ' on ' + fields.square + ' with ' + move.san + '.';
-  } else if (['pawn-loss-threat', 'queen-hang', 'rook-hang', 'hanging-piece'].includes(scenario.id) && fields.reply && fields.piece) {
-    text = opponent + ' can win the ' + fields.piece + ' with ' + fields.reply + '.';
-  } else if (scenario.id === 'abandoned-defender-free-capture' && fields.defender && fields.victim && fields.captureReply) {
-    text = move.san + ' moves the ' + fields.defender + ' away from the ' + fields.victim + ' on ' +
-      fields.victimSquare + '. That allows ' + opponent + ' to play ' + fields.captureReply + '.';
-  }
-  return text ? { id: scenario.id + '/neutral', scenario: scenario.id, perspective: 'shared', mode: 'EXPLAIN', text } : null;
+function positionKey(fen) {
+  const fields = fen.split(' ');
+  // Only a legally available en passant capture changes position identity.
+  if (fields[3] !== '-' && !new Chess(fen).moves({ verbose: true }).some(tile => tile.isEnPassant())) fields[3] = '-';
+  return fields.slice(0, 4).join(' ');
 }
 
 function gameFacts(entries, moves, headers) {
   const repeated = new Map();
-  if (moves[0]) repeated.set(moves[0].before.split(' ').slice(0, 4).join(' '), 1);
+  if (moves[0]) repeated.set(positionKey(moves[0].before), 1);
   return moves.map((move, index) => {
-    const key = move.after.split(' ').slice(0, 4).join(' ');
+    const key = positionKey(move.after);
     const occurrences = (repeated.get(key) ?? 0) + 1;
     repeated.set(key, occurrences);
-    const entry = entries[index];
-    const grade = reviewGrade(entry) ?? 'Unrated';
-    const cases = reviewCases(entry, move, { prior: entries[index - 1], previousMove: moves[index - 1], index, moves, headers, occurrences });
-    const critical = severe.has(grade) || grade === 'Brilliant' || Boolean(entry?.terminal) || /#$/.test(move.san) ||
-      cases.some(item => ['mate-allowed', 'catastrophe', 'stalemate', 'resignation', 'queen-lost-actual'].includes(item.id));
-    const profile = critical ? 'critical' : entry?.phase === 'Endgame' ? 'endgame' : 'routine';
-    return { cases, fields: { ...moveFields(move), grade }, profile };
+    const grade = reviewGrade(entries[index]) ?? 'Unrated';
+    const fields = { ...moveFields(move), grade };
+    const cases = reviewCases(entries[index], move, {
+      prior: entries[index - 1], previousMove: moves[index - 1], index, moves, occurrences,
+    });
+    const terminal = cases.some(item => terminalCases.has(item.id));
+    const critical = terminal || criticalGrades.has(grade);
+    const opening = !critical && openingEvidence(move, index, moves, cases);
+    const literal = literalEvidence(move, grade);
+    const ending = index === moves.length - 1 && !terminal && endingEvidence(move, headers);
+    return {
+    cases: [...(opening ? [opening] : []), ...cases, literal, coachCase('position-literal')].map(item => bind(item, move, fields)),
+      ending: ending && bind(ending, move, fields), critical,
+      adverse: ['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe'].includes(grade),
+      great: grade === 'Great',
+    };
   });
 }
 
 function buildPlan(moves, facts, viewer, voice) {
-  const salt = [catalogue.version, moves[0]?.before, moves.map(move => move.lan).join(' '), viewer].join('/');
+  const salt = [catalogue.version, moves[0]?.before, moves.map(move => move.lan).join(' '), viewer, voice].join('/');
   const recent = [];
-  const modes = {};
   const scenarios = {};
-  const messages = facts.map(({ cases, fields, profile }, index) => {
+  let humour = 0;
+  const humourLimit = Math.floor(moves.length * .1);
+  const messages = facts.map(({ cases, ending, critical, adverse, great }, index) => {
     const actor = actorFor(viewer, moves[index].color);
     const seed = salt + '/' + (index + 1);
-    let line;
+    const allowHumour = voice === 'enthusiastic' && !critical && humour < humourLimit && !recent.at(-1)?.humour;
+    const lineFor = (item, funny = false) => item && wording(item, actor, voice, seed, recent, funny);
+    const endingLine = lineFor(ending);
+    let line = voice === 'uninterested' && !critical && endingLine;
     for (const evidence of cases) {
-      const neutral = actor === 'shared' ? neutralEvent(evidence, moves[index]) : null;
-      line = neutral || choose(groundedChoices(evidence, actor, fields, voice), seed, recent, profile, false, actor, modes, true);
       if (line) break;
+      line = lineFor(evidence, allowHumour);
     }
-    line ??= authored(coachCase('board-fallback'), fields, voice);
-    const defence = cases.find(item => item.id === 'position-alternative-defends');
-    const contrast = (severe.has(fields.grade) || fields.grade === 'Inaccuracy') &&
-      !comparisonCases.has(line.scenario) && cases.find(item => item.id.startsWith('position-weaker'));
-    if (defence && !comparisonCases.has(line.scenario)) {
-      line.text += ' ' + authored(defence, fields, voice).text;
-    } else if (contrast && !line.text.includes(contrast.fields.bestScore)) {
-      const detail = authored(coachCase('review-alternative', contrast.fields), fields, voice);
-      if (detail) line.text += ' ' + detail.text;
+    const find = (...ids) => cases.find(item => ids.includes(item.id));
+    const detail = [];
+    const lead = great && line.scenario.startsWith('great-alternative-') && !line.text.includes(cases[0].fields.move)
+      ? lineFor(coachCase('great-played-action', find(line.scenario).fields)) : null;
+    if (voice !== 'uninterested') {
+      const defence = adverse && (find('position-alternative-defends') || find('position-alternative-exchange'));
+      const material = adverse && find('position-material-compared');
+      if (defence && line.scenario !== defence.id) detail.push(defence);
+      else if (material && line.scenario === material.id) {
+        detail.push(coachCase('position-actual-effect', material.fields), coachCase('position-best-effect', material.fields));
+      } else if (material?.fields?.bestEffect && !line.text.includes(material.fields.bestEffect.split(' ')[0])) {
+        detail.push(coachCase('position-best-effect', material.fields));
+      }
+      if (adverse && !detail.length && !contrastCases.has(line.scenario)) {
+        const stronger = find('position-weaker');
+        if (stronger && !line.text.includes(stronger.fields.best)) detail.push(coachCase('position-preferred', stronger.fields));
+      }
+      if (great && !line.scenario.startsWith('great-') && !terminalCases.has(line.scenario)) {
+        detail.push(find('great-alternative-mate', 'great-alternative-threat', 'great-alternative-capture',
+          'great-follow-through'));
+      }
+      if (!critical && !contrastCases.has(line.scenario)) {
+        const near = find('near-tie', 'position-close');
+        if (near?.fields.best && !line.text.includes(near.fields.best)) detail.push(coachCase('position-close-detail', near.fields));
+      }
     }
-    const great = fields.grade === 'Great' && !line.scenario.startsWith('great-') &&
-      cases.find(item => item.id.startsWith('great-') && item.fields.runner);
-    if (great) line.text += ' ' + authored(coachCase('great-gap', great.fields), fields, voice).text;
-    if (['book', 'near-tie', 'position-close-lines'].includes(line.scenario)) {
-      const board = cases.find(item => ['development', 'pawn-centre', 'castling', 'position-reinforces',
-        'position-central-control', 'open-file', 'retreat', 'tempo'].includes(item.id));
-      const detail = board && authored(board, fields, voice);
-      if (detail) line.text += ' ' + detail.text;
-    } else if (!comparisonCases.has(line.scenario)) {
-      const near = cases.find(item => item.id === 'near-tie');
-      if (near) line.text += ' ' + authored(coachCase('close-alternative', near.fields), fields, voice).text;
-    }
-    recent.push(line);
+    const notes = detail.filter(Boolean).map(item => lineFor(item)?.text).filter(text => text && !line.text.includes(text))
+      .slice(0, critical && !endingLine ? 2 : 1);
+    if (endingLine && endingLine !== line) notes.push(endingLine.text);
+    const picked = { ...line, text: [lead?.text, line.text, ...notes].filter(Boolean).join(' ') };
+    if (picked.humour) humour++;
+    recent.push(picked);
     if (recent.length > 10) recent.shift();
-    modes[line.mode] = (modes[line.mode] ?? 0) + 1;
-    scenarios[line.scenario] = (scenarios[line.scenario] ?? 0) + 1;
-    return line;
+    scenarios[picked.scenario] = (scenarios[picked.scenario] ?? 0) + 1;
+    return picked;
   });
-  return { messages, modes, scenarios };
+  return { messages, scenarios, humour, humourLimit };
 }
 
-export function planCoachReview(entries, moves, headers = {}, viewer = 'both', voice = 'coach') {
+export function planCoachReview(entries, moves, headers = {}, viewer = 'both', personality = catalogue.defaultPersonality) {
+  const voice = catalogue.personalities.includes(personality) ? personality : catalogue.defaultPersonality;
   let game = plans.get(entries);
   if (!game || game.moves !== moves || game.headers !== headers) {
     game = { moves, headers, perspectives: new Map(), facts: gameFacts(entries, moves, headers) };
@@ -196,54 +158,66 @@ export function planCoachReview(entries, moves, headers = {}, viewer = 'both', v
   return game.perspectives.get(lens);
 }
 
-export function coachPreview(move, line, viewer = 'both', voice = 'coach') {
+export function coachPreview(move, line, viewer = 'both', voice = catalogue.defaultPersonality) {
   if (!move) return null;
   const variation = readWind(move.before, line?.pv ?? [move.lan], 5);
-  const best = variation.moves[0];
+  const [best, reply, followup] = variation.moves;
   if (!best) return null;
-  const [, reply, followup] = variation.moves;
-  const fields = { ...moveFields(best), reply: reply?.san, followup: followup?.san };
-  const base = authored(coachCase(followup ? 'preview-line' : reply ? 'preview-reply' : 'preview-move'), fields, voice);
-  const position = boardNote(best, viewer, voice);
-  return { ...base, scenario: 'best-preview', text: base.text + (position && reply ? ' ' + position.text : '') };
+  const board = boardCases(best);
+  const action = positionIdea(best, board);
+  const fields = { ...moveFields(best), best: best.san, playedAction: action ?? moveFields(best).boardAction,
+    bestBenefit: action && infinitive(action),
+    bestLine: variation.moves.map(tile => tile.san).join(' '), reply: reply?.san,
+    effect: reply && positionIdea(reply, undefined, true), recorded: move.san, move: best.san };
+  const actor = actorFor(viewer, move.color);
+  const seed = best.before + best.san;
+  const first = best.lan !== move.lan && (action || voice === 'uninterested')
+    ? wording(coachCase('best-preview', { ...fields, move: move.san }), actor, voice, seed, [], false) : null;
+  const base = first || wording(coachCase('position-preview', fields), actor, voice, seed, [], false);
+  const detail = !first && voice !== 'uninterested' && reply && wording(coachCase('position-reply', fields), actor, voice, seed, [], false);
+  return { ...base, scenario: 'best-preview', text: [base.text, detail?.text].filter(Boolean).join(' ') };
 }
 
-function boardNote(move, viewer = 'both', voice = 'coach') {
-  const before = new Chess(move.before);
-  const after = new Chess(move.after);
-  const actor = actorFor(viewer, move.color);
-  const cases = after.isCheckmate() ? mateCases(move, after, before)
-    : [...boardCases(move, before, after), ...quietPositionCases(move, before, after)];
-  const fields = moveFields(move);
-  for (const scenario of cases) {
-    const line = choose(groundedChoices(scenario, actor, fields, voice), 'board/' + move.before + move.san, [],
-      'routine', false, actor, {}, false);
-    if (line) return line;
-  }
-  return null;
+function infinitive(action) {
+  return action.replace(/^(attacks|pins|captures|promotes|checks|adds|occupies|delivers)\b/,
+    verb => verb === 'occupies' ? 'occupy' : verb.slice(0, -1));
 }
 
 export function coachBoardNote(move) {
   if (!move) return null;
-  return boardNote(move)?.text ?? null;
-}
-
-export function coachSummary(entries, headers) {
-  const winner = headers.Result === '1-0' ? 'w' : headers.Result === '0-1' ? 'b' : null;
-  const tail = entries.slice(-12);
-  if (winner && tail.length >= 8 && tail.every(entry => {
-    if (entry.terminal) return entry.terminal === 'mate' && entry.color === winner;
-    if (entry.played?.depth < 10 || !entry.played?.score) return false;
-    const chance = entry.afterChance ?? expectedScore(entry.played.score);
-    return (entry.color === winner ? chance : 1 - chance) >= .86;
-  })) {
-    return chooseCase([coachCase('summary-conversion')], 'shared', {}, 'summary/' + tail.map(entry => entry.move).join(' '))?.text;
+  const before = new Chess(move.before), after = new Chess(move.after);
+  const cases = after.isCheckmate() ? mateCases(move, after, before)
+    : [...boardCases(move, before, after), ...quietPositionCases(move, before, after)];
+  const fields = moveFields(move);
+  for (const scenario of cases) {
+    const line = wording(bind(scenario, move, fields), 'shared', catalogue.defaultPersonality, move.before + move.san, [], false);
+    if (line) return line.text;
   }
   return null;
 }
 
-export function coachHighlight(entry, move, largestSwing, viewer) {
+export function coachSummary(entries, headers, moves, voice = catalogue.defaultPersonality) {
+  const winner = headers.Result === '1-0' ? 'w' : headers.Result === '0-1' ? 'b' : null;
+  const tail = entries.slice(-12);
+  if (!winner || tail.length < 8 || !tail.every(entry => {
+    if (entry.terminal) return entry.terminal === 'mate' && entry.color === winner;
+    if (entry.played?.depth < 10 || !entry.played?.score) return false;
+    const chance = entry.afterChance ?? expectedScore(entry.played.score);
+    return (entry.color === winner ? chance : 1 - chance) >= .86;
+  })) return null;
+  const first = moves[moves.length - tail.length], last = moves.at(-1);
+  if (!first || !last) return null;
+  const fields = { ...moveFields(last), turningMove: moveFields(first).numberedMove, winnerColor: colorName(winner),
+    result: headers.Result, playedGoal: last.san.endsWith('#') ? 'checkmate' : null };
+  return wording(coachCase('summary-conversion', fields), 'shared', voice, first.before, [], false)?.text;
+}
+
+export function coachHighlight(entry, move, largestSwing, viewer, voice = catalogue.defaultPersonality) {
   if (!largestSwing || !move) return null;
-  return chooseCase([coachCase('summary-turning-point')], actorFor(viewer, move.color), { move: move.san },
-    'highlight/' + move.before + move.san)?.text;
+  const evidence = reviewCases(entry, move).find(item => ['abandoned-defender-free-capture', 'position-reply-capture',
+    'position-reply-check', 'position-reply-fork', 'position-reply-mate', 'mate-allowed'].includes(item.id));
+  const fields = moveFields(move);
+  const detail = evidence && wording(bind(evidence, move, fields), actorFor(viewer, move.color), voice, move.before, [], false);
+  return wording(coachCase('summary-turning-point', { ...fields, playedReason: detail?.text.replace(/[.]$/, '') }),
+    actorFor(viewer, move.color), voice, move.before, [], false)?.text ?? detail?.text;
 }

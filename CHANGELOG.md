@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.11.0
+
+- Coach Dialogue Bible v3 replaces the v2 dialogue bank. Game Review remembers the selected Enthusiastic, Analytical or Uninterested personality.
+- Coaching explains concrete replies, pieces and squares without quoting evaluation scores. In uncertain positions the coach names the preferred move and qualifies the explanation.
+
 ## 1.10.1
 
 - Review explains the board effect or named continuation behind a grade. Great moves include the nearest verified alternative and the reason it falls short when the evidence shows one.

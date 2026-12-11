@@ -8,6 +8,7 @@ import { planCoachReview, coachPreview } from '../pavilion/coach-dialogue.js';
 import { reviewCases } from '../pavilion/coach-review-facts.js';
 import { changedDefence } from '../pavilion/coach-tactics.js';
 import { rateLedger } from '../pavilion/ledger-pass.js';
+import { normalizePavilion } from '../pavilion/pavilion.js';
 import catalogue from '../pavilion/coach-lines.json' with { type: 'json' };
 
 const line = (hand, moves, value = 20, type = 'cp') => ({
@@ -16,30 +17,32 @@ const line = (hand, moves, value = 20, type = 'cp') => ({
 const captureGame = () => River.fromPGN('[SetUp "1"]\n[FEN "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1"]\n\n1. exd5 Kd7 2. Ke2 Kd6 *');
 
 test('dialogue catalogue contains audited actor pools from the complete bible', () => {
-  assert.equal(catalogue.sourcePools, 269);
-  assert.equal(catalogue.sourceVariants, 3792);
+  assert.equal(catalogue.version, '3.0');
+  assert.equal(catalogue.counts.pools, 342);
+  assert.equal(catalogue.counts.variants, 1164);
+  assert.equal(catalogue.counts.fields, 195);
   const active = Object.values(catalogue.pools).flat();
-  assert.ok(active.length > 1200);
+  assert.ok(active.length > 300);
   for (const pool of Object.values(catalogue.pools)) {
-    for (const [, actor, tag, text, fields] of pool) {
-      assert.ok(['your', 'opponent', 'shared', 'detail'].includes(actor));
-      assert.ok(['OBS', 'EXPLAIN', 'TEACH', 'HUMOUR', 'REACTION'].includes(tag));
+    for (const [, voice, actor, humour, text, fields] of pool) {
+      assert.ok(['your', 'opponent', 'shared'].includes(actor));
+      assert.ok(catalogue.personalities.includes(voice));
+      assert.ok(!humour || voice === 'enthusiastic');
       assert.doesNotMatch(text, /\[(OBS|HUMOUR|Require)\b/i);
-      assert.deepEqual(fields, [...new Set([...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]))]);
+      assert.deepEqual([...fields].sort(), [...new Set([...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]))].sort());
+      assert.ok(!fields.some(field => /(?:eval|score)/i.test(field)));
     }
   }
 });
 
-test('a pawn actually won changes speaker with perspective and does not change on revisit', () => {
+test('a pawn actually won is recognised for either perspective and remains stable on revisit', () => {
   const game = captureGame();
   const played = line(new Chess(game.root), ['exd5', 'Kd7', 'Ke2', 'Kd6'], 190);
   const entries = [{ color: 'w', label: 'Best', played, best: played, pointLoss: 0, afterChance: .72 }];
   const white = planCoachReview(entries, game.tiles, game.headers, 'w');
   const black = planCoachReview(entries, game.tiles, game.headers, 'b');
   assert.equal(white.messages[0].scenario, 'pawn-lost-actual');
-  assert.equal(white.messages[0].perspective, 'your');
   assert.equal(black.messages[0].scenario, 'pawn-lost-actual');
-  assert.equal(black.messages[0].perspective, 'opponent');
   assert.strictEqual(planCoachReview(entries, game.tiles, game.headers, 'w').messages[0], white.messages[0]);
   assert.doesNotMatch(white.messages[0].text + black.messages[0].text, /\{\w+\}/);
 });
@@ -104,16 +107,17 @@ test('legal forced moves, mate length, claims, and actual endings have separate 
 test('the full-game allocation is stable and never substitutes a reaction for an explanation', () => {
   const game = River.fromPGN(readFileSync(new URL('fixtures/analysis-stress.pgn', import.meta.url), 'utf8'));
   const entries = game.tiles.map((move, index) => ({ label: 'Best', index: index + 1, color: move.color }));
-  for (const actor of ['w', 'b', 'both']) {
-    const result = planCoachReview(entries, game.tiles, game.headers, actor);
+  for (const voice of catalogue.personalities) {
+    const result = planCoachReview(entries, game.tiles, game.headers, 'both', voice);
     assert.equal(result.messages.length, game.tiles.length);
-    assert.strictEqual(result, planCoachReview(entries, game.tiles, game.headers, actor));
+    assert.strictEqual(result, planCoachReview(entries, game.tiles, game.headers, 'both', voice));
+    assert.ok(result.humour <= result.humourLimit);
     for (const [index, message] of result.messages.entries()) {
       assert.doesNotMatch(message.text, /\{[^}]*\}|\[(?:OBS|EXPLAIN|TEACH|HUMOUR|REACTION)\]/);
-      assert.ok(['OBS', 'TEACH', 'EXPLAIN'].includes(message.mode));
-      if (actor === 'both') assert.equal(message.perspective, 'shared');
-      else if (message.perspective === 'your') assert.equal(game.tiles[index].color, actor);
-      else if (message.perspective === 'opponent') assert.notEqual(game.tiles[index].color, actor);
+      assert.doesNotMatch(message.text, /[+−-]\d+\.\d+|\bcentipawns?\b|\bM\d+\b/i);
+      assert.equal(message.personality, voice);
+      assert.equal(message.perspective, 'shared');
+      if (message.humour) assert.ok(voice === 'enthusiastic' && !result.messages[index - 1]?.humour);
     }
   }
 });
@@ -125,7 +129,7 @@ test('close engine choices are named and quiet development names the piece and s
   const best = line(root(), ['d4', 'Nf6', 'Nf3'], 30);
   const entries = [{ label: 'Best', played, best }];
   const coach = planCoachReview(entries, game.tiles, game.headers).messages[0];
-  const direct = planCoachReview(entries, game.tiles, game.headers, 'both', 'direct').messages[0];
+  const direct = planCoachReview(entries, game.tiles, game.headers, 'both', 'analytical').messages[0];
   for (const message of [coach, direct]) {
     assert.match(message.text, /Nf3/);
     assert.match(message.text, /d4/);
@@ -134,6 +138,8 @@ test('close engine choices are named and quiet development names the piece and s
     assert.doesNotMatch(message.text, /Either choice is fine/);
   }
   assert.notEqual(coach.text, direct.text);
+  assert.ok(planCoachReview(entries, game.tiles, game.headers, 'both', 'uninterested').messages[0].text.length < direct.text.length);
+  assert.strictEqual(coach, planCoachReview(entries, game.tiles, game.headers).messages[0]);
 });
 
 test('a Great move compares the verified runner-up and gives the concrete consequence', () => {
@@ -155,9 +161,43 @@ test('a blunder names the capture on the board and how the stronger move adds a 
   const played = line(new Chess(move.before), ['Nd2', 'Bxh4+', 'Kf1', 'Kd7'], -300);
   const best = line(new Chess(move.before), ['g3', 'Kd7', 'Ke2', 'Ke6'], 0);
   const entries = [{ label: 'Blunder', played, best, pointLoss: .35 }];
-  const message = planCoachReview(entries, game.tiles, game.headers, 'both', 'direct').messages[0].text;
+  const message = planCoachReview(entries, game.tiles, game.headers, 'both', 'analytical').messages[0].text;
   assert.match(message, /Bxh4\+/);
   assert.match(message, /bishop.*h4|h4.*bishop/);
-  assert.match(message, /g3 defends/);
+  assert.match(message, /g3 adds a defender/);
+  assert.match(message, /If Bxh4,/);
   assert.match(message, /gxh4/);
+  const mover = planCoachReview(entries, game.tiles, game.headers, 'w', 'analytical').messages[0];
+  const opponent = planCoachReview(entries, game.tiles, game.headers, 'b', 'analytical').messages[0];
+  assert.equal(mover.perspective, 'your');
+  assert.equal(opponent.perspective, 'opponent');
+  assert.doesNotMatch(message, /[+−-]\d+\.\d+/);
+});
+
+test('critical lines without a known reason retain the named better choice without citing evals', () => {
+  const game = River.fromPGN('1. a3 a6 2. h3 h6 *');
+  const move = game.tiles[2];
+  const played = line(new Chess(move.before), ['h3', 'h6'], -220);
+  const best = line(new Chess(move.before), ['d4', 'd5'], 30);
+  const messages = planCoachReview([null, null, { label: 'Blunder', played, best }], game.tiles, game.headers).messages;
+  assert.match(messages[2].text, /h3.*d4.*why/);
+  assert.doesNotMatch(messages[2].text, /centipawns|[+−-]\d+\.\d+|compare.*line/i);
+});
+
+test('personality defaults and ending text respect the recorded PGN result', () => {
+  assert.equal(normalizePavilion({ coachPersonality: 'unknown', coachVoice: 'direct' }).coachPersonality, 'enthusiastic');
+  assert.equal(normalizePavilion({ coachPersonality: 'analytical', reviewMode: 'deep' }).coachPersonality, 'analytical');
+  const game = River.fromPGN('1. e4 e5 2. Nf3 *');
+  const cases = [
+    [{ Result: '1-0', Termination: 'Black resigned' }, /Black resigned/],
+    [{ Result: '0-1', Termination: 'White resigned' }, /White resigned/],
+    [{ Result: '1/2-1/2', Termination: 'Black ran out of time' }, /Black ran out of time|time expired/i],
+    [{ Result: '1/2-1/2', Termination: 'draw by agreement' }, /agreement|agreed/i],
+    [{ Result: '1-0' }, /reason isn't specified/],
+    [{ Result: '*' }, /No final result/],
+  ];
+  for (const [headers, expected] of cases) {
+    const result = planCoachReview([], game.tiles, headers);
+    assert.match(result.messages.at(-1).text, expected);
+  }
 });

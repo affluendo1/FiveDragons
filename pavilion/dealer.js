@@ -939,18 +939,18 @@ function drawReview() {
     byId('board-caption').hidden = true;
     byId('review-launch-button').disabled = true;
     if (reviewReveal) {
-      drawReviewOverview(report, current.headers, current.tiles, viewer);
+      drawReviewOverview(report, current.headers, current.tiles, viewer, pavilion.coachPersonality);
       drawReviewChart(report, current.tiles.length, index => startReview(index));
     }
     return;
   }
-  if (summary) drawReviewOverview(report, current.headers, current.tiles, viewer);
+  if (summary) drawReviewOverview(report, current.headers, current.tiles, viewer, pavilion.coachPersonality);
 
   const inspected = selected;
   const move = current.tiles[current.index - 1];
   if (reviewFan.index === 0) {
-    const dialogue = pinned ? coachPreview(move, inspected?.best, viewer, pavilion.coachVoice)
-      : move ? planCoachReview(report.entries, current.tiles, current.headers, viewer, pavilion.coachVoice).messages[current.index - 1] : null;
+    const dialogue = pinned ? coachPreview(move, inspected?.best, viewer, pavilion.coachPersonality)
+      : move ? planCoachReview(report.entries, current.tiles, current.headers, viewer, pavilion.coachPersonality).messages[current.index - 1] : null;
     drawMoveGrade(inspected, move, pinned ? 'best' : reviewBranch, dialogue);
   }
   drawReviewChart(report, summary ? current.tiles.length : inspected?.index ?? current.index, index => {

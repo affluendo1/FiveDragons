@@ -56,7 +56,7 @@ export function mateCases(move, hand, before, history = []) {
   const square = hand.findPiece({ type: 'k', color: hand.turn() })[0];
   const options = [];
   const checkers = hand.attackers(square, move.color);
-  const fields = { kingSquare: square, checkers: spoken(checkers.map(checker => pieceAt({ ...hand.get(checker), square: checker }))) };
+  const fields = { kingSquare: square, checkers: spoken(checkers.map(checker => 'the ' + pieceAt({ ...hand.get(checker), square: checker }))) };
   const neighbors = [];
   for (const file of 'abcdefgh') for (const rank of '12345678') {
     if (file + rank !== square && fileDistance(file, square) <= 1 && Math.abs(rank - square[1]) <= 1) neighbors.push(file + rank);
@@ -92,7 +92,9 @@ export function boardCases(move, before = new Chess(move.before), after = new Ch
   const king = after.findPiece({ type: 'k', color: enemy })[0];
   const checking = after.inCheck();
   const checkers = checking ? after.attackers(king, color).map(square => pieceAt({ ...after.get(square), square })) : [];
-  const checkFields = { kingSquare: king, checkers: spoken(checkers) };
+  const checkFields = { kingSquare: king, checkerSquare: checking ? after.attackers(king, color)[0] : null,
+    checker: checkers[0] && 'the ' + checkers[0], checkerA: checkers[0] && 'the ' + checkers[0],
+    checkerB: checkers[1] && 'the ' + checkers[1] };
   if (checkers.length > 1) add('double-check', checkFields);
   const fork = forkAt(move, after, before);
   if (fork) {
@@ -129,8 +131,13 @@ export function boardCases(move, before = new Chess(move.before), after = new Ch
   if (checking && !after.isCheckmate()) add('check-only', checkFields);
   if (before.inCheck()) {
     const kingSquare = before.findPiece({ type: 'k', color })[0];
-    const threats = before.attackers(kingSquare, enemy).map(square => pieceAt({ ...before.get(square), square }));
-    add('check-evasion', { kingSquare: after.findPiece({ type: 'k', color })[0], checkers: spoken(threats) });
+    const threats = before.attackers(kingSquare, enemy).map(square => 'the ' + pieceAt({ ...before.get(square), square }));
+    const evasionMethod = move.piece === 'k' && !move.captured ? 'moving the king to ' + to
+      : move.captured && before.attackers(kingSquare, enemy).includes(captureSquare(move))
+        ? 'capturing the checking ' + tileNames[move.captured] + ' on ' + captureSquare(move)
+        : move.piece === 'k' ? 'taking the ' + tileNames[move.captured] + ' on ' + to + ' with the king'
+          : 'interposing the ' + name + ' on ' + to;
+    add('check-evasion', { kingSquare: after.findPiece({ type: 'k', color })[0], checker: spoken(threats), evasionMethod });
   }
   const control = central.filter(square => square === to || after.attackers(square, color).includes(to));
   const onHomeRank = from[1] === (color === 'w' ? '1' : '8');
@@ -142,7 +149,8 @@ export function boardCases(move, before = new Chess(move.before), after = new Ch
     add('pawn-centre', { squares: spoken(control) });
   }
   if (isPassed(after, { ...after.get(to), square: to })) {
-    if (after.attackers(to, color).some(square => after.get(square)?.type === 'p')) add('protected-passer', { square: to });
+    const supportSquare = after.attackers(to, color).find(square => after.get(square)?.type === 'p');
+    if (supportSquare) add('protected-passer', { square: to, supportSquare });
     add('passed-pawn', { square: to });
   }
   const targets = moveTargets(after, move).filter(target => target.type !== 'k' && !before.attackers(target.square, color).includes(from));

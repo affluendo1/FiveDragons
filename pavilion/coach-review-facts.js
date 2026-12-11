@@ -1,5 +1,5 @@
 import { Chess } from 'chess.js';
-import { displayFortune, expectedScore, fortuneLoss } from './fortune.js';
+import { expectedScore, fortuneLoss } from './fortune.js';
 import { drawWind, readWind } from './open-wall.js';
 import { tileCode } from './hand.js';
 import { reviewGrade } from './review-trail.js';
@@ -8,7 +8,7 @@ import { tileNames } from './tile-table.js';
 import { tileWorth } from './seats-bar.js';
 import { boardCases, captureSquare, coachCase, mateCases, recaptures, spoken } from './coach-board.js';
 import { changedDefence, defenceCases, replyCases } from './coach-tactics.js';
-import { branchEvidence, explainableLine as usable, greatChoice, quietPositionCases, replyContext, saferAlternative } from './coach-position.js';
+import { branchEvidence, explainableLine as usable, greatChoice, positionIdea, quietPositionCases, replyContext, saferAlternative } from './coach-position.js';
 
 const adverse = new Set(['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe']);
 const accurate = new Set(['Best', 'Excellent', 'Good', 'Great', 'Brilliant']);
@@ -48,8 +48,10 @@ function drawCase(entry, after, occurrences) {
   if (after.isInsufficientMaterial()) return coachCase('material-draw');
   if (Number(after.fen().split(' ')[4]) >= 150) return coachCase('seventy-five-move');
   if (occurrences >= 5) return coachCase('fivefold');
-  if (occurrences === 3) return coachCase('threefold');
-  if (Number(after.fen().split(' ')[4]) === 100) return coachCase('fifty-move');
+  if (occurrences === 3) return coachCase('threefold', { claimStatus: 'The player to move can claim a draw' });
+  if (Number(after.fen().split(' ')[4]) === 100) return coachCase('fifty-move', {
+    halfmoveCount: 100, claimStatus: 'The player to move can claim a draw',
+  });
   return null;
 }
 
@@ -73,7 +75,10 @@ function matePaths(entry, prior, move, after, actual, preferred, paired, played,
     Math.abs(prior.played.depth - actual.depth) <= 4 ? prior.played.score.value : null;
   const previousAttackDistance = previous < 0 ? -previous : null;
   const activeMate = a.type === 'mate' && a.value > 0;
-  const fields = { checks: spoken(played.moves.filter(tile => tile.color === move.color && /[+#]$/.test(tile.san)).map(tile => tile.san)) };
+  const fields = { checks: spoken(played.moves.filter(tile => tile.color === move.color && /[+#]$/.test(tile.san)).map(tile => tile.san)),
+    afterMateDistance: a.type === 'mate' && a.value < 0 ? -a.value : undefined,
+    playedRootMateDistance: activeMate ? a.value : undefined,
+    rootMateDistance: b.type === 'mate' && b.value > 0 ? b.value : activeMate ? a.value : undefined };
   if (a.type === 'mate' && a.value < 0) {
     if (b.type === 'mate' && b.value < 0) {
       if (a.value > b.value) cases.push(coachCase('defender-mate-shortens'));
@@ -96,30 +101,31 @@ function matePaths(entry, prior, move, after, actual, preferred, paired, played,
     if (wins(entry.afterChance ?? expectedScore(a))) cases.push(coachCase('mate-still-winning'));
     else cases.push(coachCase('missed-mate', { distance: b.value, best: best.moves[0]?.san }));
   }
-  return cases;
+  return cases.map(item => ({ ...item, fields: { ...fields, ...item.fields } }));
 }
 
-export function reviewCases(entry, move, { prior, previousMove, index = 0, moves = [], headers = {}, occurrences } = {}) {
+export function reviewCases(entry, move, { prior, previousMove, index = 0, moves = [], occurrences } = {}) {
   if (!move) return [];
   const before = new Chess(move.before), after = new Chess(move.after);
   const label = reviewGrade(entry) ?? 'Unrated';
   const fallback = coachCase('grade-only-' + label.toLowerCase(), { grade: label });
   if (after.isCheckmate()) {
     const cases = mateCases(move, after, before, index === 3 ? moves.slice(0, 3) : []);
-    return label === 'Great' ? cases.toSpliced(cases.length - 1, 0, coachCase('mate-finish')) : cases;
+    return cases;
   }
   const draw = drawCase(entry, after, occurrences);
   if (draw) return [draw];
-  const resignation = /\bresign(?:ed|ation|s)?\b/i.test(headers.Termination ?? '');
-  if (resignation && index === moves.length - 1 && headers.Result === (move.color === 'w' ? '1-0' : '0-1')) {
-    return [coachCase('resignation')];
-  }
   const board = boardCases(move, before, after);
   if (label === 'Catastrophe' && entry.mateRun >= 1 && entry.mateRun <= 3) {
     const reply = moves[index + 1]?.san ?? linesFor(move, entry).played.moves[1]?.san;
-    return [coachCase('catastrophe', { distance: entry.mateRun, reply }), ...board, fallback];
+    const finish = moves.at(-1);
+    return [coachCase('catastrophe', {
+      distance: entry.mateRun, afterMateDistance: entry.mateRun, reply,
+      finalMove: finish?.san.endsWith('#') ? finish.san : null,
+      actualFinishLine: finish?.san.endsWith('#') ? sanList(moves.slice(index + 1)) : null,
+    }), ...board, fallback];
   }
-  if (label === 'Forced' || before.moves().length === 1) {
+  if (before.moves().length === 1) {
     const evasion = board.find(item => item.id === 'check-evasion');
     return evasion ? [coachCase('forced-evasion', evasion.fields), coachCase('forced')] : [coachCase('forced')];
   }
@@ -133,21 +139,33 @@ export function reviewCases(entry, move, { prior, previousMove, index = 0, moves
   const followup = played.moves[2];
   const alternative = best.moves[0]?.san !== move.san ? best.moves[0] : null;
   const fields = { move: move.san, best: alternative?.san, reply: reply?.san, followup: followup?.san,
-    playedLine: sanList(played.moves), bestLine: sanList(best.moves),
-    eval: paired ? displayFortune(actual.score) : null, bestEval: paired ? displayFortune(preferred.score) : null };
+    playedLine: sanList(played.moves.slice(1)), bestLine: sanList(best.moves), previousMove: previousMove?.san,
+    tradeLine: sanList(played.moves.slice(0, 2)) };
   const beforeChance = paired ? entry.beforeChance ?? expectedScore(preferred.score) : null;
   const afterChance = paired ? entry.afterChance ?? expectedScore(actual.score) : null;
-  const branches = branchEvidence(played, best, paired, label, actual, preferred, move);
+  const branches = branchEvidence(played, best, paired, label, actual, preferred, move, { actualNet, bestNet, horizon });
   const comparison = label === 'Great' ? greatChoice(entry, move, actual, played) : null;
   const tacticalReply = critical && usable(actual) && reply
     ? replyContext(reply, followup, boardCases(reply), 'position-reply') : null;
-  const cases = matePaths(entry, prior, move, after, actual, preferred, paired, played, best)
-    .map(item => ({ ...item, fields: { ...fields, ...item.fields } }));
+  const mates = matePaths(entry, prior, move, after, actual, preferred, paired, played, best);
+  const replyIdea = mates.length && reply && positionIdea(reply, undefined, true);
+  const cases = mates.map(item => ({ ...item, fields: { ...fields, ...item.fields,
+    replyReason: replyIdea ? 'The reply ' + replyIdea : null,
+  } }));
 
   if (label === 'Brilliant' && usable(actual) && (entry.acceptance || entry.matched)) {
     const offer = sacrificeLedger(move.before, entry.acceptance ? [tileCode(move), ...entry.acceptance] : actual.pv);
     if (offer && offer.replies.length && expectedScore(actual.score) >= .37 && entry.pointLoss <= .035) {
+      const answer = offer.replies[0];
+      const replyContext = answer.captured ? answer.san + ' takes the ' + tileNames[answer.captured] + ' on ' + captureSquare(answer)
+        : /[+#]$/.test(answer.san) ? answer.san + ' comes with ' + (answer.san.endsWith('#') ? 'mate' : 'check') : null;
       const offerFields = { ...fields, piece: tileNames[offer.accepted.captured], square: captureSquare(offer.accepted),
+        sacPiece: tileNames[offer.accepted.captured], sacSquare: captureSquare(offer.accepted), accept: offer.accepted.san,
+        sacOutcome: replyContext && (move.color === 'w' ? 'White can play ' : 'Black can play ') + answer.san +
+          (answer.captured ? ', taking the ' + tileNames[answer.captured] + ' on ' + captureSquare(answer)
+            : answer.san.endsWith('#') ? ' for checkmate' : ' with check'),
+        sacBenefit: replyContext && (answer.captured ? 'the capture ' + answer.san
+          : answer.san.endsWith('#') ? 'checkmate with ' + answer.san : 'a check with ' + answer.san),
         checks: spoken(offer.checks.map(check => check.san)), reply: offer.accepted.san, followup: offer.replies[0].san };
       const example = coachCase('takeaway-thread', { move: offer.accepted.san, reply: offer.replies[0].san });
       if (captureSquare(offer.accepted) !== move.to && offer.checks.length >= 1) cases.push(coachCase('brilliant-counterplay', offerFields, example));
@@ -181,7 +199,8 @@ export function reviewCases(entry, move, { prior, previousMove, index = 0, moves
     if (label === 'Miss' && bestNet >= 1 && bestNet > (actualNet ?? Infinity)) {
       const gain = best.moves.slice(0, horizon).find(tile => tile.color === move.color && tile.captured);
       if (gain) {
-        const capture = { ...fields, piece: tileNames[gain.captured], square: captureSquare(gain) };
+        const capture = { ...fields, piece: tileNames[gain.captured], square: captureSquare(gain),
+          bestNetGain: 'a net material gain', target: 'the ' + tileNames[gain.captured] + ' on ' + captureSquare(gain) };
         if (alternative.captured && !recaptures(alternative).length) {
           const causes = previousMove && changedDefence(previousMove, alternative);
           if (causes?.some(caseInfo => caseInfo.id === 'abandoned-defender-free-capture')) {
@@ -259,7 +278,7 @@ export function reviewCases(entry, move, { prior, previousMove, index = 0, moves
   }
 
   if (tacticalReply && !cases.includes(tacticalReply)) cases.push(tacticalReply);
-  if (critical) cases.push(...branches.filter(item => item.id.startsWith('position-weaker')));
+  if (critical) cases.push(...branches.filter(item => ['position-material-compared', 'position-alternative-exchange', 'position-weaker'].includes(item.id)));
   if (comparison?.id.startsWith('great-alternative')) cases.push(comparison);
   if (label === 'Great') {
     cases.push(...board.filter(item => decisiveBoard.has(item.id)), ...quiet.filter(item => item.id === 'position-reinforces'));
@@ -271,7 +290,7 @@ export function reviewCases(entry, move, { prior, previousMove, index = 0, moves
   if (label === 'Great' && !comparison && entry.separation >= .16 && usable(actual) && reply && followup) {
     cases.push(coachCase('great-separation', fields));
   }
-  cases.push(...branches.filter(item => !critical || !item.id.startsWith('position-weaker')));
+  cases.push(...branches.filter(item => !critical || !['position-material-compared', 'position-alternative-exchange', 'position-weaker'].includes(item.id)));
   const defence = paired && critical && saferAlternative(reply, alternative);
   if (defence) cases.push(defence);
   if (prior?.book && !entry.book && entry.phase === 'Opening') cases.push(coachCase('opening-exit'));
