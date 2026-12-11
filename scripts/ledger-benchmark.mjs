@@ -15,8 +15,8 @@ class CommandWorker extends EventTarget {
   constructor(url) {
     super();
     this.build = basename(url);
-    const packageName = this.build.startsWith('stockfish-19') ? 'stockfish-next' : 'stockfish';
-    this.child = spawn(process.execPath, [resolve(workspace, 'node_modules', packageName, 'src', this.build)], {
+    const packagePath = this.build.startsWith('stockfish-19') ? 'stockfish-next/bin' : 'stockfish/src';
+    this.child = spawn(process.execPath, [resolve(workspace, 'node_modules', packagePath, this.build)], {
       stdio: ['pipe', 'pipe', 'inherit'],
     });
     workers.add(this);
@@ -80,9 +80,11 @@ try {
       ...(engine.startsWith('19-') ? { reviewEngine: engine } : {}) };
     telemetry = snapshot();
     let phaseAt;
+    let finaliseAt;
     const start = performance.now();
     const run = () => new Promise((done, fail) => winds.review(game, config, report => {
       if (report.phase === 'verify' && phaseAt === undefined) phaseAt = performance.now() - start;
+      if (report.phase === 'finalising' && finaliseAt === undefined) finaliseAt = performance.now() - start;
       if (report.done) report.error ? fail(new Error(report.error)) : done(report);
     }));
     const report = await run();
@@ -111,6 +113,7 @@ try {
       startupMs: original.startupMs, ids: [...original.ids], networks: [...original.networks], settings: [...original.settings],
       searches: original.searches,
       phase: report.phase, versions: report.versions, highlights: report.highlights,
+      finaliseMs: finaliseAt === undefined ? null : durationMs - finaliseAt,
       moves: report.entries.map(({ index, move, color, best, played, label, pointLoss, conversionLoss, opportunity, depth }) =>
         ({ index, move, color, best, played, label, pointLoss, conversionLoss, opportunity, depth })),
       averageSearchMs: original.searches.reduce((sum, search) => sum + (search.ms ?? 0), 0) / Math.max(1, original.searches.length),
