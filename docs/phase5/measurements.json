@@ -1,0 +1,616 @@
+{
+  "date": "2026-12-12 AEDT",
+  "system": "Linux x86_64, Node 24.24.0, npm 11.21.3, Python 3.12.16, Playwright 1.62.0, Chromium 158.0.8127.0, loopback",
+  "base": "1a27f1bcc80f3db89dd09bf0f8246cc163c6c464",
+  "phase4": {
+    "engine": {
+      "medians": {
+        "durationMs": 3112.369801,
+        "cachedMs": 0.32236799999964205,
+        "searchCount": 31,
+        "cachedSearches": 0
+      },
+      "runs": [
+        {
+          "engine": "Standard · Stockfish 18 Lite",
+          "mode": "fast",
+          "plies": 24,
+          "durationMs": 2873.907789,
+          "cachedMs": 0.43738299999995434,
+          "searchCount": 31,
+          "cachedSearches": 0,
+          "averageDepth": 13.258064516129032,
+          "totalNodes": 2793310
+        },
+        {
+          "engine": "Standard · Stockfish 18 Lite",
+          "mode": "fast",
+          "plies": 24,
+          "durationMs": 3112.369801,
+          "cachedMs": 0.32236799999964205,
+          "searchCount": 31,
+          "cachedSearches": 0,
+          "averageDepth": 13.129032258064516,
+          "totalNodes": 2944581
+        },
+        {
+          "engine": "Standard · Stockfish 18 Lite",
+          "mode": "fast",
+          "plies": 24,
+          "durationMs": 3216.564295,
+          "cachedMs": 0.31557799999973213,
+          "searchCount": 31,
+          "cachedSearches": 0,
+          "averageDepth": 13.258064516129032,
+          "totalNodes": 3087102
+        }
+      ]
+    },
+    "ui": [
+      {
+        "width": 1366,
+        "board_ms": 219,
+        "initial_js_heap_bytes": 8151048,
+        "65_recent_ms": 125,
+        "18_cards_ms": 63,
+        "empty_ms": 114,
+        "restore_ms": 117,
+        "variation_ms": 888,
+        "cached_ms": 48
+      },
+      {
+        "width": 390,
+        "board_ms": 135,
+        "initial_js_heap_bytes": 8153656,
+        "65_recent_ms": 113,
+        "18_cards_ms": 65,
+        "empty_ms": 132,
+        "restore_ms": 112,
+        "variation_ms": 897,
+        "cached_ms": 31
+      },
+      {
+        "width": 320,
+        "board_ms": 147,
+        "initial_js_heap_bytes": 8096376,
+        "65_recent_ms": 134,
+        "18_cards_ms": 49,
+        "empty_ms": 88,
+        "restore_ms": 103,
+        "variation_ms": 891,
+        "cached_ms": 34
+      }
+    ],
+    "openings": {
+      "source": {
+        "a": 823,
+        "b": 781,
+        "c": 1250,
+        "d": 644,
+        "e": 367
+      },
+      "imported": 3865,
+      "rejected": [],
+      "distinctNames": 3177,
+      "aliases": 1,
+      "positions": 3865,
+      "positionCollisions": 0,
+      "moveCollisions": 0,
+      "transposedNames": 308,
+      "duplicateLookupRows": 0,
+      "bytes": 937867,
+      "gzipBytes": 137274,
+      "meanColdLookupMs": 0.012477112999992641
+    },
+    "nd3": {
+      "p50Ms": 6.235773999999992,
+      "p95Ms": 6.668820000000096
+    },
+    "diagnostic": {
+      "samples": 300,
+      "finalMates": 164,
+      "tagged": {
+        "bodenMate": {
+          "tagged": 12,
+          "detected": 10
+        },
+        "fork": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "hookMate": {
+          "tagged": 12,
+          "detected": 9
+        },
+        "smotheredMate": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "doubleBishopMate": {
+          "tagged": 12,
+          "detected": 0
+        },
+        "swallowstailMate": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "arabianMate": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "epauletteMate": {
+          "tagged": 12,
+          "detected": 0
+        },
+        "attraction": {
+          "tagged": 12,
+          "detected": 1
+        },
+        "capturingDefender": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "sacrifice": {
+          "tagged": 12,
+          "detected": 11
+        },
+        "morphysMate": {
+          "tagged": 12,
+          "detected": 3
+        },
+        "defensiveMove": {
+          "tagged": 12,
+          "detected": null
+        },
+        "intermezzo": {
+          "tagged": 12,
+          "detected": 11
+        },
+        "dovetailMate": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "enPassant": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "deflection": {
+          "tagged": 12,
+          "detected": 11
+        },
+        "xRayAttack": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "quietMove": {
+          "tagged": 12,
+          "detected": null
+        },
+        "anastasiaMate": {
+          "tagged": 12,
+          "detected": 11
+        },
+        "interference": {
+          "tagged": 12,
+          "detected": 1
+        },
+        "castling": {
+          "tagged": 10,
+          "detected": null
+        },
+        "zugzwang": {
+          "tagged": 12,
+          "detected": null
+        },
+        "killBoxMate": {
+          "tagged": 12,
+          "detected": 0
+        },
+        "backRankMate": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "underPromotion": {
+          "tagged": 3,
+          "detected": 3
+        }
+      },
+      "p50Ms": 0.7132809999998244,
+      "p95Ms": 4.205646000000343
+    },
+    "phase4Bench": {
+      "cached": {
+        "n": 1000,
+        "medianMs": 0.0003010000000358559,
+        "p95Ms": 0.0012820000001738663
+      },
+      "rebuilt": {
+        "n": 100,
+        "medianMs": 0.8528619999999592,
+        "p95Ms": 2.097648000000163
+      },
+      "stagingWithTrace": {
+        "n": 100,
+        "medianMs": 1.8660479999998643,
+        "p95Ms": 2.719481000000087
+      }
+    },
+    "tests": [
+      "ℹ pass 154",
+      "ℹ fail 0"
+    ],
+    "bundle": {
+      "bytes": 799797,
+      "gzip": 196784
+    }
+  },
+  "phase5": {
+    "engine": {
+      "medians": {
+        "durationMs": 3322.326983,
+        "cachedMs": 0.37952400000040143,
+        "searchCount": 31,
+        "cachedSearches": 0
+      },
+      "runs": [
+        {
+          "engine": "Standard · Stockfish 18 Lite",
+          "mode": "fast",
+          "plies": 24,
+          "durationMs": 3322.326983,
+          "cachedMs": 0.3911720000000969,
+          "searchCount": 31,
+          "cachedSearches": 0,
+          "averageDepth": 13.258064516129032,
+          "totalNodes": 3085478
+        },
+        {
+          "engine": "Standard · Stockfish 18 Lite",
+          "mode": "fast",
+          "plies": 24,
+          "durationMs": 3087.514545,
+          "cachedMs": 0.29440500000009706,
+          "searchCount": 31,
+          "cachedSearches": 0,
+          "averageDepth": 13.129032258064516,
+          "totalNodes": 3086759
+        },
+        {
+          "engine": "Standard · Stockfish 18 Lite",
+          "mode": "fast",
+          "plies": 24,
+          "durationMs": 3356.241546,
+          "cachedMs": 0.37952400000040143,
+          "searchCount": 31,
+          "cachedSearches": 0,
+          "averageDepth": 13.258064516129032,
+          "totalNodes": 3138146
+        }
+      ]
+    },
+    "ui": [
+      {
+        "width": 1366,
+        "board_ms": 219,
+        "initial_js_heap_bytes": 8064092,
+        "65_recent_ms": 103,
+        "18_cards_ms": 98,
+        "empty_ms": 117,
+        "restore_ms": 105,
+        "variation_ms": 897,
+        "cached_ms": 39
+      },
+      {
+        "width": 390,
+        "board_ms": 144,
+        "initial_js_heap_bytes": 8210560,
+        "65_recent_ms": 108,
+        "18_cards_ms": 66,
+        "empty_ms": 106,
+        "restore_ms": 108,
+        "variation_ms": 885,
+        "cached_ms": 33
+      },
+      {
+        "width": 320,
+        "board_ms": 134,
+        "initial_js_heap_bytes": 8160572,
+        "65_recent_ms": 82,
+        "18_cards_ms": 78,
+        "empty_ms": 104,
+        "restore_ms": 128,
+        "variation_ms": 911,
+        "cached_ms": 31
+      }
+    ],
+    "openings": {
+      "source": {
+        "a": 823,
+        "b": 781,
+        "c": 1250,
+        "d": 644,
+        "e": 367
+      },
+      "imported": 3865,
+      "rejected": [],
+      "distinctNames": 3177,
+      "aliases": 1,
+      "positions": 3865,
+      "positionCollisions": 0,
+      "moveCollisions": 0,
+      "transposedNames": 308,
+      "duplicateLookupRows": 0,
+      "bytes": 937867,
+      "gzipBytes": 137274,
+      "meanColdLookupMs": 0.018363779999992176
+    },
+    "nd3": {
+      "p50Ms": 6.836524999999938,
+      "p95Ms": 8.412990000000036
+    },
+    "diagnostic": {
+      "samples": 300,
+      "finalMates": 164,
+      "tagged": {
+        "bodenMate": {
+          "tagged": 12,
+          "detected": 10
+        },
+        "fork": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "hookMate": {
+          "tagged": 12,
+          "detected": 9
+        },
+        "smotheredMate": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "doubleBishopMate": {
+          "tagged": 12,
+          "detected": 0
+        },
+        "swallowstailMate": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "arabianMate": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "epauletteMate": {
+          "tagged": 12,
+          "detected": 0
+        },
+        "attraction": {
+          "tagged": 12,
+          "detected": 1
+        },
+        "capturingDefender": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "sacrifice": {
+          "tagged": 12,
+          "detected": 11
+        },
+        "morphysMate": {
+          "tagged": 12,
+          "detected": 3
+        },
+        "defensiveMove": {
+          "tagged": 12,
+          "detected": null
+        },
+        "intermezzo": {
+          "tagged": 12,
+          "detected": 11
+        },
+        "dovetailMate": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "enPassant": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "deflection": {
+          "tagged": 12,
+          "detected": 11
+        },
+        "xRayAttack": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "quietMove": {
+          "tagged": 12,
+          "detected": null
+        },
+        "anastasiaMate": {
+          "tagged": 12,
+          "detected": 11
+        },
+        "interference": {
+          "tagged": 12,
+          "detected": 1
+        },
+        "castling": {
+          "tagged": 10,
+          "detected": null
+        },
+        "zugzwang": {
+          "tagged": 12,
+          "detected": null
+        },
+        "killBoxMate": {
+          "tagged": 12,
+          "detected": 0
+        },
+        "backRankMate": {
+          "tagged": 12,
+          "detected": 12
+        },
+        "underPromotion": {
+          "tagged": 3,
+          "detected": 3
+        }
+      },
+      "p50Ms": 0.6772350000001097,
+      "p95Ms": 3.8342020000000048
+    },
+    "phase4Bench": {
+      "cached": {
+        "n": 1000,
+        "medianMs": 0.000341000000389613,
+        "p95Ms": 0.00043099999993501115
+      },
+      "rebuilt": {
+        "n": 100,
+        "medianMs": 0.9157669999999598,
+        "p95Ms": 1.4257489999999962
+      },
+      "stagingWithTrace": {
+        "n": 100,
+        "medianMs": 2.037115999999969,
+        "p95Ms": 3.2038830000001326
+      }
+    },
+    "tests": [
+      "ℹ pass 337",
+      "ℹ fail 0"
+    ],
+    "bundle": {
+      "bytes": 804570,
+      "gzip": 198255,
+      "ids": 0
+    }
+  },
+  "candidate": {
+    "engine": {
+      "medians": {
+        "durationMs": 3091.765112,
+        "cachedMs": 0.3411160000000564,
+        "searchCount": 31,
+        "cachedSearches": 0
+      },
+      "runs": [
+        {
+          "engine": "Standard · Stockfish 18 Lite",
+          "mode": "fast",
+          "plies": 24,
+          "durationMs": 2997.922026,
+          "cachedMs": 0.3411160000000564,
+          "searchCount": 31,
+          "cachedSearches": 0,
+          "averageDepth": 13.35483870967742,
+          "totalNodes": 2945542,
+          "coaching": {
+            "legacy": {
+              "ms": 83.57211700000016,
+              "staged": 0,
+              "summary": "unfinished"
+            },
+            "testOnly": {
+              "ms": 13.726192000000083,
+              "staged": 5,
+              "summary": "v5.narrative.equaliser.analytical.001"
+            },
+            "additionalSearches": 0
+          }
+        },
+        {
+          "engine": "Standard · Stockfish 18 Lite",
+          "mode": "fast",
+          "plies": 24,
+          "durationMs": 3091.765112,
+          "cachedMs": 0.34370399999988877,
+          "searchCount": 31,
+          "cachedSearches": 0,
+          "averageDepth": 13.290322580645162,
+          "totalNodes": 3183897,
+          "coaching": {
+            "legacy": {
+              "ms": 81.609735,
+              "staged": 0,
+              "summary": "unfinished"
+            },
+            "testOnly": {
+              "ms": 25.851962999999614,
+              "staged": 5,
+              "summary": "unfinished"
+            },
+            "additionalSearches": 0
+          }
+        },
+        {
+          "engine": "Standard · Stockfish 18 Lite",
+          "mode": "fast",
+          "plies": 24,
+          "durationMs": 3097.581435,
+          "cachedMs": 0.32899799999995594,
+          "searchCount": 31,
+          "cachedSearches": 0,
+          "averageDepth": 13.290322580645162,
+          "totalNodes": 3080013,
+          "coaching": {
+            "legacy": {
+              "ms": 88.18239500000027,
+              "staged": 0,
+              "summary": "unfinished"
+            },
+            "testOnly": {
+              "ms": 14.334488999999849,
+              "staged": 4,
+              "summary": "v5.narrative.equaliser.analytical.001"
+            },
+            "additionalSearches": 0
+          }
+        }
+      ]
+    },
+    "ui": [
+      {
+        "width": 1366,
+        "board_ms": 183,
+        "initial_js_heap_bytes": 8426232,
+        "65_recent_ms": 95,
+        "18_cards_ms": 72,
+        "empty_ms": 103,
+        "restore_ms": 150,
+        "variation_ms": 935,
+        "cached_ms": 44
+      },
+      {
+        "width": 390,
+        "board_ms": 140,
+        "initial_js_heap_bytes": 9172404,
+        "65_recent_ms": 101,
+        "18_cards_ms": 65,
+        "empty_ms": 107,
+        "restore_ms": 106,
+        "variation_ms": 888,
+        "cached_ms": 32
+      },
+      {
+        "width": 320,
+        "board_ms": 132,
+        "initial_js_heap_bytes": 8511684,
+        "65_recent_ms": 129,
+        "18_cards_ms": 65,
+        "empty_ms": 143,
+        "restore_ms": 110,
+        "variation_ms": 879,
+        "cached_ms": 33
+      }
+    ],
+    "bundle": {
+      "bytes": 912920,
+      "gzip": 212243,
+      "ids": 300
+    },
+    "localBuildBytes": 110492
+  },
+  "commands": "See ../chess-intelligence-phase5.md for command lines, exit statuses, reruns and qualifications."
+}

@@ -1,0 +1,2339 @@
+{
+  "tactical.fork": {
+    "paired": [
+      "tactical.fork"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 132,
+    "observedInAdditional": 12
+  },
+  "tactical.royal-fork": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.family-fork": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.multiple-fork": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.absolute-pin": {
+    "paired": [
+      "tactical.absolute-pin"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 45,
+    "observedInAdditional": 36
+  },
+  "tactical.relative-pin": {
+    "paired": [
+      "tactical.relative-pin"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 201,
+    "observedInAdditional": 48
+  },
+  "tactical.skewer": {
+    "paired": [
+      "tactical.skewer"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 36,
+    "observedInAdditional": 0
+  },
+  "tactical.discovered-attack": {
+    "paired": [
+      "recorded"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 12,
+    "observedInAdditional": 0
+  },
+  "tactical.discovered-check": {
+    "paired": [
+      "tactical.discovered-check"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.double-check": {
+    "paired": [
+      "tactical.double-check"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.remove-defender": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.pinned-defender": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.zwischencheck": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.temporary-sacrifice": {
+    "paired": [
+      "recorded"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 12,
+    "observedInAdditional": 0
+  },
+  "tactical.material-offer": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.quiet-tactical-move": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.overloading": {
+    "paired": [
+      "tactical.overloading"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.deflection": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.interference": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.square-clearance": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.battery": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.cross-pin": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.x-ray": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.two-piece-double-threat": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.zwischenzug": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.countercheck": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.delay-recapture": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.break-pin": {
+    "paired": [
+      "tactical.break-pin"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.interposition": {
+    "paired": [
+      "tactical.interposition"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 12
+  },
+  "tactical.decoy": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.double-attack": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.partial-pin": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.exploit-pin": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.line-opening": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.line-closing": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.line-clearance": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.disrupt-coordination": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.induce-exchange": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.counterattack": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.forcing-exchange": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.tempo": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.tactical-retreat": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.move-order": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.forcing-chain": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.capture-elsewhere": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.pawn-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.knight-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.bishop-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.rook-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.queen-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.exchange-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.exposed-other-piece-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.accepted-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.declined-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.unsound-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.mating-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.recovery-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.desperado": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.mate-threat-fork": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.promotion-threat-fork": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.windmill": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.king-distraction": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.multi-piece-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.positional-compensation-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.perpetual-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.stalemate-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.promotion-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.shield-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "tactical.stronger-quiet-threat": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.checkmate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.back-rank-mate": {
+    "paired": [
+      "mate.back-rank-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.smothered-mate": {
+    "paired": [
+      "mate.smothered-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.underpromotion-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.engine-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.mate-allowed": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.mate-missed": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.mate-avoided": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.ladder-mate": {
+    "paired": [
+      "mate.ladder-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.arabian-mate": {
+    "paired": [
+      "mate.arabian-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.anastasia-mate": {
+    "paired": [
+      "mate.anastasia-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.boden-mate": {
+    "paired": [
+      "mate.boden-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.epaulette-mate": {
+    "paired": [
+      "mate.epaulette-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.dovetail-mate": {
+    "paired": [
+      "mate.dovetail-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.scholar-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.legal-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.opera-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.greco-mate": {
+    "paired": [
+      "mate.greco-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.morphy-mate": {
+    "paired": [
+      "mate.morphy-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.swallows-tail-mate": {
+    "paired": [
+      "mate.swallows-tail-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.hook-mate": {
+    "paired": [
+      "mate.hook-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.damiano-mate": {
+    "paired": [
+      "mate.damiano-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.lolli-mate": {
+    "paired": [
+      "mate.lolli-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.suffocation-mate": {
+    "paired": [
+      "mate.suffocation-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.two-bishop-mate": {
+    "paired": [
+      "mate.two-bishop-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.bishop-knight-mate": {
+    "paired": [
+      "mate.bishop-knight-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.queen-knight-mate": {
+    "paired": [
+      "mate.queen-knight-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.queen-bishop-mate": {
+    "paired": [
+      "mate.queen-bishop-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 12
+  },
+  "mate.pawn-mate": {
+    "paired": [
+      "mate.pawn-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.fools-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.discovered-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.en-passant-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.castle-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.mate-converted": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.mate-delayed": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.mating-net": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.escape-squares": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.mate-defence": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.double-check-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.multiple-mating-continuations": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.blackburne-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.corridor-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.kill-box-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "mate.mating-pattern-transition": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.promotion": {
+    "paired": [
+      "promotion.promotion"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 24,
+    "observedInAdditional": 12
+  },
+  "promotion.underpromotion": {
+    "paired": [
+      "promotion.underpromotion"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.underpromotion-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.en-passant": {
+    "paired": [
+      "promotion.en-passant"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.en-passant-discovery": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.pawn-race": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.passed-pawn": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.protected-passer": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.connected-passers": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.underpromotion-avoids-stalemate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.underpromotion-knight-fork": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.promotion-with-check": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.forced-promotion": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.pawn-break": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.outside-passer": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.pawn-decoy": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.pawn-deflection": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.pawn-shelter-change": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.forced-pawn-breakthrough": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "promotion.pawn-entry-square": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.stalemate": {
+    "paired": [
+      "defence.stalemate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.insufficient-material": {
+    "paired": [
+      "defence.insufficient-material"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.defensive-prevention": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.blockade-passer": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.perpetual": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.threefold-claim": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.fivefold": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.fifty-move-claim": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.seventy-five-move": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.legal-draw-claim": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.stalemate-trap": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.emergency-king-escape": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.defensive-exchange": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.drawn-liquidation": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.preserve-draw": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.preserve-win": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.preserve-resistance": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.avoid-mate": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.luft": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.threaten-counterplay": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.defensive-multi-purpose": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.fortress": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.counter-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.quiet-prophylaxis": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "defence.prevent-back-rank": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.isolated-pawn": {
+    "paired": [
+      "position.isolated-pawn"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 132,
+    "observedInAdditional": 36
+  },
+  "position.doubled-pawns": {
+    "paired": [
+      "position.doubled-pawns"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 24
+  },
+  "position.pawn-islands": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.pawn-chain": {
+    "paired": [
+      "position.pawn-chain"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 180,
+    "observedInAdditional": 72
+  },
+  "position.bishop-pair": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.central-control": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.open-file": {
+    "paired": [
+      "position.open-file"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 144,
+    "observedInAdditional": 0
+  },
+  "position.semi-open-file": {
+    "paired": [
+      "position.semi-open-file"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 12
+  },
+  "position.seventh-rank": {
+    "paired": [
+      "position.seventh-rank"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 72,
+    "observedInAdditional": 0
+  },
+  "position.doubled-rooks": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.hanging-pawns": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.outpost": {
+    "paired": [
+      "position.outpost"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 12,
+    "observedInAdditional": 0
+  },
+  "position.backward-pawn": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.king-safety": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.development": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.connected-rooks": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.limited-king-cover": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.space": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.weak-square": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.pawn-break": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.exchange-decision": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.piece-coordination": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.restricted-piece": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.structural-weakness": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.positional-compensation": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.game-phase": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.king-shelter-destruction": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.weak-bishop": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.strong-bishop": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.knight-bishop-comparison": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.worst-placed-piece": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.minority-attack": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.structural-blockade": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.overextension": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "position.weak-colour-complex": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.opposition": {
+    "paired": [
+      "endgame.opposition"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 48,
+    "observedInAdditional": 12
+  },
+  "endgame.pawn-race": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.rook-behind-passer": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.opposite-bishops": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.rook-cutoff": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.distant-opposition": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.wrong-bishop-rook-pawn": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.king-activity": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.king-support": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.endgame-simplification": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.rule-of-square": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.pawns-in-race": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.triangulation": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.zugzwang": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.corresponding-squares": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.key-squares": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.shoulder-block": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.outflanking": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.lucena": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.philidor": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.rook-ending-technique": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.queen-versus-pawn": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.exact-endgame-result": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "endgame.tablebase-result": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "lifecycle.available": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "lifecycle.created": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "lifecycle.executed": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "lifecycle.missed": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "lifecycle.allowed": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "lifecycle.prevented": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "lifecycle.continued": {
+    "paired": [
+      "payoff"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 9,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "lifecycle.refuted": {
+    "paired": [
+      "refuted"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 9,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "lifecycle.neutralised": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "lifecycle.attempted-unsuccessfully": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "lifecycle.forced-multi-branch-consequence": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "grade.brilliant": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "grade.great": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "grade.best": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "grade.excellent": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "grade.good": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "grade.book": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "grade.forced": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "grade.inaccuracy": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "grade.mistake": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "grade.miss": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "grade.blunder": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "grade.catastrophe": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "grade.unrated": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "opening.identified": {
+    "paired": [
+      "opening.identified"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 120,
+    "observedInAdditional": 231
+  },
+  "opening.variation": {
+    "paired": [
+      "opening.variation"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 24,
+    "observedInAdditional": 336
+  },
+  "opening.opening-plan": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "opening.leaving-theory": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "opening.opening-trap": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.advantage": {
+    "paired": [
+      "narrative.advantage"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 11,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.equaliser": {
+    "paired": [
+      "narrative.equaliser"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 7,
+    "observedInOriginal": 4,
+    "observedInAdditional": 0
+  },
+  "narrative.reversal": {
+    "paired": [
+      "narrative.reversal"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 12,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.reversals": {
+    "paired": [
+      "narrative.reversals"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 4,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.balanced": {
+    "paired": [
+      "narrative.balanced"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 8,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.conversion": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.short-mate": {
+    "paired": [
+      "narrative.short-mate"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 4,
+    "observedInOriginal": 4,
+    "observedInAdditional": 0
+  },
+  "narrative.termination-contradiction": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.comeback": {
+    "paired": [
+      "narrative.comeback"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 4,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.failed-conversion": {
+    "paired": [
+      "narrative.failed-conversion"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 3,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.gradual-advantage": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.decisive-swing": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.endgame-transition": {
+    "paired": [
+      "narrative.endgame-transition"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 4,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.tactical-episode": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.resignation": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.timeout": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.agreed-draw": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.recorded-abandonment": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.recorded-adjudication": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.unknown-ending": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.draw-offer": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.draw-acceptance": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.draw-decline": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.rare-move": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.walkout": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.walkout-return": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.opening-disaster": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.middle-collapse": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.endgame-collapse": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.early-domination": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.one-decisive-mistake": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.accumulated-errors": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.missed-win": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.missed-draw": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.game-ended-unclear": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.final-eval-result-disagree": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.sustained-pressure": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "narrative.successful-defence": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "delivery.quiet-evidence": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "delivery.first-move-purpose": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "delivery.tactical-connection": {
+    "paired": [
+      "preview",
+      "experiment",
+      "abandoned",
+      "x-ray",
+      "zwischencheck",
+      "interference",
+      "decoy"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 73,
+    "observedInOriginal": 0,
+    "observedInAdditional": 12
+  },
+  "delivery.alternative-line": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "delivery.ending-close": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "delivery.contextual-reaction": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "delivery.optional-humour": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "delivery.role-aware-actor": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "delivery.coaching-absence": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.enter": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.retry-original": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.continue-board": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.from-engine-demonstration": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.stronger": {
+    "paired": [
+      "variation.stronger"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 4,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.near-equivalent": {
+    "paired": [
+      "variation.near-equivalent"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 4,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.return-original": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.insufficient-evidence": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.find-preferred": {
+    "paired": [
+      "variation.find-preferred"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 4,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.repeat-original-error": {
+    "paired": [
+      "variation.repeat-original-error"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 4,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.improve-on-blunder": {
+    "paired": [
+      "variation.improve-on-blunder"
+    ],
+    "testOnly": true,
+    "fixtureMessages": 4,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.different-error": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.defend-threat": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.find-combination": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.miss-tactic": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.allow-counterplay": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.sound-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.unsound-sacrifice": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.find-saving-move": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.alternative-win": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.continue-several-moves": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  },
+  "variation.recover-after-error": {
+    "paired": [],
+    "testOnly": false,
+    "fixtureMessages": 0,
+    "observedInOriginal": 0,
+    "observedInAdditional": 0
+  }
+}

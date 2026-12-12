@@ -1,6 +1,10 @@
 # BestMove chess intelligence development audit
 
-Baseline is `ebc8513`, with the v4.2 coach catalogue and the classification-table styling update. The planning-only roadmap at `dc8d05d` on `docs/openings-and-tactics-roadmap` matched the workspace copy. Its prior sequencing has been superseded by the combined development cycle. See the [scenario-by-scenario matrix](../coach-dialogue/v5-scenario-manifest.json) for scope and authoring status.
+The [Phase 5 integration report](chess-intelligence-phase5.md) records the verified Phase 4 base, unchanged final Bible, [per-ID decisions](phase5/audit.csv), [proof inventory](coach-v5-routing.json), normal-path fixtures, measurements and rollback. The four coach voices can use the test catalogue in a separate local build. The default build retains v4.2 and no v5 approvals.
+
+## Historical baseline
+
+The original baseline is `ebc8513`, with the v4.2 coach catalogue and the classification-table styling update. The planning-only roadmap at `dc8d05d` on `docs/openings-and-tactics-roadmap` matched the workspace copy. Its prior sequencing has been superseded by the combined development cycle. See the [scenario-by-scenario matrix](../coach-dialogue/v5-scenario-manifest.json) for scope and authoring status.
 
 ## Repository findings
 

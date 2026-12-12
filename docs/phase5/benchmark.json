@@ -1,0 +1,1697 @@
+{
+  "fileHash": "0c921c279fac3979ca40fe46ad4a4ce3c1a2d681280c9006ffd5c3a1f9fc87ca",
+  "decisions": {
+    "authored": 4058,
+    "schemaValid": 4058,
+    "authorEligible": 4058,
+    "bankApproved": 0,
+    "developerApproved": 0,
+    "compiled": 0,
+    "testCompiled": 300
+  },
+  "enabledForTests": 63,
+  "coverage": {
+    "phase4": {
+      "baseline": {
+        "games": 8,
+        "calls": 5100,
+        "legacyEligible": 412,
+        "legacySelected": 325,
+        "served": 0,
+        "fallback": {},
+        "combined": 0,
+        "uniqueOrdered": 0,
+        "uniqueMulti": 0,
+        "duplicateAtoms": 0,
+        "recentComponents": 0,
+        "repeatedText": 637,
+        "eligible": 0,
+        "eligibleIDs": [],
+        "observed": 0,
+        "observedIDs": [],
+        "voice": {},
+        "perspective": {},
+        "slots": {},
+        "routes": {},
+        "rejections": {},
+        "summaries": {
+          "calls": 32,
+          "presets": {
+            "long-game": 4,
+            "unfinished": 12,
+            "unknown-draw": 4,
+            "actual-checkmate": 8,
+            "fools-mate": 4
+          },
+          "summarySelections": {},
+          "observedIDs": []
+        }
+      },
+      "candidate": {
+        "games": 8,
+        "calls": 5100,
+        "legacyEligible": 373,
+        "legacySelected": 290,
+        "served": 1182,
+        "fallback": {
+          "no eligible component": 3762,
+          "incomplete explanation": 72,
+          "legacy absence state": 24,
+          "legacy event or ending": 60
+        },
+        "combined": 12,
+        "uniqueOrdered": 76,
+        "uniqueMulti": 4,
+        "duplicateAtoms": 0,
+        "recentComponents": 0,
+        "repeatedText": 550,
+        "eligible": 84,
+        "eligibleIDs": [
+          "v5.endgame.opposition.analytical.001",
+          "v5.endgame.opposition.enthusiastic.001",
+          "v5.endgame.opposition.uninterested-but-interested.001",
+          "v5.endgame.opposition.uninterested.001",
+          "v5.opening.identified.analytical.001",
+          "v5.opening.identified.analytical.002",
+          "v5.opening.identified.analytical.003",
+          "v5.opening.identified.analytical.004",
+          "v5.opening.identified.enthusiastic.001",
+          "v5.opening.identified.enthusiastic.002",
+          "v5.opening.identified.enthusiastic.003",
+          "v5.opening.identified.enthusiastic.004",
+          "v5.opening.identified.uninterested-but-interested.001",
+          "v5.opening.identified.uninterested-but-interested.002",
+          "v5.opening.identified.uninterested-but-interested.003",
+          "v5.opening.identified.uninterested-but-interested.004",
+          "v5.opening.identified.uninterested.001",
+          "v5.opening.identified.uninterested.002",
+          "v5.opening.identified.uninterested.003",
+          "v5.opening.identified.uninterested.004",
+          "v5.opening.variation.analytical.001",
+          "v5.opening.variation.analytical.002",
+          "v5.opening.variation.analytical.003",
+          "v5.opening.variation.analytical.004",
+          "v5.opening.variation.enthusiastic.001",
+          "v5.opening.variation.enthusiastic.002",
+          "v5.opening.variation.enthusiastic.003",
+          "v5.opening.variation.enthusiastic.004",
+          "v5.opening.variation.uninterested-but-interested.001",
+          "v5.opening.variation.uninterested-but-interested.002",
+          "v5.opening.variation.uninterested-but-interested.003",
+          "v5.opening.variation.uninterested-but-interested.004",
+          "v5.opening.variation.uninterested.001",
+          "v5.opening.variation.uninterested.002",
+          "v5.opening.variation.uninterested.003",
+          "v5.opening.variation.uninterested.004",
+          "v5.position.isolated-pawn.analytical.003",
+          "v5.position.isolated-pawn.enthusiastic.001",
+          "v5.position.isolated-pawn.uninterested-but-interested.001",
+          "v5.position.isolated-pawn.uninterested.001",
+          "v5.position.open-file.analytical.002",
+          "v5.position.open-file.enthusiastic.001",
+          "v5.position.open-file.uninterested-but-interested.001",
+          "v5.position.open-file.uninterested.001",
+          "v5.position.outpost.analytical.001",
+          "v5.position.outpost.enthusiastic.001",
+          "v5.position.outpost.uninterested-but-interested.001",
+          "v5.position.outpost.uninterested.001",
+          "v5.position.pawn-chain.analytical.001",
+          "v5.position.pawn-chain.enthusiastic.001",
+          "v5.position.pawn-chain.uninterested-but-interested.001",
+          "v5.position.pawn-chain.uninterested.001",
+          "v5.position.seventh-rank.analytical.003",
+          "v5.position.seventh-rank.enthusiastic.001",
+          "v5.position.seventh-rank.uninterested-but-interested.001",
+          "v5.position.seventh-rank.uninterested.001",
+          "v5.promotion.promotion.analytical.003",
+          "v5.promotion.promotion.enthusiastic.001",
+          "v5.promotion.promotion.uninterested-but-interested.001",
+          "v5.promotion.promotion.uninterested.001",
+          "v5.tactical.absolute-pin.analytical.001",
+          "v5.tactical.absolute-pin.enthusiastic.001",
+          "v5.tactical.absolute-pin.uninterested-but-interested.001",
+          "v5.tactical.absolute-pin.uninterested.001",
+          "v5.tactical.discovered-attack.analytical.001",
+          "v5.tactical.discovered-attack.enthusiastic.002",
+          "v5.tactical.discovered-attack.uninterested-but-interested.004",
+          "v5.tactical.discovered-attack.uninterested.002",
+          "v5.tactical.fork.analytical.001",
+          "v5.tactical.fork.enthusiastic.001",
+          "v5.tactical.fork.uninterested-but-interested.001",
+          "v5.tactical.fork.uninterested.001",
+          "v5.tactical.relative-pin.analytical.001",
+          "v5.tactical.relative-pin.enthusiastic.001",
+          "v5.tactical.relative-pin.uninterested-but-interested.001",
+          "v5.tactical.relative-pin.uninterested.001",
+          "v5.tactical.skewer.analytical.001",
+          "v5.tactical.skewer.enthusiastic.001",
+          "v5.tactical.skewer.uninterested-but-interested.001",
+          "v5.tactical.skewer.uninterested.001",
+          "v5.tactical.temporary-sacrifice.analytical.p4-002",
+          "v5.tactical.temporary-sacrifice.enthusiastic.007",
+          "v5.tactical.temporary-sacrifice.uninterested-but-interested.007",
+          "v5.tactical.temporary-sacrifice.uninterested.006"
+        ],
+        "observed": 80,
+        "observedIDs": [
+          "v5.endgame.opposition.analytical.001",
+          "v5.endgame.opposition.enthusiastic.001",
+          "v5.endgame.opposition.uninterested-but-interested.001",
+          "v5.endgame.opposition.uninterested.001",
+          "v5.opening.identified.analytical.001",
+          "v5.opening.identified.analytical.002",
+          "v5.opening.identified.analytical.003",
+          "v5.opening.identified.analytical.004",
+          "v5.opening.identified.enthusiastic.001",
+          "v5.opening.identified.enthusiastic.002",
+          "v5.opening.identified.enthusiastic.003",
+          "v5.opening.identified.enthusiastic.004",
+          "v5.opening.identified.uninterested-but-interested.001",
+          "v5.opening.identified.uninterested-but-interested.002",
+          "v5.opening.identified.uninterested-but-interested.003",
+          "v5.opening.identified.uninterested-but-interested.004",
+          "v5.opening.identified.uninterested.001",
+          "v5.opening.identified.uninterested.002",
+          "v5.opening.identified.uninterested.003",
+          "v5.opening.identified.uninterested.004",
+          "v5.opening.variation.analytical.001",
+          "v5.opening.variation.analytical.003",
+          "v5.opening.variation.analytical.004",
+          "v5.opening.variation.enthusiastic.001",
+          "v5.opening.variation.enthusiastic.003",
+          "v5.opening.variation.enthusiastic.004",
+          "v5.opening.variation.uninterested-but-interested.001",
+          "v5.opening.variation.uninterested-but-interested.003",
+          "v5.opening.variation.uninterested-but-interested.004",
+          "v5.opening.variation.uninterested.001",
+          "v5.opening.variation.uninterested.003",
+          "v5.opening.variation.uninterested.004",
+          "v5.position.isolated-pawn.analytical.003",
+          "v5.position.isolated-pawn.enthusiastic.001",
+          "v5.position.isolated-pawn.uninterested-but-interested.001",
+          "v5.position.isolated-pawn.uninterested.001",
+          "v5.position.open-file.analytical.002",
+          "v5.position.open-file.enthusiastic.001",
+          "v5.position.open-file.uninterested-but-interested.001",
+          "v5.position.open-file.uninterested.001",
+          "v5.position.outpost.analytical.001",
+          "v5.position.outpost.enthusiastic.001",
+          "v5.position.outpost.uninterested-but-interested.001",
+          "v5.position.outpost.uninterested.001",
+          "v5.position.pawn-chain.analytical.001",
+          "v5.position.pawn-chain.enthusiastic.001",
+          "v5.position.pawn-chain.uninterested-but-interested.001",
+          "v5.position.pawn-chain.uninterested.001",
+          "v5.position.seventh-rank.analytical.003",
+          "v5.position.seventh-rank.enthusiastic.001",
+          "v5.position.seventh-rank.uninterested-but-interested.001",
+          "v5.position.seventh-rank.uninterested.001",
+          "v5.promotion.promotion.analytical.003",
+          "v5.promotion.promotion.enthusiastic.001",
+          "v5.promotion.promotion.uninterested-but-interested.001",
+          "v5.promotion.promotion.uninterested.001",
+          "v5.tactical.absolute-pin.analytical.001",
+          "v5.tactical.absolute-pin.enthusiastic.001",
+          "v5.tactical.absolute-pin.uninterested-but-interested.001",
+          "v5.tactical.absolute-pin.uninterested.001",
+          "v5.tactical.discovered-attack.analytical.001",
+          "v5.tactical.discovered-attack.enthusiastic.002",
+          "v5.tactical.discovered-attack.uninterested-but-interested.004",
+          "v5.tactical.discovered-attack.uninterested.002",
+          "v5.tactical.fork.analytical.001",
+          "v5.tactical.fork.enthusiastic.001",
+          "v5.tactical.fork.uninterested-but-interested.001",
+          "v5.tactical.fork.uninterested.001",
+          "v5.tactical.relative-pin.analytical.001",
+          "v5.tactical.relative-pin.enthusiastic.001",
+          "v5.tactical.relative-pin.uninterested-but-interested.001",
+          "v5.tactical.relative-pin.uninterested.001",
+          "v5.tactical.skewer.analytical.001",
+          "v5.tactical.skewer.enthusiastic.001",
+          "v5.tactical.skewer.uninterested-but-interested.001",
+          "v5.tactical.skewer.uninterested.001",
+          "v5.tactical.temporary-sacrifice.analytical.p4-002",
+          "v5.tactical.temporary-sacrifice.enthusiastic.007",
+          "v5.tactical.temporary-sacrifice.uninterested-but-interested.007",
+          "v5.tactical.temporary-sacrifice.uninterested.006"
+        ],
+        "voice": {
+          "enthusiastic": 297,
+          "analytical": 297,
+          "uninterested": 291,
+          "uninterested-but-interested": 297
+        },
+        "perspective": {
+          "w": 394,
+          "b": 394,
+          "both": 394
+        },
+        "slots": {
+          "opening": 144,
+          "primary": 1038,
+          "continuation": 6,
+          "consequence": 6
+        },
+        "routes": {
+          "opening.identified": 120,
+          "tactical.skewer": 36,
+          "tactical.relative-pin": 201,
+          "tactical.fork": 132,
+          "position.isolated-pawn": 132,
+          "tactical.absolute-pin": 45,
+          "position.open-file": 144,
+          "position.seventh-rank": 72,
+          "position.pawn-chain": 180,
+          "endgame.opposition": 48,
+          "promotion.promotion": 24,
+          "position.outpost": 12,
+          "opening.variation": 24,
+          "tactical.discovered-attack": 12,
+          "tactical.temporary-sacrifice": 12
+        },
+        "rejections": {
+          "redundant or exclusive claim": 384,
+          "no approved component": 564,
+          "incompatible route": 201,
+          "claim mismatch": 135,
+          "unsupported proof": 12,
+          "repetition": 192,
+          "grammar": 12,
+          "recent wording": 60
+        },
+        "summaries": {
+          "calls": 32,
+          "presets": {
+            "v5.narrative.equaliser.enthusiastic.001": 1,
+            "v5.narrative.equaliser.analytical.001": 1,
+            "v5.narrative.equaliser.uninterested.001": 1,
+            "v5.narrative.equaliser.uninterested-but-interested.001": 1,
+            "unfinished": 12,
+            "unknown-draw": 4,
+            "v5.narrative.short-mate.enthusiastic.003": 1,
+            "v5.narrative.short-mate.analytical.003": 1,
+            "v5.narrative.short-mate.uninterested.003": 1,
+            "v5.narrative.short-mate.uninterested-but-interested.003": 1,
+            "fools-mate": 4,
+            "actual-checkmate": 4
+          },
+          "summarySelections": {
+            "narrative.equaliser": 4,
+            "narrative.short-mate": 4
+          },
+          "observedIDs": [
+            "v5.narrative.equaliser.analytical.001",
+            "v5.narrative.equaliser.enthusiastic.001",
+            "v5.narrative.equaliser.uninterested-but-interested.001",
+            "v5.narrative.equaliser.uninterested.001",
+            "v5.narrative.short-mate.analytical.003",
+            "v5.narrative.short-mate.enthusiastic.003",
+            "v5.narrative.short-mate.uninterested-but-interested.003",
+            "v5.narrative.short-mate.uninterested.003"
+          ]
+        }
+      }
+    },
+    "additional": {
+      "baseline": {
+        "games": 10,
+        "calls": 2181,
+        "legacyEligible": 510,
+        "legacySelected": 282,
+        "served": 0,
+        "fallback": {},
+        "combined": 0,
+        "uniqueOrdered": 0,
+        "uniqueMulti": 0,
+        "duplicateAtoms": 0,
+        "recentComponents": 0,
+        "repeatedText": 0,
+        "eligible": 0,
+        "eligibleIDs": [],
+        "observed": 0,
+        "observedIDs": [],
+        "voice": {},
+        "perspective": {},
+        "slots": {},
+        "routes": {},
+        "rejections": {},
+        "summaries": {
+          "calls": 40,
+          "presets": {
+            "unfinished": 32,
+            "scholars-mate": 4,
+            "clean-mate-short": 4
+          },
+          "summarySelections": {},
+          "observedIDs": []
+        }
+      },
+      "candidate": {
+        "games": 10,
+        "calls": 2181,
+        "legacyEligible": 475,
+        "legacySelected": 252,
+        "served": 867,
+        "fallback": {
+          "no eligible component": 1092,
+          "legacy event or ending": 105,
+          "incomplete explanation": 108,
+          "legacy absence state": 9
+        },
+        "combined": 0,
+        "uniqueOrdered": 80,
+        "uniqueMulti": 0,
+        "duplicateAtoms": 0,
+        "recentComponents": 0,
+        "repeatedText": 0,
+        "eligible": 80,
+        "eligibleIDs": [
+          "v5.delivery.tactical-connection.analytical.p4-001",
+          "v5.delivery.tactical-connection.enthusiastic.p4-001",
+          "v5.delivery.tactical-connection.uninterested-but-interested.004",
+          "v5.delivery.tactical-connection.uninterested.p4-002",
+          "v5.endgame.opposition.analytical.001",
+          "v5.endgame.opposition.enthusiastic.001",
+          "v5.endgame.opposition.uninterested-but-interested.001",
+          "v5.endgame.opposition.uninterested.001",
+          "v5.mate.queen-bishop-mate.analytical.p4-001",
+          "v5.mate.queen-bishop-mate.enthusiastic.p4-001",
+          "v5.mate.queen-bishop-mate.uninterested-but-interested.p4-001",
+          "v5.mate.queen-bishop-mate.uninterested.p4-001",
+          "v5.opening.identified.analytical.001",
+          "v5.opening.identified.analytical.002",
+          "v5.opening.identified.analytical.003",
+          "v5.opening.identified.analytical.004",
+          "v5.opening.identified.enthusiastic.001",
+          "v5.opening.identified.enthusiastic.002",
+          "v5.opening.identified.enthusiastic.003",
+          "v5.opening.identified.enthusiastic.004",
+          "v5.opening.identified.uninterested-but-interested.001",
+          "v5.opening.identified.uninterested-but-interested.002",
+          "v5.opening.identified.uninterested-but-interested.003",
+          "v5.opening.identified.uninterested-but-interested.004",
+          "v5.opening.identified.uninterested.001",
+          "v5.opening.identified.uninterested.002",
+          "v5.opening.identified.uninterested.003",
+          "v5.opening.identified.uninterested.004",
+          "v5.opening.variation.analytical.001",
+          "v5.opening.variation.analytical.002",
+          "v5.opening.variation.analytical.003",
+          "v5.opening.variation.analytical.004",
+          "v5.opening.variation.enthusiastic.001",
+          "v5.opening.variation.enthusiastic.002",
+          "v5.opening.variation.enthusiastic.003",
+          "v5.opening.variation.enthusiastic.004",
+          "v5.opening.variation.uninterested-but-interested.001",
+          "v5.opening.variation.uninterested-but-interested.002",
+          "v5.opening.variation.uninterested-but-interested.003",
+          "v5.opening.variation.uninterested-but-interested.004",
+          "v5.opening.variation.uninterested.001",
+          "v5.opening.variation.uninterested.002",
+          "v5.opening.variation.uninterested.003",
+          "v5.opening.variation.uninterested.004",
+          "v5.position.doubled-pawns.analytical.002",
+          "v5.position.doubled-pawns.enthusiastic.001",
+          "v5.position.doubled-pawns.uninterested-but-interested.001",
+          "v5.position.doubled-pawns.uninterested.001",
+          "v5.position.isolated-pawn.analytical.003",
+          "v5.position.isolated-pawn.enthusiastic.001",
+          "v5.position.isolated-pawn.uninterested-but-interested.001",
+          "v5.position.isolated-pawn.uninterested.001",
+          "v5.position.pawn-chain.analytical.001",
+          "v5.position.pawn-chain.enthusiastic.001",
+          "v5.position.pawn-chain.uninterested-but-interested.001",
+          "v5.position.pawn-chain.uninterested.001",
+          "v5.position.semi-open-file.analytical.001",
+          "v5.position.semi-open-file.enthusiastic.001",
+          "v5.position.semi-open-file.uninterested-but-interested.001",
+          "v5.position.semi-open-file.uninterested.001",
+          "v5.promotion.promotion.analytical.003",
+          "v5.promotion.promotion.enthusiastic.001",
+          "v5.promotion.promotion.uninterested-but-interested.001",
+          "v5.promotion.promotion.uninterested.001",
+          "v5.tactical.absolute-pin.analytical.001",
+          "v5.tactical.absolute-pin.enthusiastic.001",
+          "v5.tactical.absolute-pin.uninterested-but-interested.001",
+          "v5.tactical.absolute-pin.uninterested.001",
+          "v5.tactical.fork.analytical.001",
+          "v5.tactical.fork.enthusiastic.001",
+          "v5.tactical.fork.uninterested-but-interested.001",
+          "v5.tactical.fork.uninterested.001",
+          "v5.tactical.interposition.analytical.p4-004",
+          "v5.tactical.interposition.enthusiastic.p4-004",
+          "v5.tactical.interposition.uninterested-but-interested.p4-004",
+          "v5.tactical.interposition.uninterested.p4-004",
+          "v5.tactical.relative-pin.analytical.001",
+          "v5.tactical.relative-pin.enthusiastic.001",
+          "v5.tactical.relative-pin.uninterested-but-interested.001",
+          "v5.tactical.relative-pin.uninterested.001"
+        ],
+        "observed": 80,
+        "observedIDs": [
+          "v5.delivery.tactical-connection.analytical.p4-001",
+          "v5.delivery.tactical-connection.enthusiastic.p4-001",
+          "v5.delivery.tactical-connection.uninterested-but-interested.004",
+          "v5.delivery.tactical-connection.uninterested.p4-002",
+          "v5.endgame.opposition.analytical.001",
+          "v5.endgame.opposition.enthusiastic.001",
+          "v5.endgame.opposition.uninterested-but-interested.001",
+          "v5.endgame.opposition.uninterested.001",
+          "v5.mate.queen-bishop-mate.analytical.p4-001",
+          "v5.mate.queen-bishop-mate.enthusiastic.p4-001",
+          "v5.mate.queen-bishop-mate.uninterested-but-interested.p4-001",
+          "v5.mate.queen-bishop-mate.uninterested.p4-001",
+          "v5.opening.identified.analytical.001",
+          "v5.opening.identified.analytical.002",
+          "v5.opening.identified.analytical.003",
+          "v5.opening.identified.analytical.004",
+          "v5.opening.identified.enthusiastic.001",
+          "v5.opening.identified.enthusiastic.002",
+          "v5.opening.identified.enthusiastic.003",
+          "v5.opening.identified.enthusiastic.004",
+          "v5.opening.identified.uninterested-but-interested.001",
+          "v5.opening.identified.uninterested-but-interested.002",
+          "v5.opening.identified.uninterested-but-interested.003",
+          "v5.opening.identified.uninterested-but-interested.004",
+          "v5.opening.identified.uninterested.001",
+          "v5.opening.identified.uninterested.002",
+          "v5.opening.identified.uninterested.003",
+          "v5.opening.identified.uninterested.004",
+          "v5.opening.variation.analytical.001",
+          "v5.opening.variation.analytical.002",
+          "v5.opening.variation.analytical.003",
+          "v5.opening.variation.analytical.004",
+          "v5.opening.variation.enthusiastic.001",
+          "v5.opening.variation.enthusiastic.002",
+          "v5.opening.variation.enthusiastic.003",
+          "v5.opening.variation.enthusiastic.004",
+          "v5.opening.variation.uninterested-but-interested.001",
+          "v5.opening.variation.uninterested-but-interested.002",
+          "v5.opening.variation.uninterested-but-interested.003",
+          "v5.opening.variation.uninterested-but-interested.004",
+          "v5.opening.variation.uninterested.001",
+          "v5.opening.variation.uninterested.002",
+          "v5.opening.variation.uninterested.003",
+          "v5.opening.variation.uninterested.004",
+          "v5.position.doubled-pawns.analytical.002",
+          "v5.position.doubled-pawns.enthusiastic.001",
+          "v5.position.doubled-pawns.uninterested-but-interested.001",
+          "v5.position.doubled-pawns.uninterested.001",
+          "v5.position.isolated-pawn.analytical.003",
+          "v5.position.isolated-pawn.enthusiastic.001",
+          "v5.position.isolated-pawn.uninterested-but-interested.001",
+          "v5.position.isolated-pawn.uninterested.001",
+          "v5.position.pawn-chain.analytical.001",
+          "v5.position.pawn-chain.enthusiastic.001",
+          "v5.position.pawn-chain.uninterested-but-interested.001",
+          "v5.position.pawn-chain.uninterested.001",
+          "v5.position.semi-open-file.analytical.001",
+          "v5.position.semi-open-file.enthusiastic.001",
+          "v5.position.semi-open-file.uninterested-but-interested.001",
+          "v5.position.semi-open-file.uninterested.001",
+          "v5.promotion.promotion.analytical.003",
+          "v5.promotion.promotion.enthusiastic.001",
+          "v5.promotion.promotion.uninterested-but-interested.001",
+          "v5.promotion.promotion.uninterested.001",
+          "v5.tactical.absolute-pin.analytical.001",
+          "v5.tactical.absolute-pin.enthusiastic.001",
+          "v5.tactical.absolute-pin.uninterested-but-interested.001",
+          "v5.tactical.absolute-pin.uninterested.001",
+          "v5.tactical.fork.analytical.001",
+          "v5.tactical.fork.enthusiastic.001",
+          "v5.tactical.fork.uninterested-but-interested.001",
+          "v5.tactical.fork.uninterested.001",
+          "v5.tactical.interposition.analytical.p4-004",
+          "v5.tactical.interposition.enthusiastic.p4-004",
+          "v5.tactical.interposition.uninterested-but-interested.p4-004",
+          "v5.tactical.interposition.uninterested.p4-004",
+          "v5.tactical.relative-pin.analytical.001",
+          "v5.tactical.relative-pin.enthusiastic.001",
+          "v5.tactical.relative-pin.uninterested-but-interested.001",
+          "v5.tactical.relative-pin.uninterested.001"
+        ],
+        "voice": {
+          "enthusiastic": 222,
+          "analytical": 222,
+          "uninterested": 201,
+          "uninterested-but-interested": 222
+        },
+        "perspective": {
+          "w": 289,
+          "b": 289,
+          "both": 289
+        },
+        "slots": {
+          "opening": 567,
+          "primary": 300
+        },
+        "routes": {
+          "opening.identified": 231,
+          "opening.variation": 336,
+          "tactical.relative-pin": 48,
+          "position.pawn-chain": 72,
+          "tactical.absolute-pin": 36,
+          "position.doubled-pawns": 24,
+          "position.semi-open-file": 12,
+          "tactical.fork": 12,
+          "endgame.opposition": 12,
+          "position.isolated-pawn": 36,
+          "delivery.tactical-connection": 12,
+          "tactical.interposition": 12,
+          "promotion.promotion": 12,
+          "mate.queen-bishop-mate": 12
+        },
+        "rejections": {
+          "redundant or exclusive claim": 1355,
+          "repetition": 423,
+          "no approved component": 1533,
+          "recent wording": 31,
+          "incompatible route": 387,
+          "claim mismatch": 207,
+          "lower significance": 12
+        },
+        "summaries": {
+          "calls": 40,
+          "presets": {
+            "unfinished": 32,
+            "scholars-mate": 4,
+            "clean-mate-short": 4
+          },
+          "summarySelections": {},
+          "observedIDs": []
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 1,
+      "route": "opening.identified",
+      "legacy": "There it is, the King's Pawn Game.",
+      "staged": "We've reached King's Pawn Game! Take note of the position, not just the name.",
+      "ids": [
+        "v5.opening.identified.enthusiastic.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 16,
+      "route": "tactical.skewer",
+      "legacy": "Bxf6 takes back on f6.",
+      "staged": "Bxf6 skewers the front and rear targets along one line. Watch what is exposed when the front piece moves.",
+      "ids": [
+        "v5.tactical.skewer.enthusiastic.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 17,
+      "route": "tactical.relative-pin",
+      "legacy": "A little repositioning.",
+      "staged": "With Qd5, moving the pinned piece could expose a more valuable target behind it.",
+      "ids": [
+        "v5.tactical.relative-pin.enthusiastic.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 26,
+      "route": "tactical.fork",
+      "legacy": "d4 forks the knight on c3 and the bishop on e3.",
+      "staged": "Nice fork: the pawn on d4 attacks the knight on c3 and the bishop on e3 at once. Look at both threats before choosing a reply.",
+      "ids": [
+        "v5.tactical.fork.enthusiastic.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 29,
+      "route": "position.isolated-pawn",
+      "legacy": "The pawn has claimed a little real estate. e3, specifically.",
+      "staged": "No friendly pawn on an adjacent file can support the pawn on e3. Notice how the pawn will need support from pieces rather than neighbouring pawns.",
+      "ids": [
+        "v5.position.isolated-pawn.enthusiastic.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 34,
+      "route": "tactical.absolute-pin",
+      "legacy": "No fireworks this turn.",
+      "staged": "Qe5 establishes an absolute pin. Leaving the king exposed is not a legal option.",
+      "ids": [
+        "v5.tactical.absolute-pin.enthusiastic.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 42,
+      "route": "position.open-file",
+      "legacy": "Rfe8. On we go.",
+      "staged": "There is no pawn on the e-file. An open file gives a rook a route, but check which entry squares are actually usable.",
+      "ids": [
+        "v5.position.open-file.enthusiastic.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 56,
+      "route": "position.seventh-rank",
+      "legacy": "Rxc2 takes the pawn on c2.",
+      "staged": "The rook on c2 has reached the opposing pawn rank. A rook on the relative seventh rank can pressure pawns or restrict a king; check which threats are real.",
+      "ids": [
+        "v5.position.seventh-rank.enthusiastic.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 59,
+      "route": "position.pawn-chain",
+      "legacy": "The pawn goes forward, gaining control of a4 and c4.",
+      "staged": "The pawn on a2 protects the pawn on b3. Follow the chain back to its base; that's often where its support begins.",
+      "ids": [
+        "v5.position.pawn-chain.enthusiastic.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 91,
+      "route": "endgame.opposition",
+      "legacy": "Kxc6. A capture on c6.",
+      "staged": "The kings face each other with one square between them. Useful pawn moves may change who has to yield. Notice whose turn it is; in king-and-pawn endings, that can change who has to yield ground.",
+      "ids": [
+        "v5.endgame.opposition.enthusiastic.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 108,
+      "route": "promotion.promotion",
+      "legacy": "f1=Q promotes the pawn to a queen on f1. No dependable verdict here.",
+      "staged": "f1=Q brings the pawn all the way to promotion. Check what the new piece can do immediately!",
+      "ids": [
+        "v5.promotion.promotion.enthusiastic.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 1,
+      "route": "opening.identified",
+      "legacy": "The position identifies the King's Pawn Game.",
+      "staged": "Opening identification: King's Pawn Game, ECO B00.",
+      "ids": [
+        "v5.opening.identified.analytical.004"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 16,
+      "route": "tactical.skewer",
+      "legacy": "Bxf6 recaptures the pawn on f6 on the previous capture square, f6.",
+      "staged": "Bxf6 produces a skewer along a shared ray.",
+      "ids": [
+        "v5.tactical.skewer.analytical.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 17,
+      "route": "tactical.relative-pin",
+      "legacy": "Qd5 remains viable, although a stronger choice exists; a specific reason is not established.",
+      "staged": "Qd5 aligns a front piece with a more valuable rear target.",
+      "ids": [
+        "v5.tactical.relative-pin.analytical.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 26,
+      "route": "tactical.fork",
+      "legacy": "The pawn on d4 after d4 attacks both the knight on c3 and the bishop on e3.",
+      "staged": "The pawn on d4 attacks the knight on c3 and the bishop on e3; the threats originate from the same piece.",
+      "ids": [
+        "v5.tactical.fork.analytical.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 29,
+      "route": "position.isolated-pawn",
+      "legacy": "The pawn advance fxe3 establishes central influence over d4.",
+      "staged": "No friendly pawn on an adjacent file can support the pawn on e3. Assess whether the isolated pawn can advance or be blockaded.",
+      "ids": [
+        "v5.position.isolated-pawn.analytical.003"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 34,
+      "route": "tactical.absolute-pin",
+      "legacy": "Watch how the position develops from here.",
+      "staged": "Qe5 establishes an absolute pin along a line to the king.",
+      "ids": [
+        "v5.tactical.absolute-pin.analytical.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 42,
+      "route": "position.open-file",
+      "legacy": "The rook occupies the pawn-free e-file after Rfe8; The file has no pawns on it.",
+      "staged": "There is no pawn on the e-file. The file offers vertical lines for rooks and queens; other pieces can still obstruct them.",
+      "ids": [
+        "v5.position.open-file.analytical.002"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 56,
+      "route": "position.seventh-rank",
+      "legacy": "Rxc2 captures the pawn on c2 on c2.",
+      "staged": "The rook on c2 has reached the opposing pawn rank. Rank occupation alone does not establish a material gain or mating net.",
+      "ids": [
+        "v5.position.seventh-rank.analytical.003"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 59,
+      "route": "position.pawn-chain",
+      "legacy": "Watch how the position develops from here.",
+      "staged": "The pawn on a2 protects the pawn on b3. The chain is defined by diagonal support between friendly pawns.",
+      "ids": [
+        "v5.position.pawn-chain.analytical.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 91,
+      "route": "endgame.opposition",
+      "legacy": "Captured piece: the pawn on c6 on c6, by Kxc6.",
+      "staged": "The kings face each other with one square between them. Useful pawn moves may change who has to yield. Opposition depends on king placement and the side to move.",
+      "ids": [
+        "v5.endgame.opposition.analytical.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 108,
+      "route": "promotion.promotion",
+      "legacy": "f1=Q promotes to a queen on f1; the pawn reaches the last rank.",
+      "staged": "f1=Q replaces the pawn with its selected promotion piece.",
+      "ids": [
+        "v5.promotion.promotion.analytical.003"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 1,
+      "route": "opening.identified",
+      "legacy": "The King's Pawn Game.",
+      "staged": "King's Pawn Game, B00.",
+      "ids": [
+        "v5.opening.identified.uninterested.004"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 16,
+      "route": "tactical.skewer",
+      "legacy": "Correct.",
+      "staged": "Skewer with Bxf6.",
+      "ids": [
+        "v5.tactical.skewer.uninterested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 17,
+      "route": "tactical.relative-pin",
+      "legacy": "Fine, I suppose.",
+      "staged": "Relative pin with Qd5.",
+      "ids": [
+        "v5.tactical.relative-pin.uninterested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 26,
+      "route": "tactical.fork",
+      "legacy": "That’s a fork.",
+      "staged": "The pawn on d4 forks the knight on c3 and the bishop on e3.",
+      "ids": [
+        "v5.tactical.fork.uninterested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 29,
+      "route": "position.isolated-pawn",
+      "legacy": "One piece off.",
+      "staged": "No friendly pawn on an adjacent file can support the pawn on e3. Isolated pawn.",
+      "ids": [
+        "v5.position.isolated-pawn.uninterested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 42,
+      "route": "position.open-file",
+      "legacy": "A move has been made.",
+      "staged": "There is no pawn on the e-file. Open file.",
+      "ids": [
+        "v5.position.open-file.uninterested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 56,
+      "route": "position.seventh-rank",
+      "legacy": "Capture.",
+      "staged": "The rook on c2 has reached the opposing pawn rank. Rook on the seventh.",
+      "ids": [
+        "v5.position.seventh-rank.uninterested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 59,
+      "route": "position.pawn-chain",
+      "legacy": "Pawn forward.",
+      "staged": "The pawn on a2 protects the pawn on b3. Pawn chain.",
+      "ids": [
+        "v5.position.pawn-chain.uninterested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 91,
+      "route": "endgame.opposition",
+      "legacy": "Unrated.",
+      "staged": "The kings face each other with one square between them. Useful pawn moves may change who has to yield. Opposition.",
+      "ids": [
+        "v5.endgame.opposition.uninterested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 108,
+      "route": "promotion.promotion",
+      "legacy": "New queen.",
+      "staged": "Promotion: f1=Q.",
+      "ids": [
+        "v5.promotion.promotion.uninterested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 1,
+      "route": "opening.identified",
+      "legacy": "The opening has a name now. The King's Pawn Game, if you were wondering.",
+      "staged": "We have a title and catalogue number: King's Pawn Game (B00).",
+      "ids": [
+        "v5.opening.identified.uninterested-but-interested.004"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 16,
+      "route": "tactical.skewer",
+      "legacy": "That one can stay exactly where it is. No complaints from this department.",
+      "staged": "Bxf6 has found two targets queuing on the same line.",
+      "ids": [
+        "v5.tactical.skewer.uninterested-but-interested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 17,
+      "route": "tactical.relative-pin",
+      "legacy": "A perfectly ordinary good move. I was promised chess and that is precisely what I have received.",
+      "staged": "Qd5 makes walking off that line an expensive-looking decision.",
+      "ids": [
+        "v5.tactical.relative-pin.uninterested-but-interested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 26,
+      "route": "tactical.fork",
+      "legacy": "Two problems supplied courtesy of a single pawn. Excellent work from the smallest department.",
+      "staged": "The pawn on d4 has put the knight on c3 and the bishop on e3 on the same to-do list.",
+      "ids": [
+        "v5.tactical.fork.uninterested-but-interested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 29,
+      "route": "position.isolated-pawn",
+      "legacy": "No dependable verdict on fxe3. I won't pretend to know more than I do.",
+      "staged": "No friendly pawn on an adjacent file can support the pawn on e3. That pawn has no neighbours on either side.",
+      "ids": [
+        "v5.position.isolated-pawn.uninterested-but-interested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 34,
+      "route": "tactical.absolute-pin",
+      "legacy": "Qe5. A very pleasant move for those of us who enjoy watching pieces change addresses.",
+      "staged": "Qe5 has given that piece a very strict travel policy.",
+      "ids": [
+        "v5.tactical.absolute-pin.uninterested-but-interested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 42,
+      "route": "position.open-file",
+      "legacy": "A quiet decision. I will use this opportunity to gather my thoughts about absolutely nothing.",
+      "staged": "There is no pawn on the e-file. A pawn-free lane for the long-range pieces.",
+      "ids": [
+        "v5.position.open-file.uninterested-but-interested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 56,
+      "route": "position.seventh-rank",
+      "legacy": "No dependable verdict on Rxc2. I won't pretend to know more than I do.",
+      "staged": "The rook on c2 has reached the opposing pawn rank. The rook is visiting the other end of town.",
+      "ids": [
+        "v5.position.seventh-rank.uninterested-but-interested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 59,
+      "route": "position.pawn-chain",
+      "legacy": "Forward it goes. I suspect we will hear from that pawn again at some point.",
+      "staged": "The pawn on a2 protects the pawn on b3. The pawns have actually organised themselves.",
+      "ids": [
+        "v5.position.pawn-chain.uninterested-but-interested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 91,
+      "route": "endgame.opposition",
+      "legacy": "No dependable verdict on Kxc6. I won't pretend to know more than I do.",
+      "staged": "The kings face each other with one square between them. Useful pawn moves may change who has to yield. The kings are facing a standoff. Someone has to move first.",
+      "ids": [
+        "v5.endgame.opposition.uninterested-but-interested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-benchmark.pgn",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 108,
+      "route": "promotion.promotion",
+      "legacy": "A promotion on the board. Finally, some good news for the pawn industry.",
+      "staged": "f1=Q. The pawn has finally got its career change.",
+      "ids": [
+        "v5.promotion.promotion.uninterested-but-interested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-stress.pgn",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 122,
+      "route": "position.outpost",
+      "legacy": "Nd3 picks up control of e5.",
+      "staged": "Nice feature to recognise: The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. Look at the piece's influence from that square.",
+      "ids": [
+        "v5.position.outpost.enthusiastic.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-stress.pgn",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 122,
+      "route": "position.outpost",
+      "legacy": "The relocation Nd3 adds geometric control of e5.",
+      "staged": "The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. The protected outpost establishes pawn-related stability, not immunity from exchange.",
+      "ids": [
+        "v5.position.outpost.analytical.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-stress.pgn",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 15,
+      "route": "tactical.absolute-pin",
+      "legacy": "One piece off.",
+      "staged": "Absolute pin after Qxg6.",
+      "ids": [
+        "v5.tactical.absolute-pin.uninterested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-stress.pgn",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 122,
+      "route": "position.outpost",
+      "legacy": "Unrated.",
+      "staged": "The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. Protected outpost.",
+      "ids": [
+        "v5.position.outpost.uninterested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/analysis-stress.pgn",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 122,
+      "route": "position.outpost",
+      "legacy": "No dependable verdict on Nd3. I won't pretend to know more than I do.",
+      "staged": "The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. The knight has a fairly respectable address.",
+      "ids": [
+        "v5.position.outpost.uninterested-but-interested.001"
+      ]
+    },
+    {
+      "name": "tests/fixtures/intelligence/nd3.pgn",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 2,
+      "route": "opening.variation",
+      "legacy": "That gives us the English Opening: King's English Variation. The opening’s getting more specific!",
+      "staged": "We can narrow the opening down to English Opening: King's English Variation (A20).",
+      "ids": [
+        "v5.opening.variation.enthusiastic.004"
+      ]
+    },
+    {
+      "name": "tests/fixtures/intelligence/nd3.pgn",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 22,
+      "route": "tactical.discovered-attack",
+      "legacy": "Nd3+ gives check and opens a route for the bishop from c5 to g1. After Bxd3 took the knight, Bxg1 recovered the material.",
+      "staged": "Look beyond the moving piece: the bishop on c5 now attacks the knight on g1. Let's follow the material offer Nd3+ through Bxd3: Bxg1 recovered the offered material.",
+      "ids": [
+        "v5.tactical.discovered-attack.enthusiastic.002",
+        "v5.tactical.temporary-sacrifice.enthusiastic.007"
+      ]
+    },
+    {
+      "name": "tests/fixtures/intelligence/nd3.pgn",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 2,
+      "route": "opening.variation",
+      "legacy": "The opening can now be identified as the English Opening: King's English Variation.",
+      "staged": "The current variation is English Opening: King's English Variation, ECO A20.",
+      "ids": [
+        "v5.opening.variation.analytical.004"
+      ]
+    },
+    {
+      "name": "tests/fixtures/intelligence/nd3.pgn",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 22,
+      "route": "tactical.discovered-attack",
+      "legacy": "Nd3+ gives check and opens a line for the bishop on c5 to attack the knight on g1. White took the knight with Bxd3. Black recovered the material with Bxg1.",
+      "staged": "The opened line allows the bishop on c5 to attack the knight on g1. Material recovery need not be a recapture of the original offered piece. In the line Nd3+ Bxd3, Bxg1 recovered the offered material.",
+      "ids": [
+        "v5.tactical.discovered-attack.analytical.001",
+        "v5.tactical.temporary-sacrifice.analytical.p4-002"
+      ]
+    },
+    {
+      "name": "tests/fixtures/intelligence/nd3.pgn",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 2,
+      "route": "opening.variation",
+      "legacy": "More specifically, the English Opening: King's English Variation.",
+      "staged": "Now English Opening: King's English Variation.",
+      "ids": [
+        "v5.opening.variation.uninterested.004"
+      ]
+    },
+    {
+      "name": "tests/fixtures/intelligence/nd3.pgn",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 22,
+      "route": "tactical.discovered-attack",
+      "legacy": "Nd3+ opens the bishop’s line to g1. After Bxd3, Bxg1 recovered the material.",
+      "staged": "The bishop on c5 now attacks the knight on g1. After Nd3+ and Bxd3, Bxg1 recovered the offered material.",
+      "ids": [
+        "v5.tactical.discovered-attack.uninterested.002",
+        "v5.tactical.temporary-sacrifice.uninterested.006"
+      ]
+    },
+    {
+      "name": "tests/fixtures/intelligence/nd3.pgn",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 2,
+      "route": "opening.variation",
+      "legacy": "We’ve narrowed it down to the English Opening: King's English Variation. Fine, I’ll admit I was curious.",
+      "staged": "A more precise entry in the opening catalogue: English Opening: King's English Variation (A20).",
+      "ids": [
+        "v5.opening.variation.uninterested-but-interested.004"
+      ]
+    },
+    {
+      "name": "tests/fixtures/intelligence/nd3.pgn",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 22,
+      "route": "tactical.discovered-attack",
+      "legacy": "Oh, that matters. I was watching Nd3+. Meanwhile, the bishop on c5 has a clear run at the knight on g1. Bxd3 took the offer. Bxg1 got the material back.",
+      "staged": "It is the piece behind the move that has become interesting: the bishop on c5 attacks the knight on g1. The material offer in Nd3+ comes with a footnote: after Bxd3, Bxg1 recovered the offered material.",
+      "ids": [
+        "v5.tactical.discovered-attack.uninterested-but-interested.004",
+        "v5.tactical.temporary-sacrifice.uninterested-but-interested.007"
+      ]
+    },
+    {
+      "name": "dragon",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 6,
+      "route": "position.doubled-pawns",
+      "legacy": "cxd4 captures the pawn on d4. A familiar opening move.",
+      "staged": "Black has multiple pawns on one file. The rear pawn cannot advance past the front one. Look at whether the front pawn can move without leaving its partner vulnerable.",
+      "ids": [
+        "v5.position.doubled-pawns.enthusiastic.001"
+      ]
+    },
+    {
+      "name": "dragon",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 6,
+      "route": "position.doubled-pawns",
+      "legacy": "Captured piece: the pawn on d4 on d4, by cxd4.",
+      "staged": "Black has multiple pawns on one file. The rear pawn cannot advance past the front one. Doubled pawns cannot defend one another directly along that file.",
+      "ids": [
+        "v5.position.doubled-pawns.analytical.002"
+      ]
+    },
+    {
+      "name": "dragon",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 6,
+      "route": "position.doubled-pawns",
+      "legacy": "Taken.",
+      "staged": "Black has multiple pawns on one file. The rear pawn cannot advance past the front one. Doubled pawns.",
+      "ids": [
+        "v5.position.doubled-pawns.uninterested.001"
+      ]
+    },
+    {
+      "name": "dragon",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 6,
+      "route": "position.doubled-pawns",
+      "legacy": "We're still following opening theory. Wonderful. Somebody else has done the thinking for us.",
+      "staged": "Black has multiple pawns on one file. The rear pawn cannot advance past the front one. Two pawns have decided to share a lane.",
+      "ids": [
+        "v5.position.doubled-pawns.uninterested-but-interested.001"
+      ]
+    },
+    {
+      "name": "exchange",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 16,
+      "route": "position.semi-open-file",
+      "legacy": "Re8. On we go.",
+      "staged": "There is no friendly pawn on the e-file. With no friendly pawn on that file, a rook may be able to pressure the opposing pawn.",
+      "ids": [
+        "v5.position.semi-open-file.enthusiastic.001"
+      ]
+    },
+    {
+      "name": "exchange",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 16,
+      "route": "position.semi-open-file",
+      "legacy": "Re8 is among the strongest choices; no further specific mechanism is established.",
+      "staged": "There is no friendly pawn on the e-file. The file contains opposing pawns but no friendly pawn for the identified side.",
+      "ids": [
+        "v5.position.semi-open-file.analytical.001"
+      ]
+    },
+    {
+      "name": "exchange",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 16,
+      "route": "position.semi-open-file",
+      "legacy": "Nothing much to report.",
+      "staged": "There is no friendly pawn on the e-file. Semi-open file.",
+      "ids": [
+        "v5.position.semi-open-file.uninterested.001"
+      ]
+    },
+    {
+      "name": "exchange",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 16,
+      "route": "position.semi-open-file",
+      "legacy": "I was prepared to offer an opinion. Fortunately it is a positive one.",
+      "staged": "There is no friendly pawn on the e-file. One side has a lane; the other side still has a pawn in it.",
+      "ids": [
+        "v5.position.semi-open-file.uninterested-but-interested.001"
+      ]
+    },
+    {
+      "name": "queens",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 16,
+      "route": "delivery.tactical-connection",
+      "legacy": "There’s a concrete idea here. A recapture was available. Bb4+ gives check first, then Kxd8 makes the delayed recapture after Qd2.",
+      "staged": "The useful part is how the moves depend on each other. A recapture was available. Bb4+ gives check first, then Kxd8 makes the delayed recapture after Qd2.",
+      "ids": [
+        "v5.delivery.tactical-connection.enthusiastic.p4-001"
+      ]
+    },
+    {
+      "name": "queens",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 17,
+      "route": "tactical.interposition",
+      "legacy": "Qd2 blocks the bishop’s line from b4 to the king on e1.",
+      "staged": "Here's exactly what Qd2 changes on the checking line: It blocks the bishop’s line from b4 to the king on e1.",
+      "ids": [
+        "v5.tactical.interposition.enthusiastic.p4-004"
+      ]
+    },
+    {
+      "name": "queens",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 16,
+      "route": "delivery.tactical-connection",
+      "legacy": "A recapture was available. Bb4+ gives check first, then Kxd8 makes the delayed recapture after Qd2.",
+      "staged": "The relevant tactical sequence: A recapture was available. Bb4+ gives check first, then Kxd8 makes the delayed recapture after Qd2.",
+      "ids": [
+        "v5.delivery.tactical-connection.analytical.p4-001"
+      ]
+    },
+    {
+      "name": "queens",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 17,
+      "route": "tactical.interposition",
+      "legacy": "Qd2 blocks the bishop’s line from b4 to the king on e1.",
+      "staged": "The interposition with Qd2 has this legal effect: It blocks the bishop’s line from b4 to the king on e1.",
+      "ids": [
+        "v5.tactical.interposition.analytical.p4-004"
+      ]
+    },
+    {
+      "name": "queens",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 16,
+      "route": "delivery.tactical-connection",
+      "legacy": "A recapture was available. Bb4+ gives check first, then Kxd8 makes the delayed recapture after Qd2.",
+      "staged": "The important part: A recapture was available. Bb4+ gives check first, then Kxd8 makes the delayed recapture after Qd2.",
+      "ids": [
+        "v5.delivery.tactical-connection.uninterested.p4-002"
+      ]
+    },
+    {
+      "name": "queens",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 17,
+      "route": "tactical.interposition",
+      "legacy": "Qd2 blocks the bishop’s line from b4 to the king on e1.",
+      "staged": "Qd2. It blocks the bishop’s line from b4 to the king on e1.",
+      "ids": [
+        "v5.tactical.interposition.uninterested.p4-004"
+      ]
+    },
+    {
+      "name": "queens",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 16,
+      "route": "delivery.tactical-connection",
+      "legacy": "Now I see it. A recapture was available. Bb4+ gives check first, then Kxd8 makes the delayed recapture after Qd2.",
+      "staged": "Here is the interesting bit: A recapture was available. Bb4+ gives check first, then Kxd8 makes the delayed recapture after Qd2.",
+      "ids": [
+        "v5.delivery.tactical-connection.uninterested-but-interested.004"
+      ]
+    },
+    {
+      "name": "queens",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 17,
+      "route": "tactical.interposition",
+      "legacy": "Oh, that matters. Qd2 blocks the bishop’s line from b4 to the king on e1.",
+      "staged": "The geometry matters more than the drama of the check. Qd2: It blocks the bishop’s line from b4 to the king on e1.",
+      "ids": [
+        "v5.tactical.interposition.uninterested-but-interested.p4-004"
+      ]
+    },
+    {
+      "name": "scholar",
+      "voice": "enthusiastic",
+      "viewer": "both",
+      "ply": 7,
+      "route": "mate.queen-bishop-mate",
+      "legacy": "The queen gives check while the bishop covers an escape square.",
+      "staged": "A beautifully coordinated queen-and-bishop mate with Qxf7#: the diagonal support and queen's coverage complete the cage.",
+      "ids": [
+        "v5.mate.queen-bishop-mate.enthusiastic.p4-001"
+      ]
+    },
+    {
+      "name": "scholar",
+      "voice": "analytical",
+      "viewer": "both",
+      "ply": 7,
+      "route": "mate.queen-bishop-mate",
+      "legacy": "The queen gives check while the bishop covers an escape square.",
+      "staged": "Qxf7# completes the queen-bishop mating geometry, with complementary diagonal and queen control.",
+      "ids": [
+        "v5.mate.queen-bishop-mate.analytical.p4-001"
+      ]
+    },
+    {
+      "name": "scholar",
+      "voice": "uninterested",
+      "viewer": "both",
+      "ply": 7,
+      "route": "mate.queen-bishop-mate",
+      "legacy": "The queen gives check while the bishop covers an escape square.",
+      "staged": "Queen-and-bishop mate. Qxf7#.",
+      "ids": [
+        "v5.mate.queen-bishop-mate.uninterested.p4-001"
+      ]
+    },
+    {
+      "name": "scholar",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "ply": 7,
+      "route": "mate.queen-bishop-mate",
+      "legacy": "Oh, that matters. The queen gives check while the bishop covers an escape square.",
+      "staged": "Qxf7#. The queen and bishop have made particularly good use of their shared diagonal reach.",
+      "ids": [
+        "v5.mate.queen-bishop-mate.uninterested-but-interested.p4-001"
+      ]
+    }
+  ],
+  "liveRuns": [
+    {
+      "name": "caro",
+      "engine": "Standard · Stockfish 18 Lite",
+      "mode": "fast",
+      "plies": 20,
+      "durationMs": 2202.642816,
+      "cachedMs": 0.2691869999998744,
+      "searchCount": 24,
+      "cachedSearches": 0,
+      "accuracy": [
+        "97.5",
+        "100.0"
+      ]
+    },
+    {
+      "name": "closed",
+      "engine": "Standard · Stockfish 18 Lite",
+      "mode": "fast",
+      "plies": 24,
+      "durationMs": 2151.525534,
+      "cachedMs": 0.5354809999998906,
+      "searchCount": 25,
+      "cachedSearches": 0,
+      "accuracy": [
+        "100.0",
+        "100.0"
+      ]
+    },
+    {
+      "name": "dragon",
+      "engine": "Standard · Stockfish 18 Lite",
+      "mode": "fast",
+      "plies": 24,
+      "durationMs": 2291.101478,
+      "cachedMs": 0.41447799999968993,
+      "searchCount": 25,
+      "cachedSearches": 0,
+      "accuracy": [
+        "93.2",
+        "93.8"
+      ]
+    },
+    {
+      "name": "exchange",
+      "engine": "Standard · Stockfish 18 Lite",
+      "mode": "fast",
+      "plies": 24,
+      "durationMs": 2445.342018,
+      "cachedMs": 0.4019090000001597,
+      "searchCount": 27,
+      "cachedSearches": 0,
+      "accuracy": [
+        "99.0",
+        "100.0"
+      ]
+    },
+    {
+      "name": "gambit",
+      "engine": "Standard · Stockfish 18 Lite",
+      "mode": "fast",
+      "plies": 20,
+      "durationMs": 2766.39624,
+      "cachedMs": 0.3222600000003695,
+      "searchCount": 24,
+      "cachedSearches": 0,
+      "accuracy": [
+        "80.6",
+        "100.0"
+      ]
+    },
+    {
+      "name": "opposition",
+      "engine": "Standard · Stockfish 18 Lite",
+      "mode": "fast",
+      "plies": 13,
+      "durationMs": 636.370208,
+      "cachedMs": 0.32300099999997656,
+      "searchCount": 13,
+      "cachedSearches": 0,
+      "accuracy": [
+        "100.0",
+        "97.5"
+      ]
+    },
+    {
+      "name": "queens",
+      "engine": "Standard · Stockfish 18 Lite",
+      "mode": "fast",
+      "plies": 30,
+      "durationMs": 3043.934963,
+      "cachedMs": 0.4255049999997027,
+      "searchCount": 38,
+      "cachedSearches": 0,
+      "accuracy": [
+        "82.9",
+        "86.0"
+      ]
+    },
+    {
+      "name": "race",
+      "engine": "Standard · Stockfish 18 Lite",
+      "mode": "fast",
+      "plies": 9,
+      "durationMs": 591.4175640000001,
+      "cachedMs": 0.25609800000006544,
+      "searchCount": 9,
+      "cachedSearches": 0,
+      "accuracy": [
+        "99.6",
+        "98.7"
+      ]
+    },
+    {
+      "name": "scholar",
+      "engine": "Standard · Stockfish 18 Lite",
+      "mode": "fast",
+      "plies": 7,
+      "durationMs": 929.4761199999999,
+      "cachedMs": 0.2998849999999038,
+      "searchCount": 8,
+      "cachedSearches": 0,
+      "accuracy": [
+        "82.5",
+        "45.7"
+      ]
+    },
+    {
+      "name": "trap",
+      "engine": "Standard · Stockfish 18 Lite",
+      "mode": "fast",
+      "plies": 13,
+      "durationMs": 1215.637238,
+      "cachedMs": 0.3075169999999616,
+      "searchCount": 15,
+      "cachedSearches": 0,
+      "accuracy": [
+        "92.4",
+        "51.2"
+      ]
+    }
+  ],
+  "timings": {
+    "compile": {
+      "n": 10,
+      "median": 33.20456900000045,
+      "p95": 87.41283099999964
+    },
+    "index": {
+      "n": 100,
+      "median": 0.04046199999993405,
+      "p95": 0.09896000000026106
+    },
+    "legacyRebuild": {
+      "n": 100,
+      "median": 0.900473000000602,
+      "p95": 1.7210459999996601
+    },
+    "candidateRebuild": {
+      "n": 100,
+      "median": 1.8509629999998651,
+      "p95": 2.6586159999997108
+    },
+    "branchVoicePair": {
+      "n": 50,
+      "median": 2.6695019999997385,
+      "p95": 3.1509309999992183
+    },
+    "experimentCache": {
+      "n": 200,
+      "median": 0.0005110000001877779,
+      "p95": 0.001150999999481428
+    },
+    "experimentFresh": {
+      "n": 20,
+      "median": 29.34042800000043,
+      "p95": 30.983124000000316
+    }
+  },
+  "processHeap": 101903584,
+  "data": {
+    "openings": 937867,
+    "production": {
+      "bytes": 804570,
+      "gzip": 198255,
+      "ids": 0
+    },
+    "testOnly": {
+      "bytes": 912920,
+      "gzip": 212243,
+      "ids": 300
+    }
+  }
+}

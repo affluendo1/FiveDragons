@@ -1,0 +1,1734 @@
+[
+  {
+    "id": 1,
+    "title": "Clean conversion",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6"
+    ],
+    "character": "gradual-advantage",
+    "turns": [],
+    "recorded": "1-0",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "White sustained an advantage over several moves. The winning side established an advantage and converted it without a major reversal. A controlled finish. White takes the full point.",
+        "candidate": "White sustained an advantage over several moves. The winning side established an advantage and converted it without a major reversal. A controlled finish. White takes the full point.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "White sustained an advantage over several moves. The winner retains a reliable winning band through the conversion segment without a major adverse transition. The recorded result is 1–0.",
+        "candidate": "White sustained an advantage over several moves. The winner retains a reliable winning band through the conversion segment without a major adverse transition. The recorded result is 1–0.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "White sustained an advantage over several moves. Clean conversion. White wins.",
+        "candidate": "White sustained an advantage over several moves. Clean conversion. White wins.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "White sustained an advantage over several moves. A lead established and then actually maintained. I appreciate the absence of a completely unnecessary plot twist. White gets the full point.",
+        "candidate": "White sustained an advantage over several moves. A lead established and then actually maintained. I appreciate the absence of a completely unnecessary plot twist. White gets the full point.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Dramatic comeback",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6"
+    ],
+    "character": "comeback",
+    "turns": [
+      "1. e4",
+      "1… e5"
+    ],
+    "recorded": "1-0",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "White turned a difficult position around! 1. e4 gave the edge to Black. 1… e5 turned the game around for White. White kept the advantage down the stretch and converted it.",
+        "candidate": "What a recovery: the eventual winner was in real trouble earlier but came back to win. 1. e4 is where Black gained the upper hand. That's the point worth studying. White took over the better position at 1… e5, turning the earlier balance of power around. White kept the advantage down the stretch and converted it.",
+        "ids": [
+          "v5.narrative.comeback.enthusiastic.004",
+          "v5.narrative.advantage.enthusiastic.001",
+          "v5.narrative.reversal.enthusiastic.002"
+        ]
+      },
+      {
+        "voice": "analytical",
+        "legacy": "White recovered from a clear disadvantage. Black took the advantage after 1. e4. The advantage swung to White after 1… e5. White remained ahead in the final positions analysed and won.",
+        "candidate": "The eventual winner recovers from a losing evaluation to a sustained improvement and a winning result. 1. e4 marks a meaningful gain in advantage for Black. The advantage changes hands at 1… e5, in favour of White. White remained ahead in the final positions analysed and won.",
+        "ids": [
+          "v5.narrative.comeback.analytical.004",
+          "v5.narrative.advantage.analytical.001",
+          "v5.narrative.reversal.analytical.002"
+        ]
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "A comeback for White. 1. e4. Advantage to Black. 1… e5. Advantage to White. White held on and won.",
+        "candidate": "A comeback win. Black gained the edge at 1. e4. White took over at 1… e5. White held on and won.",
+        "ids": [
+          "v5.narrative.comeback.uninterested.001",
+          "v5.narrative.advantage.uninterested.001",
+          "v5.narrative.reversal.uninterested.002"
+        ]
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "I nearly counted White out. Glad I stayed. After 1. e4, I’d rather have Black’s position. Now I’d rather have White’s position after 1… e5. I kept waiting for another twist. White stayed ahead and took the point.",
+        "candidate": "The eventual winner spent part of the game looking unlikely to win it. Then came the comeback. 1. e4, and suddenly Black had the better end of the arrangement. 1… e5 moved the advantage straight into White's account. I kept waiting for another twist. White stayed ahead and took the point.",
+        "ids": [
+          "v5.narrative.comeback.uninterested-but-interested.004",
+          "v5.narrative.advantage.uninterested-but-interested.001",
+          "v5.narrative.reversal.uninterested-but-interested.001"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Several reversals",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6"
+    ],
+    "character": "reversals",
+    "turns": [
+      "1. e4",
+      "1… e5"
+    ],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The lead changed hands more than once. 1. e4 turned the game around for Black. 1… e5 turned the game around for White.",
+        "candidate": "A lively game with the advantage changing hands more than once. Black took over the better position at 1. e4, turning the earlier balance of power around. A big reversal at 1… e5: the advantage passed to White.",
+        "ids": [
+          "v5.narrative.reversals.enthusiastic.001",
+          "v5.narrative.reversal.enthusiastic.002",
+          "v5.narrative.reversal.enthusiastic.001"
+        ]
+      },
+      {
+        "voice": "analytical",
+        "legacy": "There were several clear reversals. The advantage swung to Black after 1. e4. The advantage swung to White after 1… e5.",
+        "candidate": "The advantage changes hands several times during the game. The advantage changes hands at 1. e4, in favour of Black. 1… e5 reverses the advantage directly in favour of White.",
+        "ids": [
+          "v5.narrative.reversals.analytical.001",
+          "v5.narrative.reversal.analytical.002",
+          "v5.narrative.reversal.analytical.001"
+        ]
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Several swings. 1. e4. Advantage to Black. 1… e5. Advantage to White.",
+        "candidate": "Several changes of lead. Black took over at 1. e4. Reversal at 1… e5: White ahead.",
+        "ids": [
+          "v5.narrative.reversals.uninterested.001",
+          "v5.narrative.reversal.uninterested.002",
+          "v5.narrative.reversal.uninterested.001"
+        ]
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "I had a winner picked. More than once, apparently. After 1. e4, I’d rather have Black’s position. Now I’d rather have White’s position after 1… e5.",
+        "candidate": "The advantage spent this game moving house. 1. e4 moved the advantage straight into Black's account. A rather dramatic change of ownership at 1… e5, with White now ahead.",
+        "ids": [
+          "v5.narrative.reversals.uninterested-but-interested.001",
+          "v5.narrative.reversal.uninterested-but-interested.001",
+          "v5.narrative.reversal.uninterested-but-interested.002"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Missed winning opportunity",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6"
+    ],
+    "character": "failed-conversion",
+    "turns": [
+      "1. e4",
+      "1… e5"
+    ],
+    "recorded": "1/2-1/2",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "A lead slipped away before the draw. 1. e4 gave the edge to Black. 1… e5 brought the sides level again. The recorded result was a draw.",
+        "candidate": "The important lesson is how the advantage slipped away before it became a result. 1. e4 is where Black gained the upper hand. That's the point worth studying. At 1… e5, White restored the balance. A good moment to revisit! The recorded result was a draw.",
+        "ids": [
+          "v5.narrative.failed-conversion.enthusiastic.p4-001",
+          "v5.narrative.advantage.enthusiastic.001",
+          "v5.narrative.equaliser.enthusiastic.001"
+        ]
+      },
+      {
+        "voice": "analytical",
+        "legacy": "An earlier advantage disappeared. Black took the advantage after 1. e4. The position returned to roughly even after 1… e5. The recorded result was a draw.",
+        "candidate": "1. e4 marks a meaningful gain in advantage for Black. 1… e5 marks the recovery of balance for White. The recorded result was a draw.",
+        "ids": [
+          "v5.narrative.advantage.analytical.001",
+          "v5.narrative.equaliser.analytical.001"
+        ]
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "The lead didn’t last. 1. e4. Advantage to Black. 1… e5. Even again. The recorded result was a draw.",
+        "candidate": "Advantage not converted. Black gained the edge at 1. e4. White equalised at 1… e5. The recorded result was a draw.",
+        "ids": [
+          "v5.narrative.failed-conversion.uninterested.p4-001",
+          "v5.narrative.advantage.uninterested.001",
+          "v5.narrative.equaliser.uninterested.001"
+        ]
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "So much for that lead. After 1. e4, I’d rather have Black’s position. Back to even after 1… e5. There goes that lead. The recorded result was a draw.",
+        "candidate": "There was a perfectly good advantage. It did not survive the rest of the game. 1. e4, and suddenly Black had the better end of the arrangement. 1… e5, and White got back onto level ground. The recorded result was a draw.",
+        "ids": [
+          "v5.narrative.failed-conversion.uninterested-but-interested.004",
+          "v5.narrative.advantage.uninterested-but-interested.001",
+          "v5.narrative.equaliser.uninterested-but-interested.001"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Missed drawing opportunity",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6"
+    ],
+    "character": "mixed",
+    "turns": [
+      "1. e4"
+    ],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The opening was the Ruy Lopez: Morphy Defense. 1. e4 gave the edge to Black.",
+        "candidate": "1. e4 is where Black gained the upper hand. That's the point worth studying.",
+        "ids": [
+          "v5.narrative.advantage.enthusiastic.001"
+        ]
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The opening was the Ruy Lopez: Morphy Defense. Black took the advantage after 1. e4.",
+        "candidate": "1. e4 marks a meaningful gain in advantage for Black.",
+        "ids": [
+          "v5.narrative.advantage.analytical.001"
+        ]
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "1. e4. Advantage to Black.",
+        "candidate": "Black gained the edge at 1. e4.",
+        "ids": [
+          "v5.narrative.advantage.uninterested.001"
+        ]
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "The opening was the Ruy Lopez: Morphy Defense. After 1. e4, I’d rather have Black’s position.",
+        "candidate": "1. e4, and suddenly Black had the better end of the arrangement.",
+        "ids": [
+          "v5.narrative.advantage.uninterested-but-interested.001"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Unsuccessful attack",
+    "root": "4k3/4bq2/8/8/2N5/8/8/4K3 w - - 0 1",
+    "path": [
+      "c4d6",
+      "e7d6"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "candidate": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The record is incomplete or ongoing; no terminal result is established.",
+        "candidate": "The record is incomplete or ongoing; no terminal result is established.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Record stops here.",
+        "candidate": "Record stops here.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "candidate": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Successful defensive resource",
+    "root": "k3r3/8/8/8/8/3B4/8/4K3 w - - 0 1",
+    "path": [
+      "d3e2",
+      "a8b8"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "candidate": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The record is incomplete or ongoing; no terminal result is established.",
+        "candidate": "The record is incomplete or ongoing; no terminal result is established.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Record stops here.",
+        "candidate": "Record stops here.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "candidate": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Short checkmate",
+    "root": "7k/8/6KQ/8/8/8/8/8 b - - 0 1",
+    "path": [
+      "h8g8",
+      "h6g7"
+    ],
+    "character": "short-mate",
+    "turns": [],
+    "finish": "checkmate",
+    "recorded": "1-0",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The game finishes with actual checkmate.",
+        "candidate": "2. Qg7# delivered checkmate before the game had much time to develop. White won.",
+        "ids": [
+          "v5.narrative.short-mate.enthusiastic.003"
+        ]
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The recorded final position is checkmate.",
+        "candidate": "Actual checkmate at 2. Qg7# concludes the short game. White won.",
+        "ids": [
+          "v5.narrative.short-mate.analytical.003"
+        ]
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Checkmate. Done.",
+        "candidate": "2. Qg7#. Already mate. White won.",
+        "ids": [
+          "v5.narrative.short-mate.uninterested.003"
+        ]
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "The final checkmate has arrived. The chess, at last, is concluded.",
+        "candidate": "2. Qg7#, and the whole thing is already over. Mate. White won.",
+        "ids": [
+          "v5.narrative.short-mate.uninterested-but-interested.003"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Long endgame",
+    "root": "8/4k3/8/8/8/8/4PK2/8 w - - 0 1",
+    "path": [
+      "f2e3",
+      "e7e6",
+      "e3e4",
+      "e6d6",
+      "e4f5",
+      "d6d5",
+      "e2e4",
+      "d5d6",
+      "f5f6",
+      "d6d7",
+      "e4e5",
+      "d7e8",
+      "f6e6"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "candidate": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The record is incomplete or ongoing; no terminal result is established.",
+        "candidate": "The record is incomplete or ongoing; no terminal result is established.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Record stops here.",
+        "candidate": "Record stops here.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "candidate": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Unexpected stalemate",
+    "root": "7k/5K2/8/8/8/8/6Q1/8 w - - 0 1",
+    "path": [
+      "g2g6"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "finish": "stalemate",
+    "recorded": "1/2-1/2",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The game ends in stalemate: the side to move has no legal move and is not in check.",
+        "candidate": "The game ends in stalemate: the side to move has no legal move and is not in check.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The final position satisfies the stalemate condition; the result is a draw.",
+        "candidate": "The final position satisfies the stalemate condition; the result is a draw.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Stalemate. Draw.",
+        "candidate": "Stalemate. Draw.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "The side to move cannot move and is not in check, and the rules have officially ended the meeting.",
+        "candidate": "The side to move cannot move and is not in check, and the rules have officially ended the meeting.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Timeout while ahead",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "finish": "time forfeit",
+    "recorded": "0-1",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "A winning position is lost on time. The clock, rather than the available chess moves, decides the result.",
+        "candidate": "A winning position is lost on time. The clock, rather than the available chess moves, decides the result.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The flagged side had a reliable winning position at the final decision; the recorded loss is by time forfeit.",
+        "candidate": "The flagged side had a reliable winning position at the final decision; the recorded loss is by time forfeit.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Winning position. Lost on time.",
+        "candidate": "Winning position. Lost on time.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "A winning position on the board and no time left on the clock. Two very different forms of arithmetic.",
+        "candidate": "A winning position on the board and no time left on the clock. Two very different forms of arithmetic.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Contradictory final board",
+    "root": "7k/8/6KQ/8/8/8/8/8 b - - 0 1",
+    "path": [
+      "h8g8",
+      "h6g7"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "recorded": "0-1",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The PGN result disagrees with the terminal board position.",
+        "candidate": "The PGN result disagrees with the terminal board position.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The PGN result disagrees with the terminal board position.",
+        "candidate": "The PGN result disagrees with the terminal board position.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "The PGN result disagrees with the terminal board position.",
+        "candidate": "The PGN result disagrees with the terminal board position.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "The PGN result disagrees with the terminal board position.",
+        "candidate": "The PGN result disagrees with the terminal board position.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Quiet balance",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6"
+    ],
+    "character": "balanced",
+    "turns": [],
+    "recorded": "1/2-1/2",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "Both sides kept it close for much of the game. The game ends in a draw, but the record does not establish the method.",
+        "candidate": "For much of the game, neither side had a clear sustained advantage. That makes the individual decisions worth studying. The recorded result was a draw.",
+        "ids": [
+          "v5.narrative.balanced.enthusiastic.p4-001"
+        ]
+      },
+      {
+        "voice": "analytical",
+        "legacy": "Most of the positions analysed were balanced. The result is recorded as a draw; the termination mechanism is unspecified.",
+        "candidate": "The evaluations remained broadly balanced across the relevant stretch of play. The recorded result was a draw.",
+        "ids": [
+          "v5.narrative.balanced.analytical.p4-001"
+        ]
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Fairly even. Draw. Reason unknown.",
+        "candidate": "Mostly balanced. The recorded result was a draw.",
+        "ids": [
+          "v5.narrative.balanced.uninterested.p4-001"
+        ]
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "I kept waiting for someone to pull away. For a while, nobody did. Half a point each. Unfortunately the record has not supplied the details of the closing ceremony.",
+        "candidate": "For a good stretch, the board refused to pick a favourite. The recorded result was a draw.",
+        "ids": [
+          "v5.narrative.balanced.uninterested-but-interested.001"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Decisive swing",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6"
+    ],
+    "character": "decisive-swing",
+    "turns": [
+      "1… e5"
+    ],
+    "recorded": "1-0",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The opening was the Ruy Lopez: Morphy Defense. 1… e5 gave the edge to White. White kept the advantage down the stretch and converted it.",
+        "candidate": "1… e5 is where White gained the upper hand. That's the point worth studying. White kept the advantage down the stretch and converted it.",
+        "ids": [
+          "v5.narrative.advantage.enthusiastic.001"
+        ]
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The opening was the Ruy Lopez: Morphy Defense. White took the advantage after 1… e5. White remained ahead in the final positions analysed and won.",
+        "candidate": "1… e5 marks a meaningful gain in advantage for White. White remained ahead in the final positions analysed and won.",
+        "ids": [
+          "v5.narrative.advantage.analytical.001"
+        ]
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "1… e5. Advantage to White. White held on and won.",
+        "candidate": "White gained the edge at 1… e5. White held on and won.",
+        "ids": [
+          "v5.narrative.advantage.uninterested.001"
+        ]
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "The opening was the Ruy Lopez: Morphy Defense. After 1… e5, I’d rather have White’s position. I kept waiting for another twist. White stayed ahead and took the point.",
+        "candidate": "1… e5, and suddenly White had the better end of the arrangement. I kept waiting for another twist. White stayed ahead and took the point.",
+        "ids": [
+          "v5.narrative.advantage.uninterested-but-interested.001"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Equaliser in endgame",
+    "root": "8/4k3/8/8/8/8/4PK2/8 w - - 0 1",
+    "path": [
+      "f2e3",
+      "e7e6",
+      "e3e4",
+      "e6d6",
+      "e4f5",
+      "d6d5",
+      "e2e4",
+      "d5d6",
+      "f5f6",
+      "d6d7",
+      "e4e5",
+      "d7e8",
+      "f6e6"
+    ],
+    "character": "balanced",
+    "turns": [
+      "1. Ke3"
+    ],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "Both sides kept it close for much of the game. 1. Ke3 brought the sides level again.",
+        "candidate": "For much of the game, neither side had a clear sustained advantage. That makes the individual decisions worth studying. At 1. Ke3, Black restored the balance. A good moment to revisit!",
+        "ids": [
+          "v5.narrative.balanced.enthusiastic.p4-001",
+          "v5.narrative.equaliser.enthusiastic.001"
+        ]
+      },
+      {
+        "voice": "analytical",
+        "legacy": "Most of the positions analysed were balanced. The position returned to roughly even after 1. Ke3.",
+        "candidate": "The evaluations remained broadly balanced across the relevant stretch of play. 1. Ke3 marks the recovery of balance for Black.",
+        "ids": [
+          "v5.narrative.balanced.analytical.p4-001",
+          "v5.narrative.equaliser.analytical.001"
+        ]
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Fairly even. 1. Ke3. Even again.",
+        "candidate": "Mostly balanced. Black equalised at 1. Ke3.",
+        "ids": [
+          "v5.narrative.balanced.uninterested.p4-001",
+          "v5.narrative.equaliser.uninterested.001"
+        ]
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "I kept waiting for someone to pull away. For a while, nobody did. Back to even after 1. Ke3. There goes that lead.",
+        "candidate": "For a good stretch, the board refused to pick a favourite. 1. Ke3, and Black got back onto level ground.",
+        "ids": [
+          "v5.narrative.balanced.uninterested-but-interested.001",
+          "v5.narrative.equaliser.uninterested-but-interested.001"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Abandonment",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "finish": "abandonment",
+    "recorded": "1-0",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The source records an abandoned game, not a board-imposed ending.",
+        "candidate": "The source records an abandoned game, not a board-imposed ending.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The recorded termination is abandonment; no resignation or mating event is inferred.",
+        "candidate": "The recorded termination is abandonment; no resignation or mating event is inferred.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Game abandoned.",
+        "candidate": "Game abandoned.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "The game has ended by recorded abandonment. Not the finale I had imagined, but there it is.",
+        "candidate": "The game has ended by recorded abandonment. Not the finale I had imagined, but there it is.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Adjudication",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "finish": "adjudication",
+    "recorded": "0-1",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The game result is set by recorded adjudication rather than the final board alone.",
+        "candidate": "The game result is set by recorded adjudication rather than the final board alone.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The source records an adjudicated result; the board is not assumed terminal.",
+        "candidate": "The source records an adjudicated result; the board is not assumed terminal.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Adjudicated.",
+        "candidate": "Adjudicated.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "The result was settled away from the board. A slightly unexpected closing procedure.",
+        "candidate": "The result was settled away from the board. A slightly unexpected closing procedure.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Incomplete record",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6"
+    ],
+    "character": "balanced",
+    "turns": [],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "Both sides kept it close for much of the game. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "candidate": "Both sides kept it close for much of the game. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "Most of the positions analysed were balanced. The record is incomplete or ongoing; no terminal result is established.",
+        "candidate": "Most of the positions analysed were balanced. The record is incomplete or ongoing; no terminal result is established.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Fairly even. Record stops here.",
+        "candidate": "Fairly even. Record stops here.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "I kept waiting for someone to pull away. For a while, nobody did. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "candidate": "I kept waiting for someone to pull away. For a while, nobody did. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Rare move then victory",
+    "root": "7k/P7/8/8/8/8/6p1/3K4 w - - 0 1",
+    "path": [
+      "a7a8n",
+      "h8h7"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "recorded": "1-0",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The game includes a nonqueen promotion. A memorable departure from the usual queen choice.",
+        "candidate": "The game includes a nonqueen promotion. A memorable departure from the usual queen choice.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "A recorded promotion produces a rook, bishop or knight rather than a queen.",
+        "candidate": "A recorded promotion produces a rook, bishop or knight rather than a queen.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Not a queen.",
+        "candidate": "Not a queen.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "A pawn reached the last rank and made an unconventional career choice. I enjoyed the novelty.",
+        "candidate": "A pawn reached the last rank and made an unconventional career choice. I enjoyed the novelty.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Declined draw offer",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "candidate": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The record is incomplete or ongoing; no terminal result is established.",
+        "candidate": "The record is incomplete or ongoing; no terminal result is established.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Record stops here.",
+        "candidate": "Record stops here.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "candidate": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Accepted offer",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "finish": "agreement",
+    "recorded": "1/2-1/2",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "A recorded draw offer is accepted, bringing the game to a mutual conclusion.",
+        "candidate": "A recorded draw offer is accepted, bringing the game to a mutual conclusion.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "An explicit offer and acceptance establish the agreed draw.",
+        "candidate": "An explicit offer and acceptance establish the agreed draw.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Offer accepted. Draw.",
+        "candidate": "Offer accepted. Draw.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "A draw offer was made, accepted, and the proceedings concluded in a remarkably civilised manner.",
+        "candidate": "A draw offer was made, accepted, and the proceedings concluded in a remarkably civilised manner.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Automatic fivefold draw",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "g1f3",
+      "g8f6",
+      "f3g1",
+      "f6g8",
+      "g1f3",
+      "g8f6",
+      "f3g1",
+      "f6g8",
+      "g1f3",
+      "g8f6",
+      "f3g1",
+      "f6g8",
+      "g1f3",
+      "g8f6",
+      "f3g1",
+      "f6g8"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "finish": "fivefold repetition",
+    "recorded": "1/2-1/2",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "Fivefold repetition brings the game to an automatic draw.",
+        "candidate": "Fivefold repetition brings the game to an automatic draw.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "Five occurrences of the same legal position trigger the recorded automatic draw.",
+        "candidate": "Five occurrences of the same legal position trigger the recorded automatic draw.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Fivefold. Draw.",
+        "candidate": "Fivefold. Draw.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "Five visits to the same position. The rulebook has called time on the sightseeing tour.",
+        "candidate": "Five visits to the same position. The rulebook has called time on the sightseeing tour.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Dead position",
+    "root": "7k/8/8/8/8/8/2r5/1K6 w - - 0 1",
+    "path": [
+      "b1c2",
+      "h8h7"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "finish": "insufficient material",
+    "recorded": "1/2-1/2",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The remaining material cannot lead to checkmate by any legal sequence. The game ends drawn.",
+        "candidate": "The remaining material cannot lead to checkmate by any legal sequence. The game ends drawn.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The final position is dead under the applicable mating-possibility rule.",
+        "candidate": "The final position is dead under the applicable mating-possibility rule.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "No mating material. Draw.",
+        "candidate": "No mating material. Draw.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "There is no possible checkmate left on the board. The remaining pieces have been relieved of their duties.",
+        "candidate": "There is no possible checkmate left on the board. The remaining pieces have been relieved of their duties.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Seventy-five-move draw",
+    "root": "7k/8/8/8/8/8/R7/1K6 w - - 149 81",
+    "path": [
+      "a2a3"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "finish": "the 75-move rule",
+    "recorded": "1/2-1/2",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The automatic seventy-five-move rule ends the game without a mating finish.",
+        "candidate": "The automatic seventy-five-move rule ends the game without a mating finish.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The qualifying 150 halfmoves trigger the automatic seventy-five-move draw, with no overriding checkmate.",
+        "candidate": "The qualifying 150 halfmoves trigger the automatic seventy-five-move draw, with no overriding checkmate.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Seventy-five. Draw.",
+        "candidate": "Seventy-five. Draw.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "Seventy-five moves each without the relevant progress. The rules have finally requested that everyone go home.",
+        "candidate": "Seventy-five moves each without the relevant progress. The rules have finally requested that everyone go home.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Claimed threefold draw",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "g1f3",
+      "g8f6",
+      "f3g1",
+      "f6g8",
+      "g1f3",
+      "g8f6",
+      "f3g1",
+      "f6g8"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "finish": "threefold repetition",
+    "recorded": "1/2-1/2",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The players return to the same legal position and the recorded threefold draw ends the game.",
+        "candidate": "The players return to the same legal position and the recorded threefold draw ends the game.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The recorded game terminates by threefold repetition under the applicable rules.",
+        "candidate": "The recorded game terminates by threefold repetition under the applicable rules.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Threefold draw.",
+        "candidate": "Threefold draw.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "The same position made three appearances and the game finally decided that was sufficient.",
+        "candidate": "The same position made three appearances and the game finally decided that was sufficient.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "title": "A connected tactic in an unfinished record (actual fixture)",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "c2c4",
+      "e7e5",
+      "e2e4",
+      "b8c6",
+      "d2d3",
+      "g8f6",
+      "b2b3",
+      "f8c5",
+      "h2h3",
+      "d7d5",
+      "g2g3",
+      "d5e4",
+      "d3e4",
+      "f6e4",
+      "d1d8",
+      "c6d8",
+      "a2a4",
+      "e4f2",
+      "h1h2",
+      "e8g8",
+      "g3g4",
+      "f2d3",
+      "f1d3",
+      "c5g1"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a route for the bishop from c5 to g1. After Bxd3 took the knight, Bxg1 recovered the material. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "candidate": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a route for the bishop from c5 to g1. After Bxd3 took the knight, Bxg1 recovered the material. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a line for the bishop on c5 to attack the knight on g1. White took the knight with Bxd3. Black recovered the material with Bxg1. The record is incomplete or ongoing; no terminal result is established.",
+        "candidate": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a line for the bishop on c5 to attack the knight on g1. White took the knight with Bxd3. Black recovered the material with Bxg1. The record is incomplete or ongoing; no terminal result is established.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Nd3+ opens the bishop’s line to g1. After Bxd3, Bxg1 recovered the material. Record stops here.",
+        "candidate": "Nd3+ opens the bishop’s line to g1. After Bxd3, Bxg1 recovered the material. Record stops here.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "The opening was the English Opening: The Whale. I was watching Nd3+. Meanwhile, the bishop on c5 has a clear run at the knight on g1. Bxd3 took the offer. Bxg1 got the material back. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "candidate": "The opening was the English Opening: The Whale. I was watching Nd3+. Meanwhile, the bishop on c5 has a clear run at the knight on g1. Bxd3 took the offer. Bxg1 got the material back. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Same actual episode, study-oriented shorter summary",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "c2c4",
+      "e7e5",
+      "e2e4",
+      "b8c6",
+      "d2d3",
+      "g8f6",
+      "b2b3",
+      "f8c5",
+      "h2h3",
+      "d7d5",
+      "g2g3",
+      "d5e4",
+      "d3e4",
+      "f6e4",
+      "d1d8",
+      "c6d8",
+      "a2a4",
+      "e4f2",
+      "h1h2",
+      "e8g8",
+      "g3g4",
+      "f2d3",
+      "f1d3",
+      "c5g1"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a route for the bishop from c5 to g1. After Bxd3 took the knight, Bxg1 recovered the material. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "candidate": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a route for the bishop from c5 to g1. After Bxd3 took the knight, Bxg1 recovered the material. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a line for the bishop on c5 to attack the knight on g1. White took the knight with Bxd3. Black recovered the material with Bxg1. The record is incomplete or ongoing; no terminal result is established.",
+        "candidate": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a line for the bishop on c5 to attack the knight on g1. White took the knight with Bxd3. Black recovered the material with Bxg1. The record is incomplete or ongoing; no terminal result is established.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Nd3+ opens the bishop’s line to g1. After Bxd3, Bxg1 recovered the material. Record stops here.",
+        "candidate": "Nd3+ opens the bishop’s line to g1. After Bxd3, Bxg1 recovered the material. Record stops here.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "The opening was the English Opening: The Whale. I was watching Nd3+. Meanwhile, the bishop on c5 has a clear run at the knight on g1. Bxd3 took the offer. Bxg1 got the material back. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "candidate": "The opening was the English Opening: The Whale. I was watching Nd3+. Meanwhile, the bishop on c5 has a clear run at the knight on g1. Bxd3 took the offer. Bxg1 got the material back. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Abandoned defence (actual test excerpt, frozen comparison)",
+    "root": "4r3/7k/8/8/8/4N3/8/R3R1K1 w - - 0 1",
+    "path": [
+      "e1f1",
+      "e8e3"
+    ],
+    "character": "mixed",
+    "turns": [
+      "1. Rf1"
+    ],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "1. Rf1 turned the game around for Black. Watch what changed here. Once the defender stopped guarding e3, 1… Rxe3 took advantage.",
+        "candidate": "1. Rf1 turned the game around for Black. Watch what changed here. Once the defender stopped guarding e3, 1… Rxe3 took advantage.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The advantage swung to Black after 1. Rf1. After the defender stopped guarding e3, the reply was 1… Rxe3.",
+        "candidate": "The advantage swung to Black after 1. Rf1. After the defender stopped guarding e3, the reply was 1… Rxe3.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "1. Rf1. Advantage to Black. 1… Rxe3 followed immediately.",
+        "candidate": "1. Rf1. Advantage to Black. 1… Rxe3 followed immediately.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "After 1. Rf1, I’d rather have Black’s position. That was the problem. 1… Rxe3 landed on the very next move.",
+        "candidate": "After 1. Rf1, I’d rather have Black’s position. That was the problem. 1… Rxe3 landed on the very next move.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Apparent fork with a refutation (actual test position; conditional continuation)",
+    "root": "4k3/4bq2/8/8/2N5/8/8/4K3 w - - 0 1",
+    "path": [
+      "c4d6",
+      "e7d6"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "candidate": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The record is incomplete or ongoing; no terminal result is established.",
+        "candidate": "The record is incomplete or ongoing; no terminal result is established.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Record stops here.",
+        "candidate": "Record stops here.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "candidate": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Two separate episodes, one linked recovery (synthetic)",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "c2c4",
+      "e7e5",
+      "e2e4",
+      "b8c6",
+      "d2d3",
+      "g8f6",
+      "b2b3",
+      "f8c5",
+      "h2h3",
+      "d7d5",
+      "g2g3",
+      "d5e4",
+      "d3e4",
+      "f6e4",
+      "d1d8",
+      "c6d8",
+      "a2a4",
+      "e4f2",
+      "h1h2",
+      "e8g8",
+      "g3g4",
+      "f2d3",
+      "f1d3",
+      "c5g1"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a route for the bishop from c5 to g1. After Bxd3 took the knight, Bxg1 recovered the material. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "candidate": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a route for the bishop from c5 to g1. After Bxd3 took the knight, Bxg1 recovered the material. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a line for the bishop on c5 to attack the knight on g1. White took the knight with Bxd3. Black recovered the material with Bxg1. The record is incomplete or ongoing; no terminal result is established.",
+        "candidate": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a line for the bishop on c5 to attack the knight on g1. White took the knight with Bxd3. Black recovered the material with Bxg1. The record is incomplete or ongoing; no terminal result is established.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Nd3+ opens the bishop’s line to g1. After Bxd3, Bxg1 recovered the material. Record stops here.",
+        "candidate": "Nd3+ opens the bishop’s line to g1. After Bxd3, Bxg1 recovered the material. Record stops here.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "The opening was the English Opening: The Whale. I was watching Nd3+. Meanwhile, the bishop on c5 has a clear run at the knight on g1. Bxd3 took the offer. Bxg1 got the material back. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "candidate": "The opening was the English Opening: The Whale. I was watching Nd3+. Meanwhile, the bishop on c5 has a clear run at the knight on g1. Bxd3 took the offer. Bxg1 got the material back. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "title": "A defensive interposition and later conversion (synthetic)",
+    "root": "k3r3/8/8/8/8/3B4/8/4K3 w - - 0 1",
+    "path": [
+      "d3e2",
+      "a8b8"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "recorded": "1-0",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "White wins according to the recorded result; the termination method is not established.",
+        "candidate": "White wins according to the recorded result; the termination method is not established.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The recorded winner is White; the exact terminal mechanism is unspecified.",
+        "candidate": "The recorded winner is White; the exact terminal mechanism is unspecified.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "White wins.",
+        "candidate": "White wins.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "We have a winner, White, but the record has not supplied a full account of the final ceremony.",
+        "candidate": "We have a winner, White, but the record has not supplied a full account of the final ceremony.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Quiet build-up into endgame, no documented ending (synthetic)",
+    "root": "3q2k1/8/8/8/8/8/3Q4/R4RK1 w - - 0 1",
+    "path": [
+      "a1a2",
+      "g8h7",
+      "d2d8",
+      "h7g6",
+      "d8d6",
+      "g6g5",
+      "f1f2"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "candidate": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The record is incomplete or ongoing; no terminal result is established.",
+        "candidate": "The record is incomplete or ongoing; no terminal result is established.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Record stops here.",
+        "candidate": "Record stops here.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "candidate": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Decoy in a recorded sequence, then balanced play (synthetic)",
+    "root": "8/6k1/5p2/3Q4/8/8/5R2/6K1 w - - 0 1",
+    "path": [
+      "d5g8",
+      "g7g8",
+      "f2f6"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "recorded": "*",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "candidate": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The record is incomplete or ongoing; no terminal result is established.",
+        "candidate": "The record is incomplete or ongoing; no terminal result is established.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Record stops here.",
+        "candidate": "Record stops here.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "candidate": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Short named mate, exact terminal geometry (synthetic)",
+    "root": "7k/4N2p/5P2/6R1/8/1K6/8/8 w - - 0 1",
+    "path": [
+      "g5g8"
+    ],
+    "character": "short-mate",
+    "turns": [],
+    "finish": "checkmate",
+    "recorded": "1-0",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "The game finishes with actual checkmate.",
+        "candidate": "1. Rg8# delivered checkmate before the game had much time to develop. White won.",
+        "ids": [
+          "v5.narrative.short-mate.enthusiastic.003"
+        ]
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The recorded final position is checkmate.",
+        "candidate": "Actual checkmate at 1. Rg8# concludes the short game. White won.",
+        "ids": [
+          "v5.narrative.short-mate.analytical.003"
+        ]
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Checkmate. Done.",
+        "candidate": "1. Rg8#. Already mate. White won.",
+        "ids": [
+          "v5.narrative.short-mate.uninterested.003"
+        ]
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "The final checkmate has arrived. The chess, at last, is concluded.",
+        "candidate": "1. Rg8#, and the whole thing is already over. Mate. White won.",
+        "ids": [
+          "v5.narrative.short-mate.uninterested-but-interested.003"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "title": "Recovery to equality, then documented timeout (synthetic)",
+    "root": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "path": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6"
+    ],
+    "character": "balanced",
+    "turns": [
+      "1. e4"
+    ],
+    "finish": "time forfeit",
+    "recorded": "1-0",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "Both sides kept it close for much of the game. 1. e4 brought the sides level again. The position was balanced when time expired. The clock decides the game.",
+        "candidate": "Both sides kept it close for much of the game. 1. e4 brought the sides level again. The position was balanced when time expired. The clock decides the game.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "Most of the positions analysed were balanced. The position returned to roughly even after 1. e4. A balanced final position ends in a recorded time forfeit.",
+        "candidate": "Most of the positions analysed were balanced. The position returned to roughly even after 1. e4. A balanced final position ends in a recorded time forfeit.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Fairly even. 1. e4. Even again. Level. Lost on time.",
+        "candidate": "Fairly even. 1. e4. Even again. Level. Lost on time.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "I kept waiting for someone to pull away. For a while, nobody did. Back to even after 1. e4. There goes that lead. Nobody had a meaningful advantage on the board. The clock has resolved the disagreement.",
+        "candidate": "I kept waiting for someone to pull away. For a while, nobody did. Back to even after 1. e4. There goes that lead. Nobody had a meaningful advantage on the board. The clock has resolved the disagreement.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "title": "One sharp reversal, conflicting ending (synthetic)",
+    "root": "7k/8/6KQ/8/8/8/8/8 b - - 0 1",
+    "path": [
+      "h8g8",
+      "h6g7"
+    ],
+    "character": "short-mate",
+    "turns": [],
+    "finish": "checkmate",
+    "recorded": "1-0",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "White won by checkmate. The termination tag conflicts with the board.",
+        "candidate": "White won by checkmate. The termination tag conflicts with the board.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "White won by checkmate. The termination tag conflicts with the board.",
+        "candidate": "White won by checkmate. The termination tag conflicts with the board.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "White won by checkmate. The termination tag conflicts with the board.",
+        "candidate": "White won by checkmate. The termination tag conflicts with the board.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "White won by checkmate. The termination tag conflicts with the board.",
+        "candidate": "White won by checkmate. The termination tag conflicts with the board.",
+        "ids": []
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Promotion-corner geometry is not an outcome (synthetic)",
+    "root": "7k/8/7P/8/8/1B6/8/K7 w - - 0 1",
+    "path": [
+      "b3c4"
+    ],
+    "character": "mixed",
+    "turns": [],
+    "finish": "agreement",
+    "recorded": "1/2-1/2",
+    "examples": [
+      {
+        "voice": "enthusiastic",
+        "legacy": "Both players agree to a draw. Half a point each.",
+        "candidate": "Both players agree to a draw. Half a point each.",
+        "ids": []
+      },
+      {
+        "voice": "analytical",
+        "legacy": "The recorded result is a draw by agreement, rather than a board-imposed terminal result.",
+        "candidate": "The recorded result is a draw by agreement, rather than a board-imposed terminal result.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested",
+        "legacy": "Draw agreed.",
+        "candidate": "Draw agreed.",
+        "ids": []
+      },
+      {
+        "voice": "uninterested-but-interested",
+        "legacy": "Negotiations have concluded successfully. Half a point each, and no more chess on the agenda.",
+        "candidate": "Negotiations have concluded successfully. Half a point each, and no more chess on the agenda.",
+        "ids": []
+      }
+    ]
+  }
+]

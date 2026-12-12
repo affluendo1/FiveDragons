@@ -1,6 +1,6 @@
 # BestMove chess intelligence roadmap
 
-The openings, tactics, analytics and coaching work now share one development cycle. The previous planning-only roadmap is preserved on `docs/openings-and-tactics-roadmap`. The development branch is `development/chess-intelligence`. The completed v5 Bible is a separate input from Jayden.
+The openings, tactics, analytics and coaching work now share one development cycle. The previous planning-only roadmap is preserved on `docs/openings-and-tactics-roadmap`. The development branch is `development/chess-intelligence`. The final v5 writing submission is pinned in `coach-dialogue/phase5` for development.
 
 ## Development cycle
 
@@ -39,6 +39,10 @@ Continue with verified move-order comparisons, defence across more than one repl
 
 The [development audit](docs/chess-intelligence-phase4.md) records the evidence planner, linked tactical replay, narrative changes and staging results. The [runtime contract](docs/coach-v5-runtime-contract.md) and [authoring delta](coach-dialogue/v5-phase3-to-phase4-delta.json) preserve the 315 writing contracts. See [benchmarks](docs/intelligence-benchmarks.md) and [routing gates](docs/coach-v5-routing.json). Approved v4.2 stays active. The diagnostic toggle cannot install a bank.
 
-## Phase 5 · Integration after author handoff
+## Phase 5 · Real-bank review candidate
 
-Use the checklist in the Phase 4 audit. Reconcile the independently supplied bank against the pinned contract, add missing proof adapters and positive and negative review paths, review each proposed activation, measure coverage with the actual bank and exercise route rollback. Keep the four special cases on legacy until separately resolved. Obtain explicit approval before production activation or release.
+The [integration audit](docs/chess-intelligence-phase5.md) covers the 4,058-component submission, the [300 proposed uses](docs/phase5/queue.csv), 63 test-only routes and the [measured comparison](docs/intelligence-benchmarks.md#phase-5). Production stays on v4.2. Preserve the four special state contracts and the complete legacy catalogue. Use the documented build and rollback workflow for independent editorial review.
+
+## Phase 6 · Release verification when directed
+
+Verify the exact independently reviewed receipts, route subset, evidence and release build. Activation and publication await Jayden’s explicit instruction.

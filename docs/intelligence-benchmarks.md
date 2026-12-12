@@ -213,3 +213,59 @@ python scripts/review-library-interface.py --inspect --url http://127.0.0.1:8852
 python scripts/tactical-coaching-interface.py --url http://127.0.0.1:8852/
 python scripts/tactical-coaching-interface.py --inspect --url http://127.0.0.1:8852/
 ```
+
+## Phase 5
+
+See the [integration report and reproducible commands](chess-intelligence-phase5.md), [per-run data](phase5/measurements.json), [coverage, examples and timings](phase5/benchmark.json), [fixture traces](phase5/traces.json) and [315-route matrix](phase5/matrix.json). Measurements are local to the 12 December 2026 run. This is an unapproved candidate.
+
+### Selection and quality
+
+Compare default v4.2 and staged v5 against the **same** frozen scores. The original eight PGNs use the existing Phase 4 replay logic. One game carries frozen analysis, Nd3+ carries a controlled comparison and the other six exercise board and event coverage. The [ten added local scenarios](../tests/fixtures/phase5/games) include a queen exchange trap, rapid mates, opening defences, quiet manoeuvring, a pawn race and opposition. These purpose-built legal sequences include eight unfinished games and two mates. Stockfish 18 Lite standard fast reviewed every supplied ply, 184 plies and 208 searches, before [scores were frozen](../tests/fixtures/phase5/live-scores.json). The per-side review accuracy values range from 45.7 to 100.0. These are illustrative positions of varied quality. They do not establish player ratings, generalisation or population accuracy. The previously inspected 300 CC0 puzzle lines are diagnostic only. External tags can omit true motifs.
+
+| Metric | Original eight | Additional ten |
+| --- | ---: | ---: |
+| Non-silent moves and opening events, four voices × three views | 5,100 | 2,181 |
+| Distinct selected v4.2 IDs before staging | 325 | 282 |
+| Distinct selected v4.2 IDs alongside staging | 290 | 252 |
+| Messages using v5 | 1,182 (23.2%) | 867 (39.8%) |
+| Legacy or other fallback | 3,918 | 1,314 |
+| Distinct eligible / selected v5 move IDs | 84 / 80 | 80 / 80 |
+| Distinct observed ordered selections / multi-component selections | 76 / 4 | 80 / 0 |
+| Multi-component messages | 12 | 0 |
+| Distinct v5 move routes | 15 | 14 |
+| Repeated full text within eight, before / after | 637 / 550 | 0 / 0 |
+| Repeated v5 component within two / duplicate atom within one message | 0 / 0 | 0 / 0 |
+| V5 messages by voice in manifest order | 297 / 297 / 291 / 297 | 222 / 222 / 201 / 222 |
+| V5 messages for each of White, Black and both | 394 | 289 |
+| Opening / primary / continuation / consequence components | 144 / 1,038 / 6 / 6 | 567 / 300 / 0 / 0 |
+| Separate original summaries using v5 | 8 / 32 | 0 / 40 |
+
+Across both corpora, **104 distinct move IDs on 20 routes** appeared, plus eight summary IDs on two further routes (equaliser and short mate). Of 300 staged IDs, 188 did not appear in those normal games. Forty-one of 63 test routes were unobserved there, including experiment-specific routes. Separately, 686 targeted fixture traces selected 281 IDs without forcing a particular alternative. Isolated tests rendered all 300. No counts include theoretical combinations. Summaries are counted once per game and voice. Presets, rejection counts, slots and selected IDs are in the JSON. A rejected option is not necessarily a rejected message. The candidate declined 180 incomplete move explanations. The added set is opening-heavy and the repeated text count on the original set still warrants work. The dominant multi-component case is the recorded Nd3+ recovery.
+
+### Reading real outputs
+
+* In the recorded Nd3+ fixture Uninterested uses `v5.tactical.discovered-attack.uninterested.002` then `v5.tactical.temporary-sacrifice.uninterested.006`. “The bishop on c5 now attacks the knight on g1. After Nd3+ and Bxd3, Bxg1 recovered the offered material.” The preview instead says “Nd3+ opens the bishop’s line to g1. After Bxd3, Bxg1 can recover the material.”
+* The Analytical move at ply 17 of the original benchmark goes from a generic statement about viability to “Qd5 aligns a front piece with a more valuable rear target.” The specific role is useful, though naming the pieces would be clearer. For promotion at ply 108, “f1=Q replaces the pawn with its selected promotion piece” is less direct than the old text naming the queen. Hold this candidate for editorial judgement.
+* The first interposition trial lost both squares. The corrected `v5.tactical.interposition.uninterested.p4-004` now says “Qd2. It blocks the bishop’s line from b4 to the king on e1.” Compare the four voices in the examples. The longer Analytical introduction can still sound formal.
+* Four dovetail variants describe diagonal obstructions where the two blocked flights are orthogonal to the king. They are flagged and excluded. The writer's 144 technical-vocabulary flags represent 48 unique IDs. Three selected for technical staging still need a readability decision, all Analytical (insufficient material, repeat-original-error and improve-on-blunder). No approval follows from passing these tests.
+
+### Cost and controls
+
+Three fresh processes per series on the first 24 benchmark plies. Engine timings exclude the subsequent planning pass. Staged runs use the same completed engine review for both planners, ordinary first. The second benefits from warm state. Use the separate warm CPU measurements below for selector comparisons.
+
+| Metric | Handoff rerun | Final default | Candidate run |
+| --- | ---: | ---: | ---: |
+| Median cold engine review, s | 3.112 | 3.322 | 3.092 |
+| Median cached review, ms | 0.322 | 0.380 | 0.341 |
+| Searches cold / cached | 31 / 0 | 31 / 0 | 31 / 0 |
+| JavaScript bytes | 799,797 | 804,570 | 912,920 |
+| JavaScript gzip bytes, same Node zlib settings | 196,784 | 198,255 | 212,243 |
+| Candidate IDs in bundle | 0 | 0 | 300 |
+| Restore saved review, ms across widths | 103–117 | 105–128 | 106–150 |
+| Recent cards from 65 saved records, ms | 113–134 | 82–108 | 95–129 |
+| Interactive variation, ms | 888–897 | 885–911 | 879–935 |
+| Cached variation, ms | 31–48 | 31–39 | 32–44 |
+
+Timed searches vary in nodes and depth. The slower final default median came with a larger median node count. No extra searches were issued by either planner. The Nd3+ tactical probe median / p95 was 6.24 / 6.67 ms at the handoff and 6.84 / 8.41 ms on the final run. The 300-line p95 moved from 4.21 to 3.83 ms. These samples cannot establish a speedup or a stable slowdown. The opening data remains 937,867 bytes (137,274 gzip). The isolated candidate catalogue is 110,492 bytes before bundling. The ordinary build adds 1,471 gzip bytes over the handoff. The preview adds 13,988 more. Neither ships the raw Bible, receipts, fixture source, editorial data or audit. Debug code is available on request and the panel is hidden by default.
+
+Offline compilation of all 4,058 inputs took median 33.20 ms and p95 87.41 ms over ten samples. Resolver indexing took 0.040 / 0.099 ms over 100. Warm traced plan rebuilds on the same frozen game took 0.90 / 1.72 ms for legacy and 1.85 / 2.66 ms for the candidate over 100 trials. The extra proof work has a measurable cost. Repeated legal replay and tactical revalidation were expensive in an early run, so the implementation reuses validated object stamps and evidence signatures. A two-voice branch rebuild took 2.67 / 3.15 ms, a fresh experimental fixture and selection 29.34 / 30.98 ms, and a cached lookup under 0.002 ms at p95. The full offline benchmark process used a sampled 101.9 MB JS heap including fixtures and reports. Initial Chromium JS heap was 8.06–8.21 MB default and 8.43–9.17 MB candidate. Browser timings are one observation per width, including UI and engine scheduling. Touch emulation does not measure physical mobile performance.
