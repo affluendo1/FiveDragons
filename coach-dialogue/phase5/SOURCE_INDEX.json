@@ -1,0 +1,318 @@
+{
+  "repository": "https://github.com/affluendo1/FiveDragons",
+  "branch": "development/chess-intelligence",
+  "verifiedHead": "1a27f1bcc80f3db89dd09bf0f8246cc163c6c464",
+  "note": "Pinned repository retrieval references; not a full offline snapshot. Hashes not provided for unverified files. Fetch actual branch and reconcile changes.",
+  "files": [
+    {
+      "path": "package.json",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/package.json",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/package.json",
+      "gitBlobSha1": "7287a06ddae54e5290711591be90a71ea11d2109",
+      "hashBasis": "Verified Phase 4 GitHub fetch"
+    },
+    {
+      "path": "docs/coach-v5-runtime-contract.md",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/coach-v5-runtime-contract.md",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/coach-v5-runtime-contract.md",
+      "gitBlobSha1": "b20f1916a2241fc99aa62df6a3750b28431422f3",
+      "hashBasis": "Verified Phase 4 GitHub fetch"
+    },
+    {
+      "path": "coach-dialogue/v5-phase3-to-phase4-delta.json",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/v5-phase3-to-phase4-delta.json",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/v5-phase3-to-phase4-delta.json",
+      "gitBlobSha1": "4cbacc48c15b1df99eba902d5d0df0cefe528d5d",
+      "hashBasis": "Verified Phase 4 GitHub fetch"
+    },
+    {
+      "path": "docs/coach-v5-routing.json",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/coach-v5-routing.json",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/coach-v5-routing.json",
+      "gitBlobSha1": "1f8d5d91923500048e2b54c8914b1604bfdcc302",
+      "hashBasis": "Verified Phase 4 GitHub fetch"
+    },
+    {
+      "path": "docs/chess-intelligence-phase4.md",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/chess-intelligence-phase4.md",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/chess-intelligence-phase4.md",
+      "gitBlobSha1": "0d93108b60193e07bad1689653205ac1a89c8952",
+      "hashBasis": "Verified Phase 4 GitHub fetch"
+    },
+    {
+      "path": "coach-dialogue/v5-scenario-manifest.json",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/v5-scenario-manifest.json",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/v5-scenario-manifest.json",
+      "gitBlobSha1": "5e61962e0e9e572a1c952eee2e6216586a8f79a7",
+      "hashBasis": "Phase 3 pinned hash; Phase 4 frozen-authoring contract confirms no changes to the manifest/schema/concepts; verify actual checkout for other files"
+    },
+    {
+      "path": "coach-dialogue/v5-bank.schema.json",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/v5-bank.schema.json",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/v5-bank.schema.json",
+      "gitBlobSha1": "b90683fbf46ef5d6069cf66035b9e9dcb39ce87b",
+      "hashBasis": "Phase 3 pinned hash; Phase 4 frozen-authoring contract confirms no changes to the manifest/schema/concepts; verify actual checkout for other files"
+    },
+    {
+      "path": "coach-dialogue/v5-concepts.json",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/v5-concepts.json",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/v5-concepts.json",
+      "gitBlobSha1": "acbf51b5fd17574ea39370e92cfb50fbb12ca19e",
+      "hashBasis": "Phase 3 pinned hash; Phase 4 frozen-authoring contract confirms no changes to the manifest/schema/concepts; verify actual checkout for other files"
+    },
+    {
+      "path": "coach-dialogue/BestMove-Coach-Dialogue-Bible-v5-Specification.md",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/BestMove-Coach-Dialogue-Bible-v5-Specification.md",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/BestMove-Coach-Dialogue-Bible-v5-Specification.md",
+      "gitBlobSha1": "0157649b4b5b77102b672076dd7c412855fc98da",
+      "hashBasis": "Phase 3 pinned hash; Phase 4 frozen-authoring contract confirms no changes to the manifest/schema/concepts; verify actual checkout for other files"
+    },
+    {
+      "path": "coach-dialogue/v5-phase2-to-phase3-delta.json",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/v5-phase2-to-phase3-delta.json",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/v5-phase2-to-phase3-delta.json",
+      "gitBlobSha1": "dff3ee51db28a6b73c6924b9f723ab0aab3b53bc",
+      "hashBasis": "Phase 3 pinned hash; Phase 4 frozen-authoring contract confirms no changes to the manifest/schema/concepts; verify actual checkout for other files"
+    },
+    {
+      "path": "ROADMAP.md",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/ROADMAP.md",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/ROADMAP.md"
+    },
+    {
+      "path": "docs/chess-intelligence.md",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/chess-intelligence.md",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/chess-intelligence.md"
+    },
+    {
+      "path": "docs/chess-intelligence-phase2.md",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/chess-intelligence-phase2.md",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/chess-intelligence-phase2.md"
+    },
+    {
+      "path": "docs/chess-intelligence-phase3.md",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/chess-intelligence-phase3.md",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/chess-intelligence-phase3.md"
+    },
+    {
+      "path": "docs/intelligence-benchmarks.md",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/intelligence-benchmarks.md",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/intelligence-benchmarks.md"
+    },
+    {
+      "path": "docs/coach-v5-candidate-audit.json",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/coach-v5-candidate-audit.json",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/coach-v5-candidate-audit.json"
+    },
+    {
+      "path": "docs/coach-phase4-measurements.json",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/coach-phase4-measurements.json",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/docs/coach-phase4-measurements.json"
+    },
+    {
+      "path": "coach-dialogue/dialogue-bible-v4.2.md",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/dialogue-bible-v4.2.md",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/dialogue-bible-v4.2.md"
+    },
+    {
+      "path": "coach-dialogue/dialogue-library-v4.2.json",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/dialogue-library-v4.2.json",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/dialogue-library-v4.2.json"
+    },
+    {
+      "path": "coach-dialogue/approved-variants.txt",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/approved-variants.txt",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/coach-dialogue/approved-variants.txt"
+    },
+    {
+      "path": "pavilion/coach-plan.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-plan.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-plan.js"
+    },
+    {
+      "path": "pavilion/coach-compose.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-compose.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-compose.js"
+    },
+    {
+      "path": "pavilion/coach-routes.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-routes.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-routes.js"
+    },
+    {
+      "path": "pavilion/coach-inspector.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-inspector.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-inspector.js"
+    },
+    {
+      "path": "pavilion/coach-tactical.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-tactical.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-tactical.js"
+    },
+    {
+      "path": "pavilion/coach-dialogue.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-dialogue.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-dialogue.js"
+    },
+    {
+      "path": "pavilion/coach-wording.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-wording.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-wording.js"
+    },
+    {
+      "path": "pavilion/coach-evidence-lines.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-evidence-lines.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-evidence-lines.js"
+    },
+    {
+      "path": "pavilion/coach-board.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-board.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-board.js"
+    },
+    {
+      "path": "pavilion/coach-review-facts.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-review-facts.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-review-facts.js"
+    },
+    {
+      "path": "pavilion/coach-game.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-game.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-game.js"
+    },
+    {
+      "path": "pavilion/coach-timeline.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-timeline.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/coach-timeline.js"
+    },
+    {
+      "path": "pavilion/chess-evidence.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/chess-evidence.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/chess-evidence.js"
+    },
+    {
+      "path": "pavilion/tactical-proof.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/tactical-proof.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/tactical-proof.js"
+    },
+    {
+      "path": "pavilion/position-evidence.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/position-evidence.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/position-evidence.js"
+    },
+    {
+      "path": "pavilion/mating-geometry.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/mating-geometry.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/mating-geometry.js"
+    },
+    {
+      "path": "pavilion/review-narrative.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/review-narrative.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/review-narrative.js"
+    },
+    {
+      "path": "pavilion/review-results.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/review-results.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/review-results.js"
+    },
+    {
+      "path": "pavilion/review-variation.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/review-variation.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/review-variation.js"
+    },
+    {
+      "path": "pavilion/review-screen.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/review-screen.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/review-screen.js"
+    },
+    {
+      "path": "pavilion/review-library.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/review-library.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/review-library.js"
+    },
+    {
+      "path": "pavilion/review-cache.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/review-cache.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/review-cache.js"
+    },
+    {
+      "path": "pavilion/review-import.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/review-import.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/pavilion/review-import.js"
+    },
+    {
+      "path": "scripts/coach-compiler.mjs",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/coach-compiler.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/coach-compiler.mjs"
+    },
+    {
+      "path": "scripts/coach-stage.mjs",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/coach-stage.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/coach-stage.mjs"
+    },
+    {
+      "path": "scripts/coach-routes.mjs",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/coach-routes.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/coach-routes.mjs"
+    },
+    {
+      "path": "scripts/coach-benchmark.mjs",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/coach-benchmark.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/coach-benchmark.mjs"
+    },
+    {
+      "path": "scripts/coach-corpus.mjs",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/coach-corpus.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/coach-corpus.mjs"
+    },
+    {
+      "path": "scripts/v5-manifest.mjs",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/v5-manifest.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/v5-manifest.mjs"
+    },
+    {
+      "path": "scripts/intelligence-benchmark.mjs",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/intelligence-benchmark.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/intelligence-benchmark.mjs"
+    },
+    {
+      "path": "scripts/tactical-coaching-interface.py",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/tactical-coaching-interface.py",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/tactical-coaching-interface.py"
+    },
+    {
+      "path": "scripts/review-library-interface.py",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/review-library-interface.py",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/scripts/review-library-interface.py"
+    },
+    {
+      "path": "tests/intelligence-phase4.test.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/tests/intelligence-phase4.test.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/tests/intelligence-phase4.test.js"
+    },
+    {
+      "path": "tests/fixtures/intelligence/phase4-test-bank.js",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/tests/fixtures/intelligence/phase4-test-bank.js",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/tests/fixtures/intelligence/phase4-test-bank.js"
+    },
+    {
+      "path": "tests/fixtures/intelligence/phase4-lines.json",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/tests/fixtures/intelligence/phase4-lines.json",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/tests/fixtures/intelligence/phase4-lines.json"
+    },
+    {
+      "path": "tests/fixtures/intelligence/phase4-scores.json",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/tests/fixtures/intelligence/phase4-scores.json",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/tests/fixtures/intelligence/phase4-scores.json"
+    },
+    {
+      "path": "tests/fixtures/intelligence/phase3-lichess-holdout.json",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/tests/fixtures/intelligence/phase3-lichess-holdout.json",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/tests/fixtures/intelligence/phase3-lichess-holdout.json"
+    },
+    {
+      "path": "tests/fixtures/intelligence/nd3.pgn",
+      "url": "https://github.com/affluendo1/FiveDragons/blob/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/tests/fixtures/intelligence/nd3.pgn",
+      "rawUrl": "https://raw.githubusercontent.com/affluendo1/FiveDragons/1a27f1bcc80f3db89dd09bf0f8246cc163c6c464/tests/fixtures/intelligence/nd3.pgn"
+    }
+  ]
+}
