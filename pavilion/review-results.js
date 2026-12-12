@@ -6,7 +6,7 @@ import { confirmMatingRuns, ledgerMethod } from './ledger-pass.js';
 import { decisionSwing, reviewError, reviewGrade } from './review-trail.js';
 import { fortuneValue } from './fortune.js';
 
-export const tacticalReviewVersion = 3;
+export const tacticalReviewVersion = 4;
 
 export function entryTactics(entry, move, following, previous) {
   return reviewEpisodes(entry, move, following, previous).map(episode => episodeFact(episode, move));

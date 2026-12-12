@@ -26,14 +26,18 @@ export function matingGeometry(hand, king, checkers, pieces) {
   const flight = piece => neighbors.filter(square => !blocked(square) && !guarded(checker, square) && guarded(piece, square));
   const adjacent = Math.abs(x) + Math.abs(y) === 1;
   if (checker.type === 'r' && adjacent) {
+    // On the live board the king obscures the rook's attack one square
+    // beyond it. As soon as the king tries that flight the ray is clear.
+    const behind = squareAt(king.square, -x, -y);
     for (const knight of attackers.filter(piece => piece.type === 'n' && guarded(piece, checker.square))) {
       const pawn = attackers.find(piece => piece.type === 'p' && guarded(piece, knight.square));
-      if (pawn && flight(knight).length && neighbors.some(square => hand.get(square)?.type === 'p' && blocked(square)) &&
-          neighbors.every(square => square === checker.square || blocked(square) ||
+      if (pawn && flight(knight).some(square => square !== behind) &&
+          neighbors.some(square => hand.get(square)?.type === 'p' && blocked(square)) &&
+          neighbors.every(square => square === checker.square || square === behind || blocked(square) ||
             [checker, knight, pawn].some(piece => guarded(piece, square)))) {
         return outcome('hook-mate', 'Hook mate',
           'The knight protects the checking rook, and a pawn protects the knight. The king’s own pawn blocks a flight square.',
-          [knight, pawn], [...flight(knight), ...neighbors.filter(blocked)]);
+          [knight, pawn], [...flight(knight).filter(square => square !== behind), ...neighbors.filter(blocked)]);
       }
     }
   }

@@ -307,3 +307,21 @@ test('the read-only authoring audit accounts for each original index without pub
   assert.equal(Object.keys(audit.proposedOnly).length,299);
   assert.equal(audit.retiredProposals.length,3);
 });
+
+for (const [group, fen, san, hook] of [
+  ['development','R7/4kp2/5N2/4P3/8/8/8/K7 w - - 0 1','a8e8',true],
+  ['development','R7/4kp2/5N2/4B3/8/8/8/K7 w - - 0 1','a8e8',false],
+  ['development','R7/4kn2/5N2/4P3/8/8/8/K7 w - - 0 1','a8e8',false],
+  ['held-out','k7/8/8/8/4p3/5n2/4KP2/r7 b - - 0 1','a1e1',true],
+  ['held-out','k7/8/8/8/4b3/5n2/4KP2/r7 b - - 0 1','a1e1',false],
+  ['held-out','k7/8/8/8/4p3/5n2/4KN2/r7 b - - 0 1','a1e1',false],
+]) test(group+' Hook mate with a flight through the king '+fen, () => {
+  const g = new River(fen);
+  const move = g.play(san);
+  assert.ok(move.san.endsWith('#'));
+  const {entries} = finalReview([{index:1, label:'Best', move:move.san, color:move.color}],{},g.tiles);
+  assert.equal(entries[0].tactical.some(t=>t.mechanism==='hook-mate'),hook);
+  const card = planCoachReview(entries,g.tiles,{},'both','analytical',null,staged).messages[0];
+  assert.equal(card.components?.[0]?.route==='mate.hook-mate',hook);
+  if (hook) assert.match(card.text,/knight protects the checking rook/);
+});
