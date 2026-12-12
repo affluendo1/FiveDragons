@@ -1,0 +1,12 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { compileBank, digest } from './coach-compiler.mjs';
+const [source, output, metadata] = process.argv.slice(2);
+if (!source) throw new Error('Pass a bank path and optionally a new audit report path and approval sidecar');
+const bytes = readFileSync(source);
+const { compiled, ...report } = compileBank(JSON.parse(bytes), metadata && JSON.parse(readFileSync(metadata)));
+report.fileHash = digest(bytes);
+report.reasons = {};
+for (const item of report.records) for (const reason of item.reasons) report.reasons[reason] = (report.reasons[reason] ?? 0) + 1;
+if (output) writeFileSync(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+console.log({ ...report, records: report.records.length });
+if (report.invalid) process.exitCode = 1;

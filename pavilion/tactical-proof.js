@@ -75,7 +75,7 @@ export function tacticalRefutation(played, reply) {
   };
 }
 
-const decisive = new Set(['remove-defender', 'deflection', 'overloading', 'interference', 'zwischencheck', 'zwischenzug',
+const decisive = new Set(['x-ray', 'remove-defender', 'deflection', 'overloading', 'interference', 'zwischencheck', 'zwischenzug',
   'square-clearance', 'pinned-defender', 'decoy', 'pin-break', 'recapture-elsewhere', 'countercheck', 'desperado']);
 
 export function linkTacticalEpisode(steps, trigger, primary, material, source) {
@@ -107,7 +107,11 @@ export function linkTacticalEpisode(steps, trigger, primary, material, source) {
         { from: trigger, to: material.recoveryIndex, relation: 'opens-capture-line', squares: [bishop.square, target.square] },
         { from: trigger + 1, to: material.recoveryIndex, relation: 'recovers-material', squares: [reply.capturedSquare, target.square] },
       ],
-      warm: root.move.san + ' opens a route for the ' + names[bishop.type] + ' from ' + bishop.square + ' to ' + target.square + '. ' +
+      spectator: 'I was watching ' + root.move.san +
+        '. Meanwhile, ' + from + ' has a clear run at ' + victim + '. ' +
+        (recorded ? reply.move.san + ' took the offer. ' + matchingRecovery.move.san + ' got the material back.' :
+          'If ' + other + ' takes with ' + reply.move.san + ', ' + matchingRecovery.move.san + ' can get the material back.'),
+      warm: root.move.san + (action.includes('check') ? ' gives check and' : '') + ' opens a route for the ' + names[bishop.type] + ' from ' + bishop.square + ' to ' + target.square + '. ' +
         (recorded ? 'After ' + reply.move.san + ' took the ' + names[reply.move.captured] + ', ' + matchingRecovery.move.san +
           ' recovered the material.' : 'If ' + other + ' accepts with ' + reply.move.san + ', ' + matchingRecovery.move.san +
           ' can recover the offered material in this line.'),
@@ -123,9 +127,14 @@ export function linkTacticalEpisode(steps, trigger, primary, material, source) {
   }
   if (primary?.link && decisive.has(primary.id)) {
     const { link } = primary;
+    const explanation = recorded && primary.id === 'x-ray' ?
+      'After ' + root.move.san + ', ' + reply.move.san + ' cleared ' + reply.move.from +
+        '. That opened the line for the ' + names[link.attacker.type] + ' on ' + link.attacker.square +
+        ' to take back with ' + link.payoff + '.' :
+      primary.explanation;
     return { mechanism: primary.id, status, ...link,
       links: [{ from: trigger, to: link.payoffIndex, relation: primary.id, squares: primary.squares }],
-      brief: primary.brief ?? primary.explanation, detail: primary.explanation };
+      brief: primary.brief ?? explanation, detail: explanation };
   }
   const last = steps.at(-1);
   if (material.commitment && reply && last.findings.some(item => item.id === 'stalemate')) {
@@ -176,7 +185,14 @@ export function tacticalStep(episode, index) {
     if (index === episode.trigger + 1) return step.move.san + ' accepts the material offer.';
     if (index === link.payoffIndex) return step.move.san + ' recovers the offered material on ' + link.payoffSquare + '.';
   }
+  if (index === episode.trigger + 1 && link.reply && link.payoffIndex > index) {
+    if (link.mechanism === 'x-ray') return link.reply + ' clears the line from ' + link.attacker.square + ' to ' + link.target + '.';
+    if (['deflection', 'overloading', 'decoy'].includes(link.mechanism)) return link.reply + ' leaves ' + link.target + ' without its previous defender.';
+    if (link.mechanism === 'zwischencheck') return link.reply + ' answers the check. The delayed recapture is still available.';
+  }
   if (index === episode.trigger) return link.brief;
+  if (index === link.payoffIndex && link.mechanism === 'x-ray')
+    return step.move.san + ' uses the line the recapture just cleared.';
   if (index === link.payoffIndex && link.payoffSquare) return step.move.san + ' is the payoff on ' + link.payoffSquare + ' in this line.';
   return null;
 }

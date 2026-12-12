@@ -1,3 +1,4 @@
+import { inspectCoach } from './coach-inspector.js';
 import { currentOpenings } from './openings.js';
 import { reviewNarrative } from './review-narrative.js';
 import { displayFortune } from './fortune.js';
@@ -214,7 +215,7 @@ export function drawMoveGrade(entry, move, preview, dialogue) {
   const score = best ? entry?.best?.score : entry?.played?.score;
   const shown = best && entry?.best ? pearlLine(move.before, entry.best.pv.slice(0, 1))[0] ?? move : move;
   const reason = dialogue?.text;
-  const key = JSON.stringify([label, move?.before, shown?.san, score, reason, dialogue?.personality, dialogue?.events, dialogue?.absence]);
+  const key = JSON.stringify([label, move?.before, shown?.san, score, reason, dialogue?.personality, dialogue?.events, dialogue?.absence, dialogue?.trace?.episode, dialogue?.trace?.viewer]);
   if (panel.dataset.key === key) return;
   panel.dataset.key = key;
   panel.replaceChildren();
@@ -245,6 +246,7 @@ export function drawMoveGrade(entry, move, preview, dialogue) {
   }
   coach.append(message);
   panel.append(coach);
+  inspectCoach(panel, dialogue?.trace);
   for (const item of dialogue?.events ?? []) {
     const event = node('p', 'review-terminal-event', item.text);
     event.dataset.coachScenario = item.scenario;

@@ -1,3 +1,7 @@
+import { recordedEnding, positionKey } from './coach-game.js';
+import { addClaim } from './coach-plan.js';
+import { routes } from './coach-routes.js';
+import { coachingTactic } from './coach-tactical.js';
 import { Chess } from 'chess.js';
 import { expectedScore } from './fortune.js';
 import { tileCode } from './hand.js';
@@ -14,7 +18,7 @@ const finishedResults = new Set(['1-0', '0-1', '1/2-1/2']);
 export function reviewNarrative(entries, moves, headers = {}) {
   const readings = moves.flatMap((move, index) => {
     const entry = entries[index];
-    if (!reliable(entry?.best) || !reliable(entry?.played, tileCode(move)) ||
+    if (entry?.provisional || !reliable(entry?.best) || !reliable(entry?.played, tileCode(move)) ||
         Math.abs(entry.best.depth - entry.played.depth) > 4) return [];
     const before = whiteChance(entry.best, move.color);
     const after = whiteChance(entry.played, move.color);
@@ -28,11 +32,19 @@ export function reviewNarrative(entries, moves, headers = {}) {
     const holds = later.filter(item => item.to === to).length;
     if (!holds && delta < .34 && later.length) return [];
     const beneficiary = after > before ? 'w' : 'b';
-    const candidates = entry.tactical ?? [];
-    const consequence = candidates.find(event => event.lifecycle === 'allowed' && (event.mating || event.mechanism === 'abandoned-defence')) ??
+    const candidates = (entry.tactical ?? []).filter(event => event.rootFen === move.before &&
+      event.continuation?.[0] === (event.lifecycle === 'missed' ? entry.best.pv[0] : move.lan));
+    const relevant = coachingTactic(candidates, 'Mistake');
+    const consequence = relevant ?? candidates.find(event => event.lifecycle === 'allowed' && (event.mating || event.mechanism === 'abandoned-defence')) ??
       candidates.find(event => event.lifecycle === 'refuted') ??
       candidates.find(event => ['missed', 'allowed'].includes(event.lifecycle));
-    return [{ id: 'turn-' + ply, type: to === 'equal' ? 'equaliser' : from === 'equal' ? 'advantage' : 'reversal',
+    const actual = moves[ply];
+    const realised = ['refuted','allowed'].includes(consequence?.lifecycle) &&
+      actual?.lan && actual.lan === consequence.continuation?.[1] &&
+      consequence.continuation[0] === move.lan && actual.san === consequence.reply && actual.captured &&
+      ['capture-attacker','abandoned-defence','unsound-offer'].includes(consequence.mechanism)
+      ? turnLabel(actual) : null;
+    return [{ realised, id: 'turn-' + ply, type: to === 'equal' ? 'equaliser' : from === 'equal' ? 'advantage' : 'reversal',
       ply, phase: entry.phase, move: turnLabel(move), from, to, beneficiary, delta, holds, consequence,
       significance: delta + holds * .065 + (consequence ? .08 : 0) }];
   });
@@ -41,7 +53,10 @@ export function reviewNarrative(entries, moves, headers = {}) {
   for (const entry of entries) for (const event of entry.tactical ?? []) {
     if (event.lifecycle === 'continued') {
       const origin = byPly.get(event.continuedFrom);
-      if (origin) origin.continuedAt = [...new Set([...(origin.continuedAt ?? []), entry.index])];
+      if (origin && origin.source === 'game' && origin.status === 'verified' &&
+          event.rootFen === moves[entry.index - 1]?.before && origin.continuation[origin.payoffIndex] === moves[entry.index - 1]?.lan &&
+          origin.payoff === moves[entry.index - 1]?.san && origin.payoffIndex === entry.index - origin.ply &&
+          event.mechanism === origin.mechanism) origin.continuedAt = [...new Set([...(origin.continuedAt ?? []), entry.index])];
       continue;
     }
     const key = event.endKey && [event.beneficiary, event.lifecycle, event.endKey, event.motifs?.join(',')].join('/');
@@ -52,6 +67,9 @@ export function reviewNarrative(entries, moves, headers = {}) {
       continue;
     }
     const episode = { ...event, ply: entry.index };
+    if (event.lifecycle === 'executed' && event.status === 'verified' && event.payoff && event.source !== 'game') continue;
+    if (event.source === 'game' && (!event.continuation?.length || event.rootFen !== moves[entry.index - 1]?.before ||
+      !event.continuation?.every((code, i) => code === moves[entry.index - 1 + i]?.lan))) continue;
     episodes.push(episode);
     if (key) lastByEpisode.set(key, episode);
     if (event.lifecycle === 'executed') byPly.set(entry.index, episode);
@@ -62,10 +80,18 @@ export function reviewNarrative(entries, moves, headers = {}) {
   const last = moves.at(-1);
   const board = last ? new Chess(last.after) : null;
   const actualMate = board?.isCheckmate();
-  const boardDraw = board?.isStalemate() || board?.isInsufficientMaterial();
+  const repeats = !board ? 0 : 1 + moves.filter(move => positionKey(move.before) === positionKey(last.after)).length;
+  const automatic = repeats >= 5 ? 'fivefold repetition' : Number(last?.after.split(' ')[4]) >= 150 ? 'the 75-move rule' : null;
+  const boardDraw = board?.isStalemate() || board?.isInsufficientMaterial() || automatic;
+  const documented = board && !actualMate && !boardDraw ? recordedEnding(headers, board, repeats) : null;
+  const reason = ({ resignation:'resignation', timeout:'time forfeit', timeDraw:'a time draw',
+    agreedDraw:'agreement', abandonment:'abandonment', adjudication:'adjudication',
+    threefold:'threefold repetition', fiftyMove:'the fifty-move rule' })[documented?.flag];
   const boardResult = actualMate ? last.color === 'w' ? '1-0' : '0-1' : boardDraw ? '1/2-1/2' : null;
   const result = finishedResults.has(headers.Result) ? headers.Result : boardResult ?? '*';
   const contradictory = Boolean(boardResult && boardResult !== result);
+  const metadataConflict = !contradictory && !!boardResult &&
+    /\b(?:resign\w*|on time|time forfeit|flagged|agreement|abandon\w*)\b/i.test(headers.Termination ?? '');
   const winner = result === '1-0' ? 'w' : result === '0-1' ? 'b' : null;
   const tail = readings.slice(-5);
   const sustained = tail.length >= 4 && tail.at(-1).ply >= moves.length - 2 &&
@@ -88,65 +114,123 @@ export function reviewNarrative(entries, moves, headers = {}) {
             accumulated ? 'gradual-advantage' :
               winner && sustained === winner ? 'conversion' :
                 supported && readings.filter(point => point.to === 'equal').length / readings.length >= .7 ? 'balanced' : 'mixed';
-  return { turns, changes, episodes, character, sustained, winner, result, contradictory,
+  return { termination: reason, metadataConflict, turns, changes, episodes, character, sustained, winner, result, contradictory,
     recovery, wasted, endgame, coverage: { compared: readings.length, plies: moves.length },
     opening: last && currentOpenings()?.identify(moves[0].before, moves),
-    boardFinish: !contradictory && boardResult ? actualMate ? 'checkmate' : board.isStalemate() ? 'stalemate' : 'insufficient material' : null };
+    boardFinish: !contradictory && boardResult ? actualMate ? 'checkmate' : board.isStalemate() ? 'stalemate' : board.isInsufficientMaterial() ? 'insufficient material' : automatic : null };
 }
 
-const intros = {
-  enthusiastic: { reversals: 'The advantage changed hands more than once.', balanced: 'Both sides kept the position close for much of the game.' },
-  analytical: { reversals: 'The game had multiple clear reversals.', balanced: 'Most of the positions with comparable evaluations stayed balanced.' },
-  uninterested: { reversals: 'Several swings in this one.', balanced: 'Fairly even for much of it.' },
-  'uninterested-but-interested': { reversals: 'I had a winner picked. More than once, apparently.', balanced: 'I kept waiting for someone to pull away. For a while, nobody did.' },
-};
+// A summary timeline is built from the immutable report, never the displayed
+// variation. Transitions use the next turn's proof, with no inferred causation.
+export function planSummary(narrative, moves, voice) {
+  const { character, contradictory, metadataConflict, turns, result, boardFinish, winner } = narrative;
+  const root = [moves[0]?.before, ...moves.map(tileCode)].join(' ');
+  const plan = { root, episode: root, ply: moves.length, voice, branch: 'recorded', origin: 'recorded',
+    consumer: 'summary', tense: 'summary', rejected: [], claims: [], requiredAtoms: [] };
+  if (contradictory || metadataConflict || !moves.length) return plan;
+  if (character === 'short-mate') {
+    addClaim(plan, 'narrative.short-mate', 'verified', { result, finish: boardFinish,
+      turningMove: turnLabel(moves.at(-1)), beneficiary: side(winner) }, ['finish'], moves.length);
+    return plan;
+  }
+  if (routes['narrative.' + character]) addClaim(plan, 'narrative.' + character, 'engine-supported', {}, ['character']);
+  for (const [i, turn] of turns.entries()) {
+    const values = { turningMove: turn.move, beneficiary: side(turn.beneficiary) };
+    addClaim(plan, 'narrative.' + turn.type, 'engine-supported', values, ['turn'], turn.ply);
+    if (i) addClaim(plan, 'narrative.' + turn.type, 'engine-supported', values, ['transition'], turn.ply - .5);
+  }
+  const completed = narrative.episodes.find(event => event.lifecycle === 'executed' && event.status === 'verified' &&
+    event.continuedAt?.includes(event.ply + event.payoffIndex) && event.source === 'game' && event.payoff && event.payoffSquare);
+  if (completed && !turns.length) addClaim(plan, 'narrative.tactical-episode', 'verified',
+    { turningMove: turnLabel(moves[completed.ply - 1]), beneficiary: side(completed.beneficiary),
+      payoffMove: completed.payoff, payoffSquare: completed.payoffSquare }, ['episode'], completed.ply);
+  return plan;
+}
 
-export function composeGameNarrative(narrative, personality, ending) {
-  const { turns, character, sustained, winner, result, contradictory, opening, endgame, episodes = [] } = narrative;
-  if (contradictory && !turns.length && !opening) return 'The PGN result disagrees with the terminal board position.';
-  if (!turns.length && !opening && character !== 'gradual-advantage') return ending;
-  const context = intros[personality]?.[character] ?? (character === 'failed-conversion'
-    ? 'The advantage did not hold to the finish.' : character === 'gradual-advantage' ?
-      side(winner) + ' built the advantage gradually.' : null);
-  const openingLine = opening && 'The game reached the ' + opening.name + '.';
-  const body = turns.map(event => {
-    const { consequence, move, beneficiary, type } = event;
+function voiceText(voice, enthusiastic, analytical, dry, spectator) {
+  return ({ enthusiastic, analytical, uninterested: dry, 'uninterested-but-interested': spectator })[voice] ?? analytical;
+}
+
+function finishText(n, voice) {
+  if (n.contradictory) return 'The PGN result disagrees with the terminal board position.';
+  if (n.result === '*') return '';
+  const winner = n.winner && side(n.winner);
+  const how = n.boardFinish || n.termination;
+  const result = winner ? winner + ' won' : 'The recorded result was a draw';
+  const conclusion = result + (how ? ' by ' + how : '') + '.';
+  if (n.metadataConflict) return conclusion + ' The termination tag conflicts with the board.';
+  if (how || !winner || n.sustained !== n.winner) return conclusion;
+  return voiceText(voice, winner + ' kept the advantage down the stretch and converted it.',
+    winner + ' remained ahead in the final positions analysed and won.', winner + ' held on and won.',
+    'I kept waiting for another twist. ' + winner + ' stayed ahead and took the point.');
+}
+
+function causeText(event, voice) {
+  const cause = event.consequence;
+  if (!cause) return '';
+  const { realised } = event;
+  if (realised) {
+    const effect = cause.mechanism === 'abandoned-defence' ? 'the defender stopped guarding ' + cause.target :
+      cause.mechanism === 'capture-attacker' ? 'the attacker was exposed' : 'the offer was left open';
+    return voiceText(voice, 'Watch what changed here. Once ' + effect + ', ' + realised + ' took advantage.',
+      'After ' + effect + ', the reply was ' + realised + '.', realised + ' followed immediately.',
+      'That was the problem. ' + realised + ' landed on the very next move.');
+  }
+  if (cause.mechanism === 'abandoned-defence' || cause.lifecycle === 'refuted')
+    return voice === 'uninterested' ? cause.brief : cause.detail;
+  if (cause.lifecycle === 'missed') return voiceText(voice,
+    'The chance to look for here was ' + cause.move + '.', 'The stronger continuation began with ' + cause.move + '.',
+    cause.move + ' was better.', 'I’d like another look at ' + cause.move + ' there.') +
+    (cause.mating ? ' It gave a mating attack.' : '');
+  if (cause.lifecycle === 'allowed' && cause.mating) return 'The mating attack starts with ' + cause.move + ' in the illustrated line.';
+  if (cause.lifecycle === 'allowed' && cause.move) return 'The opponent can use ' + cause.move + ' in this line.';
+  return '';
+}
+
+export function composeGameNarrative(n, voice, ending, resolver, moves = []) {
+  const { turns, character, winner, opening, episodes = [] } = n;
+  if (n.contradictory || n.metadataConflict) return finishText(n, voice);
+  const close = finishText(n, voice);
+  const staged = resolver?.resolve(planSummary(n, moves, voice))?.message;
+  // Never trade a demonstrated cause, verified special finish or move for a generic template.
+  if (staged && !ending && !turns.some(turn => turn.consequence) &&
+      staged.components.filter(item => item.slot === 'turning-point').length >= turns.length)
+    return [staged.text, !staged.components.some(item => item.slot === 'closing') && close].filter(Boolean).join(' ');
+  if (character === 'short-mate' || !turns.length && ending && (n.termination || n.boardFinish)) return ending || close;
+  const context = {
+    reversals: voiceText(voice, 'The lead changed hands more than once.', 'There were several clear reversals.',
+      'Several swings.', 'I had a winner picked. More than once, apparently.'),
+    balanced: voiceText(voice, 'Both sides kept it close for much of the game.', 'Most of the positions analysed were balanced.',
+      'Fairly even.', 'I kept waiting for someone to pull away. For a while, nobody did.'),
+    comeback: winner && voiceText(voice, side(winner) + ' turned a difficult position around!',
+      side(winner) + ' recovered from a clear disadvantage.', 'A comeback for ' + side(winner) + '.',
+      'I nearly counted ' + side(winner) + ' out. Glad I stayed.'),
+    'failed-conversion': voiceText(voice, 'A lead slipped away before the draw.', 'An earlier advantage disappeared.',
+      'The lead didn’t last.', 'So much for that lead.'),
+    'gradual-advantage': winner && side(winner) + ' sustained an advantage over several moves.',
+  }[character];
+  const body = turns.map((event, i) => {
+    const { move, beneficiary, type } = event;
     const lead = side(beneficiary);
-    const base = personality === 'uninterested-but-interested' ?
-      type === 'equaliser' ? 'Back to even after ' + move + '. I thought that lead would last longer.' :
-        'After ' + move + ', I’d rather have ' + lead + '’s position.' :
-      personality === 'uninterested' ? move + '. ' + (type === 'equaliser' ? 'Even again.' : 'Advantage to ' + lead + '.') :
-        personality === 'enthusiastic' && type === 'reversal' ? move + ' turned the game around for ' + lead + '.' :
-          type === 'equaliser' ? 'The position returned to roughly even after ' + move + '.' :
-            type === 'reversal' ? 'The advantage swung to ' + lead + ' after ' + move + '.' :
-              lead + ' took the advantage after ' + move + '.';
-    let detail;
-    if (consequence?.mechanism === 'abandoned-defence' || consequence?.lifecycle === 'refuted') {
-      detail = personality === 'uninterested' ? consequence.brief : consequence.detail;
-    } else if (consequence?.lifecycle === 'missed') {
-      detail = 'The stronger continuation began with ' + consequence.move + '.';
-      if (consequence.mating) detail += ' It gave a mating attack.';
-    } else if (consequence?.lifecycle === 'allowed' && consequence.mating === true) {
-      detail = 'The mating attack starts with ' + consequence.move + ' in the checked line.';
-    } else if (consequence?.lifecycle === 'allowed' && consequence.move) {
-      detail = 'The opponent can use ' + consequence.move + ' in the checked line.';
-    }
-    return [base, detail].filter(Boolean).join(' ');
+    const change = type === 'equaliser' ?
+      voiceText(voice, move + ' brought the sides level again.', 'The position returned to roughly even after ' + move + '.',
+        move + '. Even again.', 'Back to even after ' + move + '. There goes that lead.') :
+      voiceText(voice, move + (type === 'reversal' ? ' turned the game around for ' : ' gave the edge to ') + lead + '.',
+        type === 'reversal' ? 'The advantage swung to ' + lead + ' after ' + move + '.' : lead + ' took the advantage after ' + move + '.',
+        move + '. Advantage to ' + lead + '.', (i ? 'Now' : 'After ' + move + ',') + ' I’d rather have ' + lead + '’s position' +
+          (i ? ' after ' + move : '') + '.');
+    return [change, causeText(event, voice)].filter(Boolean).join(' ');
   });
-  const recorded = episodes.find(event => event.lifecycle === 'executed' && event.material >= 2 &&
-    event.continuedAt?.length && event.payoff && event.payoffSquare && !turns.some(turn => Math.abs(turn.ply - event.ply) <= 2));
-  if (recorded && turns.length < 2 && personality !== 'uninterested') {
-    const recap = 'The combination starting with ' + recorded.move + ' was completed by ' + recorded.payoff +
-      ' on ' + recorded.payoffSquare + '.';
+  const recorded = episodes.find(event => event.lifecycle === 'executed' && event.status === 'verified' &&
+    event.continuedAt?.includes(event.ply + event.payoffIndex) && event.source === 'game' && event.payoff && !event.mating &&
+    !turns.some(turn => turn.ply >= event.ply - 1 && turn.ply <= event.ply + event.payoffIndex));
+  if (recorded && turns.length < 2 && (!ending || n.result === '*') && (recorded.material >= 2 || !turns.length)) {
+    const recap = voice === 'uninterested' ? recorded.brief : voice === 'enthusiastic' ? recorded.warm ?? recorded.detail :
+      voice === 'uninterested-but-interested' ? recorded.spectator ?? recorded.brief : recorded.detail;
     if (!turns.length || recorded.ply > turns[0].ply) body.push(recap);
     else body.unshift(recap);
   }
-  const conclusion = contradictory ? 'The PGN result disagrees with the terminal board position.' :
-    !ending && winner && sustained === winner && turns.length && turns.at(-1).to === winner ?
-      side(winner) + ' held the advantage through the final stretch and won.' :
-      !ending && result !== '*' && turns.length ? winner ? side(winner) + ' won the game.' : 'The recorded result was a draw.' : null;
-  // Keep the catalogue's actual ending voice when it describes verified termination.
-  const phase = endgame && turns.length && sustained === winner && winner
-    ? 'The position simplified into an endgame by ' + endgame + '.' : null;
-  return [context ?? openingLine, ...body, phase, conclusion, !contradictory && ending].filter(Boolean).join(' ');
+  if (!body.length && !context && ending) return ending;
+  const lead = context || (opening && body.length && voice !== 'uninterested' && 'The opening was the ' + opening.name + '.');
+  return [lead, ...body, ending || close].filter(Boolean).join(' ') || null;
 }

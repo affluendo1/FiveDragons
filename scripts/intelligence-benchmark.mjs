@@ -1,15 +1,14 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { Chess } from 'chess.js';
 import { River } from '../pavilion/hand.js';
 import { inspectLine, inspectMove, tacticalEpisodes } from '../pavilion/chess-evidence.js';
 import { loadOpenings } from '../pavilion/openings.js';
 import { planCoachReview, coachSummary } from '../pavilion/coach-dialogue.js';
-import { finalReview } from '../pavilion/review-results.js';
+import { files, replay } from './coach-corpus.mjs';
 import { isRedundantTemplate } from '../pavilion/coach-wording.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url));
-const root = new URL('../', import.meta.url);
 const source = JSON.parse(read('../coach-dialogue/dialogue-library-v4.2.json'));
 const runtime = JSON.parse(read('../pavilion/coach-lines.json'));
 const approvals = new Map(read('../coach-dialogue/approved-variants.txt').toString().split(/\r?\n/)
@@ -31,26 +30,12 @@ const openingBuffer = read('../public/openings.json');
 const openings = await loadOpenings(JSON.parse(openingBuffer));
 const benchmarkFile = process.argv[2];
 const measured = benchmarkFile ? Object.values(JSON.parse(readFileSync(benchmarkFile, 'utf8')))[0] : null;
-const files = [
-  'tests/fixtures/analysis-benchmark.pgn', 'tests/fixtures/analysis-stress.pgn', 'tests/fixtures/intelligence/nd3.pgn',
-  ...readdirSync(new URL('tests/fixtures/analysis-cases', root)).filter(file => file.endsWith('.pgn'))
-    .map(file => 'tests/fixtures/analysis-cases/' + file),
-];
 const coachingExamples = {};
 let rendered = 0;
 let redundant = 0;
 const redundancyExamples = new Map();
 for (const file of files) {
-  const river = River.fromPGN(read('../' + file).toString());
-  let raw = file.endsWith('analysis-benchmark.pgn') && measured ? measured.moves : [];
-  if (file.endsWith('nd3.pgn')) {
-    raw = river.tiles.map((move, i) => ({ label: 'Good', index: i + 1, move: move.san, color: move.color }));
-    // Frozen Phase 1 research comparison. The confirmed combination comes from the actual PGN.
-    raw[21] = { ...raw[21], pointLoss: .05,
-      played: { depth: 18, score: { type: 'cp', value: 344 }, pv: ['f2d3', 'f1d3', 'c5g1'] },
-      best: { depth: 18, score: { type: 'cp', value: 417 }, pv: ['f2g4', 'h3g4', 'c5g1'] } };
-  }
-  const entries = finalReview(raw, river.headers, river.tiles).entries;
+  const {river, entries} = replay(file, measured);
   for (const voice of source.personalities) {
     for (const viewer of ['both', 'w', 'b']) {
       const plan = planCoachReview(entries, river.tiles, river.headers, viewer, voice, event => {
@@ -137,7 +122,7 @@ for (const item of cohort.samples) {
   const opening = board.move(setup);
   const legalRoot = board.fen();
   const start = performance.now();
-  const episode = inspectLine(legalRoot, { pv });
+  const episode = inspectLine(legalRoot, { pv }, { previous: opening });
   probeTimes.push(performance.now() - start);
   for (const code of pv) board.move(code);
   const history = board.history({ verbose: true }).slice(1);

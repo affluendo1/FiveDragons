@@ -1,4 +1,4 @@
-import { fortuneValue } from './fortune.js';
+import { Chess } from 'chess.js';
 import { River, tileCode, handStatus } from './hand.js';
 
 export class ReviewVariations {
@@ -95,20 +95,36 @@ export class ReviewVariations {
   }
 }
 
+// Comparison bindings stay session-local. A copied relation string cannot
+// authorise speech for a different move, or survive a branch rebuild.
+const comparisonMoves = new WeakMap();
+export function comparisonForMove(comparison, move) {
+  return comparison && comparisonMoves.get(comparison) === move ? comparison : null;
+}
+
 // The caller supplies the original entry only after comparing full rooted history and engine settings.
-export function variationComparison(entry, original) {
+export function variationComparison(entry, original, move) {
   if (!entry?.matched || !original?.matched || original.provisional || entry.provisional ||
       typeof entry.move !== 'string' || typeof original.move !== 'string') return null;
   const played = entry.played, recorded = original.played;
-  const comparable = line => line?.depth >= 13 && !line.bound && line.score?.type === 'cp' && !line.score.bound;
+  const comparable = line => Number.isInteger(line?.depth) && line.depth >= 13 && Number.isFinite(line.score?.value) && !line.bound && line.score?.type === 'cp' && !line.score.bound;
   if (!comparable(played) || !comparable(recorded) || played.depth !== recorded.depth) return null;
-  const gain = fortuneValue(played.score) - fortuneValue(recorded.score);
+  if (move) {
+    if (entry.move !== move.san || entry.color !== move.color || original.color !== move.color ||
+        played.pv?.[0] !== tileCode(move) || !recorded.pv?.length) return null;
+    try { if (new Chess(move.before).move(recorded.pv[0]).san !== original.move) return null; }
+    catch { return null; }
+  }
+  const gain = played.score.value - recorded.score.value;
   const relation = original.move === entry.move ? 'replayed' : gain >= 50 ? 'stronger' : gain <= -50 ? 'weaker' :
     Math.abs(gain) <= 20 ? 'near-equivalent' : 'unresolved';
   const adverse = ['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe'].includes(entry.label);
-  const context = relation === 'replayed' && adverse ? 'repeat-original-error' :
+  const originalError = ['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe'].includes(original.label);
+  const context = relation === 'replayed' && adverse && originalError ? 'repeat-original-error' :
     relation === 'stronger' && ['Blunder', 'Catastrophe'].includes(original.label) && adverse ?
-      'improve-on-blunder' : relation === 'stronger' && !entry.constrained && entry.best?.pv?.[0] === played.pv?.[0] &&
+      'improve-on-blunder' : relation === 'stronger' && entry.constrained === false && comparable(entry.best) && entry.best.rank === 1 && entry.best?.pv?.[0] === played.pv?.[0] &&
         entry.best?.depth === played.depth && played.pv?.length ? 'find-preferred' : undefined;
-  return { originalMove: original.move, variantMove: entry.move, relation, ...(context && { context }) };
+  const result = Object.freeze({ originalMove: original.move, variantMove: entry.move, relation, ...(context && { context }) });
+  if (move) comparisonMoves.set(result, move);
+  return result;
 }

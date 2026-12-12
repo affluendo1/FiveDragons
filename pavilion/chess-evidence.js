@@ -247,11 +247,11 @@ function legalReplay(codes, hand) {
   return moves.slice(0, limit);
 }
 
-function linkSteps(steps, start) {
+function linkSteps(steps, start, previous) {
   for (const [index, step] of steps.entries()) {
     if (index < start) continue;
     const { move } = step;
-    const prior = steps[index - 1];
+    const prior = steps[index - 1] ?? (previous?.after === move.before ? { move: previous } : null);
     const reply = steps[index + 1];
     const next = steps[index + 2];
     const add = (id, headline, explanation, squares, link) => step.findings.push({
@@ -259,6 +259,21 @@ function linkSteps(steps, start) {
     });
     const followup = next && { reply: reply.move.san, payoff: next.move.san,
       payoffSquare: next.capturedSquare ?? next.move.to, payoffIndex: index + 2 };
+    // A slider hidden behind the recapturing enemy piece. Verify both captures
+    // and the line BEFORE the blocker vacates it. A generic trade is insufficient.
+    if (next?.move.captured && reply.capturedSquare === move.to && next.capturedSquare === move.to &&
+        linePiece({ type: next.move.piece }, next.move.from, move.to) && between(next.move.from, move.to, reply.move.from)) {
+      const board = new Chess(move.after);
+      const rear = pieceAt(board, next.move.from);
+      if (rear && board.attackers(reply.move.from, move.color).includes(rear.square) &&
+          !board.attackers(move.to, move.color).includes(rear.square)) {
+        add('x-ray', 'Recapture through a cleared line',
+          'After ' + move.san + ', the ' + names[reply.move.piece] + ' on ' + reply.move.from +
+          ' blocks ' + describePiece(rear) + '. If it takes with ' + reply.move.san +
+          ', it clears the line for ' + next.move.san + '.', [rear.square, reply.move.from, move.to],
+          { ...followup, attacker: rear, target: move.to });
+      }
+    }
     if (prior?.move.captured && move.captured && move.to !== prior.move.to &&
         captureValue(move) === captureValue(prior.move) && !new Chess(move.after).moves({ verbose: true })
           .some(answer => answer.captured && takenOn(answer) === move.to && captureValue(answer) >= captureValue(move))) {
@@ -277,7 +292,7 @@ function linkSteps(steps, start) {
         [move.from, move.to, next.capturedSquare], followup);
       }
     }
-    if (prior?.move.captured && next?.move.captured && next.capturedSquare === prior.move.to &&
+    if (prior?.move.captured && next?.move.captured && next.capturedSquare === prior.move.to && reply.move.from !== prior.move.to && reply.move.to !== prior.move.to &&
         move.to !== prior.move.to && (move.captured || move.san.endsWith('+'))) {
       const before = new Chess(move.before);
       if (before.moves({ verbose: true }).some(candidate => candidate.captured && takenOn(candidate) === prior.move.to)) {
@@ -322,10 +337,13 @@ function linkSteps(steps, start) {
       if (drawnKing) add('decoy', 'King drawn away from a piece', 'If the king takes with ' + reply.move.san +
         ', it stops guarding ' + target + '. Then ' + next.move.san + ' captures there in this line.',
       [guard, reply.move.to, target], { ...followup, target, defender: pieceAt(before, guard) });
-      if (!move.captured && !reply.move.captured && target !== move.to && before.get(target)?.color === opponent) {
+      if (target !== move.to && reply.move.from !== target && reply.move.to !== target && before.get(target)?.color === opponent) {
         const interposed = before.attackers(target, opponent).find(square =>
           linePiece(before.get(square), square, target) && between(square, target, move.to) &&
-          !afterReply.attackers(target, opponent).includes(square) && afterReply.get(move.to)?.color === move.color);
+          square !== reply.move.from && square !== reply.move.to &&
+          afterReply.get(square)?.color === opponent &&
+          !afterReply.attackers(target, opponent).includes(square) && afterReply.get(move.to)?.color === move.color &&
+          new Chess(move.after).get(target)?.color === opponent);
         if (interposed) add('interference', 'Defensive line blocked', move.san + ' cuts off the defender on ' +
           interposed + ' from ' + target + '. ' + next.move.san + ' takes on that square in the illustrated line.',
           [interposed, move.to, target], { ...followup, target, defender: pieceAt(before, interposed) });
@@ -349,7 +367,7 @@ function linkSteps(steps, start) {
   }
 }
 
-export function inspectLine(fen, line, { trigger = 0, source = 'engine' } = {}) {
+export function inspectLine(fen, line, { trigger = 0, source = 'engine', previous } = {}) {
   const pv = line?.pv;
   if (!pv?.length) return null;
   const board = new Chess(fen);
@@ -368,7 +386,7 @@ export function inspectLine(fen, line, { trigger = 0, source = 'engine' } = {}) 
     balance += (move.color === side ? 1 : -1) * captureValue(move);
     steps.push({ move, code: tileCode(move), findings, balance, capturedSquare: move.captured ? takenOn(move) : null });
   }
-  linkSteps(steps, trigger);
+  linkSteps(steps, trigger, previous);
   const start = steps[trigger];
   if (!start) return null;
   const initial = start.move;
@@ -463,7 +481,7 @@ export function inspectLine(fen, line, { trigger = 0, source = 'engine' } = {}) 
   };
 }
 
-export function tacticalEpisodes(fen, lines, replies = [], branches = []) {
+export function tacticalEpisodes(fen, lines, replies = [], branches = [], priorMove) {
   const best = rawScore(lines[0]?.score);
   const candidates = [...lines.slice(0, 4).filter(line => line.depth >= 6 && !line.bound && !line.score?.bound &&
     (best === null || best - rawScore(line.score) <= 140)).map(line => [line, 0]),
@@ -472,7 +490,7 @@ export function tacticalEpisodes(fen, lines, replies = [], branches = []) {
       score: { ...entry.score, value: -entry.score.value }, pv: [code, ...entry.pv] }, 1])];
   const episodes = new Map();
   for (const [line, trigger] of candidates) {
-    const episode = inspectLine(fen, line, { trigger });
+    const episode = inspectLine(fen, line, { trigger, previous: priorMove });
     if (!episode || !(episode.engineMate || episode.mate || episode.gainsMaterial || episode.connection ||
       episode.rootMotifs.some(motif => ['fork', 'pin', 'skewer', 'discovered-attack', 'discovered-check', 'sacrifice', 'promotion', 'stalemate', 'double-check', 'zwischencheck', 'zwischenzug', 'remove-defender', 'overloading',
         'deflection', 'interference', 'square-clearance', 'cross-pin', 'interposition', 'pin-break', 'desperado'].includes(motif.id)))) continue;
@@ -490,7 +508,7 @@ export function tacticalEpisodes(fen, lines, replies = [], branches = []) {
   return [...episodes.values()].sort((a, b) => b.rank - a.rank);
 }
 
-export function reviewEpisodes(entry, move, playedMoves = []) {
+export function reviewEpisodes(entry, move, playedMoves = [], previous) {
   if (!move) return [];
   const code = tileCode(move);
   const actual = [code, ...playedMoves.slice(0, 8).map(tileCode)];
@@ -499,11 +517,13 @@ export function reviewEpisodes(entry, move, playedMoves = []) {
   const safe = candidate?.pv?.[0] === code && candidate.depth >= 10 && !candidate.bound && !candidate.score?.bound;
   const recordedCandidate = playedMoves.length >= 2 && playedMoves[0].captured && playedMoves[1].captured &&
     takenOn(playedMoves[0]) !== takenOn(playedMoves[1]) && captureValue(playedMoves[0]) > captureValue(move);
-  if (!safe && !terminal && !recordedCandidate) return [];
-  const played = inspectLine(move.before, safe ? candidate : { pv: [code] });
+  const sequence = playedMoves.length >= 2 && (previous?.captured && playedMoves[1].to === previous.to ||
+    playedMoves[0].captured && playedMoves[0].to === move.to && playedMoves[1].to === move.to);
+  if (!safe && !terminal && !recordedCandidate && !sequence) return [];
+  const played = inspectLine(move.before, safe ? candidate : { pv: [code] }, { previous });
   if (!played) return [];
   const evidence = [];
-  const isConcrete = episode => episode && (episode.engineMate || episode.mate || episode.connection && episode.gainsMaterial ||
+  const isConcrete = episode => episode && (episode.engineMate || episode.mate || episode.connection && (episode.gainsMaterial || ['zwischencheck', 'zwischenzug', 'x-ray'].includes(episode.connection.mechanism)) ||
     episode.material.commitment || episode.gainsMaterial && episode.rootMotifs.length);
   const comparable = safe && comparableTacticalScores(entry.best, candidate);
   const seriousLoss = comparable && (entry.pointLoss ?? 0) >= .12 && entry.best.pv[0] !== code;
@@ -516,10 +536,10 @@ export function reviewEpisodes(entry, move, playedMoves = []) {
       connection: { mechanism: fact.id, status: 'legal', brief: fact.explanation, detail: fact.explanation } });
   }
   // Look for a recorded payoff only on promising roots and require it to occur in the recorded replay.
-  if (actual.length >= 3 && (recordedCandidate || played.connection ||
+  if (actual.length >= 3 && (sequence || recordedCandidate || played.connection ||
       played.rootMotifs.some(item => item.id === 'discovered-attack' || item.id === 'sacrifice'))) {
-    const confirmed = inspectLine(move.before, { pv: actual }, { source: 'game' });
-    if (confirmed?.connection?.mechanism === 'discovered-recovery' || confirmed?.material.recovery ||
+    const confirmed = inspectLine(move.before, { pv: actual }, { source: 'game', previous });
+    if (['discovered-recovery', 'zwischencheck', 'zwischenzug', 'x-ray'].includes(confirmed?.connection?.mechanism) || confirmed?.material.recovery ||
         confirmed?.connection?.links.some(link => link.to > link.from) && (confirmed.gainsMaterial || confirmed.mate)) {
       const predicted = evidence.findIndex(item => item.lifecycle === 'created');
       if (predicted >= 0) evidence.splice(predicted, 1);
@@ -541,7 +561,7 @@ export function reviewEpisodes(entry, move, playedMoves = []) {
     if (offered?.material.commitment && offered.connection) evidence.push({ ...offered, lifecycle: 'created' });
   }
   if (!seriousLoss) return evidence;
-  const best = inspectLine(move.before, entry.best);
+  const best = inspectLine(move.before, entry.best, { previous });
   if (isConcrete(best) && (best.engineMate || best.mate || best.gainsMaterial || best.material.recovery)) {
     evidence.push({ ...best, lifecycle: 'missed' });
   }

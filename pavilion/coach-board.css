@@ -278,3 +278,17 @@
 }
 .review-tactical-summary details .button, .review-graph-events .button { display: flex; width: 100%; }
 #review-chart .graph-point[data-tactical='true'] { stroke: var(--ink); stroke-width: 1.3; }
+
+.coach-inspector {
+  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  color: #fff4d8;
+  background: #11261f;
+  padding: .7rem;
+  border-radius: .6rem;
+  font-size: .85rem;
+}
+.coach-inspector summary { cursor: pointer; padding: .4rem 0; font-weight: 650; }
+.coach-inspector button { background: #f4d490; color: #11261f; margin: .5rem 0; padding: .65rem; }
+.coach-inspector pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; max-height: 36vh; line-height: 1.5; }

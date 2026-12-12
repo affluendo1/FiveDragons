@@ -299,7 +299,7 @@ export class FourWinds {
       const finish = (lines, unrestricted) => {
         const measured = legalMoves > 1 && lines.length < 2 && terminal !== 'mate' ? [] : lines;
         const entry = rateLedger(meta, measured, undefined, true, unrestricted);
-        const result = { ...entry, tactical: entryTactics(entry, move) };
+        const result = { ...entry, tactical: entryTactics(entry, move, [], river.tiles[river.index - 2]) };
         if (result.label !== 'Unrated') keep(this.variationCache, key, result, 48);
         return result;
       };

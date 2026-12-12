@@ -43,7 +43,10 @@ function render(evidence, variant, voice) {
     const value = evidence.fields[token];
     return !['number', 'string'].includes(typeof value) || !String(value).trim() || !safeWording(String(value));
   })) return null;
-  const text = template.replaceAll(fieldsPattern, (_, key, offset) => {
+  // Some legacy templates add the square to an already qualified checker.
+  const form = evidence.fields.checker?.endsWith(' on ' + evidence.fields.checkerSquare)
+    ? template.replace('{checker} on {checkerSquare}', '{checker}') : template;
+  const text = form.replaceAll(fieldsPattern, (_, key, offset) => {
     const value = String(evidence.fields[key]);
     return offset === 0 && /^(?:a |an |the )/.test(value) ? value[0].toUpperCase() + value.slice(1) : value;
   });
@@ -71,12 +74,22 @@ export function isRedundantTemplate(template, evidence) {
 }
 
 export function choicesFor(evidence, actor, voice, state = {}) {
-  const matching = (catalogue.pools[evidence.id] ?? []).filter(([, personality, perspective, humour, , , delivery, , , required]) =>
-    personality === voice && (perspective === 'shared' || perspective === actor) &&
-    (!humour || state.humour || voice === spectator) &&
-    (voice !== 'enthusiastic' || delivery !== 'reaction' || state.reaction || state.boundary) &&
-    required.every(guard => guard.startsWith('proof:') ? evidence.proof === guard.slice(6) : guards[guard]?.(state, evidence.fields)));
-  const choices = matching.map(variant => render(evidence, variant, voice)).filter(Boolean);
+  const choices = [];
+  for (const variant of catalogue.pools[evidence.id] ?? []) {
+    const [id, personality, perspective, humour, , tokens, delivery, , , required] = variant;
+    const reason = personality !== voice ? 'voice/slot' :
+      perspective !== 'shared' && perspective !== actor ? 'actor perspective' :
+      humour && !state.humour && voice !== spectator ? 'humour guard' :
+      voice === 'enthusiastic' && delivery === 'reaction' && !state.reaction && !state.boundary ? 'reaction guard' :
+      !required.every(guard => guard.startsWith('proof:') ? evidence.proof === guard.slice(6) :
+        guards[guard]?.(state, evidence.fields)) ? 'unsupported proof' : null;
+    const choice = !reason && render(evidence, variant, voice);
+    if (choice) choices.push(choice);
+    else if (state.diagnostics?.length < 24) {
+      const missing = tokens.find(key => evidence.fields[key] == null);
+      state.diagnostics.push({ id, reason: reason || (missing ? 'missing field ' + missing : 'redundant or unsafe wording') });
+    }
+  }
   if (choices.length) return choices;
   const pool = evidenceLines[evidence.id]?.[voice];
   if (pool) return pool.map((template, i) => {

@@ -7,8 +7,33 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--url', default='http://127.0.0.1:8852/')
 parser.add_argument('--chromium')
 parser.add_argument('--screenshots')
+parser.add_argument('--inspect', action='store_true')
 options = parser.parse_args()
-base = options.url
+base = options.url + ('?coach-debug=1' if options.inspect else '')
+
+def inspect_coach(page, consumer, ply):
+    panel = page.locator('.coach-inspector')
+    if not options.inspect:
+        expect(panel).to_have_count(0)
+        return
+    summary = panel.locator('summary')
+    summary.focus()
+    page.keyboard.press('Enter')
+    pre = panel.locator('pre')
+    expect(pre).to_contain_text('v4.2 default')
+    import json
+    trace = json.loads(pre.inner_text())
+    assert trace['consumer'] == consumer and trace['ply'] == ply
+    assert trace['text'] == page.locator('#review-selection .grade-reason').inner_text()
+    assert 'Ada' not in pre.inner_text() and 'Turing' not in pre.inner_text()
+    assert not any(v['id'].startswith('test.') for v in trace['chosen'])
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    with page.expect_download() as item:
+        panel.get_by_role('button', name='Export diagnostic JSON').click()
+    assert json.loads(item.value.path().read_text()) == trace
+    summary.click()
+    print('Inspector',page.viewport_size['width'],consumer,ply,trace['branch'],flush=True)
+
 
 def move(page, origin, target):
     page.locator('#table [data-square='+origin+']').click()
@@ -54,6 +79,7 @@ with sync_playwright() as p:
         assert not page.locator('#review-loading').is_visible()
         page.locator('#review-launch-button').click()
         expect(page.locator('#review-selection')).to_contain_text('e4')
+        inspect_coach(page, 'review', 1)
         original = page.locator('#review-selection').inner_text()
         page.locator('[data-action=review-retry]').click()
         expect(page.locator('#review-selection')).to_contain_text('Try another move')
@@ -67,9 +93,11 @@ with sync_playwright() as p:
         expect(page.locator('#review-selection')).to_contain_text('d4')
         expect(page.locator('#review-selection .grade-reason')).to_be_visible()
         expect(page.locator('#board-opening')).to_contain_text('Queen')
+        inspect_coach(page, 'experiment', 1)
         move(page,'d7','d5')
         expect(page.locator('#review-selection .grade-label')).to_be_visible(timeout=20000)
         expect(page.locator('#review-selection')).to_contain_text('d5')
+        inspect_coach(page, 'experiment', 2)
         expect(page.locator('.review-history-branch button')).to_have_count(2)
         page.locator('[data-action=review-next]').click()
         assert page.locator('#review-selection').inner_text()==original

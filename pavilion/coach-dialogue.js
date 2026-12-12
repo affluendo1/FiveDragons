@@ -1,3 +1,7 @@
+import { comparisonForMove, variationComparison } from './review-variation.js';
+import { tacticalContinuation, episodeFact } from './review-results.js';
+import { planMove, rendererVersion } from './coach-plan.js';
+import { coachTrace, debugCoach } from './coach-inspector.js';
 import { inspectLine } from './chess-evidence.js';
 import { coachingTactic, tacticalDelivery } from './coach-tactical.js';
 import { currentOpenings } from './openings.js';
@@ -111,7 +115,7 @@ function gameFacts(entries, moves, headers, run, events, openings) {
       gift: gift && bind(gift, move, fields),
       actualReply: moves[index + 1]?.san,
       claimOpen: !terminal && !ending && cases.some(item => ['threefold', 'fifty-move'].includes(item.id)),
-      critical, terminal, grade, tactic,
+      critical, terminal, grade, tactic, entry,
       quiet: !critical && !opening && !ending && !atPly.length && !event && !(entry?.decided && entry.afterChance < .12) &&
         ['Best', 'Excellent', 'Good', 'Book', 'Unrated'].includes(grade),
       adverse: ['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe'].includes(grade),
@@ -139,10 +143,10 @@ function routineDelivery(salt, facts) {
   return targets;
 }
 
-function buildPlan(moves, facts, viewer, voice, timeline, observe) {
+function buildPlan(moves, facts, viewer, voice, timeline, observe, resolver) {
   const salt = [catalogue.version, moves[0]?.before, moves.map(move => move.lan).join(' '), viewer, voice].join('/');
   const ledger = [];
-  const episodeHistory = new Map();
+
   const scenarios = {};
   const delivery = voice === 'enthusiastic' ? routineDelivery(salt, facts) : new Map();
   const humourLimit = voice === spectator ? moves.length : Math.floor(moves.length * .25);
@@ -156,9 +160,11 @@ function buildPlan(moves, facts, viewer, voice, timeline, observe) {
     const { cases, opening, ending, gift, quiet, critical, terminal, adverse, grade } = fact;
     const actor = actorFor(viewer, moves[index].color);
     const seed = salt + '/' + (index + 1);
+    const plan = planMove({ moves, index, entry: fact.entry, grade, voice, viewer, recent: ledger.slice(-8),
+      opening, terminal, quiet, expanded: Boolean(resolver || debugCoach) });
     const desired = delivery.get(index) ?? 'observation';
     const state = {
-      quiet, actualReply: fact.actualReply, claimOpen: fact.claimOpen,
+      diagnostics: debugCoach ? plan.rejected : null, quiet, actualReply: fact.actualReply, claimOpen: fact.claimOpen,
       humour: quiet && desired === 'deadpan' && humour < humourLimit && !ledger.at(-1)?.humour,
       reaction: quiet && desired === 'reaction',
     };
@@ -185,10 +191,16 @@ function buildPlan(moves, facts, viewer, voice, timeline, observe) {
     const absenceLine = absencePool[phase] && best(from(provenCase(absencePool[phase], 'scheduledCoachAbsenceEvent'), {
       boundary: true, humour: true,
     }));
-    const tactic = tacticalDelivery(fact.tactic, voice, episodeHistory.get(fact.tactic?.continuedFrom));
-    const recentlyExplained = tactic && ledger.slice(-8).some(message => message.tacticalKey === tactic.key);
-    let line = tactic && !recentlyExplained && best(from(tactic));
-    if (line) line.tacticalKey = tactic.key;
+    const rareFinish = terminal && byId('castle-mate', 'en-passant-mate', 'underpromotion-mate',
+      'promotion-stalemate', 'fools-mate', 'draw-last-queens', 'draw-stalemate-win');
+    const tactic = !rareFinish && plan.delivery;
+    const boundaryReason = phase && phase !== 'normal' ? 'legacy absence state' :
+      rareFinish || grade === 'Catastrophe' || events.length || finish && !terminal ? 'legacy event or ending' : null;
+    if (debugCoach && !resolver) plan.rejected.unshift({ route: 'v5', reason: 'pending approval · v4.2 default' });
+    const decision = !boundaryReason && resolver?.resolve(plan, ledger);
+    if (decision) observe?.({ scenario: 'v5', eligible: [], decision });
+    let line = decision?.message || (tactic && best(from(tactic)));
+    if (line && tactic) line.tacticalKey = tactic.key;
     if (!line && voice === spectator) {
       const major = cases.filter(item => spectatorCases.has(item.id));
       const lanes = terminal ? cases
@@ -225,7 +237,7 @@ function buildPlan(moves, facts, viewer, voice, timeline, observe) {
     }
     line ??= best(from(coachCase('quiet-evidence')));
     const notes = [];
-    if (!line.tacticalKey && (voice === 'enthusiastic' || voice === 'analytical')) {
+    if (!line.components && !line.tacticalKey && (voice === 'enthusiastic' || voice === 'analytical')) {
       const defence = adverse && (byId('position-alternative-defends') || byId('position-alternative-exchange'));
       const material = adverse && byId('position-material-compared');
       if (finish) notes.push(finish);
@@ -246,7 +258,7 @@ function buildPlan(moves, facts, viewer, voice, timeline, observe) {
         notes.push(best(from(coachCase('position-near-idea', close.fields))));
       }
     }
-    if (line.tacticalKey && finish) notes.push(finish);
+    if (!line.components && line.tacticalKey && finish) notes.push(finish);
     const picked = phase === 'silent' ? { ...line, text: '', canonical: '', silent: true }
       : phase === 'return-terminal' && absenceLine ? { ...line, text: [absenceLine.text, line.text].join(' ') }
         : absenceLine || composeWording(line, notes, ledger);
@@ -257,8 +269,9 @@ function buildPlan(moves, facts, viewer, voice, timeline, observe) {
     if (picked.scenario === 'near-tie' || picked.note?.scenario === 'position-near-idea') nearTies++;
     if (!picked.silent) {
       ledger.push(picked);
-      if (picked.tacticalKey) episodeHistory.set(index + 1, fact.tactic);
     }
+    if (debugCoach || resolver) picked.trace = coachTrace(plan, picked, decision,
+      boundaryReason || (!resolver ? 'v4.2 default · no production v5 approval' : undefined));
     scenarios[picked.scenario] = (scenarios[picked.scenario] ?? 0) + 1;
     return picked;
   });
@@ -279,16 +292,16 @@ function coachGame(entries, moves, headers) {
   return game;
 }
 
-export function planCoachReview(entries, moves, headers = {}, viewer = 'both', personality = catalogue.defaultPersonality, observe) {
+export function planCoachReview(entries, moves, headers = {}, viewer = 'both', personality = catalogue.defaultPersonality, observe, resolver) {
   const voice = catalogue.personalities.includes(personality) ? personality : catalogue.defaultPersonality;
   const game = coachGame(entries, moves, headers);
-  if (observe) return buildPlan(moves, game.facts, viewer, voice, game.events, observe);
-  const lens = viewer + '/' + voice;
+  if (observe || resolver) return buildPlan(moves, game.facts, viewer, voice, game.events, observe, resolver);
+  const lens = rendererVersion + '/' + viewer + '/' + voice;
   if (!game.perspectives.has(lens)) game.perspectives.set(lens, buildPlan(moves, game.facts, viewer, voice, game.events));
   return game.perspectives.get(lens);
 }
 
-export function coachPreview(move, line, viewer = 'both', voice = catalogue.defaultPersonality) {
+export function coachPreview(move, line, viewer = 'both', voice = catalogue.defaultPersonality, context = {}) {
   if (!move) return null;
   const variation = readWind(move.before, line?.pv ?? [move.lan], 5);
   const [best, reply] = variation.moves;
@@ -303,7 +316,14 @@ export function coachPreview(move, line, viewer = 'both', voice = catalogue.defa
   const seed = best.before + best.san;
   const first = best.lan !== move.lan && (action || ['uninterested', spectator].includes(voice))
     ? wording(coachCase('best-preview', { ...fields, move: move.san }), actor, voice, seed) : null;
-  const episode = line && inspectLine(move.before, line);
+  const episode = line && !line.bound && !line.score?.bound && inspectLine(move.before, line, { previous: context.history?.at(-1) });
+  if (context.resolver && episode?.connection && !best.san.endsWith('#')) {
+    const history = context.history ?? [];
+    const projected = planMove({ consumer:'preview', origin:'engine-preview', moves:[...history, best], index:history.length,
+      entry:{ tactical:[episodeFact({ ...episode, lifecycle:'created' }, best)] }, voice, viewer, grade:'Unrated' });
+    const resolved = context.resolver.resolve(projected);
+    if (resolved.message) return { ...resolved.message, trace:coachTrace(projected, resolved.message, resolved) };
+  }
   const evidence = episode?.connection;
   const linked = evidence && wording(coachCase('tactical-connection', {
     tacticalDetail: voice === 'uninterested' ? evidence.brief : evidence.detail,
@@ -332,11 +352,11 @@ export function coachBoardNote(move) {
   return null;
 }
 
-export function coachSummary(entries, headers, moves, voice = catalogue.defaultPersonality) {
+export function coachSummary(entries, headers, moves, voice = catalogue.defaultPersonality, resolver) {
   const game = coachGame(entries, moves, headers);
   game.summaryEvidence ??= gameSummaryEvidence(entries, headers, moves, game);
   game.narrative ??= reviewNarrative(entries, moves, headers);
-  if (!game.summaries.has(voice)) {
+  if (resolver || !game.summaries.has(voice)) {
     const bank = { ...catalogue, gameSummaries: catalogue.gameSummaries.filter(preset => {
       const template = preset.variants[voice] ?? preset.variants[catalogue.defaultPersonality];
       return safeWording(template.replace(/\{\w+\}/g, 'field'));
@@ -345,7 +365,8 @@ export function coachSummary(entries, headers, moves, voice = catalogue.defaultP
     const mention = !game.narrative.turns.length || (preset?.category === 'special' &&
       ['timeout', 'flag-', 'resign-', 'stalemate', 'castle-mate', 'underpromotion-mate', 'dead', 'agreement', 'ep-mate', 'threefold']
         .some(prefix => preset.id.startsWith(prefix)));
-    const text = composeGameNarrative(game.narrative, voice, mention ? preset?.text : null);
+    const text = composeGameNarrative(game.narrative, voice, mention && (!resolver || preset?.category === 'special') ? preset?.text : null, resolver, moves);
+    if (resolver) return text ? { id: preset?.id ?? 'game-narrative', text } : preset;
     game.summaries.set(voice, text ? { ...preset, id: preset?.id ?? 'game-narrative', text } : preset);
   }
   return game.summaries.get(voice);
@@ -363,13 +384,19 @@ export function coachHighlight(entry, move, largestSwing, viewer, voice = catalo
     actorFor(viewer, move.color), voice, move.before)?.text ?? detail?.text;
 }
 
-export function coachVariation(entry, move, personality = catalogue.defaultPersonality, comparison, continued) {
+export function coachVariation(entry, move, personality = catalogue.defaultPersonality, comparison, continued, context = {}) {
   const voice = catalogue.personalities.includes(personality) ? personality : catalogue.defaultPersonality;
+  const { moves = [move], index = 0, start = 0, origin = 'continuation', resolver, recent = [] } = context;
+  comparison = comparisonForMove(comparison, move);
   const seed = 'variation/' + move.before + '/' + move.san;
   const fields = { ...moveFields(move), grade: reviewGrade(entry) ?? 'Unrated' };
-  const significant = coachingTactic([...(entry.tactical ?? []), ...(continued ? [continued] : [])], fields.grade);
-  const tactical = tacticalDelivery(significant, voice);
-  let primary = tactical && wording(tactical, 'shared', voice, seed);
+  const plan = planMove({ consumer: 'experiment', origin, start, moves, index, entry, voice, comparison, continued, recent,
+    grade: fields.grade, terminal: Boolean(entry.terminal || move.san.endsWith('#')),
+    quiet: !entry.tactical?.length && ['Good','Best','Excellent','Book'].includes(fields.grade),
+    expanded: Boolean(debugCoach || resolver) });
+  if (debugCoach && !resolver) plan.rejected.unshift({ route: 'v5', reason: 'pending approval · v4.2 default' });
+  const decision = resolver?.resolve(plan, recent);
+  let primary = decision?.message || (plan.delivery && wording(plan.delivery, 'shared', voice, seed));
   if (!primary) {
     for (const item of reviewCases(entry, move)) {
       const fact = bind(item, move, fields);
@@ -381,7 +408,41 @@ export function coachVariation(entry, move, personality = catalogue.defaultPerso
     }
   }
   const relationship = comparison?.context ?? comparison?.relation;
-  const comparisonLine = relationship && wording(coachCase('variation-' + relationship, comparison), 'shared', voice, seed);
-  if (!primary) return comparisonLine ?? wording(coachCase('quiet-evidence'), 'shared', voice, seed);
-  return comparisonLine ? { ...primary, text: primary.text + ' ' + comparisonLine.text } : primary;
+  const comparisonLine = !decision?.message && relationship && wording(coachCase('variation-' + relationship, comparison), 'shared', voice, seed);
+  const picked = !primary ? comparisonLine || wording(coachCase('quiet-evidence'), 'shared', voice, seed) :
+    comparisonLine ? { ...primary, text: primary.text + ' ' + comparisonLine.text, note: comparisonLine } : primary;
+  if (debugCoach || resolver) picked.trace = coachTrace(plan, picked, decision, !resolver ? 'v4.2 default · no production v5 approval' : undefined);
+  return picked;
+}
+
+// Replay the immutable prefix in branch order. Navigation never supplies a
+// previous message. A fork has its own cache and only shares raw entry objects.
+const histories = new WeakMap();
+export function branchCoach(trial, voice, reference, resolver) {
+  const { game, start, origin, entries } = trial;
+  const key = [rendererVersion, voice, resolver?.version, start, origin].join('/');
+  let cache = histories.get(trial);
+  if (cache?.key !== key) {
+    cache = { key, rows: [] };
+    histories.set(trial, cache);
+  }
+  const rows = cache.rows;
+  for (let index = start; index < game.index; index++) {
+    const offset = index - start;
+    const state = entries[offset];
+    const move = game.tiles[index];
+    const original = reference(game, index);
+    const row = rows[offset];
+    if (row && row.state === state && row.move === move && row.original === original) continue;
+    rows.length = offset;
+    const continued = tacticalContinuation(i => entries[i - start]?.entry?.tactical,
+      index, game.tiles, { recorded: false, start });
+    const message = state?.state === 'ready' && coachVariation(state.entry, move, voice,
+      variationComparison(state.entry, original, move), continued, {
+        moves:game.tiles, index, origin, start, resolver,
+        recent:rows.slice(-8).map(prev => prev.message).filter(Boolean),
+      });
+    rows.push({ state, move, original, message });
+  }
+  return rows[game.index - start - 1]?.message;
 }

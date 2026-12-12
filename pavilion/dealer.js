@@ -11,7 +11,7 @@ import './coach-board.css';
 import './review-library.css';
 import { reviewLibraryScreen, reviewImporter } from './review-library-screen.js';
 import { readSavedReview, snapshotCompatible, storeCompletedReview, touchSavedReview } from './review-library.js';
-import { ReviewVariations, variationComparison } from './review-variation.js';
+import { ReviewVariations } from './review-variation.js';
 import releaseText from '../CHANGELOG.md?raw';
 import { Chess } from 'chess.js';
 import { River, handStatus, tileCode } from './hand.js';
@@ -26,14 +26,14 @@ import { materialWind, windName } from './open-wall.js';
 import { fullJadeRequested, recoverReview, switchJadeReview } from './jade-review.js';
 import { Sparring } from './sparring.js';
 import { showSeats, opposite } from './seats-bar.js';
-import { enrichTacticalReview, tacticalContinuation, tacticalReviewVersion } from './review-results.js';
+import { enrichTacticalReview, tacticalReviewVersion } from './review-results.js';
 import { tacticalStep } from './tactical-proof.js';
 import { tacticalEpisodes, inspectLine } from './chess-evidence.js';
 import { positionEditor } from './position-editor.js';
 import { reviewArrows } from './ledger.js';
 import { historyGrade, reviewGrade, reviewTrail } from './review-trail.js';
 import { drawMoveGrade, drawVariationNotice, drawReviewChart, drawReviewOverview, gradeBadge } from './review-screen.js';
-import { coachPreview, coachVariation, planCoachReview } from './coach-dialogue.js';
+import { coachPreview, branchCoach, planCoachReview } from './coach-dialogue.js';
 
 const byId = id => document.getElementById(id);
 const create = (tag, cls, content) => {
@@ -325,8 +325,7 @@ function resumeVariation(redraw = true) {
   }
 }
 
-function referenceForVariation(game) {
-  const root = game.index - 1;
+function referenceForVariation(game, root = game.index - 1) {
   const original = river();
   return report.reviewSettings === reviewSettingsKey(pavilion) && root >= 0 && root < original.tiles.length &&
     game.position(root).key === original.position(root).key ? report.entries[root] : null;
@@ -659,7 +658,7 @@ function drawAnalysis() {
     alertReturn = undefined;
   }
   if (positionFan.index === 2) {
-    paintSection(tacticsStack, JSON.stringify([fen, view.tactics, view.offers, view.draws, view.plans, view.features, alert, lines.map(line => [line.depth, line.score, line.pv]), pavilion.tactics, pavilion.flipped, pavilion.pieces]),
+    paintSection(tacticsStack, JSON.stringify([fen, river().tiles[river().index - 1]?.lan, view.tactics, view.offers, view.draws, view.plans, view.features, alert, lines.map(line => [line.depth, line.score, line.pv]), pavilion.tactics, pavilion.flipped, pavilion.pieces]),
       container => drawTactics(container, fen, alert));
     drawTacticPreview(fen);
   } else {
@@ -870,6 +869,11 @@ function drawTacticPreview(fen) {
   const findings = (step ?? following)?.findings ?? [];
   const targets = (step ? findings : []).flatMap(item => item.targets.map(piece => piece.square));
   const attackers = (step ? findings : []).flatMap(item => item.attackers.map(piece => piece.square));
+  const ray = episode.connection;
+  if (ray?.mechanism === 'x-ray' && index >= episode.trigger && index < ray.payoffIndex) {
+    attackers.push(ray.attacker.square);
+    targets.push(index === episode.trigger ? episode.steps[index + 1].move.from : ray.payoffSquare);
+  }
   for (const [square, cell] of tacticBoard.cells) {
     cell.toggleAttribute('data-tactic-target', targets.includes(square));
     cell.toggleAttribute('data-tactic-attacker', attackers.includes(square));
@@ -909,13 +913,14 @@ function openTactic(fen, episode, tone, focus = true) {
 let lastTacticalView;
 
 function visibleEpisodes(fen, lines, replies, offers) {
-  if (lastTacticalView?.fen === fen && lastTacticalView.lines === lines &&
+  const previous = river().tiles[river().index - 1];
+  if (lastTacticalView?.fen === fen && lastTacticalView.previous === previous && lastTacticalView.lines === lines &&
       lastTacticalView.replies === replies && lastTacticalView.offers === offers) return lastTacticalView.episodes;
   const branches = (offers ?? []).map(offer => ({
     pv: offer.pv, replyEvidence: { depth: offer.depth, score: offer.score, bound: offer.bound },
   }));
-  const episodes = tacticalEpisodes(fen, lines ?? [], replies ?? [], branches);
-  lastTacticalView = { fen, lines, replies, offers, episodes };
+  const episodes = tacticalEpisodes(fen, lines ?? [], replies ?? [], branches, previous);
+  lastTacticalView = { fen, previous, lines, replies, offers, episodes };
   return episodes;
 }
 
@@ -980,7 +985,7 @@ function drawTactics(container, fen, alert) {
         option.addEventListener('click', () => {
           const pv = [...episode.continuation.slice(0, episode.trigger + 1), reply.code];
           const checked = episode.alternatives.find(item => item.continuation[episode.trigger + 1] === reply.code);
-          const demonstration = checked ?? inspectLine(fen, { pv }, { trigger: episode.trigger, source: 'legal' });
+          const demonstration = checked ?? inspectLine(fen, { pv }, { trigger: episode.trigger, source: 'legal', previous: river().tiles[river().index - 1] });
           if (demonstration) openTactic(fen, demonstration, tone);
         });
         controls.append(option);
@@ -1287,18 +1292,15 @@ function drawReview() {
     const branchMove = trial.game.index > trial.start ? trial.game.tiles[trial.game.index - 1] : null;
     const branchEntry = state?.entry;
     if (state?.state === 'ready') {
-      const original = referenceForVariation(trial.game);
-      const continued = tacticalContinuation(i => trial.entries[i - trial.start]?.entry?.tactical,
-        trial.game.index - 1, trial.game.tiles, { recorded: false, start: trial.start });
-      drawMoveGrade(branchEntry, branchMove, 'experiment', coachVariation(branchEntry, branchMove,
-        pavilion.coachPersonality, variationComparison(branchEntry, original), continued));
+      drawMoveGrade(branchEntry, branchMove, 'experiment',
+        branchCoach(trial, pavilion.coachPersonality, referenceForVariation));
     } else drawVariationNotice(state?.state, branchMove, trial.origin);
     drawReviewArrows(state?.state === 'ready' ? reviewArrows(branchEntry, branchMove, false) : []);
     stampReviewTile(state?.state === 'ready' ? branchEntry : null, branchMove);
     byId('board-caption').hidden = true;
   } else if (reviewFan.index === 0) {
     const plan = pinned ? null : planCoachReview(report.entries, current.tiles, current.headers, viewer, pavilion.coachPersonality);
-    const dialogue = pinned ? coachPreview(move, inspected?.best, viewer, pavilion.coachPersonality)
+    const dialogue = pinned ? coachPreview(move, inspected?.best, viewer, pavilion.coachPersonality, { history: current.tiles.slice(0, current.index - 1) })
       : move ? plan.messages[current.index - 1] : { events: plan.openingEvents };
     drawMoveGrade(inspected, move, pinned ? 'best' : reviewBranch, dialogue);
   }
@@ -1409,7 +1411,7 @@ function lockReview(locked) {
 
 function publishReview(snapshot, restored = false) {
   const previous = report;
-  if (restored && snapshot.state === 'complete' && snapshot.versions.tactical !== tacticalReviewVersion) {
+  if (snapshot.state === 'complete' && snapshot.versions.tactical !== tacticalReviewVersion) {
     snapshot = { ...snapshot, entries: enrichTacticalReview(snapshot.entries, river().tiles),
       versions: { ...snapshot.versions, tactical: tacticalReviewVersion } };
   }

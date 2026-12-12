@@ -217,6 +217,9 @@ if (new Set(scenarios.map(scenario => scenario.id)).size !== scenarios.length ||
 const futureBank = process.argv[2];
 if (futureBank && !futureBank.startsWith('--')) {
   const bank = JSON.parse(readFileSync(futureBank, 'utf8'));
+  const { compileBank } = await import('./coach-compiler.mjs');
+  const result = compileBank(bank);
+  if (result.invalid) throw new Error('Invalid bank. Run coach:v5:stage for individual rejection reasons.');
   if (bank.version !== '5' || !Array.isArray(bank.variants)) throw new Error('Expected a v5 dialogue bank');
   const seen = new Set();
   const shapes = new Set();

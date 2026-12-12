@@ -7,6 +7,7 @@ from playwright.sync_api import expect, sync_playwright
 parser = argparse.ArgumentParser()
 parser.add_argument("--url", default="http://127.0.0.1:8852/")
 parser.add_argument("--chromium")
+parser.add_argument("--inspect", action="store_true")
 options = parser.parse_args()
 pgn = (Path(__file__).resolve().parents[1] / 'tests/fixtures/intelligence/nd3.pgn').read_text()
 voices = ['enthusiastic', 'analytical', 'uninterested', 'uninterested-but-interested']
@@ -19,7 +20,7 @@ with sync_playwright() as p:
         page.add_init_script("localStorage.setItem('bestmove-chess.preferences.v1',JSON.stringify({reviewMode:'fast',mode:'fast',tactics:true}))")
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
-        page.goto(options.url, wait_until='domcontentloaded')
+        page.goto(options.url + ('?coach-debug=1' if options.inspect else ''), wait_until='domcontentloaded')
         page.locator('[data-mode=review]').filter(visible=True).first.click()
         page.locator('[data-action=review-new]').click()
         page.locator('[data-import-source=pgn]').click()
@@ -41,6 +42,15 @@ with sync_playwright() as p:
             for word in ['Nd3+', 'g1', 'Bxd3', 'Bxg1']:
                 expect(coach).to_contain_text(word)
             examples[voice] = coach.inner_text()
+            if options.inspect:
+                inspector = page.locator('.coach-inspector')
+                inspector.locator('summary').click()
+                expect(inspector.locator('pre')).to_contain_text('discovered-recovery')
+                trace = json.loads(inspector.locator('pre').inner_text())
+                assert trace['voice'] == voice and trace['actor'] == 'b'
+                ray = next(c for c in trace['claims'] if c['route'] == 'tactical.discovered-attack')
+                assert ray['fields'] == {'attacker': 'the bishop on c5', 'targets': 'the knight on g1'}
+                inspector.locator('summary').click()
             page.locator('[data-ply="24"]').filter(visible=True).first.click()
             expect(coach).to_contain_text('offered with 11… Nd3+')
         assert len(set(examples.values())) >= 3
