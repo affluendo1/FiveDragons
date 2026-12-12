@@ -1,5 +1,7 @@
 # BestMove chess intelligence development audit
 
+[Phase 6.1](chess-intelligence-phase6.1.md) records the current selection rules, editorial derivative, 4,058-ID audit, whole-review and branch measurements, and rollback. The default build has zero v5 approvals.
+
 The [Phase 5 integration report](chess-intelligence-phase5.md) records the verified Phase 4 base, unchanged final Bible, [per-ID decisions](phase5/audit.csv), [proof inventory](coach-v5-routing.json), normal-path fixtures, measurements and rollback. The four coach voices can use the test catalogue in a separate local build. The default build retains v4.2 and no v5 approvals.
 
 ## Historical baseline

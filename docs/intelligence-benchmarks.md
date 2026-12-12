@@ -314,3 +314,66 @@ Node 24.24.0, npm 11.21.3. Run both builds, then `npm run coach:phase6:bench`. V
 | Index by route and voice | 50 | 0.13 | 0.16 |
 
 The 148-ply jump includes building prior choices on the first request for a lens. The process ended at 66,036,600 bytes of used JS heap with peak RSS of 299,772 KiB. Summed production JS was 821,093 bytes, 204,127 gzip, up 5,872 gzip from the archived build. Test JS was 1,106,891 bytes, 233,675 gzip, including a compact 302,493-byte candidate artefact. Production included zero known candidate IDs. Vite still warns about its large main chunk. These are local measurements, including Chromium emulation for layout. No physical device timing or population claims.
+
+## Phase 6.1
+
+[Full measurements](phase6.1/benchmark.json) · [Replays](phase6.1/stress.json) · [Rendered comparisons](phase6.1/examples.json) · [Method and staging](chess-intelligence-phase6.1.md)
+
+Run `npm run coach:phase61:bench` with Node 24, Git, tar, installed dependencies and the Phase 6 history. The first process runs the original 069ee02 implementation, the second runs the working implementation. Both read the same eight frozen and ten previously engine-reviewed games, 615 plies, four voices and three views. These are controlled diagnostics. No new engine analysis, rating inference or population accuracy estimate is involved. The original Phase 6 aggregate counts reproduced. The 99 scheduled silent plies are excluded from ordinary messages. Explain includes every ply.
+
+The additional seven deterministic legal workloads total 688 plies. The generator fixes a shared opening where applicable, seed, capture or quiet preference, and synthetic label pattern. Lengths range from 18 to 160 plies, with a 148-ply rook ending. These artificial games stress high-volume pools. The experiment exercise starts from e4 as the recorded decision, with 19 different legal alternatives, four voices and five score settings for stronger, similar, adverse improvement, weaker and a retry set containing a preferred choice. Scores are synthetic matched depth-18 inputs. They say nothing about the merits of those opening moves. Returning to the first branch checks restoration and does not add a decision.
+
+### Whole-history diversity
+
+Counts compare Phase 6 with 6.1. A hit counts once on the later message within the same game, voice, viewer and context, even if several components repeat. Rates use non-silent calls. Exact matches use the complete message. Eight-message results are retained for comparison.
+
+| Set | Calls | Whole-game exact | Current rate | Last eight | Reused ID | Same masked text | Same introduction |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Default ordinary | 7,281 | 1,482 → 161 | 2.21% | 639 → 16 | 3,644 → 2,371 | 3,168 → 2,856 | 2,861 → 1,935 |
+| Staged ordinary | 7,281 | 837 → 98 | 1.35% | 347 → 12 | 3,392 → 2,301 | 2,877 → 2,247 | 2,101 → 1,230 |
+| Staged Explain | 7,380 | 397 → 105 | 1.42% | 180 → 70 | 2,256 → 1,651 | 2,587 → 2,281 | 2,046 → 1,402 |
+| Stress ordinary | 8,166 | 1,135 → 171 | 2.09% | 292 → 16 | 4,590 → 2,991 | 4,096 → 3,008 | 2,800 → 1,779 |
+| Stress Explain | 8,256 | 897 → 142 | 1.72% | 342 → 41 | 2,777 → 2,187 | 4,036 → 3,705 | 2,558 → 1,907 |
+| Experimental | 380 | 108 → 58 | 15.26% | 108 → 50 | 356 → 279 | 339 → 235 | 301 → 217 |
+
+| Voice | Ordinary exact / calls | Explain exact / calls | Experimental exact / calls |
+|---|---:|---:|---:|
+| Enthusiastic | 24 / 1,845 | 29 / 1,845 | 13 / 95 |
+| Analytical | 15 / 1,845 | 29 / 1,845 | 13 / 95 |
+| Uninterested | 53 / 1,746 | 24 / 1,845 | 25 / 95 |
+| Uninterested but Interested | 6 / 1,845 | 23 / 1,845 | 7 / 95 |
+
+All 98 staged ordinary exact repeats were legacy-led. Of 105 Explain repeats, 104 were in the local path, which can incorporate a legacy assessment. Experiments had 52 legacy and six v5 repeats. These are leading-source categories. A mixed message counts once. ID reuse includes legacy IDs and notes where available. Local board messages have no authored ID. The JSON includes per-voice, source and length groups, fallback scenarios, selected IDs, eligible but unused counts, raw counts and per-call rates. Length groups use fewer than 60, 60–120 and over 120 plies. Source slices classify the later message, with eligibility recorded at the parent level only.
+
+The mask replaces SAN, squares, piece names, colours and numbers. Introductions count the first three words when they include something beyond common chess and function words. A different masked form qualifies as near if its informative word trigrams reach Dice 0.68 with at least three per side. A composition structure is the ordered slot/atom pattern of a multi-part message. Repeated observations use actor, route and identical observation text. Repeated humour uses tagged jokes or a small catchphrase list with matching masked wording. These are lexical proxies, with both false positives and missed paraphrases. The online selector bounds its neighbour search. Offline comparisons span the full game. Exhaustion annotations are new in 6.1. A zero in the prior exhaustion field means uninstrumented. They identify choices reused within compatible pools or across contexts, without proving every possible alternative inferior.
+
+Ordinary/Explain overlap on the same decision (identical text or shared v5 ID) fell from 3,025 to 500. Repeated positional observations fell from 237 to six in ordinary and 165 to 78 in Explain. Ordinary humour repetitions fell from 37 to 32 and from 246 to 12 under stress. Limitations remain. Distinct but similar wording went from 896 to 895 ordinary, 1,523 to 1,595 Explain, 376 to 784 default and 19 to 34 experimental. Some exact repetitions became recognisable variations. Repeated multi-part structures went from 141 to 180 ordinary and 504 to 576 Explain. A recurring short grade, coverage statement or thin comparison pool can still sound familiar. Branches and Uninterested remain the clearest gaps.
+
+### Catalogue reach and trade-offs
+
+| Context | Messages with v5 | Multi-part v5 | Distinct v5 | Eligible but unused in 6.1 |
+|---|---:|---:|---:|---:|
+| Ordinary | 4,299 → 3,864 | 373 → 618 | 318 → 426 | 89 |
+| Explain | 4,344 → 4,104 | 1,305 → 1,224 | 324 → 349 | 36 |
+| Experiments | 304 → 262 | 0 → 0 | 16 → 64 | 6 |
+
+The controlled union including summaries rose from 365 to 495 across 37 routes. This includes 127 new IDs. Across all measured workloads, 620 of 1,127 staged IDs appeared on 44 of 83 routes, including 191 new IDs. The other 507 passed targeted tests only in this measurement. Forced fixture choices never enter the natural counts. Optional repeated captions can now give way to concrete local observations. Fewer messages use v5 even though more distinct lines appear. Ordinary ordered sequences rose from 382 to 621, Explain fell from 457 to 436. There were 12 ordinary continuations, 21 Explain continuations, nine Explain consequences and 261 experimental comparisons. No staged comparison appeared in controlled Explain. The matched alternative fixture remains important. No wider scope was inferred from rarity.
+
+The analytical Nd3+ case now reads “The bishop on c5 stayed put, but now attacks the knight on g1. After Nd3+, the reply was Bxd3. Then Bxg1 recovered the offered material.” The components are `v5.tactical.discovered-attack.analytical.005` and `v5.tactical.temporary-sacrifice.analytical.007`. A weaker example is the analytical exd4 Explain message in analysis-benchmark.pgn. It correctly identifies a doubled pawn and the recorded recapture but still uses the abstract phrase “Assess adjacent-file control and mobility”. See the linked examples before approving any text.
+
+### Local cost and regression checks
+
+Node 24.24.0, npm 11.21.3. Times below are median / p95 milliseconds, single host, sequential offline replay. Rebuilds include diagnostic observation. Cached navigation measures a lookup in the ordinary default plan after the first load. A cold last-ply Explain uses a new entry array with existing move objects. Neither is a physical device rendering benchmark.
+
+| Operation | Samples per build | Phase 6 | Phase 6.1 |
+|---|---:|---:|---:|
+| Rebuild plan | 300 | 2.71 / 24.79 | 3.40 / 37.36 |
+| Sequential Explain | 15,636 | 0.19 / 0.81 | 0.21 / 1.01 |
+| Cold last-ply Explain | 25 | 50.78 / 160.49 | 58.74 / 164.84 |
+| Revisit final Explain | 300 | 0.12 / 3.33 | 0.12 / 4.23 |
+| Random ordinary lookup | 750 | <0.01 / <0.01 | <0.01 / <0.01 |
+| Experiment | 380 | 0.39 / 0.78 | 0.45 / 0.77 |
+
+One cold compilation plus indexing took 102.4 and 53.1 ms respectively. One GC-delimited estimate for the already-warm 160-ply plan and Explain caches was 891,520 and 860,576 bytes. Both samples are noisy and do not establish a speedup or memory saving. Longer first visits still cost more than sequential reading. Default Vite JS rose from 821.09 to 829.11 kB raw and 205.16 to 208.07 kB gzip. The isolated test build was 1,220.57 / 246.56 kB with a 415,926-byte compact catalogue. An ID scan found 0 / 1,127 staged IDs in default / test JS and no proof fixture paths in either. Vite still warns about large chunks.
+
+Clean baseline installation, baseline test (485), baseline build, final canonical check, routes, audit, tests (695), default and preview builds and comparison benchmark exited 0. During development isolated resolver caching, fork field provenance, historical reaction selection, rollback equality and missing fallback perspective failed checks. The final run passed after corrections. Python Playwright ran intelligence-interface.py, review-library-interface.py, tactical-coaching-interface.py and phase6-interface.py on both local targets at 1366, 390 and 320 CSS pixels. Use `--url` with each local origin and `--chromium` with the executable. The last three also use `--inspect` and the staged runs add `--candidate`. The self-hosted phase5-interface.py checked same-origin rollback and mate summaries. All nine runs exited 0. One 320 px library restore took 148 ms default and 107 ms staged. Mobile sizes are emulated. These tests cover local engine interactions and mocked imports, with no claim of live provider or physical-device verification.

@@ -47,6 +47,10 @@ The [integration audit](docs/chess-intelligence-phase5.md) covers the 4,058-comp
 
 [Explain and Game Review](docs/chess-intelligence-phase6.md) share the original board and analysis. Show line and Explain return to the current ply. New Review saves the original cursor before returning to the library. The [814 uses awaiting review](docs/phase6/queue.csv) span 78 test routes. Read the [writing handoff](coach-dialogue/phase6-writing-handoff.md) before revising any candidates. Keep the default catalogue on v4.2.
 
+## Phase 6.1 · Dialogue diversity and editorial refinement
+
+[Game-wide wording history](docs/chess-intelligence-phase6.1.md) coordinates ordinary coaching, Explain and temporary branches. The candidate has 1,127 individually tested components across 83 routes. Independent review, remaining narrow fallback pools and [measured near-duplicates](docs/intelligence-benchmarks.md#phase-61) remain open. Default v4.2 and the existing interface stay in place.
+
 ## Later release verification when directed
 
 Verify the exact independently reviewed receipts, route subset, evidence and release build. Activation and publication await Jayden’s explicit instruction.
