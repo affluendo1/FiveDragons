@@ -1,10 +1,11 @@
 import { sacrificeLedger } from './tile-ledger.js';
 import { classifyTile, expectedScore, fortuneLoss, fortuneValue } from './fortune.js';
-import { pearlLine, tileCode } from './hand.js';
+import {decisionProof, immediateDanger, investment, reliable, legalLine} from './decision-proof.js';
+import { tileCode } from './hand.js';
 import { offerRoots } from './tile-offers.js';
 import { readWind } from './open-wall.js';
 
-export const ledgerMethod = '4.1-variation-evidence';
+export const ledgerMethod = '5.0-decision-proof';
 
 const budgets = {
   fast: [70, 13, 290, .24],
@@ -20,7 +21,7 @@ export function ledgerBudget(pavilion) {
 }
 
 export function previousScore(code, reply) {
-  if (!reply) return undefined;
+  if (!reliable(reply,0)) return undefined;
   const { type, value } = reply.score;
   // A losing mate count shrinks when the player who can mate makes a move.
   const parentValue = type === 'mate' && value <= 0 ? 1 - value : -value;
@@ -44,44 +45,65 @@ export function rateLedger(meta, options, reply, verified = false, unrestricted 
     if (terminal === 'mate' || best?.pv[0] === code) best = played;
   }
   const depth = best && played ? Math.min(best.depth, played.depth) : null;
-  const compared = depth >= (verified ? 8 : 6) && (direct || terminal || Math.abs(best.depth - played.depth) <= 4);
+  const compared = reliable(best,0) && reliable(played,0) && depth >= (verified ? 8 : 6) && (direct || terminal || Math.abs(best.depth - played.depth) <= 4);
   const exact = terminal === 'mate' || legalMoves === 1;
   const beforeChance = best && expectedScore(best.score, rating);
   const afterChance = played && expectedScore(played.score, rating);
   const decided = (beforeChance <= .08 && afterChance <= .09) || (beforeChance >= .92 && afterChance >= .89);
   const loss = compared ? fortuneLoss(best.score, played.score) : Infinity;
-  const sound = Boolean(compared && !decided && !best.bound && !played.bound && !best.score.bound && !played.score.bound &&
-    beforeChance >= .42 && afterChance >= .42 && beforeChance - afterChance <= .06 && loss <= 85);
-  const proof = sound && sacrificeLedger(move.before, played.pv);
-  const compensation = proof && (proof.balance >= -1 && proof.replies.some(reply => reply.color === move.color &&
-    reply.captured && reply.to !== proof.accepted.to) || proof.checks.length >= 2 ||
-    played.score.type === 'mate' && played.score.value > 0);
-  const unique = unrestricted && options?.[1] && fortuneLoss(best.score, options[1].score) >= 125;
-  const exceptional = Boolean(compensation && played.depth >= 15 && best.depth === played.depth &&
-    (unique || proof.checks.length >= 2 || played.score.type === 'mate' ||
-      (proof.balance >= 0 && /[+#]$/.test(move.san) && proof.replies.some(reply => reply.to !== proof.accepted.to && reply.captured))));
-  const bestMaterial = compared && !decided && best.pv[0] !== code ? materialEdge(move.before, best) : 0;
-  const playedMaterial = compared && !decided && best.pv[0] !== code ? materialEdge(move.before, played) : 0;
-  const drawingChecks = compared && best.pv[0] !== code && best.score.type === 'cp' &&
-    Math.abs(best.score.value) <= 55 && afterChance <= .31 &&
-    pearlLine(move.before, best.pv.slice(0, 8)).filter(tile => tile.color === move.color && tile.san.endsWith('+')).length >= 2;
-  const grade = compared || exact ? classifyTile(best, played, unrestricted ? options?.[1] : null, exceptional, legalMoves,
-    { rating, drawingChecks, tacticalWin: bestMaterial >= 2 && bestMaterial - playedMaterial >= 2, materialLoss: -playedMaterial }) : null;
-  const naturalOffer = !verified && !exact && !decided && played?.depth >= 6 &&
+  const danger=immediateDanger(move,legalMoves,terminal);
+  const runner=unrestricted?options?.[1]:null;
+  const matched=Boolean(direct && best?.depth===direct.depth);
+  const second=best?.pv[0]===code?runner:best;
+  const needsProof=verified && matched && !exact && (loss>12 ||
+    runner && fortuneLoss(best.score,runner.score)>=125);
+  const witness=(needsProof || danger) && best ? decisionProof(move,best,played,runner,danger) : {};
+  // A legal mate in one can settle the played branch even when a timed
+  // search only returned the safer alternative. Keep raw engine scores intact.
+  if(witness.immediateMate && (!matched || !reliable(played,10) || played.score.type!=='mate'||played.score.value!==-1)){
+    played={pv:[code,danger],depth:best.depth,score:{type:'mate',value:-1},legalProof:true};
+  }
+  const sound=matched && compared && !exact && !danger && loss<=35 &&
+    beforeChance>=.42 && afterChance>=.42 && beforeChance-afterChance<=.04;
+  let proof;
+  if(sound)try{ proof=sacrificeLedger(move.before,played.pv); }catch{ /* reject stale PV */ }
+  const supported=verified && sound && proof && !(best.rank>1) && reliable(best,15) && reliable(second,15) && legalLine(move.before,second) && second.depth===best.depth &&
+    (best.pv[0]!==code || unrestricted && second.pv[0]!==code && fortuneLoss(best.score,second.score)>=115);
+  const mechanism=supported && investment(move.before,played);
+  const exceptional=Boolean(mechanism && (!decided ||
+    mechanism==='opened-line-recovery' && fortuneValue(best.score)<500 ||
+    mechanism==='forced-clearance' && second.score.type==='cp' && second.score.value<350));
+  const playedMaterial=compared && !decided && best.pv[0]!==code?materialEdge(move.before,played):0;
+  const grade=compared || exact || witness.immediateMate ? classifyTile(best,played,runner,exceptional,legalMoves,
+    {rating,...witness,investment:mechanism,materialLoss:-playedMaterial}):null;
+  const naturalOffer = !verified && !exact && reliable(played,6) && (!decided || fortuneValue(played.score)<500 || played.score.type==='mate') &&
     fortuneValue(played.score) >= -85 && offerRoots(move.before, [played]).length > 0;
   const separation = unrestricted && options?.[1] && best ? Math.max(0, beforeChance - expectedScore(options[1].score, rating)) : null;
+  const verifyChoice=!verified && !exact && reliable(best,8) && reliable(runner,8) &&
+    best.depth===runner.depth && best.pv[0]===code && separation>=.16 &&
+    fortuneLoss(best.score,runner.score)>=125 && !move.promotion;
+  const verifyGain=!verified && decided && reliable(best,8) && reliable(played,8) &&
+    best.score.type==='cp' && best.score.value>=120 && loss>=150 && best.pv[0]!==code;
   const weight = decided ? sparse ? .04 : .38 : 1;
-  const label = book && legalMoves > 1 && !terminal ? 'Book' : grade?.label ?? 'Unrated';
+  const label=book && !terminal && ['Best','Good','Excellent'].includes(grade?.label) ? 'Book' : grade?.label ?? 'Unrated';
   return { ...grade, label, index, move: move.san, color: move.color,
-    best, played, phase, book, terminal, depth, beforeChance, afterChance, sparse, provisional: !verified && !exact && Boolean(grade),
-    sacrificeCandidate: Boolean(!decided && (proof || naturalOffer)), weight, decided,
+    best, played, phase, book, terminal, depth:played?.legalProof?best.depth:depth, beforeChance,
+    afterChance:played?.legalProof?0:afterChance, sparse, provisional: !verified && !exact && Boolean(grade) && !witness.immediateMate,
+    ...(verifyChoice && {verifyChoice:true}), ...(verifyGain && {verifyGain:true}),
+    ...(danger && !witness.immediateMate && {verifyDanger:true}),
+    ...(exceptional && {investment:mechanism}),
+    ...(grade?.opportunity==='material' && {transaction:witness.transaction}),
+    sacrificeCandidate: Boolean(proof || naturalOffer), weight, decided,
     alternativeCount: options?.length ?? 0, constrained: !unrestricted,
     separation, ...(label === 'Great' && { runnerUp: options[1] }),
-    exceptional, matched: Boolean(direct && best?.depth === direct.depth), exact };
+    exceptional, matched:matched&&!played?.legalProof, exact };
 }
 
 export function ledgerPriority(entry) {
   if (entry.exact) return 0;
+  if(entry.verifyDanger || entry.immediateMate || entry.best?.score.type==='mate' && entry.best.score.value===1)return 15;
+  if(entry.verifyGain)return 8;
+  if(entry.verifyChoice)return 4;
   if (entry.label === 'Book') return 0;
   if (entry.sacrificeCandidate) return 9;
   if (entry.label === 'Unrated') return 12;
@@ -99,8 +121,9 @@ export function confirmMatingRuns(entries) {
     const mistake = entries[index];
     const before = mistake.best?.score;
     const after = mistake.played?.score;
-    if (before?.type !== 'cp' || Math.abs(before.value) > 125 ||
-        after?.type !== 'mate' || after.value < -3 || after.value >= 0) continue;
+    if (mistake.label==='Forced' || mistake.immediateMate || mistake.best?.bound || mistake.played?.bound ||
+        before?.bound || after?.bound || before?.type !== 'cp' || Math.abs(before.value) > 125 ||
+        after?.type !== 'mate' || after.value < -3 || after.value >= -1) continue;
     const distance = -after.value;
     const attack = [];
     let remaining = distance;
@@ -115,9 +138,8 @@ export function confirmMatingRuns(entries) {
       attack.push(offset);
       if (entry.terminal === 'mate') {
         changes.set(index, { ...mistake, label: 'Catastrophe', mateRun: distance });
-        attack.forEach((ply, order) => {
-          changes.set(ply, { ...entries[ply], label: order === attack.length - 1 ? 'Great' : 'Best' });
-        });
+        for(const ply of attack)if(!['Forced','Brilliant','Great'].includes(entries[ply].label))
+          changes.set(ply,{...entries[ply],label:'Best'});
         break;
       }
       remaining = score.value - 1;

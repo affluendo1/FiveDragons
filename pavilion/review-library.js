@@ -38,6 +38,12 @@ export function gameSummary(river, source = {}) {
   };
 }
 
+// Previous scores may be reused by the raw engine cache, never the grades.
+export function needsRegrade(snapshot,game,settings) {
+  return snapshot?.versions?.classification==='4.1-variation-evidence' &&
+    snapshotCompatible({...snapshot,versions:{...snapshot.versions,classification:ledgerMethod}},game,settings);
+}
+
 export function snapshotCompatible(snapshot, game, settings) {
   const { versions, entries, sides, highlights } = snapshot ?? {};
   return snapshot?.state === 'complete' && typeof settings === 'string' && snapshot.reviewSettings === settings &&

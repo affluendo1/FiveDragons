@@ -1,11 +1,11 @@
 {
   "name": "five-dragons",
-  "version": "1.12.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "npm run openings:build && node scripts/jade.mjs && vite",
-    "build": "npm run openings:build && node scripts/jade.mjs && node scripts/build-coach-workbook.mjs && vite build",
+    "build": "npm run openings:build && node scripts/jade.mjs && node scripts/build-coach-workbook.mjs && node scripts/release-build.mjs",
     "preview": "vite preview",
     "test": "node scripts/import-openings.mjs && node scripts/build-coach-dialogue.mjs --check && node scripts/v5-manifest.mjs && node scripts/coach-routes.mjs && node --test",
     "workbook:build": "node scripts/build-coach-workbook.mjs",
@@ -23,7 +23,9 @@
     "coach:phase6:bench": "node scripts/phase6-benchmark.mjs",
     "coach:phase5:bench": "node scripts/phase5-benchmark.mjs",
     "coach:phase61:audit": "node scripts/phase5-audit.mjs --phase61",
-    "coach:phase61:bench": "npm run openings:build && node scripts/phase61-compare.mjs"
+    "coach:phase61:bench": "npm run openings:build && node scripts/phase61-compare.mjs",
+    "build:release": "npm run build -- release",
+    "build:rehearsal": "npm run build -- rehearsal"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.1",

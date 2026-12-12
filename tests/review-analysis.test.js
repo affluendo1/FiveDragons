@@ -27,7 +27,7 @@ const mateInTwo = [
 
 test('confirmed short mate grades the blunder, mating moves and checkmate without changing defence', () => {
   const grades = confirmMatingRuns(mateInTwo);
-  assert.deepEqual(grades.map(entry => entry.label), ['Catastrophe', 'Best', 'Forced', 'Great']);
+  assert.deepEqual(grades.map(entry => entry.label), ['Catastrophe', 'Best', 'Forced', 'Best']);
   assert.equal(grades[0].mateRun, 2);
   assert.equal(historyGrade(grades[0]), 'Catastrophe');
   assert.equal(grades[2], mateInTwo[2]);
@@ -119,19 +119,19 @@ test('equal outcomes with a long queen conversion do not bury important decision
   assert.deepEqual(ledgerPerformance(extended, 900), ledgerPerformance(scored, 900));
 });
 
-test('a missed win differs from a move that turns a draw into a loss', () => {
-  assert.equal(classifyTile(line('f7f8q', 4, 'mate'), line('g4f5', 12)).label, 'Miss');
-  assert.equal(classifyTile(line('f7f8q', 240), line('g4f5', 5), null, false, 18, { tacticalWin: true }).label, 'Miss');
+test('scores and legacy flags alone cannot identify a missed win', () => {
+  assert.notEqual(classifyTile(line('f7f8q', 4, 'mate'), line('g4f5', 12)).label, 'Miss');
+  assert.notEqual(classifyTile(line('f7f8q', 240), line('g4f5', 5), null, false, 18, { tacticalWin: true }).label, 'Miss');
   assert.equal(classifyTile(line('f7f8q', 0), line('g4f5', -200)).label, 'Mistake');
   assert.equal(classifyTile(line('f7f8q', 240), line('g4f5', 5), null, false, 1).label, 'Forced');
 });
 
-test('a supported draw-saving check sequence can take precedence over ordinary severity', () => {
+test('two checks and a hint do not establish a drawing sequence', () => {
   const best = line('f6f7 h7h8 f7f6 h8g8', 0);
   const played = line('f6h4 h7g8', -260);
   const result = classifyTile(best, played, null, false, 20, { drawingChecks: true });
-  assert.equal(result.label, 'Miss');
-  assert.equal(result.opportunity, 'drawing-checks');
+  assert.notEqual(result.label, 'Miss');
+  assert.equal(result.opportunity, undefined);
   assert.notEqual(classifyTile(best, played, null, false, 20).label, 'Miss');
 });
 
@@ -140,7 +140,7 @@ test('final review accounts for each move and applies rare grades before publish
   assert.equal(complete.entries[0].label, 'Catastrophe');
   assert.equal(complete.sides[0].counts.Forced, 1);
   assert.equal(complete.sides[0].counts.Catastrophe, 1);
-  assert.deepEqual(complete.sides[1].counts, { Best: 1, Great: 1 });
+  assert.deepEqual(complete.sides[1].counts, { Best: 2 });
 });
 
 test('board events use the actual king and en passant capture square', () => {

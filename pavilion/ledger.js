@@ -1,3 +1,4 @@
+import { decisionMessage } from './coach-decision.js';
 import { displayFortune, fortuneValue } from './fortune.js';
 import { pearlLine, tileCode } from './hand.js';
 import { readWind, tilePurpose } from './open-wall.js';
@@ -81,9 +82,11 @@ export function ledgerPerformance(entries, context) {
 }
 
 export function gradeReason(entry, move, pinned = false) {
+  const reason=!pinned && decisionMessage(entry,move);
+  if(reason)return reason.text;
   if (!pinned && entry?.label === 'Catastrophe') {
     const attacker = entry.color === 'w' ? 'Black' : 'White';
-    return 'From a roughly equal position, this gave ' + attacker + ' a forced mate in ' + entry.mateRun + ', which they found.';
+    return 'This gave ' + attacker + ' a mating line in ' + entry.mateRun + '.';
   }
   if (entry?.terminal && !pinned) {
     if (entry.terminal === 'mate') return 'This move delivers checkmate.';

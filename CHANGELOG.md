@@ -1,5 +1,16 @@
 # Release notes
 
+## 2.0.0
+
+- Recognise opening names, variations and transpositions from 3,865 source lines. A recognised opening can still contain a mistake.
+- Follow tactical connections across moves. See how a check opens a line, which defender moved away, and whether a later capture really completes the combination.
+- Great needs a concrete resource as well as an important engine comparison. Brilliant needs a sound idea with demonstrated compensation. Miss identifies a specific chance. Allowing an immediate legal mate from a position the engine did not already consider a forced mating loss can earn Catastrophe even if the opponent overlooks it.
+- Save Game Reviews in this browser, find earlier games and reopen a review where you left it. Existing games keep their PGNs. Older grades refresh using available analysis.
+- Try alternatives for either colour directly on the board. Resume takes you back to your game with its original scores. Show line and Explain share simpler playback and return controls.
+- Ask for more detail about a move, its consequences, or a positional change. Whole-game summaries connect turning points with recorded replies and respect the documented result.
+- Four local coaching personalities keep their individual voices. Selection remembers earlier dialogue across the game and across experiments. The catalogue supports individually reviewed Bible v5 lines alongside specialised v4.2 commentary.
+- Reuse cached engine work, keep temporary experiments separate from saved history and restore earlier commentary on navigation. All explanations run locally.
+
 ## 1.12.0
 
 - Coach Bible v4.2 brings personality-specific whole-game summaries, rare-move commentary and recorded termination events.

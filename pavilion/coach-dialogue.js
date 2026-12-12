@@ -1,3 +1,4 @@
+import { decisionMessage,recordedMessage } from './coach-decision.js';
 import { history, signature } from './coach-diversity.js';
 import { extendReview, changedCoverage, observeBoard, legalEffect } from './coach-observe.js';
 import { installedCoach } from './coach-installation.js';
@@ -208,9 +209,13 @@ function buildPlan(moves, facts, viewer, voice, timeline, observe, resolver) {
     const boundaryReason = phase && phase !== 'normal' ? 'legacy absence state' :
       rareFinish || grade === 'Catastrophe' || events.length || finish && !terminal ? 'legacy event or ending' : null;
     if (debugCoach && !resolver) plan.rejected.unshift({ route: 'v5', reason: 'pending approval · v4.2 default' });
-    const decision = !boundaryReason && resolver?.resolve(plan, ledger);
+    const candidate=decisionMessage(fact.entry,moves[index],voice) ||
+      (!boundaryReason && !opening && !gift && recordedMessage(fact.entry,moves,index,voice));
+    const reason=candidate && (plan.root?plan.validated:
+      planMove({moves,index,entry:fact.entry,grade,voice,viewer,terminal,expanded:true}).validated) && candidate;
+    const decision = !reason && !boundaryReason && resolver?.resolve(plan, ledger);
     if (decision) observe?.({ scenario: 'v5', eligible: [], decision });
-    let line = decision?.message || (tactic && best(from(tactic)));
+    let line = reason || decision?.message || (tactic && best(from(tactic)));
     if (line && tactic) line.tacticalKey = tactic.key;
     // A verified recapture or real new defence is more instructive than
     // another grade reaction. Preserve specialist events and opening calls.
@@ -418,6 +423,22 @@ export function coachBoardNote(move) {
   return null;
 }
 
+function renewedMate(entries,moves,voice){
+  const [error,miss,again,mate]=entries.slice(-4);
+  const [first,declined,next,finish]=moves.slice(-4);
+  if(!finish?.san.endsWith('#') || mate?.terminal!=='mate' || miss?.opportunity!=='mate' ||
+    error?.immediateMate!==miss.best?.pv?.[0] || again?.immediateMate!==finish.lan ||
+    first.after!==declined.before || declined.after!==next.before || next.after!==finish.before ||
+    !decisionMessage(error,first) || !decisionMessage(miss,declined) || !decisionMessage(again,next))return;
+  const played=new Chess(finish.before).move(finish.lan);
+  if(played.san!==finish.san || played.after!==finish.after)return;
+  const side=finish.color==='w'?'White':'Black';
+  const available=new Chess(first.after).move(error.immediateMate).san;
+  const lead=voice==='enthusiastic'?'A second chance! ':voice===spectator?'Apparently once was not enough. ':'';
+  return lead+side+' missed '+available+' after '+first.san+' by playing '+declined.san+
+    '. After '+next.san+', '+side+' finished with '+finish.san+'.';
+}
+
 export function coachSummary(entries, headers, moves, voice = catalogue.defaultPersonality, resolver = installedCoach) {
   const game = coachGame(entries, moves, headers);
   game.summaryEvidence ??= gameSummaryEvidence(entries, headers, moves, game);
@@ -431,7 +452,11 @@ export function coachSummary(entries, headers, moves, voice = catalogue.defaultP
     const mention = !game.narrative.turns.length || (preset?.category === 'special' &&
       ['timeout', 'flag-', 'resign-', 'stalemate', 'castle-mate', 'underpromotion-mate', 'dead', 'agreement', 'ep-mate', 'threefold']
         .some(prefix => preset.id.startsWith(prefix)));
-    const ending = mention ? preset?.text : null;
+    let ending = mention ? preset?.text : null;
+    if(preset?.id==='dead' && game.narrative.boardFinish==='insufficient material')
+      ending='The game ended in a draw because neither side had enough material to give mate.';
+    if(preset?.id==='mate-detour' && game.narrative.boardFinish==='checkmate')
+      ending=renewedMate(entries,moves,voice)??ending;
     if (resolver) {
       let selected;
       const preserve = preset?.category === 'special' && !['actual-checkmate','unknown-draw','unknown-win'].includes(preset.id) || game.narrative.termination ||
@@ -470,10 +495,11 @@ export function coachVariation(entry, move, personality = catalogue.defaultPerso
   const plan = planMove({ consumer: 'experiment', viewer, origin, start, moves, index, entry, voice, comparison, continued, recent,
     grade: fields.grade, terminal: Boolean(entry.terminal || move.san.endsWith('#')),
     quiet: !entry.tactical?.length && ['Good','Best','Excellent','Book'].includes(fields.grade),
-    expanded: Boolean(debugCoach || resolver) });
+    expanded: Boolean(debugCoach || resolver || comparison || entry.immediateMate || entry.opportunity || entry.investment || ['Blunder','Mistake'].includes(entry.label)) });
   if (debugCoach && !resolver) plan.rejected.unshift({ route: 'v5', reason: 'pending approval · v4.2 default' });
-  const decision = resolver?.resolve(plan, ledger);
-  let primary = decision?.message || (plan.delivery && wording(plan.delivery, 'shared', voice, seed,{ledger}));
+  const reason=plan.validated && decisionMessage(entry,move,voice);
+  const decision = !reason && resolver?.resolve(plan, ledger);
+  let primary = reason || decision?.message || (plan.delivery && wording(plan.delivery, 'shared', voice, seed,{ledger}));
   if (!primary) {
     for (const item of reviewCases(entry, move)) {
       const fact = bind(item, move, fields);
@@ -486,8 +512,23 @@ export function coachVariation(entry, move, personality = catalogue.defaultPerso
   }
   const relationship = comparison?.context ?? comparison?.relation;
   const comparisonLine = !decision?.message && relationship && wording(coachCase('variation-' + relationship, comparison), 'shared', voice, seed,{ledger});
-  const picked = !primary ? comparisonLine || wording(coachCase('quiet-evidence'), 'shared', voice, seed,{ledger}) :
+  let picked = !primary ? comparisonLine || wording(coachCase('quiet-evidence'), 'shared', voice, seed,{ledger}) :
     comparisonLine ? { ...primary, text: primary.text + ' ' + comparisonLine.text, note: comparisonLine } : primary;
+  // The legacy comparison lane can be a single sentence for every
+  // sibling. Once spent, add a concrete changed relationship if available.
+  // Keep it separate from the evaluation, with no implied cause.
+  if(comparisonLine && !reason && plan.validated && !plan.event && !entry.terminal &&
+     history(ledger).texts.has(picked.text)){
+    const seen=history(ledger);
+    const cost=t=>seen.cost(null,t)+hash(seed+t);
+    const extra=changedCoverage(move).filter(t=>!seen.texts.has(t) &&
+      picked.text.length+t.length+1<=(voice==='uninterested'?155:voice===spectator?250:voice==='analytical'?345:285))
+      .sort((a,b)=>cost(a)-cost(b))[0];
+    if(extra){
+      const text=extra+' '+picked.text;
+      picked={...picked,text,canonical:text.toLowerCase(),shape:signature(text).shape,localObservation:extra};
+    }
+  }
   if (debugCoach || resolver) picked.trace = coachTrace(plan, picked, decision, !resolver ? 'v4.2 default · no production v5 approval' : undefined);
   return picked;
 }

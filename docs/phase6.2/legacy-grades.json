@@ -1,0 +1,1952 @@
+{
+  "brilliant": {
+    "restriction": "Retain existing binding. Reactions confer no eligibility for a grade.",
+    "records": [
+      {
+        "id": "brilliant.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "What a move! If {accept} takes the {sacPiece}, {sacOutcome}."
+      },
+      {
+        "id": "brilliant.e.02",
+        "voice": "enthusiastic",
+        "actor": "your",
+        "text": "That's a lovely idea. You can give up the {sacPiece} with {move} because {accept} leads to this: {sacOutcome}."
+      },
+      {
+        "id": "brilliant.e.03",
+        "voice": "enthusiastic",
+        "actor": "opponent",
+        "text": "Credit to your opponent here. Taking the {sacPiece} with {accept} would mean {sacOutcome}."
+      },
+      {
+        "id": "brilliant.e.04",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "The {sacPiece} is apparently expendable. If {accept}, {sacOutcome}. Brilliant."
+      },
+      {
+        "id": "brilliant.a.01",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "The offer of the {sacPiece} with {move} is sound: after {accept}, {sacOutcome}."
+      },
+      {
+        "id": "brilliant.a.02",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "The material offer on {sacSquare} with {move} is sound against {accept}: {sacOutcome}."
+      },
+      {
+        "id": "brilliant.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Nice."
+      },
+      {
+        "id": "brilliant.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Fancy."
+      },
+      {
+        "id": "brilliant.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Quite a move."
+      },
+      {
+        "id": "brilliant.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Not bad at all."
+      },
+      {
+        "id": "brilliant.u.05",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Well found."
+      },
+      {
+        "id": "brilliant.u.06",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "{move}. Interesting."
+      },
+      {
+        "id": "brilliant.ubi.01",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Brilliant! I don't know what it does, but it was really good!"
+      },
+      {
+        "id": "brilliant.ubi.02",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Brilliant from them. That's inconvenient. I was hoping they'd be less talented today."
+      },
+      {
+        "id": "brilliant.ubi.03",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "{move}! Apparently something absolutely wonderful has happened. Excellent."
+      },
+      {
+        "id": "brilliant.ubi.04",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Look at you! A brilliant move! I shall be taking absolutely none of the credit. Well, perhaps a little."
+      },
+      {
+        "id": "brilliant.ubi.05",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Well, that was spectacular. Could they kindly do something less impressive next time?"
+      },
+      {
+        "id": "brilliant.ubi.06",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "That gets an exclamation mark from me. Several, actually. I don't have a technical explanation, but I'm delighted."
+      },
+      {
+        "id": "brilliant.ubi.07",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "A brilliant move. I intend to enjoy it without turning this into a seminar."
+      }
+    ]
+  },
+  "great": {
+    "restriction": "Retain existing binding. Reactions confer no eligibility for a grade.",
+    "records": [
+      {
+        "id": "great.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "Lovely find! {playedReason}."
+      },
+      {
+        "id": "great.e.02",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{move} gets right to the heart of the position: {playedReason}. Try {badAlternative} instead and {badOutcome} becomes a problem."
+      },
+      {
+        "id": "great.e.03",
+        "voice": "enthusiastic",
+        "actor": "your",
+        "text": "That's a good one to remember. You found {move}; {playedReason}."
+      },
+      {
+        "id": "great.e.04",
+        "voice": "enthusiastic",
+        "actor": "opponent",
+        "text": "That's an excellent find from them. {playedReason}."
+      },
+      {
+        "id": "great.a.01",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{move} achieves {playedGoal}; {badAlternative} fails because {badReason}."
+      },
+      {
+        "id": "great.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Good find."
+      },
+      {
+        "id": "great.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Nice one."
+      },
+      {
+        "id": "great.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "That was important."
+      },
+      {
+        "id": "great.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Well spotted."
+      },
+      {
+        "id": "great.u.05",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "{move}. Good."
+      },
+      {
+        "id": "great.ubi.01",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Great move! See, this is why I haven't given up on this game."
+      },
+      {
+        "id": "great.ubi.02",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "That's great from them. Unfortunately, their success is not particularly convenient for us."
+      },
+      {
+        "id": "great.ubi.03",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "{move}! Something rather important has gone right. I'm happy to leave it there."
+      },
+      {
+        "id": "great.ubi.04",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Now that's more like it. Can we have a few more of those, please?"
+      },
+      {
+        "id": "great.ubi.05",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Well played by them. I was rather enjoying the possibility of them getting it wrong."
+      }
+    ]
+  },
+  "catastrophe": {
+    "restriction": "Converted longer mate only. Immediate mate uses local proof.",
+    "records": [
+      {
+        "id": "catastrophe.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "Everything changed with {move}. From an even game, {reply} gave {otherColor} mate in {afterMateDistance}. They finished with {finalMove}."
+      },
+      {
+        "id": "catastrophe.e.02",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{move} opened the door to mate in {afterMateDistance}, and {otherColor} took it. {replyReason}."
+      },
+      {
+        "id": "catastrophe.e.03",
+        "voice": "enthusiastic",
+        "actor": "your",
+        "text": "This was the decisive slip. {reply} starts the mate in {afterMateDistance} that ended the game."
+      },
+      {
+        "id": "catastrophe.e.04",
+        "voice": "enthusiastic",
+        "actor": "opponent",
+        "text": "Their {move} gave you a mate in {afterMateDistance}. You found {reply} and finished it with {finalMove}."
+      },
+      {
+        "id": "catastrophe.a.01",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{move} changes the position from approximately equal to forced mate for {otherColor} in {afterMateDistance}. The recorded finish was {actualFinishLine}."
+      },
+      {
+        "id": "catastrophe.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Well. There goes the game."
+      },
+      {
+        "id": "catastrophe.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Mate was allowed."
+      },
+      {
+        "id": "catastrophe.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "That was the turning point."
+      },
+      {
+        "id": "catastrophe.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Rather costly."
+      },
+      {
+        "id": "catastrophe.ubi.01",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Good grief. That was an extraordinary amount of trouble to create in a single turn."
+      },
+      {
+        "id": "catastrophe.ubi.02",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "I was watching a game of chess. Apparently the script has taken a turn for the worse."
+      },
+      {
+        "id": "catastrophe.ubi.03",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "That is an astonishing way for them to make the drama considerably more dramatic."
+      },
+      {
+        "id": "catastrophe.ubi.04",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "{move}. An entire plot twist in one turn. Absolutely remarkable, for all the wrong reasons."
+      }
+    ]
+  },
+  "missed-mate": {
+    "restriction": "Verified Miss has priority via reconstructed opportunity. Other missed-event labels require their original specific evidence.",
+    "records": [
+      {
+        "id": "missed-mate.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "The mate was there with {best}. {bestLine}."
+      },
+      {
+        "id": "missed-mate.e.02",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{move} lets the forced finish slip. {best} was the move to find."
+      },
+      {
+        "id": "missed-mate.e.03",
+        "voice": "enthusiastic",
+        "actor": "your",
+        "text": "You had a mate! Try {bestLine} instead."
+      },
+      {
+        "id": "missed-mate.e.04",
+        "voice": "enthusiastic",
+        "actor": "opponent",
+        "text": "They missed {best}, which would have forced mate. You're no longer facing that forced finish."
+      },
+      {
+        "id": "missed-mate.a.01",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{best} forces mate in {rootMateDistance}; {move} loses the verified mating route."
+      },
+      {
+        "id": "missed-mate.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Missed the mate."
+      },
+      {
+        "id": "missed-mate.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Mate slipped away."
+      },
+      {
+        "id": "missed-mate.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Could’ve finished it."
+      },
+      {
+        "id": "missed-mate.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "{best} was mate."
+      },
+      {
+        "id": "missed-mate.ubi.01",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "You had checkmate available! I had practically started packing up."
+      },
+      {
+        "id": "missed-mate.ubi.02",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "We were supposed to be finishing the game, not renewing the subscription."
+      },
+      {
+        "id": "missed-mate.ubi.03",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "They had a forced finish and let it go. I'm delighted by this change of programming."
+      },
+      {
+        "id": "missed-mate.42.u.013",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Mate missed."
+      },
+      {
+        "id": "missed-mate.42.u.014",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Oh dear."
+      },
+      {
+        "id": "missed-mate.42.u.015",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Could finish."
+      },
+      {
+        "id": "missed-mate.42.e.016",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "The mate was there with {best}."
+      },
+      {
+        "id": "missed-mate.42.e.017",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{best} would have kept the forced finish available."
+      },
+      {
+        "id": "missed-mate.42.a.018",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{move} loses the forced mate available with {best}."
+      },
+      {
+        "id": "missed-mate.42.ubi.019",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "There was a checkmate available! I had almost finished preparing the closing remarks."
+      },
+      {
+        "id": "missed-mate.42.ubi.020",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "We could have been finished, and instead I am still here. Astonishing."
+      },
+      {
+        "id": "missed-mate.42.ubi.021",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "A forced mate was available and the game has declined to end. I have questions."
+      },
+      {
+        "id": "missed-mate.42.ubi.022",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "I was ready to wrap this up. Apparently the king has been granted an extension."
+      },
+      {
+        "id": "missed-mate.42.ubi.023",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "The finish was right there. We have decided to keep the appointment going."
+      }
+    ]
+  },
+  "great-mate-sequence": {
+    "restriction": "Retain existing binding. Reactions confer no eligibility for a grade.",
+    "records": [
+      {
+        "id": "great-mate-sequence.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{move} is the accurate continuation. {nextMateIdea}; the forced mate stays on schedule."
+      },
+      {
+        "id": "great-mate-sequence.a.01",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{move} preserves the shortest verified mating sequence; {nextMateIdea}."
+      },
+      {
+        "id": "great-mate-sequence.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Still mate."
+      },
+      {
+        "id": "great-mate-sequence.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Getting there."
+      },
+      {
+        "id": "great-mate-sequence.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "On we go."
+      },
+      {
+        "id": "great-mate-sequence.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "One step closer."
+      },
+      {
+        "id": "great-mate-sequence.u.05",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Not long now."
+      }
+    ]
+  },
+  "perpetual-available-missed": {
+    "restriction": "Verified Miss has priority via reconstructed opportunity. Other missed-event labels require their original specific evidence.",
+    "records": [
+      {
+        "id": "perpetual-available-missed.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{best} would have held a draw with {cycleLine}. {move} misses that checking resource and leaves a losing position."
+      },
+      {
+        "id": "perpetual-available-missed.a.01",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "The perpetual-check resource {cycleLine} is available with {best}; {move} loses the draw."
+      },
+      {
+        "id": "perpetual-available-missed.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Draw gone."
+      },
+      {
+        "id": "perpetual-available-missed.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Could’ve held."
+      },
+      {
+        "id": "perpetual-available-missed.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Missed the draw."
+      },
+      {
+        "id": "perpetual-available-missed.42.ubi.006",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "There was a drawing perpetual available and it has been left unused. A very frustrating development."
+      },
+      {
+        "id": "perpetual-available-missed.42.ubi.007",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "A perfectly useful repetitive checking arrangement was available. The game has selected a less convenient alternative."
+      }
+    ]
+  },
+  "missed-capture-after-defender-left": {
+    "restriction": "Verified Miss has priority via reconstructed opportunity. Other missed-event labels require their original specific evidence.",
+    "records": [
+      {
+        "id": "missed-capture-after-defender-left.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "After {previousMove}, the {victim} on {victimSquare} lost its protection. {best} would have won it; {move} misses that chance."
+      },
+      {
+        "id": "missed-capture-after-defender-left.a.01",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "The preceding move removed adequate protection of the {victim} on {victimSquare}; {best} wins it, unlike {move}."
+      },
+      {
+        "id": "missed-capture-after-defender-left.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Missed it."
+      },
+      {
+        "id": "missed-capture-after-defender-left.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "There was a chance."
+      },
+      {
+        "id": "missed-capture-after-defender-left.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Should’ve played {best}."
+      },
+      {
+        "id": "missed-capture-after-defender-left.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Opportunity gone."
+      },
+      {
+        "id": "missed-capture-after-defender-left.u.05",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Ah well."
+      },
+      {
+        "id": "missed-capture-after-defender-left.ubi.01",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "There was material available for you to take. Instead we have decided to leave it in the shop."
+      },
+      {
+        "id": "missed-capture-after-defender-left.ubi.02",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "{best} would have picked something up. We apparently aren't accepting deliveries today."
+      },
+      {
+        "id": "missed-capture-after-defender-left.ubi.03",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "They could have taken material and didn't. How unexpectedly considerate."
+      }
+    ]
+  },
+  "missed-free-piece": {
+    "restriction": "Verified Miss has priority via reconstructed opportunity. Other missed-event labels require their original specific evidence.",
+    "records": [
+      {
+        "id": "missed-free-piece.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Missed it."
+      },
+      {
+        "id": "missed-free-piece.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "There was a chance."
+      },
+      {
+        "id": "missed-free-piece.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Should’ve played {best}."
+      },
+      {
+        "id": "missed-free-piece.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Opportunity gone."
+      },
+      {
+        "id": "missed-free-piece.u.05",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Ah well."
+      },
+      {
+        "id": "missed-free-piece.ubi.01",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "There was material available for you to take. Instead we have decided to leave it in the shop."
+      },
+      {
+        "id": "missed-free-piece.ubi.02",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "{best} would have picked something up. We apparently aren't accepting deliveries today."
+      },
+      {
+        "id": "missed-free-piece.ubi.03",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "They could have taken material and didn't. How unexpectedly considerate."
+      }
+    ]
+  },
+  "miss-tactical": {
+    "restriction": "Verified Miss has priority via reconstructed opportunity. Other missed-event labels require their original specific evidence.",
+    "records": [
+      {
+        "id": "miss-tactical.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "There was material to win with {best}: {bestLine}. {move} doesn't get the same result."
+      },
+      {
+        "id": "miss-tactical.a.01",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "The alternative {best} yields {bestNetGain} in {bestLine}; {move} misses this tactical gain."
+      },
+      {
+        "id": "miss-tactical.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Missed it."
+      },
+      {
+        "id": "miss-tactical.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "There was a chance."
+      },
+      {
+        "id": "miss-tactical.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Should’ve played {best}."
+      },
+      {
+        "id": "miss-tactical.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Opportunity gone."
+      },
+      {
+        "id": "miss-tactical.u.05",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Ah well."
+      },
+      {
+        "id": "miss-tactical.ubi.01",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "You had a chance there! I was all ready to celebrate, and now I have to put the confetti away."
+      },
+      {
+        "id": "miss-tactical.ubi.02",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Well, there goes that opportunity. It was nice knowing it."
+      },
+      {
+        "id": "miss-tactical.ubi.03",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "I was rather hoping we'd take advantage of that. Apparently not."
+      },
+      {
+        "id": "miss-tactical.ubi.04",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "They missed it! Excellent. I will not be sending them a reminder."
+      },
+      {
+        "id": "miss-tactical.ubi.05",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Your opponent had something there and left it sitting on the shelf. Fine by me."
+      }
+    ]
+  },
+  "blunder-royal-fork": {
+    "restriction": "Retain existing binding. Reactions confer no eligibility for a grade.",
+    "records": [
+      {
+        "id": "blunder-royal-fork.a.01",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "After {move}, {reply} creates a legal royal fork against the king and queen on {queenSquare}."
+      },
+      {
+        "id": "blunder-royal-fork.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Ouch."
+      },
+      {
+        "id": "blunder-royal-fork.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Oh dear."
+      },
+      {
+        "id": "blunder-royal-fork.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "That’s costly."
+      },
+      {
+        "id": "blunder-royal-fork.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Not good."
+      },
+      {
+        "id": "blunder-royal-fork.u.05",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "That was a big one."
+      }
+    ]
+  },
+  "missed-intermediate-check": {
+    "restriction": "Verified Miss has priority via reconstructed opportunity. Other missed-event labels require their original specific evidence.",
+    "records": [
+      {
+        "id": "missed-intermediate-check.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "Before taking back, there was time for {best}! Try {bestLine}."
+      },
+      {
+        "id": "missed-intermediate-check.a.01",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "The alternative {best} inserts a checking move before the expected recapture, improving the result as shown by {bestLine}."
+      },
+      {
+        "id": "missed-intermediate-check.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Missed it."
+      },
+      {
+        "id": "missed-intermediate-check.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "There was a chance."
+      },
+      {
+        "id": "missed-intermediate-check.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Should’ve played {best}."
+      },
+      {
+        "id": "missed-intermediate-check.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Opportunity gone."
+      },
+      {
+        "id": "missed-intermediate-check.u.05",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Ah well."
+      },
+      {
+        "id": "missed-intermediate-check.42.ubi.008",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "A useful intermediate check was available and has been overlooked. The sequence could have been considerably more productive."
+      },
+      {
+        "id": "missed-intermediate-check.42.ubi.009",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "The forcing move was available before the obvious reply. I was hoping somebody would make use of it."
+      }
+    ]
+  },
+  "great-unique-unconfirmed": {
+    "restriction": "Retain existing binding. Reactions confer no eligibility for a grade.",
+    "records": [
+      {
+        "id": "great-unique-unconfirmed.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{move} stands out among the moves we can compare. {playedReason}."
+      },
+      {
+        "id": "great-unique-unconfirmed.e.02",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "Lovely find. {move} {playedAction}."
+      },
+      {
+        "id": "great-unique-unconfirmed.e.03",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{move} is stronger than {runnerUp}. {playedReason}."
+      },
+      {
+        "id": "great-unique-unconfirmed.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Good find."
+      },
+      {
+        "id": "great-unique-unconfirmed.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Nice one."
+      },
+      {
+        "id": "great-unique-unconfirmed.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "That was important."
+      },
+      {
+        "id": "great-unique-unconfirmed.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Well spotted."
+      },
+      {
+        "id": "great-unique-unconfirmed.u.05",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "{move}. Good."
+      },
+      {
+        "id": "great-unique-unconfirmed.a.99",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{move} {boardAction}."
+      }
+    ]
+  },
+  "grade-only-brilliant": {
+    "restriction": "Retain existing binding. Reactions confer no eligibility for a grade.",
+    "records": [
+      {
+        "id": "grade-only-brilliant.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "What a find, {move}!"
+      },
+      {
+        "id": "grade-only-brilliant.e.02",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{move} {boardAction}. That deserves a second look."
+      },
+      {
+        "id": "grade-only-brilliant.a.01",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{move} {boardAction}; Brilliant classification, mechanism unconfirmed."
+      },
+      {
+        "id": "grade-only-brilliant.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Nice."
+      },
+      {
+        "id": "grade-only-brilliant.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Fancy."
+      },
+      {
+        "id": "grade-only-brilliant.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Quite a move."
+      },
+      {
+        "id": "grade-only-brilliant.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Not bad at all."
+      },
+      {
+        "id": "grade-only-brilliant.u.05",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Well found."
+      },
+      {
+        "id": "grade-only-brilliant.u.06",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "{move}. Interesting."
+      },
+      {
+        "id": "grade-only-brilliant.ubi.01",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Brilliant! I don't know what it does, but it was really good!"
+      },
+      {
+        "id": "grade-only-brilliant.ubi.02",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Brilliant from them. That's inconvenient. I was hoping they'd be less talented today."
+      },
+      {
+        "id": "grade-only-brilliant.ubi.03",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "{move}! Apparently something absolutely wonderful has happened. Excellent."
+      },
+      {
+        "id": "grade-only-brilliant.ubi.04",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Look at you! A brilliant move! I shall be taking absolutely none of the credit. Well, perhaps a little."
+      },
+      {
+        "id": "grade-only-brilliant.ubi.05",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Well, that was spectacular. Could they kindly do something less impressive next time?"
+      },
+      {
+        "id": "grade-only-brilliant.ubi.06",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "That gets an exclamation mark from me. Several, actually. I don't have a technical explanation, but I'm delighted."
+      },
+      {
+        "id": "grade-only-brilliant.ubi.07",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "A brilliant move. I intend to enjoy it without turning this into a seminar."
+      },
+      {
+        "id": "grade-only-brilliant.42.u.017",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Lovely."
+      },
+      {
+        "id": "grade-only-brilliant.42.u.018",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Some move."
+      },
+      {
+        "id": "grade-only-brilliant.42.u.019",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Fancy that."
+      },
+      {
+        "id": "grade-only-brilliant.42.u.020",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Very good."
+      },
+      {
+        "id": "grade-only-brilliant.42.e.021",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "What a find! {move} is worth a second look."
+      },
+      {
+        "id": "grade-only-brilliant.42.e.022",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "That’s a lovely move to have found."
+      },
+      {
+        "id": "grade-only-brilliant.42.e.023",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "Excellent work on {move}."
+      },
+      {
+        "id": "grade-only-brilliant.42.a.024",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{move} is an exceptional move; a concrete explanation is unavailable."
+      },
+      {
+        "id": "grade-only-brilliant.42.ubi.025",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Brilliant! I have no intention of explaining it, but I am thoroughly impressed."
+      },
+      {
+        "id": "grade-only-brilliant.42.ubi.026",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Look at that! I would love to pretend I saw it coming."
+      },
+      {
+        "id": "grade-only-brilliant.42.ubi.027",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "That was brilliant. My contribution to the analysis is going to be vigorous approval."
+      },
+      {
+        "id": "grade-only-brilliant.42.ubi.028",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "A brilliant move! I am temporarily very optimistic about this game."
+      },
+      {
+        "id": "grade-only-brilliant.42.ubi.029",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Well, that deserves a little ceremony. I wasn't expecting something quite that good."
+      },
+      {
+        "id": "grade-only-brilliant.42.ubi.030",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "{move}! I have no idea what inspired it, but I am delighted by the result."
+      },
+      {
+        "id": "grade-only-brilliant.42.ubi.031",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Brilliant! Finally, something to interrupt my extremely comfortable sitting position."
+      },
+      {
+        "id": "grade-only-brilliant.42.ubi.032",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "What a move. I may have to revise my expectations upwards."
+      },
+      {
+        "id": "grade-only-brilliant.42.ubi.033",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "That was excellent viewing. The explanation can be somebody else's problem."
+      },
+      {
+        "id": "grade-only-brilliant.42.ubi.034",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "A brilliant move, no less. Please remember this feeling for the next difficult decision."
+      },
+      {
+        "id": "grade-only-brilliant.42.ubi.035",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Brilliant from them! I am annoyed on your behalf and impressed on mine."
+      },
+      {
+        "id": "grade-only-brilliant.42.ubi.036",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "That is a brilliant move from the other side. I was hoping they would not be quite so good at this."
+      },
+      {
+        "id": "grade-only-brilliant.42.ubi.037",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Credit where it is due. They have made this game considerably more interesting."
+      }
+    ]
+  },
+  "grade-only-great": {
+    "restriction": "Retain existing binding. Reactions confer no eligibility for a grade.",
+    "records": [
+      {
+        "id": "grade-only-great.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "Nice find! {move}."
+      },
+      {
+        "id": "grade-only-great.e.02",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{move} {boardAction}. A particularly important choice."
+      },
+      {
+        "id": "grade-only-great.a.02",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{move} {boardAction}; Great classification. Neither a causal explanation nor uniqueness is established."
+      },
+      {
+        "id": "grade-only-great.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Good find."
+      },
+      {
+        "id": "grade-only-great.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Nice one."
+      },
+      {
+        "id": "grade-only-great.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "That was important."
+      },
+      {
+        "id": "grade-only-great.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Well spotted."
+      },
+      {
+        "id": "grade-only-great.u.05",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "{move}. Good."
+      },
+      {
+        "id": "grade-only-great.ubi.01",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Great move! See, this is why I haven't given up on this game."
+      },
+      {
+        "id": "grade-only-great.ubi.02",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "That's great from them. Unfortunately, their success is not particularly convenient for us."
+      },
+      {
+        "id": "grade-only-great.ubi.03",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "{move}! Something rather important has gone right. I'm happy to leave it there."
+      },
+      {
+        "id": "grade-only-great.ubi.04",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Now that's more like it. Can we have a few more of those, please?"
+      },
+      {
+        "id": "grade-only-great.ubi.05",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Well played by them. I was rather enjoying the possibility of them getting it wrong."
+      },
+      {
+        "id": "grade-only-great.42.u.014",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Great."
+      },
+      {
+        "id": "grade-only-great.42.u.015",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Important one."
+      },
+      {
+        "id": "grade-only-great.42.e.016",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "Great find with {move}."
+      },
+      {
+        "id": "grade-only-great.42.e.017",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "A really important move to get right."
+      },
+      {
+        "id": "grade-only-great.42.e.018",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "Nicely spotted!"
+      },
+      {
+        "id": "grade-only-great.42.a.019",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{move} is a high-impact accurate decision; uniqueness is not established."
+      },
+      {
+        "id": "grade-only-great.42.a.020",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "The move is strong, though a more specific mechanism is not available."
+      },
+      {
+        "id": "grade-only-great.42.ubi.021",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "That is a great move! I am delighted, and I will not be asking for a detailed explanation."
+      },
+      {
+        "id": "grade-only-great.42.ubi.022",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Excellent. I was beginning to wonder if this game was going to give me anything to celebrate."
+      },
+      {
+        "id": "grade-only-great.42.ubi.023",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "What a decision! That has improved my mood considerably."
+      },
+      {
+        "id": "grade-only-great.42.ubi.024",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Great move. We should probably put that somewhere safe before the game gets complicated again."
+      },
+      {
+        "id": "grade-only-great.42.ubi.025",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "That was a very good bit of chess. I am happy to offer absolutely no further insight."
+      },
+      {
+        "id": "grade-only-great.42.ubi.026",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "I approve of that one rather strongly. No follow-up questions, please."
+      },
+      {
+        "id": "grade-only-great.42.ubi.027",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Now there is a move worth making a little fuss about."
+      },
+      {
+        "id": "grade-only-great.42.ubi.028",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Lovely. Can we have a few more decisions of that general standard?"
+      },
+      {
+        "id": "grade-only-great.42.ubi.029",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "They found a great move. I would have been delighted if that had been ours."
+      },
+      {
+        "id": "grade-only-great.42.ubi.030",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "A great decision from them. Unhelpful, but I do admire the quality."
+      }
+    ]
+  },
+  "grade-only-miss": {
+    "restriction": "Verified Miss has priority via reconstructed opportunity. Other missed-event labels require their original specific evidence.",
+    "records": [
+      {
+        "id": "grade-only-miss.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "There was a better chance with {best}."
+      },
+      {
+        "id": "grade-only-miss.e.02",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{move} misses an opportunity. I’d go back to this position."
+      },
+      {
+        "id": "grade-only-miss.a.02",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{move} {boardAction}; Miss classification, resource unconfirmed."
+      },
+      {
+        "id": "grade-only-miss.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Missed it."
+      },
+      {
+        "id": "grade-only-miss.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "There was a chance."
+      },
+      {
+        "id": "grade-only-miss.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Should’ve played {best}."
+      },
+      {
+        "id": "grade-only-miss.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Opportunity gone."
+      },
+      {
+        "id": "grade-only-miss.u.05",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Ah well."
+      },
+      {
+        "id": "grade-only-miss.ubi.01",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "You had a chance there! I was all ready to celebrate, and now I have to put the confetti away."
+      },
+      {
+        "id": "grade-only-miss.ubi.02",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Well, there goes that opportunity. It was nice knowing it."
+      },
+      {
+        "id": "grade-only-miss.ubi.03",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "I was rather hoping we'd take advantage of that. Apparently not."
+      },
+      {
+        "id": "grade-only-miss.ubi.04",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "They missed it! Excellent. I will not be sending them a reminder."
+      },
+      {
+        "id": "grade-only-miss.ubi.05",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Your opponent had something there and left it sitting on the shelf. Fine by me."
+      },
+      {
+        "id": "grade-only-miss.42.u.014",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Oh well."
+      },
+      {
+        "id": "grade-only-miss.42.u.015",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Chance gone."
+      },
+      {
+        "id": "grade-only-miss.42.e.016",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "There was a real opportunity in {best}."
+      },
+      {
+        "id": "grade-only-miss.42.e.017",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{best} was the chance to take here."
+      },
+      {
+        "id": "grade-only-miss.42.a.018",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{move} misses the significant opportunity available with {best}."
+      },
+      {
+        "id": "grade-only-miss.42.ubi.019",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Well, there was a perfectly good opportunity and it has been left untouched. Remarkable restraint."
+      },
+      {
+        "id": "grade-only-miss.42.ubi.020",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "I was preparing to be very excited about that chance. It has gone now."
+      },
+      {
+        "id": "grade-only-miss.42.ubi.021",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Opportunity arrived. Opportunity departed. We were apparently not receiving visitors."
+      },
+      {
+        "id": "grade-only-miss.42.ubi.022",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "A chance on the board and nothing to show for it. That is disappointing viewing."
+      },
+      {
+        "id": "grade-only-miss.42.ubi.023",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "We had something rather useful available there. I am struggling to appreciate the alternative arrangement."
+      },
+      {
+        "id": "grade-only-miss.42.ubi.024",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "The chance has passed by. A small memorial service will be held after the game."
+      },
+      {
+        "id": "grade-only-miss.42.ubi.025",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "That was the moment! It has now become a very frustrating moment to watch."
+      },
+      {
+        "id": "grade-only-miss.42.ubi.026",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "A missed opportunity. I had already mentally arranged the celebrations."
+      },
+      {
+        "id": "grade-only-miss.42.ubi.027",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "They missed a real opportunity. I am entirely willing to accept that little reprieve."
+      },
+      {
+        "id": "grade-only-miss.42.ubi.028",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "They could have done something much more unpleasant to your position. Fortunately they did not."
+      }
+    ]
+  },
+  "grade-only-blunder": {
+    "restriction": "Retain existing binding. Reactions confer no eligibility for a grade.",
+    "records": [
+      {
+        "id": "grade-only-blunder.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "Ouch. {move} is a costly error. Try {best} instead."
+      },
+      {
+        "id": "grade-only-blunder.e.02",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{move} {boardAction}. This is a serious mistake."
+      },
+      {
+        "id": "grade-only-blunder.a.02",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{move} {boardAction}; Blunder, causal mechanism unconfirmed."
+      },
+      {
+        "id": "grade-only-blunder.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Ouch."
+      },
+      {
+        "id": "grade-only-blunder.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Oh dear."
+      },
+      {
+        "id": "grade-only-blunder.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "That’s costly."
+      },
+      {
+        "id": "grade-only-blunder.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Not good."
+      },
+      {
+        "id": "grade-only-blunder.u.05",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "That was a big one."
+      },
+      {
+        "id": "grade-only-blunder.ubi.01",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Jeez. Genuinely, what are we even doing now?"
+      },
+      {
+        "id": "grade-only-blunder.ubi.02",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "That move was absolutely dreadful. I was having a rather pleasant evening before it happened."
+      },
+      {
+        "id": "grade-only-blunder.ubi.03",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "{move}? Of all the things you could have done, we have elected to do that."
+      },
+      {
+        "id": "grade-only-blunder.ubi.04",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Well. I would like a word with whoever approved that move."
+      },
+      {
+        "id": "grade-only-blunder.ubi.05",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "That was a blunder. I was not emotionally prepared to have this conversation."
+      },
+      {
+        "id": "grade-only-blunder.ubi.06",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "I'm going to need a moment to come to terms with that decision."
+      },
+      {
+        "id": "grade-only-blunder.ubi.07",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "They've blundered! Wonderful news for us, dreadful news for the quality of this game."
+      },
+      {
+        "id": "grade-only-blunder.ubi.08",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Well, that's certainly one way for your opponent to make things more interesting."
+      },
+      {
+        "id": "grade-only-blunder.ubi.09",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "They really did play {move}. I was expecting a little more resistance."
+      },
+      {
+        "id": "grade-only-blunder.42.u.018",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Very bad."
+      },
+      {
+        "id": "grade-only-blunder.42.u.019",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Right. Wow."
+      },
+      {
+        "id": "grade-only-blunder.42.e.020",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "Ouch. {move} is a serious mistake; {best} was much better."
+      },
+      {
+        "id": "grade-only-blunder.42.e.021",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "That’s a big setback. Take another look at {best}."
+      },
+      {
+        "id": "grade-only-blunder.42.a.022",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{move} causes a major deterioration relative to {best}; the precise cause is not established."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.023",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Jeez. Genuinely, what are we even doing now?"
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.024",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "That is a dreadful move. I am going to need a moment to adjust to this new reality."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.025",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "What was the occasion for that particular decision? It has made the game considerably worse."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.026",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Good grief. That is not a small hiccup; that is a whole new problem."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.027",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "I have several questions about that move, none of which are complimentary."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.028",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "We have had a perfectly good turn available and produced that. Extraordinary."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.029",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "That is a blunder of considerable ambition. I would have preferred considerably less ambition."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.030",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Well, that is an excellent way to make the game unnecessarily difficult."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.031",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Right. I am not offering that decision a standing ovation."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.032",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "That move has really let the entire position down."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.033",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "I was enjoying the game right up until this latest administrative disaster."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.034",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "A truly unfortunate contribution to the board. I would like to register a complaint."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.035",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "What a costly decision. That turn did not need to be quite so eventful."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.036",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "I have seen the move, and unfortunately I cannot unsee it."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.037",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "They blundered! That is excellent news, provided we do something with it."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.038",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Well, they have introduced a rather large problem into their own position. I am very interested in what happens next."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.039",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "A dreadful move from the other side. Suddenly this game has my full attention."
+      },
+      {
+        "id": "grade-only-blunder.42.ubi.040",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Their position did not need that decision. I will not be lodging a complaint on your behalf."
+      }
+    ]
+  },
+  "grade-only-catastrophe": {
+    "restriction": "Retain existing binding. Reactions confer no eligibility for a grade.",
+    "records": [
+      {
+        "id": "grade-only-catastrophe.e.01",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{move} was the decisive slip into a short mating sequence."
+      },
+      {
+        "id": "grade-only-catastrophe.e.02",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "{move} allowed the mating sequence that ended the game."
+      },
+      {
+        "id": "grade-only-catastrophe.a.01",
+        "voice": "analytical",
+        "actor": "shared",
+        "text": "{move} {boardAction}; confirmed Catastrophe under the classifier’s historical conversion rule."
+      },
+      {
+        "id": "grade-only-catastrophe.u.01",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Well. There goes the game."
+      },
+      {
+        "id": "grade-only-catastrophe.u.02",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Mate was allowed."
+      },
+      {
+        "id": "grade-only-catastrophe.u.03",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "That was the turning point."
+      },
+      {
+        "id": "grade-only-catastrophe.u.04",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Rather costly."
+      },
+      {
+        "id": "grade-only-catastrophe.ubi.01",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Good grief. That was an extraordinary amount of trouble to create in a single turn."
+      },
+      {
+        "id": "grade-only-catastrophe.ubi.02",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "I was watching a game of chess. Apparently the script has taken a turn for the worse."
+      },
+      {
+        "id": "grade-only-catastrophe.ubi.03",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "That is an astonishing way for them to make the drama considerably more dramatic."
+      },
+      {
+        "id": "grade-only-catastrophe.ubi.04",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "{move}. An entire plot twist in one turn. Absolutely remarkable, for all the wrong reasons."
+      },
+      {
+        "id": "grade-only-catastrophe.42.u.012",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Disaster."
+      },
+      {
+        "id": "grade-only-catastrophe.42.u.013",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Oh. Wow."
+      },
+      {
+        "id": "grade-only-catastrophe.42.u.014",
+        "voice": "uninterested",
+        "actor": "shared",
+        "text": "Very bad."
+      },
+      {
+        "id": "grade-only-catastrophe.42.e.015",
+        "voice": "enthusiastic",
+        "actor": "shared",
+        "text": "That is a decisive setback. {move} was exceptionally costly."
+      },
+      {
+        "id": "grade-only-catastrophe.42.ubi.016",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Well. That is an enormous amount of damage for one move."
+      },
+      {
+        "id": "grade-only-catastrophe.42.ubi.017",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "The position has taken a spectacularly unfortunate turn. I did not have that on the itinerary."
+      },
+      {
+        "id": "grade-only-catastrophe.42.ubi.018",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "I was expecting a game of chess, not an extremely brief collapse in the proceedings."
+      },
+      {
+        "id": "grade-only-catastrophe.42.ubi.019",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "A catastrophic decision. That is not how I imagined this chapter ending."
+      },
+      {
+        "id": "grade-only-catastrophe.42.ubi.020",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "Good grief, the entire situation has changed. I have withdrawn my previous optimism."
+      },
+      {
+        "id": "grade-only-catastrophe.42.ubi.021",
+        "voice": "uninterested-but-interested",
+        "actor": "shared",
+        "text": "That was a remarkably effective way to create a terrible position."
+      }
+    ]
+  },
+  "ubi-missed-gift-after-blunder": {
+    "restriction": "Verified Miss has priority via reconstructed opportunity. Other missed-event labels require their original specific evidence.",
+    "records": [
+      {
+        "id": "ubi-missed-gift-after-blunder.ubi.01",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Wow. They handed you a gift on a silver platter, and you threw the platter in the bin."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.ubi.02",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "They made an enormous mistake, and you have very generously decided not to take advantage of it. Fascinating."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.ubi.03",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "The opportunity was right there. We have apparently decided that accepting it would be impolite."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.ubi.04",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "They blundered, and you missed the chance. This is becoming a very expensive game of pass the parcel."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.ubi.05",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "I was ready to celebrate their mistake. Then you played {move}. Now I have to find somewhere else to put the decorations."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.ubi.06",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "You blundered, and they didn't take advantage of it. An extremely generous return policy, apparently."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.ubi.07",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Well! They have declined the opportunity you gave them. I am delighted, if somewhat confused."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.ubi.08",
+        "voice": "uninterested-but-interested",
+        "actor": "opponent",
+        "text": "Your mistake went unpunished by that move. I would not recommend relying on this particular arrangement."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.42.ubi.009",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "They have opened the door for you and you have politely closed it again. What a remarkable exchange."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.42.ubi.010",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "A genuine opportunity, supplied courtesy of your opponent, and we have managed to leave it exactly where it was."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.42.ubi.011",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "The gift arrived. We declined delivery. I would like to understand the thinking, but I suspect I would not enjoy it."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.42.ubi.012",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "They made a dreadful move and we have responded by missing its consequence. I am running out of sensible commentary."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.42.ubi.013",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "That was the chance! The opportunity was not particularly well hidden, either."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.42.ubi.014",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "Your opponent made a significant error. You had an answer. Somehow neither of those things has become useful."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.42.ubi.015",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "I was ready to celebrate. Apparently we are returning the opportunity to its original sender."
+      },
+      {
+        "id": "ubi-missed-gift-after-blunder.42.ubi.016",
+        "voice": "uninterested-but-interested",
+        "actor": "your",
+        "text": "A blunder followed by a missed chance. The generosity on this board is getting out of hand."
+      }
+    ]
+  }
+}

@@ -214,7 +214,7 @@ test('spectrum classifies actual score losses and permits empty categories', () 
   assert.deepEqual(fiveDragons(entries).map(entry => entry?.pv[0]), ['e2e4', 'c2c4', 'g1f3', 'a2a4', undefined]);
   assert.equal(classifyTile(entries[0], line('a2a3', -251)).label, 'Blunder');
   assert.equal(classifyTile(entries[0], entries[1]).label, 'Excellent');
-  assert.equal(classifyTile(entries[0], entries[0], line('a2a3', -80)).label, 'Great');
+  assert.equal(classifyTile(entries[0], entries[0], line('a2a3', -80)).label, 'Best');
 });
 
 test('clustered scores give distinct ranked examples without inventing a blunder', () => {
@@ -241,7 +241,7 @@ test('sacrifice screen requires an accepted, sustained sacrifice within a strong
   const candidate = { ...line('d1d8', 120), pv: ['d1d8', 'd8d1', 'g1f1', 'h7h6'] };
   assert.equal(heavenlyHand(fen, [candidate, line('d1d2', -20)]), null);
   const working = { ...line('d1d3', 160), pv: ['d1d3', 'd8d3', 'h2h3', 'h7h6'] };
-  assert.equal(heavenlyHand(fen, [working, line('d1d2', -20)]).confirmed, true);
+  assert.equal(heavenlyHand(fen, [working, line('d1d2', -20)]).confirmed, false);
   assert.equal(heavenlyHand(fen, [{ ...working, depth: 9 }, line('d1d2', -20)]).confirmed, false);
 });
 

@@ -101,7 +101,7 @@ export function finalReview(entries, headers, tiles = []) {
       counts,
     };
   });
-  const pivotal = reviewed.filter(entry => !entry.decided && reviewError.has(entry.label))
+  const pivotal = reviewed.filter(entry => (!entry.decided || ['Catastrophe','Miss'].includes(entry.label)) && reviewError.has(entry.label))
     .sort((a, b) => decisionSwing(b) - decisionSwing(a));
   const strong = reviewed.find(entry => entry.label === 'Brilliant') ?? reviewed.find(entry => entry.label === 'Great');
   const turning = pivotal.find(entry => entry.best && entry.played && fortuneValue(entry.best.score) > 70 &&

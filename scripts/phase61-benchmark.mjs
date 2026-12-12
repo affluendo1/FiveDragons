@@ -12,8 +12,9 @@ import scores from '../tests/fixtures/intelligence/phase4-scores.json' with {typ
 import live from '../tests/fixtures/phase5/live-scores.json' with {type:'json'};
 const openings = readFileSync('public/openings.json');
 await loadOpenings(JSON.parse(openings));
+const release=process.argv.includes('--release');
 const prior=process.argv.includes('--prior');
-const {stage,resolverFor,enabled,fixtures,variants}=await import(prior?'./phase6-candidate.mjs':'./phase61-candidate.mjs');
+const {stage,resolverFor,enabled,fixtures,variants}=await import(release?'./phase62-release.mjs':prior?'./phase6-candidate.mjs':'./phase61-candidate.mjs');
 const started=performance.now(),artifact=stage(), staged=resolverFor(artifact);
 const compileMs=performance.now()-started;
 const games=files.map(file=>({name:file,...replay(file,scores.standard)}));
@@ -202,7 +203,8 @@ const report={compileMs,retained:retained(),cohorts:Object.fromEntries(Object.en
 for(const k of ['default/ordinary','controlled/ordinary','controlled/explain','stress/ordinary','stress/explain','branches/experiment']){
  const g=metrics[k];console.log(k,g.calls,g.served,g.multi,g.unique,g.exact,g.template,g.reusedID,g.intro,g.last8);
 }
-if(prior)writeFileSync(process.argv[2],JSON.stringify({report,samples}));
+if(release)writeFileSync(process.argv[2],JSON.stringify(report,null,2)+'\n');
+else if(prior)writeFileSync(process.argv[2],JSON.stringify({report,samples}));
 else {
   const before=JSON.parse(readFileSync(process.argv[2]));
   assert.equal(before.report.metrics['controlled/ordinary'].served,4299);

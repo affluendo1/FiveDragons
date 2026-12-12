@@ -73,7 +73,9 @@ const revisions={
 export const bank={...six.bank,variants:six.bank.variants.map((v,i)=>revisions[i]?{...v,template:revisions[i]}:v)};
 export const variants=new Map(bank.variants.map(v=>[v.id,v]));
 export const proofHash=digest(Buffer.concat([Buffer.from(six.proofHash),...[
-  'scripts/phase61-candidate.mjs','pavilion/coach-diversity.js','tests/intelligence-phase61.test.js',
+  'scripts/phase61-candidate.mjs','pavilion/decision-proof.js','pavilion/ledger-pass.js',
+  'pavilion/ledger.js','pavilion/fortune.js','pavilion/four-winds.js','pavilion/coach-decision.js','pavilion/coach-review-facts.js',
+  'tests/intelligence-phase62.test.js','tests/fixtures/phase62/stockfish.json','pavilion/coach-diversity.js','tests/intelligence-phase61.test.js',
   'tests/fixtures/phase61/cases.js','coach-dialogue/v5-phase5-to-phase6-delta.json'
 ].map(p=>readFileSync(new URL('../'+p,import.meta.url)))]));
 export const sidecar=structuredClone(six.sidecar),fixtures=structuredClone(six.fixtures);

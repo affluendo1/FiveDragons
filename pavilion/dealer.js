@@ -10,7 +10,7 @@ import './hall.css';
 import './coach-board.css';
 import './review-library.css';
 import { reviewLibraryScreen, reviewImporter } from './review-library-screen.js';
-import { readSavedReview, snapshotCompatible, storeCompletedReview, touchSavedReview } from './review-library.js';
+import { readSavedReview, needsRegrade, snapshotCompatible, storeCompletedReview, touchSavedReview } from './review-library.js';
 import { ReviewVariations } from './review-variation.js';
 import releaseText from '../CHANGELOG.md?raw';
 import { Chess } from 'chess.js';
@@ -280,7 +280,7 @@ function installReview(data, { saved = null, force = false, cursor } = {}) {
     refresh({ reuseReview: true });
     return;
   }
-  if (!force && saved) {
+  if (!force && saved && !needsRegrade(saved.snapshot,data.game,reviewSettingsKey(pavilion))) {
     publishReview({ entries: [], total: data.game.tiles.length, state: 'incompatible', done: true,
       error: 'This saved analysis uses a different engine, model or search setting.' }, true);
     drawBoard();

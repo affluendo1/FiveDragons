@@ -1,3 +1,4 @@
+import { investment, reliable, legalLine } from './decision-proof.js';
 import { sacrificeLedger } from './tile-ledger.js';
 
 export const spectrumNames = ['Best Move', 'Good Move', 'Average Move', 'Bad Move', 'Blunder'];
@@ -109,10 +110,14 @@ export function classifyTile(best, played, second, brilliant = false, legalMoves
   const actual = played.score;
   const bestChance = expectedScore(baseline, evidence.rating);
   const actualChance = expectedScore(actual, evidence.rating);
+  const delta=Math.max(0,bestChance-actualChance);
+  if (evidence.immediateMate && !(baseline.type==='mate' && baseline.value<=0))
+    return {label:'Catastrophe', loss,pointLoss:delta,mateRun:1,immediateMate:evidence.immediateMate};
+  const discovery=brilliant && evidence.investment && reliable(played,15) && best.depth===played.depth;
   if (best.pv[0] === played.pv[0]) {
     const secondChance = second && expectedScore(second.score, evidence.rating);
-    const comparable = second && best.depth === second.depth && !best.score.bound && !second.score.bound &&
-      !best.bound && !second.bound;
+    const comparable = evidence.resource && reliable(best,14) && reliable(second,14) &&
+      second.pv[0]!==best.pv[0] && best.depth===second.depth && !(baseline.type==='mate'&&baseline.value<=1);
     const onlySurvival = comparable && best.depth >= 14 && second.score.type === 'mate' &&
       second.score.value < 0 && bestChance >= .30;
     const onlyDrawing = comparable && best.depth >= 14 && bestChance >= .44 && bestChance <= .60 &&
@@ -120,10 +125,11 @@ export function classifyTile(best, played, second, brilliant = false, legalMoves
     const great = (onlySurvival || onlyDrawing) || comparable && best.depth >= 12 && best.depth === second.depth &&
       fortuneLoss(baseline, second.score) >= 125 &&
       bestChance - secondChance >= .16 && bestChance >= .38 && secondChance < .76;
-    return { label: brilliant && best.depth >= 13 ? 'Brilliant' : great ? 'Great' : 'Best', loss, pointLoss: 0 };
+    return { label: discovery ? 'Brilliant' : great ? 'Great' : 'Best', loss, pointLoss: 0,
+      ...(great && !discovery && {resource:evidence.resource}) };
   }
   if (baseline.type === 'cp' && actual.type === 'cp' && loss <= 12 && bestChance - actualChance < .034) {
-    return { label: brilliant && best.depth >= 13 ? 'Brilliant' : 'Best', loss, pointLoss: 0 };
+    return { label: discovery ? 'Brilliant' : 'Best', loss, pointLoss: 0 };
   }
 
   const pointLoss = Math.max(0, bestChance - actualChance);
@@ -137,16 +143,14 @@ export function classifyTile(best, played, second, brilliant = false, legalMoves
   }
   const allowsMate = actual.type === 'mate' && actual.value < 0 && (baseline.type !== 'mate' || baseline.value > 0);
   const suddenlyMated = allowsMate && (pointLoss >= .28 || (actual.value >= -2 && fortuneValue(baseline) > -400));
-  const missedMate = baseline.type === 'mate' && baseline.value > 0 && baseline.value <= 6 &&
-    actual.type === 'cp' && actual.value >= -80 && actualChance < .87;
-  const missedWin = evidence.tacticalWin && bestChance >= .70 && actualChance >= .25 && actualChance <= .63 &&
-    pointLoss >= .17 && loss >= 100;
-  const missedDraw = evidence.drawingChecks && baseline.type === 'cp' && Math.abs(baseline.value) <= 55 &&
-    actualChance <= .31 && pointLoss >= .16;
-  const opportunity = missedDraw ? 'drawing-checks' : missedMate ? 'mate' : missedWin ? 'material' : undefined;
+  // An opportunity is an independently verified line, never a loss band.
+  // Prefer a fresh decisive collapse to material a player could have won.
+  const collapse=bestChance>=.55 && actualChance<.22;
+  const opportunity=!allowsMate && !collapse ? evidence.missed : undefined;
   let label = suddenlyMated ? 'Blunder' : opportunity ? 'Miss' : standardGrade(pointLoss + conversionLoss);
-  if (evidence.materialLoss >= 2 && loss >= 130 && pointLoss < .12) label = pointLoss < .085 ? 'Inaccuracy' : 'Mistake';
-  if (brilliant && best.depth >= 13 && ['Excellent', 'Good'].includes(label)) label = 'Brilliant';
+  if (evidence.materialLoss >= 2 && loss >= 130 && pointLoss < .12 && !opportunity && !allowsMate)
+    label = pointLoss < .085 ? 'Inaccuracy' : 'Mistake';
+  if (discovery && ['Excellent','Good'].includes(label)) label = 'Brilliant';
   return { label, loss, pointLoss, conversionLoss, opportunity };
 }
 
@@ -158,6 +162,7 @@ export function heavenlyHand(fen, lines) {
   try { evidence = sacrificeLedger(fen, best.pv); } catch { return null; }
   if (!evidence || (!evidence.checks.length && !/[+#]$/.test(evidence.offer.san) &&
       best.score.type !== 'mate' && fortuneValue(best.score) < 65)) return null;
-  const confirmed = best.depth >= 13 && fortuneLoss(best.score, second.score) >= 115;
+  const confirmed = Boolean(reliable(second,15) && best.depth===second.depth &&
+    best.pv[0]!==second.pv[0] && fortuneLoss(best.score,second.score)>=115 && legalLine(fen,second) && investment(fen,best));
   return { entry: best, confirmed, conceded: evidence.given * 100, evidence };
 }

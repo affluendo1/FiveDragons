@@ -1,3 +1,4 @@
+import { decisionMessage,recordedMessage } from './coach-decision.js';
 import {hash} from './coach-wording.js';
 import { Chess } from 'chess.js';
 import { reviewDetailPlan, planCoachReview } from './coach-dialogue.js';
@@ -115,7 +116,10 @@ function prepare(entries,moves,headers,index,viewer,voice,diverse) {
       }
     }
   }
-  return {fact,plan,history,board,forced,event,finish,comparison};
+  const reason=plan.validated && (decisionMessage(entry,move,voice,true) ||
+    (!finish && !fact.events.length && !fact.ending && recordedMessage(entry,moves,index,voice,true)));
+  if(reason)plan.claims=[];
+  return {fact,plan,history,board,forced,event,finish,comparison,reason};
 }
 
 function decide(resolver,prepared,entries,moves,headers,index,viewer,voice) {
@@ -164,6 +168,11 @@ export function explainReview(entries,moves,headers,index,viewer='both',voice='a
   const ordinary = () => planCoachReview(entries,moves,headers,viewer,voice,null,null).messages[index];
   if (!plan.validated) {
     text = 'Only the board position can be verified here. '+mobility(move);
+  } else if (prepared.reason) {
+    text=prepared.reason.text;
+    const codes=prepared.reason.codes;
+    demo={moves:replay(move,codes),source:prepared.reason.recorded?'recorded':codes[0]===move.lan?'illustration':'alternative'};
+    arrows=[];
   } else if (finish) {
     if (finish.id.endsWith('mate') && finish.id!=='stalemate') {
       const king = finish.targets[0]?.square, hand=new Chess(move.after);
@@ -297,18 +306,18 @@ export function explainReview(entries,moves,headers,index,viewer='both',voice='a
       if (text.length+extra.length+1<=limit) demo={moves:[move,reply],source:'recorded'};
     }
   }
-  if (plan.validated && move.captured && !fact.terminal && !fact.ending && !event && !fact.adverse &&
+  if (!prepared.reason && plan.validated && move.captured && !fact.terminal && !fact.ending && !event && !fact.adverse &&
       !extra && !comparison.length && handPhase(new Chess(move.before))!=='Endgame' &&
       handPhase(new Chess(move.after))==='Endgame' && moves.slice(index,index+4).length===4 &&
       moves.slice(index,index+4).every((m,j)=>m.before===moves[index+j-1]?.after && handPhase(new Chess(m.after))==='Endgame'))
     extra='After this capture, the remaining material puts the game in the endgame.';
-  if (!extra && !forced && !finish && !fact.terminal && !fact.ending && !fact.adverse && !event &&
+  if (!prepared.reason && !extra && !forced && !finish && !fact.terminal && !fact.ending && !fact.adverse && !event &&
       plan.validated && !comparison.length && (!picked || !short)) {
     const support=legalEffect(move,moves[index-1]);
     if (!move.captured && support && !text.includes(support) && !board.motif &&
         !board.detail?.text.includes(move.to) && !has('exchange-or-castle')) extra=support;
   }
-  if (!picked && !extra && !fact.terminal && !fact.ending && !forced && !event && !finish && !fact.adverse && !short && plan.validated) {
+  if (!prepared.reason && !picked && !extra && !fact.terminal && !fact.ending && !forced && !event && !finish && !fact.adverse && !short && plan.validated) {
     const point=mobility(move);
     if (!text.includes(point) && !point.startsWith('From '+move.to+',') && !point.includes(' moved from ')) extra=point;
   }

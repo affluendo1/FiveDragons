@@ -145,16 +145,16 @@ test('close engine choices are named and quiet development names the piece and s
 });
 
 test('a Great move compares the verified runner-up and gives the concrete consequence', () => {
-  const game = River.fromPGN('1. f3 e5 2. Nc3 Nf6 3. d4 *');
+  const game = River.fromPGN('1. f3 e5 2. g3 Nf6 3. d4 *');
   const move = game.tiles[2];
-  const best = line(new Chess(move.before), ['Nc3', 'Nf6', 'd4'], 5);
+  const best = line(new Chess(move.before), ['g3', 'Nf6', 'd4'], 5);
   const runner = line(new Chess(move.before), ['g4', 'Qh4#'], -1, 'mate');
   const entry = rateLedger({ move, legalMoves: 19, index: 3 }, [best, runner], null, true);
   assert.equal(entry.label, 'Great');
   assert.strictEqual(entry.runnerUp, runner);
   const review = planCoachReview([null, null, entry], game.tiles, game.headers);
   assert.equal(review.messages[2].scenario, 'great-alternative-mate');
-  assert.match(review.messages[2].text, /Nc3.*g4.*Qh4#/);
+  assert.match(review.messages[2].text, /g3.*g4.*Qh4#/);
 });
 
 test('a blunder names the capture on the board and how the stronger move adds a defender', () => {

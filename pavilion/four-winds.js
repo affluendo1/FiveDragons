@@ -325,7 +325,7 @@ export class FourWinds {
           original.best.depth === measured.depth) {
         const lines = [original.best, original.runnerUp, measured].filter(safe)
           .filter((line, i, all) => all.findIndex(other => other.pv[0] === line.pv[0]) === i);
-        return finish(lines, Boolean(original.runnerUp && !original.constrained));
+        if(lines.length>=2 && original.matched)return finish(lines, Boolean(original.runnerUp && !original.constrained));
       }
       const time = Math.max(360, Math.min(1350, budget.verifyTime));
       let options = await read(Math.min(3, legalMoves), undefined, time);
@@ -522,7 +522,7 @@ export class FourWinds {
             }
           }
           if (options.length >= 2 && refined.label !== 'Unrated' &&
-              (refined.depth >= (reviewed[index].depth ?? 0) || reviewed[index].label === 'Unrated')) {
+              (refined.immediateMate || refined.opportunity && reviewed[index].provisional || refined.depth >= (reviewed[index].depth ?? 0) || reviewed[index].label === 'Unrated')) {
             if (refined.separation == null && refined.best?.pv[0] === reviewed[index].best?.pv[0]) {
               refined.separation = reviewed[index].separation;
             }

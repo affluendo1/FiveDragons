@@ -46,7 +46,7 @@ export function reviewNarrative(entries, moves, headers = {}) {
       consequence.continuation[0] === move.lan && actual.san === consequence.reply && actual.captured &&
       ['capture-attacker','abandoned-defence','unsound-offer'].includes(consequence.mechanism)
       ? turnLabel(actual) : null;
-    return [{ realised, id: 'turn-' + ply, type: to === 'equal' ? 'equaliser' : from === 'equal' ? 'advantage' : 'reversal',
+    return [{ realised, captured:realised && actual.captured, id: 'turn-' + ply, type: to === 'equal' ? 'equaliser' : from === 'equal' ? 'advantage' : 'reversal',
       ply, phase: entry.phase, move: turnLabel(move), from, to, beneficiary, delta, holds, consequence,
       significance: delta + holds * .065 + (consequence ? .08 : 0) }];
   });
@@ -175,6 +175,9 @@ function causeText(event, voice) {
   if (!cause) return '';
   const { realised } = event;
   if (realised) {
+    if(cause.mechanism==='unsound-offer' && event.captured==='r')
+      return voiceText(voice,'Look at how '+realised+' takes the rook.',
+        realised+' captured the rook.',realised+' took the rook.', 'The rook left the premises with '+realised+'.');
     const effect = cause.mechanism === 'abandoned-defence' ? 'the defender stopped guarding ' + cause.target :
       cause.mechanism === 'capture-attacker' ? 'the attacker was exposed' : 'the offer was left open';
     return voiceText(voice, 'Watch what changed here. Once ' + effect + ', ' + realised + ' took advantage.',

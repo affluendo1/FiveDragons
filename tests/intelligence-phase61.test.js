@@ -9,7 +9,7 @@ import {history,signature,similar} from '../pavilion/coach-diversity.js';
 import {ReviewVariations} from '../pavilion/review-variation.js';
 import {createResolver} from '../pavilion/coach-compose.js';
 import {compileBank,digest,fingerprint,manifest} from '../scripts/coach-compiler.mjs';
-import {stage,variants,resolverFor,edits,fixtures,bank,sidecar,fileHash,reviewedArtifact,enabled} from '../scripts/phase61-candidate.mjs';
+import {stage,proofHash,variants,resolverFor,edits,fixtures,bank,sidecar,fileHash,reviewedArtifact,enabled} from '../scripts/phase61-candidate.mjs';
 import {example} from './fixtures/phase61/cases.js';
 import {play,line,readings} from './fixtures/phase5/cases.js';
 
@@ -64,7 +64,10 @@ test('canonical bytes, derivative, guards and stale authorisations',()=>{
     assert.notEqual(revision.originalFingerprint,revision.revisedFingerprint);
     assert.equal(sidecar.variants[v.id].fingerprint,revision.revisedFingerprint);
   });
-  assert.equal(digest(JSON.stringify(sidecar)),digest(JSON.stringify(JSON.parse(readFileSync('docs/phase6.1/sidecar.json')))));
+  const prior=JSON.parse(readFileSync('docs/phase6.1/blockers.json'));
+  const archive=readFileSync('docs/phase6.1/sidecar.json','utf8');
+  assert.equal(digest(JSON.stringify(JSON.parse(archive))),prior.guardHash);
+  assert.deepEqual(JSON.parse(archive.replaceAll(prior.proofHash,proofHash)),sidecar);
   assert.equal(new Set(Object.values(fixtures).flat()).size,artifact.compiled.length);
   assert.equal(compileBank(bank,sidecar).compiled.length,0);
   assert.throws(()=>createResolver(artifact,{mode:'approved',enabled}));

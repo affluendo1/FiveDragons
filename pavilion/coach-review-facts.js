@@ -145,7 +145,7 @@ export function reviewCases(entry, move, { prior, previousMove, index = 0, moves
   const draw = drawCase(entry, after, occurrences);
   if (draw) return [draw];
   const board = boardCases(move, before, after);
-  if (label === 'Catastrophe' && entry.mateRun >= 1 && entry.mateRun <= 3) {
+  if (label === 'Catastrophe' && !entry.immediateMate && entry.mateRun >= 1 && entry.mateRun <= 3) {
     const reply = moves[index + 1]?.san ?? linesFor(move, entry).played.moves[1]?.san;
     const finish = moves.at(-1);
     return [coachCase('catastrophe', {

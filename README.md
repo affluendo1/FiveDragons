@@ -1,6 +1,6 @@
 # BestMove Chess
 
-BestMove Chess is a free chess workbench for local games, position exploration and post-game review. The current release is **1.12.0**.
+BestMove Chess is a free chess workbench for local games, position exploration and post-game review. This branch prepares **2.0.0** for release. See [release readiness](docs/release-readiness.md).
 
 [Open BestMove Chess](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md) · [Review model](.pavilion/review-model-1.9.md) · [1.9 benchmark](.pavilion/review-benchmark-1.9.md)
 
