@@ -269,3 +269,48 @@ Three fresh processes per series on the first 24 benchmark plies. Engine timings
 Timed searches vary in nodes and depth. The slower final default median came with a larger median node count. No extra searches were issued by either planner. The Nd3+ tactical probe median / p95 was 6.24 / 6.67 ms at the handoff and 6.84 / 8.41 ms on the final run. The 300-line p95 moved from 4.21 to 3.83 ms. These samples cannot establish a speedup or a stable slowdown. The opening data remains 937,867 bytes (137,274 gzip). The isolated candidate catalogue is 110,492 bytes before bundling. The ordinary build adds 1,471 gzip bytes over the handoff. The preview adds 13,988 more. Neither ships the raw Bible, receipts, fixture source, editorial data or audit. Debug code is available on request and the panel is hidden by default.
 
 Offline compilation of all 4,058 inputs took median 33.20 ms and p95 87.41 ms over ten samples. Resolver indexing took 0.040 / 0.099 ms over 100. Warm traced plan rebuilds on the same frozen game took 0.90 / 1.72 ms for legacy and 1.85 / 2.66 ms for the candidate over 100 trials. The extra proof work has a measurable cost. Repeated legal replay and tactical revalidation were expensive in an early run, so the implementation reuses validated object stamps and evidence signatures. A two-voice branch rebuild took 2.67 / 3.15 ms, a fresh experimental fixture and selection 29.34 / 30.98 ms, and a cached lookup under 0.002 ms at p95. The full offline benchmark process used a sampled 101.9 MB JS heap including fixtures and reports. Initial Chromium JS heap was 8.06–8.21 MB default and 8.43–9.17 MB candidate. Browser timings are one observation per width, including UI and engine scheduling. Touch emulation does not measure physical mobile performance.
+
+## Phase 6
+
+[Machine-readable results](phase6/benchmark.json) and [paired output](phase6/examples.json) use the same eight Phase 4 games and ten additional Phase 5 reviews. These are repeated diagnostics on 615 plies with four voices and three views. Two of the first eight games have stored readings, six exercise board facts only. All ten additional games use the stored Stockfish reviews. No new search was performed for dialogue. The engine and UI runs in the browser tests are separate. Historical [Phase 5 measurements](phase5/benchmark.json) remain frozen.
+
+| Delivery | Calls | With v5 | Multiple | Eligible IDs | Observed IDs | Mean components per call | Same text in last eight |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Earlier 300 on current host | 7,281 | 2,049 | 12 | 104 | 104 | 0.283 | 552 |
+| Ordinary | 7,281 | 4,299 | 373 | 366 | 318 | 0.642 | 347 |
+| Explain | 7,380 | 4,344 | 1,305 | 346 | 324 | 0.767 | 180 |
+
+Ordinary counts exclude scheduled silence and include separate opening events. Explain asks once on every ply. Each mode had zero duplicate atoms within messages and zero component IDs reused within two preceding messages. This tests the selection rules. Wording can still duplicate meaning. Chronology for Explain includes all earlier plies even when they were never clicked.
+
+| Context | Zero | One | Two | Three | Opening | Primary | Secondary | Continuation | Consequence | Comparison |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ordinary | 2,982 | 3,926 | 373 | 0 | 711 | 3,588 | 361 | 9 | 3 | 0 |
+| Explain | 3,036 | 3,039 | 1,293 | 12 | 732 | 3,603 | 1,305 | 9 | 12 | 0 |
+
+Ordinary fell back for 2,652 unavailable, 132 incomplete, 33 absence and 165 legacy event or ending decisions. Explain supplied local explanations for 2,877 unavailable and 159 incomplete selections. A fallback can contain several useful chess facts. Across both move contexts and 72 separate summaries, 365 distinct IDs appeared on 33 of 78 routes. The summaries contributed eight different IDs. The other 45 routes include experimental comparisons, uncommon endings and precise tactical conditions absent in these games. The [fixture matrix](phase6/matrix.json) records 411 distinct normal targeted choices for the neutral view. Isolating alternatives in tests exercised all 814. None of these frequencies estimates accuracy in other games.
+
+| Voice | Ordinary with v5 | Ordinary multi | Explain with v5 | Explain multi | Mean characters in staged Explain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Enthusiastic | 1,089 | 126 | 1,095 | 330 | 154 |
+| Analytical | 1,080 | 123 | 1,044 | 294 | 142 |
+| Uninterested | 1,032 | 3 | 1,104 | 342 | 92 |
+| Uninterested but Interested | 1,098 | 121 | 1,101 | 339 | 142 |
+
+The three perspectives each contributed 1,433 ordinary and 1,448 detailed selections. See the JSON for every route, rejection, family and ordered selection count. Most of the increase is positional. Explain selected 2,109 position components, 1,677 delivery components and 648 tactical components. Continuations and consequences remain rare. Frozen scores omit some match and restriction metadata. No natural comparison component passed the guard. The positive comparison fixture demonstrates the stricter case.
+
+All 7,380 demonstrations replayed legally, including 7,165 recorded prefixes (many static) and 215 illustrations. The benchmark checked 6,024 first-frame relationships against actual attackers. A captured or displaced piece cannot be an arrow source. The fixture suite separately exercises the alternative board. Browser checks cover frame changes, reduced motion, toggles and restoration.
+
+### Performance on this host
+
+Node 24.24.0, npm 11.21.3. Run both builds, then `npm run coach:phase6:bench`. Values in milliseconds measure CPU work on saved analyses with warm caches. The full script retains examples and both catalogues, so process memory includes the harness.
+
+| Work | Samples | Median | p95 |
+| --- | ---: | ---: | ---: |
+| Replan 24 plies with 300 | 40 | 1.92 | 2.52 |
+| Replan 24 plies with 814 | 40 | 2.02 | 3.15 |
+| Sequential Explain | 7,380 | 0.21 | 1.61 |
+| Jump to ply 148 with fresh resolver | 8 | 27.04 | 27.49 |
+| Compile all guards | 5 | 30.82 | 36.18 |
+| Index by route and voice | 50 | 0.13 | 0.16 |
+
+The 148-ply jump includes building prior choices on the first request for a lens. The process ended at 66,036,600 bytes of used JS heap with peak RSS of 299,772 KiB. Summed production JS was 821,093 bytes, 204,127 gzip, up 5,872 gzip from the archived build. Test JS was 1,106,891 bytes, 233,675 gzip, including a compact 302,493-byte candidate artefact. Production included zero known candidate IDs. Vite still warns about its large main chunk. These are local measurements, including Chromium emulation for layout. No physical device timing or population claims.

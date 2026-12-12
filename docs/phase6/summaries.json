@@ -1,0 +1,450 @@
+[
+  {
+    "name": "tests/fixtures/analysis-benchmark.pgn",
+    "v": "enthusiastic",
+    "text": "At 12. Be3, Black restored the balance. A good moment to revisit! Black won by checkmate.",
+    "ids": [
+      "v5.narrative.equaliser.enthusiastic.001"
+    ]
+  },
+  {
+    "name": "tests/fixtures/analysis-benchmark.pgn",
+    "v": "analytical",
+    "text": "12. Be3 marks the recovery of balance for Black. Black won by checkmate.",
+    "ids": [
+      "v5.narrative.equaliser.analytical.001"
+    ]
+  },
+  {
+    "name": "tests/fixtures/analysis-benchmark.pgn",
+    "v": "uninterested",
+    "text": "Black equalised at 12. Be3. Black won by checkmate.",
+    "ids": [
+      "v5.narrative.equaliser.uninterested.001"
+    ]
+  },
+  {
+    "name": "tests/fixtures/analysis-benchmark.pgn",
+    "v": "uninterested-but-interested",
+    "text": "12. Be3, and Black got back onto level ground. Black won by checkmate.",
+    "ids": [
+      "v5.narrative.equaliser.uninterested-but-interested.001"
+    ]
+  },
+  {
+    "name": "tests/fixtures/analysis-stress.pgn",
+    "v": "enthusiastic",
+    "text": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-stress.pgn",
+    "v": "analytical",
+    "text": "The record is incomplete or ongoing; no terminal result is established.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-stress.pgn",
+    "v": "uninterested",
+    "text": "Record stops here.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-stress.pgn",
+    "v": "uninterested-but-interested",
+    "text": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/intelligence/nd3.pgn",
+    "v": "enthusiastic",
+    "text": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a route for the bishop from c5 to g1. After Bxd3 took the knight, Bxg1 recovered the material. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/intelligence/nd3.pgn",
+    "v": "analytical",
+    "text": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a line for the bishop on c5 to attack the knight on g1. White took the knight with Bxd3. Black recovered the material with Bxg1. The record is incomplete or ongoing; no terminal result is established.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/intelligence/nd3.pgn",
+    "v": "uninterested",
+    "text": "Nd3+ opens the bishop’s line to g1. After Bxd3, Bxg1 recovered the material. Record stops here.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/intelligence/nd3.pgn",
+    "v": "uninterested-but-interested",
+    "text": "The opening was the English Opening: The Whale. I was watching Nd3+. Meanwhile, the bishop on c5 has a clear run at the knight on g1. Bxd3 took the offer. Bxg1 got the material back. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/claimed-repetition.pgn",
+    "v": "enthusiastic",
+    "text": "The game ends in a draw, but the record does not establish the method.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/claimed-repetition.pgn",
+    "v": "analytical",
+    "text": "The result is recorded as a draw; the termination mechanism is unspecified.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/claimed-repetition.pgn",
+    "v": "uninterested",
+    "text": "Draw. Reason unknown.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/claimed-repetition.pgn",
+    "v": "uninterested-but-interested",
+    "text": "Half a point each. Unfortunately the record has not supplied the details of the closing ceremony.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/converted-mate.pgn",
+    "v": "enthusiastic",
+    "text": "2. Qg7# delivered checkmate before the game had much time to develop. White won.",
+    "ids": [
+      "v5.narrative.short-mate.enthusiastic.003"
+    ]
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/converted-mate.pgn",
+    "v": "analytical",
+    "text": "Actual checkmate at 2. Qg7# concludes the short game. White won.",
+    "ids": [
+      "v5.narrative.short-mate.analytical.003"
+    ]
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/converted-mate.pgn",
+    "v": "uninterested",
+    "text": "2. Qg7#. Already mate. White won.",
+    "ids": [
+      "v5.narrative.short-mate.uninterested.003"
+    ]
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/converted-mate.pgn",
+    "v": "uninterested-but-interested",
+    "text": "2. Qg7#, and the whole thing is already over. Mate. White won.",
+    "ids": [
+      "v5.narrative.short-mate.uninterested-but-interested.003"
+    ]
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/fools-mate.pgn",
+    "v": "enthusiastic",
+    "text": "An exceptionally short game! Black delivers Fool’s mate after the opening pawns expose the king’s diagonal.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/fools-mate.pgn",
+    "v": "analytical",
+    "text": "Black wins by Fool’s mate on its second move from the standard start.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/fools-mate.pgn",
+    "v": "uninterested",
+    "text": "Fool’s mate. That was quick.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/fools-mate.pgn",
+    "v": "uninterested-but-interested",
+    "text": "Well, that was almost entirely opening ceremony. Fool’s mate in two Black moves, and we are already finished.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/missed-short-mate.pgn",
+    "v": "enthusiastic",
+    "text": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/missed-short-mate.pgn",
+    "v": "analytical",
+    "text": "The record is incomplete or ongoing; no terminal result is established.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/missed-short-mate.pgn",
+    "v": "uninterested",
+    "text": "Record stops here.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/missed-short-mate.pgn",
+    "v": "uninterested-but-interested",
+    "text": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/opera.pgn",
+    "v": "enthusiastic",
+    "text": "The game finishes with actual checkmate.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/opera.pgn",
+    "v": "analytical",
+    "text": "The recorded final position is checkmate.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/opera.pgn",
+    "v": "uninterested",
+    "text": "Checkmate. Done.",
+    "ids": []
+  },
+  {
+    "name": "tests/fixtures/analysis-cases/opera.pgn",
+    "v": "uninterested-but-interested",
+    "text": "The final checkmate has arrived. The chess, at last, is concluded.",
+    "ids": []
+  },
+  {
+    "name": "caro",
+    "v": "enthusiastic",
+    "text": "Both sides kept it close for much of the game. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+    "ids": []
+  },
+  {
+    "name": "caro",
+    "v": "analytical",
+    "text": "Most of the positions analysed were balanced. The record is incomplete or ongoing; no terminal result is established.",
+    "ids": []
+  },
+  {
+    "name": "caro",
+    "v": "uninterested",
+    "text": "Fairly even. Record stops here.",
+    "ids": []
+  },
+  {
+    "name": "caro",
+    "v": "uninterested-but-interested",
+    "text": "I kept waiting for someone to pull away. For a while, nobody did. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+    "ids": []
+  },
+  {
+    "name": "closed",
+    "v": "enthusiastic",
+    "text": "Both sides kept it close for much of the game. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+    "ids": []
+  },
+  {
+    "name": "closed",
+    "v": "analytical",
+    "text": "Most of the positions analysed were balanced. The record is incomplete or ongoing; no terminal result is established.",
+    "ids": []
+  },
+  {
+    "name": "closed",
+    "v": "uninterested",
+    "text": "Fairly even. Record stops here.",
+    "ids": []
+  },
+  {
+    "name": "closed",
+    "v": "uninterested-but-interested",
+    "text": "I kept waiting for someone to pull away. For a while, nobody did. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+    "ids": []
+  },
+  {
+    "name": "dragon",
+    "v": "enthusiastic",
+    "text": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+    "ids": []
+  },
+  {
+    "name": "dragon",
+    "v": "analytical",
+    "text": "The record is incomplete or ongoing; no terminal result is established.",
+    "ids": []
+  },
+  {
+    "name": "dragon",
+    "v": "uninterested",
+    "text": "Record stops here.",
+    "ids": []
+  },
+  {
+    "name": "dragon",
+    "v": "uninterested-but-interested",
+    "text": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+    "ids": []
+  },
+  {
+    "name": "exchange",
+    "v": "enthusiastic",
+    "text": "Both sides kept it close for much of the game. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+    "ids": []
+  },
+  {
+    "name": "exchange",
+    "v": "analytical",
+    "text": "Most of the positions analysed were balanced. The record is incomplete or ongoing; no terminal result is established.",
+    "ids": []
+  },
+  {
+    "name": "exchange",
+    "v": "uninterested",
+    "text": "Fairly even. Record stops here.",
+    "ids": []
+  },
+  {
+    "name": "exchange",
+    "v": "uninterested-but-interested",
+    "text": "I kept waiting for someone to pull away. For a while, nobody did. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+    "ids": []
+  },
+  {
+    "name": "gambit",
+    "v": "enthusiastic",
+    "text": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+    "ids": []
+  },
+  {
+    "name": "gambit",
+    "v": "analytical",
+    "text": "The record is incomplete or ongoing; no terminal result is established.",
+    "ids": []
+  },
+  {
+    "name": "gambit",
+    "v": "uninterested",
+    "text": "Record stops here.",
+    "ids": []
+  },
+  {
+    "name": "gambit",
+    "v": "uninterested-but-interested",
+    "text": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+    "ids": []
+  },
+  {
+    "name": "opposition",
+    "v": "enthusiastic",
+    "text": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+    "ids": []
+  },
+  {
+    "name": "opposition",
+    "v": "analytical",
+    "text": "The record is incomplete or ongoing; no terminal result is established.",
+    "ids": []
+  },
+  {
+    "name": "opposition",
+    "v": "uninterested",
+    "text": "Record stops here.",
+    "ids": []
+  },
+  {
+    "name": "opposition",
+    "v": "uninterested-but-interested",
+    "text": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+    "ids": []
+  },
+  {
+    "name": "queens",
+    "v": "enthusiastic",
+    "text": "The opening was the Queen's Gambit Declined: Modern Variation, Knight Defense. 7. Nxd5 gave the edge to Black. 12… Nxe4+ brought the sides level again. Watch what changed here. Once the offer was left open, 13. Bxe4 took advantage.",
+    "ids": []
+  },
+  {
+    "name": "queens",
+    "v": "analytical",
+    "text": "The opening was the Queen's Gambit Declined: Modern Variation, Knight Defense. Black took the advantage after 7. Nxd5. The position returned to roughly even after 12… Nxe4+. After the offer was left open, the reply was 13. Bxe4.",
+    "ids": []
+  },
+  {
+    "name": "queens",
+    "v": "uninterested",
+    "text": "7. Nxd5. Advantage to Black. 12… Nxe4+. Even again. 13. Bxe4 followed immediately.",
+    "ids": []
+  },
+  {
+    "name": "queens",
+    "v": "uninterested-but-interested",
+    "text": "The opening was the Queen's Gambit Declined: Modern Variation, Knight Defense. After 7. Nxd5, I’d rather have Black’s position. Back to even after 12… Nxe4+. There goes that lead. That was the problem. 13. Bxe4 landed on the very next move.",
+    "ids": []
+  },
+  {
+    "name": "race",
+    "v": "enthusiastic",
+    "text": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game.",
+    "ids": []
+  },
+  {
+    "name": "race",
+    "v": "analytical",
+    "text": "The record is incomplete or ongoing; no terminal result is established.",
+    "ids": []
+  },
+  {
+    "name": "race",
+    "v": "uninterested",
+    "text": "Record stops here.",
+    "ids": []
+  },
+  {
+    "name": "race",
+    "v": "uninterested-but-interested",
+    "text": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger.",
+    "ids": []
+  },
+  {
+    "name": "scholar",
+    "v": "enthusiastic",
+    "text": "White won by checkmate.",
+    "ids": []
+  },
+  {
+    "name": "scholar",
+    "v": "analytical",
+    "text": "White won by checkmate.",
+    "ids": []
+  },
+  {
+    "name": "scholar",
+    "v": "uninterested",
+    "text": "White won by checkmate.",
+    "ids": []
+  },
+  {
+    "name": "scholar",
+    "v": "uninterested-but-interested",
+    "text": "White won by checkmate.",
+    "ids": []
+  },
+  {
+    "name": "trap",
+    "v": "enthusiastic",
+    "text": "The final forced mating sequence was converted accurately. Nice work on the finish.",
+    "ids": []
+  },
+  {
+    "name": "trap",
+    "v": "analytical",
+    "text": "The verified short forced mate was converted without a missed or lengthened mating move.",
+    "ids": []
+  },
+  {
+    "name": "trap",
+    "v": "uninterested",
+    "text": "Clean finish.",
+    "ids": []
+  },
+  {
+    "name": "trap",
+    "v": "uninterested-but-interested",
+    "text": "A short mating sequence completed without additional drama. A very satisfying conclusion.",
+    "ids": []
+  }
+]

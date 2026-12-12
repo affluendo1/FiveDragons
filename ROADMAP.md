@@ -43,6 +43,10 @@ The [development audit](docs/chess-intelligence-phase4.md) records the evidence 
 
 The [integration audit](docs/chess-intelligence-phase5.md) covers the 4,058-component submission, the [300 proposed uses](docs/phase5/queue.csv), 63 test-only routes and the [measured comparison](docs/intelligence-benchmarks.md#phase-5). Production stays on v4.2. Preserve the four special state contracts and the complete legacy catalogue. Use the documented build and rollback workflow for independent editorial review.
 
-## Phase 6 · Release verification when directed
+## Phase 6 · The Coaching Renaissance
+
+[Explain and Game Review](docs/chess-intelligence-phase6.md) share the original board and analysis. Show line and Explain return to the current ply. New Review saves the original cursor before returning to the library. The [814 uses awaiting review](docs/phase6/queue.csv) span 78 test routes. Read the [writing handoff](coach-dialogue/phase6-writing-handoff.md) before revising any candidates. Keep the default catalogue on v4.2.
+
+## Later release verification when directed
 
 Verify the exact independently reviewed receipts, route subset, evidence and release build. Activation and publication await Jayden’s explicit instruction.

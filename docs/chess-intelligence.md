@@ -81,3 +81,7 @@ The [Phase 3 audit](chess-intelligence-phase3.md) explains how a legal position 
 ## Phase 4 follow-up
 
 See the [coaching audit](chess-intelligence-phase4.md) for the current planner, targeted detector changes, staging and integration checklist. The [runtime contract](coach-v5-runtime-contract.md) and [measured results](intelligence-benchmarks.md) separate detector support from actual message selection.
+
+## Phase 6 follow-up
+
+See [the Review and Explain implementation](chess-intelligence-phase6.md) for the action bar, save boundary, independent chronological selection, 105 runtime projections, real-bank tests and comparison with [Phase 5](chess-intelligence-phase5.md). Only local test builds contain candidates.
