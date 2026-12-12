@@ -2,6 +2,19 @@ const sideName = side => side === 'w' ? 'White' : 'Black';
 const distance = (a, b) => Math.max(Math.abs(a.charCodeAt(0) - b.charCodeAt(0)), Math.abs(a[1] - b[1]));
 const files = 'abcdefgh';
 const centre = ['d4', 'e4', 'd5', 'e5'];
+const squareColour = square => (square.charCodeAt(0) + Number(square[1])) % 2;
+
+function pawnRun(hand, pawn, king, rival) {
+  const forward = pawn.color === 'w' ? 1 : -1;
+  const finish = pawn.color === 'w' ? 8 : 1;
+  const start = Number(pawn.square[1]);
+  const file = pawn.square[0];
+  const path = Array.from({ length: Math.abs(finish - start) }, (_, i) => file + (start + forward * (i + 1)));
+  if (!path.length || path.includes(king.square) || path.includes(rival.square)) return null;
+  if (start === (forward === 1 ? 2 : 7)) path.shift();
+  const outside = path.every((square, i) => distance(rival.square, square) > i + Number(hand.turn() === rival.color) + 1);
+  return outside ? { promotion: path.at(-1) } : null;
+}
 
 export function positionFeatures(hand) {
   const pieces = hand.board().flat().filter(Boolean);
@@ -87,16 +100,15 @@ export function positionFeatures(hand) {
         (square[1] - piece.square[1]) * step > 0 && hand.attackers(square, color).includes(piece.square));
       if (behind) add('rook-behind-passer', 'Rook behind the passed pawn',
         'The rook on ' + behind.square + ' supports the pawn on ' + square + ' along the file.', [behind.square, square]);
-      if (pieces.length === 3 && enemyKing && !hand.get(square[0] + (Number(square[1]) + step))) {
-        const promotion = square[0] + (color === 'w' ? '8' : '1');
-        const fromStart = Number(square[1]) === (color === 'w' ? 2 : 7) && !hand.get(square[0] + (Number(square[1]) + 2 * step));
-        const tempi = Math.abs(promotion[1] - square[1]) - Number(fromStart);
-        const opposingTempi = tempi - Number(hand.turn() === color);
-        if (distance(enemyKing.square, promotion) > opposingTempi + 1) add('pawn-race', 'Outside the promotion square',
-          'The opposing king is far from the promotion square. Check the pawn’s advance against the king’s individual replies.',
-          [square, promotion, enemyKing.square], 'conditional');
+      if (pieces.length === 3 && enemyKing && king) {
+        const race = pawnRun(hand, pawn, king, enemyKing);
+        if (race) add('pawn-race', 'King too far from the pawn’s route',
+          'If ' + square + ' advances without delay, the king on ' + enemyKing.square +
+            ' is too far away to reach any square on its route in time to capture it.',
+          [square, race.promotion, enemyKing.square], 'conditional');
       }
     }
+
     const central = centre.filter(square => hand.isAttacked(square, color));
     if (central.length >= 2) add('central-control', 'Central control',
       names + ' attacks ' + central.join(', ') + '.', central, 'geometric');
@@ -145,6 +157,41 @@ export function positionFeatures(hand) {
           (king.square[1] === enemyKing.square[1] && Math.abs(king.square.charCodeAt(0) - enemyKing.square.charCodeAt(0)) === 2))) {
       add('opposition', 'Direct opposition',
         'The kings face each other with one square between them. Useful pawn moves may change who has to yield.', [king.square, enemyKing.square]);
+    }
+    if (pieces.length <= 5 && king && enemyKing) {
+      const dx = Math.abs(king.square.charCodeAt(0) - enemyKing.square.charCodeAt(0));
+      const dy = Math.abs(king.square[1] - enemyKing.square[1]);
+      if ((!dx && dy >= 4 && dy % 2 === 0) || (!dy && dx >= 4 && dx % 2 === 0)) {
+        const file = files.indexOf(king.square[0]), rank = Number(king.square[1]);
+        const df = Math.sign(files.indexOf(enemyKing.square[0]) - file);
+        const dr = Math.sign(Number(enemyKing.square[1]) - rank);
+        const middle = Array.from({ length: Math.max(dx, dy) - 1 }, (_, i) => files[file + df * (i + 1)] + (rank + dr * (i + 1)));
+        if (middle.every(square => !hand.get(square))) add('distant-opposition', 'Distant opposition geometry',
+          'The kings face each other with ' + middle.length + ' empty squares between them. Pawn moves can change who has to yield.',
+          [king.square, enemyKing.square], 'geometric');
+      }
+    }
+    if (pieces.length === 4 && bishops.length === 1 && friendly.length === 1 && rivals.length === 1) {
+      const pawn = friendly[0];
+      const corner = pawn.square[0] + (color === 'w' ? '8' : '1');
+      if ('ah'.includes(pawn.square[0]) && enemyKing?.square === corner && bishopColors[0] !== squareColour(corner)) {
+        add('wrong-bishop-rook-pawn', 'Wrong-coloured bishop and rook pawn',
+          'The defending king already occupies the promotion corner, which the bishop can never attack.',
+          [enemyKing.square, pawn.square, bishops[0].square]);
+      }
+    }
+    if (friendly.length >= 3) {
+      for (const bishop of bishops) {
+        const blocked = friendly.filter(pawn => squareColour(pawn.square) === squareColour(bishop.square) &&
+          centre.includes(pawn.square) && hand.get(pawn.square[0] + (Number(pawn.square[1]) + step)));
+        const near = friendly.find(pawn => squareColour(pawn.square) === squareColour(bishop.square) &&
+          Math.abs(pawn.square.charCodeAt(0) - bishop.square.charCodeAt(0)) === 1 &&
+          Number(pawn.square[1]) - Number(bishop.square[1]) === step);
+        if (near && blocked.length) add('weak-bishop', 'Bishop restricted by its pawns',
+          'The pawn on ' + near.square + ' blocks one of the bishop’s forward diagonals, and the pawn on ' +
+            blocked[0].square + ' is fixed for now on the same colour.',
+          [bishop.square, near.square, blocked[0].square], 'geometric');
+      }
     }
     if (bishops.length === 1 && rivals.filter(piece => piece.type === 'b').length === 1 && pieces.every(piece => 'kbp'.includes(piece.type))) {
       const other = rivals.find(piece => piece.type === 'b');

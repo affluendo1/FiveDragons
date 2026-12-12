@@ -36,12 +36,20 @@ const files = [
   ...readdirSync(new URL('tests/fixtures/analysis-cases', root)).filter(file => file.endsWith('.pgn'))
     .map(file => 'tests/fixtures/analysis-cases/' + file),
 ];
+const coachingExamples = {};
 let rendered = 0;
 let redundant = 0;
 const redundancyExamples = new Map();
 for (const file of files) {
   const river = River.fromPGN(read('../' + file).toString());
-  const raw = file.endsWith('analysis-benchmark.pgn') && measured ? measured.moves : [];
+  let raw = file.endsWith('analysis-benchmark.pgn') && measured ? measured.moves : [];
+  if (file.endsWith('nd3.pgn')) {
+    raw = river.tiles.map((move, i) => ({ label: 'Good', index: i + 1, move: move.san, color: move.color }));
+    // Frozen Phase 1 research comparison. The confirmed combination comes from the actual PGN.
+    raw[21] = { ...raw[21], pointLoss: .05,
+      played: { depth: 18, score: { type: 'cp', value: 344 }, pv: ['f2d3', 'f1d3', 'c5g1'] },
+      best: { depth: 18, score: { type: 'cp', value: 417 }, pv: ['f2g4', 'h3g4', 'c5g1'] } };
+  }
   const entries = finalReview(raw, river.headers, river.tiles).entries;
   for (const voice of source.personalities) {
     for (const viewer of ['both', 'w', 'b']) {
@@ -49,6 +57,7 @@ for (const file of files) {
         called.add(event.scenario);
         event.eligible.forEach(variant => eligible.add(variant));
       });
+      if (file.endsWith('nd3.pgn') && viewer === 'both') coachingExamples[voice] = [plan.messages[21]?.text, plan.messages[23]?.text];
       for (const message of [...plan.messages, ...plan.openingEvents].filter(item => !item.silent)) {
         rendered++;
         if (/\b(?:moves the .* from [a-h][1-8] to [a-h][1-8]|centipawns?|look at the numbers)\b/i.test(message.text)) {
@@ -111,11 +120,44 @@ const puzzleProbe = sample.samples.map(puzzle => {
   if (episode.continuation.length !== pv.length) throw new Error('Illegal puzzle sample ' + puzzle.id);
   return { id: puzzle.id, themes: puzzle.themes, detected: [...new Set(episode.motifs.map(item => item.id))] };
 });
+const cohort = JSON.parse(read('../tests/fixtures/intelligence/phase3-lichess-holdout.json'));
+const aliases = { hookMate: 'hook-mate', morphysMate: 'morphy-mate', swallowstailMate: 'swallows-tail-mate',
+  doubleBishopMate: 'two-bishop-mate', killBoxMate: 'kill-box-mate', smotheredMate: 'smothered-mate',
+  backRankMate: 'back-rank-mate', anastasiaMate: 'anastasia-mate', bodenMate: 'boden-mate',
+  arabianMate: 'arabian-mate', epauletteMate: 'epaulette-mate', dovetailMate: 'dovetail-mate',
+  fork: 'fork', deflection: 'deflection', attraction: 'decoy', sacrifice: 'sacrifice',
+  intermezzo: 'zwischenzug', capturingDefender: 'remove-defender', interference: 'interference', xRayAttack: 'x-ray',
+  underPromotion: 'promotion', enPassant: 'en-passant' };
+const tagged = {};
+const probeTimes = [];
+let finalMates = 0;
+for (const item of cohort.samples) {
+  const board = new Chess(item.fen);
+  const [setup, ...pv] = item.moves.split(' ');
+  const opening = board.move(setup);
+  const legalRoot = board.fen();
+  const start = performance.now();
+  const episode = inspectLine(legalRoot, { pv });
+  probeTimes.push(performance.now() - start);
+  for (const code of pv) board.move(code);
+  const history = board.history({ verbose: true }).slice(1);
+  finalMates += Number(board.isCheckmate());
+  const observed = new Set([...episode.motifs.map(finding => finding.id),
+    ...history.filter(move => move.color !== opening.color).flatMap(move => inspectMove(move).map(finding => finding.id))]);
+  for (const theme of item.strata) {
+    const concept = aliases[theme];
+    const counter = tagged[theme] ??= { tagged: 0, detected: concept ? 0 : null };
+    counter.tagged++;
+    if (concept && (observed.has(concept) || theme === 'intermezzo' && observed.has('zwischencheck'))) counter.detected++;
+  }
+}
+probeTimes.sort((a, b) => a - b);
 console.log(JSON.stringify({
   openings: { ...openings.totals, bytes: openingBuffer.length, gzipBytes: gzipSync(openingBuffer).length,
     meanColdLookupMs: totalLookup / samples },
   tactical: { p50Ms: coldTimes[Math.floor(coldTimes.length / 2)], p95Ms: coldTimes[Math.floor(coldTimes.length * .95)],
-    heldOut: validation, puzzleProbe },
+    heldOut: validation, puzzleProbe, lichessHoldout: { samples: cohort.samples.length, finalMates, tagged,
+      p50Ms: probeTimes[Math.floor(probeTimes.length / 2)], p95Ms: probeTimes[Math.floor(probeTimes.length * .95)] } },
   dialogue: { games: files.length, rendered, authored: source.counts.variants, authoredPools: source.counts.pools,
     approved: approved.length, compiled: compiled.size, approvedButNotCompiled: approved.filter(item => !compiled.has(item.id)).length,
     compiledRedundantCandidates: plannedShapes.size, poolsEvaluated: called.size,
@@ -124,7 +166,7 @@ console.log(JSON.stringify({
     observedCompiledInCorpus: [...observed].filter(variant => compiled.has(variant)).length,
     observedUniqueAll: observed.size, observedByVoice: Object.fromEntries(Object.entries(perVoice).map(([voice, items]) => [voice, items.size])),
     observedSummaryVoicePairs: summaries.size, possibleSummaryVoicePairs: runtime.gameSummaries.length * source.personalities.length,
-    suspiciousRendered: redundant, redundancyExamples: [...redundancyExamples.entries()].slice(0, 12) },
+    coachingExamples, suspiciousRendered: redundant, redundancyExamples: [...redundancyExamples.entries()].slice(0, 12) },
   review: measured ? { plies: measured.plies, mode: measured.mode, durationMs: measured.durationMs, searches: measured.searchCount,
     cachedMs: measured.cachedMs } : null,
   processHeapBytes: process.memoryUsage().heapUsed,

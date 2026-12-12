@@ -91,3 +91,15 @@ Variations are user-entered, session-scoped branches. Use **branchOrigin** to di
 | Recovered after an experimental error, repeated mistake, alternative win | Preserve the branch sequence and proof. These scenarios need dedicated evidence and routing fixtures before activation. |
 
 The future catalogue should cover each of the routes in the variation family. A shared entry has a code path within its declared scope. Fixture-backed entries are the immediate priority. The use of an ordinary v4.2 coaching route on a branch does not mean all the corresponding new comparison scenarios can be activated. Keep criticism focused on the chess and avoid assuming the user represents either original player.
+
+## Phase 3 tactical relationships
+
+Use the [Phase 2 to Phase 3 migration record](v5-phase2-to-phase3-delta.json) to check existing drafts. All 315 IDs, required fields and composition slot names retain their Phase 2 meanings. The new optional fields identify the mechanism, defensive duty, proof scope, payoff SAN and square, and a prior move in the same recorded or experimental line. The existing `payoff` field still expects a phrase. Use `payoffMove` when the sentence needs SAN.
+
+A linked explanation should move from the initiating move through the reply to its payoff. For the Nd3+ fixture, the knight check reveals a bishop attack. The illustrative reply Bxd3 accepts the knight offer, and Bxg1 restores material elsewhere. In the recorded line both captures occurred. In a preview or new experiment, keep Bxd3 and Bxg1 conditional until both have been played in that branch. A reply that changes even one move in the route voids a continuation reference.
+
+An error may leave a specifically identified piece without a recapture. Name the defender and the exposed square if the branch proves both. Only say that a stronger alternative preserves the recapture when the same opposing capture was legally replayed after that alternative and the recapture was legally available. A fork or offer refuted by taking the attacker may have one concrete answer even when other branches are unresolved. Never generalise the refutation beyond its mechanism or searched comparison.
+
+The mating geometry entries cover completed positions with assigned checking and support roles. Opposite-coloured bishops, for example, are insufficient to name a two-bishop finish by themselves. Shared scenarios use deliberately bounded definitions. A sparse material pattern, such as a wrong-coloured bishop and rook pawn, allows a factual observation about the promotion square. The current runtime supplies no tablebase claim.
+
+For an experiment, repeating the game’s move only repeats its error when comparably scored and adverse. Improving on a blunder can still leave a mistake. A best-found statement requires an unrestricted root search with the played move first at the compared depth. Keep these comparison reactions separate from explanation of what works. Prioritise a specific tactic before any comparison sentence and keep the distinction between moves played in the game and moves tried in Review.

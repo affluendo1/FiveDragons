@@ -1,14 +1,14 @@
 {
   "tactical": {
-    "shared": "fork, royal-fork, family-fork, multiple-fork, absolute-pin, relative-pin, skewer, discovered-attack, discovered-check, double-check, remove-defender, pinned-defender, zwischencheck, temporary-sacrifice, material-offer, quiet-tactical-move, overloading, deflection, interference, square-clearance, battery, cross-pin, x-ray, two-piece-double-threat, zwischenzug, countercheck, delay-recapture",
-    "partial": "double-attack, partial-pin, break-pin, exploit-pin, line-opening, line-closing, decoy, interposition, line-clearance, disrupt-coordination, induce-exchange, counterattack, forcing-exchange, tempo, tactical-retreat, move-order, forcing-chain, capture-elsewhere, pawn-sacrifice, knight-sacrifice, bishop-sacrifice, rook-sacrifice, queen-sacrifice, exchange-sacrifice, exposed-other-piece-sacrifice, accepted-sacrifice, declined-sacrifice, unsound-sacrifice, mating-sacrifice, recovery-sacrifice",
-    "unsupported": "mate-threat-fork, promotion-threat-fork, windmill, king-distraction, multi-piece-sacrifice, positional-compensation-sacrifice, perpetual-sacrifice, stalemate-sacrifice, promotion-sacrifice, shield-sacrifice, desperado, stronger-quiet-threat"
+    "shared": "fork, royal-fork, family-fork, multiple-fork, absolute-pin, relative-pin, skewer, discovered-attack, discovered-check, double-check, remove-defender, pinned-defender, zwischencheck, temporary-sacrifice, material-offer, quiet-tactical-move, overloading, deflection, interference, square-clearance, battery, cross-pin, x-ray, two-piece-double-threat, zwischenzug, countercheck, delay-recapture, break-pin, interposition, decoy",
+    "partial": "double-attack, partial-pin, exploit-pin, line-opening, line-closing, line-clearance, disrupt-coordination, induce-exchange, counterattack, forcing-exchange, tempo, tactical-retreat, move-order, forcing-chain, capture-elsewhere, pawn-sacrifice, knight-sacrifice, bishop-sacrifice, rook-sacrifice, queen-sacrifice, exchange-sacrifice, exposed-other-piece-sacrifice, accepted-sacrifice, declined-sacrifice, unsound-sacrifice, mating-sacrifice, recovery-sacrifice, desperado",
+    "unsupported": "mate-threat-fork, promotion-threat-fork, windmill, king-distraction, multi-piece-sacrifice, positional-compensation-sacrifice, perpetual-sacrifice, stalemate-sacrifice, promotion-sacrifice, shield-sacrifice, stronger-quiet-threat"
   },
   "mate": {
-    "shared": "checkmate, back-rank-mate, smothered-mate, underpromotion-mate, engine-mate, mate-allowed, mate-missed, mate-avoided, ladder-mate, arabian-mate, anastasia-mate, boden-mate, epaulette-mate, dovetail-mate, scholar-mate, legal-mate, opera-mate",
+    "shared": "checkmate, back-rank-mate, smothered-mate, underpromotion-mate, engine-mate, mate-allowed, mate-missed, mate-avoided, ladder-mate, arabian-mate, anastasia-mate, boden-mate, epaulette-mate, dovetail-mate, scholar-mate, legal-mate, opera-mate, greco-mate, morphy-mate, swallows-tail-mate, hook-mate, damiano-mate, lolli-mate, suffocation-mate, two-bishop-mate, bishop-knight-mate, queen-knight-mate, queen-bishop-mate, pawn-mate",
     "legacy": "fools-mate, discovered-mate, en-passant-mate, castle-mate, mate-converted, mate-delayed",
     "partial": "mating-net, escape-squares, mate-defence, double-check-mate, multiple-mating-continuations",
-    "unsupported": "greco-mate, morphy-mate, blackburne-mate, swallows-tail-mate, hook-mate, damiano-mate, lolli-mate, corridor-mate, suffocation-mate, kill-box-mate, two-bishop-mate, bishop-knight-mate, queen-knight-mate, queen-bishop-mate, pawn-mate, mating-pattern-transition"
+    "unsupported": "blackburne-mate, corridor-mate, kill-box-mate, mating-pattern-transition"
   },
   "promotion": {
     "shared": "promotion, underpromotion, underpromotion-mate, en-passant, en-passant-discovery, pawn-race, passed-pawn, protected-passer, connected-passers",
@@ -25,18 +25,18 @@
   "position": {
     "shared": "isolated-pawn, doubled-pawns, pawn-islands, pawn-chain, bishop-pair, central-control, open-file, semi-open-file, seventh-rank, doubled-rooks, hanging-pawns, outpost, backward-pawn, king-safety",
     "legacy": "development, connected-rooks, limited-king-cover",
-    "partial": "space, weak-square, pawn-break, exchange-decision, piece-coordination, restricted-piece, structural-weakness, positional-compensation, game-phase, king-shelter-destruction",
-    "unsupported": "weak-bishop, strong-bishop, knight-bishop-comparison, worst-placed-piece, minority-attack, structural-blockade, overextension, weak-colour-complex"
+    "partial": "space, weak-square, pawn-break, exchange-decision, piece-coordination, restricted-piece, structural-weakness, positional-compensation, game-phase, king-shelter-destruction, weak-bishop",
+    "unsupported": "strong-bishop, knight-bishop-comparison, worst-placed-piece, minority-attack, structural-blockade, overextension, weak-colour-complex"
   },
   "endgame": {
-    "shared": "opposition, pawn-race, rook-behind-passer, opposite-bishops, rook-cutoff",
+    "shared": "opposition, pawn-race, rook-behind-passer, opposite-bishops, rook-cutoff, distant-opposition, wrong-bishop-rook-pawn",
     "legacy": "king-activity, king-support, endgame-simplification",
     "partial": "rule-of-square, pawns-in-race",
-    "unsupported": "distant-opposition, triangulation, zugzwang, corresponding-squares, key-squares, shoulder-block, outflanking, lucena, philidor, rook-ending-technique, wrong-bishop-rook-pawn, queen-versus-pawn, exact-endgame-result, tablebase-result"
+    "unsupported": "triangulation, zugzwang, corresponding-squares, key-squares, shoulder-block, outflanking, lucena, philidor, rook-ending-technique, queen-versus-pawn, exact-endgame-result, tablebase-result"
   },
   "lifecycle": {
-    "shared": "available, created, executed, missed, allowed, prevented",
-    "partial": "continued, neutralised, refuted, attempted-unsuccessfully",
+    "shared": "available, created, executed, missed, allowed, prevented, continued, refuted",
+    "partial": "neutralised, attempted-unsuccessfully",
     "unsupported": "forced-multi-branch-consequence"
   },
   "grade": {
@@ -47,16 +47,16 @@
     "partial": "opening-plan, leaving-theory, opening-trap"
   },
   "narrative": {
-    "shared": "advantage, equaliser, reversal, reversals, balanced, conversion, short-mate, termination-contradiction, comeback, failed-conversion, gradual-advantage, decisive-swing, endgame-transition",
+    "shared": "advantage, equaliser, reversal, reversals, balanced, conversion, short-mate, termination-contradiction, comeback, failed-conversion, gradual-advantage, decisive-swing, endgame-transition, tactical-episode",
     "legacy": "resignation, timeout, agreed-draw, recorded-abandonment, recorded-adjudication, unknown-ending, draw-offer, draw-acceptance, draw-decline, rare-move, walkout, walkout-return",
-    "partial": "opening-disaster, middle-collapse, endgame-collapse, early-domination, one-decisive-mistake, accumulated-errors, missed-win, missed-draw, game-ended-unclear, final-eval-result-disagree, sustained-pressure, tactical-episode, successful-defence"
+    "partial": "opening-disaster, middle-collapse, endgame-collapse, early-domination, one-decisive-mistake, accumulated-errors, missed-win, missed-draw, game-ended-unclear, final-eval-result-disagree, sustained-pressure, successful-defence"
   },
   "delivery": {
     "shared": "quiet-evidence, first-move-purpose, tactical-connection, alternative-line, ending-close",
     "legacy": "contextual-reaction, optional-humour, role-aware-actor, coaching-absence"
   },
   "variation": {
-    "shared": "enter, retry-original, continue-board, from-engine-demonstration, stronger, near-equivalent, return-original, insufficient-evidence",
-    "partial": "find-preferred, repeat-original-error, different-error, improve-on-blunder, defend-threat, find-combination, miss-tactic, allow-counterplay, sound-sacrifice, unsound-sacrifice, find-saving-move, alternative-win, continue-several-moves, recover-after-error"
+    "shared": "enter, retry-original, continue-board, from-engine-demonstration, stronger, near-equivalent, return-original, insufficient-evidence, find-preferred, repeat-original-error, improve-on-blunder",
+    "partial": "different-error, defend-threat, find-combination, miss-tactic, allow-counterplay, sound-sacrifice, unsound-sacrifice, find-saving-move, alternative-win, continue-several-moves, recover-after-error"
   }
 }

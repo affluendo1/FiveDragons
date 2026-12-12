@@ -18,8 +18,62 @@ export function matingGeometry(hand, king, checkers, pieces) {
   const corner = 'ah'.includes(king.square[0]) && '18'.includes(king.square[1]);
   const guarded = (piece, square) => Boolean(square && hand.attackers(square, checker.color).includes(piece.square));
   const blocked = square => Boolean(square && hand.get(square)?.color === king.color);
-  const outcome = (id, name, text, support, squares) => ({ id, name, text, support: support ? [support] : [], squares: squares.filter(Boolean) });
+  const outcome = (id, name, text, support, squares) => ({ id, name, text, support: Array.isArray(support) ? support : support ? [support] : [], squares: squares.filter(Boolean) });
   const linear = 'rq'.includes(checker.type);
+  const neighbors = [-1, 0, 1].flatMap(dx => [-1, 0, 1].filter(dy => dx || dy)
+    .map(dy => squareAt(king.square, dx, dy))).filter(Boolean);
+  // An unblocked flight is part of a piece's job only if the checker does not already cover it.
+  const flight = piece => neighbors.filter(square => !blocked(square) && !guarded(checker, square) && guarded(piece, square));
+  const adjacent = Math.abs(x) + Math.abs(y) === 1;
+  if (checker.type === 'r' && adjacent) {
+    for (const knight of attackers.filter(piece => piece.type === 'n' && guarded(piece, checker.square))) {
+      const pawn = attackers.find(piece => piece.type === 'p' && guarded(piece, knight.square));
+      if (pawn && flight(knight).length && neighbors.some(square => hand.get(square)?.type === 'p' && blocked(square)) &&
+          neighbors.every(square => square === checker.square || blocked(square) ||
+            [checker, knight, pawn].some(piece => guarded(piece, square)))) {
+        return outcome('hook-mate', 'Hook mate',
+          'The knight protects the checking rook, and a pawn protects the knight. The king’s own pawn blocks a flight square.',
+          [knight, pawn], [...flight(knight), ...neighbors.filter(blocked)]);
+      }
+    }
+  }
+  if (corner && checker.type === 'b') {
+    const openSide = neighbors.filter(square => square[0] === king.square[0] || square[1] === king.square[1]);
+    const rook = attackers.find(piece => piece.type === 'r' && openSide.some(square => !blocked(square) && guarded(piece, square)) &&
+      openSide.every(square => blocked(square) || guarded(piece, square)));
+    if (rook && openSide.some(blocked)) return outcome('morphy-mate', 'Morphy’s mate',
+      'The bishop checks the corner king on the diagonal. The rook cuts off a flight square and the king’s own piece blocks the other.',
+      rook, openSide);
+  }
+  if (corner && checker.type === 'r' && (x === 0 || y === 0)) {
+    const lateral = x === 0 ? neighbors.find(square => square[1] === king.square[1])
+      : neighbors.find(square => square[0] === king.square[0]);
+    const diagonal = neighbors.find(square => square[0] !== king.square[0] && square[1] !== king.square[1]);
+    const bishop = attackers.find(piece => piece.type === 'b' && guarded(piece, diagonal));
+    if (bishop && blocked(lateral) && !blocked(diagonal)) return outcome('greco-mate', 'Greco’s mate',
+      'The rook checks along the edge. The bishop covers the diagonal escape and the king’s own piece blocks the remaining exit.',
+      bishop, [lateral, diagonal]);
+  }
+  if (checker.type === 'q' && adjacent) {
+    const retreat = [-1, 1].map(delta => squareAt(king.square, -x + y * delta, -y + x * delta));
+    const guard = attackers.find(piece => guarded(piece, checker.square));
+    if (guard && retreat.every(blocked)) return outcome('swallows-tail-mate', 'Swallow’s tail mate',
+      'A protected queen checks from next to the king. The king’s own pieces block both diagonal retreats away from the queen.',
+      guard, retreat);
+    const pawn = attackers.find(piece => piece.type === 'p' && guarded(piece, checker.square));
+    if (pawn && fileEdge && x === 0 && Number(checker.square[1]) === (checker.color === 'w' ? 7 : 2) &&
+        Number(king.square[1]) === (checker.color === 'w' ? 8 : 1)) {
+      return outcome('damiano-mate', 'Damiano’s mate',
+        'A pawn protects the queen as it checks the corner king from the adjacent rank.',
+        pawn, neighbors);
+    }
+    if (pawn && rankEdge && !x && 'bg'.includes(king.square[0]) && neighbors.filter(blocked).length >= 2 &&
+        neighbors.every(square => square === checker.square || blocked(square) || guarded(checker, square) || guarded(pawn, square))) {
+      return outcome('lolli-mate', 'Lolli’s mate',
+        'The queen checks from the pawn rank, where the advanced pawn protects it. The king’s own pieces close the gaps.',
+        pawn, neighbors);
+    }
+  }
   if (corner && checker.type === 'r' && Math.abs(x) + Math.abs(y) === 1) {
     const freeSide = squareAt(king.square, y ? (king.square[0] === 'a' ? 1 : -1) : 0,
       x ? (king.square[1] === '1' ? 1 : -1) : 0);
@@ -74,5 +128,40 @@ export function matingGeometry(hand, king, checkers, pieces) {
         'Two bishops cut across the king’s position. The king’s own pieces block the opposite side.', bishop, flank.filter(blocked));
     }
   }
+  if (checker.type === 'n' && neighbors.filter(blocked).length >= 2) {
+    const bishop = attackers.find(piece => piece.type === 'b' && flight(piece).length &&
+      neighbors.every(square => blocked(square) || guarded(checker, square) || guarded(piece, square)));
+    if (bishop) return outcome('suffocation-mate', 'Suffocation mate',
+      'The knight delivers check. The bishop covers the open exits and the king’s own pieces block the rest.',
+      bishop, [...flight(bishop), ...neighbors.filter(blocked)]);
+  }
+  const minorEndgame = pieces.length === 4 && pieces.filter(piece => piece.color === king.color).length === 1;
+  if (minorEndgame && corner && checker.type === 'b') {
+    const bishop = attackers.find(piece => piece.type === 'b' && flight(piece).length);
+    if (bishop) return outcome('two-bishop-mate', 'Two-bishop checkmate',
+      'One bishop checks in the corner, the other covers an escape, and their king helps close the cage.', bishop, neighbors);
+  }
+  if (minorEndgame && (fileEdge || rankEdge) && 'bn'.includes(checker.type)) {
+    const partner = attackers.find(piece => piece.type === (checker.type === 'b' ? 'n' : 'b') &&
+      (flight(piece).length || adjacent && guarded(piece, checker.square)));
+    if (partner) return outcome('bishop-knight-mate', 'Bishop-and-knight checkmate',
+      'The bishop and knight work with their king to close the cage along the edge of the board.', partner, neighbors);
+  }
+  if (checker.type === 'q') {
+    for (const type of ['n', 'b']) {
+      const partner = attackers.find(piece => piece.type === type &&
+        (flight(piece).length || Math.max(Math.abs(x), Math.abs(y)) === 1 && guarded(piece, checker.square)) &&
+        neighbors.every(square => square === checker.square && guarded(piece, square) ||
+          blocked(square) || guarded(checker, square) || guarded(piece, square)));
+      if (partner) {
+        const name = type === 'n' ? 'knight' : 'bishop';
+        return outcome('queen-' + name + '-mate', 'Queen-and-' + name + ' checkmate',
+          'The queen gives check while the ' + name + ' ' +
+          (flight(partner).length ? 'covers an escape square.' : 'protects the checking queen.'), partner, flight(partner));
+      }
+    }
+  }
+  if (checker.type === 'p') return outcome('pawn-mate', 'Pawn checkmate',
+    'The pawn gives the final check. Every king move, capture and other reply fails to get out of check.', null, neighbors);
   return null;
 }

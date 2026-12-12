@@ -1,0 +1,1452 @@
+{
+  "phase2Commit": "0c5b4b7f800d029cf07bd0f09f51f4dc25c5838b",
+  "compatibility": {
+    "removedScenarioIds": [],
+    "renamedScenarioIds": {},
+    "removedFields": [],
+    "requiredFieldChanges": {},
+    "existingTemplates": "Retain Phase 2 scenario IDs, placeholders and slot syntax. Preserve existing template approval where the wording stays within the revised evidence scope. Recheck the affected scenarios listed below before authoring broader claims.",
+    "conditionalWording": "An illustrated move or payoff is conditional unless the applicable evidence explicitly verifies a recorded event or a legal terminal result. Never infer an unavoidable mate or winning result from the example line alone.",
+    "fieldSemantics": "Existing payoff remains prose. payoffMove is a separate optional SAN field. priorMove is numbered SAN for recorded play and plain SAN for experimental play.",
+    "release": "The canonical v4.2 bank remains active. Authoring compatibility is distinct from runtime v5 activation."
+  },
+  "coverage": {
+    "phase2": {
+      "shared": 123,
+      "partial": 99,
+      "unsupported": 57,
+      "legacy": 36
+    },
+    "phase3": {
+      "shared": 146,
+      "partial": 92,
+      "unsupported": 41,
+      "legacy": 36
+    }
+  },
+  "addedScenarioIds": [],
+  "newFields": {
+    "tacticStatus": "Scope of the selected tactical assertion: geometric, legal, conditional, engine-supported, bounded, verified or unresolved. Verified means only the recorded event or legal terminal result described.",
+    "defender": "Named piece and square that had the particular legal or geometric defensive duty. Omit the field when that duty has not been connected to the tactical result.",
+    "mechanism": "Stable internal name of the selected tactical relationship. Prefer tacticalDetail for player-facing wording.",
+    "payoffMove": "Legal SAN of the consequence in the same proven or illustrated route. Qualify conditional continuations.",
+    "payoffSquare": "Square of the consequence in that same route, if applicable.",
+    "priorMove": "Numbered SAN of an earlier recorded event, or SAN of a preceding move in the same experimental branch."
+  },
+  "changedScenarios": [
+    {
+      "id": "tactical.break-pin",
+      "changes": {
+        "status": {
+          "phase2": "partial",
+          "phase3": "shared"
+        },
+        "optional": {
+          "phase2": [
+            "attacker",
+            "targets",
+            "reply",
+            "payoff",
+            "beneficiary"
+          ],
+          "phase3": [
+            "attacker",
+            "targets",
+            "reply",
+            "payoff",
+            "beneficiary",
+            "tacticalDetail",
+            "tacticStatus",
+            "mechanism",
+            "payoffMove",
+            "payoffSquare"
+          ]
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "legal"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "tests/intelligence-phase3.test.js#pin-break"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "Moving the king while a second absolute pin remains cannot lift the pin."
+        },
+        "authoring": {
+          "phase2": "requires-detector-contract",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "tactical.decoy",
+      "changes": {
+        "status": {
+          "phase2": "partial",
+          "phase3": "shared"
+        },
+        "optional": {
+          "phase2": [
+            "attacker",
+            "targets",
+            "reply",
+            "payoff",
+            "beneficiary"
+          ],
+          "phase3": [
+            "attacker",
+            "targets",
+            "payoff",
+            "beneficiary",
+            "defender",
+            "tacticalDetail",
+            "tacticStatus",
+            "mechanism",
+            "reply",
+            "payoffMove",
+            "payoffSquare"
+          ]
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "conditional",
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "tactics-demonstration",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "tests/intelligence-phase3.test.js#decoy"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "Truncating before the payoff establishes no defender manipulation."
+        },
+        "authoring": {
+          "phase2": "requires-detector-contract",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "tactical.interposition",
+      "changes": {
+        "status": {
+          "phase2": "partial",
+          "phase3": "shared"
+        },
+        "optional": {
+          "phase2": [
+            "attacker",
+            "targets",
+            "reply",
+            "payoff",
+            "beneficiary"
+          ],
+          "phase3": [
+            "attacker",
+            "targets",
+            "reply",
+            "payoff",
+            "beneficiary",
+            "tacticalDetail",
+            "tacticStatus",
+            "mechanism",
+            "payoffMove",
+            "payoffSquare"
+          ]
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "legal"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "tests/intelligence-phase3.test.js#interposition"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "A noninterposing move cannot legally answer the check."
+        },
+        "authoring": {
+          "phase2": "requires-detector-contract",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "tactical.desperado",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "partial"
+        },
+        "optional": {
+          "phase2": [
+            "attacker",
+            "targets",
+            "reply",
+            "payoff",
+            "beneficiary"
+          ],
+          "phase3": [
+            "attacker",
+            "targets",
+            "payoff",
+            "beneficiary",
+            "defender",
+            "tacticalDetail",
+            "tacticStatus",
+            "mechanism",
+            "reply",
+            "payoffMove",
+            "payoffSquare"
+          ]
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "conditional"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "review-evidence"
+          ]
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "A capture by a piece that is not under attack is insufficient."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "requires-detector-contract"
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "tests/intelligence-phase3.test.js#a desperado captures"
+        }
+      }
+    },
+    {
+      "id": "mate.greco-mate",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "shared"
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "tactics-demonstration",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "prohibited": {
+          "phase2": [
+            "Predict an unavoidable outcome from a single variation",
+            "Assign player intent"
+          ],
+          "phase3": [
+            "Assign the pattern from piece presence alone",
+            "Describe an engine continuation as the recorded game finish"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "7k/7p/1R5B/8/8/8/6K1/8 w - - 0 1 | b6b8"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "7k/7p/1R5B/8/8/8/6K1/8 w - - 0 1 | b6b7 does not complete this mating cage."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "mate.morphy-mate",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "shared"
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "tactics-demonstration",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "prohibited": {
+          "phase2": [
+            "Predict an unavoidable outcome from a single variation",
+            "Assign player intent"
+          ],
+          "phase3": [
+            "Assign the pattern from piece presence alone",
+            "Describe an engine continuation as the recorded game finish"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "k7/p7/8/6K1/8/7B/8/1R6 w - - 0 1 | h3g2"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "k7/p7/8/6K1/8/7B/8/1R6 w - - 0 1 | h3g4 does not complete this mating cage."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "mate.swallows-tail-mate",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "shared"
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "tactics-demonstration",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "prohibited": {
+          "phase2": [
+            "Predict an unavoidable outcome from a single variation",
+            "Assign player intent"
+          ],
+          "phase3": [
+            "Assign the pattern from piece presence alone",
+            "Describe an engine continuation as the recorded game finish"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "2Q5/8/4r3/1K1k4/4r3/8/8/8 w - - 0 1 | c8c5"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "2Q5/8/4r3/1K1k4/4r3/8/8/8 w - - 0 1 | c8d8 does not complete this mating cage."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "mate.hook-mate",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "shared"
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "tactics-demonstration",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "prohibited": {
+          "phase2": [
+            "Predict an unavoidable outcome from a single variation",
+            "Assign player intent"
+          ],
+          "phase3": [
+            "Assign the pattern from piece presence alone",
+            "Describe an engine continuation as the recorded game finish"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "7k/4N2p/5P2/6R1/8/1K6/8/8 w - - 0 1 | g5g8"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "7k/4N2p/5P2/6R1/8/1K6/8/8 w - - 0 1 | g5g6 does not complete this mating cage."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "mate.damiano-mate",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "shared"
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "tactics-demonstration",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "prohibited": {
+          "phase2": [
+            "Predict an unavoidable outcome from a single variation",
+            "Assign player intent"
+          ],
+          "phase3": [
+            "Assign the pattern from piece presence alone",
+            "Describe an engine continuation as the recorded game finish"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "7k/4Q3/6P1/8/8/8/8/K7 w - - 0 1 | e7h7"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "7k/4Q3/6P1/8/8/8/8/K7 w - - 0 1 | e7d7 does not complete this mating cage."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "mate.lolli-mate",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "shared"
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "tactics-demonstration",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "prohibited": {
+          "phase2": [
+            "Predict an unavoidable outcome from a single variation",
+            "Assign player intent"
+          ],
+          "phase3": [
+            "Assign the pattern from piece presence alone",
+            "Describe an engine continuation as the recorded game finish"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "5rkr/4Q3/5P2/8/8/8/8/K7 w - - 0 1 | e7g7"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "5rkr/4Q3/5P2/8/8/8/8/K7 w - - 0 1 | e7c7 does not complete this mating cage."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "mate.suffocation-mate",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "shared"
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "tactics-demonstration",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "prohibited": {
+          "phase2": [
+            "Predict an unavoidable outcome from a single variation",
+            "Assign player intent"
+          ],
+          "phase3": [
+            "Assign the pattern from piece presence alone",
+            "Describe an engine continuation as the recorded game finish"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "6rk/6p1/3N4/8/4B3/8/8/K7 w - - 0 1 | d6f7"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "6rk/6p1/3N4/8/4B3/8/8/K7 w - - 0 1 | d6b7 does not complete this mating cage."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "mate.two-bishop-mate",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "shared"
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "tactics-demonstration",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "prohibited": {
+          "phase2": [
+            "Predict an unavoidable outcome from a single variation",
+            "Assign player intent"
+          ],
+          "phase3": [
+            "Assign the pattern from piece presence alone",
+            "Describe an engine continuation as the recorded game finish"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "7k/5B2/6KB/8/8/8/8/8 w - - 0 1 | h6g7"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "7k/5B2/6KB/8/8/8/8/8 w - - 0 1 | h6g5 does not complete this mating cage."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "mate.bishop-knight-mate",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "shared"
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "tactics-demonstration",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "prohibited": {
+          "phase2": [
+            "Predict an unavoidable outcome from a single variation",
+            "Assign player intent"
+          ],
+          "phase3": [
+            "Assign the pattern from piece presence alone",
+            "Describe an engine continuation as the recorded game finish"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "7k/4N3/6KB/8/8/8/8/8 w - - 0 1 | h6g7"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "7k/4N3/6KB/8/8/8/8/8 w - - 0 1 | h6g5 does not complete this mating cage."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "mate.queen-knight-mate",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "shared"
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "tactics-demonstration",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "prohibited": {
+          "phase2": [
+            "Predict an unavoidable outcome from a single variation",
+            "Assign player intent"
+          ],
+          "phase3": [
+            "Assign the pattern from piece presence alone",
+            "Describe an engine continuation as the recorded game finish"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "7k/8/5N2/8/4Q3/8/8/K7 w - - 0 1 | e4h7"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "7k/8/5N2/8/4Q3/8/8/K7 w - - 0 1 | e4e7 does not complete this mating cage."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "mate.queen-bishop-mate",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "shared"
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "tactics-demonstration",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "prohibited": {
+          "phase2": [
+            "Predict an unavoidable outcome from a single variation",
+            "Assign player intent"
+          ],
+          "phase3": [
+            "Assign the pattern from piece presence alone",
+            "Describe an engine continuation as the recorded game finish"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "7k/3Q4/8/8/4B3/8/8/K7 w - - 0 1 | d7h7"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "7k/3Q4/8/8/4B3/8/8/K7 w - - 0 1 | d7d4 does not complete this mating cage."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "mate.pawn-mate",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "shared"
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "tactics-card",
+            "tactics-demonstration",
+            "review-coach",
+            "experimental-coach"
+          ]
+        },
+        "prohibited": {
+          "phase2": [
+            "Predict an unavoidable outcome from a single variation",
+            "Assign player intent"
+          ],
+          "phase3": [
+            "Assign the pattern from piece presence alone",
+            "Describe an engine continuation as the recorded game finish"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "8/4R2p/5pk1/1p1b4/2p3PP/4B3/2r5/6K1 w - - 0 41 | h4h5"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "8/4R2p/5pk1/1p1b4/2p3PP/4B3/2r5/6K1 w - - 0 41 | g4g5 does not complete this mating cage."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "position.weak-bishop",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "partial"
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "requires-detector-contract"
+        }
+      }
+    },
+    {
+      "id": "endgame.distant-opposition",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "shared"
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "geometric"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "analyse-position-plans"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "tests/intelligence-phase3.test.js#phase-three positional"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "A pawn obstructing the line or the wrong king spacing fails the geometry."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "endgame.wrong-bishop-rook-pawn",
+      "changes": {
+        "status": {
+          "phase2": "unsupported",
+          "phase3": "shared"
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "geometric"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "analyse-position-plans"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "tests/intelligence-phase3.test.js#phase-three positional"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "A bishop sharing the promotion-square colour fails the pattern."
+        },
+        "authoring": {
+          "phase2": "blocked",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "lifecycle.continued",
+      "changes": {
+        "status": {
+          "phase2": "partial",
+          "phase3": "shared"
+        },
+        "optional": {
+          "phase2": [
+            "attacker",
+            "targets",
+            "reply",
+            "payoff",
+            "beneficiary"
+          ],
+          "phase3": [
+            "attacker",
+            "targets",
+            "payoff",
+            "beneficiary",
+            "tacticalDetail",
+            "tacticStatus",
+            "mechanism",
+            "reply",
+            "payoffMove",
+            "payoffSquare",
+            "priorMove"
+          ]
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "review-coach",
+            "experimental-coach",
+            "review-narrative"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "tests/fixtures/intelligence/nd3.pgn#24"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "Kd1 instead of Bxd3 breaks the route even when Black still plays Bxg1."
+        },
+        "lifecycle": {
+          "phase2": [
+            "available",
+            "created",
+            "executed",
+            "missed",
+            "allowed",
+            "prevented"
+          ],
+          "phase3": [
+            "available",
+            "created",
+            "executed",
+            "missed",
+            "allowed",
+            "prevented",
+            "continued"
+          ]
+        },
+        "authoring": {
+          "phase2": "requires-detector-contract",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "lifecycle.refuted",
+      "changes": {
+        "status": {
+          "phase2": "partial",
+          "phase3": "shared"
+        },
+        "optional": {
+          "phase2": [
+            "attacker",
+            "targets",
+            "reply",
+            "payoff",
+            "beneficiary"
+          ],
+          "phase3": [
+            "attacker",
+            "targets",
+            "payoff",
+            "beneficiary",
+            "defender",
+            "tacticalDetail",
+            "tacticStatus",
+            "mechanism",
+            "reply",
+            "payoffMove",
+            "payoffSquare"
+          ]
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "conditional"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "review-coach",
+            "experimental-coach",
+            "review-narrative"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "tests/intelligence-phase3.test.js#a fork refuted"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "An equivalent move or a reply score attached to another root cannot refute the tactic."
+        },
+        "lifecycle": {
+          "phase2": [
+            "available",
+            "created",
+            "executed",
+            "missed",
+            "allowed",
+            "prevented"
+          ],
+          "phase3": [
+            "available",
+            "created",
+            "executed",
+            "missed",
+            "allowed",
+            "prevented",
+            "refuted"
+          ]
+        },
+        "authoring": {
+          "phase2": "requires-detector-contract",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "narrative.tactical-episode",
+      "changes": {
+        "status": {
+          "phase2": "partial",
+          "phase3": "shared"
+        },
+        "optional": {
+          "phase2": [
+            "turningMove",
+            "beneficiary",
+            "result",
+            "finish",
+            "openingName"
+          ],
+          "phase3": [
+            "turningMove",
+            "beneficiary",
+            "result",
+            "finish",
+            "openingName",
+            "payoffMove",
+            "payoffSquare"
+          ]
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "verified"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "review-narrative"
+          ]
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "tests/fixtures/intelligence/nd3.pgn#24"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "The hypothetical g1 recovery does not count as recorded play if the knight offer was declined."
+        },
+        "authoring": {
+          "phase2": "requires-detector-contract",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "delivery.tactical-connection",
+      "changes": {
+        "optional": {
+          "phase2": [
+            "attacker",
+            "targets",
+            "reply",
+            "payoff",
+            "beneficiary"
+          ],
+          "phase3": [
+            "attacker",
+            "targets",
+            "payoff",
+            "beneficiary",
+            "tacticStatus",
+            "mechanism",
+            "reply",
+            "payoffMove",
+            "payoffSquare",
+            "priorMove"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "review-coach",
+            "experimental-coach",
+            "best-preview"
+          ]
+        }
+      }
+    },
+    {
+      "id": "variation.find-preferred",
+      "changes": {
+        "status": {
+          "phase2": "partial",
+          "phase3": "shared"
+        },
+        "optional": {
+          "phase2": [
+            "move",
+            "branchOrigin",
+            "grade",
+            "best",
+            "reply",
+            "tacticalDetail"
+          ],
+          "phase3": [
+            "move",
+            "branchOrigin",
+            "grade",
+            "best",
+            "reply",
+            "tacticalDetail",
+            "originalMove",
+            "variantMove"
+          ]
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "engine-supported"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "experimental-coach"
+          ]
+        },
+        "verification": {
+          "phase2": "Use only the evidence and scoped confidence declared for this scenario.",
+          "phase3": "Identical rooted history and engine settings. Both exact, non-provisional centipawn scores at the same depth, at least 13."
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "tests/intelligence-phase3.test.js#variation comparison"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "Do not rank a candidate from constrained or shallower searches as strongest found."
+        },
+        "authoring": {
+          "phase2": "requires-detector-contract",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "variation.repeat-original-error",
+      "changes": {
+        "status": {
+          "phase2": "partial",
+          "phase3": "shared"
+        },
+        "optional": {
+          "phase2": [
+            "move",
+            "branchOrigin",
+            "grade",
+            "best",
+            "reply",
+            "tacticalDetail"
+          ],
+          "phase3": [
+            "move",
+            "branchOrigin",
+            "grade",
+            "best",
+            "reply",
+            "tacticalDetail",
+            "originalMove",
+            "variantMove"
+          ]
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "engine-supported"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "experimental-coach"
+          ]
+        },
+        "verification": {
+          "phase2": "Use only the evidence and scoped confidence declared for this scenario.",
+          "phase3": "Identical rooted history and engine settings. Both exact, non-provisional centipawn scores at the same depth, at least 13."
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "tests/intelligence-phase3.test.js#variation comparison"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "Replaying a good move does not repeat an error."
+        },
+        "authoring": {
+          "phase2": "requires-detector-contract",
+          "phase3": "fixture-backed"
+        }
+      }
+    },
+    {
+      "id": "variation.improve-on-blunder",
+      "changes": {
+        "status": {
+          "phase2": "partial",
+          "phase3": "shared"
+        },
+        "optional": {
+          "phase2": [
+            "move",
+            "branchOrigin",
+            "grade",
+            "best",
+            "reply",
+            "tacticalDetail"
+          ],
+          "phase3": [
+            "move",
+            "branchOrigin",
+            "grade",
+            "best",
+            "reply",
+            "tacticalDetail",
+            "originalMove",
+            "variantMove"
+          ]
+        },
+        "confidence": {
+          "phase2": [
+            "legal",
+            "geometric",
+            "conditional",
+            "engine-supported",
+            "verified"
+          ],
+          "phase3": [
+            "engine-supported"
+          ]
+        },
+        "runtime": {
+          "phase2": [],
+          "phase3": [
+            "experimental-coach"
+          ]
+        },
+        "verification": {
+          "phase2": "Use only the evidence and scoped confidence declared for this scenario.",
+          "phase3": "Identical rooted history and engine settings. Both exact, non-provisional centipawn scores at the same depth, at least 13."
+        },
+        "positive": {
+          "phase2": null,
+          "phase3": "tests/intelligence-phase3.test.js#variation comparison"
+        },
+        "negative": {
+          "phase2": null,
+          "phase3": "An improvement measured at an incompatible depth cannot support this comparison."
+        },
+        "authoring": {
+          "phase2": "requires-detector-contract",
+          "phase3": "fixture-backed"
+        }
+      }
+    }
+  ],
+  "composition": {
+    "tacticalLinks": "Compose only facts from the same demonstrated route, or a compatible same-root comparison. Link accepting reply and payoff in sequence. Link back to a previous move only when the recorded or experimental move codes match.",
+    "variationComparison": "Requires exact rooted replay, engine settings, unbounded scores of the same depth (13 or deeper) and matched results. Stronger or weaker describes this comparison. Replayed is not automatically an error."
+  }
+}

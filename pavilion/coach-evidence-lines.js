@@ -13,10 +13,10 @@ export const evidenceLines = {
     'uninterested-but-interested': ['Oh, it’s the {openingName} now. I was paying attention.', 'We’ve narrowed it down to the {openingName}. Fine, I’ll admit I was curious.'],
   },
   'tactical-connection': {
-    enthusiastic: ['{tacticalDetail}', '{tacticalDetail} Watch both squares in the line.'],
-    analytical: ['{tacticalDetail}', '{tacticalDetail} The reply in the line matters here.'],
-    uninterested: ['{tacticalDetail}', '{tacticalDetail} That’s the idea.'],
-    'uninterested-but-interested': ['Hang on. {tacticalDetail}', '{tacticalDetail} All right, I see it now.'],
+    enthusiastic: ['{tacticalDetail}', 'There’s a concrete idea here. {tacticalDetail}'],
+    analytical: ['{tacticalDetail}'],
+    uninterested: ['{tacticalDetail}'],
+    'uninterested-but-interested': ['Oh, that matters. {tacticalDetail}', 'Now I see it. {tacticalDetail}'],
   },
   'variation-stronger': {
     enthusiastic: ['This improves on the game’s {originalMove}.'],
@@ -29,6 +29,30 @@ export const evidenceLines = {
     analytical: ['At this depth, the result is close to the recorded {originalMove}.'],
     uninterested: ['About as strong as the game’s {originalMove}.'],
     'uninterested-but-interested': ['The game’s {originalMove} holds up about as well.'],
+  },
+  'variation-weaker': {
+    enthusiastic: ['The recorded {originalMove} holds up better here.'],
+    analytical: ['The recorded {originalMove} keeps a better position.'],
+    uninterested: ['The game’s {originalMove} was stronger.'],
+    'uninterested-but-interested': ['I’d go back to the game’s {originalMove} here.'],
+  },
+  'variation-repeat-original-error': {
+    enthusiastic: ['That repeats the game’s error. Check the reply before trying again.'],
+    analytical: ['This repeats the recorded error from the same position.'],
+    uninterested: ['Same move, same problem.'],
+    'uninterested-but-interested': ['We’ve been here before. The reply is still there.'],
+  },
+  'variation-improve-on-blunder': {
+    enthusiastic: ['Better than the game’s {originalMove}. There’s still a stronger option to find.'],
+    analytical: ['This improves on {originalMove}, though a stronger continuation remains.'],
+    uninterested: ['An improvement on {originalMove}. There’s a better move.'],
+    'uninterested-but-interested': ['Better than {originalMove}. I’m still leaving the board out for another try.'],
+  },
+  'variation-find-preferred': {
+    enthusiastic: ['You found a stronger move than {originalMove}, and it led the search.'],
+    analytical: ['This improves on {originalMove} and leads the lines compared here.'],
+    uninterested: ['Better than {originalMove}. Top choice here.'],
+    'uninterested-but-interested': ['I’d take this over {originalMove}. It leads the search, too.'],
   },
   'quiet-evidence': {
     enthusiastic: ['Let’s see what the next move brings.', 'There’s more to learn from how the position develops.'],

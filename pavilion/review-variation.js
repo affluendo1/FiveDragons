@@ -103,10 +103,12 @@ export function variationComparison(entry, original) {
   const comparable = line => line?.depth >= 13 && !line.bound && line.score?.type === 'cp' && !line.score.bound;
   if (!comparable(played) || !comparable(recorded) || played.depth !== recorded.depth) return null;
   const gain = fortuneValue(played.score) - fortuneValue(recorded.score);
-  return {
-    originalMove: original.move,
-    variantMove: entry.move,
-    relation: original.move === entry.move ? 'replayed' : gain >= 50 ? 'stronger' : gain <= -50 ? 'weaker' :
-      Math.abs(gain) <= 20 ? 'near-equivalent' : 'unresolved',
-  };
+  const relation = original.move === entry.move ? 'replayed' : gain >= 50 ? 'stronger' : gain <= -50 ? 'weaker' :
+    Math.abs(gain) <= 20 ? 'near-equivalent' : 'unresolved';
+  const adverse = ['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe'].includes(entry.label);
+  const context = relation === 'replayed' && adverse ? 'repeat-original-error' :
+    relation === 'stronger' && ['Blunder', 'Catastrophe'].includes(original.label) && adverse ?
+      'improve-on-blunder' : relation === 'stronger' && !entry.constrained && entry.best?.pv?.[0] === played.pv?.[0] &&
+        entry.best?.depth === played.depth && played.pv?.length ? 'find-preferred' : undefined;
+  return { originalMove: original.move, variantMove: entry.move, relation, ...(context && { context }) };
 }

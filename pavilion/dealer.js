@@ -26,6 +26,8 @@ import { materialWind, windName } from './open-wall.js';
 import { fullJadeRequested, recoverReview, switchJadeReview } from './jade-review.js';
 import { Sparring } from './sparring.js';
 import { showSeats, opposite } from './seats-bar.js';
+import { enrichTacticalReview, tacticalContinuation, tacticalReviewVersion } from './review-results.js';
+import { tacticalStep } from './tactical-proof.js';
 import { tacticalEpisodes, inspectLine } from './chess-evidence.js';
 import { positionEditor } from './position-editor.js';
 import { reviewArrows } from './ledger.js';
@@ -852,7 +854,7 @@ function tacticalAlert(hand, best, end) {
 const tacticConfidence = {
   verified: 'Verified on the board', forced: 'All legal replies checked',
   'engine-supported': 'Engine-supported', conditional: 'Depends on the reply',
-  geometric: 'Board pattern', unresolved: 'Consequence unresolved',
+  geometric: 'Board pattern', legal: 'Legal move', unresolved: 'Consequence unresolved',
 };
 
 function drawTacticPreview(fen) {
@@ -877,7 +879,7 @@ function drawTacticPreview(fen) {
   paintedArrows(byId('tactic-arrows'), following ? [{ code: following.code, tone, selected: true }, ...rays] : rays,
     pavilion, false);
   const relevant = step?.move.san.endsWith('#') ? findings.filter(item => item.id.endsWith('mate')) : findings;
-  const context = [...new Set(relevant.slice(0, 2).map(item => item.explanation))].join(' ');
+  const context = step && tacticalStep(episode, index) || relevant[0]?.explanation;
   const captured = step?.move.captured && !context &&
     windName(step.move.color) + ' takes the ' + tileNames[step.move.captured] + ' on ' + step.capturedSquare + '.';
   const progress = step ? step.move.san + ' · ' + (index + 1) + '/' + episode.steps.length : 'Starting position';
@@ -904,6 +906,19 @@ function openTactic(fen, episode, tone, focus = true) {
   }
 }
 
+let lastTacticalView;
+
+function visibleEpisodes(fen, lines, replies, offers) {
+  if (lastTacticalView?.fen === fen && lastTacticalView.lines === lines &&
+      lastTacticalView.replies === replies && lastTacticalView.offers === offers) return lastTacticalView.episodes;
+  const branches = (offers ?? []).map(offer => ({
+    pv: offer.pv, replyEvidence: { depth: offer.depth, score: offer.score, bound: offer.bound },
+  }));
+  const episodes = tacticalEpisodes(fen, lines ?? [], replies ?? [], branches);
+  lastTacticalView = { fen, lines, replies, offers, episodes };
+  return episodes;
+}
+
 function drawTactics(container, fen, alert) {
   const tab = byId('tactics-card');
   tab.classList.remove('has-findings');
@@ -912,13 +927,7 @@ function drawTactics(container, fen, alert) {
     container.append(create('p', 'panel-message', 'Enable tactical alerts in Settings to analyse this position.'));
     return;
   }
-  const replies = view.tactics?.discoveries ?? [];
-  const lines = [...(view.lines ?? [])];
-  const branches = (view.offers?.ideas ?? []).flatMap(offer => {
-    const primary = lines.find(line => line.pv[0] === offer.pv[0]);
-    return primary ? [{ ...primary, pv: offer.pv }] : [];
-  });
-  const episodes = tacticalEpisodes(fen, lines, replies, branches);
+  const episodes = visibleEpisodes(fen, view.lines, view.tactics?.discoveries, view.offers?.ideas);
   const used = new Set();
   function card(episode, order) {
     const tone = episode.trigger ? 'blunder' : 'best';
@@ -938,8 +947,10 @@ function drawTactics(container, fen, alert) {
     const allFacts = [...episode.rootMotifs, ...episode.motifs.filter(item => item.step > episode.trigger && item.step <= episode.trigger + 2)];
     const selectedFacts = episode.move.san.endsWith('#') ? allFacts.filter(item => item.id.endsWith('mate')) : allFacts;
     const facts = [...new Map(selectedFacts.map(item => [item.id, item])).values()];
-    for (const fact of facts.slice(0, 2)) panel.append(create('p', 'tactical-explanation', fact.explanation));
-    const outcome = episode.mate ? 'The shown line ends in checkmate.' : episode.gainsMaterial
+    const explanation = episode.connection?.detail ?? facts[0]?.explanation;
+    if (explanation) panel.append(create('p', 'tactical-explanation', explanation));
+    const outcome = episode.connection?.mechanism === 'mating-route' || episode.move.san.endsWith('#') ? '' :
+      episode.mate ? 'The shown line ends in checkmate.' : episode.gainsMaterial
       ? windName(episode.beneficiary) + ' gains material by the end of the shown line.'
       : episode.rootMotifs.every(item => item.status === 'geometric') ? 'The pattern is visible. A material gain has not been established.' : '';
     if (outcome) panel.append(create('p', 'tactical-outcome', outcome));
@@ -953,13 +964,19 @@ function drawTactics(container, fen, alert) {
     if (episode.engine.depth) details.append(create('p', '', 'Search depth ' + episode.engine.depth + '.'));
     const shown = episode.steps[episode.trigger + 1]?.code;
     const alternatives = episode.defences.filter(move => move.code !== shown);
+    if (episode.forkProof?.checked) {
+      details.append(create('p', '', 'The fork check looks for an immediate profitable capture after each legal reply.'));
+    }
     if (alternatives.length) {
       details.append(create('p', '', alternatives.length === 1 ? 'One other legal reply' : alternatives.length + ' other legal replies'));
       const controls = create('div', 'tactical-replies');
       for (const reply of alternatives) {
         const option = actionButton(reply.san, 'tactic-demo');
-        option.title = episode.alternatives.some(item => item.continuation[episode.trigger + 1] === reply.code)
-          ? 'Replay the searched reply' : 'Preview this legal reply';
+        const searched = episode.alternatives.some(item => (item.engine.depth || item.engine.replyEvidence?.depth) && item.continuation[episode.trigger + 1] === reply.code);
+        const label = searched ? ' – searched line' : reply.status === 'bounded' ?
+          reply.immediateCapture ? ' – allows ' + reply.immediateCapture : ' – stops the immediate fork' : ' – legal preview';
+        option.title = reply.san + label;
+        option.setAttribute('aria-label', reply.san + label);
         option.addEventListener('click', () => {
           const pv = [...episode.continuation.slice(0, episode.trigger + 1), reply.code];
           const checked = episode.alternatives.find(item => item.continuation[episode.trigger + 1] === reply.code);
@@ -1271,8 +1288,10 @@ function drawReview() {
     const branchEntry = state?.entry;
     if (state?.state === 'ready') {
       const original = referenceForVariation(trial.game);
+      const continued = tacticalContinuation(i => trial.entries[i - trial.start]?.entry?.tactical,
+        trial.game.index - 1, trial.game.tiles, { recorded: false, start: trial.start });
       drawMoveGrade(branchEntry, branchMove, 'experiment', coachVariation(branchEntry, branchMove,
-        pavilion.coachPersonality, variationComparison(branchEntry, original)));
+        pavilion.coachPersonality, variationComparison(branchEntry, original), continued));
     } else drawVariationNotice(state?.state, branchMove, trial.origin);
     drawReviewArrows(state?.state === 'ready' ? reviewArrows(branchEntry, branchMove, false) : []);
     stampReviewTile(state?.state === 'ready' ? branchEntry : null, branchMove);
@@ -1390,6 +1409,10 @@ function lockReview(locked) {
 
 function publishReview(snapshot, restored = false) {
   const previous = report;
+  if (restored && snapshot.state === 'complete' && snapshot.versions.tactical !== tacticalReviewVersion) {
+    snapshot = { ...snapshot, entries: enrichTacticalReview(snapshot.entries, river().tiles),
+      versions: { ...snapshot.versions, tactical: tacticalReviewVersion } };
+  }
   report = snapshot;
   if (snapshot.state === 'complete') {
     if (!restored) persistCompletedReview(snapshot);

@@ -69,3 +69,7 @@ The [Lichess puzzle export](https://database.lichess.org/#puzzles) is CC0. Its f
 ## Phase 2 continuation
 
 The [Phase 2 audit](chess-intelligence-phase2.md) records the local review library, import and variation architecture, newer detectors and benchmark results. The current manifest counts 123 shared, 36 legacy, 99 partial and 57 unsupported contracts. Shared describes a bounded implementation or presentation path. Each scenario’s fixtures and verification requirements govern which claims can be authored and activated.
+
+## Phase 3 continuation
+
+The [Phase 3 audit](chess-intelligence-phase3.md) explains how a legal position now becomes linked evidence, a Tactics demonstration, a move-specific coach message and a chronological game event. It also records coverage gaps and the results of the 300-position external theme sample.

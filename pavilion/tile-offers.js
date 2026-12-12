@@ -60,5 +60,6 @@ export function judgeOffer(offer, response) {
     kind = 'Piece offer';
     text = taken.san + ' is legal. The checked line does not settle whether the offer is sound.';
   }
-  return { kind, text, piece, move, pv: response.pv, score: response.score, evidence: proof };
+  return { kind, text, piece, move, pv: response.pv, score: response.score, depth: response.depth,
+    bound: response.bound ?? response.score.bound, evidence: proof };
 }

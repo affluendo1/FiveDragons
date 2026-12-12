@@ -24,6 +24,12 @@ const fields = {
   variantMove: 'User-entered SAN in the temporary branch. This move was not played in the recorded game.',
   relation: 'At the same exact depth with unbounded scores: stronger, weaker, near-equivalent, replayed or unresolved.',
   branchOrigin: 'Retry, continuation, or engine demonstration as recorded by the variation controller.',
+  tacticStatus: 'Scope of the selected tactical assertion: geometric, legal, conditional, engine-supported, bounded, verified or unresolved. Verified means only the recorded event or legal terminal result described.',
+  defender: 'Named piece and square that had the particular legal or geometric defensive duty. Omit the field when that duty has not been connected to the tactical result.',
+  mechanism: 'Stable internal name of the selected tactical relationship. Prefer tacticalDetail for player-facing wording.',
+  payoffMove: 'Legal SAN of the consequence in the same proven or illustrated route. Qualify conditional continuations.',
+  payoffSquare: 'Square of the consequence in that same route, if applicable.',
+  priorMove: 'Numbered SAN of an earlier recorded event, or SAN of a preceding move in the same experimental branch.',
   finish: 'Verified terminal rule or documented PGN termination, supplied only when consistent.',
 };
 const common = {
@@ -91,6 +97,43 @@ const fixtures = {
   'variation.return-original': ['tests/review-variation.test.js#out-of-order', 'A search completing after Resume must not replace the original coach card.'],
   'delivery.first-move-purpose': ['1. Nf3', 'Exclude “Nf3 moves the knight from g1 to f3”.'],
 };
+const phase3Fixtures = JSON.parse(readFileSync(new URL('../tests/fixtures/intelligence/phase3-development.json', import.meta.url)));
+const phase3Tests = 'tests/intelligence-phase3.test.js';
+for (const [id, fen, positive, negative] of phase3Fixtures.mate) {
+  fixtures['mate.' + id] = [fen + ' | ' + positive, fen + ' | ' + negative + ' does not complete this mating cage.'];
+}
+Object.assign(fixtures, {
+  'tactical.break-pin': [phase3Tests + '#pin-break', 'Moving the king while a second absolute pin remains cannot lift the pin.'],
+  'tactical.interposition': [phase3Tests + '#interposition', 'A noninterposing move cannot legally answer the check.'],
+  'tactical.decoy': [phase3Tests + '#decoy', 'Truncating before the payoff establishes no defender manipulation.'],
+  'tactical.desperado': [phase3Tests + '#a desperado captures', 'A capture by a piece that is not under attack is insufficient.'],
+  'lifecycle.continued': ['tests/fixtures/intelligence/nd3.pgn#24', 'Kd1 instead of Bxd3 breaks the route even when Black still plays Bxg1.'],
+  'lifecycle.refuted': [phase3Tests + '#a fork refuted', 'An equivalent move or a reply score attached to another root cannot refute the tactic.'],
+  'endgame.distant-opposition': [phase3Tests + '#phase-three positional', 'A pawn obstructing the line or the wrong king spacing fails the geometry.'],
+  'endgame.wrong-bishop-rook-pawn': [phase3Tests + '#phase-three positional', 'A bishop sharing the promotion-square colour fails the pattern.'],
+  'narrative.tactical-episode': ['tests/fixtures/intelligence/nd3.pgn#24', 'The hypothetical g1 recovery does not count as recorded play if the knight offer was declined.'],
+  'variation.find-preferred': [phase3Tests + '#variation comparison', 'Do not rank a candidate from constrained or shallower searches as strongest found.'],
+  'variation.repeat-original-error': [phase3Tests + '#variation comparison', 'Replaying a good move does not repeat an error.'],
+  'variation.improve-on-blunder': [phase3Tests + '#variation comparison', 'An improvement measured at an incompatible depth cannot support this comparison.'],
+});
+const linkedFields = ['tacticalDetail', 'tacticStatus', 'mechanism', 'reply', 'payoffMove', 'payoffSquare'];
+const phase3Runtime = {
+  ...Object.fromEntries(phase3Fixtures.mate.map(([id]) => ['mate.' + id,
+    ['tactics-card', 'tactics-demonstration', 'review-coach', 'experimental-coach']])),
+  'tactical.break-pin': ['tactics-card', 'review-coach', 'experimental-coach'],
+  'tactical.interposition': ['tactics-card', 'review-coach', 'experimental-coach'],
+  'tactical.decoy': ['tactics-card', 'tactics-demonstration', 'review-coach', 'experimental-coach'],
+  'tactical.desperado': ['tactics-card', 'review-evidence'],
+  'lifecycle.continued': ['review-coach', 'experimental-coach', 'review-narrative'],
+  'lifecycle.refuted': ['review-coach', 'experimental-coach', 'review-narrative'],
+  'endgame.distant-opposition': ['analyse-position-plans'],
+  'endgame.wrong-bishop-rook-pawn': ['analyse-position-plans'],
+  'narrative.tactical-episode': ['review-narrative'],
+  'variation.find-preferred': ['experimental-coach'],
+  'variation.repeat-original-error': ['experimental-coach'],
+  'variation.improve-on-blunder': ['experimental-coach'],
+  'delivery.tactical-connection': ['review-coach', 'experimental-coach', 'best-preview'],
+};
 const overrides = {
   'tactical.temporary-sacrifice': { evidence: ['move', 'reply', 'payoff'], required: ['move', 'reply', 'payoff'], confidence: ['conditional', 'verified'] },
   'tactical.fork': { evidence: ['move', 'attacker', 'targets'], required: ['attacker', 'targets'], confidence: ['geometric', 'conditional', 'forced'] },
@@ -99,7 +142,22 @@ const overrides = {
   'mate.engine-mate': { confidence: ['engine-supported', 'conditional'], prohibited: ['Describe a searched mate as a played checkmate'] },
   'opening.identified': { confidence: ['verified'] },
   'opening.variation': { confidence: ['verified'] },
-  'delivery.tactical-connection': { evidence: ['tacticalDetail'], required: ['tacticalDetail'] },
+  'delivery.tactical-connection': { evidence: ['tacticalDetail'], required: ['tacticalDetail'],
+    optional: ['attacker', 'targets', 'payoff', 'beneficiary', ...linkedFields.filter(field => field !== 'tacticalDetail'), 'priorMove'] },
+  'tactical.break-pin': { confidence: ['legal'], optional: ['attacker', 'targets', 'reply', 'payoff', 'beneficiary', ...linkedFields] },
+  'tactical.interposition': { confidence: ['legal'], optional: ['attacker', 'targets', 'reply', 'payoff', 'beneficiary', ...linkedFields] },
+  'tactical.decoy': { confidence: ['conditional', 'verified'], optional: ['attacker', 'targets', 'payoff', 'beneficiary', 'defender', ...linkedFields] },
+  'tactical.desperado': { confidence: ['conditional'], optional: ['attacker', 'targets', 'payoff', 'beneficiary', 'defender', ...linkedFields] },
+  'lifecycle.continued': { confidence: ['verified'], lifecycle: [...common.lifecycle, 'continued'],
+    optional: ['attacker', 'targets', 'payoff', 'beneficiary', ...linkedFields, 'priorMove'] },
+  'lifecycle.refuted': { confidence: ['conditional'], lifecycle: [...common.lifecycle, 'refuted'],
+    optional: ['attacker', 'targets', 'payoff', 'beneficiary', 'defender', ...linkedFields] },
+  'endgame.distant-opposition': { confidence: ['geometric'] },
+  'endgame.wrong-bishop-rook-pawn': { confidence: ['geometric'] },
+  'narrative.tactical-episode': { confidence: ['verified'], optional: ['turningMove', 'beneficiary', 'result', 'finish', 'openingName', 'payoffMove', 'payoffSquare'] },
+  'variation.find-preferred': { confidence: ['engine-supported'], optional: ['move', 'branchOrigin', 'grade', 'best', 'reply', 'tacticalDetail', 'originalMove', 'variantMove'] },
+  'variation.repeat-original-error': { confidence: ['engine-supported'], optional: ['move', 'branchOrigin', 'grade', 'best', 'reply', 'tacticalDetail', 'originalMove', 'variantMove'] },
+  'variation.improve-on-blunder': { confidence: ['engine-supported'], optional: ['move', 'branchOrigin', 'grade', 'best', 'reply', 'tacticalDetail', 'originalMove', 'variantMove'] },
   'delivery.quiet-evidence': { evidence: [], required: [], prohibited: ['Invent a purpose', 'Repeat the SAN as a literal move description'] },
   'variation.enter': { evidence: ['branchOrigin'], optional: ['branchOrigin'], confidence: ['legal'] },
   'variation.retry-original': { evidence: ['branchOrigin'], optional: ['branchOrigin'], confidence: ['legal'] },
@@ -117,6 +175,10 @@ const overrides = {
     confidence: ['geometric'] },
   'delivery.alternative-line': { evidence: ['best'], required: ['best'], confidence: ['engine-supported', 'conditional'] },
 };
+for (const [id] of phase3Fixtures.mate) overrides['mate.' + id] = {
+  confidence: ['verified'],
+  prohibited: ['Assign the pattern from piece presence alone', 'Describe an engine continuation as the recorded game finish'],
+};
 const scenarios = Object.entries(concepts).flatMap(([family, levels]) =>
   Object.entries(levels).flatMap(([status, labels]) => labels.split(', ').map(concept => {
     const id = family + '.' + concept;
@@ -126,14 +188,14 @@ const scenarios = Object.entries(concepts).flatMap(([family, levels]) =>
     };
     return {
       id, name: concept.replaceAll('-', ' ').replace(/^./, letter => letter.toUpperCase()), family, concept, subtype: concept,
-      runtime: family === 'variation' && status === 'shared' ? ['interactive-review'] :
+      runtime: phase3Runtime[id] ?? (family === 'variation' && status === 'shared' ? ['interactive-review'] :
         family === 'mate' && status === 'shared' ? ['tactics', 'review'] :
-        family === 'tactical' && status === 'shared' ? ['tactics', 'review-evidence'] : [],
-      verification: family === 'variation' && ['stronger', 'near-equivalent'].includes(concept)
+        family === 'tactical' && status === 'shared' ? ['tactics', 'review-evidence'] : []),
+      verification: family === 'variation' && ['stronger', 'near-equivalent', 'find-preferred', 'repeat-original-error', 'improve-on-blunder'].includes(concept)
         ? 'Identical rooted history and engine settings. Both exact, non-provisional centipawn scores at the same depth, at least 13.'
         : family === 'mate' && confidence.includes('verified') ? 'Confirm checkmate and its defining geometry or recorded move sequence.'
           : 'Use only the evidence and scoped confidence declared for this scenario.',
-      status, evidence, required, optional: optional.filter(key => !required.includes(key)), confidence,
+      status, evidence, required, optional: [...new Set(optional.filter(key => !required.includes(key)))], confidence,
       classifications: family === 'grade' ? [concept] : [], phases, lifecycle,
       claims, prohibited, slots, priority: family === 'grade' || family === 'delivery' ? 'fallback' : family === 'opening' ? 'quiet' : 'evidence',
       personas: voices, minimumPerVoice: status === 'unsupported' || status === 'partial' ? 0 : coverage,

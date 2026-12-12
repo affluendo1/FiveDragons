@@ -26,6 +26,12 @@
     "variantMove": "User-entered SAN in the temporary branch. This move was not played in the recorded game.",
     "relation": "At the same exact depth with unbounded scores: stronger, weaker, near-equivalent, replayed or unresolved.",
     "branchOrigin": "Retry, continuation, or engine demonstration as recorded by the variation controller.",
+    "tacticStatus": "Scope of the selected tactical assertion: geometric, legal, conditional, engine-supported, bounded, verified or unresolved. Verified means only the recorded event or legal terminal result described.",
+    "defender": "Named piece and square that had the particular legal or geometric defensive duty. Omit the field when that duty has not been connected to the tactical result.",
+    "mechanism": "Stable internal name of the selected tactical relationship. Prefer tacticalDetail for player-facing wording.",
+    "payoffMove": "Legal SAN of the consequence in the same proven or illustrated route. Qualify conditional continuations.",
+    "payoffSquare": "Square of the consequence in that same route, if applicable.",
+    "priorMove": "Numbered SAN of an earlier recorded event, or SAN of a preceding move in the same experimental branch.",
     "finish": "Verified terminal rule or documented PGN termination, supplied only when consistent."
   },
   "scenarios": [
@@ -2020,6 +2026,237 @@
       "authoring": "requires-fixture-before-activation"
     },
     {
+      "id": "tactical.break-pin",
+      "name": "Break pin",
+      "family": "tactical",
+      "concept": "break-pin",
+      "subtype": "break-pin",
+      "runtime": [
+        "tactics-card",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary",
+        "tacticalDetail",
+        "tacticStatus",
+        "mechanism",
+        "payoffMove",
+        "payoffSquare"
+      ],
+      "confidence": [
+        "legal"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Predict an unavoidable outcome from a single variation",
+        "Assign player intent"
+      ],
+      "slots": [
+        "primary",
+        "secondary",
+        "continuation",
+        "consequence"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 3,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "tests/intelligence-phase3.test.js#pin-break",
+      "negative": "Moving the king while a second absolute pin remains cannot lift the pin.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "tactical.interposition",
+      "name": "Interposition",
+      "family": "tactical",
+      "concept": "interposition",
+      "subtype": "interposition",
+      "runtime": [
+        "tactics-card",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary",
+        "tacticalDetail",
+        "tacticStatus",
+        "mechanism",
+        "payoffMove",
+        "payoffSquare"
+      ],
+      "confidence": [
+        "legal"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Predict an unavoidable outcome from a single variation",
+        "Assign player intent"
+      ],
+      "slots": [
+        "primary",
+        "secondary",
+        "continuation",
+        "consequence"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 3,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "tests/intelligence-phase3.test.js#interposition",
+      "negative": "A noninterposing move cannot legally answer the check.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "tactical.decoy",
+      "name": "Decoy",
+      "family": "tactical",
+      "concept": "decoy",
+      "subtype": "decoy",
+      "runtime": [
+        "tactics-card",
+        "tactics-demonstration",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "payoff",
+        "beneficiary",
+        "defender",
+        "tacticalDetail",
+        "tacticStatus",
+        "mechanism",
+        "reply",
+        "payoffMove",
+        "payoffSquare"
+      ],
+      "confidence": [
+        "conditional",
+        "verified"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Predict an unavoidable outcome from a single variation",
+        "Assign player intent"
+      ],
+      "slots": [
+        "primary",
+        "secondary",
+        "continuation",
+        "consequence"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 3,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "tests/intelligence-phase3.test.js#decoy",
+      "negative": "Truncating before the payoff establishes no defender manipulation.",
+      "authoring": "fixture-backed"
+    },
+    {
       "id": "tactical.double-attack",
       "name": "Double attack",
       "family": "tactical",
@@ -2096,77 +2333,6 @@
       "family": "tactical",
       "concept": "partial-pin",
       "subtype": "partial-pin",
-      "runtime": [],
-      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
-      "status": "partial",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "secondary",
-        "continuation",
-        "consequence"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "requires-detector-contract"
-    },
-    {
-      "id": "tactical.break-pin",
-      "name": "Break pin",
-      "family": "tactical",
-      "concept": "break-pin",
-      "subtype": "break-pin",
       "runtime": [],
       "verification": "Use only the evidence and scoped confidence declared for this scenario.",
       "status": "partial",
@@ -2380,148 +2546,6 @@
       "family": "tactical",
       "concept": "line-closing",
       "subtype": "line-closing",
-      "runtime": [],
-      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
-      "status": "partial",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "secondary",
-        "continuation",
-        "consequence"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "requires-detector-contract"
-    },
-    {
-      "id": "tactical.decoy",
-      "name": "Decoy",
-      "family": "tactical",
-      "concept": "decoy",
-      "subtype": "decoy",
-      "runtime": [],
-      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
-      "status": "partial",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "secondary",
-        "continuation",
-        "consequence"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "requires-detector-contract"
-    },
-    {
-      "id": "tactical.interposition",
-      "name": "Interposition",
-      "family": "tactical",
-      "concept": "interposition",
-      "subtype": "interposition",
       "runtime": [],
       "verification": "Use only the evidence and scoped confidence declared for this scenario.",
       "status": "partial",
@@ -4150,6 +4174,82 @@
       "authoring": "requires-detector-contract"
     },
     {
+      "id": "tactical.desperado",
+      "name": "Desperado",
+      "family": "tactical",
+      "concept": "desperado",
+      "subtype": "desperado",
+      "runtime": [
+        "tactics-card",
+        "review-evidence"
+      ],
+      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
+      "status": "partial",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "payoff",
+        "beneficiary",
+        "defender",
+        "tacticalDetail",
+        "tacticStatus",
+        "mechanism",
+        "reply",
+        "payoffMove",
+        "payoffSquare"
+      ],
+      "confidence": [
+        "conditional"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Predict an unavoidable outcome from a single variation",
+        "Assign player intent"
+      ],
+      "slots": [
+        "primary",
+        "secondary",
+        "continuation",
+        "consequence"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 0,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "tests/intelligence-phase3.test.js#a desperado captures",
+      "negative": "A capture by a piece that is not under attack is insufficient.",
+      "authoring": "requires-detector-contract"
+    },
+    {
       "id": "tactical.mate-threat-fork",
       "name": "Mate threat fork",
       "family": "tactical",
@@ -4794,77 +4894,6 @@
       "family": "tactical",
       "concept": "shield-sacrifice",
       "subtype": "shield-sacrifice",
-      "runtime": [],
-      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
-      "status": "unsupported",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "secondary",
-        "continuation",
-        "consequence"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
-    },
-    {
-      "id": "tactical.desperado",
-      "name": "Desperado",
-      "family": "tactical",
-      "concept": "desperado",
-      "subtype": "desperado",
       "runtime": [],
       "verification": "Use only the evidence and scoped confidence declared for this scenario.",
       "status": "unsupported",
@@ -6235,6 +6264,858 @@
       "authoring": "fixture-backed"
     },
     {
+      "id": "mate.greco-mate",
+      "name": "Greco mate",
+      "family": "mate",
+      "concept": "greco-mate",
+      "subtype": "greco-mate",
+      "runtime": [
+        "tactics-card",
+        "tactics-demonstration",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary"
+      ],
+      "confidence": [
+        "verified"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Assign the pattern from piece presence alone",
+        "Describe an engine continuation as the recorded game finish"
+      ],
+      "slots": [
+        "primary",
+        "consequence",
+        "closing"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "7k/7p/1R5B/8/8/8/6K1/8 w - - 0 1 | b6b8",
+      "negative": "7k/7p/1R5B/8/8/8/6K1/8 w - - 0 1 | b6b7 does not complete this mating cage.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "mate.morphy-mate",
+      "name": "Morphy mate",
+      "family": "mate",
+      "concept": "morphy-mate",
+      "subtype": "morphy-mate",
+      "runtime": [
+        "tactics-card",
+        "tactics-demonstration",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary"
+      ],
+      "confidence": [
+        "verified"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Assign the pattern from piece presence alone",
+        "Describe an engine continuation as the recorded game finish"
+      ],
+      "slots": [
+        "primary",
+        "consequence",
+        "closing"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "k7/p7/8/6K1/8/7B/8/1R6 w - - 0 1 | h3g2",
+      "negative": "k7/p7/8/6K1/8/7B/8/1R6 w - - 0 1 | h3g4 does not complete this mating cage.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "mate.swallows-tail-mate",
+      "name": "Swallows tail mate",
+      "family": "mate",
+      "concept": "swallows-tail-mate",
+      "subtype": "swallows-tail-mate",
+      "runtime": [
+        "tactics-card",
+        "tactics-demonstration",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary"
+      ],
+      "confidence": [
+        "verified"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Assign the pattern from piece presence alone",
+        "Describe an engine continuation as the recorded game finish"
+      ],
+      "slots": [
+        "primary",
+        "consequence",
+        "closing"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "2Q5/8/4r3/1K1k4/4r3/8/8/8 w - - 0 1 | c8c5",
+      "negative": "2Q5/8/4r3/1K1k4/4r3/8/8/8 w - - 0 1 | c8d8 does not complete this mating cage.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "mate.hook-mate",
+      "name": "Hook mate",
+      "family": "mate",
+      "concept": "hook-mate",
+      "subtype": "hook-mate",
+      "runtime": [
+        "tactics-card",
+        "tactics-demonstration",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary"
+      ],
+      "confidence": [
+        "verified"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Assign the pattern from piece presence alone",
+        "Describe an engine continuation as the recorded game finish"
+      ],
+      "slots": [
+        "primary",
+        "consequence",
+        "closing"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "7k/4N2p/5P2/6R1/8/1K6/8/8 w - - 0 1 | g5g8",
+      "negative": "7k/4N2p/5P2/6R1/8/1K6/8/8 w - - 0 1 | g5g6 does not complete this mating cage.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "mate.damiano-mate",
+      "name": "Damiano mate",
+      "family": "mate",
+      "concept": "damiano-mate",
+      "subtype": "damiano-mate",
+      "runtime": [
+        "tactics-card",
+        "tactics-demonstration",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary"
+      ],
+      "confidence": [
+        "verified"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Assign the pattern from piece presence alone",
+        "Describe an engine continuation as the recorded game finish"
+      ],
+      "slots": [
+        "primary",
+        "consequence",
+        "closing"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "7k/4Q3/6P1/8/8/8/8/K7 w - - 0 1 | e7h7",
+      "negative": "7k/4Q3/6P1/8/8/8/8/K7 w - - 0 1 | e7d7 does not complete this mating cage.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "mate.lolli-mate",
+      "name": "Lolli mate",
+      "family": "mate",
+      "concept": "lolli-mate",
+      "subtype": "lolli-mate",
+      "runtime": [
+        "tactics-card",
+        "tactics-demonstration",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary"
+      ],
+      "confidence": [
+        "verified"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Assign the pattern from piece presence alone",
+        "Describe an engine continuation as the recorded game finish"
+      ],
+      "slots": [
+        "primary",
+        "consequence",
+        "closing"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "5rkr/4Q3/5P2/8/8/8/8/K7 w - - 0 1 | e7g7",
+      "negative": "5rkr/4Q3/5P2/8/8/8/8/K7 w - - 0 1 | e7c7 does not complete this mating cage.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "mate.suffocation-mate",
+      "name": "Suffocation mate",
+      "family": "mate",
+      "concept": "suffocation-mate",
+      "subtype": "suffocation-mate",
+      "runtime": [
+        "tactics-card",
+        "tactics-demonstration",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary"
+      ],
+      "confidence": [
+        "verified"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Assign the pattern from piece presence alone",
+        "Describe an engine continuation as the recorded game finish"
+      ],
+      "slots": [
+        "primary",
+        "consequence",
+        "closing"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "6rk/6p1/3N4/8/4B3/8/8/K7 w - - 0 1 | d6f7",
+      "negative": "6rk/6p1/3N4/8/4B3/8/8/K7 w - - 0 1 | d6b7 does not complete this mating cage.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "mate.two-bishop-mate",
+      "name": "Two bishop mate",
+      "family": "mate",
+      "concept": "two-bishop-mate",
+      "subtype": "two-bishop-mate",
+      "runtime": [
+        "tactics-card",
+        "tactics-demonstration",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary"
+      ],
+      "confidence": [
+        "verified"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Assign the pattern from piece presence alone",
+        "Describe an engine continuation as the recorded game finish"
+      ],
+      "slots": [
+        "primary",
+        "consequence",
+        "closing"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "7k/5B2/6KB/8/8/8/8/8 w - - 0 1 | h6g7",
+      "negative": "7k/5B2/6KB/8/8/8/8/8 w - - 0 1 | h6g5 does not complete this mating cage.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "mate.bishop-knight-mate",
+      "name": "Bishop knight mate",
+      "family": "mate",
+      "concept": "bishop-knight-mate",
+      "subtype": "bishop-knight-mate",
+      "runtime": [
+        "tactics-card",
+        "tactics-demonstration",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary"
+      ],
+      "confidence": [
+        "verified"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Assign the pattern from piece presence alone",
+        "Describe an engine continuation as the recorded game finish"
+      ],
+      "slots": [
+        "primary",
+        "consequence",
+        "closing"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "7k/4N3/6KB/8/8/8/8/8 w - - 0 1 | h6g7",
+      "negative": "7k/4N3/6KB/8/8/8/8/8 w - - 0 1 | h6g5 does not complete this mating cage.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "mate.queen-knight-mate",
+      "name": "Queen knight mate",
+      "family": "mate",
+      "concept": "queen-knight-mate",
+      "subtype": "queen-knight-mate",
+      "runtime": [
+        "tactics-card",
+        "tactics-demonstration",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary"
+      ],
+      "confidence": [
+        "verified"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Assign the pattern from piece presence alone",
+        "Describe an engine continuation as the recorded game finish"
+      ],
+      "slots": [
+        "primary",
+        "consequence",
+        "closing"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "7k/8/5N2/8/4Q3/8/8/K7 w - - 0 1 | e4h7",
+      "negative": "7k/8/5N2/8/4Q3/8/8/K7 w - - 0 1 | e4e7 does not complete this mating cage.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "mate.queen-bishop-mate",
+      "name": "Queen bishop mate",
+      "family": "mate",
+      "concept": "queen-bishop-mate",
+      "subtype": "queen-bishop-mate",
+      "runtime": [
+        "tactics-card",
+        "tactics-demonstration",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary"
+      ],
+      "confidence": [
+        "verified"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Assign the pattern from piece presence alone",
+        "Describe an engine continuation as the recorded game finish"
+      ],
+      "slots": [
+        "primary",
+        "consequence",
+        "closing"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "7k/3Q4/8/8/4B3/8/8/K7 w - - 0 1 | d7h7",
+      "negative": "7k/3Q4/8/8/4B3/8/8/K7 w - - 0 1 | d7d4 does not complete this mating cage.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "mate.pawn-mate",
+      "name": "Pawn mate",
+      "family": "mate",
+      "concept": "pawn-mate",
+      "subtype": "pawn-mate",
+      "runtime": [
+        "tactics-card",
+        "tactics-demonstration",
+        "review-coach",
+        "experimental-coach"
+      ],
+      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary"
+      ],
+      "confidence": [
+        "verified"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Assign the pattern from piece presence alone",
+        "Describe an engine continuation as the recorded game finish"
+      ],
+      "slots": [
+        "primary",
+        "consequence",
+        "closing"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "8/4R2p/5pk1/1p1b4/2p3PP/4B3/2r5/6K1 w - - 0 41 | h4h5",
+      "negative": "8/4R2p/5pk1/1p1b4/2p3PP/4B3/2r5/6K1 w - - 0 41 | g4g5 does not complete this mating cage.",
+      "authoring": "fixture-backed"
+    },
+    {
       "id": "mate.fools-mate",
       "name": "Fools mate",
       "family": "mate",
@@ -7005,431 +7886,11 @@
       "authoring": "requires-detector-contract"
     },
     {
-      "id": "mate.greco-mate",
-      "name": "Greco mate",
-      "family": "mate",
-      "concept": "greco-mate",
-      "subtype": "greco-mate",
-      "runtime": [],
-      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
-      "status": "unsupported",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "consequence",
-        "closing"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
-    },
-    {
-      "id": "mate.morphy-mate",
-      "name": "Morphy mate",
-      "family": "mate",
-      "concept": "morphy-mate",
-      "subtype": "morphy-mate",
-      "runtime": [],
-      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
-      "status": "unsupported",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "consequence",
-        "closing"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
-    },
-    {
       "id": "mate.blackburne-mate",
       "name": "Blackburne mate",
       "family": "mate",
       "concept": "blackburne-mate",
       "subtype": "blackburne-mate",
-      "runtime": [],
-      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
-      "status": "unsupported",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "consequence",
-        "closing"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
-    },
-    {
-      "id": "mate.swallows-tail-mate",
-      "name": "Swallows tail mate",
-      "family": "mate",
-      "concept": "swallows-tail-mate",
-      "subtype": "swallows-tail-mate",
-      "runtime": [],
-      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
-      "status": "unsupported",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "consequence",
-        "closing"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
-    },
-    {
-      "id": "mate.hook-mate",
-      "name": "Hook mate",
-      "family": "mate",
-      "concept": "hook-mate",
-      "subtype": "hook-mate",
-      "runtime": [],
-      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
-      "status": "unsupported",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "consequence",
-        "closing"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
-    },
-    {
-      "id": "mate.damiano-mate",
-      "name": "Damiano mate",
-      "family": "mate",
-      "concept": "damiano-mate",
-      "subtype": "damiano-mate",
-      "runtime": [],
-      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
-      "status": "unsupported",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "consequence",
-        "closing"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
-    },
-    {
-      "id": "mate.lolli-mate",
-      "name": "Lolli mate",
-      "family": "mate",
-      "concept": "lolli-mate",
-      "subtype": "lolli-mate",
       "runtime": [],
       "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
       "status": "unsupported",
@@ -7565,431 +8026,11 @@
       "authoring": "blocked"
     },
     {
-      "id": "mate.suffocation-mate",
-      "name": "Suffocation mate",
-      "family": "mate",
-      "concept": "suffocation-mate",
-      "subtype": "suffocation-mate",
-      "runtime": [],
-      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
-      "status": "unsupported",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "consequence",
-        "closing"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
-    },
-    {
       "id": "mate.kill-box-mate",
       "name": "Kill box mate",
       "family": "mate",
       "concept": "kill-box-mate",
       "subtype": "kill-box-mate",
-      "runtime": [],
-      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
-      "status": "unsupported",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "consequence",
-        "closing"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
-    },
-    {
-      "id": "mate.two-bishop-mate",
-      "name": "Two bishop mate",
-      "family": "mate",
-      "concept": "two-bishop-mate",
-      "subtype": "two-bishop-mate",
-      "runtime": [],
-      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
-      "status": "unsupported",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "consequence",
-        "closing"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
-    },
-    {
-      "id": "mate.bishop-knight-mate",
-      "name": "Bishop knight mate",
-      "family": "mate",
-      "concept": "bishop-knight-mate",
-      "subtype": "bishop-knight-mate",
-      "runtime": [],
-      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
-      "status": "unsupported",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "consequence",
-        "closing"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
-    },
-    {
-      "id": "mate.queen-knight-mate",
-      "name": "Queen knight mate",
-      "family": "mate",
-      "concept": "queen-knight-mate",
-      "subtype": "queen-knight-mate",
-      "runtime": [],
-      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
-      "status": "unsupported",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "consequence",
-        "closing"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
-    },
-    {
-      "id": "mate.queen-bishop-mate",
-      "name": "Queen bishop mate",
-      "family": "mate",
-      "concept": "queen-bishop-mate",
-      "subtype": "queen-bishop-mate",
-      "runtime": [],
-      "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
-      "status": "unsupported",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "consequence",
-        "closing"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
-    },
-    {
-      "id": "mate.pawn-mate",
-      "name": "Pawn mate",
-      "family": "mate",
-      "concept": "pawn-mate",
-      "subtype": "pawn-mate",
       "runtime": [],
       "verification": "Confirm checkmate and its defining geometry or recorded move sequence.",
       "status": "unsupported",
@@ -13125,7 +13166,7 @@
       "subtype": "weak-bishop",
       "runtime": [],
       "verification": "Use only the evidence and scoped confidence declared for this scenario.",
-      "status": "unsupported",
+      "status": "partial",
       "evidence": [
         "observation"
       ],
@@ -13184,7 +13225,7 @@
       "fallback": "Use the closest supported explanation or a brief natural reaction.",
       "positive": null,
       "negative": null,
-      "authoring": "blocked"
+      "authoring": "requires-detector-contract"
     },
     {
       "id": "position.strong-bishop",
@@ -14015,6 +14056,140 @@
       "authoring": "requires-fixture-before-activation"
     },
     {
+      "id": "endgame.distant-opposition",
+      "name": "Distant opposition",
+      "family": "endgame",
+      "concept": "distant-opposition",
+      "subtype": "distant-opposition",
+      "runtime": [
+        "analyse-position-plans"
+      ],
+      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
+      "status": "shared",
+      "evidence": [
+        "observation"
+      ],
+      "required": [
+        "observation"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary"
+      ],
+      "confidence": [
+        "geometric"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Predict an unavoidable outcome from a single variation",
+        "Assign player intent"
+      ],
+      "slots": [
+        "primary",
+        "consequence"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "tests/intelligence-phase3.test.js#phase-three positional",
+      "negative": "A pawn obstructing the line or the wrong king spacing fails the geometry.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "endgame.wrong-bishop-rook-pawn",
+      "name": "Wrong bishop rook pawn",
+      "family": "endgame",
+      "concept": "wrong-bishop-rook-pawn",
+      "subtype": "wrong-bishop-rook-pawn",
+      "runtime": [
+        "analyse-position-plans"
+      ],
+      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
+      "status": "shared",
+      "evidence": [
+        "observation"
+      ],
+      "required": [
+        "observation"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "reply",
+        "payoff",
+        "beneficiary"
+      ],
+      "confidence": [
+        "geometric"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Predict an unavoidable outcome from a single variation",
+        "Assign player intent"
+      ],
+      "slots": [
+        "primary",
+        "consequence"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "tests/intelligence-phase3.test.js#phase-three positional",
+      "negative": "A bishop sharing the promotion-square colour fails the pattern.",
+      "authoring": "fixture-backed"
+    },
+    {
       "id": "endgame.king-activity",
       "name": "King activity",
       "family": "endgame",
@@ -14358,75 +14533,6 @@
       "positive": null,
       "negative": null,
       "authoring": "requires-detector-contract"
-    },
-    {
-      "id": "endgame.distant-opposition",
-      "name": "Distant opposition",
-      "family": "endgame",
-      "concept": "distant-opposition",
-      "subtype": "distant-opposition",
-      "runtime": [],
-      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
-      "status": "unsupported",
-      "evidence": [
-        "observation"
-      ],
-      "required": [
-        "observation"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "consequence"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
     },
     {
       "id": "endgame.triangulation",
@@ -14986,75 +15092,6 @@
       "family": "endgame",
       "concept": "rook-ending-technique",
       "subtype": "rook-ending-technique",
-      "runtime": [],
-      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
-      "status": "unsupported",
-      "evidence": [
-        "observation"
-      ],
-      "required": [
-        "observation"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "primary",
-        "consequence"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "blocked"
-    },
-    {
-      "id": "endgame.wrong-bishop-rook-pawn",
-      "name": "Wrong bishop rook pawn",
-      "family": "endgame",
-      "concept": "wrong-bishop-rook-pawn",
-      "subtype": "wrong-bishop-rook-pawn",
       "runtime": [],
       "verification": "Use only the evidence and scoped confidence declared for this scenario.",
       "status": "unsupported",
@@ -15745,9 +15782,13 @@
       "family": "lifecycle",
       "concept": "continued",
       "subtype": "continued",
-      "runtime": [],
+      "runtime": [
+        "review-coach",
+        "experimental-coach",
+        "review-narrative"
+      ],
       "verification": "Use only the evidence and scoped confidence declared for this scenario.",
-      "status": "partial",
+      "status": "shared",
       "evidence": [
         "move"
       ],
@@ -15757,15 +15798,17 @@
       "optional": [
         "attacker",
         "targets",
-        "reply",
         "payoff",
-        "beneficiary"
+        "beneficiary",
+        "tacticalDetail",
+        "tacticStatus",
+        "mechanism",
+        "reply",
+        "payoffMove",
+        "payoffSquare",
+        "priorMove"
       ],
       "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
         "verified"
       ],
       "classifications": [],
@@ -15780,7 +15823,8 @@
         "executed",
         "missed",
         "allowed",
-        "prevented"
+        "prevented",
+        "continued"
       ],
       "claims": [
         "Name the supported move or board relationship",
@@ -15801,81 +15845,12 @@
         "uninterested",
         "uninterested-but-interested"
       ],
-      "minimumPerVoice": 0,
+      "minimumPerVoice": 2,
       "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
       "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "requires-detector-contract"
-    },
-    {
-      "id": "lifecycle.neutralised",
-      "name": "Neutralised",
-      "family": "lifecycle",
-      "concept": "neutralised",
-      "subtype": "neutralised",
-      "runtime": [],
-      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
-      "status": "partial",
-      "evidence": [
-        "move"
-      ],
-      "required": [
-        "move"
-      ],
-      "optional": [
-        "attacker",
-        "targets",
-        "reply",
-        "payoff",
-        "beneficiary"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Name the supported move or board relationship",
-        "Explain the payoff within the verified scope"
-      ],
-      "prohibited": [
-        "Predict an unavoidable outcome from a single variation",
-        "Assign player intent"
-      ],
-      "slots": [
-        "continuation",
-        "consequence"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "requires-detector-contract"
+      "positive": "tests/fixtures/intelligence/nd3.pgn#24",
+      "negative": "Kd1 instead of Bxd3 breaks the route even when Black still plays Bxg1.",
+      "authoring": "fixture-backed"
     },
     {
       "id": "lifecycle.refuted",
@@ -15883,6 +15858,82 @@
       "family": "lifecycle",
       "concept": "refuted",
       "subtype": "refuted",
+      "runtime": [
+        "review-coach",
+        "experimental-coach",
+        "review-narrative"
+      ],
+      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
+      "status": "shared",
+      "evidence": [
+        "move"
+      ],
+      "required": [
+        "move"
+      ],
+      "optional": [
+        "attacker",
+        "targets",
+        "payoff",
+        "beneficiary",
+        "defender",
+        "tacticalDetail",
+        "tacticStatus",
+        "mechanism",
+        "reply",
+        "payoffMove",
+        "payoffSquare"
+      ],
+      "confidence": [
+        "conditional"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented",
+        "refuted"
+      ],
+      "claims": [
+        "Name the supported move or board relationship",
+        "Explain the payoff within the verified scope"
+      ],
+      "prohibited": [
+        "Predict an unavoidable outcome from a single variation",
+        "Assign player intent"
+      ],
+      "slots": [
+        "continuation",
+        "consequence"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 2,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "tests/intelligence-phase3.test.js#a fork refuted",
+      "negative": "An equivalent move or a reply score attached to another root cannot refute the tactic.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "lifecycle.neutralised",
+      "name": "Neutralised",
+      "family": "lifecycle",
+      "concept": "neutralised",
+      "subtype": "neutralised",
       "runtime": [],
       "verification": "Use only the evidence and scoped confidence declared for this scenario.",
       "status": "partial",
@@ -18138,6 +18189,75 @@
       "authoring": "requires-fixture-before-activation"
     },
     {
+      "id": "narrative.tactical-episode",
+      "name": "Tactical episode",
+      "family": "narrative",
+      "concept": "tactical-episode",
+      "subtype": "tactical-episode",
+      "runtime": [
+        "review-narrative"
+      ],
+      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
+      "status": "shared",
+      "evidence": [
+        "relationship"
+      ],
+      "required": [],
+      "optional": [
+        "turningMove",
+        "beneficiary",
+        "result",
+        "finish",
+        "openingName",
+        "payoffMove",
+        "payoffSquare"
+      ],
+      "confidence": [
+        "verified"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "executed",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Describe supported events chronologically",
+        "Keep the recorded result distinct from final evaluation"
+      ],
+      "prohibited": [
+        "Infer timeout, agreement or resignation from the result alone",
+        "Use a hypothetical variation as recorded play"
+      ],
+      "slots": [
+        "character",
+        "turning-point",
+        "transition",
+        "closing"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 3,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the closest supported explanation or a brief natural reaction.",
+      "positive": "tests/fixtures/intelligence/nd3.pgn#24",
+      "negative": "The hypothetical g1 recovery does not count as recorded play if the knight offer was declined.",
+      "authoring": "fixture-backed"
+    },
+    {
       "id": "narrative.resignation",
       "name": "Resignation",
       "family": "narrative",
@@ -19725,75 +19845,6 @@
       "authoring": "requires-detector-contract"
     },
     {
-      "id": "narrative.tactical-episode",
-      "name": "Tactical episode",
-      "family": "narrative",
-      "concept": "tactical-episode",
-      "subtype": "tactical-episode",
-      "runtime": [],
-      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
-      "status": "partial",
-      "evidence": [
-        "relationship"
-      ],
-      "required": [],
-      "optional": [
-        "turningMove",
-        "beneficiary",
-        "result",
-        "finish",
-        "openingName"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "executed",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Describe supported events chronologically",
-        "Keep the recorded result distinct from final evaluation"
-      ],
-      "prohibited": [
-        "Infer timeout, agreement or resignation from the result alone",
-        "Use a hypothetical variation as recorded play"
-      ],
-      "slots": [
-        "character",
-        "turning-point",
-        "transition",
-        "closing"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the closest supported explanation or a brief natural reaction.",
-      "positive": null,
-      "negative": null,
-      "authoring": "requires-detector-contract"
-    },
-    {
       "id": "narrative.successful-defence",
       "name": "Successful defence",
       "family": "narrative",
@@ -20006,7 +20057,11 @@
       "family": "delivery",
       "concept": "tactical-connection",
       "subtype": "tactical-connection",
-      "runtime": [],
+      "runtime": [
+        "review-coach",
+        "experimental-coach",
+        "best-preview"
+      ],
       "verification": "Use only the evidence and scoped confidence declared for this scenario.",
       "status": "shared",
       "evidence": [
@@ -20018,9 +20073,14 @@
       "optional": [
         "attacker",
         "targets",
-        "reply",
         "payoff",
-        "beneficiary"
+        "beneficiary",
+        "tacticStatus",
+        "mechanism",
+        "reply",
+        "payoffMove",
+        "payoffSquare",
+        "priorMove"
       ],
       "confidence": [
         "legal",
@@ -21032,9 +21092,11 @@
       "family": "variation",
       "concept": "find-preferred",
       "subtype": "find-preferred",
-      "runtime": [],
-      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
-      "status": "partial",
+      "runtime": [
+        "experimental-coach"
+      ],
+      "verification": "Identical rooted history and engine settings. Both exact, non-provisional centipawn scores at the same depth, at least 13.",
+      "status": "shared",
       "evidence": [
         "move",
         "branchOrigin"
@@ -21046,14 +21108,12 @@
         "grade",
         "best",
         "reply",
-        "tacticalDetail"
+        "tacticalDetail",
+        "originalMove",
+        "variantMove"
       ],
       "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
+        "engine-supported"
       ],
       "classifications": [],
       "phases": [
@@ -21090,12 +21150,12 @@
         "uninterested",
         "uninterested-but-interested"
       ],
-      "minimumPerVoice": 0,
+      "minimumPerVoice": 3,
       "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
       "fallback": "Use the supported branch-specific evidence, or describe the uncertainty without inventing a verdict.",
-      "positive": null,
-      "negative": null,
-      "authoring": "requires-detector-contract"
+      "positive": "tests/intelligence-phase3.test.js#variation comparison",
+      "negative": "Do not rank a candidate from constrained or shallower searches as strongest found.",
+      "authoring": "fixture-backed"
     },
     {
       "id": "variation.repeat-original-error",
@@ -21103,9 +21163,11 @@
       "family": "variation",
       "concept": "repeat-original-error",
       "subtype": "repeat-original-error",
-      "runtime": [],
-      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
-      "status": "partial",
+      "runtime": [
+        "experimental-coach"
+      ],
+      "verification": "Identical rooted history and engine settings. Both exact, non-provisional centipawn scores at the same depth, at least 13.",
+      "status": "shared",
       "evidence": [
         "move",
         "branchOrigin"
@@ -21117,14 +21179,12 @@
         "grade",
         "best",
         "reply",
-        "tacticalDetail"
+        "tacticalDetail",
+        "originalMove",
+        "variantMove"
       ],
       "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
+        "engine-supported"
       ],
       "classifications": [],
       "phases": [
@@ -21161,83 +21221,12 @@
         "uninterested",
         "uninterested-but-interested"
       ],
-      "minimumPerVoice": 0,
+      "minimumPerVoice": 3,
       "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
       "fallback": "Use the supported branch-specific evidence, or describe the uncertainty without inventing a verdict.",
-      "positive": null,
-      "negative": null,
-      "authoring": "requires-detector-contract"
-    },
-    {
-      "id": "variation.different-error",
-      "name": "Different error",
-      "family": "variation",
-      "concept": "different-error",
-      "subtype": "different-error",
-      "runtime": [],
-      "verification": "Use only the evidence and scoped confidence declared for this scenario.",
-      "status": "partial",
-      "evidence": [
-        "move",
-        "branchOrigin"
-      ],
-      "required": [],
-      "optional": [
-        "move",
-        "branchOrigin",
-        "grade",
-        "best",
-        "reply",
-        "tacticalDetail"
-      ],
-      "confidence": [
-        "legal",
-        "geometric",
-        "conditional",
-        "engine-supported",
-        "verified"
-      ],
-      "classifications": [],
-      "phases": [
-        "Opening",
-        "Middlegame",
-        "Endgame"
-      ],
-      "lifecycle": [
-        "available",
-        "created",
-        "missed",
-        "allowed",
-        "prevented"
-      ],
-      "claims": [
-        "Describe the explored position or continuation",
-        "Use a comparison only where the engine proof is compatible"
-      ],
-      "prohibited": [
-        "Credit the original player for a move in an experiment",
-        "Infer a forced reply from the engine demonstration",
-        "Compare different roots or incompatible evaluations"
-      ],
-      "slots": [
-        "primary",
-        "comparison",
-        "reaction",
-        "continuation"
-      ],
-      "priority": "evidence",
-      "personas": [
-        "enthusiastic",
-        "analytical",
-        "uninterested",
-        "uninterested-but-interested"
-      ],
-      "minimumPerVoice": 0,
-      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
-      "fallback": "Use the supported branch-specific evidence, or describe the uncertainty without inventing a verdict.",
-      "positive": null,
-      "negative": null,
-      "authoring": "requires-detector-contract"
+      "positive": "tests/intelligence-phase3.test.js#variation comparison",
+      "negative": "Replaying a good move does not repeat an error.",
+      "authoring": "fixture-backed"
     },
     {
       "id": "variation.improve-on-blunder",
@@ -21245,6 +21234,77 @@
       "family": "variation",
       "concept": "improve-on-blunder",
       "subtype": "improve-on-blunder",
+      "runtime": [
+        "experimental-coach"
+      ],
+      "verification": "Identical rooted history and engine settings. Both exact, non-provisional centipawn scores at the same depth, at least 13.",
+      "status": "shared",
+      "evidence": [
+        "move",
+        "branchOrigin"
+      ],
+      "required": [],
+      "optional": [
+        "move",
+        "branchOrigin",
+        "grade",
+        "best",
+        "reply",
+        "tacticalDetail",
+        "originalMove",
+        "variantMove"
+      ],
+      "confidence": [
+        "engine-supported"
+      ],
+      "classifications": [],
+      "phases": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ],
+      "lifecycle": [
+        "available",
+        "created",
+        "missed",
+        "allowed",
+        "prevented"
+      ],
+      "claims": [
+        "Describe the explored position or continuation",
+        "Use a comparison only where the engine proof is compatible"
+      ],
+      "prohibited": [
+        "Credit the original player for a move in an experiment",
+        "Infer a forced reply from the engine demonstration",
+        "Compare different roots or incompatible evaluations"
+      ],
+      "slots": [
+        "primary",
+        "comparison",
+        "reaction",
+        "continuation"
+      ],
+      "priority": "evidence",
+      "personas": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "minimumPerVoice": 3,
+      "repetition": "Avoid immediately reusing a claim, surface form or phrasing family.",
+      "fallback": "Use the supported branch-specific evidence, or describe the uncertainty without inventing a verdict.",
+      "positive": "tests/intelligence-phase3.test.js#variation comparison",
+      "negative": "An improvement measured at an incompatible depth cannot support this comparison.",
+      "authoring": "fixture-backed"
+    },
+    {
+      "id": "variation.different-error",
+      "name": "Different error",
+      "family": "variation",
+      "concept": "different-error",
+      "subtype": "different-error",
       "runtime": [],
       "verification": "Use only the evidence and scoped confidence declared for this scenario.",
       "status": "partial",

@@ -28,3 +28,9 @@ Keep the Uninterested walkout. The earlier roadmap’s candidate extras remain p
 The development branch now includes a local IndexedDB game library, the unified PGN and public provider import flow, temporary variations on the Game Review board, and a second pass over tactical and positional evidence. See [Phase 2 implementation and verification](docs/chess-intelligence-phase2.md).
 
 Priorities before a release decision include a wider labelled corpus for the new motifs, tighter proof for multi-piece offers and defensive draw resources, and broader exact endgame and mating-pattern coverage. Live Chess.com access needs checking from a browser network where the public archive service responds. The v5 catalogue remains an authoring input in a later stage.
+
+## Phase 3 · Tactical causes in Review and Analyse
+
+Tactics, Game Review and temporary variations now share causal explanations for selected combinations, defender duties, concrete refutations and recorded payoffs. Phase 3 expands terminal mating geometry and adds a stratified Lichess benchmark. See the [Phase 3 audit](docs/chess-intelligence-phase3.md) and the [v5 migration record](coach-dialogue/v5-phase2-to-phase3-delta.json).
+
+Continue with verified move-order comparisons, defence across more than one reply, broader compensation and exact endgame cases. Use the held-out sample to identify gaps and reserve a fresh cohort for evaluating further detector changes.

@@ -1,0 +1,23 @@
+{
+  "mate": [
+    ["hook-mate", "7k/4N2p/5P2/6R1/8/1K6/8/8 w - - 0 1", "g5g8", "g5g6"],
+    ["morphy-mate", "k7/p7/8/6K1/8/7B/8/1R6 w - - 0 1", "h3g2", "h3g4"],
+    ["greco-mate", "7k/7p/1R5B/8/8/8/6K1/8 w - - 0 1", "b6b8", "b6b7"],
+    ["swallows-tail-mate", "2Q5/8/4r3/1K1k4/4r3/8/8/8 w - - 0 1", "c8c5", "c8d8"],
+    ["damiano-mate", "7k/4Q3/6P1/8/8/8/8/K7 w - - 0 1", "e7h7", "e7d7"],
+    ["lolli-mate", "5rkr/4Q3/5P2/8/8/8/8/K7 w - - 0 1", "e7g7", "e7c7"],
+    ["two-bishop-mate", "7k/5B2/6KB/8/8/8/8/8 w - - 0 1", "h6g7", "h6g5"],
+    ["bishop-knight-mate", "7k/4N3/6KB/8/8/8/8/8 w - - 0 1", "h6g7", "h6g5"],
+    ["suffocation-mate", "6rk/6p1/3N4/8/4B3/8/8/K7 w - - 0 1", "d6f7", "d6b7"],
+    ["queen-knight-mate", "7k/8/5N2/8/4Q3/8/8/K7 w - - 0 1", "e4h7", "e4e7"],
+    ["queen-bishop-mate", "7k/3Q4/8/8/4B3/8/8/K7 w - - 0 1", "d7h7", "d7d4"],
+    ["pawn-mate", "8/4R2p/5pk1/1p1b4/2p3PP/4B3/2r5/6K1 w - - 0 41", "h4h5", "g4g5"]
+  ],
+  "line": [
+    ["decoy", "8/6k1/5p2/3Q4/8/8/5R2/6K1 w - - 0 1", ["d5g8","g7g8","f2f6"]],
+    ["overloading", "k7/8/4r3/3nr3/2B5/8/8/4R1K1 w - - 0 1", ["c4d5","e5d5","e1e6"]],
+    ["interference", "k7/8/8/3q3r/6B1/8/8/K2R4 w - - 0 1", ["g4f5","a8a7","d1d5"]],
+    ["interposition", "k3r3/8/8/8/8/3B4/8/4K3 w - - 0 1", ["d3e2"]],
+    ["pin-break", "k3r3/8/8/8/8/4N3/8/4K3 w - - 0 1", ["e1f1"]]
+  ]
+}

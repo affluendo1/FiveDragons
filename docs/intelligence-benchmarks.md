@@ -80,3 +80,55 @@ The toolkit benchmark found 312 distinct v4.2 compiled variants in the eight-gam
 The 65-record trial uses one genuinely saved review and 64 extra metadata records. It measures index access, pagination and miniature board DOM rendering rather than a large collection of loaded payloads. The six-ply card index serialized to 548 bytes and the report and original PGN to about 5.7–5.9 kB. Raw engine cache storage, IndexedDB overhead, and later growth are separate. Browser data were generated from local Chromium, including mobile viewport and touch emulation, rather than physical phones.
 
 Run `python scripts/review-library-interface.py --chromium <path> --url http://127.0.0.1:8852/` against the built site to repeat the browser workflow. It checks persistent restoration after reload, preview from a multi-game PGN file, the two provider forms with mocked responses, branch analysis for both players, cancelling with Resume, preserved original PGN, card pagination, search and confirmed deletion.
+
+## Phase 3 controlled comparison
+
+Phase 2 commit `0c5b4b7` and the Phase 3 working tree ran on the same host. Fast Stockfish 18 Lite searches alternate versions across three cold runs of the same 24 plies. CPU-only tactic and opening numbers below are single runs of the multi-sample benchmark on the same frozen research lines. Heap is Node process heap at the end of the benchmark. It does not measure the engine worker or peak browser memory.
+
+| Measurement | Phase 2 | Phase 3 |
+| --- | ---: | ---: |
+| Cold 24-ply game review, median of 3 | 3.03 s | 2.99 s |
+| Cold review range | 3.01–3.27 s | 2.97–3.15 s |
+| Search count in each run | 31 | 31 |
+| Cached complete review, median of 3 | 0.31 ms | 0.28 ms |
+| Nd3+ replay median, 100 runs | 4.42 ms | 6.60 ms |
+| Nd3+ replay p95, 100 runs | 8.42 ms | 7.81 ms |
+| Held-out tactical lines, p95 over 300 | 3.41 ms | 3.79 ms |
+| Mean opening lookup, 1,000 replays | 0.016 ms | 0.013 ms |
+| End-of-run Node heap | 45.6 MB | 49.7 MB |
+| Main JavaScript, gzip | About 181 kB | 188.93 kB |
+| Opening rows imported and rejected | 3,865 / 0 | 3,865 / 0 |
+
+Cold-review differences are small relative to the timed engine variation. The representative linked combination takes more median CPU time. Tactics now caches the current bundle of position, candidate lines and replies, so a repeated render with the same inputs need not replay the combination. The build still reports Vite’s large chunk warning.
+
+| Local Chromium workflow, one run per viewport | 1,366px | 390px | 320px |
+| --- | ---: | ---: | ---: |
+| Uncached experimental move to verdict | 896 ms | 897 ms | 895 ms |
+| Reopen a previously analysed move | 38 ms | 35 ms | 50 ms |
+| Restore completed six-ply review | 107 ms | 136 ms | 148 ms |
+| Display seven cards from 65 history records | 89 ms | 91 ms | 91 ms |
+
+The three browser scripts exercise opening search, tactical replay and main-board isolation, original saved review and both experimental sides, cancellation, exact Resume, and linked Nd3+ and Bxg1 coach cards for all four personalities. Mobile uses Chromium viewport and touch emulation. These runs do not represent physical-phone latency or storage performance.
+
+### Labelled positions
+
+The frozen, separately sampled [Lichess cohort](../tests/fixtures/intelligence/phase3-lichess-holdout.json) has 300 legal puzzle positions and 164 lines ending in actual mate. The CC0 source prefix is pinned by SHA-256, and the selection hashes theme and puzzle IDs before reading detector outputs. Tests replay from the solver's turn. Theme matching measures agreement with publisher tags. An untagged tactic is not a labelled negative, and overlapping or differently defined tags are common. This is why the following counts are reported without a corpus-level precision or recall claim. [Lichess puzzle export and licence](https://database.lichess.org/#puzzles)
+
+| External tag | Tagged samples | Phase 2 matches | Phase 3 matches |
+| --- | ---: | ---: | ---: |
+| Fork | 12 | 12 | 12 |
+| Capturing defender | 12 | 12 | 12 |
+| Deflection | 12 | 11 | 11 |
+| Sacrifice | 12 | 11 | 11 |
+| Swallow’s tail mate | 12 | 0 | 12 |
+| Morphy’s mate | 12 | 0 | 3 |
+| Hook mate | 12 | 0 | 2 |
+| Attraction | 12 | 0 | 1 |
+| Interference | 12 | 1 | 1 |
+| Intermezzo | 12 | 1 | 1 |
+| X-ray attack | 12 | 0 | 0 |
+| Epaulette, double-bishop and kill-box mates, combined | 36 | 0 | 0 |
+
+Manual checks of representative finishes distinguish a truly interlocked Hook pattern from looser rook–knight cages. The two-bishop rules require a bare king and therefore deliberately miss the middlegame tag group. The fixture suite covers 12 new terminal patterns with 24 positive executions and 24 rejected unfinished controls after colour reflection. These constructed cases establish regression behaviour. The external sample shows where that behaviour still has limited breadth. Additional legal fixtures cover Nd3+, defender removal, blocked checks, pin breaks, decoys, interference, overload, a desperado, a refuted fork, non-mating summary text and exact variation comparisons.
+
+Reproduce the browser coaching check against the built site with `python scripts/tactical-coaching-interface.py --chromium <path> --url http://127.0.0.1:8852/`. `npm run intelligence:bench` reports all sampled themes, the opening numbers, the eight-game catalogue audit and rendered examples.

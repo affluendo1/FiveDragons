@@ -517,7 +517,7 @@ export class FourWinds {
                 Math.min(430, budget.verifyTime), [tileCode(offer.capture)], lane);
               const line = judgeOffer(offer, response);
               if (line?.kind === 'Sacrifice' && response.depth >= 9) {
-                refined = { ...refined, acceptance: line.pv };
+                refined = { ...refined, acceptance: line.pv, acceptanceAnalysis: response };
               }
             }
           }

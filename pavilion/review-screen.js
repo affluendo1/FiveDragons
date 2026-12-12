@@ -192,7 +192,7 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
     const evidence = node('details', 'tactical-details');
     evidence.append(node('summary', '', 'Tactical findings · ' + narrative.episodes.length));
     evidence.append(node('p', '', 'Findings from the searched or recorded lines. Each episode is counted once per side and outcome.'));
-    for (const [label, lifecycle] of [['Created', 'created'], ['Played out', 'executed'], ['Missed', 'missed'], ['Allowed', 'allowed'], ['Prevented', 'prevented']]) {
+    for (const [label, lifecycle] of [['Created', 'created'], ['Played out', 'executed'], ['Missed', 'missed'], ['Allowed', 'allowed'], ['Prevented', 'prevented'], ['Refuted', 'refuted']]) {
       const found = narrative.episodes.filter(event => event.lifecycle === lifecycle);
       if (!found.length) continue;
       evidence.append(node('h3', '', label));
