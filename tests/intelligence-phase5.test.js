@@ -7,7 +7,7 @@ import { coachSummary, planCoachReview } from '../pavilion/coach-dialogue.js';
 import { finalReview } from '../pavilion/review-results.js';
 import { manifest, compileBank, fingerprint, approvalKey } from '../scripts/coach-compiler.mjs';
 import { bank, stage, resolverFor, enabled, sidecar, variants, fixtures, proposal, fileHash } from '../scripts/phase5-candidate.mjs';
-import { tests, nd, play, readings } from './fixtures/phase5/cases.js';
+import { tests, nd, play, readings, finishes } from './fixtures/phase5/cases.js';
 
 await loadOpenings(JSON.parse(readFileSync('public/openings.json')));
 const artifact = stage(), staged = resolverFor(artifact), empty = resolverFor(artifact,[]);
@@ -224,8 +224,7 @@ test('review queue and route list alone cannot authorise a build',()=>{
 });
 
 test('the same named terminal cages stage on black moves and reject the mirrored near misses',()=>{
-  const cages=JSON.parse(readFileSync('tests/fixtures/intelligence/phase3-development.json'));
-  for(const [name,fen,yes,no] of cages.mate){
+  for(const [name,fen,yes,no] of finishes){
     const [board,,...tail]=fen.split(' ');
     const root=board.split('/').reverse().join('/').replace(/[A-Za-z]/g,c=>c===c.toUpperCase()?c.toLowerCase():c.toUpperCase())+' b '+tail.join(' ');
     for(const code of [yes,no]){

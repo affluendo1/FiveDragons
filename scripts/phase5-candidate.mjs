@@ -46,7 +46,10 @@ for (const id of ['fork','absolute-pin','relative-pin','skewer','discovered-chec
 select('tactical.interposition', [4,4,4,4], 'interposition');
 for (const id of ['promotion','underpromotion','en-passant']) select('promotion.'+id, id==='promotion'?[1,3,1,1]:first, id);
 for (const id of ['hook','morphy','greco','swallows-tail','damiano','lolli','two-bishop','bishop-knight',
+  'back-rank','smothered','arabian','anastasia','epaulette','boden','ladder',
   'suffocation','queen-knight','queen-bishop','pawn']) select('mate.'+id+'-mate', first, 'mate');
+// The check is diagonal. The blocked flights are orthogonal to the king.
+select('mate.dovetail-mate', [2,3,1,2], 'mate');
 for (const id of ['stalemate','insufficient-material']) select('defence.'+id, first, 'draw');
 for (const id of ['open-file','semi-open-file','seventh-rank','isolated-pawn','pawn-chain','outpost','doubled-pawns'])
   select('position.'+id, [1,({'open-file':2,'seventh-rank':3,'isolated-pawn':3,'doubled-pawns':2})[id]??1,1,1], id);

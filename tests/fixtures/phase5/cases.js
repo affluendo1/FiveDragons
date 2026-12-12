@@ -31,7 +31,19 @@ function board(id,fen,yes,no) {
     return [g,0];
   });
 }
-for (const [name,fen,yes,no] of cages.mate) board('mate.'+name,fen,yes,no);
+// Replay the original six Phase 2 controls through the normal coach too.
+// The two home-rank positions differ in how the king is confined.
+export const finishes = [...cages.mate,
+  ['ladder-mate', '7k/R7/8/8/8/8/8/1R4K1 w - - 0 1', 'b1b8', 'b1b5'],
+  ['arabian-mate', '7k/R7/5N2/8/8/8/8/6K1 w - - 0 1', 'a7h7', 'a7g7'],
+  ['anastasia-mate', '8/8/4N1pk/8/8/8/8/1K3R2 w - - 0 1', 'f1h1', 'f1f2'],
+  ['epaulette-mate', '3rkr2/8/3Q4/8/8/8/8/6K1 w - - 0 1', 'd6e6', 'd6c6'],
+  ['dovetail-mate', '8/8/5K2/6Q1/2pk4/3p4/8/8 w - - 0 1', 'g5e5', 'g5g6'],
+  ['boden-mate', '2kr4/3p4/3B4/1B6/8/8/8/7K w - - 0 1', 'b5a6', 'b5a4'],
+  ['back-rank-mate','6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1','a1a8','a1a7'],
+  ['smothered-mate','6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1','e5f7','e5g6'],
+];
+for (const [name,fen,yes,no] of finishes) board('mate.'+name,fen,yes,no);
 for (const [key,args] of Object.entries({
   'tactical.fork':['4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1','c4d6','c4d2'],
   'tactical.absolute-pin':['4k3/4n3/8/8/8/8/8/R5K1 w - - 0 1','a1e1','a1b1'],

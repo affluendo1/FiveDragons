@@ -25,10 +25,12 @@ const records=bank.variants.map((v,i)=>{
   const missing=tokens.filter(k=>!rule?.fields.includes(k));
   const reasons=official.records[i].reasons;
   const special=contract.runtime?.includes('analyse-position-plans');
+  const diagonalError = scenario==='mate.dovetail-mate' && /diagonal/.test(template) &&
+    !template.includes('diagonal queen check');
   const decision=g?'test-only, needs human review':contract.status==='legacy'?'preserve v4.2':
     special||blockedState[scenario]?'defer consumer':!rule||missing.length||!rule.slots.includes(slot)?'needs bridge':
-      reasons.includes('claim review')||note.flags?'needs prose review':'needs use and fixture review';
-  const blockers=[...reasons,...(note.flags?['technical vocabulary']:[]),...(!g?['no paired proof for this ID']:[])];
+      diagonalError||reasons.includes('claim review')||note.flags?'needs prose review':'needs use and fixture review';
+  const blockers=[...reasons,...(diagonalError?['blocked flights are orthogonal to the king']:[]),...(note.flags?['technical vocabulary']:[]),...(!g?['no paired proof for this ID']:[])];
   if (g) {
     const {variant,guard,key}=proposal(id);
     queue.push({id,scenario,voice,slot,template,consumer:g.consumer,scope:g.scope,tense:g.tense,atoms:g.claims,
