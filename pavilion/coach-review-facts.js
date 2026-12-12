@@ -139,7 +139,7 @@ export function reviewCases(entry, move, { prior, previousMove, index = 0, moves
   const label = reviewGrade(entry) ?? 'Unrated';
   const fallback = coachCase('grade-only-' + label.toLowerCase(), { grade: label });
   if (after.isCheckmate()) {
-    const cases = mateCases(move, after, before, index === 3 ? moves.slice(0, 3) : []);
+    const cases = mateCases(move, after, before, moves.slice(0, index));
     return cases;
   }
   const draw = drawCase(entry, after, occurrences);

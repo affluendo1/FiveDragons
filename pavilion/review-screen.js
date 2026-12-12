@@ -341,3 +341,28 @@ function buildReviewChart(chart, report, seek) {
     },
   };
 }
+
+export function drawVariationNotice(state, move, mode) {
+  const panel = id('review-selection');
+  const key = JSON.stringify(['variation', state, move?.before, move?.san, mode]);
+  if (panel.dataset.key === key) return;
+  panel.dataset.key = key;
+  delete panel.dataset.quality;
+  panel.replaceChildren();
+  const message = node('div', 'review-callout review-variation-notice');
+  const live = node('div', 'variation-notice-inner');
+  live.setAttribute('role', 'status');
+  if (state === 'loading') live.append(node('span', 'variation-spinner'));
+  const title = state === 'loading' ? 'Analysing your move…' : state === 'failed' ? 'Analysis interrupted' :
+    state === 'insufficient' ? 'Insufficient evidence' : mode === 'retry' ? 'Try another move' : 'Explore this position';
+  const detail = state === 'loading' ? move.san + ' · Comparing legal alternatives' :
+    state === 'failed' ? 'The variation is still available. Retry the search or play another move.' :
+      state === 'insufficient' ? 'The search did not find a reliable comparison for ' + move.san + '.' :
+        'Play a legal move for either side, or resume the original review.';
+  const text = node('div');
+  text.append(node('h3', 'grade-heading', title), node('p', 'grade-reason', detail));
+  live.append(text);
+  message.append(live);
+  if (state === 'failed' || state === 'insufficient') message.append(button('Retry analysis', 'review-retry-analysis'));
+  panel.append(message);
+}

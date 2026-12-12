@@ -20,6 +20,10 @@ const fields = {
   beneficiary: 'White or Black as supported by the episode or narrative evidence.',
   relationship: 'One of advantage, equaliser, reversal or documented chronological connection.',
   result: 'Recorded or board-verified result. Evaluation cannot overwrite it.',
+  originalMove: 'Recorded SAN. Present only for the identical rooted replay, original slot and engine settings.',
+  variantMove: 'User-entered SAN in the temporary branch. This move was not played in the recorded game.',
+  relation: 'At the same exact depth with unbounded scores: stronger, weaker, near-equivalent, replayed or unresolved.',
+  branchOrigin: 'Retry, continuation, or engine demonstration as recorded by the variation controller.',
   finish: 'Verified terminal rule or documented PGN termination, supplied only when consistent.',
 };
 const common = {
@@ -49,6 +53,12 @@ const families = {
     evidence: ['relationship'], required: [], optional: ['turningMove', 'beneficiary', 'result', 'finish', 'openingName'],
     claims: ['Describe supported events chronologically', 'Keep the recorded result distinct from final evaluation'],
     prohibited: ['Infer timeout, agreement or resignation from the result alone', 'Use a hypothetical variation as recorded play'], coverage: 3 },
+  variation: { slots: ['primary', 'comparison', 'reaction', 'continuation'], coverage: 3,
+    evidence: ['move', 'branchOrigin'], required: [], optional: ['move', 'branchOrigin', 'grade', 'best', 'reply', 'tacticalDetail'],
+    claims: ['Describe the explored position or continuation', 'Use a comparison only where the engine proof is compatible'],
+    prohibited: ['Credit the original player for a move in an experiment', 'Infer a forced reply from the engine demonstration', 'Compare different roots or incompatible evaluations'],
+    fallback: 'Use the supported branch-specific evidence, or describe the uncertainty without inventing a verdict.',
+    lifecycle: ['available', 'created', 'missed', 'allowed', 'prevented'] },
   delivery: { slots: ['primary', 'reaction', 'comparison', 'closing'], coverage: 3 },
 };
 const fixtures = {
@@ -61,6 +71,24 @@ const fixtures = {
   'opening.variation': ['1. d4 d5 2. c4 e6 3. Nc3 Nf6', 'Rewind before 3…Nf6 to remove the deeper variation.'],
   'lifecycle.missed': ['tests/fixtures/analysis-cases/missed-short-mate.pgn', 'An equivalently strong move does not miss an opportunity.'],
   'narrative.termination-contradiction': ['[Result "1-0"] 1. f3 e5 2. g4 Qh4# 1-0', 'Do not infer resignation or change the recorded result.'],
+  'mate.ladder-mate': ['tests/intelligence-phase2.test.js#ladder-mate', 'A pair of rooks is insufficient unless the partner controls the inward escape line.'],
+  'mate.arabian-mate': ['tests/intelligence-phase2.test.js#arabian-mate', 'Without the knight guarding both squares this is not an Arabian mate.'],
+  'mate.anastasia-mate': ['tests/intelligence-phase2.test.js#anastasia-mate', 'One diagonal escape or a missing inward blocker removes the label.'],
+  'mate.epaulette-mate': ['tests/intelligence-phase2.test.js#epaulette-mate', 'The flanks have to be blocked by the king’s own pieces.'],
+  'mate.dovetail-mate': ['tests/intelligence-phase2.test.js#dovetail-mate', 'The checking queen must be protected and both reverse exits blocked.'],
+  'mate.boden-mate': ['tests/intelligence-phase2.test.js#boden-mate', 'The supporting bishop must cover an otherwise available escape.'],
+  'mate.scholar-mate': ['tests/intelligence-phase2.test.js#opening-specific', 'Do not infer an opening mate from the same FEN with no prior history.'],
+  'mate.legal-mate': ['tests/intelligence-phase2.test.js#opening-specific', 'The queen offer must be captured and the bishop and knights must form the demonstrated mate.'],
+  'mate.opera-mate': ['tests/fixtures/analysis-cases/opera.pgn', 'A rook delivering mate without this queen offer and bishop support is not this finish.'],
+  'tactical.overloading': ['tests/intelligence-phase2.test.js#overload', 'The first recapture alone does not prove a second duty was exploited.'],
+  'tactical.interference': ['tests/intelligence-phase2.test.js#interference', 'A move beside the line does not block it.'],
+  'tactical.cross-pin': ['tests/intelligence-phase2.test.js#cross-pins', 'One ray does not prove a cross-pin.'],
+  'position.outpost': ['tests/intelligence-phase2.test.js#protected', 'An adjacent attacking pawn can drive the knight away.'],
+  'defence.blockade-passer': ['tests/intelligence-phase2.test.js#protected', 'An unoccupied advance square is not a blockade.'],
+  'variation.stronger': ['tests/review-variation.test.js#interactive-comparisons', 'A different depth or rooted position bars the comparison.'],
+  'variation.near-equivalent': ['tests/review-variation.test.js#interactive-comparisons', 'A shallow or unmatched score cannot prove equivalence.'],
+  'variation.retry-original': ['scripts/review-library-interface.py', 'Retry restores the parent position, while ordinary play starts from the visible board.'],
+  'variation.return-original': ['tests/review-variation.test.js#out-of-order', 'A search completing after Resume must not replace the original coach card.'],
   'delivery.first-move-purpose': ['1. Nf3', 'Exclude “Nf3 moves the knight from g1 to f3”.'],
 };
 const overrides = {
@@ -73,6 +101,20 @@ const overrides = {
   'opening.variation': { confidence: ['verified'] },
   'delivery.tactical-connection': { evidence: ['tacticalDetail'], required: ['tacticalDetail'] },
   'delivery.quiet-evidence': { evidence: [], required: [], prohibited: ['Invent a purpose', 'Repeat the SAN as a literal move description'] },
+  'variation.enter': { evidence: ['branchOrigin'], optional: ['branchOrigin'], confidence: ['legal'] },
+  'variation.retry-original': { evidence: ['branchOrigin'], optional: ['branchOrigin'], confidence: ['legal'] },
+  'variation.return-original': { evidence: ['branchOrigin'], optional: ['branchOrigin'], confidence: ['legal'] },
+  'variation.insufficient-evidence': { evidence: ['move'], required: ['move'], confidence: ['unresolved'] },
+  'variation.stronger': { evidence: ['originalMove', 'variantMove', 'relation'], required: ['originalMove'],
+    optional: ['variantMove'], confidence: ['engine-supported'], slots: ['comparison'] },
+  'variation.near-equivalent': { evidence: ['originalMove', 'variantMove', 'relation'], required: ['originalMove'],
+    optional: ['variantMove'], confidence: ['engine-supported'], slots: ['comparison'] },
+  'tactical.overloading': { evidence: ['move', 'reply', 'payoff', 'targets'], required: ['reply','payoff'],
+    confidence: ['conditional'] },
+  'tactical.interference': { evidence: ['move', 'targets', 'payoff'], required: ['move','targets'],
+    confidence: ['conditional'] },
+  'tactical.cross-pin': { evidence: ['move', 'attacker', 'targets'], required: ['attacker','targets'],
+    confidence: ['geometric'] },
   'delivery.alternative-line': { evidence: ['best'], required: ['best'], confidence: ['engine-supported', 'conditional'] },
 };
 const scenarios = Object.entries(concepts).flatMap(([family, levels]) =>
@@ -84,6 +126,13 @@ const scenarios = Object.entries(concepts).flatMap(([family, levels]) =>
     };
     return {
       id, name: concept.replaceAll('-', ' ').replace(/^./, letter => letter.toUpperCase()), family, concept, subtype: concept,
+      runtime: family === 'variation' && status === 'shared' ? ['interactive-review'] :
+        family === 'mate' && status === 'shared' ? ['tactics', 'review'] :
+        family === 'tactical' && status === 'shared' ? ['tactics', 'review-evidence'] : [],
+      verification: family === 'variation' && ['stronger', 'near-equivalent'].includes(concept)
+        ? 'Identical rooted history and engine settings. Both exact, non-provisional centipawn scores at the same depth, at least 13.'
+        : family === 'mate' && confidence.includes('verified') ? 'Confirm checkmate and its defining geometry or recorded move sequence.'
+          : 'Use only the evidence and scoped confidence declared for this scenario.',
       status, evidence, required, optional: optional.filter(key => !required.includes(key)), confidence,
       classifications: family === 'grade' ? [concept] : [], phases, lifecycle,
       claims, prohibited, slots, priority: family === 'grade' || family === 'delivery' ? 'fallback' : family === 'opening' ? 'quiet' : 'evidence',

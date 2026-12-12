@@ -35,7 +35,22 @@
       <button class="icon-button review-flip" type="button" data-action="flip" aria-label="Flip review board" title="Flip review board"><span data-icon="flip"></span></button>
       <button class="button workspace-share" type="button" data-action="share"><span data-icon="share"></span> Share</button>
       <button class="button position-button" type="button" data-action="position" aria-label="FEN / PGN"><span data-icon="upload"></span> Import</button>
-      <button class="button archive-search" id="review-find-game" type="button" data-action="archives" hidden><span data-icon="search"></span> Find a game</button>
+      <button class="button" id="review-library-back" type="button" data-action="review-library" hidden><span data-icon="left"></span> Review library</button>
+    </section>
+    <section id="review-home" class="review-home" aria-label="Review library" hidden>
+      <div class="review-home-lead"><div><h2>Review library</h2><p>Revisit completed reviews and explore the moves that shaped each game.</p></div>
+        <button type="button" class="button primary library-new" data-action="review-new">New Game Review <span data-icon="right"></span></button>
+      </div>
+      <div class="library-heading"><h3 id="library-heading">Recent reviews</h3><button id="library-all" type="button" class="text-button" hidden>View all reviews</button></div>
+      <form id="library-filters" class="library-filters" hidden>
+        <label>Search <input name="query" type="search" placeholder="Player, opening or ECO"></label>
+        <label>Source <select name="source"><option value="">All sources</option><option value="pgn">PGN</option><option value="chesscom">Chess.com</option><option value="lichess">Lichess</option><option value="play">BestMove</option></select></label>
+        <label>Result <select name="result"><option value="">All results</option><option>1-0</option><option>0-1</option><option>1/2-1/2</option><option value="*">In progress</option></select></label>
+        <label>Sort <select name="sort"><option value="reviewed">Recently reviewed</option><option value="opened">Recently opened</option><option value="date">Game date</option></select></label>
+      </form>
+      <p id="library-status" role="status"></p>
+      <div id="library-cards" class="library-grid"></div>
+      <button id="library-more" type="button" class="button" hidden>Show more reviews</button>
     </section>
     <div class="workspace" id="analysis-workspace">
       <section class="board-area" aria-label="Chessboard workspace">
@@ -190,6 +205,7 @@
             </section>
             <section id="review-summary-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-summary">
           <p id="review-error" class="panel-message" role="status" hidden></p><button type="button" class="button" id="review-resume" data-action="review-resume" hidden>Resume or retry</button>
+          <p id="review-storage-status" class="section-note" role="status"></p>
           <div id="review-loading" class="review-loading" hidden>
             <div class="review-loader" id="review-progress" role="progressbar" aria-label="Game review progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <svg viewBox="0 0 80 80" aria-hidden="true"><circle class="review-ring-track" cx="40" cy="40" r="34"/>
@@ -233,6 +249,7 @@
         <div id="review-trail-home">
         <nav id="review-trail" aria-label="Review actions" hidden>
           <button type="button" class="button" data-action="review-line"><span data-icon="branch"></span> Show line</button>
+          <button type="button" class="button" data-action="review-retry">Try another</button>
           <button type="button" class="button" data-action="review-best"><span data-icon="compass"></span> Best</button>
           <button type="button" class="button primary" data-action="review-next">Next</button>
         </nav>
@@ -323,18 +340,44 @@
     </div>
     <p id="share-status" class="dialog-status" role="status"></p>
   </div></dialog>
-  <dialog id="archives-dialog"><div class="dialog-shell">
-    <div class="dialog-header"><h2>Chess.com games</h2><button class="icon-button" type="button" data-action="close" aria-label="Close game search"><span data-icon="close"></span></button></div>
-    <form class="archive-form">
-      <label>Username <input name="username" required maxlength="32" autocomplete="off"></label>
-      <label>Month <input name="month" type="month"></label>
-      <label>Opponent (optional) <input name="opponent" maxlength="32" autocomplete="off"></label>
+  <dialog id="review-import-dialog" class="review-import-dialog" aria-labelledby="review-import-title">
+    <div class="dialog-header"><h2 id="review-import-title">New Game Review</h2>
+      <button type="button" class="icon-button" data-action="close" aria-label="Close import"><span data-icon="close"></span></button></div>
+    <div id="review-import-sources" class="import-sources">
+      <button type="button" data-import-source="pgn"><span data-icon="upload"></span><strong>Import PGN</strong><small>Paste notation or select a file</small></button>
+      <button type="button" data-import-source="chesscom"><span data-icon="knight"></span><strong>Chess.com</strong><small>Find a game in a public archive</small></button>
+      <button type="button" data-import-source="lichess"><span data-icon="history"></span><strong>Lichess</strong><small>Use a public game link, ID or username</small></button>
+    </div>
+    <button id="review-source-back" class="text-button" type="button" hidden>Back to sources</button>
+    <form id="review-import-pgn" class="review-source-form" hidden>
+      <label>PGN <textarea name="pgn" rows="5" spellcheck="false" placeholder="Paste a game or drop a PGN file here"></textarea></label>
+      <label>PGN file <input name="file" type="file" accept=".pgn,.txt,application/x-chess-pgn,text/plain"></label>
+      <button type="submit" class="button primary">Preview PGN</button>
+    </form>
+    <form id="review-import-chesscom" class="review-source-form" hidden>
+      <label>Player username <input name="username" required maxlength="32" autocomplete="off"></label>
+      <label>Archive month <input name="month" type="month"></label>
+      <label>Public game URL (optional) <input name="url" inputmode="url" maxlength="500" autocomplete="off"></label>
+      <p>Leave the month empty to search the latest archive.</p>
       <button type="submit" class="button primary">Find games</button>
     </form>
-    <p class="section-note">Leave the month blank for the latest archive.</p>
-    <p role="status" class="dialog-status"></p>
-    <div class="archive-results"></div>
-  </div></dialog>
+    <form id="review-import-lichess" class="review-source-form" hidden>
+      <label>Public game link or ID <input name="url" maxlength="500" autocomplete="off"></label>
+      <label>Or browse by username <input name="username" maxlength="30" autocomplete="off"></label>
+      <button type="submit" class="button primary">Find games</button>
+    </form>
+    <p id="review-import-status" role="status"></p>
+    <div id="review-import-results"></div>
+    <div id="review-import-preview"></div>
+  </dialog>
+  <dialog id="library-delete-dialog" aria-labelledby="library-delete-title">
+    <form method="dialog">
+      <h2 id="library-delete-title">Delete saved review?</h2>
+      <p id="library-delete-message"></p>
+      <div class="dialog-actions"><button class="button" value="cancel">Cancel</button>
+      <button class="button primary" value="delete">Delete review</button></div>
+    </form>
+  </dialog>
   <dialog id="review-practice"><div class="dialog-shell">
     <div class="dialog-header"><h2>Try again</h2><button type="button" class="icon-button" data-action="close" aria-label="Close exercise"><span data-icon="close"></span></button></div>
     <p id="practice-prompt"></p>

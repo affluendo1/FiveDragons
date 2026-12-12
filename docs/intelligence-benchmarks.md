@@ -54,3 +54,29 @@ npm run intelligence:bench -- /tmp/bestmove-review.json
 ```
 
 For the interface benchmark, serve `dist` locally and run `python scripts/intelligence-interface.py --url http://127.0.0.1:8852/` with Python Playwright and Chromium installed. An explicit browser executable can be passed with `--chromium`.
+
+## Phase 2 results
+
+| Metric | Phase 1 | Phase 2 |
+| --- | ---: | ---: |
+| Fast review, same 24-ply fixture | 3.28 s | 3.40 s |
+| Engine searches | 31 | 31 |
+| Cached in-memory review | 0.39 ms | 0.32 ms |
+| Opening lookup mean, 1,000 rooted histories | 0.010 ms | 0.015 ms |
+| Nd3+ tactical replay p95, 100 samples | 4.98 ms | 4.91 ms |
+| Main JavaScript gzip | About 167 kB | About 181 kB |
+
+The toolkit benchmark found 312 distinct v4.2 compiled variants in the eight-game corpus for this run. That finite corpus and its timed engine sample differ from the earlier run's exact grade distribution. It establishes observed rather than theoretical reachability.
+
+| Chromium workflow, one run per viewport | 1,366px | 390px | 320px |
+| --- | ---: | ---: | ---: |
+| Enter empty library | 84 ms | 88 ms | 77 ms |
+| Display seven recent cards from 65 index records | 88 ms | 103 ms | 87 ms |
+| Display the first 18 cards in the full library | 75 ms | 95 ms | 99 ms |
+| Open completed six-ply saved review | 92 ms | 108 ms | 85 ms |
+| First uncached alternative from board click through verdict | 1,039 ms | 993 ms | 946 ms |
+| Reopen a completed experimental ply | 54 ms | 53 ms | 38 ms |
+
+The 65-record trial uses one genuinely saved review and 64 extra metadata records. It measures index access, pagination and miniature board DOM rendering rather than a large collection of loaded payloads. The six-ply card index serialized to 548 bytes and the report and original PGN to about 5.7–5.9 kB. Raw engine cache storage, IndexedDB overhead, and later growth are separate. Browser data were generated from local Chromium, including mobile viewport and touch emulation, rather than physical phones.
+
+Run `python scripts/review-library-interface.py --chromium <path> --url http://127.0.0.1:8852/` against the built site to repeat the browser workflow. It checks persistent restoration after reload, preview from a multi-game PGN file, the two provider forms with mocked responses, branch analysis for both players, cancelling with Resume, preserved original PGN, card pagination, search and confirmed deletion.

@@ -16,7 +16,6 @@ export function positionFeatures(hand) {
     const occupied = new Set(friendly.map(piece => piece.square[0]));
     const features = [];
     const step = color === 'w' ? 1 : -1;
-    const home = color === 'w' ? '1' : '8';
     const seventh = color === 'w' ? '7' : '2';
     const add = (id, title, text, squares, status = 'feature') => features.push({ id, color, title, text, squares, status });
     const names = sideName(color);
@@ -32,6 +31,27 @@ export function positionFeatures(hand) {
       if (doubled.length > 1) add('doubled-pawns', 'Doubled pawns on the ' + file + '-file',
         names + ' has multiple pawns on one file. The rear pawn cannot advance past the front one.', doubled.map(piece => piece.square));
     }
+    for (const piece of own.filter(piece => piece.type === 'n')) {
+      const square = piece.square;
+      const advanced = color === 'w' ? Number(square[1]) >= 5 : Number(square[1]) <= 4;
+      const support = friendly.find(pawn => hand.attackers(square, color).includes(pawn.square));
+      const chase = enemy.some(pawn => Math.abs(pawn.square.charCodeAt(0) - square.charCodeAt(0)) === 1 &&
+        (pawn.square[1] - square[1]) * step >= 1);
+      if (advanced && support && !chase) add('outpost', 'Protected knight outpost',
+        'The pawn on ' + support.square + ' supports the knight on ' + square +
+          '. No opposing pawn on a neighbouring file can challenge that square by advancing.', [square, support.square]);
+    }
+    const duo = friendly.flatMap(pawn => {
+      if (!'cd'.includes(pawn.square[0])) return [];
+      const file = files.indexOf(pawn.square[0]);
+      const adjacent = friendly.find(piece => piece.square === files[file + 1] + pawn.square[1]);
+      if (!adjacent || occupied.has(files[file - 1]) || occupied.has(files[file + 2]) ||
+          enemy.some(piece => [pawn.square[0], adjacent.square[0]].includes(piece.square[0]))) return [];
+      return [[pawn, adjacent]];
+    }).at(0);
+    if (duo) add('hanging-pawns', 'Hanging central pawns',
+      'The pawns on ' + duo[0].square + ' and ' + duo[1].square +
+        ' are side by side without neighbouring friendly pawns to support them.', duo.map(piece => piece.square));
     const passers = friendly.filter(pawn => !enemy.some(rival =>
       Math.abs(rival.square.charCodeAt(0) - pawn.square.charCodeAt(0)) <= 1 && (rival.square[1] - pawn.square[1]) * step > 0));
     for (const pawn of friendly) {
@@ -43,7 +63,20 @@ export function positionFeatures(hand) {
         'No friendly pawn on an adjacent file can support the pawn on ' + square + '.', [square]);
       if (support) add('pawn-chain', 'Pawn chain',
         'The pawn on ' + support.square + ' protects the pawn on ' + square + '.', [support.square, square]);
+      const forward = square[0] + (Number(square[1]) + step);
+      const attacking = hand.attackers(forward, color === 'w' ? 'b' : 'w');
+      const enemyHold = enemy.find(piece => attacking.includes(piece.square));
+      const neighborsPawns = friendly.filter(other => neighbors.includes(other.square[0]));
+      if (enemyHold && !hand.get(forward) && neighborsPawns.length &&
+          neighborsPawns.every(other => (other.square[1] - square[1]) * step > 0)) {
+        add('backward-pawn', 'Backward pawn on ' + square,
+          'The neighbouring friendly pawns are farther forward, and the pawn on ' + enemyHold.square +
+            ' controls its advance square ' + forward + '.', [square, forward, enemyHold.square], 'conditional');
+      }
       if (!passers.includes(pawn)) continue;
+      const blocker = rivals.find(piece => piece.square === forward);
+      if (blocker) add('blockade-passer', 'Passed pawn blockaded',
+        'The piece on ' + forward + ' stands directly in front of the passed pawn on ' + square + '.', [square, forward]);
       const neighbor = passers.find(other => other !== pawn && neighbors.includes(other.square[0]));
       const type = support ? 'protected-passer' : neighbor ? 'connected-passers' : 'passed-pawn';
       const text = 'No opposing pawn can stop ' + square + ' from its file or an adjacent file.';
@@ -67,6 +100,17 @@ export function positionFeatures(hand) {
     const central = centre.filter(square => hand.isAttacked(square, color));
     if (central.length >= 2) add('central-control', 'Central control',
       names + ' attacks ' + central.join(', ') + '.', central, 'geometric');
+    if (king && rivals.some(piece => 'rq'.includes(piece.type))) {
+      const forwardRank = Number(king.square[1]) + step;
+      const shield = friendly.filter(pawn => Number(pawn.square[1]) === forwardRank &&
+        Math.abs(pawn.square.charCodeAt(0) - king.square.charCodeAt(0)) <= 1);
+      if (shield.length <= 1 && Number(king.square[1]) === (color === 'w' ? 1 : 8)) {
+        add('king-safety', 'Thin pawn cover',
+          names + ' has ' + shield.length + ' pawn' + (shield.length === 1 ? '' : 's') +
+            ' on the three squares immediately in front of the king. Check which open lines the opposing heavy pieces can use.',
+          [king.square, ...shield.map(pawn => pawn.square)], 'geometric');
+      }
+    }
     const rooks = own.filter(piece => piece.type === 'r');
     for (const rook of rooks) {
       const file = rook.square[0];
@@ -82,6 +126,19 @@ export function positionFeatures(hand) {
         hand.attackers(rooks[0].square, color).includes(rooks[1].square)) {
       add('doubled-rooks', 'Doubled rooks', 'Both rooks occupy the same file and directly support one another.',
         rooks.map(piece => piece.square));
+    }
+    if (pieces.length <= 7 && enemyKing) {
+      for (const rook of rooks) {
+        const sameFile = rook.square[0] === enemyKing.square[0];
+        const sameRank = rook.square[1] === enemyKing.square[1];
+        if (sameFile || sameRank) continue;
+        const axis = rook.square[0] + enemyKing.square[1];
+        const row = enemyKing.square[0] + rook.square[1];
+        const cut = [axis, row].find(square => hand.attackers(square, color).includes(rook.square) && !hand.get(square));
+        if (cut && distance(cut, enemyKing.square) === 1) add('rook-cutoff',
+          'Rook cuts off a king approach', 'The rook on ' + rook.square + ' controls ' + cut +
+            ' next to the opposing king. A later move can change the cutoff.', [rook.square, cut, enemyKing.square], 'geometric');
+      }
     }
     if (pieces.length <= 7 && king && enemyKing &&
         ((king.square[0] === enemyKing.square[0] && Math.abs(king.square[1] - enemyKing.square[1]) === 2) ||

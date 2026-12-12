@@ -238,7 +238,8 @@ export function gameSummaryEvidence(entries, headers, moves, {
   const checkmate = Boolean(boardFinish && after.isCheckmate());
   const drawBoard = boardFinish && result === '1/2-1/2';
   const winner = winnerOf(result);
-  const patterns = checkmate ? mateCases(last, after, new Chess(last.before), moves.length === 4 && moves[0].before === DEFAULT_POSITION ? moves.slice(0, 3) : []).map(item => item.id) : [];
+  const finishes = checkmate ? mateCases(last, after, new Chess(last.before), moves.slice(0, -1)) : [];
+  const patterns = finishes.map(item => item.id);
   const tags = facts.flatMap(fact => fact.cases.map(item => item.id));
   const rank = run.segment?.distance;
   const promotions = moves.filter(move => move.promotion);
@@ -250,7 +251,11 @@ export function gameSummaryEvidence(entries, headers, moves, {
     ...resultFlags(result, { plyCount: moves.length, terminationKnown: Boolean(boardFinish || ending && ending.flag !== 'unknownDraw') }),
     ...trajectory(entries, moves, winner),
     acceptedDrawOffer, rejectedOffer: drawEvents.some(event => event.id === 'event-draw-declined'),
-    checkmate, foolsMate: patterns.includes('fools-mate'), backRankMate: patterns.includes('back-rank'),
+    checkmate, foolsMate: patterns.includes('fools-mate'), scholarsMate: patterns.includes('scholar-mate'),
+    ladderMate: finishes.some(item => item.fields.motif === 'Ladder mate'),
+    arabianMate: finishes.some(item => item.fields.motif === 'Arabian mate'),
+    bodenMate: finishes.some(item => item.fields.motif === 'Boden’s mate'),
+    anastasiaMate: finishes.some(item => item.fields.motif === 'Anastasia’s mate'), backRankMate: patterns.includes('back-rank'),
     smotheredMate: patterns.includes('smothered-mate'), discoveredMate: patterns.includes('discovered-mate'),
     epMate: checkmate && last.isEnPassant(), castleMate: checkmate && (last.isKingsideCastle() || last.isQueensideCastle()),
     underpromotionMate: checkmate && Boolean(last.promotion && last.promotion !== 'q'),

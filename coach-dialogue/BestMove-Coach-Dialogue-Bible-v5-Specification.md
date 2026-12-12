@@ -75,3 +75,19 @@ Use exact IDs from the manifest. Add fixture references for positive, negative a
 Report authored, approved, compiled, eligible and observed variants separately. Also count independent scenarios, compatible compositions, opening combinations and narrative combinations. Audit absent routes before raising quotas. When multiple variants are comparably suitable, variation should come from deterministic choice and recent-message penalties. A run that calls a renderer directly does not establish that a normal review can reach a line.
 
 When the Bible is supplied, validate the source, map scenario evidence and authoring IDs, run positive and negative fixtures through normal review and all four perspectives, compare eligible and observed coverage, review redundancy and contrast on mobile, and activate only the approved and verified routes. Preserve the v4.2 baseline for comparison.
+
+## Interactive Game Review
+
+Variations are user-entered, session-scoped branches. Use **branchOrigin** to distinguish a retry of the selected recorded move, a continuation from the visible board, and play continuing from an engine demonstration. A temporary move has **variantMove**. Use “in this variation” when a comparison could otherwise sound like a claim about the original game. Conditional moves shown by the engine are examples. A user move and a suggested reply describe different events.
+
+**originalMove** is only exposed to the comparison lane when the complete rooted history and engine settings match, both moves have exact centipawn scores at the same depth of at least 13, and both entries are matched and non-provisional. The current stronger band starts at a 50-centipawn improvement. The near-equivalent band is within 20 centipawns. Intermediate differences remain unresolved, and mate counts are excluded from these two prose routes. Phrase an equivalence as “close at this depth.” Leave the numbers to the evaluation controls.
+
+| Scenario | Safe writing direction |
+| --- | --- |
+| Retry, board continuation, engine continuation, Resume | Describe which position the user is exploring. Resume returns to the original anchor. |
+| Stronger and near-equivalent | Use originalMove in a concise comparison. Pair with a separate supported tactical detail where useful. |
+| Insufficient evidence | Offer another search or a brief neutral observation. The analysis card owns loading and failure messages. |
+| Preferred move, tactical resource, error or sacrifice | Confirm the move and consequence on the branch. Scope the reply to the compared engine line unless broader verification exists. |
+| Recovered after an experimental error, repeated mistake, alternative win | Preserve the branch sequence and proof. These scenarios need dedicated evidence and routing fixtures before activation. |
+
+The future catalogue should cover each of the routes in the variation family. A shared entry has a code path within its declared scope. Fixture-backed entries are the immediate priority. The use of an ordinary v4.2 coaching route on a branch does not mean all the corresponding new comparison scenarios can be activated. Keep criticism focused on the chess and avoid assuming the user represents either original player.

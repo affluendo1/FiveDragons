@@ -4,7 +4,7 @@ import { pearlLine, tileCode } from './hand.js';
 import { offerRoots } from './tile-offers.js';
 import { readWind } from './open-wall.js';
 
-export const ledgerMethod = '4.0-evidence';
+export const ledgerMethod = '4.1-variation-evidence';
 
 const budgets = {
   fast: [70, 13, 290, .24],

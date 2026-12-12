@@ -23,6 +23,7 @@
     "stockfish-next": "npm:stockfish@19.0.2"
   },
   "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
     "vite": "8.4.2"
   }
 }

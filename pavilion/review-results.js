@@ -5,19 +5,22 @@ import { confirmMatingRuns, ledgerMethod } from './ledger-pass.js';
 import { decisionSwing, reviewError, reviewGrade } from './review-trail.js';
 import { fortuneValue } from './fortune.js';
 
+export function entryTactics(entry, move, following) {
+  return reviewEpisodes(entry, move, following).map(episode => ({
+    lifecycle: episode.lifecycle, status: episode.status, beneficiary: episode.beneficiary,
+    title: episode.rootMotifs[0]?.headline ?? (episode.engineMate ? 'Mating opportunity' : 'Material tactic'),
+    motifs: [...new Set(episode.rootMotifs.map(item => item.id))],
+    mating: episode.engineMate || episode.mate,
+    move: episode.move.san, continuation: episode.continuation,
+    endKey: openingKey(episode.steps[episode.trigger + 2]?.move.after ?? episode.result),
+    detail: episode.rootMotifs.slice(0, 2).map(item => item.explanation).join(' '),
+  }));
+}
+
 export function finalReview(entries, headers, tiles = []) {
   const reviewed = confirmMatingRuns(entries).map((entry, index) => {
-    if (!tiles[index]) return entry;
-    const episodes = reviewEpisodes(entry, tiles[index], tiles.slice(index + 1, index + 4));
-    if (!episodes.length) return entry;
-    return { ...entry, tactical: episodes.map(episode => ({
-      lifecycle: episode.lifecycle, status: episode.status, beneficiary: episode.beneficiary,
-      title: episode.rootMotifs[0]?.headline ?? (episode.engineMate ? 'Mating opportunity' : 'Material tactic'),
-      motifs: [...new Set(episode.rootMotifs.map(item => item.id))],
-      move: episode.move.san, continuation: episode.continuation,
-      endKey: openingKey(episode.steps[episode.trigger + 2]?.move.after ?? episode.result),
-      detail: episode.rootMotifs.slice(0, 2).map(item => item.explanation).join(' '),
-    })) };
+    const tactical = entryTactics(entry, tiles[index], tiles.slice(index + 1, index + 4));
+    return tactical.length ? { ...entry, tactical } : entry;
   });
   const sides = ['w', 'b'].map(color => {
     const moves = reviewed.filter(entry => entry.color === color);

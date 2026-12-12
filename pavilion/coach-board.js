@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js';
+import { Chess, DEFAULT_POSITION } from 'chess.js';
 import { tileNames } from './tile-table.js';
 import { tileWorth } from './seats-bar.js';
 import { inspectMove } from './chess-evidence.js';
@@ -64,9 +64,29 @@ export function mateCases(move, hand, before, history = []) {
   if (boardPatterns.some(item => item.id === 'back-rank-mate')) {
     options.push(coachCase('back-rank'), coachCase('checkmate-pattern', { motif: 'back-rank mate' }));
   }
+  const named = boardPatterns.find(item => ['ladder-mate', 'arabian-mate', 'anastasia-mate', 'epaulette-mate',
+    'dovetail-mate', 'boden-mate'].includes(item.id));
+  if (named) options.push(coachCase('checkmate-pattern', { motif: named.headline }));
   if (checkers.length === 1 && checkers[0] !== move.to && 'brq'.includes(hand.get(checkers[0])?.type ?? '') &&
       !before.attackers(square, move.color).includes(checkers[0])) {
     options.push(coachCase('discovered-mate', { square: checkers[0] }));
+  }
+  const standard = history[0]?.before === DEFAULT_POSITION;
+  const last = history.slice(-4).map(tile => tile.lan);
+  if (standard && history.length === 6 && move.san === 'Qxf7#' && move.color === 'w' && square === 'e8' &&
+      history[0].lan === 'e2e4' && [history[2].lan, history[4].lan].includes('f1c4') &&
+      hand.get('c4')?.type === 'b' && hand.attackers('f7', 'w').includes('c4')) {
+    options.unshift(coachCase('scholar-mate'), coachCase('checkmate-pattern', { motif: 'Scholar’s mate' }));
+  }
+  if (standard && history.length <= 16 && move.color === 'w' && move.lan === 'c3d5' && square === 'e7' &&
+      last.join(' ') === 'f3e5 g4d1 c4f7 e8e7' && history.at(-3).captured === 'q' &&
+      hand.get('f7')?.type === 'b' && hand.get('e5')?.type === 'n') {
+    options.unshift(coachCase('legal-mate'), coachCase('checkmate-pattern', { motif: 'Legal’s mate' }));
+  }
+  if (standard && move.color === 'w' && move.lan === 'd1d8' && square === 'e8' &&
+      last.slice(-2).join(' ') === 'b3b8 d7b8' && history.at(-1).captured === 'q' &&
+      hand.get('g5')?.type === 'b' && hand.attackers('d8', 'w').includes('g5')) {
+    options.unshift(coachCase('opera-mate'), coachCase('checkmate-pattern', { motif: 'Opera mate' }));
   }
   const opening = history.slice(-3);
   if (history.length === 3 && move.color === 'b' && move.san === 'Qh4#' && square === 'e1' && checkers.includes('h4') &&

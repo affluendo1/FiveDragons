@@ -34,11 +34,18 @@ export function reviewNarrative(entries, moves, headers = {}) {
       significance: delta + holds * .065 + (consequence ? .08 : 0) }];
   });
   const episodes = [];
+  const lastByEpisode = new Map();
   for (const entry of entries) for (const event of entry.tactical ?? []) {
-    const previous = episodes.at(-1);
-    if (previous && previous.beneficiary === event.beneficiary && previous.lifecycle === event.lifecycle &&
-        entry.index - previous.ply <= 2 && previous.endKey === event.endKey) continue;
-    episodes.push({ ...event, ply: entry.index });
+    const key = event.endKey && [event.beneficiary, event.lifecycle, event.endKey, event.motifs?.join(',')].join('/');
+    const previous = key && lastByEpisode.get(key);
+    if (previous && entry.index - previous.ply <= 8) {
+      previous.continuedAt ??= [];
+      if (!previous.continuedAt.includes(entry.index)) previous.continuedAt.push(entry.index);
+      continue;
+    }
+    const episode = { ...event, ply: entry.index };
+    episodes.push(episode);
+    if (key) lastByEpisode.set(key, episode);
   }
   const turns = [...changes].sort((a, b) => b.significance - a.significance || a.ply - b.ply)
     .filter((event, index, all) => !all.slice(0, index).some(other => Math.abs(other.ply - event.ply) <= 2 && other.to === event.to))
@@ -54,6 +61,9 @@ export function reviewNarrative(entries, moves, headers = {}) {
   const tail = readings.slice(-5);
   const sustained = tail.length >= 4 && tail.at(-1).ply >= moves.length - 2 &&
     tail.every((point, i) => point.to === tail[0].to && (!i || point.ply - tail[i - 1].ply <= 2)) ? tail[0].to : null;
+  const phaseEntry = entries.find((entry, index) => entry.phase === 'Endgame' && index > 2 &&
+    entries.slice(index, index + 4).length === 4 && entries.slice(index, index + 4).every(later => later.phase === 'Endgame'));
+  const endgame = phaseEntry && moves[phaseEntry.index - 1] ? turnLabel(moves[phaseEntry.index - 1]) : null;
   const supported = readings.length >= 6 && readings.length >= moves.length * .55;
   const firstClear = readings.find(point => point.to === 'w' || point.to === 'b');
   const recovery = [...changes].reverse().find(event => event.to === winner &&
@@ -70,7 +80,7 @@ export function reviewNarrative(entries, moves, headers = {}) {
               winner && sustained === winner ? 'conversion' :
                 supported && readings.filter(point => point.to === 'equal').length / readings.length >= .7 ? 'balanced' : 'mixed';
   return { turns, changes, episodes, character, sustained, winner, result, contradictory,
-    recovery, wasted, coverage: { compared: readings.length, plies: moves.length },
+    recovery, wasted, endgame, coverage: { compared: readings.length, plies: moves.length },
     opening: last && currentOpenings()?.identify(moves[0].before, moves),
     boardFinish: !contradictory && boardResult ? actualMate ? 'checkmate' : board.isStalemate() ? 'stalemate' : 'insufficient material' : null };
 }
@@ -83,7 +93,7 @@ const intros = {
 };
 
 export function composeGameNarrative(narrative, personality, ending) {
-  const { turns, character, sustained, winner, result, contradictory, opening } = narrative;
+  const { turns, character, sustained, winner, result, contradictory, opening, endgame } = narrative;
   if (contradictory && !turns.length && !opening) return 'The PGN result disagrees with the terminal board position.';
   if (!turns.length && !opening && character !== 'gradual-advantage') return ending;
   const context = intros[personality]?.[character] ?? (character === 'failed-conversion'
@@ -96,7 +106,10 @@ export function composeGameNarrative(narrative, personality, ending) {
       event.type === 'reversal' ? 'The advantage swung to ' + side(event.beneficiary) + ' after ' + event.move + '.' :
         side(event.beneficiary) + ' took the advantage after ' + event.move + '.';
     const detail = consequence?.lifecycle === 'missed' ? ' The stronger continuation began with ' + consequence.move + '.' :
-      consequence?.lifecycle === 'allowed' ? ' The mating attack starts with ' + consequence.move + ' in the checked line.' : '';
+      consequence?.lifecycle === 'allowed' && consequence.mating === true ?
+        ' The mating attack starts with ' + consequence.move + ' in the checked line.' :
+        consequence?.lifecycle === 'allowed' && consequence.move ? ' The opponent can use ' + consequence.move +
+          ' in the checked line.' : '';
     return base + detail;
   });
   const conclusion = contradictory ? 'The PGN result disagrees with the terminal board position.' :
@@ -104,5 +117,7 @@ export function composeGameNarrative(narrative, personality, ending) {
       side(winner) + ' held the advantage through the final stretch and won.' :
       !ending && result !== '*' && turns.length ? winner ? side(winner) + ' won the game.' : 'The recorded result was a draw.' : null;
   // Keep the catalogue's actual ending voice when it describes verified termination.
-  return [context ?? openingLine, ...body, conclusion, !contradictory && ending].filter(Boolean).join(' ');
+  const phase = endgame && turns.length && sustained === winner && winner
+    ? 'The position simplified into an endgame by ' + endgame + '.' : null;
+  return [context ?? openingLine, ...body, phase, conclusion, !contradictory && ending].filter(Boolean).join(' ');
 }

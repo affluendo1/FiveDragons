@@ -349,3 +349,26 @@ export function coachHighlight(entry, move, largestSwing, viewer, voice = catalo
   return wording(coachCase('summary-turning-point', { ...fields, playedReason: detail?.text.replace(/[.]$/, '') }),
     actorFor(viewer, move.color), voice, move.before)?.text ?? detail?.text;
 }
+
+export function coachVariation(entry, move, personality = catalogue.defaultPersonality, comparison) {
+  const voice = catalogue.personalities.includes(personality) ? personality : catalogue.defaultPersonality;
+  const seed = 'variation/' + move.before + '/' + move.san;
+  const fields = { ...moveFields(move), grade: reviewGrade(entry) ?? 'Unrated' };
+  const significant = entry.tactical?.find(item => item.detail && item.lifecycle === 'created');
+  let primary = significant && !criticalGrades.has(fields.grade)
+    ? wording(coachCase('tactical-connection', { tacticalDetail: significant.detail }), 'shared', voice, seed) : null;
+  if (!primary) {
+    for (const item of reviewCases(entry, move)) {
+      const fact = bind(item, move, fields);
+      const line = wording(fact, 'shared', voice, seed, {
+        comparison: Boolean(fact.fields.best && fact.fields.best !== move.san),
+        fallback: item.id.startsWith('grade-only-'),
+      });
+      if (line && !line.generic) { primary = line; break; }
+    }
+  }
+  const comparisonLine = comparison && ['stronger', 'near-equivalent'].includes(comparison.relation)
+    ? wording(coachCase('variation-' + comparison.relation, comparison), 'shared', voice, seed) : null;
+  if (!primary) return comparisonLine ?? wording(coachCase('quiet-evidence'), 'shared', voice, seed);
+  return comparisonLine ? { ...primary, text: primary.text + ' ' + comparisonLine.text } : primary;
+}

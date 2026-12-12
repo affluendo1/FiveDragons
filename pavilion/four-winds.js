@@ -1,3 +1,4 @@
+import packageInfo from '../package.json' with { type: 'json' };
 import { Chess } from 'chess.js';
 import { Jade } from './jade.js';
 import { fiveDragons, fortuneLoss, fortuneValue, heavenlyHand, readField } from './fortune.js';
@@ -9,7 +10,7 @@ import { drawDoors, drawWind, windPlans } from './open-wall.js';
 import { offerRoots, offeredTile, judgeOffer } from './tile-offers.js';
 import { positionFeatures } from './position-evidence.js';
 import { FlowerBook } from './flower-book.js';
-import { finalReview } from './review-results.js';
+import { finalReview, entryTactics } from './review-results.js';
 import { readReview, saveReview } from './review-cache.js';
 import { fullJadeRequested, jadeThreads } from './jade-review.js';
 
@@ -41,6 +42,26 @@ function immediateTactics(fen, entries, opportunity = heavenlyHand(fen, entries)
   return { opportunity, discoveries, checked: 0, working: true };
 }
 
+function reviewConfig(pavilion) {
+  const full = fullJadeRequested() && globalThis.crossOriginIsolated && jadeThreads() > 1;
+  const next = !full && nextJade[pavilion.reviewEngine];
+  const blocked = fullJadeRequested() && !full;
+  const engineUrl = full ? fullJadeUrl : next ? import.meta.env.BASE_URL + 'jade/' + next.file : jadeUrl;
+  const options = { ...pavilion, mode: pavilion.reviewMode ?? pavilion.mode };
+  const depth = Math.max(full ? 16 : 14, Math.min(full || next ? 24 : 22, windBudget(options).depth));
+  const budget = ledgerBudget(options);
+  const threads = full ? jadeThreads() : 1;
+  const hash = full || pavilion.reviewEngine === '19-full' ? Math.max(32, pavilion.hash) : pavilion.hash;
+  const engineVersion = packageInfo.dependencies[next ? 'stockfish-next' : 'stockfish'];
+  return { full, next, blocked, engineUrl, engineVersion, threads, hash, depth, budget };
+}
+
+export function reviewSettingsKey(pavilion) {
+  const { full, next, blocked, engineVersion, threads, hash, depth, budget } = reviewConfig(pavilion);
+  return JSON.stringify([blocked ? 'unavailable' : full ? '18-full' : next ? pavilion.reviewEngine : '18-lite',
+    engineVersion, threads, hash, depth, budget]);
+}
+
 export class FourWinds {
   constructor(publish) {
     this.publish = publish;
@@ -49,6 +70,7 @@ export class FourWinds {
     this.reviewDrafts = new Map();
     this.reviewWorkers = new Map();
     this.previewCache = new Map();
+    this.variationCache = new Map();
   }
 
   start(river, pavilion, ended, spectrumDeep = false) {
@@ -258,17 +280,74 @@ export class FourWinds {
     return job;
   }
 
-  review(river, pavilion, publish, target) {
+  analyseReviewMove(river, pavilion, signal, original) {
+    const move = river.tiles[river.index - 1];
+    const position = river.position(river.index - 1);
+    const key = JSON.stringify([ledgerMethod, reviewSettingsKey(pavilion), position.key, move.lan]);
+    const last = this.variationCache.get(key);
+    if (last) return Promise.resolve(last);
+    const job = (this.queue ?? Promise.resolve()).then(async () => {
+      signal.throwIfAborted();
+      const { full, next, blocked, engineUrl, threads, hash, depth, budget } = reviewConfig(pavilion);
+      if (blocked) throw new Error('The full engine is unavailable in this session.');
+      const before = new Chess(move.before);
+      const legalMoves = before.moves().length;
+      const outcome = handStatus(river.hand);
+      const terminal = outcome.ended ? river.hand.isCheckmate() ? 'mate' : outcome.title.toLowerCase() : null;
+      const meta = { move, index: river.index, phase: handPhase(before), legalMoves, terminal,
+        rating: Number(river.headers[move.color === 'w' ? 'WhiteElo' : 'BlackElo']) };
+      const finish = (lines, unrestricted) => {
+        const measured = legalMoves > 1 && lines.length < 2 && terminal !== 'mate' ? [] : lines;
+        const entry = rateLedger(meta, measured, undefined, true, unrestricted);
+        const result = { ...entry, tactical: entryTactics(entry, move) };
+        if (result.label !== 'Unrated') keep(this.variationCache, key, result, 48);
+        return result;
+      };
+      if (terminal === 'mate') return finish([], true);
+      const workerKey = engineUrl + ':0';
+      let worker = full || next ? this.reviewWorkers.get(workerKey) : this.jade;
+      if (!worker || worker.failed) {
+        worker = new Jade(engineUrl, undefined, full || next ? 90000 : 20000);
+        if (full || next) keep(this.reviewWorkers, workerKey, worker, 4);
+        else this.jade = worker;
+      }
+      const safe = line => line?.pv?.length && line.depth >= 10 && !line.bound && !line.score?.bound;
+      const read = async (count, roots, time) => {
+        const options = await worker.search({ position, count, roots, depth: Math.max(15, depth),
+          time, signal, hash, threads });
+        signal.throwIfAborted();
+        return options.filter(safe).sort((a, b) => a.rank - b.rank);
+      };
+      const code = tileCode(move);
+      const measured = original?.played;
+      // Reuse original comparisons only when the caller supplied the exact recorded root and engine settings.
+      if (safe(measured) && measured.pv[0] === code && measured.depth >= 14 && safe(original.best) &&
+          original.best.depth === measured.depth) {
+        const lines = [original.best, original.runnerUp, measured].filter(safe)
+          .filter((line, i, all) => all.findIndex(other => other.pv[0] === line.pv[0]) === i);
+        return finish(lines, Boolean(original.runnerUp && !original.constrained));
+      }
+      const time = Math.max(360, Math.min(1350, budget.verifyTime));
+      let options = await read(Math.min(3, legalMoves), undefined, time);
+      const preferred = options[0]?.pv[0] ?? (safe(original?.best) && original.best.pv[0]);
+      if (preferred && !options.some(line => line.pv[0] === code)) {
+        options = await read(preferred === code ? 1 : 2, [...new Set([preferred, code])], Math.min(1600, time + 240));
+        if (options.some(line => line.pv[0] === code) && options.some(line => line.pv[0] === preferred)) return finish(options, false);
+        return finish([], false);
+      }
+      return finish(options, true);
+    });
+    this.queue = job.catch(() => {});
+    return job;
+  }
+
+  review(river, pavilion, publish, target, { force = false } = {}) {
     this.controller?.abort();
     const controller = new AbortController();
     this.controller = controller;
     const { signal } = controller;
-    const full = fullJadeRequested() && globalThis.crossOriginIsolated && jadeThreads() > 1;
-    const next = !full && nextJade[pavilion.reviewEngine];
-    const engineUrl = full ? fullJadeUrl : next ? import.meta.env.BASE_URL + 'jade/' + next.file : jadeUrl;
-    const reviewOptions = { ...pavilion, mode: pavilion.reviewMode ?? pavilion.mode };
-    const depth = Math.max(full ? 16 : 14, Math.min(full || next ? 24 : 22, windBudget(reviewOptions).depth));
-    const budget = ledgerBudget(reviewOptions);
+    const { full, next, blocked, engineUrl, engineVersion, threads, hash, depth, budget } = reviewConfig(pavilion);
+    const settings = reviewSettingsKey(pavilion);
     const reviewed = [];
     const tiles = [...river.tiles];
     const headers = { ...river.headers };
@@ -277,24 +356,21 @@ export class FourWinds {
     let phase = 'preparing', percent = 0;
     let verifyTotal = 0, verified = 0;
     let lastProgress = -1;
-    const blocked = fullJadeRequested() && !full;
     let engine = full ? 'Full Stockfish 18' : blocked ? 'Full engine unavailable' : next?.name ?? 'Standard · Stockfish 18 Lite';
     const report = (state, error, result, cached = false) => {
       if (signal.aborted || (!state && percent === lastProgress)) return;
       lastProgress = percent;
       publish({ ...result, entries: result?.entries ?? [], total: tiles.length, state: state ?? phase,
-        percent, done: Boolean(state), error, engine, phase, verifyTotal, verified, cached, method: ledgerMethod });
+        percent, done: Boolean(state), error, engine, phase, verifyTotal, verified, cached, method: ledgerMethod, reviewSettings: settings });
     };
     if (blocked) { report('failed', 'Full Stockfish requires browser isolation and a supported device. Choose Standard to continue.'); return; }
     if (!tiles.length) { report('idle'); return; }
-    const threads = full ? jadeThreads() : 1;
-    const hash = full || pavilion.reviewEngine === '19-full' ? Math.max(32, pavilion.hash) : pavilion.hash;
     const moves = tiles.map(tileCode);
-    const rawKey = JSON.stringify([engineUrl, threads, hash, river.root, moves]);
+    const rawKey = JSON.stringify([engineUrl, engineVersion, threads, hash, river.root, moves]);
     const modelKey = JSON.stringify([ledgerMethod, accuracyMethod, ratingMethod, depth, budget, ratingContext]);
     const key = rawKey + modelKey;
     const cached = this.reviewCache.get(key);
-    if (cached && !target) {
+    if (cached && !target && !force) {
       percent = 100;
       engine = cached.engine;
       report('complete', null, cached.result, true);
@@ -304,9 +380,11 @@ export class FourWinds {
 
     const job = async () => {
       if (signal.aborted) return;
-      let raw = this.reviewDrafts.get(rawKey);
+      let raw = !force && this.reviewDrafts.get(rawKey);
       if (!raw) {
-        const stored = await readReview(rawKey);
+        const legacyVersion = next ? 'npm:stockfish@19.0.2' : '18.0.0';
+        const stored = !force && (await readReview(rawKey) ?? (engineVersion === legacyVersion
+          ? await readReview(JSON.stringify([engineUrl, threads, hash, river.root, moves])) : null));
         if (signal.aborted) return;
         if (stored?.modelKey === modelKey && stored.result?.entries.length === tiles.length && !target) {
           percent = 100;

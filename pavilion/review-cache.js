@@ -1,12 +1,24 @@
 const supported = () => typeof indexedDB !== 'undefined';
 let database;
 
-function openReviews() {
+export function openReviews() {
   if (!supported()) return Promise.resolve(null);
   database ??= new Promise(resolve => {
-    const request = indexedDB.open('bestmove-review', 1);
-    request.onupgradeneeded = () => request.result.createObjectStore('games').createIndex('saved', 'saved');
-    request.onsuccess = () => resolve(request.result);
+    const request = indexedDB.open('bestmove-review', 2);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains('games')) db.createObjectStore('games').createIndex('saved', 'saved');
+      const index = db.createObjectStore('library-index', { keyPath: 'id' });
+      index.createIndex('sourceKey', 'sourceKey', { unique: true });
+      index.createIndex('identity', 'identity');
+      for (const field of ['reviewed', 'opened', 'date']) index.createIndex(field, field);
+      db.createObjectStore('library-payload');
+    };
+    request.onsuccess = () => {
+      const db = request.result;
+      db.onversionchange = () => { db.close(); database = undefined; };
+      resolve(db);
+    };
     request.onerror = request.onblocked = () => resolve(null);
   });
   return database;

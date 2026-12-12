@@ -18,6 +18,18 @@ export const evidenceLines = {
     uninterested: ['{tacticalDetail}', '{tacticalDetail} That’s the idea.'],
     'uninterested-but-interested': ['Hang on. {tacticalDetail}', '{tacticalDetail} All right, I see it now.'],
   },
+  'variation-stronger': {
+    enthusiastic: ['This improves on the game’s {originalMove}.'],
+    analytical: ['On the same search depth, this improves on the recorded {originalMove}.'],
+    uninterested: ['Better than the recorded {originalMove}.'],
+    'uninterested-but-interested': ['I’d take this over the game’s {originalMove}.'],
+  },
+  'variation-near-equivalent': {
+    enthusiastic: ['Another viable choice alongside the game’s {originalMove}.'],
+    analytical: ['At this depth, the result is close to the recorded {originalMove}.'],
+    uninterested: ['About as strong as the game’s {originalMove}.'],
+    'uninterested-but-interested': ['The game’s {originalMove} holds up about as well.'],
+  },
   'quiet-evidence': {
     enthusiastic: ['Let’s see what the next move brings.', 'There’s more to learn from how the position develops.'],
     analytical: ['The next reply gives more context.', 'Watch how the position develops from here.'],

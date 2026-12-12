@@ -22,3 +22,9 @@ The implementation audit and remaining evidence work are tracked in [Chess intel
 Verify broader mating geometries, branch-dependent sacrifice compensation and defensive counterplay. Add held-out tactical labels and cross-check false positives before activating unsupported v5 claims. Consider an opt-in tablebase only after evaluating coverage, caching, licence, browser bandwidth and whether position requests would leave the device.
 
 Keep the Uninterested walkout. The earlier roadmap’s candidate extras remain provisional. At 0.1% per eligible ply, briefly becoming interested or abandoning a board rating could work. At 0.01%, try a one-off sticky note or a tiny piece-specific end credit. Use a seeded roll, at most one event, and skip critical or terminal messages. No new Easter egg rates are activated in this cycle.
+
+## Phase 2 · Review library and interactive review
+
+The development branch now includes a local IndexedDB game library, the unified PGN and public provider import flow, temporary variations on the Game Review board, and a second pass over tactical and positional evidence. See [Phase 2 implementation and verification](docs/chess-intelligence-phase2.md).
+
+Priorities before a release decision include a wider labelled corpus for the new motifs, tighter proof for multi-piece offers and defensive draw resources, and broader exact endgame and mating-pattern coverage. Live Chess.com access needs checking from a browser network where the public archive service responds. The v5 catalogue remains an authoring input in a later stage.
