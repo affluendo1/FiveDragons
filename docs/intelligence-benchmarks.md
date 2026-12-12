@@ -132,3 +132,84 @@ The frozen, separately sampled [Lichess cohort](../tests/fixtures/intelligence/p
 Manual checks of representative finishes distinguish a truly interlocked Hook pattern from looser rook–knight cages. The two-bishop rules require a bare king and therefore deliberately miss the middlegame tag group. The fixture suite covers 12 new terminal patterns with 24 positive executions and 24 rejected unfinished controls after colour reflection. These constructed cases establish regression behaviour. The external sample shows where that behaviour still has limited breadth. Additional legal fixtures cover Nd3+, defender removal, blocked checks, pin breaks, decoys, interference, overload, a desperado, a refuted fork, non-mating summary text and exact variation comparisons.
 
 Reproduce the browser coaching check against the built site with `python scripts/tactical-coaching-interface.py --chromium <path> --url http://127.0.0.1:8852/`. `npm run intelligence:bench` reports all sampled themes, the opening numbers, the eight-game catalogue audit and rendered examples.
+
+## Phase 4 · Coaching convergence
+
+The [measurement record](coach-phase4-measurements.json) includes per-run timings, all external tag strata, the complete eligibility and selection breakdown by voice, family and slot, and paired examples. The comparison used Node 24.24.0 and Chrome for Testing headless shell 159.0.8154.59 on the development host. Fast Stockfish 18 Lite ran the same first 24 plies, alternating a clean checkout of `93a6c56` and the Phase 4 implementation three times each. The review benchmark ends before UI rendering. The CPU-only intelligence suite runs separately. Its 100 repeated discovery probes use the same position. The 300 different puzzle lines each run once per suite.
+
+| Measurement | Published Phase 3 | Phase 3 replay | Phase 4 |
+| --- | ---: | ---: | ---: |
+| Cold median, 3 runs | 2.99 s | 3.086 s | 3.063 s |
+| Cold min to max | 2.97–3.15 s | 3.008–3.115 s | 2.983–3.238 s |
+| Searches per cold run | 31 | 31 | 31 |
+| Cached complete median | 0.28 ms | 0.31 ms | 0.31 ms |
+| Nd3+ median | 6.60 ms | 7.43 ms | 6.25 ms |
+| Nd3+ p95 | 7.81 ms | 10.78 ms | 6.75 ms |
+| 300-line p95 | 3.79 ms | 4.48 ms | 4.25 ms |
+| Opening lookup mean over 1,000 | 0.013 ms | 0.017 ms | 0.011 ms |
+| Node heap after suite | 49.7 MB | 61.2 MB | 42.3 MB |
+| Main JavaScript gzip | 188.93 kB | — | 197.87 kB |
+| Unique v4.2 selections | 328 | 325 | 325 |
+
+Each cached run used zero new searches. The Phase 4 tail for puzzle lines exceeds the historical reference by 0.46 ms. A second Phase 3 CPU run measured 6.36 ms for the Nd3+ median, 3.23 ms for the cohort p95 and 41.7 MB heap. Timing and garbage collection varied enough that the small differences cannot establish a speed or memory improvement. The bundle grew by 8.94 kB gzip. Vite still warns about its main chunk. The opening catalogue legally imported 3,865 entries with zero rejections. No candidate bank, test catalogue, manifest or developer receipt list is bundled.
+
+### Dialogue accounting
+
+The eight PGNs, three viewpoints and four voices produced 5,100 non-silent messages including opening events. Six games exercise board-only evidence, one has 24 frozen engine plies and Nd3+ uses the documented synthetic grade and depth-18 comparison. Both current runs use identical scores saved in `tests/fixtures/intelligence/phase4-scores.json`. The historical run used a different timed set of scores. Eligible counts include alternatives actually offered to selection. Selected counts deduplicate IDs on visible messages, notes and attached events. Summary preset and voice pairs are separate. A broad board-only sample cannot test the whole v4.2 inventory.
+
+| Voice | Legacy eligible | Legacy selected | Synthetic eligible | Synthetic selected |
+| --- | ---: | ---: | ---: | ---: |
+| Enthusiastic | 86 | 75 | 3 | 3 |
+| Analytical | 34 | 32 | 6 | 6 |
+| Uninterested | 137 | 114 | 3 | 3 |
+| Uninterested but Interested | 155 | 104 | 3 | 3 |
+| Total distinct | 412 | 325 | 15 | 15 |
+
+Legacy had 3,457 authored, 1,782 list-approved and 1,661 compiled move/event variants across 144 compiled pools. The audit visited 60 pool names, observed 366 distinct IDs including programmed supplements, and saw 20 summary-and-voice pairs of 648 possible. The simple literal/evaluation scan flagged zero rendered messages. It cannot assess broad semantic repetition or narrative quality.
+
+The separate 38-component synthetic bank compiled only in test mode. Of the same 5,100 messages, 108 used test components, 12 used multiple components, and 4,992 stayed on legacy. Five distinct ordered multi-component selections actually occurred across the viewpoints. The selected component types were four opening, four primary, two secondary, four continuation and one reaction. Interactive comparison, consequence and narrative slots have separate directed tests outside this move-message denominator. Rejection observations included 1,245 missing pools, 846 voice or slot mismatches, 57 incompatible routes, 66 missing primaries, 27 repeats, three missing prior moves and three redundant or exclusive claims. They count candidate decisions and can coexist on a message. No author-provided v5 component was approved, selected or observed.
+
+With the 24-ply Nd3+ evidence already loaded and four warmups, 1,000 cached plan reads took a median 0.00031 ms. Rebuilding the normal analytical plan 100 times took 0.881 ms median, 1.336 ms p95. The same 100 rebuilds with the synthetic bank, full projection and diagnostic traces took 1.876 ms median, 2.508 ms p95. This is combined setup and composition cost. The small fixture cannot predict final bank cost. Serialized review entries for that synthetic game totalled 3,427 bytes and were unchanged by rendering. Neither traces nor language choices go into persistent history.
+
+### Browser workflows
+
+One non-debug pass per viewport produced the following wall times. A separate debug pass tested the exported JSON, the selected ray and all four voices. Browser startup, IndexedDB and timed engine work are noisy. These are emulated CSS viewports with touch enabled at the two small widths.
+
+| Chrome measurement | 1366 | 390 | 320 |
+| --- | ---: | ---: | ---: |
+| Initial board ms | 162 | 137 | 131 |
+| Initial JS heap MB | 7.82 | 7.85 | 7.79 |
+| Empty review home ms | 110 | 123 | 102 |
+| Recent cards from 65 records ms | 117 | 106 | 90 |
+| Saved restore ms | 113 | 111 | 103 |
+| Experimental move ms | 884 | 910 | 890 |
+| Cached variation ms | 36 | 34 | 31 |
+| Fixture payload bytes | 5,962 | 5,918 | 5,942 |
+
+The 65-card setup duplicates records to exercise paging. It does not simulate a large library of unique long games. No physical phone, account sync or live provider reliability test was performed. Provider forms use mocks. No browser assertions failed in the final runs.
+
+### Reproduction
+
+Run these commands in the repository. Use a new output filename for each engine run. Repeat cold tests with independent processes. A fresh ledger run may change evaluations. Keep the checked-in scores for identical corpus comparisons.
+
+```sh
+npm run coach:build
+npm run coach:v5:check
+npm run coach:routes
+npm test
+npm run build
+BESTMOVE_PLIES=24 node scripts/ledger-benchmark.mjs . /tmp/review-4.json standard fast
+npm run intelligence:bench -- tests/fixtures/intelligence/phase4-scores.json
+npm run coach:bench
+python -m http.server 8852 --directory dist
+```
+
+From a separate terminal with Python Playwright installed, run the three scripts against the server. Pass `--chromium /path/to/chromium` when necessary.
+
+```sh
+python scripts/intelligence-interface.py --url http://127.0.0.1:8852/
+python scripts/review-library-interface.py --url http://127.0.0.1:8852/
+python scripts/review-library-interface.py --inspect --url http://127.0.0.1:8852/
+python scripts/tactical-coaching-interface.py --url http://127.0.0.1:8852/
+python scripts/tactical-coaching-interface.py --inspect --url http://127.0.0.1:8852/
+```

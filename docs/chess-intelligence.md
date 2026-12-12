@@ -73,3 +73,7 @@ The [Phase 2 audit](chess-intelligence-phase2.md) records the local review libra
 ## Phase 3 continuation
 
 The [Phase 3 audit](chess-intelligence-phase3.md) explains how a legal position now becomes linked evidence, a Tactics demonstration, a move-specific coach message and a chronological game event. It also records coverage gaps and the results of the 300-position external theme sample.
+
+## Phase 4 follow-up
+
+See the [coaching audit](chess-intelligence-phase4.md) for the current planner, targeted detector changes, staging and integration checklist. The [runtime contract](coach-v5-runtime-contract.md) and [measured results](intelligence-benchmarks.md) separate detector support from actual message selection.

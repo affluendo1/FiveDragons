@@ -34,3 +34,11 @@ Priorities before a release decision include a wider labelled corpus for the new
 Tactics, Game Review and temporary variations now share causal explanations for selected combinations, defender duties, concrete refutations and recorded payoffs. Phase 3 expands terminal mating geometry and adds a stratified Lichess benchmark. See the [Phase 3 audit](docs/chess-intelligence-phase3.md) and the [v5 migration record](coach-dialogue/v5-phase2-to-phase3-delta.json).
 
 Continue with verified move-order comparisons, defence across more than one reply, broader compensation and exact endgame cases. Use the held-out sample to identify gaps and reserve a fresh cohort for evaluating further detector changes.
+
+## Phase 4 · Coaching convergence
+
+The [development audit](docs/chess-intelligence-phase4.md) records the evidence planner, linked tactical replay, narrative changes and staging results. The [runtime contract](docs/coach-v5-runtime-contract.md) and [authoring delta](coach-dialogue/v5-phase3-to-phase4-delta.json) preserve the 315 writing contracts. See [benchmarks](docs/intelligence-benchmarks.md) and [routing gates](docs/coach-v5-routing.json). Approved v4.2 stays active. The diagnostic toggle cannot install a bank.
+
+## Phase 5 · Integration after author handoff
+
+Use the checklist in the Phase 4 audit. Reconcile the independently supplied bank against the pinned contract, add missing proof adapters and positive and negative review paths, review each proposed activation, measure coverage with the actual bank and exercise route rollback. Keep the four special cases on legacy until separately resolved. Obtain explicit approval before production activation or release.

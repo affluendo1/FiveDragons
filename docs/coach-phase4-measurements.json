@@ -1,0 +1,792 @@
+{
+  "baseline": "93a6c56d5da3467e39ec6855daea87ddd78b00c4",
+  "implementation": "e618f1f9a740f0665bb400d9d75438b4351a0132",
+  "frozenScores": "0650a7b519d8f5aea01f22c22d3bc6e836eb04ddedd001b43fec094dfd41e105",
+  "method": "Two separate CPU probe runs on Phase 3 bracketed the changes. Use same raw 24-ply lines for corpus replay. Slots for legacy mean original delivery labels. The test-only bank is synthetic. Served counts exclude isolated interactive and summary tests.",
+  "phase3": {
+    "cold": [
+      {
+        "durationMs": 3115.4336679999997,
+        "searchCount": 31,
+        "cachedMs": 0.2956590000003416,
+        "cachedSearches": 0
+      },
+      {
+        "durationMs": 3085.953845,
+        "searchCount": 31,
+        "cachedMs": 0.42930999999998676,
+        "cachedSearches": 0
+      },
+      {
+        "durationMs": 3007.6519909999997,
+        "searchCount": 31,
+        "cachedMs": 0.31378600000016377,
+        "cachedSearches": 0
+      }
+    ],
+    "first": {
+      "p50Ms": 7.432894000000033,
+      "p95Ms": 10.77867399999991,
+      "cohort": {
+        "p50Ms": 0.7285940000001574,
+        "p95Ms": 4.47646899999927,
+        "tagged": {
+          "bodenMate": {
+            "tagged": 12,
+            "detected": 10
+          },
+          "fork": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "hookMate": {
+            "tagged": 12,
+            "detected": 2
+          },
+          "smotheredMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "doubleBishopMate": {
+            "tagged": 12,
+            "detected": 0
+          },
+          "swallowstailMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "arabianMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "epauletteMate": {
+            "tagged": 12,
+            "detected": 0
+          },
+          "attraction": {
+            "tagged": 12,
+            "detected": 1
+          },
+          "capturingDefender": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "sacrifice": {
+            "tagged": 12,
+            "detected": 11
+          },
+          "morphysMate": {
+            "tagged": 12,
+            "detected": 3
+          },
+          "defensiveMove": {
+            "tagged": 12,
+            "detected": null
+          },
+          "intermezzo": {
+            "tagged": 12,
+            "detected": 1
+          },
+          "dovetailMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "enPassant": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "deflection": {
+            "tagged": 12,
+            "detected": 11
+          },
+          "xRayAttack": {
+            "tagged": 12,
+            "detected": 0
+          },
+          "quietMove": {
+            "tagged": 12,
+            "detected": null
+          },
+          "anastasiaMate": {
+            "tagged": 12,
+            "detected": 11
+          },
+          "interference": {
+            "tagged": 12,
+            "detected": 1
+          },
+          "castling": {
+            "tagged": 10,
+            "detected": null
+          },
+          "zugzwang": {
+            "tagged": 12,
+            "detected": null
+          },
+          "killBoxMate": {
+            "tagged": 12,
+            "detected": 0
+          },
+          "backRankMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "underPromotion": {
+            "tagged": 3,
+            "detected": 3
+          }
+        }
+      },
+      "lookupMs": 0.017278334999991558,
+      "heapBytes": 61224560
+    },
+    "repeat": {
+      "p50Ms": 6.3570300000001225,
+      "p95Ms": 6.792279000000008,
+      "cohort": {
+        "p50Ms": 0.6302649999997811,
+        "p95Ms": 3.2306429999998727,
+        "tagged": {
+          "bodenMate": {
+            "tagged": 12,
+            "detected": 10
+          },
+          "fork": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "hookMate": {
+            "tagged": 12,
+            "detected": 2
+          },
+          "smotheredMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "doubleBishopMate": {
+            "tagged": 12,
+            "detected": 0
+          },
+          "swallowstailMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "arabianMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "epauletteMate": {
+            "tagged": 12,
+            "detected": 0
+          },
+          "attraction": {
+            "tagged": 12,
+            "detected": 1
+          },
+          "capturingDefender": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "sacrifice": {
+            "tagged": 12,
+            "detected": 11
+          },
+          "morphysMate": {
+            "tagged": 12,
+            "detected": 3
+          },
+          "defensiveMove": {
+            "tagged": 12,
+            "detected": null
+          },
+          "intermezzo": {
+            "tagged": 12,
+            "detected": 1
+          },
+          "dovetailMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "enPassant": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "deflection": {
+            "tagged": 12,
+            "detected": 11
+          },
+          "xRayAttack": {
+            "tagged": 12,
+            "detected": 0
+          },
+          "quietMove": {
+            "tagged": 12,
+            "detected": null
+          },
+          "anastasiaMate": {
+            "tagged": 12,
+            "detected": 11
+          },
+          "interference": {
+            "tagged": 12,
+            "detected": 1
+          },
+          "castling": {
+            "tagged": 10,
+            "detected": null
+          },
+          "zugzwang": {
+            "tagged": 12,
+            "detected": null
+          },
+          "killBoxMate": {
+            "tagged": 12,
+            "detected": 0
+          },
+          "backRankMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "underPromotion": {
+            "tagged": 3,
+            "detected": 3
+          }
+        }
+      },
+      "lookupMs": 0.015156304999994291,
+      "heapBytes": 41681848
+    },
+    "observed": 325,
+    "eligible": 412,
+    "nd3": {
+      "uninterested": [
+        "Nd3+ opens the bishop’s line to g1. After Bxd3, Bxg1 recovered the material.",
+        "Bxg1 recovers the material offered with 11… Nd3+. No result recorded."
+      ],
+      "enthusiastic": [
+        "Nd3+ opens a route for the bishop from c5 to g1. After Bxd3 took the knight, Bxg1 recovered the material.",
+        "There’s a concrete idea here. Bxg1 recovers the material offered with 11… Nd3+, this time on g1. That is as far as this game goes. No result recorded."
+      ],
+      "analytical": [
+        "Nd3+ gives check and opens a line for the bishop on c5 to attack the knight on g1. White took the knight with Bxd3. Black recovered the material with Bxg1.",
+        "Bxg1 recovers the material offered with 11… Nd3+, this time on g1. The supplied record ends at Bxg1; the game result is unfinished or unknown."
+      ],
+      "uninterested-but-interested": [
+        "Oh, that matters. Nd3+ gives check and opens a line for the bishop on c5 to attack the knight on g1. White took the knight with Bxd3. Black recovered the material with Bxg1.",
+        "Now I see it. Bxg1 recovers the material offered with 11… Nd3+, this time on g1. And that is where the record stops. No actual ending has been supplied, which is a little unsatisfying."
+      ]
+    },
+    "paired": {
+      "xray": {
+        "enthusiastic": {
+          "move": "Re1 is reasonable, though there’s room to improve.",
+          "summary": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game."
+        },
+        "analytical": {
+          "move": "Re1 legally resolves the check from the rook on c1 by interposing the rook on e1.",
+          "summary": "The record is incomplete or ongoing; no terminal result is established."
+        },
+        "uninterested": {
+          "move": "Moved.",
+          "summary": "Record stops here."
+        },
+        "uninterested-but-interested": {
+          "move": "Re1. Fine by me. I have no plans to hold a press conference about it.",
+          "summary": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger."
+        }
+      },
+      "intermediate": {
+        "enthusiastic": {
+          "move": "Rd8+ is reasonable, though there’s room to improve.",
+          "summary": "The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game."
+        },
+        "analytical": {
+          "move": "Rd8+ gives check by the rook on d8 on d8; no additional tactical gain is established.",
+          "summary": "The record is incomplete or ongoing; no terminal result is established."
+        },
+        "uninterested": {
+          "move": "Fine, I suppose.",
+          "summary": "Record stops here."
+        },
+        "uninterested-but-interested": {
+          "move": "Not the best thing that has ever happened on this board, but certainly not the worst.",
+          "summary": "We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger."
+        }
+      },
+      "defence": {
+        "enthusiastic": {
+          "move": "There’s a concrete idea here. Rf1 takes the rook off its defence of e3. If Black plays Rxe3, the knight goes without an immediate recapture. After Ra2, the same capture can be answered by Rxe3.",
+          "summary": "1. Rf1 turned the game around for Black. Rf1 takes the rook off its defence of e3. If Black plays Rxe3, the knight goes without an immediate recapture. After Ra2, the same capture can be answered by Rxe3."
+        },
+        "analytical": {
+          "move": "Rf1 takes the rook off its defence of e3. If Black plays Rxe3, the knight goes without an immediate recapture. After Ra2, the same capture can be answered by Rxe3.",
+          "summary": "The advantage swung to Black after 1. Rf1. Rf1 takes the rook off its defence of e3. If Black plays Rxe3, the knight goes without an immediate recapture. After Ra2, the same capture can be answered by Rxe3."
+        },
+        "uninterested": {
+          "move": "Rf1 leaves the knight on e3 open to Rxe3.",
+          "summary": "1. Rf1. Advantage to Black. Rf1 leaves the knight on e3 open to Rxe3."
+        },
+        "uninterested-but-interested": {
+          "move": "Now I see it. Rf1 takes the rook off its defence of e3. If Black plays Rxe3, the knight goes without an immediate recapture. After Ra2, the same capture can be answered by Rxe3.",
+          "summary": "After 1. Rf1, I’d rather have Black’s position. Rf1 takes the rook off its defence of e3. If Black plays Rxe3, the knight goes without an immediate recapture. After Ra2, the same capture can be answered by Rxe3."
+        }
+      }
+    }
+  },
+  "phase4": {
+    "coldCommit": "e618f1f9a740f0665bb400d9d75438b4351a0132",
+    "cold": [
+      {
+        "durationMs": 3062.9393299999997,
+        "searchCount": 31,
+        "cachedMs": 0.30662500000016735,
+        "cachedSearches": 0
+      },
+      {
+        "durationMs": 3238.3885069999997,
+        "searchCount": 31,
+        "cachedMs": 0.3728350000001228,
+        "cachedSearches": 0
+      },
+      {
+        "durationMs": 2983.2024109999998,
+        "searchCount": 31,
+        "cachedMs": 0.30188700000007884,
+        "cachedSearches": 0
+      }
+    ],
+    "probe": {
+      "p50Ms": 6.253918999999996,
+      "p95Ms": 6.746253000000024,
+      "cohort": {
+        "p50Ms": 0.6805800000001909,
+        "p95Ms": 4.2520150000000285,
+        "tagged": {
+          "bodenMate": {
+            "tagged": 12,
+            "detected": 10
+          },
+          "fork": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "hookMate": {
+            "tagged": 12,
+            "detected": 9
+          },
+          "smotheredMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "doubleBishopMate": {
+            "tagged": 12,
+            "detected": 0
+          },
+          "swallowstailMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "arabianMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "epauletteMate": {
+            "tagged": 12,
+            "detected": 0
+          },
+          "attraction": {
+            "tagged": 12,
+            "detected": 1
+          },
+          "capturingDefender": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "sacrifice": {
+            "tagged": 12,
+            "detected": 11
+          },
+          "morphysMate": {
+            "tagged": 12,
+            "detected": 3
+          },
+          "defensiveMove": {
+            "tagged": 12,
+            "detected": null
+          },
+          "intermezzo": {
+            "tagged": 12,
+            "detected": 11
+          },
+          "dovetailMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "enPassant": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "deflection": {
+            "tagged": 12,
+            "detected": 11
+          },
+          "xRayAttack": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "quietMove": {
+            "tagged": 12,
+            "detected": null
+          },
+          "anastasiaMate": {
+            "tagged": 12,
+            "detected": 11
+          },
+          "interference": {
+            "tagged": 12,
+            "detected": 1
+          },
+          "castling": {
+            "tagged": 10,
+            "detected": null
+          },
+          "zugzwang": {
+            "tagged": 12,
+            "detected": null
+          },
+          "killBoxMate": {
+            "tagged": 12,
+            "detected": 0
+          },
+          "backRankMate": {
+            "tagged": 12,
+            "detected": 12
+          },
+          "underPromotion": {
+            "tagged": 3,
+            "detected": 3
+          }
+        }
+      },
+      "lookupMs": 0.011103199999997515,
+      "heapBytes": 42303632
+    },
+    "paired": {
+      "xray": {
+        "enthusiastic": {
+          "move": "After Re1, Rxe1+ cleared c1. That opened the line for the rook on a1 to take back with Rxe1.",
+          "summary": "After Re1, Rxe1+ cleared c1. That opened the line for the rook on a1 to take back with Rxe1. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game."
+        },
+        "analytical": {
+          "move": "After Re1, Rxe1+ cleared c1. That opened the line for the rook on a1 to take back with Rxe1.",
+          "summary": "After Re1, Rxe1+ cleared c1. That opened the line for the rook on a1 to take back with Rxe1. The record is incomplete or ongoing; no terminal result is established."
+        },
+        "uninterested": {
+          "move": "After Re1, Rxe1+ cleared c1. That opened the line for the rook on a1 to take back with Rxe1.",
+          "summary": "After Re1, Rxe1+ cleared c1. That opened the line for the rook on a1 to take back with Rxe1. Record stops here."
+        },
+        "uninterested-but-interested": {
+          "move": "Oh, that matters. After Re1, Rxe1+ cleared c1. That opened the line for the rook on a1 to take back with Rxe1.",
+          "summary": "After Re1, Rxe1+ cleared c1. That opened the line for the rook on a1 to take back with Rxe1. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger."
+        }
+      },
+      "intermediate": {
+        "enthusiastic": {
+          "move": "There’s a concrete idea here. A recapture was available. Rd8+ gives check first, then Rxe4 makes the delayed recapture after Kf7.",
+          "summary": "A recapture was available. Rd8+ gives check first, then Rxe4 makes the delayed recapture after Kf7. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game."
+        },
+        "analytical": {
+          "move": "A recapture was available. Rd8+ gives check first, then Rxe4 makes the delayed recapture after Kf7.",
+          "summary": "A recapture was available. Rd8+ gives check first, then Rxe4 makes the delayed recapture after Kf7. The record is incomplete or ongoing; no terminal result is established."
+        },
+        "uninterested": {
+          "move": "A recapture was available. Rd8+ gives check first, then Rxe4 makes the delayed recapture after Kf7.",
+          "summary": "A recapture was available. Rd8+ gives check first, then Rxe4 makes the delayed recapture after Kf7. Record stops here."
+        },
+        "uninterested-but-interested": {
+          "move": "Now I see it. A recapture was available. Rd8+ gives check first, then Rxe4 makes the delayed recapture after Kf7.",
+          "summary": "A recapture was available. Rd8+ gives check first, then Rxe4 makes the delayed recapture after Kf7. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger."
+        }
+      },
+      "defence": {
+        "enthusiastic": {
+          "move": "There’s a concrete idea here. Rf1 leaves the knight on e3 open to Rxe3. Compare that with Ra2. After Rxe3, Rxe3 takes back.",
+          "summary": "1. Rf1 turned the game around for Black. Watch what changed here. Once the defender stopped guarding e3, 1… Rxe3 took advantage."
+        },
+        "analytical": {
+          "move": "Rf1 takes the rook off its defence of e3. If Black plays Rxe3, the knight goes without an immediate recapture. After Ra2, the same capture can be answered by Rxe3.",
+          "summary": "The advantage swung to Black after 1. Rf1. After the defender stopped guarding e3, the reply was 1… Rxe3."
+        },
+        "uninterested": {
+          "move": "Rf1 leaves the knight on e3 open to Rxe3.",
+          "summary": "1. Rf1. Advantage to Black. 1… Rxe3 followed immediately."
+        },
+        "uninterested-but-interested": {
+          "move": "Now I see it. I’d keep an eye on e3. Rf1 leaves the knight on e3 open to Rxe3. I prefer Ra2 here. At least there’s a recapture.",
+          "summary": "After 1. Rf1, I’d rather have Black’s position. That was the problem. 1… Rxe3 landed on the very next move."
+        }
+      }
+    },
+    "games": 8,
+    "production": {
+      "calls": 5100,
+      "eligible": {
+        "unique": 412,
+        "voice": {
+          "enthusiastic": 86,
+          "analytical": 34,
+          "uninterested": 137,
+          "uninterested-but-interested": 155
+        },
+        "family": {
+          "development": 9,
+          "board-new-control": 7,
+          "grade-only-good": 25,
+          "board-quiet": 32,
+          "board-new-defence": 6,
+          "grade-only-best": 37,
+          "pawn-centre": 7,
+          "board-new-attack": 7,
+          "board-quiet-pawn": 21,
+          "equivalent-trade": 7,
+          "simple-capture": 14,
+          "ordinary-recapture": 9,
+          "castling": 10,
+          "fork": 13,
+          "grade-only-unrated": 4,
+          "royal-fork": 7,
+          "open-file": 6,
+          "check-evasion": 2,
+          "forced-evasion": 11,
+          "check-only": 5,
+          "board-quiet-king": 13,
+          "mate-delivered": 27,
+          "pawn-fork": 10,
+          "check-fork": 8,
+          "passed-pawn": 1,
+          "semi-open-file": 1,
+          "forced": 10,
+          "promotion": 10,
+          "uninterested-departure": 8,
+          "uninterested-return": 8,
+          "grade-only-book": 10,
+          "grade-only-inaccuracy": 10,
+          "grade-only-mistake": 16,
+          "pin": 5,
+          "knight-fork": 5,
+          "discovered-attack": 3,
+          "last-move-incomplete": 7,
+          "protected-passer": 1,
+          "event-draw-unknown": 6,
+          "fools-mate": 7,
+          "checkmate-pattern": 7
+        },
+        "slot": {
+          "observation": 22,
+          "explanation": 32,
+          "deadpan": 92,
+          "reaction": 10,
+          "analysis": 34,
+          "minimal": 137,
+          "banter": 85
+        }
+      },
+      "selected": {
+        "unique": 325,
+        "voice": {
+          "enthusiastic": 75,
+          "analytical": 32,
+          "uninterested": 114,
+          "uninterested-but-interested": 104
+        },
+        "family": {
+          "development": 9,
+          "board-quiet": 32,
+          "board-new-control": 7,
+          "grade-only-best": 22,
+          "ordinary-recapture": 4,
+          "board-quiet-pawn": 21,
+          "castling": 8,
+          "fork": 11,
+          "simple-capture": 14,
+          "pawn-centre": 6,
+          "royal-fork": 6,
+          "board-new-defence": 6,
+          "open-file": 6,
+          "check-evasion": 2,
+          "grade-only-unrated": 4,
+          "forced-evasion": 9,
+          "check-only": 5,
+          "board-quiet-king": 13,
+          "board-new-attack": 7,
+          "mate-delivered": 14,
+          "equivalent-trade": 4,
+          "grade-only-good": 24,
+          "pawn-fork": 8,
+          "check-fork": 7,
+          "passed-pawn": 1,
+          "semi-open-file": 1,
+          "forced": 10,
+          "promotion": 7,
+          "uninterested-departure": 6,
+          "uninterested-return": 5,
+          "grade-only-inaccuracy": 8,
+          "grade-only-mistake": 7,
+          "pin": 4,
+          "last-move-incomplete": 7,
+          "discovered-attack": 3,
+          "protected-passer": 1,
+          "event-draw-unknown": 6,
+          "fools-mate": 5,
+          "checkmate-pattern": 5
+        },
+        "slot": {
+          "observation": 19,
+          "deadpan": 65,
+          "reaction": 10,
+          "explanation": 26,
+          "analysis": 32,
+          "minimal": 114,
+          "banter": 59
+        }
+      },
+      "examples": {
+        "enthusiastic": {
+          "move": "Nd3+ gives check and opens a route for the bishop from c5 to g1. After Bxd3 took the knight, Bxg1 recovered the material.",
+          "payoff": "There’s a concrete idea here. Bxg1 recovers the material offered with 11… Nd3+. That is as far as this game goes. No result recorded.",
+          "summary": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a route for the bishop from c5 to g1. After Bxd3 took the knight, Bxg1 recovered the material. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game."
+        },
+        "analytical": {
+          "move": "Nd3+ gives check and opens a line for the bishop on c5 to attack the knight on g1. White took the knight with Bxd3. Black recovered the material with Bxg1.",
+          "payoff": "Bxg1 recovers the material offered with 11… Nd3+ along the line opened by that move. The supplied record ends at Bxg1; the game result is unfinished or unknown.",
+          "summary": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a line for the bishop on c5 to attack the knight on g1. White took the knight with Bxd3. Black recovered the material with Bxg1. The record is incomplete or ongoing; no terminal result is established."
+        },
+        "uninterested": {
+          "move": "Nd3+ opens the bishop’s line to g1. After Bxd3, Bxg1 recovered the material.",
+          "payoff": "Bxg1 recovers the material offered with 11… Nd3+. No result recorded.",
+          "summary": "Nd3+ opens the bishop’s line to g1. After Bxd3, Bxg1 recovered the material. Record stops here."
+        },
+        "uninterested-but-interested": {
+          "move": "Oh, that matters. I was watching Nd3+. Meanwhile, the bishop on c5 has a clear run at the knight on g1. Bxd3 took the offer. Bxg1 got the material back.",
+          "payoff": "Now I see it. Bxg1 recovers the material offered with 11… Nd3+. And that is where the record stops. No actual ending has been supplied, which is a little unsatisfying.",
+          "summary": "The opening was the English Opening: The Whale. I was watching Nd3+. Meanwhile, the bishop on c5 has a clear run at the knight on g1. Bxd3 took the offer. Bxg1 got the material back. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger."
+        }
+      }
+    },
+    "testOnly": {
+      "calls": 5100,
+      "eligible": {
+        "unique": 15,
+        "voice": {
+          "enthusiastic": 3,
+          "analytical": 6,
+          "uninterested": 3,
+          "uninterested-but-interested": 3
+        },
+        "family": {
+          "opening": 4,
+          "grade": 1,
+          "tactical": 10
+        },
+        "slot": {
+          "opening": 4,
+          "reaction": 1,
+          "primary": 4,
+          "continuation": 4,
+          "secondary": 2
+        }
+      },
+      "selected": {
+        "unique": 15,
+        "voice": {
+          "enthusiastic": 3,
+          "analytical": 6,
+          "uninterested": 3,
+          "uninterested-but-interested": 3
+        },
+        "family": {
+          "opening": 4,
+          "tactical": 10,
+          "grade": 1
+        },
+        "slot": {
+          "opening": 4,
+          "primary": 4,
+          "continuation": 4,
+          "secondary": 2,
+          "reaction": 1
+        }
+      },
+      "served": 108,
+      "multi": 12,
+      "actualTuples": 5,
+      "fallback": 4992,
+      "exclusions": {
+        "voice/slot": 846,
+        "no approved component": 1245,
+        "incompatible route": 57,
+        "missing primary": 66,
+        "repetition": 27,
+        "missing field priorMove": 3,
+        "redundant or exclusive claim": 3
+      },
+      "selectedRoutes": [
+        "opening.identified",
+        "tactical.discovered-attack",
+        "tactical.temporary-sacrifice",
+        "tactical.material-offer",
+        "grade.good"
+      ],
+      "examples": {
+        "enthusiastic": {
+          "move": "Look behind the move. The bishop on c5 now attacks the knight on g1. After Nd3+ and the reply Bxd3, Bxg1 recovered the offered material.",
+          "payoff": "Bxg1 recovers the material offered with 11… Nd3+. That is as far as this game goes. No result recorded.",
+          "summary": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a route for the bishop from c5 to g1. After Bxd3 took the knight, Bxg1 recovered the material. The available moves stop before a confirmed game result. Review the position, but do not treat it as a completed game."
+        },
+        "analytical": {
+          "move": "Nd3+ offers material. The attack comes from the bishop on c5 against the knight on g1. The reply to Nd3+ was Bxd3, and Bxg1 recovered the offered material. A useful idea to remember.",
+          "payoff": "Bxg1 recovers the material offered with 11… Nd3+ along the line opened by that move. The supplied record ends at Bxg1; the game result is unfinished or unknown.",
+          "summary": "The opening was the English Opening: The Whale. Nd3+ gives check and opens a line for the bishop on c5 to attack the knight on g1. White took the knight with Bxd3. Black recovered the material with Bxg1. The record is incomplete or ongoing; no terminal result is established."
+        },
+        "uninterested": {
+          "move": "The bishop on c5 now attacks the knight on g1. After Nd3+ and Bxd3, Bxg1 recovered the offered material.",
+          "payoff": "Bxg1 recovers the material offered with 11… Nd3+. No result recorded.",
+          "summary": "Nd3+ opens the bishop’s line to g1. After Bxd3, Bxg1 recovered the material. Record stops here."
+        },
+        "uninterested-but-interested": {
+          "move": "I nearly missed the bishop on c5 pointing straight at the knight on g1. After Nd3+ and the reply Bxd3, Bxg1 recovered the offered material.",
+          "payoff": "Now I see it. Bxg1 recovers the material offered with 11… Nd3+. And that is where the record stops. No actual ending has been supplied, which is a little unsatisfying.",
+          "summary": "The opening was the English Opening: The Whale. I was watching Nd3+. Meanwhile, the bishop on c5 has a clear run at the knight on g1. Bxd3 took the offer. Bxg1 got the material back. We have reached the end of the available record, not necessarily the end of the chess. A cliffhanger."
+        }
+      }
+    },
+    "fixture": {
+      "authored": 38,
+      "schemaValid": 38,
+      "authorEligible": 38,
+      "bankApproved": 38,
+      "developerApproved": 0,
+      "compiled": 0,
+      "testCompiled": 38
+    },
+    "time": {
+      "cached": {
+        "n": 1000,
+        "medianMs": 0.00031000000012681994,
+        "p95Ms": 0.0004210000001876324
+      },
+      "rebuilt": {
+        "n": 100,
+        "medianMs": 0.8806429999999636,
+        "p95Ms": 1.335971999999856
+      },
+      "stagingWithTrace": {
+        "n": 100,
+        "medianMs": 1.8763590000000931,
+        "p95Ms": 2.5078659999999218
+      }
+    },
+    "evidenceBytes": 3427,
+    "heapBytes": 43308064
+  }
+}
