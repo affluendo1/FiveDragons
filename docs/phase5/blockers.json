@@ -1,8 +1,8 @@
 {
   "fileHash": "0c921c279fac3979ca40fe46ad4a4ce3c1a2d681280c9006ffd5c3a1f9fc87ca",
   "manifestHash": "9bb678ec4c175885e59cdb1834af59c48763698c014320c41579c30a24a7b904",
-  "proofHash": "b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-  "guardHash": "d0e3081d351be62817ad72e9b21c02c9e579ee30bdd368f8faac3e7c5c26c71e",
+  "proofHash": "cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+  "guardHash": "5c76ffd6245a5d1dc63d3eaac4f8f29ca5e6a5c88db59c496a0c7c2c379b15b6",
   "sourceHash": "3847916bffb90248299874b46a27f99566f11cfc0d95f4e82c1cf4683faf1166",
   "test": {
     "authored": 4058,
@@ -701,14 +701,14 @@
       },
       "tactical.interposition": {
         "total": 21,
-        "test-only, needs human review": 4,
+        "needs use and fixture review": 5,
         "pending approval": 21,
-        "test only": 4,
-        "needs bridge": 12,
-        "unwired slot": 12,
         "no sidecar": 17,
         "no paired proof for this ID": 17,
-        "needs use and fixture review": 5
+        "needs bridge": 12,
+        "unwired slot": 12,
+        "test-only, needs human review": 4,
+        "test only": 4
       },
       "tactical.decoy": {
         "total": 24,

@@ -149,8 +149,15 @@ function projectTactic(plan, move, event) {
     addClaim(plan, 'tactical.discovered-attack', 'geometric', values, ['ray']);
     addClaim(plan, 'tactical.temporary-sacrifice', status, values, ['acceptance', 'recovery'], payoffIndex, options);
   } else if (routes['tactical.' + mechanism] || mechanism === 'pin-break') {
-    if (mechanism === 'interference') values.targets = 'the piece on ' + event.target;
-    addClaim(plan, 'tactical.' + (mechanism === 'pin-break' ? 'break-pin' : mechanism), status, values, atoms, 0, options);
+    // The interposition templates introduce the SAN themselves. Keep the
+    // actual checker and king squares in the second sentence, without an echo.
+    if (mechanism === 'interposition' && values.tacticalDetail?.startsWith(move.san + ' blocks the ')) {
+      addClaim(plan, 'tactical.interposition', status, { ...values,
+        tacticalDetail: 'It' + values.tacticalDetail.slice(move.san.length) }, atoms, 0, options);
+    } else {
+      if (mechanism === 'interference') values.targets = 'the piece on ' + event.target;
+      addClaim(plan, 'tactical.' + (mechanism === 'pin-break' ? 'break-pin' : mechanism), status, values, atoms, 0, options);
+    }
   }
   if (lifecycle !== 'continued' && lifecycle !== 'refuted') {
     addClaim(plan, 'delivery.tactical-connection', status, values,

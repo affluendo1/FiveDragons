@@ -11,8 +11,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -25,8 +25,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -39,8 +39,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -53,8 +53,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -67,8 +67,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -81,8 +81,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -95,8 +95,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -109,8 +109,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -123,8 +123,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -137,8 +137,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -151,8 +151,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -165,8 +165,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -179,8 +179,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -193,8 +193,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -207,8 +207,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -221,8 +221,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.identified/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -235,8 +235,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -249,8 +249,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -263,8 +263,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -277,8 +277,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -291,8 +291,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -305,8 +305,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -319,8 +319,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -333,8 +333,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -347,8 +347,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -361,8 +361,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -375,8 +375,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -389,8 +389,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -403,8 +403,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -417,8 +417,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -431,8 +431,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -445,8 +445,8 @@
         "name"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#opening.variation/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -459,8 +459,8 @@
         "fork"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.fork/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.fork/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.fork/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.fork/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -473,8 +473,8 @@
         "fork"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.fork/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.fork/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.fork/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.fork/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -487,8 +487,8 @@
         "fork"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.fork/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.fork/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.fork/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.fork/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -501,8 +501,8 @@
         "fork"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.fork/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.fork/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.fork/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.fork/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -515,8 +515,8 @@
         "absolute-pin"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.absolute-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.absolute-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -529,8 +529,8 @@
         "absolute-pin"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.absolute-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.absolute-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -543,8 +543,8 @@
         "absolute-pin"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.absolute-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.absolute-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -557,8 +557,8 @@
         "absolute-pin"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.absolute-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.absolute-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -571,8 +571,8 @@
         "relative-pin"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.relative-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.relative-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -585,8 +585,8 @@
         "relative-pin"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.relative-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.relative-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -599,8 +599,8 @@
         "relative-pin"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.relative-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.relative-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -613,8 +613,8 @@
         "relative-pin"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.relative-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.relative-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -627,8 +627,8 @@
         "skewer"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.skewer/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.skewer/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.skewer/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.skewer/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -641,8 +641,8 @@
         "skewer"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.skewer/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.skewer/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.skewer/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.skewer/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -655,8 +655,8 @@
         "skewer"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.skewer/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.skewer/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.skewer/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.skewer/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -669,8 +669,8 @@
         "skewer"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.skewer/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.skewer/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.skewer/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.skewer/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -683,8 +683,8 @@
         "discovered-check"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.discovered-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.discovered-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -697,8 +697,8 @@
         "discovered-check"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.discovered-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.discovered-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -711,8 +711,8 @@
         "discovered-check"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.discovered-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.discovered-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -725,8 +725,8 @@
         "discovered-check"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.discovered-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.discovered-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -739,8 +739,8 @@
         "double-check"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.double-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.double-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.double-check/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.double-check/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -753,8 +753,8 @@
         "double-check"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.double-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.double-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.double-check/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.double-check/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -767,8 +767,8 @@
         "double-check"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.double-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.double-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.double-check/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.double-check/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -781,64 +781,8 @@
         "double-check"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.double-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.double-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
-      ],
-      "decision": "test-only"
-    },
-    "v5.tactical.interposition.enthusiastic.p4-001": {
-      "fingerprint": "dc9f0396150c1cc341145c2096f9eabfdb3c958bfe1eae2e6b3f5042cc495a74",
-      "consumer": "review",
-      "scope": "legal",
-      "tense": "actual",
-      "claims": [
-        "interposition"
-      ],
-      "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.interposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.interposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
-      ],
-      "decision": "test-only"
-    },
-    "v5.tactical.interposition.analytical.p4-001": {
-      "fingerprint": "e545850cd535fda15febff714b2ea0283aaa966f9ea4404103646f2eefbecec3",
-      "consumer": "review",
-      "scope": "legal",
-      "tense": "actual",
-      "claims": [
-        "interposition"
-      ],
-      "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.interposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.interposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
-      ],
-      "decision": "test-only"
-    },
-    "v5.tactical.interposition.uninterested.p4-001": {
-      "fingerprint": "903215a1b30a71d9cbfc4ceee9b4b6727d02f431fe62c4bad287b5c32038df76",
-      "consumer": "review",
-      "scope": "legal",
-      "tense": "actual",
-      "claims": [
-        "interposition"
-      ],
-      "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.interposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.interposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
-      ],
-      "decision": "test-only"
-    },
-    "v5.tactical.interposition.uninterested-but-interested.p4-001": {
-      "fingerprint": "15076e56d4bacb63ac05070cf34a5516442b4a5b3e183c26d027a3f6b02356d2",
-      "consumer": "review",
-      "scope": "legal",
-      "tense": "actual",
-      "claims": [
-        "interposition"
-      ],
-      "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.interposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.interposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.double-check/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.double-check/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -851,8 +795,8 @@
         "pin-break"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.break-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.break-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.break-pin/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.break-pin/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -865,8 +809,8 @@
         "pin-break"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.break-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.break-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.break-pin/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.break-pin/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -879,8 +823,8 @@
         "pin-break"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.break-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.break-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.break-pin/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.break-pin/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -893,8 +837,64 @@
         "pin-break"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.break-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.break-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.break-pin/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.break-pin/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.interposition.enthusiastic.p4-004": {
+      "fingerprint": "e23b998a45355600f40f2e0ab2aae0aecd8355af303fc25f5c091692feac93a4",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "interposition"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.interposition/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.interposition/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.interposition.analytical.p4-004": {
+      "fingerprint": "6f8d417f823447184bf4da0b1f4cd1e95c030c6366d4eb6711e0b6ee367ced1c",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "interposition"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.interposition/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.interposition/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.interposition.uninterested.p4-004": {
+      "fingerprint": "0616fdc5131f61b07d4087b98249361a1a21e28d0b09c28f2a49c783c7177ec1",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "interposition"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.interposition/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.interposition/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.interposition.uninterested-but-interested.p4-004": {
+      "fingerprint": "66b21016a55fda6ba667920acb85d6b81f2db64c9d0b49d168f84386f307dd4e",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "interposition"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.interposition/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.interposition/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -907,8 +907,8 @@
         "promotion"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#promotion.promotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#promotion.promotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#promotion.promotion/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#promotion.promotion/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -921,8 +921,8 @@
         "promotion"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#promotion.promotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#promotion.promotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#promotion.promotion/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#promotion.promotion/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -935,8 +935,8 @@
         "promotion"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#promotion.promotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#promotion.promotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#promotion.promotion/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#promotion.promotion/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -949,8 +949,8 @@
         "promotion"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#promotion.promotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#promotion.promotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#promotion.promotion/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#promotion.promotion/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -963,8 +963,8 @@
         "underpromotion"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#promotion.underpromotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#promotion.underpromotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -977,8 +977,8 @@
         "underpromotion"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#promotion.underpromotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#promotion.underpromotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -991,8 +991,8 @@
         "underpromotion"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#promotion.underpromotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#promotion.underpromotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1005,8 +1005,8 @@
         "underpromotion"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#promotion.underpromotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#promotion.underpromotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1019,8 +1019,8 @@
         "en-passant"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#promotion.en-passant/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#promotion.en-passant/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#promotion.en-passant/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#promotion.en-passant/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1033,8 +1033,8 @@
         "en-passant"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#promotion.en-passant/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#promotion.en-passant/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#promotion.en-passant/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#promotion.en-passant/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1047,8 +1047,8 @@
         "en-passant"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#promotion.en-passant/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#promotion.en-passant/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#promotion.en-passant/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#promotion.en-passant/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1061,8 +1061,8 @@
         "en-passant"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#promotion.en-passant/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#promotion.en-passant/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#promotion.en-passant/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#promotion.en-passant/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1075,8 +1075,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.hook-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.hook-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.hook-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.hook-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1089,8 +1089,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.hook-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.hook-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.hook-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.hook-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1103,8 +1103,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.hook-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.hook-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.hook-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.hook-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1117,8 +1117,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.hook-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.hook-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.hook-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.hook-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1131,8 +1131,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.morphy-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.morphy-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1145,8 +1145,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.morphy-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.morphy-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1159,8 +1159,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.morphy-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.morphy-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1173,8 +1173,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.morphy-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.morphy-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1187,8 +1187,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.greco-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.greco-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.greco-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.greco-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1201,8 +1201,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.greco-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.greco-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.greco-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.greco-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1215,8 +1215,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.greco-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.greco-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.greco-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.greco-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1229,8 +1229,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.greco-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.greco-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.greco-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.greco-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1243,8 +1243,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1257,8 +1257,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1271,8 +1271,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1285,8 +1285,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1299,8 +1299,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.damiano-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.damiano-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1313,8 +1313,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.damiano-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.damiano-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1327,8 +1327,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.damiano-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.damiano-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1341,8 +1341,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.damiano-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.damiano-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1355,8 +1355,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.lolli-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.lolli-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1369,8 +1369,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.lolli-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.lolli-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1383,8 +1383,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.lolli-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.lolli-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1397,8 +1397,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.lolli-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.lolli-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1411,8 +1411,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1425,8 +1425,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1439,8 +1439,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1453,8 +1453,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1467,8 +1467,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1481,8 +1481,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1495,8 +1495,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1509,8 +1509,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1523,8 +1523,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.suffocation-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.suffocation-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1537,8 +1537,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.suffocation-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.suffocation-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1551,8 +1551,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.suffocation-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.suffocation-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1565,8 +1565,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.suffocation-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.suffocation-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1579,8 +1579,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1593,8 +1593,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1607,8 +1607,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1621,8 +1621,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1635,8 +1635,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1649,8 +1649,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1663,8 +1663,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1677,8 +1677,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1691,8 +1691,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.pawn-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.pawn-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1705,8 +1705,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.pawn-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.pawn-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1719,8 +1719,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.pawn-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.pawn-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1733,8 +1733,8 @@
         "mate"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#mate.pawn-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#mate.pawn-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1747,8 +1747,8 @@
         "draw"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#defence.stalemate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#defence.stalemate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#defence.stalemate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#defence.stalemate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1761,8 +1761,8 @@
         "draw"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#defence.stalemate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#defence.stalemate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#defence.stalemate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#defence.stalemate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1775,8 +1775,8 @@
         "draw"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#defence.stalemate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#defence.stalemate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#defence.stalemate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#defence.stalemate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1789,8 +1789,8 @@
         "draw"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#defence.stalemate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#defence.stalemate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#defence.stalemate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#defence.stalemate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1803,8 +1803,8 @@
         "draw"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#defence.insufficient-material/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#defence.insufficient-material/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1817,8 +1817,8 @@
         "draw"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#defence.insufficient-material/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#defence.insufficient-material/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1831,8 +1831,8 @@
         "draw"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#defence.insufficient-material/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#defence.insufficient-material/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1845,8 +1845,8 @@
         "draw"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#defence.insufficient-material/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#defence.insufficient-material/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1859,8 +1859,8 @@
         "open-file"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.open-file/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.open-file/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1873,8 +1873,8 @@
         "open-file"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.open-file/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.open-file/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1887,8 +1887,8 @@
         "open-file"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.open-file/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.open-file/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1901,8 +1901,8 @@
         "open-file"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.open-file/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.open-file/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1915,8 +1915,8 @@
         "semi-open-file"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.semi-open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.semi-open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.semi-open-file/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.semi-open-file/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1929,8 +1929,8 @@
         "semi-open-file"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.semi-open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.semi-open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.semi-open-file/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.semi-open-file/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1943,8 +1943,8 @@
         "semi-open-file"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.semi-open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.semi-open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.semi-open-file/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.semi-open-file/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1957,8 +1957,8 @@
         "semi-open-file"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.semi-open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.semi-open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.semi-open-file/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.semi-open-file/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1971,8 +1971,8 @@
         "seventh-rank"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.seventh-rank/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.seventh-rank/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.seventh-rank/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.seventh-rank/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1985,8 +1985,8 @@
         "seventh-rank"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.seventh-rank/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.seventh-rank/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.seventh-rank/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.seventh-rank/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -1999,8 +1999,8 @@
         "seventh-rank"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.seventh-rank/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.seventh-rank/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.seventh-rank/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.seventh-rank/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2013,8 +2013,8 @@
         "seventh-rank"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.seventh-rank/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.seventh-rank/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.seventh-rank/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.seventh-rank/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2027,8 +2027,8 @@
         "isolated-pawn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.isolated-pawn/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.isolated-pawn/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2041,8 +2041,8 @@
         "isolated-pawn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.isolated-pawn/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.isolated-pawn/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2055,8 +2055,8 @@
         "isolated-pawn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.isolated-pawn/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.isolated-pawn/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2069,8 +2069,8 @@
         "isolated-pawn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.isolated-pawn/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.isolated-pawn/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2083,8 +2083,8 @@
         "pawn-chain"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.pawn-chain/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.pawn-chain/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.pawn-chain/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.pawn-chain/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2097,8 +2097,8 @@
         "pawn-chain"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.pawn-chain/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.pawn-chain/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.pawn-chain/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.pawn-chain/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2111,8 +2111,8 @@
         "pawn-chain"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.pawn-chain/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.pawn-chain/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.pawn-chain/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.pawn-chain/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2125,8 +2125,8 @@
         "pawn-chain"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.pawn-chain/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.pawn-chain/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.pawn-chain/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.pawn-chain/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2139,8 +2139,8 @@
         "outpost"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.outpost/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.outpost/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.outpost/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.outpost/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2153,8 +2153,8 @@
         "outpost"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.outpost/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.outpost/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.outpost/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.outpost/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2167,8 +2167,8 @@
         "outpost"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.outpost/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.outpost/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.outpost/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.outpost/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2181,8 +2181,8 @@
         "outpost"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.outpost/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.outpost/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.outpost/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.outpost/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2195,8 +2195,8 @@
         "doubled-pawns"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.doubled-pawns/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.doubled-pawns/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2209,8 +2209,8 @@
         "doubled-pawns"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.doubled-pawns/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.doubled-pawns/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2223,8 +2223,8 @@
         "doubled-pawns"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.doubled-pawns/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.doubled-pawns/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2237,8 +2237,8 @@
         "doubled-pawns"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#position.doubled-pawns/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#position.doubled-pawns/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2251,8 +2251,8 @@
         "opposition"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#endgame.opposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#endgame.opposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#endgame.opposition/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#endgame.opposition/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2265,8 +2265,8 @@
         "opposition"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#endgame.opposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#endgame.opposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#endgame.opposition/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#endgame.opposition/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2279,8 +2279,8 @@
         "opposition"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#endgame.opposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#endgame.opposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#endgame.opposition/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#endgame.opposition/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2293,8 +2293,8 @@
         "opposition"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#endgame.opposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#endgame.opposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#endgame.opposition/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#endgame.opposition/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2307,8 +2307,8 @@
         "ray"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#recorded/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#recorded/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2321,8 +2321,8 @@
         "ray"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#recorded/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#recorded/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2335,8 +2335,8 @@
         "ray"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#recorded/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#recorded/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2349,8 +2349,8 @@
         "ray"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#recorded/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#recorded/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2367,8 +2367,8 @@
         "ray"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#recorded/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#recorded/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2385,8 +2385,8 @@
         "ray"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#recorded/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#recorded/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2403,8 +2403,8 @@
         "ray"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#recorded/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#recorded/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2421,8 +2421,8 @@
         "ray"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#recorded/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#recorded/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2436,8 +2436,8 @@
         "recovery"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#payoff/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#payoff/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#payoff/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#payoff/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2451,8 +2451,8 @@
         "recovery"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#payoff/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#payoff/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#payoff/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#payoff/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2466,8 +2466,8 @@
         "recovery"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#payoff/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#payoff/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#payoff/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#payoff/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2480,8 +2480,8 @@
         "capture-attacker"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#refuted/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#refuted/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#refuted/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#refuted/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2494,8 +2494,8 @@
         "capture-attacker"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#refuted/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#refuted/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#refuted/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#refuted/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2508,8 +2508,8 @@
         "capture-attacker"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#refuted/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#refuted/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#refuted/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#refuted/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2522,8 +2522,8 @@
         "overloading"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.overloading/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.overloading/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.overloading/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.overloading/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2536,8 +2536,8 @@
         "overloading"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.overloading/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.overloading/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.overloading/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.overloading/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2550,8 +2550,8 @@
         "overloading"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.overloading/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.overloading/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.overloading/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.overloading/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2564,8 +2564,8 @@
         "overloading"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#tactical.overloading/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#tactical.overloading/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#tactical.overloading/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#tactical.overloading/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2580,8 +2580,8 @@
         "recovery"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#preview/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#preview/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#preview/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#preview/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2596,8 +2596,8 @@
         "recovery"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#preview/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#preview/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#preview/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#preview/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2612,8 +2612,8 @@
         "recovery"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#preview/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#preview/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#preview/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#preview/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2628,8 +2628,8 @@
         "recovery"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#preview/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#preview/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#preview/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#preview/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2644,8 +2644,8 @@
         "recovery"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#experiment/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#experiment/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#experiment/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#experiment/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2660,8 +2660,8 @@
         "recovery"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#experiment/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#experiment/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#experiment/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#experiment/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2676,8 +2676,8 @@
         "recovery"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#experiment/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#experiment/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#experiment/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#experiment/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2692,8 +2692,8 @@
         "recovery"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#experiment/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#experiment/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#experiment/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#experiment/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2707,8 +2707,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#abandoned/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#abandoned/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#abandoned/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#abandoned/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2722,8 +2722,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#abandoned/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#abandoned/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#abandoned/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#abandoned/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2737,8 +2737,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#abandoned/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#abandoned/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#abandoned/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#abandoned/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2751,8 +2751,8 @@
         "x-ray"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#x-ray/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#x-ray/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#x-ray/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#x-ray/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2765,8 +2765,8 @@
         "x-ray"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#x-ray/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#x-ray/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#x-ray/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#x-ray/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2779,8 +2779,8 @@
         "x-ray"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#x-ray/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#x-ray/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#x-ray/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#x-ray/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2793,8 +2793,8 @@
         "x-ray"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#x-ray/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#x-ray/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#x-ray/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#x-ray/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2807,8 +2807,8 @@
         "zwischencheck"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#zwischencheck/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#zwischencheck/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#zwischencheck/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#zwischencheck/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2821,8 +2821,8 @@
         "zwischencheck"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#zwischencheck/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#zwischencheck/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#zwischencheck/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#zwischencheck/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2835,8 +2835,8 @@
         "zwischencheck"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#zwischencheck/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#zwischencheck/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#zwischencheck/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#zwischencheck/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2849,8 +2849,8 @@
         "zwischencheck"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#zwischencheck/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#zwischencheck/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#zwischencheck/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#zwischencheck/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2863,8 +2863,8 @@
         "interference"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#interference/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#interference/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#interference/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#interference/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2877,8 +2877,8 @@
         "interference"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#interference/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#interference/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#interference/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#interference/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2891,8 +2891,8 @@
         "interference"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#interference/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#interference/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#interference/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#interference/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2905,8 +2905,8 @@
         "interference"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#interference/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#interference/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#interference/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#interference/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2919,8 +2919,8 @@
         "decoy"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#decoy/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#decoy/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#decoy/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#decoy/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2933,8 +2933,8 @@
         "decoy"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#decoy/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#decoy/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#decoy/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#decoy/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2947,8 +2947,8 @@
         "decoy"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#decoy/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#decoy/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#decoy/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#decoy/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2961,8 +2961,8 @@
         "decoy"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#decoy/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#decoy/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#decoy/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#decoy/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2975,8 +2975,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.stronger/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.stronger/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.stronger/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.stronger/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -2989,8 +2989,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.stronger/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.stronger/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.stronger/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.stronger/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3003,8 +3003,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.stronger/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.stronger/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.stronger/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.stronger/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3017,8 +3017,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.stronger/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.stronger/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.stronger/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.stronger/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3031,8 +3031,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.near-equivalent/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.near-equivalent/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3045,8 +3045,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.near-equivalent/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.near-equivalent/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3059,8 +3059,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.near-equivalent/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.near-equivalent/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3073,8 +3073,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.near-equivalent/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.near-equivalent/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3087,8 +3087,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3101,8 +3101,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3115,8 +3115,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3129,8 +3129,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3143,8 +3143,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.repeat-original-error/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.repeat-original-error/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3157,8 +3157,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.repeat-original-error/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.repeat-original-error/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3171,8 +3171,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.repeat-original-error/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.repeat-original-error/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3185,8 +3185,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.repeat-original-error/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.repeat-original-error/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3199,8 +3199,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.find-preferred/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.find-preferred/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.find-preferred/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.find-preferred/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3213,8 +3213,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.find-preferred/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.find-preferred/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.find-preferred/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.find-preferred/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3227,8 +3227,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.find-preferred/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.find-preferred/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.find-preferred/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.find-preferred/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3241,8 +3241,8 @@
         "comparison"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#variation.find-preferred/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#variation.find-preferred/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#variation.find-preferred/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#variation.find-preferred/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3255,8 +3255,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.advantage/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.advantage/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.advantage/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.advantage/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3269,8 +3269,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.advantage/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.advantage/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.advantage/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.advantage/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3283,8 +3283,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.advantage/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.advantage/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.advantage/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.advantage/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3297,8 +3297,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.advantage/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.advantage/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.advantage/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.advantage/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3311,8 +3311,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3325,8 +3325,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3339,8 +3339,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3353,8 +3353,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3367,8 +3367,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3381,8 +3381,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3395,8 +3395,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3409,8 +3409,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3423,8 +3423,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.equaliser/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.equaliser/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.equaliser/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.equaliser/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3437,8 +3437,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.equaliser/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.equaliser/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.equaliser/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.equaliser/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3451,8 +3451,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.equaliser/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.equaliser/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.equaliser/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.equaliser/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3465,8 +3465,8 @@
         "turn"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.equaliser/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.equaliser/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.equaliser/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.equaliser/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3479,8 +3479,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.balanced/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.balanced/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.balanced/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.balanced/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3493,8 +3493,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.balanced/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.balanced/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.balanced/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.balanced/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3507,8 +3507,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.balanced/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.balanced/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.balanced/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.balanced/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3521,8 +3521,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.balanced/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.balanced/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.balanced/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.balanced/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3535,8 +3535,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.reversals/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.reversals/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.reversals/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.reversals/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3549,8 +3549,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.reversals/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.reversals/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.reversals/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.reversals/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3563,8 +3563,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.reversals/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.reversals/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.reversals/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.reversals/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3577,8 +3577,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.reversals/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.reversals/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.reversals/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.reversals/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3591,8 +3591,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.comeback/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.comeback/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.comeback/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.comeback/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3605,8 +3605,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.comeback/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.comeback/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.comeback/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.comeback/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3619,8 +3619,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.comeback/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.comeback/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.comeback/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.comeback/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3633,8 +3633,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.comeback/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.comeback/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.comeback/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.comeback/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3647,8 +3647,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.failed-conversion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.failed-conversion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.failed-conversion/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.failed-conversion/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3661,8 +3661,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.failed-conversion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.failed-conversion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.failed-conversion/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.failed-conversion/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3675,8 +3675,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.failed-conversion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.failed-conversion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.failed-conversion/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.failed-conversion/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3689,8 +3689,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.endgame-transition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.endgame-transition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3703,8 +3703,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.endgame-transition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.endgame-transition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3717,8 +3717,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.endgame-transition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.endgame-transition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3731,8 +3731,8 @@
         "character"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.endgame-transition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.endgame-transition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3745,8 +3745,8 @@
         "finish"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.short-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.short-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.short-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.short-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3759,8 +3759,8 @@
         "finish"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.short-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.short-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.short-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.short-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3773,8 +3773,8 @@
         "finish"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.short-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.short-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.short-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.short-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     },
@@ -3787,8 +3787,8 @@
         "finish"
       ],
       "fixtures": [
-        "tests/intelligence-phase5.test.js#narrative.short-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
-        "tests/intelligence-phase5.test.js#narrative.short-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+        "tests/intelligence-phase5.test.js#narrative.short-mate/positive@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257",
+        "tests/intelligence-phase5.test.js#narrative.short-mate/negative@cf1cad842f338169628a51e1f77f21b8d6c81e4d187a034b773e0a5ffc686257"
       ],
       "decision": "test-only"
     }

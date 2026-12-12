@@ -58,6 +58,10 @@ for(const [name,group] of Object.entries(fixtures)) {
         assert.deepEqual(claim.atoms,g.claims);
         assert.doesNotMatch(m.text,/[{}]|the the |\.\.|centipawns?|guaranteed|unavoidable/i);
         assert.equal(m.text,c.run(r,v.voice,viewer).text);
+        if(name==='tactical.interposition') {
+          assert.match(m.text,/Be2.*rook.*e8.*king.*e1/);
+          assert.equal(m.text.match(/Be2/g).length,1);
+        }
         if(name==='recorded') {
           assert.equal(m.trace.grade,'Good');
           assert.match(m.text,/bishop on c5.*knight on g1.*Nd3\+.*Bxd3.*Bxg1.*recovered/i);

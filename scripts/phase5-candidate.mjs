@@ -42,7 +42,8 @@ const first = [1,1,1,1];
 for (const route of ['opening.identified','opening.variation'])
   select(route, Array(4).fill([1,2,3,4]), 'name');
 for (const id of ['fork','absolute-pin','relative-pin','skewer','discovered-check','double-check',
-  'interposition','break-pin']) select('tactical.'+id, first, id === 'break-pin' ? 'pin-break' : id);
+  'break-pin']) select('tactical.'+id, first, id === 'break-pin' ? 'pin-break' : id);
+select('tactical.interposition', [4,4,4,4], 'interposition');
 for (const id of ['promotion','underpromotion','en-passant']) select('promotion.'+id, id==='promotion'?[1,3,1,1]:first, id);
 for (const id of ['hook','morphy','greco','swallows-tail','damiano','lolli','two-bishop','bishop-knight',
   'suffocation','queen-knight','queen-bishop','pawn']) select('mate.'+id+'-mate', first, 'mate');
