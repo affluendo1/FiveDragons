@@ -54,3 +54,7 @@ The [integration audit](docs/chess-intelligence-phase5.md) covers the 4,058-comp
 ## Later release verification when directed
 
 Verify the exact independently reviewed receipts, route subset, evidence and release build. Activation and publication await Jayden’s explicit instruction.
+
+## Phase 6.2 · BestMove 2.0 release candidate
+
+[Classification and coaching verification](docs/chess-intelligence-phase6.2.md) covers immediate mating errors, concrete missed chances, exceptional decisions and saved-analysis migration. [Release readiness](docs/release-readiness.md) records 311 nominations, zero independent approvals and the deployment hold. No merge or publication is authorised.

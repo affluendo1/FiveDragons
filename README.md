@@ -15,7 +15,7 @@ npm test
 npm run build
 ```
 
-Use `npm run preview` to serve the production build. Production is a static GitHub Pages site published by [.github/workflows/four-winds.yml](.github/workflows/four-winds.yml). The repository's Pages source is GitHub Actions. Each push to `main` tests, builds and deploys the site. A successful stable version also publishes release notes and a Git tag. The site uses relative asset paths so that it can run under a project subdirectory.
+Use `npm run preview` to serve the production build. Production is a static GitHub Pages site published by [.github/workflows/four-winds.yml](.github/workflows/four-winds.yml). The repository's Pages source is GitHub Actions. On `main`, the build now stops unless the reviewed release policy selects an authorised subset or explicit legacy rollback. See the [deployment checklist](docs/release-readiness.md). A successful stable version also publishes release notes and a Git tag. The site uses relative asset paths so that it can run under a project subdirectory.
 
 ## Use the workbench
 

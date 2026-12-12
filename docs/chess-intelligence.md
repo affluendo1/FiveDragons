@@ -1,6 +1,8 @@
 # BestMove chess intelligence development audit
 
-[Phase 6.1](chess-intelligence-phase6.1.md) records the current selection rules, editorial derivative, 4,058-ID audit, whole-review and branch measurements, and rollback. The default build has zero v5 approvals.
+[Phase 6.2](chess-intelligence-phase6.2.md) supersedes the historical classification notes below. See [release readiness](release-readiness.md) for the 2.0 candidate and the independent approval gate.
+
+[Phase 6.1](chess-intelligence-phase6.1.md) records the selection rules, editorial derivative, 4,058-ID audit, whole-review and branch measurements, and rollback. The default build has zero v5 approvals.
 
 The [Phase 5 integration report](chess-intelligence-phase5.md) records the verified Phase 4 base, unchanged final Bible, [per-ID decisions](phase5/audit.csv), [proof inventory](coach-v5-routing.json), normal-path fixtures, measurements and rollback. The four coach voices can use the test catalogue in a separate local build. The default build retains v4.2 and no v5 approvals.
 
@@ -45,7 +47,7 @@ The selected source is the [Lichess chess-openings repository at 48a8c0e](https:
 
 There are 3,177 distinct names, 308 names represented by multiple paths, 3,865 position keys and zero collisions in this source snapshot. The catalogue retains multiple candidate records for a position if future snapshots add collisions. Exact legal history can break ties. Ambiguous same-family matches fall back to their shared family. Cross-family ambiguity preserves the previous verified label. Rewinding and branching have independent histories. Effective en passant uses chess.js legal FEN. Unmatched custom roots have no history-based name.
 
-Review classification precedence starts with Forced and verified terminal readings. Match the actual move and the candidate line, reject incomparable or bound score pairs for exceptional claims, preserve Best’s near-tie rule and use the existing expected-score loss calibration for ordinary quality. Brilliant can overlay Best, Excellent or Good when comparative depth and proof of a meaningful offer support it. Great can recognise strong resistance or recovery compared with a clearly worse runner-up. Book still uses separate starter data. Miss and Blunder use the existing outcome-loss precedence. Only an actually completed short mating run can convert a qualifying blunder to Catastrophe and restamp corresponding attacking plies. The change does not inject accuracy bonuses for impressive grades.
+Review classification precedence starts with Forced and verified terminal readings. Match the actual move and the candidate line, reject incomparable or bound score pairs for exceptional claims, preserve Best’s near-tie rule and use the existing expected-score loss calibration for ordinary quality. Brilliant can overlay Best, Excellent or Good when comparative depth and proof of a meaningful offer support it. Great can recognise strong resistance or recovery compared with a clearly worse runner-up. Book still uses separate starter data. Miss and Blunder use the existing outcome-loss precedence. In Phase 6.2 a verified new immediate mate against the mover takes Catastrophe precedence even without conversion. Longer converted sequences retain a separate gate, with no automatic Great for the final mate. The change does not inject accuracy bonuses for impressive grades.
 
 ### Permanent Nd3+ regression
 

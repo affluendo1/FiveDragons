@@ -1,0 +1,1299 @@
+{
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "workload": "24 plies, alternating cold processes. old = Phase 6.1, new = 6.2. Timed samples are independent of fixed-depth labels. Engine samples precede final experimental wording extension.",
+  "cold": {
+    "phase61": [
+      {
+        "engine": "Standard · Stockfish 18 Lite",
+        "mode": "fast",
+        "plies": 24,
+        "durationMs": 3066.407862,
+        "cachedMs": 0.4402660000000651,
+        "searchCount": 31,
+        "cachedSearches": 0,
+        "averageDepth": 13.258064516129032,
+        "verified": 6
+      },
+      {
+        "engine": "Standard · Stockfish 18 Lite",
+        "mode": "fast",
+        "plies": 24,
+        "durationMs": 2928.7741109999997,
+        "cachedMs": 0.28434100000004037,
+        "searchCount": 31,
+        "cachedSearches": 0,
+        "averageDepth": 13.096774193548388,
+        "verified": 6
+      },
+      {
+        "engine": "Standard · Stockfish 18 Lite",
+        "mode": "fast",
+        "plies": 24,
+        "durationMs": 3082.9505510000004,
+        "cachedMs": 0.28464100000019243,
+        "searchCount": 31,
+        "cachedSearches": 0,
+        "averageDepth": 13.258064516129032,
+        "verified": 6
+      }
+    ],
+    "candidate": [
+      {
+        "engine": "Standard · Stockfish 18 Lite",
+        "mode": "fast",
+        "plies": 24,
+        "durationMs": 3020.593298,
+        "cachedMs": 0.35225400000035734,
+        "searchCount": 31,
+        "cachedSearches": 0,
+        "averageDepth": 13.161290322580646,
+        "verified": 6
+      },
+      {
+        "engine": "Standard · Stockfish 18 Lite",
+        "mode": "fast",
+        "plies": 24,
+        "durationMs": 3054.950978,
+        "cachedMs": 0.33495700000003126,
+        "searchCount": 31,
+        "cachedSearches": 0,
+        "averageDepth": 13.258064516129032,
+        "verified": 6
+      },
+      {
+        "engine": "Standard · Stockfish 18 Lite",
+        "mode": "fast",
+        "plies": 24,
+        "durationMs": 3037.3127339999996,
+        "cachedMs": 0.32922899999994115,
+        "searchCount": 31,
+        "cachedSearches": 0,
+        "averageDepth": 13.193548387096774,
+        "verified": 6
+      }
+    ]
+  },
+  "games": {
+    "qe6": {
+      "old": {
+        "engine": "Standard · Stockfish 18 Lite",
+        "mode": "fast",
+        "plies": 21,
+        "durationMs": 3139.682017,
+        "cachedMs": 0.31830200000013065,
+        "searchCount": 29,
+        "cachedSearches": 0,
+        "averageDepth": 13.448275862068966,
+        "verified": 6,
+        "moves": [
+          {
+            "index": 1,
+            "move": "e4",
+            "depth": 12,
+            "label": "Book"
+          },
+          {
+            "index": 2,
+            "move": "d5",
+            "depth": 12,
+            "label": "Book"
+          },
+          {
+            "index": 3,
+            "move": "exd5",
+            "depth": 13,
+            "label": "Book"
+          },
+          {
+            "index": 4,
+            "move": "Qxd5",
+            "depth": 11,
+            "label": "Book"
+          },
+          {
+            "index": 5,
+            "move": "Nc3",
+            "depth": 13,
+            "label": "Book"
+          },
+          {
+            "index": 6,
+            "move": "Qa5",
+            "depth": 12,
+            "label": "Best"
+          },
+          {
+            "index": 7,
+            "move": "d4",
+            "depth": 15,
+            "label": "Best"
+          },
+          {
+            "index": 8,
+            "move": "c5",
+            "depth": 12,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 9,
+            "move": "dxc5",
+            "depth": 11,
+            "label": "Best"
+          },
+          {
+            "index": 10,
+            "move": "Qxc5",
+            "depth": 15,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 11,
+            "move": "Nf3",
+            "depth": 12,
+            "label": "Good"
+          },
+          {
+            "index": 12,
+            "move": "e5",
+            "depth": 13,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 13,
+            "move": "Be3",
+            "depth": 15,
+            "label": "Best"
+          },
+          {
+            "index": 14,
+            "move": "Qe7",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 15,
+            "move": "Bb5+",
+            "depth": 12,
+            "label": "Excellent"
+          },
+          {
+            "index": 16,
+            "move": "Nc6",
+            "depth": 12,
+            "label": "Excellent"
+          },
+          {
+            "index": 17,
+            "move": "Bg5",
+            "depth": 15,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 18,
+            "move": "Qe6",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 19,
+            "move": "Bxc6+",
+            "depth": 13,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 20,
+            "move": "bxc6",
+            "depth": 15,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 21,
+            "move": "Qd8#",
+            "depth": 0,
+            "label": "Best"
+          }
+        ]
+      },
+      "new": {
+        "engine": "Standard · Stockfish 18 Lite",
+        "mode": "fast",
+        "plies": 21,
+        "durationMs": 3197.822381,
+        "cachedMs": 0.29086000000006607,
+        "searchCount": 28,
+        "cachedSearches": 0,
+        "averageDepth": 13.285714285714286,
+        "verified": 6,
+        "moves": [
+          {
+            "index": 1,
+            "move": "e4",
+            "depth": 12,
+            "label": "Book"
+          },
+          {
+            "index": 2,
+            "move": "d5",
+            "depth": 12,
+            "label": "Book"
+          },
+          {
+            "index": 3,
+            "move": "exd5",
+            "depth": 11,
+            "label": "Book"
+          },
+          {
+            "index": 4,
+            "move": "Qxd5",
+            "depth": 12,
+            "label": "Book"
+          },
+          {
+            "index": 5,
+            "move": "Nc3",
+            "depth": 11,
+            "label": "Book"
+          },
+          {
+            "index": 6,
+            "move": "Qa5",
+            "depth": 12,
+            "label": "Best"
+          },
+          {
+            "index": 7,
+            "move": "d4",
+            "depth": 14,
+            "label": "Best"
+          },
+          {
+            "index": 8,
+            "move": "c5",
+            "depth": 10,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 9,
+            "move": "dxc5",
+            "depth": 11,
+            "label": "Best"
+          },
+          {
+            "index": 10,
+            "move": "Qxc5",
+            "depth": 11,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 11,
+            "move": "Nf3",
+            "depth": 12,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 12,
+            "move": "e5",
+            "depth": 13,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 13,
+            "move": "Be3",
+            "depth": 15,
+            "label": "Best"
+          },
+          {
+            "index": 14,
+            "move": "Qe7",
+            "depth": 12,
+            "label": "Best"
+          },
+          {
+            "index": 15,
+            "move": "Bb5+",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 16,
+            "move": "Nc6",
+            "depth": 12,
+            "label": "Best"
+          },
+          {
+            "index": 17,
+            "move": "Bg5",
+            "depth": 14,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 18,
+            "move": "Qe6",
+            "depth": 15,
+            "label": "Catastrophe"
+          },
+          {
+            "index": 19,
+            "move": "Bxc6+",
+            "depth": 15,
+            "label": "Miss"
+          },
+          {
+            "index": 20,
+            "move": "bxc6",
+            "depth": 15,
+            "label": "Catastrophe"
+          },
+          {
+            "index": 21,
+            "move": "Qd8#",
+            "depth": 0,
+            "label": "Best"
+          }
+        ]
+      }
+    },
+    "complete": {
+      "old": {
+        "engine": "Standard · Stockfish 18 Lite",
+        "mode": "fast",
+        "plies": 74,
+        "durationMs": 4193.050292,
+        "cachedMs": 0.2956979999999021,
+        "searchCount": 92,
+        "cachedSearches": 0,
+        "averageDepth": 13.33695652173913,
+        "verified": 18,
+        "moves": [
+          {
+            "index": 1,
+            "move": "c4",
+            "depth": 12,
+            "label": "Book"
+          },
+          {
+            "index": 2,
+            "move": "e5",
+            "depth": 13,
+            "label": "Book"
+          },
+          {
+            "index": 3,
+            "move": "e4",
+            "depth": 11,
+            "label": "Good"
+          },
+          {
+            "index": 4,
+            "move": "Nc6",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 5,
+            "move": "d3",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 6,
+            "move": "Nf6",
+            "depth": 12,
+            "label": "Excellent"
+          },
+          {
+            "index": 7,
+            "move": "b3",
+            "depth": 12,
+            "label": "Good"
+          },
+          {
+            "index": 8,
+            "move": "Bc5",
+            "depth": 11,
+            "label": "Best"
+          },
+          {
+            "index": 9,
+            "move": "h3",
+            "depth": 14,
+            "label": "Blunder"
+          },
+          {
+            "index": 10,
+            "move": "d5",
+            "depth": 15,
+            "label": "Miss"
+          },
+          {
+            "index": 11,
+            "move": "g3",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 12,
+            "move": "dxe4",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 13,
+            "move": "dxe4",
+            "depth": 15,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 14,
+            "move": "Nxe4",
+            "depth": 13,
+            "label": "Good"
+          },
+          {
+            "index": 15,
+            "move": "Qxd8+",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 16,
+            "move": "Nxd8",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 17,
+            "move": "a4",
+            "depth": 13,
+            "label": "Good"
+          },
+          {
+            "index": 18,
+            "move": "Nxf2",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 19,
+            "move": "Rh2",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 20,
+            "move": "O-O",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 21,
+            "move": "g4",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 22,
+            "move": "Nd3+",
+            "depth": 15,
+            "label": "Good"
+          },
+          {
+            "index": 23,
+            "move": "Bxd3",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 24,
+            "move": "Bxg1",
+            "depth": 12,
+            "label": "Best"
+          },
+          {
+            "index": 25,
+            "move": "Rh1",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 26,
+            "move": "f5",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 27,
+            "move": "gxf5",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 28,
+            "move": "Bxf5",
+            "depth": 15,
+            "label": "Good"
+          },
+          {
+            "index": 29,
+            "move": "Bxf5",
+            "depth": 12,
+            "label": "Best"
+          },
+          {
+            "index": 30,
+            "move": "Rxf5",
+            "depth": 15,
+            "label": "Miss"
+          },
+          {
+            "index": 31,
+            "move": "Rxg1",
+            "depth": 15,
+            "label": "Great"
+          },
+          {
+            "index": 32,
+            "move": "e4",
+            "depth": 15,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 33,
+            "move": "Rxg7+",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 34,
+            "move": "Kxg7",
+            "depth": 13,
+            "label": "Great"
+          },
+          {
+            "index": 35,
+            "move": "b4",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 36,
+            "move": "c5",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 37,
+            "move": "bxc5",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 38,
+            "move": "Rxc5",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 39,
+            "move": "Nd2",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 40,
+            "move": "Rxc4",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 41,
+            "move": "Nxc4",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 42,
+            "move": "Rc8",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 43,
+            "move": "Nb2",
+            "depth": 15,
+            "label": "Mistake"
+          },
+          {
+            "index": 44,
+            "move": "Rxc1+",
+            "depth": 15,
+            "label": "Mistake"
+          },
+          {
+            "index": 45,
+            "move": "Rxc1",
+            "depth": 13,
+            "label": "Great"
+          },
+          {
+            "index": 46,
+            "move": "Nc6",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 47,
+            "move": "h4",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 48,
+            "move": "Kg6",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 49,
+            "move": "Kf1",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 50,
+            "move": "Kh5",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 51,
+            "move": "a5",
+            "depth": 13,
+            "label": "Good"
+          },
+          {
+            "index": 52,
+            "move": "Nxa5",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 53,
+            "move": "Re1",
+            "depth": 13,
+            "label": "Good"
+          },
+          {
+            "index": 54,
+            "move": "Kxh4",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 55,
+            "move": "Rxe4+",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 56,
+            "move": "Kg5",
+            "depth": 13,
+            "label": "Good"
+          },
+          {
+            "index": 57,
+            "move": "Re5+",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 58,
+            "move": "Kf6",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 59,
+            "move": "Rxa5",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 60,
+            "move": "b6",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 61,
+            "move": "Rxa7",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 62,
+            "move": "Kg6",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 63,
+            "move": "Rb7",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 64,
+            "move": "h5",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 65,
+            "move": "Rxb6+",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 66,
+            "move": "Kg5",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 67,
+            "move": "Nd3",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 68,
+            "move": "h4",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 69,
+            "move": "Rb7",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 70,
+            "move": "Kh5",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 71,
+            "move": "Rh7+",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 72,
+            "move": "Kg4",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 73,
+            "move": "Rxh4+",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 74,
+            "move": "Kxh4",
+            "depth": 13,
+            "label": "Best"
+          }
+        ]
+      },
+      "new": {
+        "engine": "Standard · Stockfish 18 Lite",
+        "mode": "fast",
+        "plies": 74,
+        "durationMs": 4093.766872,
+        "cachedMs": 0.2991540000002715,
+        "searchCount": 92,
+        "cachedSearches": 0,
+        "averageDepth": 13.33695652173913,
+        "verified": 18,
+        "moves": [
+          {
+            "index": 1,
+            "move": "c4",
+            "depth": 12,
+            "label": "Book"
+          },
+          {
+            "index": 2,
+            "move": "e5",
+            "depth": 13,
+            "label": "Book"
+          },
+          {
+            "index": 3,
+            "move": "e4",
+            "depth": 12,
+            "label": "Good"
+          },
+          {
+            "index": 4,
+            "move": "Nc6",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 5,
+            "move": "d3",
+            "depth": 12,
+            "label": "Excellent"
+          },
+          {
+            "index": 6,
+            "move": "Nf6",
+            "depth": 11,
+            "label": "Good"
+          },
+          {
+            "index": 7,
+            "move": "b3",
+            "depth": 12,
+            "label": "Good"
+          },
+          {
+            "index": 8,
+            "move": "Bc5",
+            "depth": 11,
+            "label": "Best"
+          },
+          {
+            "index": 9,
+            "move": "h3",
+            "depth": 14,
+            "label": "Blunder"
+          },
+          {
+            "index": 10,
+            "move": "d5",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 11,
+            "move": "g3",
+            "depth": 15,
+            "label": "Mistake"
+          },
+          {
+            "index": 12,
+            "move": "dxe4",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 13,
+            "move": "dxe4",
+            "depth": 13,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 14,
+            "move": "Nxe4",
+            "depth": 13,
+            "label": "Good"
+          },
+          {
+            "index": 15,
+            "move": "Qxd8+",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 16,
+            "move": "Nxd8",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 17,
+            "move": "a4",
+            "depth": 13,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 18,
+            "move": "Nxf2",
+            "depth": 13,
+            "label": "Good"
+          },
+          {
+            "index": 19,
+            "move": "Rh2",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 20,
+            "move": "O-O",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 21,
+            "move": "g4",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 22,
+            "move": "Nd3+",
+            "depth": 15,
+            "label": "Good"
+          },
+          {
+            "index": 23,
+            "move": "Bxd3",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 24,
+            "move": "Bxg1",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 25,
+            "move": "Rh1",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 26,
+            "move": "f5",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 27,
+            "move": "gxf5",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 28,
+            "move": "Bxf5",
+            "depth": 15,
+            "label": "Good"
+          },
+          {
+            "index": 29,
+            "move": "Bxf5",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 30,
+            "move": "Rxf5",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 31,
+            "move": "Rxg1",
+            "depth": 15,
+            "label": "Best"
+          },
+          {
+            "index": 32,
+            "move": "e4",
+            "depth": 15,
+            "label": "Inaccuracy"
+          },
+          {
+            "index": 33,
+            "move": "Rxg7+",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 34,
+            "move": "Kxg7",
+            "depth": 15,
+            "label": "Best"
+          },
+          {
+            "index": 35,
+            "move": "b4",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 36,
+            "move": "c5",
+            "depth": 13,
+            "label": "Good"
+          },
+          {
+            "index": 37,
+            "move": "bxc5",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 38,
+            "move": "Rxc5",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 39,
+            "move": "Nd2",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 40,
+            "move": "Rxc4",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 41,
+            "move": "Nxc4",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 42,
+            "move": "Rc8",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 43,
+            "move": "Nb2",
+            "depth": 15,
+            "label": "Mistake"
+          },
+          {
+            "index": 44,
+            "move": "Rxc1+",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 45,
+            "move": "Rxc1",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 46,
+            "move": "Nc6",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 47,
+            "move": "h4",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 48,
+            "move": "Kg6",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 49,
+            "move": "Kf1",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 50,
+            "move": "Kh5",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 51,
+            "move": "a5",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 52,
+            "move": "Nxa5",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 53,
+            "move": "Re1",
+            "depth": 13,
+            "label": "Good"
+          },
+          {
+            "index": 54,
+            "move": "Kxh4",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 55,
+            "move": "Rxe4+",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 56,
+            "move": "Kg5",
+            "depth": 13,
+            "label": "Good"
+          },
+          {
+            "index": 57,
+            "move": "Re5+",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 58,
+            "move": "Kf6",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 59,
+            "move": "Rxa5",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 60,
+            "move": "b6",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 61,
+            "move": "Rxa7",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 62,
+            "move": "Kg6",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 63,
+            "move": "Rb7",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 64,
+            "move": "h5",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 65,
+            "move": "Rxb6+",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 66,
+            "move": "Kg5",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 67,
+            "move": "Nd3",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 68,
+            "move": "h4",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 69,
+            "move": "Rb7",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 70,
+            "move": "Kh5",
+            "depth": 13,
+            "label": "Excellent"
+          },
+          {
+            "index": 71,
+            "move": "Rh7+",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 72,
+            "move": "Kg4",
+            "depth": 13,
+            "label": "Best"
+          },
+          {
+            "index": 73,
+            "move": "Rxh4+",
+            "depth": 15,
+            "label": "Blunder"
+          },
+          {
+            "index": 74,
+            "move": "Kxh4",
+            "depth": 13,
+            "label": "Best"
+          }
+        ]
+      }
+    }
+  },
+  "js": {
+    "phase61": {
+      "bytes": 829113,
+      "gzip": 206998
+    },
+    "legacy": {
+      "idCount": 0,
+      "bytes": 845894,
+      "gzip": 212562
+    },
+    "rehearsal": {
+      "idCount": 311,
+      "bytes": 960190,
+      "gzip": 226173
+    },
+    "fullTest": {
+      "idCount": 1127,
+      "bytes": 1237351,
+      "gzip": 251272
+    }
+  }
+}

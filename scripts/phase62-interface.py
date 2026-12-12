@@ -77,8 +77,16 @@ with sync_playwright() as pw:
         home()
         page.locator('[data-action=review-new]').click()
         page.locator('[data-import-source=pgn]').click()
-        page.locator('#review-import-pgn textarea').fill(Path('tests/fixtures/phase62/'+name+'.pgn').read_text())
-        page.get_by_role('button',name='Preview PGN').click()
+        pgn=Path('tests/fixtures/phase62/'+name+'.pgn').read_text()
+        if name=='qe6':
+            page.locator('#review-import-pgn').evaluate('''(form,pgn)=>{
+              const dataTransfer=new DataTransfer();
+              dataTransfer.items.add(new File([pgn],'game.pgn',{type:'application/x-chess-pgn'}));
+              form.dispatchEvent(new DragEvent('drop',{dataTransfer,bubbles:true,cancelable:true}));
+            }''',pgn)
+        else:
+            page.locator('#review-import-pgn textarea').fill(pgn)
+            page.get_by_role('button',name='Preview PGN').click()
         page.get_by_role('button',name='Start Game Review').click()
         expect(page.locator('.grade-table')).to_be_visible(timeout=120000)
         print(name,page.locator('#review-coach-summary').inner_text(),flush=True)
@@ -87,6 +95,18 @@ with sync_playwright() as pw:
         grade=page.locator('#review-selection .grade-label')
         explain=page.locator('[data-action=review-explain]')
         primary=page.locator('[data-action=review-next]')
+        if name=='qe6':
+            page.locator('#review-tab-graph').click()
+            chart=page.locator('#review-chart svg')
+            expect(chart.locator('[data-quality=catastrophe]')).to_have_count(2)
+            point=chart.locator('[data-quality=miss]').first
+            expect(point).to_have_count(1)
+            chart.scroll_into_view_if_needed()
+            box=chart.bounding_box()
+            chart.click(position={'x':box['width']*float(point.get_attribute('cx'))/600,'y':box['height']/2})
+            page.locator('#review-tab-move').click()
+            expect(grade).to_have_text('Miss')
+            print('drop and graph seek passed',flush=True)
         for ply in plies:
             select(ply)
             text=coach.inner_text()

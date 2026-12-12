@@ -377,3 +377,36 @@ Node 24.24.0, npm 11.21.3. Times below are median / p95 milliseconds, single hos
 One cold compilation plus indexing took 102.4 and 53.1 ms respectively. One GC-delimited estimate for the already-warm 160-ply plan and Explain caches was 891,520 and 860,576 bytes. Both samples are noisy and do not establish a speedup or memory saving. Longer first visits still cost more than sequential reading. Default Vite JS rose from 821.09 to 829.11 kB raw and 205.16 to 208.07 kB gzip. The isolated test build was 1,220.57 / 246.56 kB with a 415,926-byte compact catalogue. An ID scan found 0 / 1,127 staged IDs in default / test JS and no proof fixture paths in either. Vite still warns about large chunks.
 
 Clean baseline installation, baseline test (485), baseline build, final canonical check, routes, audit, tests (695), default and preview builds and comparison benchmark exited 0. During development isolated resolver caching, fork field provenance, historical reaction selection, rollback equality and missing fallback perspective failed checks. The final run passed after corrections. Python Playwright ran intelligence-interface.py, review-library-interface.py, tactical-coaching-interface.py and phase6-interface.py on both local targets at 1366, 390 and 320 CSS pixels. Use `--url` with each local origin and `--chromium` with the executable. The last three also use `--inspect` and the staged runs add `--candidate`. The self-hosted phase5-interface.py checked same-origin rollback and mate summaries. All nine runs exited 0. One 320 px library restore took 148 ms default and 107 ms staged. Mobile sizes are emulated. These tests cover local engine interactions and mocked imports, with no claim of live provider or physical-device verification.
+
+## Phase 6.2 release rehearsal
+
+[Same-depth classification comparison](chess-intelligence-phase6.2.md) and [raw distributions](phase6.2/classifications.json) cover 460 decisions. [Timed measurements](phase6.2/performance.json) and [per-voice diversity, fallbacks, costs and selected IDs](phase6.2/benchmark.json) use separate workloads. The rehearsal contains the 311 nominated components. Independent approvals, compiled approved components and deployed v5 components are all zero.
+
+Three alternating cold processes per tree, Fast, Stockfish 18 Lite, same first 24 plies, Node 24.24.0 on Linux. Phase 6.1 median was 3,066 ms, range 2,929–3,083. The candidate median was 3,037 ms, range 3,021–3,055. Both used 31 searches each and zero on cached replay. Median cached time was 0.285 ms and 0.335 ms respectively. The difference in cold medians falls within run variability. Separate timed game samples took 3.14 versus 3.20 s for Qe6 (29 versus 28 searches), 4.19 versus 4.09 s for Pyriproxifen (92 each). These measure review computation before the final experimental wording adjustment. The selector and browser benchmarks below include that adjustment.
+
+| Build | Browser v5 IDs | Main JS bytes | Node gzip bytes |
+|---|---:|---:|---:|
+| Phase 6.1 default | 0 | 829113 | 206998 |
+| 6.2 default or explicit rollback | 0 | 845894 | 212562 |
+| 6.2 restricted rehearsal | 311 | 960190 | 226173 |
+| 6.2 full technical test | 1127 | 1237351 | 251272 |
+
+Single main JS asset, identical gzip method. The restricted catalogue adds 13,611 compressed bytes to the updated default. Its compact installation input was 115,766 bytes. Vite warns about the main chunk. Worker WASM and opening data load separately. Opening data used 937,867 bytes, 137,274 gzip. All 3,865 rows imported with zero rejections. The independent intelligence benchmark measured Nd3+ p95 6.81 ms and the 300-line diagnostic p95 4.15 ms.
+
+### Whole-review measures
+
+The same frozen 18-game workload, legal stress positions and 380 exploratory decisions as Phase 6.1 preserve the original scores and grade labels for dialogue comparison. Stress and experiment scores are synthetic. They do not measure grading accuracy. Exact repeats are occurrences after the first at different decisions within one voice/view session. No navigation repeats are included. Controlled calls span four voices and three views. Fallback counts include local board prose and legacy handlers.
+
+| Context | Calls | v5 | Fallback | Multi | Unique v5 | Exact repeats | Phase 6.1 repeats |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Ordinary | 7281 | 2148 | 5133 | 481 | 146 | 151 (2.07%) | 98 |
+| Explain | 7380 | 2679 | 4701 | 936 | 129 | 140 (1.90%) | 105 |
+| Stress ordinary | 8166 | 1890 | 6276 | 488 | 116 | 213 (2.61%) | 171 |
+| Stress Explain | 8256 | 2584 | 5672 | 924 | 100 | 317 (3.84%) | 142 |
+| Experimental siblings | 380 | 236 | 144 | 0 | 56 | 20 (5.26%) | 58 |
+
+**Trade-off.** Against the full Phase 6.1 test catalogue, the smaller release subset increases repetition in ordinary and Explain. The current default ordinary lane recorded 161 repeats. The new sibling fallback can identify an actual change in coverage once a comparison sentence is exhausted. The first 190-component rehearsal produced 121 experimental repeats. Additional authored comparisons and coverage brought this down to 20. There are still 200 repeated normalised experimental structures, and concise reactions share many introductions. Do not equate a changed square with a new teaching point.
+
+The controlled workload naturally selected 179 unique v5 components. The synthetic stress and branch workloads observed 138 and 56 respectively, with overlap. Across all three there were 259 distinct components and 52 unobserved nominations. No nominated summary component was naturally selected in these runs. The five summary nominations have targeted tests only. In the controlled lanes 32 eligible ordinary and six eligible Explain IDs were unused. Three were unused for branches. Forced isolated examples do not count as natural selections.
+
+Test preparation took 52.31 ms. An exposed-GC sample retained about 1.66 MB across the 160-ply plan and Explain caches. On this host median/p95 in milliseconds were 4.63/38.66 for whole plans, 0.217/1.251 for Explain, 0.536/1.064 for experimental dialogue and 0.121/4.14 for a late revisit. Cold late Explain including earlier history cost 61.51/166.88. The 750 cached navigation reads measure array access only. Browser review restore took 114–140 ms. A 65-item library rendered seven recent cards in 101–135 ms and 18 cards in 56–85 ms. First branch analysis took 887–932 ms and cached access 34–54 ms. These are local Chromium samples. Mobile widths emulate layout, with no claim about phone CPU or memory.
