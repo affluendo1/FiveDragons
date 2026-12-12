@@ -1,0 +1,58 @@
+{
+  "tactical": {
+    "shared": "fork, royal-fork, family-fork, multiple-fork, absolute-pin, relative-pin, skewer, discovered-attack, discovered-check, double-check, remove-defender, pinned-defender, zwischencheck, delay-recapture, temporary-sacrifice, material-offer, quiet-tactical-move",
+    "partial": "double-attack, two-piece-double-threat, partial-pin, cross-pin, break-pin, exploit-pin, x-ray, battery, line-opening, line-closing, deflection, decoy, interference, interposition, square-clearance, line-clearance, disrupt-coordination, induce-exchange, zwischenzug, counterattack, countercheck, forcing-exchange, tempo, tactical-retreat, move-order, forcing-chain, capture-elsewhere, pawn-sacrifice, knight-sacrifice, bishop-sacrifice, rook-sacrifice, queen-sacrifice, exchange-sacrifice, exposed-other-piece-sacrifice, accepted-sacrifice, declined-sacrifice, unsound-sacrifice, mating-sacrifice, recovery-sacrifice",
+    "unsupported": "mate-threat-fork, promotion-threat-fork, windmill, overloading, king-distraction, multi-piece-sacrifice, positional-compensation-sacrifice, perpetual-sacrifice, stalemate-sacrifice, promotion-sacrifice, shield-sacrifice, desperado, stronger-quiet-threat"
+  },
+  "mate": {
+    "shared": "checkmate, back-rank-mate, smothered-mate, underpromotion-mate, engine-mate, mate-allowed, mate-missed, mate-avoided",
+    "legacy": "fools-mate, discovered-mate, en-passant-mate, castle-mate, mate-converted, mate-delayed",
+    "partial": "mating-net, escape-squares, mate-defence, double-check-mate, multiple-mating-continuations",
+    "unsupported": "ladder-mate, anastasia-mate, arabian-mate, boden-mate, legal-mate, scholar-mate, greco-mate, morphy-mate, blackburne-mate, dovetail-mate, swallows-tail-mate, hook-mate, epaulette-mate, damiano-mate, lolli-mate, opera-mate, corridor-mate, suffocation-mate, kill-box-mate, two-bishop-mate, bishop-knight-mate, queen-knight-mate, queen-bishop-mate, pawn-mate, mating-pattern-transition"
+  },
+  "promotion": {
+    "shared": "promotion, underpromotion, underpromotion-mate, en-passant, en-passant-discovery, pawn-race, passed-pawn, protected-passer, connected-passers",
+    "legacy": "underpromotion-avoids-stalemate, underpromotion-knight-fork",
+    "partial": "promotion-with-check, forced-promotion, pawn-break, outside-passer, pawn-decoy, pawn-deflection, pawn-shelter-change",
+    "unsupported": "forced-pawn-breakthrough, pawn-entry-square"
+  },
+  "defence": {
+    "shared": "stalemate, insufficient-material, defensive-prevention",
+    "legacy": "perpetual, threefold-claim, fivefold, fifty-move-claim, seventy-five-move, legal-draw-claim",
+    "partial": "stalemate-trap, emergency-king-escape, defensive-exchange, drawn-liquidation, preserve-draw, preserve-win, preserve-resistance, avoid-mate, luft, threaten-counterplay, defensive-multi-purpose",
+    "unsupported": "fortress, counter-sacrifice, quiet-prophylaxis, blockade-passer, prevent-back-rank"
+  },
+  "position": {
+    "shared": "isolated-pawn, doubled-pawns, pawn-islands, pawn-chain, bishop-pair, central-control, open-file, semi-open-file, seventh-rank, doubled-rooks",
+    "legacy": "development, connected-rooks, limited-king-cover",
+    "partial": "space, king-safety, weak-square, outpost, pawn-break, exchange-decision, piece-coordination, restricted-piece, structural-weakness, positional-compensation, game-phase, king-shelter-destruction",
+    "unsupported": "backward-pawn, hanging-pawns, weak-bishop, strong-bishop, knight-bishop-comparison, worst-placed-piece, minority-attack, structural-blockade, overextension, weak-colour-complex"
+  },
+  "endgame": {
+    "shared": "opposition, pawn-race, rook-behind-passer, opposite-bishops",
+    "legacy": "king-activity, king-support, endgame-simplification",
+    "partial": "rule-of-square, rook-cutoff, pawns-in-race",
+    "unsupported": "distant-opposition, triangulation, zugzwang, corresponding-squares, key-squares, shoulder-block, outflanking, lucena, philidor, rook-ending-technique, wrong-bishop-rook-pawn, queen-versus-pawn, exact-endgame-result, tablebase-result"
+  },
+  "lifecycle": {
+    "shared": "available, created, executed, missed, allowed, prevented",
+    "partial": "continued, neutralised, refuted, attempted-unsuccessfully",
+    "unsupported": "forced-multi-branch-consequence"
+  },
+  "grade": {
+    "shared": "brilliant, great, best, excellent, good, book, forced, inaccuracy, mistake, miss, blunder, catastrophe, unrated"
+  },
+  "opening": {
+    "shared": "identified, variation",
+    "partial": "opening-plan, leaving-theory, opening-trap"
+  },
+  "narrative": {
+    "shared": "advantage, equaliser, reversal, reversals, balanced, conversion, short-mate, termination-contradiction, comeback, failed-conversion, gradual-advantage, decisive-swing",
+    "legacy": "resignation, timeout, agreed-draw, recorded-abandonment, recorded-adjudication, unknown-ending, draw-offer, draw-acceptance, draw-decline, rare-move, walkout, walkout-return",
+    "partial": "opening-disaster, middle-collapse, endgame-collapse, early-domination, one-decisive-mistake, accumulated-errors, missed-win, missed-draw, game-ended-unclear, final-eval-result-disagree, sustained-pressure, endgame-transition, tactical-episode, successful-defence"
+  },
+  "delivery": {
+    "shared": "quiet-evidence, first-move-purpose, tactical-connection, alternative-line, ending-close",
+    "legacy": "contextual-reaction, optional-humour, role-aware-actor, coaching-absence"
+  }
+}

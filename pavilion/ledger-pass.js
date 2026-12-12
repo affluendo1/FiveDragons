@@ -1,9 +1,10 @@
-import { classifyTile, expectedScore, fortuneValue, heavenlyHand } from './fortune.js';
+import { sacrificeLedger } from './tile-ledger.js';
+import { classifyTile, expectedScore, fortuneLoss, fortuneValue } from './fortune.js';
 import { pearlLine, tileCode } from './hand.js';
 import { offerRoots } from './tile-offers.js';
 import { readWind } from './open-wall.js';
 
-export const ledgerMethod = '3.1';
+export const ledgerMethod = '4.0-evidence';
 
 const budgets = {
   fast: [70, 13, 290, .24],
@@ -45,16 +46,26 @@ export function rateLedger(meta, options, reply, verified = false, unrestricted 
   const depth = best && played ? Math.min(best.depth, played.depth) : null;
   const compared = depth >= (verified ? 8 : 6) && (direct || terminal || Math.abs(best.depth - played.depth) <= 4);
   const exact = terminal === 'mate' || legalMoves === 1;
-  const opportunity = unrestricted && (compared || exact) && options?.length >= 2 ? heavenlyHand(move.before, options) : null;
   const beforeChance = best && expectedScore(best.score, rating);
   const afterChance = played && expectedScore(played.score, rating);
   const decided = (beforeChance <= .08 && afterChance <= .09) || (beforeChance >= .92 && afterChance >= .89);
+  const loss = compared ? fortuneLoss(best.score, played.score) : Infinity;
+  const sound = Boolean(compared && !decided && !best.bound && !played.bound && !best.score.bound && !played.score.bound &&
+    beforeChance >= .42 && afterChance >= .42 && beforeChance - afterChance <= .06 && loss <= 85);
+  const proof = sound && sacrificeLedger(move.before, played.pv);
+  const compensation = proof && (proof.balance >= -1 && proof.replies.some(reply => reply.color === move.color &&
+    reply.captured && reply.to !== proof.accepted.to) || proof.checks.length >= 2 ||
+    played.score.type === 'mate' && played.score.value > 0);
+  const unique = unrestricted && options?.[1] && fortuneLoss(best.score, options[1].score) >= 125;
+  const exceptional = Boolean(compensation && played.depth >= 15 && best.depth === played.depth &&
+    (unique || proof.checks.length >= 2 || played.score.type === 'mate' ||
+      (proof.balance >= 0 && /[+#]$/.test(move.san) && proof.replies.some(reply => reply.to !== proof.accepted.to && reply.captured))));
   const bestMaterial = compared && !decided && best.pv[0] !== code ? materialEdge(move.before, best) : 0;
   const playedMaterial = compared && !decided && best.pv[0] !== code ? materialEdge(move.before, played) : 0;
   const drawingChecks = compared && best.pv[0] !== code && best.score.type === 'cp' &&
     Math.abs(best.score.value) <= 55 && afterChance <= .31 &&
     pearlLine(move.before, best.pv.slice(0, 8)).filter(tile => tile.color === move.color && tile.san.endsWith('+')).length >= 2;
-  const grade = compared || exact ? classifyTile(best, played, unrestricted ? options?.[1] : null, opportunity?.confirmed, legalMoves,
+  const grade = compared || exact ? classifyTile(best, played, unrestricted ? options?.[1] : null, exceptional, legalMoves,
     { rating, drawingChecks, tacticalWin: bestMaterial >= 2 && bestMaterial - playedMaterial >= 2, materialLoss: -playedMaterial }) : null;
   const naturalOffer = !verified && !exact && !decided && played?.depth >= 6 &&
     fortuneValue(played.score) >= -85 && offerRoots(move.before, [played]).length > 0;
@@ -63,10 +74,10 @@ export function rateLedger(meta, options, reply, verified = false, unrestricted 
   const label = book && legalMoves > 1 && !terminal ? 'Book' : grade?.label ?? 'Unrated';
   return { ...grade, label, index, move: move.san, color: move.color,
     best, played, phase, book, terminal, depth, beforeChance, afterChance, sparse, provisional: !verified && !exact && Boolean(grade),
-    sacrificeCandidate: Boolean(!decided && (opportunity || naturalOffer)), weight, decided,
+    sacrificeCandidate: Boolean(!decided && (proof || naturalOffer)), weight, decided,
     alternativeCount: options?.length ?? 0, constrained: !unrestricted,
     separation, ...(label === 'Great' && { runnerUp: options[1] }),
-    matched: Boolean(direct && best?.depth === direct.depth), exact };
+    exceptional, matched: Boolean(direct && best?.depth === direct.depth), exact };
 }
 
 export function ledgerPriority(entry) {

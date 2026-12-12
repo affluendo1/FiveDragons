@@ -19,6 +19,8 @@ export function sacrificeLedger(fen, pv) {
     accepted = hand.move(pv[1]);
   } catch { return null; }
   if (!accepted.captured) return null;
+  const square = accepted.isEnPassant() ? accepted.to[0] + accepted.from[1] : accepted.to;
+  if (!exposedTile(new Chess(offer.before), new Chess(offer.after), offer, square)) return null;
   const given = captureValue(accepted) - captureValue(offer);
   if (given < 2) return null;
   const replies = [];

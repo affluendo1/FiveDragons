@@ -13,11 +13,14 @@ export class FlowerBook {
           !/^[A-E][0-9]{2}$/.test(eco)) throw new Error('Invalid opening book entry');
       hand.move(readTile(move));
       if (!this.hands.has(key)) this.hands.set(key, new Map());
-      this.hands.get(key).set(move, { name: name.trim(), eco });
+      const candidates = this.hands.get(key).get(move) ?? [];
+      candidates.push({ name: name.trim(), eco });
+      this.hands.get(key).set(move, candidates);
     }
   }
 
   find(hand, move) {
-    return this.hands.get(handKey(hand))?.get(move) ?? null;
+    const candidates = this.hands.get(handKey(hand))?.get(move);
+    return candidates?.at(-1) ?? null;
   }
 }

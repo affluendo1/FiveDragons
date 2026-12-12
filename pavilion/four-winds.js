@@ -7,6 +7,7 @@ import { ledgerBudget, ledgerPriority, rateLedger, ledgerMethod } from './ledger
 import { visibleLines, windBudget } from './pavilion.js';
 import { drawDoors, drawWind, windPlans } from './open-wall.js';
 import { offerRoots, offeredTile, judgeOffer } from './tile-offers.js';
+import { positionFeatures } from './position-evidence.js';
 import { FlowerBook } from './flower-book.js';
 import { finalReview } from './review-results.js';
 import { readReview, saveReview } from './review-cache.js';
@@ -74,6 +75,7 @@ export class FourWinds {
       offers: cached?.offers ?? null,
       plans: tacticsHand && !ended ? windPlans(tacticsHand) : [],
       draws: tacticsHand ? cached?.draws ?? preview?.draws ?? drawDoors(tacticsHand) : null,
+      features: tacticsHand && !ended ? positionFeatures(tacticsHand) : [],
       legalCount: legal.length, ended, error: null, spectrumDeep,
     };
 
@@ -437,8 +439,7 @@ export class FourWinds {
                 Math.min(430, budget.verifyTime), [tileCode(offer.capture)], lane);
               const line = judgeOffer(offer, response);
               if (line?.kind === 'Sacrifice' && response.depth >= 9) {
-                const brilliant = refined.loss <= 22 && refined.depth >= 13 && response.depth >= 10;
-                refined = { ...refined, ...(brilliant ? { label: 'Brilliant' } : {}), acceptance: line.pv };
+                refined = { ...refined, acceptance: line.pv };
               }
             }
           }
@@ -465,7 +466,7 @@ export class FourWinds {
         if (reviewed.length !== tiles.length || reviewed.some((entry, index) => entry.index !== index + 1 || !entry.label)) {
           throw new Error('The review could not account for every move.');
         }
-        const result = finalReview(reviewed, headers);
+        const result = finalReview(reviewed, headers, tiles);
         keep(this.reviewCache, key, { result, engine }, 12);
         void saveReview(rawKey, { raw: [...raw], modelKey, result, engine });
         percent = 100;

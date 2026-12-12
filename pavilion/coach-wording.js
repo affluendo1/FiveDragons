@@ -1,3 +1,4 @@
+import { evidenceLines } from './coach-evidence-lines.js';
 import catalogue from './coach-lines.json' with { type: 'json' };
 import { positionLines } from './coach-context-lines.js';
 
@@ -46,7 +47,9 @@ function render(evidence, variant, voice) {
     const value = String(evidence.fields[key]);
     return offset === 0 && /^(?:a |an |the )/.test(value) ? value[0].toUpperCase() + value.slice(1) : value;
   });
-  if (!text.trim() || !safeWording(text)) return null;
+  if (!text.trim() || !safeWording(text) || isRedundantTemplate(template, evidence)) return null;
+  const movementNarration = /\bmoves? the \w+ from [a-h][1-8] to [a-h][1-8]\b/i.test(text);
+  if (movementNarration && (evidence.id.startsWith('grade-only-') || /[a-h][1-8][.!]?$/.test(text))) return null;
   const shape = shapeOf(template);
   return {
     id, scenario: evidence.id, perspective, personality: voice, humour, delivery, quietDeadpan, text, shape,
@@ -54,6 +57,17 @@ function render(evidence, variant, voice) {
     generic: !tokens.length && ['minimal', 'reaction'].includes(delivery),
     families: families.filter(family => !family.startsWith('shape:') && !optionalFamilies.has(family)),
   };
+}
+
+export function isRedundantTemplate(template, evidence) {
+  if (evidence.id.startsWith('first-move-')) {
+    return !template.includes('{openingPoint}') || /\{(?:boardAction|playedAction|from|dest|to)\}/.test(template);
+  }
+  const literal = template.includes('{from}') && /\{(?:dest|to)\}/.test(template);
+  if (literal && !/\{(?:squares|target|best|reply|followup|recovery|openingPoint|kingSquare|effect|defended|payoff)\}/.test(template)) return true;
+  if (['board-quiet', 'board-quiet-king', 'board-quiet-pawn', 'position-literal', 'board-grade-factual', 'simple-capture'].includes(evidence.id) &&
+      /\{(?:boardAction|playedAction|from|dest|to)\}|\b(?:moves?|starts?) (?:the |with )?\{move\}/i.test(template)) return true;
+  return /^(?:\{numberedMove\}|\{move\}|\{boardAction\}|\{grade\})[.!]?$/i.test(template.trim());
 }
 
 export function choicesFor(evidence, actor, voice, state = {}) {
@@ -64,6 +78,11 @@ export function choicesFor(evidence, actor, voice, state = {}) {
     required.every(guard => guard.startsWith('proof:') ? evidence.proof === guard.slice(6) : guards[guard]?.(state, evidence.fields)));
   const choices = matching.map(variant => render(evidence, variant, voice)).filter(Boolean);
   if (choices.length) return choices;
+  const pool = evidenceLines[evidence.id]?.[voice];
+  if (pool) return pool.map((template, i) => {
+    const tokens = [...template.matchAll(fieldsPattern)].map(([, field]) => field);
+    return render(evidence, [evidence.id + '/' + voice + '/' + i, voice, 'shared', false, template, tokens, 'observation'], voice);
+  }).filter(Boolean);
   const template = voice === spectator ? spectatorFallback[evidence.id] : positionLines[evidence.id]?.[voiceIndex[voice]];
   if (!template) return [];
   const tokens = [...template.matchAll(fieldsPattern)].map(([, field]) => field);

@@ -72,27 +72,44 @@
 .setup-status { color: var(--warn) !important; }
 .setup-status:empty { display: none; }
 
-.idea-group { display: grid; gap: 5px; margin-bottom: 10px; }
-.idea-card, .idea-plan {
-  padding: 6px 8px; border: 1px solid var(--line); border-inline-start: 3px solid var(--signal, var(--edge));
-  border-radius: 5px; background: var(--bar);
+#tactics-panel { container-type: inline-size; }
+.tactics-stack { display: grid; gap: 14px; }
+.tactical-episode {
+  display: grid; gap: 8px; padding: clamp(12px, 4cqw, 22px);
+  min-width: 0; border-radius: 12px; background: var(--raised);
 }
-.idea-card > strong { display: inline-block; margin-block: 4px; color: var(--signal); }
-.idea-open {
-  display: flex; align-items: center; gap: 8px; min-height: 38px; width: 100%;
-  border: 0; padding: 0; background: transparent; color: var(--signal); text-align: start; font-size: 14px;
+.tactical-episode[data-featured] {
+  background: color-mix(in srgb, var(--raised) 86%, var(--edge));
+  box-shadow: inset 0 3px var(--signal, var(--edge));
 }
-.idea-open img { width: 25px; height: 25px; }
-.idea-arrow { margin-inline-start: auto; font-size: 20px; }
-.idea-card p, .idea-plan p, #tactic-caption { font-size: 12px; color: var(--muted-strong); line-height: 1.4; }
-.idea-plan summary { font-size: 13px; color: var(--gold-bright); cursor: pointer; }
-.tactic-preview { display: grid; gap: 7px; padding: 8px; background: var(--bar); border: 1px solid var(--line); border-radius: 6px; }
-.tactic-preview .table-frame { width: min(100%, 236px); }
+.tactical-episode h3 { font: 650 clamp(21px, 5.6cqw, 30px)/1.08 var(--serif); color: var(--ink); }
+.tactical-episode .button { justify-self: start; min-height: 40px; }
+.tactical-context, .tactical-move { font-size: 12px; font-weight: 700; color: var(--gold-bright); }
+.tactical-explanation, .tactical-outcome, #tactic-caption { font-size: 14px; line-height: 1.52; color: var(--ink); }
+.tactical-outcome { font-weight: 650; }
+.tactical-details { color: var(--muted-strong); font-size: 13px; line-height: 1.5; }
+.tactical-details > summary { cursor: pointer; padding-block: 7px; color: var(--muted-strong); }
+.tactical-details > p { margin-block: 6px; }
+.tactical-details > h4 { margin-top: 10px; }
+.tactical-san { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.tactical-replies, .tactic-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.tactical-replies .button { padding-inline: 8px; }
+.tactic-preview {
+  display: grid; align-content: start; gap: 9px;
+  padding: clamp(10px, 3cqw, 18px); border-radius: 12px; background: var(--bar);
+}
+.tactic-preview .table-frame { width: min(100%, 340px); justify-self: center; }
+.tactic-preview .text-button { justify-self: start; }
+.tactic-preview .button { flex: 1 0 auto; padding-inline: 8px; }
+#tactic-material { color: var(--muted-strong); font-size: 12px; }
+#tactic-material:empty { display: none; }
 .square[data-tactic-target] { box-shadow: inset 0 0 0 3px var(--tone-bad); }
-
-@media (min-width: 1024px) {
-  #tactics-panel:has(.tactic-preview:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 40%); gap: 0 8px; align-items: start; }
-  #tactics-panel > .section-heading { grid-column: 1 / -1; }
+#tactics-panel:has(.tactic-preview:not([hidden])) { display: flex; flex-direction: column; gap: 12px; }
+#tactics-panel > .section-heading { order: -2; }
+#tactics-panel > .tactic-preview { order: -1; }
+@container (min-width: 620px) {
+  #tactics-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tactical-episode[data-featured], .tactical-plans { grid-column: 1 / -1; }
 }
 @media (max-width: 735px) {
   .mode-switch button { padding-inline: 4px; font-size: 11px; }
@@ -101,3 +118,5 @@
   .seat-captures img { width: 13px; height: 15px; }
   .seat-material { font-size: 10px; }
 }
+
+.square[data-tactic-attacker]:not([data-tactic-target]) { box-shadow: inset 0 0 0 3px var(--gold); }

@@ -1,0 +1,10 @@
+[White "Benchmark White"]
+[Black "Benchmark Black"]
+[WhiteElo "246"]
+[BlackElo "481"]
+[Result "*"]
+
+1. c4 e5 2. e4 Nc6 3. d3 Nf6 4. b3 Bc5 5. h3 d5
+6. g3 dxe4 7. dxe4 Nxe4 8. Qxd8+ Nxd8
+9. a4 Nxf2 10. Rh2 O-O 11. g4 Nd3+
+12. Bxd3 Bxg1 *

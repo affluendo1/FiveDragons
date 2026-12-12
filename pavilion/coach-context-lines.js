@@ -2,12 +2,12 @@
 // Profiles are enthusiastic, analytical, and uninterested, with matching chess claims.
 export const positionLines = {
   'position-weaker': [
-    '{move} {boardAction}. I’d consider {best} here. The exact reason is unclear.',
-    '{move} {boardAction}. I’d consider {best}. The exact reason is unclear.',
+    'After {move}, I’d look at {best} instead. The exact reason is unclear.',
+    'Consider {best}. The checked lines favour it, but they do not isolate one reason.',
     '{best} is preferred to {move}.',
   ],
   'position-close': [
-    '{move} {boardAction}. There’s also {best}.',
+    'The two moves are close. Test {best} to see the difference in the reply.',
     '{move} {boardAction}. {best} offers a different move in much the same position.',
     '{move} and {best} are close.',
   ],

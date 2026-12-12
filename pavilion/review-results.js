@@ -1,10 +1,24 @@
+import { reviewEpisodes } from './chess-evidence.js';
+import { openingKey } from './openings.js';
 import { accuracyMethod, ledgerAccuracy, ledgerPerformance, performanceContext, phaseNames, ratingMethod } from './ledger.js';
 import { confirmMatingRuns, ledgerMethod } from './ledger-pass.js';
 import { decisionSwing, reviewError, reviewGrade } from './review-trail.js';
 import { fortuneValue } from './fortune.js';
 
-export function finalReview(entries, headers) {
-  const reviewed = confirmMatingRuns(entries);
+export function finalReview(entries, headers, tiles = []) {
+  const reviewed = confirmMatingRuns(entries).map((entry, index) => {
+    if (!tiles[index]) return entry;
+    const episodes = reviewEpisodes(entry, tiles[index], tiles.slice(index + 1, index + 4));
+    if (!episodes.length) return entry;
+    return { ...entry, tactical: episodes.map(episode => ({
+      lifecycle: episode.lifecycle, status: episode.status, beneficiary: episode.beneficiary,
+      title: episode.rootMotifs[0]?.headline ?? (episode.engineMate ? 'Mating opportunity' : 'Material tactic'),
+      motifs: [...new Set(episode.rootMotifs.map(item => item.id))],
+      move: episode.move.san, continuation: episode.continuation,
+      endKey: openingKey(episode.steps[episode.trigger + 2]?.move.after ?? episode.result),
+      detail: episode.rootMotifs.slice(0, 2).map(item => item.explanation).join(' '),
+    })) };
+  });
   const sides = ['w', 'b'].map(color => {
     const moves = reviewed.filter(entry => entry.color === color);
     const counts = {};

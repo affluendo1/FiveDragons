@@ -1,3 +1,5 @@
+import { currentOpenings } from './openings.js';
+import { reviewNarrative } from './review-narrative.js';
 import { displayFortune } from './fortune.js';
 import { phaseNames } from './ledger.js';
 import { seatsFor, seatPortrait } from './seats.js';
@@ -63,7 +65,7 @@ function playerCard(seat, accuracy) {
 export function drawReviewOverview(report, headers, tiles, viewer, personality) {
   const players = id('review-players');
   const summary = id('review-summary');
-  const key = JSON.stringify([viewer, personality, headers, report.entries.map(entry => [reviewGrade(entry), entry.pointLoss, entry.phase, entry.decided, entry.best?.score, entry.played?.score])]);
+  const key = JSON.stringify([viewer, personality, headers, currentOpenings()?.provenance.commit, report.entries.map(entry => [reviewGrade(entry), entry.pointLoss, entry.phase, entry.decided, entry.best?.score, entry.played?.score, entry.tactical])]);
   if (players.dataset.key === key) return;
   players.dataset.key = key;
   const seats = seatsFor(headers);
@@ -175,7 +177,34 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
     row.append(label, ...values.map(value => node('strong', 'rating-value mono', value)));
     metrics.append(row);
   }
-  summary.replaceChildren(highlights, breakdown, metrics, phases);
+  const narrative = reviewNarrative(report.entries, tiles, headers);
+  const timeline = node('section', 'review-tactical-summary');
+  if (narrative.turns.length || narrative.episodes.length) {
+    timeline.append(node('h2', '', 'How the game changed'));
+    if (narrative.turns.length) {
+      for (const event of narrative.turns) {
+        const title = event.type === 'equaliser' ? 'Position equalised' : (event.beneficiary === 'w' ? 'White' : 'Black') + ' took the advantage';
+        const jump = button(event.move + ' · ' + title, 'review-jump');
+        jump.dataset.reviewIndex = event.ply;
+        timeline.append(jump);
+      }
+    }
+    const evidence = node('details', 'tactical-details');
+    evidence.append(node('summary', '', 'Tactical findings · ' + narrative.episodes.length));
+    evidence.append(node('p', '', 'Findings from the searched or recorded lines. Each episode is counted once per side and outcome.'));
+    for (const [label, lifecycle] of [['Created', 'created'], ['Played out', 'executed'], ['Missed', 'missed'], ['Allowed', 'allowed'], ['Prevented', 'prevented']]) {
+      const found = narrative.episodes.filter(event => event.lifecycle === lifecycle);
+      if (!found.length) continue;
+      evidence.append(node('h3', '', label));
+      for (const event of found) {
+        const jump = button(momentName(report.entries[event.ply - 1]) + ' · ' + event.title, 'review-jump');
+        jump.dataset.reviewIndex = event.ply;
+        evidence.append(jump);
+      }
+    }
+    if (narrative.episodes.length) timeline.append(evidence);
+  }
+  summary.replaceChildren(highlights, ...(timeline.childNodes.length ? [timeline] : []), breakdown, metrics, phases);
 }
 
 export function drawMoveGrade(entry, move, preview, dialogue) {
@@ -258,12 +287,13 @@ function buildReviewChart(chart, report, seek) {
     svg.append(mark('polygon', { points: part(paths[0].index) + ',56 ' + points + ' ' + part(paths.at(-1).index) + ',56', class: 'graph-fill' }),
       mark('polyline', { points, class: 'graph-line' }));
     for (const entry of paths) {
-      if (!historyGrade(entry)) continue;
-      const point = mark('circle', { cx: part(entry.index), cy: height(entry), r: 3,
+      if (!historyGrade(entry) && !entry.tactical?.length) continue;
+      const point = mark('circle', { cx: part(entry.index), cy: height(entry), r: entry.tactical?.length ? 4.5 : 3,
+        'data-tactical': entry.tactical?.length ? 'true' : 'false',
         'data-quality': historyGrade(entry)?.toLowerCase() ?? '', class: 'graph-point' });
       const tip = mark('title', {});
       tip.textContent = momentName(entry) + ' · ' + (historyGrade(entry) ?? 'Evaluation') + ' · ' +
-        displayFortune(entry.played.score, entry.color === 'w' ? 1 : -1) + ' for White';
+        displayFortune(entry.played.score, entry.color === 'w' ? 1 : -1) + ' for White' + (entry.tactical?.length ? ' · ' + entry.tactical[0].title : '');
       point.append(tip);
       svg.append(point);
     }
@@ -282,6 +312,17 @@ function buildReviewChart(chart, report, seek) {
   const selected = mark('circle', { r: 6, class: 'graph-point' });
   svg.append(cursor, selected);
   chart.append(svg, axis);
+  const events = report.entries.filter(entry => entry.tactical?.length);
+  if (events.length) {
+    const list = node('details', 'review-graph-events tactical-details');
+    list.append(node('summary', '', 'Tactical moments · ' + events.length));
+    for (const entry of events) {
+      const link = button(momentName(entry) + ' · ' + entry.tactical[0].title, 'review-graph-event');
+      link.addEventListener('click', () => seek(entry.index));
+      list.append(link);
+    }
+    chart.append(list);
+  }
   let previous;
   return {
     entries: report.entries,

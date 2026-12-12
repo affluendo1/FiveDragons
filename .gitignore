@@ -6,3 +6,5 @@ playwright-report/
 
 # Generated standalone workbook
 public/BestMove-Coach-Writing-Workbook-v2.html
+
+public/openings.json

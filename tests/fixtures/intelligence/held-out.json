@@ -1,0 +1,13 @@
+[
+  {"fen":"rnbqkbnr/ppppp1pp/8/5p2/4P3/6P1/PPPP1P1P/RNBQKBNR b KQkq - 0 2","san":"f4","present":[],"absent":["checkmate","fork","back-rank-mate"]},
+  {"fen":"6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1","san":"Rd8#","present":["back-rank-mate"],"absent":["smothered-mate","checkmate"]},
+  {"fen":"3r2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1","san":"Rd1#","present":["back-rank-mate"],"absent":["smothered-mate"]},
+  {"fen":"6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1","san":"Rd7","present":[],"absent":["back-rank-mate","smothered-mate"]},
+  {"fen":"3r2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1","san":"Rd2","present":[],"absent":["back-rank-mate"]},
+  {"fen":"4k3/q7/8/8/2N5/8/8/4K3 w - - 0 1","san":"Nd6+","present":["check"],"absent":["fork","checkmate"]},
+  {"fen":"4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1","san":"Nd6+","present":["fork","check"],"absent":["checkmate"]},
+  {"fen":"4k3/8/8/8/2n5/1R3Q2/8/4K3 b - - 0 1","san":"Nd2","present":["fork"],"absent":["checkmate","smothered-mate"]},
+  {"fen":"k7/8/8/3pP3/8/8/8/4K3 w - d6 0 1","san":"exd6","present":["en-passant"],"absent":["promotion","checkmate","discovered-check"]},
+  {"fen":"6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1","san":"Nf7#","present":["smothered-mate"],"absent":["back-rank-mate"]},
+  {"fen":"6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1","san":"Nc6","present":[],"absent":["smothered-mate","checkmate"]}
+]

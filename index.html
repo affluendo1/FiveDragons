@@ -44,6 +44,7 @@
           <div><span id="turn-icon" class="turn-icon"></span><strong id="turn">White to move</strong><span id="board-note" class="board-note"></span></div>
           <span id="move-number" class="mono move-number">Move 1</span>
         </div>
+        <button id="board-opening" class="text-button board-opening" type="button" data-action="openings" hidden></button>
         <div id="review-eval-slot" hidden></div>
         <div id="review-card-slot" hidden></div>
         <div id="analysis-top"></div>
@@ -78,7 +79,7 @@
           </div>
           <button class="icon-button" type="button" data-action="reset" aria-label="Reset board" title="Reset board"><span data-icon="reset"></span></button>
         </div>
-        <div class="board-tools"><button class="text-button" id="setup-button" type="button" data-action="setup">Set up position</button>
+        <div class="board-tools"><button class="text-button" type="button" data-action="openings">Openings</button><button class="text-button" id="setup-button" type="button" data-action="setup">Set up position</button>
         <button class="text-button board-history" type="button" data-action="history">
           <span data-icon="history"></span> Move history <small id="move-count" class="mono"></small>
         </button></div>
@@ -143,10 +144,17 @@
             <section id="tactics-panel" class="dock-slide" role="tabpanel" aria-labelledby="tactics-card">
               <div class="section-heading"><h2>Tactical ideas</h2></div>
               <div id="tactics-stack" class="tactics-stack"></div>
-              <div id="tactic-preview" class="tactic-preview" hidden>
+              <div id="tactic-preview" class="tactic-preview" tabindex="-1" aria-label="Tactical demonstration" hidden>
                 <div class="table-frame"><div id="tactic-table" class="table" aria-hidden="true"></div><svg id="tactic-arrows" class="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg></div>
                 <p id="tactic-caption" aria-live="polite"></p>
-                <div class="play-tools"><button id="tactic-prev" class="button" type="button" data-action="tactic-prev">Back</button><button id="tactic-next" class="button" type="button" data-action="tactic-next">Next move</button></div>
+                <p id="tactic-material"></p>
+                <div class="tactic-controls">
+                  <button class="button" type="button" data-action="tactic-reset">Reset</button>
+                  <button id="tactic-prev" class="button" type="button" data-action="tactic-prev">Back</button>
+                  <button id="tactic-play" class="button" type="button" data-action="tactic-play">Play line</button>
+                  <button id="tactic-next" class="button" type="button" data-action="tactic-next">Next</button>
+                </div>
+                <button id="tactic-study" class="text-button" type="button" data-action="tactic-study">Study on analysis board</button>
               </div>
             </section>
           </div>
@@ -236,6 +244,7 @@
 
     <div class="workspace" id="play-workspace" hidden>
       <section class="board-area play-board" aria-label="Chess game">
+        <button id="play-opening" class="text-button board-opening" type="button" data-action="openings" hidden></button>
         <div id="play-top"></div>
         <div class="table-frame">
           <div id="play-table" class="table" role="group" aria-label="Game chessboard"></div>
@@ -294,6 +303,15 @@
     </div>
     <footer><span>BestMove Chess · 1.12.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
   </main>
+
+  <dialog id="opening-dialog" class="opening-dialog" aria-labelledby="opening-title">
+    <form method="dialog" class="opening-heading"><h2 id="opening-title">Opening explorer</h2><button class="button">Close</button></form>
+    <label for="opening-search">Opening name or ECO code</label>
+    <input id="opening-search" type="search" autocomplete="off" placeholder="Sicilian, Najdorf, B90">
+    <p id="opening-results-status" role="status"></p>
+    <div id="opening-results"></div>
+    <button id="opening-more" class="button" type="button" hidden>Show more openings</button>
+  </dialog>
 
   <dialog id="share-dialog" aria-labelledby="share-title"><div class="dialog-shell">
     <div class="dialog-header"><h2 id="share-title">Share game</h2><button type="button" class="icon-button" data-action="close" aria-label="Close share"><span data-icon="close"></span></button></div>

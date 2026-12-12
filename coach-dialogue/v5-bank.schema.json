@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BestMove Coach Dialogue Bible v5",
+  "type": "object",
+  "required": ["version", "variants"],
+  "properties": {
+    "version": {"const": "5"},
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "scenario", "voice", "slot", "template", "approved"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "scenario": {"type": "string", "pattern": "^[a-z]+[.][a-z-]+$"},
+          "voice": {"enum": ["enthusiastic", "analytical", "uninterested", "uninterested-but-interested"]},
+          "slot": {"enum": ["primary", "secondary", "opening", "continuation", "consequence", "comparison", "reaction", "character", "turning-point", "transition", "closing"]},
+          "template": {"type": "string", "minLength": 1},
+          "approved": {"type": "boolean"},
+          "notes": {"type": "string"},
+          "claimIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

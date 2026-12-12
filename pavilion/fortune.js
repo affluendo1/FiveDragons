@@ -110,15 +110,20 @@ export function classifyTile(best, played, second, brilliant = false, legalMoves
   const bestChance = expectedScore(baseline, evidence.rating);
   const actualChance = expectedScore(actual, evidence.rating);
   if (best.pv[0] === played.pv[0]) {
-    if (brilliant && best.depth >= 13) return { label: 'Brilliant', loss, pointLoss: 0 };
     const secondChance = second && expectedScore(second.score, evidence.rating);
-    const great = second && best.depth >= 12 && best.depth === second.depth &&
+    const comparable = second && best.depth === second.depth && !best.score.bound && !second.score.bound &&
+      !best.bound && !second.bound;
+    const onlySurvival = comparable && best.depth >= 14 && second.score.type === 'mate' &&
+      second.score.value < 0 && bestChance >= .30;
+    const onlyDrawing = comparable && best.depth >= 14 && bestChance >= .44 && bestChance <= .60 &&
+      secondChance < .28 && fortuneLoss(baseline, second.score) >= 125;
+    const great = (onlySurvival || onlyDrawing) || comparable && best.depth >= 12 && best.depth === second.depth &&
       fortuneLoss(baseline, second.score) >= 125 &&
       bestChance - secondChance >= .16 && bestChance >= .38 && secondChance < .76;
-    return { label: great ? 'Great' : 'Best', loss, pointLoss: 0 };
+    return { label: brilliant && best.depth >= 13 ? 'Brilliant' : great ? 'Great' : 'Best', loss, pointLoss: 0 };
   }
   if (baseline.type === 'cp' && actual.type === 'cp' && loss <= 12 && bestChance - actualChance < .034) {
-    return { label: 'Best', loss, pointLoss: 0 };
+    return { label: brilliant && best.depth >= 13 ? 'Brilliant' : 'Best', loss, pointLoss: 0 };
   }
 
   const pointLoss = Math.max(0, bestChance - actualChance);
@@ -141,6 +146,7 @@ export function classifyTile(best, played, second, brilliant = false, legalMoves
   const opportunity = missedDraw ? 'drawing-checks' : missedMate ? 'mate' : missedWin ? 'material' : undefined;
   let label = suddenlyMated ? 'Blunder' : opportunity ? 'Miss' : standardGrade(pointLoss + conversionLoss);
   if (evidence.materialLoss >= 2 && loss >= 130 && pointLoss < .12) label = pointLoss < .085 ? 'Inaccuracy' : 'Mistake';
+  if (brilliant && best.depth >= 13 && ['Excellent', 'Good'].includes(label)) label = 'Brilliant';
   return { label, loss, pointLoss, conversionLoss, opportunity };
 }
 

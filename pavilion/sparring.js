@@ -1,12 +1,13 @@
+import { inspectLine } from './chess-evidence.js';
+import { showOpening } from './openings.js';
 import { River, handStatus, tileCode } from './hand.js';
 import { Jade } from './jade.js';
 import { botTurnPlan, humanTile } from './sparring-style.js';
-import { describeTile, readLine } from './lantern.js';
+import { readLine } from './lantern.js';
 import { coachBoardNote } from './coach-dialogue.js';
 import { materialWind } from './open-wall.js';
 import { opposite, showSeats } from './seats-bar.js';
 import { canMateOnTime, clockText, queuedSteps, resolveQueued } from './sparring-rules.js';
-import { tileIdea } from './tile-ideas.js';
 import { paintedArrows, TileTable, tileNames } from './tile-table.js';
 
 const engineUrl = import.meta.env.BASE_URL + 'jade/stockfish-18-lite-single.js';
@@ -136,6 +137,7 @@ export class Sparring {
       : { hand: this.river.replay(ply), tiles: this.river.tiles, index: ply };
     this.board.inputColor = this.local ? this.river.hand.turn() : this.side;
     this.board.show(shown.hand, this.river.tiles[ply - 1], display, !this.live() || shown !== this.river);
+    showOpening(this.find('#play-opening'), this.river, ply);
     showSeats([this.find('#play-top'), this.find('#play-bottom')], shown, display.flipped ? 'b' : 'w', this.names, display, this.started);
     this.paintHistory();
     const mover = this.local ? this.names[this.river.hand.turn()] + ' to move' : 'Your turn';
@@ -313,10 +315,11 @@ export class Sparring {
       const line = lines[0];
       const move = readLine(hand.fen(), line.pv.slice(0, 1))[0];
       if (!move) return;
-      const idea = tileIdea(move);
+      const evidence = inspectLine(hand.fen(), line);
+      const idea = evidence?.rootMotifs[0];
       const gain = materialWind(hand.fen(), line);
-      this.hintLine = { line, move, kind: line.score.type === 'mate' && line.score.value > 0 ? 'a mating attack'
-        : idea ? idea.kind.toLowerCase() : gain ? 'a material-winning sequence' : null };
+      this.hintLine = { line, move, evidence, kind: line.score.type === 'mate' && line.score.value > 0 ? 'a mating attack'
+        : idea ? idea.headline.toLowerCase() : gain ? 'a material-winning sequence' : null };
       this.paintHint();
       this.paintMarks();
     }).catch(() => {});
@@ -338,13 +341,13 @@ export class Sparring {
     button.disabled = !ready || this.hintStage === 3;
     button.textContent = this.hintStage === 2 ? 'Show the move' : 'Another hint';
     if (!ready) { hint.textContent = 'I’ll offer a hint when it’s your turn.'; return; }
-    const { kind, move } = this.hintLine;
+    const { kind, move, evidence } = this.hintLine;
     if (this.hintStage === 0) hint.textContent = kind ? 'Can you spot the tactic?' : 'Ask for a hint if you get stuck.';
     if (this.hintStage === 1) hint.textContent = kind ? 'Look for ' + (kind.startsWith('a ') ? kind : 'a ' + kind) + '.' : 'Compare a move that develops a piece with your forcing moves.';
     if (this.hintStage === 2) hint.textContent = 'Look at the ' + tileNames[move.piece] + ' on ' + move.from + '.';
     if (this.hintStage === 3) {
-      const note = coachBoardNote(move);
-      hint.textContent = 'Try ' + move.san + '. ' + (note ?? describeTile(move) + '.');
+      const note = evidence?.rootMotifs.slice(0, 2).map(item => item.explanation).join(' ') || coachBoardNote(move);
+      hint.textContent = 'Try ' + move.san + '. ' + (note ?? 'Watch how your opponent replies.');
     }
   }
 

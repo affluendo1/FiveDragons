@@ -1,3 +1,4 @@
+import { loadOpenings, showOpening } from './openings.js';
 import '@fontsource/cormorant-garamond/latin-600.css';
 import '@fontsource-variable/inter/wght.css';
 import './tiles.css';
@@ -13,21 +14,21 @@ import { River, handStatus, tileCode } from './hand.js';
 import { FourWinds } from './four-winds.js';
 import { displayFortune, fortuneGauge, fortuneValue, spectrumNames } from './fortune.js';
 import { normalizePavilion, openPavilion, sealPavilion, visibleLines, windBudget } from './pavilion.js';
-import { faceSource, paintedArrows, TileTable } from './tile-table.js';
+import { faceSource, paintedArrows, tileNames, TileTable } from './tile-table.js';
 import { seal } from './icons.js';
 import { describeTile, Lantern, readLine } from './lantern.js';
 import { Fan } from './fan.js';
-import { materialWind } from './open-wall.js';
+import { materialWind, windName } from './open-wall.js';
 import { fullJadeRequested, recoverReview, switchJadeReview } from './jade-review.js';
 import { Sparring } from './sparring.js';
 import { showSeats, opposite } from './seats-bar.js';
 import { openGameScrolls } from './game-scrolls.js';
-import { collectIdeas } from './tile-ideas.js';
+import { tacticalEpisodes, inspectLine } from './chess-evidence.js';
 import { positionEditor } from './position-editor.js';
 import { reviewArrows } from './ledger.js';
 import { historyGrade, reviewGrade, reviewTrail } from './review-trail.js';
 import { drawMoveGrade, drawReviewChart, drawReviewOverview, gradeBadge } from './review-screen.js';
-import { coachBoardNote, coachPreview, planCoachReview } from './coach-dialogue.js';
+import { coachPreview, planCoachReview } from './coach-dialogue.js';
 
 const byId = id => document.getElementById(id);
 const create = (tag, cls, content) => {
@@ -79,6 +80,7 @@ let spectrumExpanded = false;
 let view = {};
 let promotion;
 let tacticPreview;
+let tacticTimer;
 let paintRequest;
 const board = new TileTable(tiles, arrowLayer, moves => {
   if (moves.length === 1) play(moves[0]);
@@ -195,6 +197,7 @@ function drawBoard() {
   const final = overview && current.tiles.at(-1);
   const hand = final ? new Chess(final.after) : variant?.hand ?? current.hand;
   const status = handStatus(hand);
+  showOpening(byId('board-opening'), current, overview ? current.tiles.length : current.index);
   const move = overview ? null : variant ? variant.move : current.tiles[current.index - 1];
   const bottom = pavilion.flipped ? 'b' : 'w';
   const names = { w: current.headers.White, b: current.headers.Black };
@@ -411,6 +414,7 @@ function drawAnalysis() {
     hover = null;
     spectrumExpanded = false;
     tacticPreview = null;
+    clearTimeout(tacticTimer);
   }
   const side = hand.turn() === 'w' ? 1 : -1;
   const lines = view.lines ?? [];
@@ -438,8 +442,6 @@ function drawAnalysis() {
   notice.hidden = !alert;
   notice.textContent = alert?.title ?? '';
   notice.dataset.tone = alert?.tone ?? '';
-  paintSection(tacticsStack, JSON.stringify([fen, view.tactics, view.offers, view.draws, view.plans, alert, lines.map(line => line.pv.slice(0, 2)), pavilion.tactics, pavilion.flipped, pavilion.pieces]),
-    container => drawTactics(container, fen, alert));
   if (alert?.urgent && alertedPosition !== fen) {
     alertedPosition = fen;
     if (positionFan.index !== 2) {
@@ -450,7 +452,14 @@ function drawAnalysis() {
     if (positionFan.index === 2) positionFan.select(alertReturn, false);
     alertReturn = undefined;
   }
-  drawTacticPreview(fen);
+  if (positionFan.index === 2) {
+    paintSection(tacticsStack, JSON.stringify([fen, view.tactics, view.offers, view.draws, view.plans, view.features, alert, lines.map(line => [line.depth, line.score, line.pv]), pavilion.tactics, pavilion.flipped, pavilion.pieces]),
+      container => drawTactics(container, fen, alert));
+    drawTacticPreview(fen);
+  } else {
+    clearTimeout(tacticTimer);
+    tacticTimer = undefined;
+  }
   refreshArrows();
 }
 
@@ -487,7 +496,12 @@ function drawSpectrum(container, fen) {
   const coverage = scan?.entries ? scan.count + ' of ' + view.legalCount + ' legal moves · Depth ' + scan.depth : '';
   if (coverage) container.append(create('p', 'section-note spectrum-coverage',
     coverage + ' · Separate from the Lines search'));
-  container.append(create('p', 'section-note', 'Distance right shows loss against the best move on a compressed scale. Relative labels describe rank.'));
+  const threat = view.lines?.[0]?.score;
+  if (threat?.type === 'mate' && threat.value !== 0) {
+    const jump = actionButton('See the mating line', 'tactical-alert', 'text-button');
+    if (pavilion.tactics) container.append(jump);
+  }
+  container.title = 'Distance to the right shows evaluation loss on a compressed scale.';
   const recorded = river().tiles[river().index];
   const played = recorded && scan?.field?.find(line => line.pv[0] === tileCode(recorded));
   if (played) {
@@ -622,7 +636,7 @@ function tacticalAlert(hand, best, end) {
     urgent: true, text: offer.text, pv: offer.pv, rootReply: true,
   };
   const candidate = view.offers?.ideas[0];
-  if (candidate) return { title: ' have a possible brilliant sacrifice', side: hand.turn(),
+  if (candidate) return { title: ' may have a sacrifice', side: hand.turn(),
     tone: 'brilliant', urgent: true, text: candidate.text, pv: candidate.pv };
   const gain = materialWind(hand.fen(), best);
   if (gain) return { title: ' can win material', side: hand.turn(), tone: 'good', urgent: true,
@@ -631,119 +645,202 @@ function tacticalAlert(hand, best, end) {
   return null;
 }
 
+const tacticConfidence = {
+  verified: 'Verified on the board', forced: 'All legal replies checked',
+  'engine-supported': 'Engine-supported', conditional: 'Depends on the reply',
+  geometric: 'Board pattern', unresolved: 'Consequence unresolved',
+};
+
 function drawTacticPreview(fen) {
   const preview = byId('tactic-preview');
-  preview.hidden = !tacticPreview || !pavilion.tactics;
+  preview.hidden = !tacticPreview || tacticPreview.fen !== fen || !pavilion.tactics;
   if (preview.hidden) return;
-  const moves = readLine(fen, tacticPreview.pv);
-  const index = tacticPreview.index;
-  const move = moves[index];
-  if (!move) { preview.hidden = true; return; }
-  const hand = new Chess(move.before);
-  tacticBoard.show(hand, undefined, pavilion, true);
-  tacticBoard.mark(tileCode(move), tacticPreview.tone);
+  const { episode, index, tone } = tacticPreview;
+  const step = episode.steps[index];
+  const following = episode.steps[index + 1];
+  const hand = new Chess(step?.move.after ?? fen);
+  tacticBoard.show(hand, step?.move, pavilion, true);
+  if (step) tacticBoard.mark(step.code, tone);
+  const findings = (step ?? following)?.findings ?? [];
+  const targets = (step ? findings : []).flatMap(item => item.targets.map(piece => piece.square));
+  const attackers = (step ? findings : []).flatMap(item => item.attackers.map(piece => piece.square));
   for (const [square, cell] of tacticBoard.cells) {
-    cell.toggleAttribute('data-tactic-target', tacticPreview.targets?.includes(square));
+    cell.toggleAttribute('data-tactic-target', targets.includes(square));
+    cell.toggleAttribute('data-tactic-attacker', attackers.includes(square));
   }
-  paintedArrows(byId('tactic-arrows'), [{ code: tileCode(move), tone: tacticPreview.tone, selected: true }], pavilion, false);
-  const note = coachBoardNote(move);
-  byId('tactic-caption').textContent = (index ? 'After ' + describeTile(moves[index - 1]) + ' · ' : '') +
-    describeTile(move) + (note ? '. ' + note : '');
-  byId('tactic-prev').disabled = index === 0;
-  byId('tactic-next').disabled = index + 1 >= moves.length;
+  const rays = step ? findings.filter(item => item.id.startsWith('discovered') && item.attackers[0] && item.targets[0])
+    .map(item => ({ code: item.attackers[0].square + item.targets[0].square, tone, selected: true })) : [];
+  paintedArrows(byId('tactic-arrows'), following ? [{ code: following.code, tone, selected: true }, ...rays] : rays,
+    pavilion, false);
+  const relevant = step?.move.san.endsWith('#') ? findings.filter(item => item.id.endsWith('mate')) : findings;
+  const context = [...new Set(relevant.slice(0, 2).map(item => item.explanation))].join(' ');
+  const captured = step?.move.captured && !context &&
+    windName(step.move.color) + ' takes the ' + tileNames[step.move.captured] + ' on ' + step.capturedSquare + '.';
+  const progress = step ? step.move.san + ' · ' + (index + 1) + '/' + episode.steps.length : 'Starting position';
+  byId('tactic-caption').textContent = progress + (context || captured ? '. ' + (context || captured) :
+    following ? '. Next is ' + following.move.san + '.' : '. End of the illustrated line.');
+  const ledger = byId('tactic-material');
+  ledger.textContent = step && step.balance ? (step.balance > 0 ? windName(episode.beneficiary) :
+    windName(episode.disadvantaged)) + ' gained ' + Math.abs(step.balance) + ' material in this line' : '';
+  byId('tactic-prev').disabled = index < 0;
+  byId('tactic-next').disabled = !following;
+  byId('tactic-play').textContent = tacticTimer ? 'Pause' : 'Play line';
+  byId('tactic-study').disabled = index < 0;
+}
+
+function openTactic(fen, episode, tone, focus = true) {
+  clearTimeout(tacticTimer);
+  tacticTimer = undefined;
+  tacticPreview = { episode, fen, index: -1, tone };
+  drawTacticPreview(fen);
+  const preview = byId('tactic-preview');
+  if (focus) {
+    preview.focus({ preventScroll: true });
+    preview.scrollIntoView({ block: 'nearest' });
+  }
 }
 
 function drawTactics(container, fen, alert) {
+  const tab = byId('tactics-card');
+  tab.classList.remove('has-findings');
+  byId('tactic-indicator').textContent = '';
   if (!pavilion.tactics) {
-    byId('tactic-indicator').textContent = '';
-    container.append(create('p', 'panel-message', 'Turn on tactical alerts in Settings.'));
+    container.append(create('p', 'panel-message', 'Enable tactical alerts in Settings to analyse this position.'));
     return;
   }
-  const bottom = pavilion.flipped ? 'b' : 'w';
-  const mover = river().hand.turn();
-  const tactics = view.tactics;
-  const discoveries = tactics?.discoveries ?? [];
-  const threats = discoveries.map(({ code, entry }) => [code, ...entry.pv]);
-  const ideas = collectIdeas(fen, (view.lines ?? []).filter(line => line.depth >= 5), threats);
-  const groups = Object.fromEntries(['Alerts', 'Your tactics', 'What to watch for'].map(label => {
-    const group = create('section', 'idea-group');
-    group.append(create('h3', 'wind-title', label));
-    container.append(group);
-    return [label, group];
-  }));
-  let count = 0;
-  const card = (group, { title, tone, text, pv, index = 0, targets }) => {
-    const panel = create('article', 'idea-card');
+  const replies = view.tactics?.discoveries ?? [];
+  const lines = [...(view.lines ?? [])];
+  const branches = (view.offers?.ideas ?? []).flatMap(offer => {
+    const primary = lines.find(line => line.pv[0] === offer.pv[0]);
+    return primary ? [{ ...primary, pv: offer.pv }] : [];
+  });
+  const episodes = tacticalEpisodes(fen, lines, replies, branches);
+  const used = new Set();
+  function card(episode, order) {
+    const tone = episode.trigger ? 'blunder' : 'best';
+    const panel = create('article', 'tactical-episode');
     panel.dataset.tone = tone;
-    const move = pv && readLine(fen, pv.slice(0, index + 1)).at(-1);
-    const heading = create('strong', '', title);
-    if (move) {
-      const button = create('button', 'idea-open');
-      button.type = 'button';
-      button.dataset.focusCode = pv.join(' ') + '/' + index;
-      const piece = create('img');
-      piece.alt = '';
-      piece.src = faceSource({type: move.piece, color: move.color}, pavilion.pieces);
-      button.append(piece, heading, create('b', 'idea-arrow', '↗'));
-      button.addEventListener('click', () => {
-        tacticPreview = { pv, tone, index, targets };
-        drawTacticPreview(fen);
-        if (matchMedia('(max-width: 735px)').matches) byId('tactic-preview').scrollIntoView({ block: 'nearest', behavior: 'instant' });
-      });
-      panel.append(button);
-    } else panel.append(heading);
-    if (text) panel.append(create('p', '', text));
-    group.append(panel);
-    count++;
-  };
-  if (alert) card(groups.Alerts, { ...alert,
-    index: !alert.rootReply && alert.side && alert.side !== mover && alert.pv?.length > 1 ? 1 : 0 });
-  const offer = view.offers?.reply;
-  if (offer && !alert?.rootReply) card(groups.Alerts, { title: (offer.move.color === bottom ? 'Your offer · ' : 'Opponent’s offer · ') +
-    (offer.kind === 'Sacrifice' ? 'Dangerous sacrifice' : offer.kind), text: offer.text, pv: offer.pv,
-    tone: offer.kind === 'Trade' ? 'average' : offer.kind === 'Blunder' ? 'good' : 'brilliant' });
-  for (const candidate of view.offers?.ideas ?? []) {
-    if (candidate.pv === alert?.pv) continue;
-    card(groups.Alerts, { title: mover === bottom ? 'Try a sacrifice' : 'Watch for a sacrifice',
-      text: candidate.text, pv: candidate.pv, tone: 'brilliant' });
-  }
-  if (tactics?.opportunity) {
-    const { entry, confirmed } = tactics.opportunity;
-    card(groups.Alerts, { title: mover === bottom
-      ? confirmed ? 'Brilliant sacrifice available' : 'Possible sacrifice'
-      : confirmed ? 'Watch for a brilliant sacrifice' : 'Watch for a possible sacrifice',
-      tone: 'brilliant', pv: entry.pv, text: 'The engine finds compensation for the material given up.' });
-  }
-  for (const [index, discovery] of discoveries.entries()) {
-    card(groups.Alerts, { title: mover === bottom ? discovery.special ? 'Watch for a sacrifice' : 'Watch for a mating trap'
-      : discovery.special ? 'Sacrifice if the opponent slips' : 'Mate if the opponent slips',
-      tone: mover === bottom ? 'blunder' : 'best', pv: threats[index], index: 1,
-      text: discovery.provisional ? 'Possible in the early search.' : 'This needs the first move in the preview.' });
-  }
-  const trap = view.draws?.routes.find(route => !route.forced && route.pv.join() !== alert?.pv?.join());
-  if (trap) card(groups.Alerts, { title: 'Draw trap by ' + drawName(trap.kind), tone: 'average', pv: trap.pv,
-    text: 'This needs the replies shown in the preview.' });
-  for (const idea of ideas.filter(idea => idea.color === bottom).slice(0, 5)) {
-    card(groups['Your tactics'], { ...idea, tone: 'good', text: coachBoardNote(idea.move) ?? idea.detail, index: idea.pv.length - 1 });
-  }
-  for (const idea of ideas.filter(idea => idea.color !== bottom).slice(0, 5)) {
-    card(groups['What to watch for'], { ...idea, title: 'Opponent can ' + idea.title[0].toLowerCase() + idea.title.slice(1),
-      tone: 'bad', text: coachBoardNote(idea.move) ?? idea.detail, index: idea.pv.length - 1 });
-  }
-  for (const [label, color] of [['Your tactics', bottom], ['What to watch for', opposite(bottom)]]) {
-    const group = groups[label];
-    const plan = view.plans?.find(side => side.color === color)?.plans[0];
-    if (group.children.length === 1 && plan) {
-      const details = create('details', 'idea-plan');
-      details.append(create('summary', '', label === 'Your tactics' ? 'Longer-term plan · ' + plan.title : 'Opponent’s plan · ' + plan.title),
-        create('p', '', label === 'Your tactics' ? plan.text : plan.counter));
-      group.append(details);
+    panel.toggleAttribute('data-featured', order === 0);
+    const primary = episode.rootMotifs[0] ?? episode.motifs[0];
+    const context = episode.trigger
+      ? 'Danger after ' + episode.steps[0].move.san
+      : order === 0 ? 'Key opportunity' : 'Another option';
+    const confidence = episode.rootMotifs.some(item => item.status === 'forced') ? 'forced' :
+      !episode.mate && !episode.engineMate && !episode.material.commitment && !episode.gainsMaterial &&
+        episode.rootMotifs.every(item => item.status === 'geometric') ? 'geometric' : episode.status;
+    panel.append(create('p', 'tactical-context', context + ' · ' + windName(episode.beneficiary)),
+      create('h3', '', primary?.headline ?? (episode.engineMate ? 'Mating line' : 'Material in the line')),
+      create('p', 'tactical-move', episode.move.san + ' · ' + (tacticConfidence[confidence] ?? 'Illustrated line')));
+    const allFacts = [...episode.rootMotifs, ...episode.motifs.filter(item => item.step > episode.trigger && item.step <= episode.trigger + 2)];
+    const selectedFacts = episode.move.san.endsWith('#') ? allFacts.filter(item => item.id.endsWith('mate')) : allFacts;
+    const facts = [...new Map(selectedFacts.map(item => [item.id, item])).values()];
+    for (const fact of facts.slice(0, 2)) panel.append(create('p', 'tactical-explanation', fact.explanation));
+    const outcome = episode.mate ? 'The shown line ends in checkmate.' : episode.gainsMaterial
+      ? windName(episode.beneficiary) + ' gains material by the end of the shown line.'
+      : episode.rootMotifs.every(item => item.status === 'geometric') ? 'The pattern is visible. A material gain has not been established.' : '';
+    if (outcome) panel.append(create('p', 'tactical-outcome', outcome));
+    const show = actionButton('Demonstrate', 'tactic-demo');
+    show.dataset.focusCode = episode.id;
+    show.addEventListener('click', () => openTactic(fen, episode, tone));
+    panel.append(show);
+    const details = create('details', 'tactical-details');
+    details.append(create('summary', '', 'Line and defences'),
+      create('p', 'tactical-san', episode.steps.map(step => step.move.san).join(' ')));
+    if (episode.engine.depth) details.append(create('p', '', 'Search depth ' + episode.engine.depth + '.'));
+    const shown = episode.steps[episode.trigger + 1]?.code;
+    const alternatives = episode.defences.filter(move => move.code !== shown);
+    if (alternatives.length) {
+      details.append(create('p', '', alternatives.length === 1 ? 'One other legal reply' : alternatives.length + ' other legal replies'));
+      const controls = create('div', 'tactical-replies');
+      for (const reply of alternatives) {
+        const option = actionButton(reply.san, 'tactic-demo');
+        option.title = episode.alternatives.some(item => item.continuation[episode.trigger + 1] === reply.code)
+          ? 'Replay the searched reply' : 'Preview this legal reply';
+        option.addEventListener('click', () => {
+          const pv = [...episode.continuation.slice(0, episode.trigger + 1), reply.code];
+          const checked = episode.alternatives.find(item => item.continuation[episode.trigger + 1] === reply.code);
+          const demonstration = checked ?? inspectLine(fen, { pv }, { trigger: episode.trigger, source: 'legal' });
+          if (demonstration) openTactic(fen, demonstration, tone);
+        });
+        controls.append(option);
+      }
+      details.append(controls);
     }
+    if (facts.length > 2) details.append(create('p', '', 'Also in this line: ' + facts.slice(2).map(item => item.headline).join(', ') + '.'));
+    panel.append(details);
+    container.append(panel);
   }
-  for (const group of Object.values(groups)) if (group.children.length === 1) group.remove();
-  byId('tactic-indicator').textContent = count ? String(count) : '';
-  byId('tactics-card').classList.toggle('has-findings', Boolean(count));
-  if (!container.children.length) container.append(create('p', 'panel-message', 'No tactical ideas found in this position.'));
+  for (const episode of episodes.slice(0, 5)) {
+    used.add(episode.continuation[0]);
+    card(episode, used.size - 1);
+  }
+  if (alert?.pv?.length && !used.has(alert.pv[0])) {
+    const demonstration = inspectLine(fen, { pv: alert.pv });
+    const feature = create('article', 'tactical-episode');
+    feature.append(create('h3', '', alert.title), create('p', 'tactical-explanation', alert.text));
+    if (demonstration) {
+      const show = actionButton('Demonstrate', 'tactic-demo');
+      show.addEventListener('click', () => openTactic(fen, demonstration, alert.tone));
+      feature.append(show);
+    }
+    container.prepend(feature);
+  }
+  if (container.children.length) {
+    tab.classList.add('has-findings');
+    byId('tactic-indicator').textContent = String(container.children.length);
+  } else {
+    const working = !view.error && !handStatus(river().hand).ended && (!view.lines?.length || view.tactics?.working);
+    container.append(create('p', 'panel-message', view.error ? 'Tactical search is unavailable.' :
+      working ? 'Checking candidate moves and replies…' : 'No significant tactic found in the checked lines.'));
+  }
+  const plans = view.plans?.filter(side => side.plans.length);
+  const features = view.features ?? [];
+  if (plans?.length || features.length) {
+    const details = create('details', 'tactical-details tactical-plans');
+    details.append(create('summary', '', 'Positional plans'));
+    for (const { color, plans: options } of plans ?? []) {
+      details.append(create('h4', '', windName(color)));
+      const observations = features.filter(item => item.color === color && item.id !== 'central-control').slice(0, 3);
+      for (const item of observations) details.append(create('strong', '', item.title), create('p', '', item.text));
+      for (const plan of options) details.append(create('strong', '', plan.title), create('p', '', plan.text));
+    }
+    container.append(details);
+  }
+}
+
+function controlTactic(action) {
+  const fen = river().hand.fen();
+  if (!tacticPreview || tacticPreview.fen !== fen) return;
+  const state = tacticPreview;
+  const end = state.episode.steps.length - 1;
+  const playing = Boolean(tacticTimer);
+  clearTimeout(tacticTimer);
+  tacticTimer = undefined;
+  if (action === 'tactic-study') {
+    if (state.index < 0) return;
+    const original = river();
+    const pv = state.episode.continuation;
+    if (active === 'main') branchBase = original.index;
+    branch = original.fork(pv, state.index + 1);
+    active = 'branch';
+    refresh();
+    return;
+  }
+  if (action === 'tactic-reset') state.index = -1;
+  if (action === 'tactic-prev') state.index = Math.max(-1, state.index - 1);
+  if (action === 'tactic-next') state.index = Math.min(end, state.index + 1);
+  if (action === 'tactic-play' && !playing) {
+    if (state.index === end) state.index = -1;
+    const advance = () => {
+      if (tacticPreview !== state || mode !== 'position' || positionFan.index !== 2 ||
+          !pavilion.tactics || river().hand.fen() !== fen) { tacticTimer = undefined; return; }
+      state.index++;
+      tacticTimer = state.index < end ? setTimeout(advance, 1050) : undefined;
+      drawTacticPreview(fen);
+    };
+    tacticTimer = setTimeout(advance, 450);
+  }
+  drawTacticPreview(fen);
 }
 
 function reviewVariant() {
@@ -1352,11 +1449,13 @@ document.addEventListener('click', event => {
   if (action === 'share-copy') copySharedGame();
   if (action === 'share-download') downloadSharedGame();
   if (action === 'study') explore();
-  if (action === 'setup') openEditor(river(), pavilion);
-  if ((action === 'tactic-prev' || action === 'tactic-next') && tacticPreview) {
-    tacticPreview = { ...tacticPreview, index: tacticPreview.index + (action === 'tactic-next' ? 1 : -1), targets: [] };
-    drawTacticPreview(river().hand.fen());
+  if (action === 'openings') {
+    openingDialog.showModal();
+    openingSearch.value = button.id.endsWith('-opening') ? button.textContent.split(' · ')[0] : '';
+    drawOpeningCatalogue();
   }
+  if (action === 'setup') openEditor(river(), pavilion);
+  if (action?.startsWith('tactic-') && action !== 'tactic-demo') controlTactic(action);
   if (action === 'tactical-alert') positionFan.select(2);
   if (action === 'spectrum-refine') fourWinds.start(river(), pavilion, handStatus(river().hand).ended, true);
   if (action === 'spectrum-cancel') fourWinds.start(river(), pavilion, handStatus(river().hand).ended);
@@ -1465,6 +1564,49 @@ document.addEventListener('keydown', event => {
   }
 });
 
+const openingDialog = byId('opening-dialog');
+const openingSearch = byId('opening-search');
+let openingOffset = 0;
+
+async function drawOpeningCatalogue(append = false) {
+  const results = byId('opening-results');
+  const status = byId('opening-results-status');
+  const more = byId('opening-more');
+  const query = openingSearch.value;
+  if (!append) { openingOffset = 0; results.replaceChildren(); }
+  try {
+    status.textContent = 'Loading openings…';
+    const catalogue = await loadOpenings();
+    if (query !== openingSearch.value || !openingDialog.open) return;
+    const { rows, total } = catalogue.search(query, openingOffset);
+    status.textContent = total ? total.toLocaleString() + ' matching lines' : 'No openings match that search.';
+    for (const row of rows) {
+      const detail = create('details', 'opening-result');
+      const label = create('summary', '', row.eco + ' · ' + row.name);
+      const load = create('button', 'button', 'Load in Analyse');
+      load.type = 'button';
+      load.addEventListener('click', () => {
+        openingDialog.close();
+        if (mode !== 'position') setMode('position');
+        branchBase = 0;
+        branch = River.fromPGN(row.pgn);
+        active = 'branch';
+        refresh();
+      });
+      detail.append(label, create('p', '', row.pgn), load);
+      results.append(detail);
+    }
+    openingOffset += rows.length;
+    more.hidden = openingOffset >= total;
+  } catch {
+    status.textContent = 'The opening catalogue could not be loaded. Reopen the explorer to retry.';
+    more.hidden = true;
+  }
+}
+
+openingSearch.addEventListener('input', () => drawOpeningCatalogue());
+byId('opening-more').addEventListener('click', () => drawOpeningCatalogue(true));
+
 function drawReleases() {
   const container = byId('release-notes');
   let list;
@@ -1490,3 +1632,8 @@ if (recovered) {
     setMode('review');
   } catch { refresh(); }
 } else refresh();
+
+loadOpenings().then(() => {
+  if (mode === 'play') sparring.paint();
+  else { drawBoard(); if (mode === 'review') drawReview(); }
+}).catch(() => {});

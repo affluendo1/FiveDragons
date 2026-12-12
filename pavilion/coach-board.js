@@ -1,7 +1,7 @@
 import { Chess } from 'chess.js';
 import { tileNames } from './tile-table.js';
 import { tileWorth } from './seats-bar.js';
-import { tileIdea } from './tile-ideas.js';
+import { inspectMove } from './chess-evidence.js';
 
 export const otherSide = side => side === 'w' ? 'b' : 'w';
 export const colorName = side => side === 'w' ? 'White' : 'Black';
@@ -43,9 +43,9 @@ function moveTargets(hand, move) {
     (piece.type === 'k' || tileWorth[piece.type] > (tileWorth[move.promotion ?? move.piece] ?? 0)));
 }
 
-export function forkAt(move, hand = new Chess(move.after), before = new Chess(move.before)) {
-  const targets = moveTargets(hand, move).sort((a, b) => (b.type === 'k' ? 20 : tileWorth[b.type]) - (a.type === 'k' ? 20 : tileWorth[a.type]));
-  if (targets.length < 2 || !targets.some(target => !before.attackers(target.square, move.color).includes(move.from))) return null;
+export function forkAt(move, hand = new Chess(move.after), before = new Chess(move.before), findings = inspectMove(move, before, hand)) {
+  const targets = [...findings.find(item => item.id === 'fork')?.targets ?? []].sort((a, b) => (b.type === 'k' ? 20 : tileWorth[b.type]) - (a.type === 'k' ? 20 : tileWorth[a.type]));
+  if (targets.length < 2) return null;
   const [first, second] = targets;
   return { target1: pieceAt(first), target2: pieceAt(second), target: pieceAt(second), square: second.square, royal: first.type === 'k' && second.type === 'q',
     targetA: tileNames[first.type], targetB: tileNames[second.type], targets };
@@ -57,18 +57,11 @@ export function mateCases(move, hand, before, history = []) {
   const options = [];
   const checkers = hand.attackers(square, move.color);
   const fields = { kingSquare: square, checkers: spoken(checkers.map(checker => 'the ' + pieceAt({ ...hand.get(checker), square: checker }))) };
-  const neighbors = [];
-  for (const file of 'abcdefgh') for (const rank of '12345678') {
-    if (file + rank !== square && fileDistance(file, square) <= 1 && Math.abs(rank - square[1]) <= 1) neighbors.push(file + rank);
-  }
-  if (move.piece === 'n' && checkers.length === 1 && checkers[0] === move.to &&
-      neighbors.every(target => hand.get(target)?.color === hand.turn())) {
+  const boardPatterns = inspectMove(move, before, hand);
+  if (boardPatterns.some(item => item.id === 'smothered-mate')) {
     options.push(coachCase('smothered-mate'), coachCase('checkmate-pattern', { motif: 'smothered mate' }));
   }
-  const backRank = hand.turn() === 'w' ? '1' : '8';
-  const forward = neighbors.filter(target => target[1] !== backRank);
-  if ('rq'.includes(move.piece) && checkers.includes(move.to) && move.to[1] === backRank && square[1] === backRank &&
-      forward.filter(target => hand.get(target)?.color === hand.turn()).length >= 2) {
+  if (boardPatterns.some(item => item.id === 'back-rank-mate')) {
     options.push(coachCase('back-rank'), coachCase('checkmate-pattern', { motif: 'back-rank mate' }));
   }
   if (checkers.length === 1 && checkers[0] !== move.to && 'brq'.includes(hand.get(checkers[0])?.type ?? '') &&
@@ -96,7 +89,8 @@ export function boardCases(move, before = new Chess(move.before), after = new Ch
     checker: checkers[0] && 'the ' + checkers[0], checkerA: checkers[0] && 'the ' + checkers[0],
     checkerB: checkers[1] && 'the ' + checkers[1] };
   if (checkers.length > 1) add('double-check', checkFields);
-  const fork = forkAt(move, after, before);
+  const shared = inspectMove(move, before, after);
+  const fork = forkAt(move, after, before, shared);
   if (fork) {
     if (move.promotion) add('promotion-tactic', fork);
     if (fork.royal) add('royal-fork', fork);
@@ -104,24 +98,16 @@ export function boardCases(move, before = new Chess(move.before), after = new Ch
     add(move.piece === 'n' ? 'knight-fork' : move.piece === 'p' ? 'pawn-fork' : 'fork', fork);
     add('fork', fork);
   }
-  const idea = tileIdea(move, before, after);
-  if (idea?.kind === 'Pin') {
-    const [target, pinnedKing] = idea.targets;
-    if (!before.attackers(target, move.color).includes(from)) {
-      add('pin', { piece: tileNames[after.get(target)?.type], square: target, kingSquare: pinnedKing });
+  for (const idea of shared) {
+    const [target, behind] = idea.targets;
+    if (idea.id === 'pin' && idea.subtype === 'absolute' && !before.attackers(target.square, color).includes(from)) {
+      add('pin', { piece: tileNames[target.type], square: target.square, kingSquare: behind.square });
     }
-  }
-  if (idea?.kind === 'Skewer') {
-    const target = idea.targets[1];
-    add('skewer', { piece: tileNames[after.get(target)?.type], square: target });
-  }
-  if (idea?.kind === 'Discovered attack' || idea?.kind === 'Discovered check') {
-    const [attackerSquare, square] = idea.targets;
-    add(idea.kind === 'Discovered check' ? 'discovered-check' : 'discovered-attack', {
-      target: pieceAt({ ...after.get(square), square }),
-      attackerAt: pieceAt({ ...after.get(attackerSquare), square: attackerSquare }),
-      square, piece: tileNames[after.get(square)?.type],
-    });
+    if (idea.id === 'skewer') add('skewer', { piece: tileNames[behind.type], square: behind.square });
+    if (idea.id === 'discovered-check' || idea.id === 'discovered-attack') {
+      add(idea.id, { target: pieceAt(target), attackerAt: pieceAt(idea.attackers[0]),
+        square: target.square, piece: tileNames[target.type] });
+    }
   }
   if (move.isEnPassant()) add('en-passant', { square: captureSquare(move) });
   if (move.promotion) add('promotion', { piece: name, square: to });

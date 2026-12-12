@@ -4,12 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/jade.mjs && vite",
-    "build": "node scripts/jade.mjs && node scripts/build-coach-workbook.mjs && vite build",
+    "dev": "npm run openings:build && node scripts/jade.mjs && vite",
+    "build": "npm run openings:build && node scripts/jade.mjs && node scripts/build-coach-workbook.mjs && vite build",
     "preview": "vite preview",
-    "test": "node scripts/build-coach-dialogue.mjs --check && node --test",
+    "test": "node scripts/import-openings.mjs && node scripts/build-coach-dialogue.mjs --check && node scripts/v5-manifest.mjs && node --test",
     "workbook:build": "node scripts/build-coach-workbook.mjs",
-    "coach:build": "node scripts/build-coach-dialogue.mjs"
+    "coach:build": "node scripts/build-coach-dialogue.mjs",
+    "openings:build": "node scripts/import-openings.mjs",
+    "coach:v5:manifest": "node scripts/v5-manifest.mjs --write",
+    "coach:v5:check": "node scripts/v5-manifest.mjs",
+    "intelligence:bench": "node scripts/intelligence-benchmark.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.1",
