@@ -1,3 +1,4 @@
+import { extendReview } from './coach-observe.js';
 import { installedCoach } from './coach-installation.js';
 import { comparisonForMove, variationComparison } from './review-variation.js';
 import { tacticalContinuation, episodeFact } from './review-results.js';
@@ -166,6 +167,7 @@ function buildPlan(moves, facts, viewer, voice, timeline, observe, resolver) {
         item.id === 'board-new-attack' || item.id.includes('exchange') || item.id.includes('recapture') ||
         item.id === 'position-reply-capture' || item.id === 'position-material-gain'),
       expanded: Boolean(resolver || debugCoach) });
+    if (resolver?.expandedReview) extendReview(plan,fact,moves,index);
     const desired = delivery.get(index) ?? 'observation';
     const state = {
       diagnostics: debugCoach ? plan.rejected : null, quiet, actualReply: fact.actualReply, claimOpen: fact.claimOpen,
@@ -205,6 +207,13 @@ function buildPlan(moves, facts, viewer, voice, timeline, observe, resolver) {
     if (decision) observe?.({ scenario: 'v5', eligible: [], decision });
     let line = decision?.message || (tactic && best(from(tactic)));
     if (line && tactic) line.tacticalKey = tactic.key;
+    // A verified recapture or real new defence is more instructive than
+    // another grade reaction. Preserve specialist events and opening calls.
+    if (!line && quiet && !opening && !gift && (!phase || phase==='normal') && !moves[index].promotion &&
+        !moves[index].isEnPassant() && !cases.some(item=>item.id.startsWith('tactic-'))) {
+      const concrete=byId('ordinary-recapture','board-new-defence','board-new-attack');
+      if (concrete) line=best(from(concrete).filter(option=>repeatPenalty(option,ledger)<65));
+    }
     if (!line && voice === spectator) {
       const major = cases.filter(item => spectatorCases.has(item.id));
       const lanes = terminal ? cases
@@ -294,6 +303,17 @@ function coachGame(entries, moves, headers) {
     plans.set(entries, game);
   }
   return game;
+}
+
+// A fresh presentation reads the original facts without entering the
+// selection ledger or advancing a personality's scheduled absence.
+export function reviewDetailPlan(entries, moves, headers, index, viewer, voice) {
+  const game=coachGame(entries,moves,headers);
+  const fact=game.facts[index];
+  const plan = planMove({moves,index,viewer,voice,entry:entries[index],grade:fact.grade,
+    opening:fact.opening,terminal:fact.terminal,quiet:fact.quiet});
+  extendReview(plan,fact,moves,index,true);
+  return {fact,plan,history:game.detailHistory??=new WeakMap()};
 }
 
 export function planCoachReview(entries, moves, headers = {}, viewer = 'both', personality = catalogue.defaultPersonality, observe, resolver = installedCoach) {

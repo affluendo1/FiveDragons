@@ -144,7 +144,10 @@ function bundle(dir){
   for(const token of ['test.tactical.discovered-attack','PINNED FILE','intelligence-phase5.test.js','approvalKeyInput','composition-compatibility.json']) assert.ok(!text.includes(token));
   const included=[...variants.keys()].filter(id=>text.includes(id));
   if(dir==='dist') assert.equal(included.length,0);
-  else assert.equal(included.length,artifact.compiled.length);
+  else {
+    // A later build may also stage new, independently guarded components.
+    for(const v of artifact.compiled)assert.ok(included.includes(v.id));
+  }
   return {bytes:raw.length,gzip:gzipSync(raw).length,ids:included.length};
 }
 const report={fileHash,decisions:artifact.counts,enabledForTests:enabled.length,coverage,examples,

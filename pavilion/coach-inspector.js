@@ -15,7 +15,7 @@ function raw(event) {
 // Whitelist chess data only. No headers, PGN, account, settings, URL or persistent identifiers.
 export function coachTrace(plan, message, decision, reason) {
   const { consumer, origin, ply, voice, viewer, actor, grade, legal, branch } = plan;
-  return { version: 1, catalogue: decision?.catalogue, beneficiary: plan.beneficiary, consumer, origin, ply, voice, viewer, actor, grade, branch: hash(branch),
+  return { version: 1, context:plan.context, catalogue: decision?.catalogue, beneficiary: plan.beneficiary, consumer, origin, ply, voice, viewer, actor, grade, branch: hash(branch),
     root: hash(plan.root), episode: hash(plan.episode), legal, priorMove: plan.event?.priorMove,
     ranked: (plan.ranked ?? []).slice(0, 8).map(row => ({ score: row.score, evidence: raw(row.event) })),
     claims: plan.claims.slice(0, 12).map(({ route, fields, provenance, atoms, scope, source, step, tense, lifecycle, mechanism }) =>

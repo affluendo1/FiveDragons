@@ -26,7 +26,7 @@ export function addClaim(plan, route, scope, fields, atoms, step = 0, options = 
   const branch = options.branch ?? plan.branch;
   const provenance = Object.fromEntries(Object.keys(values).map(field => [field,
     options.provenance?.[field] ?? source]));
-  plan.claims.push({ route, scope, fields: values, provenance, atoms, step, source, branch,
+  plan.claims.push({ route, slot:options.slot, scope, fields: values, provenance, atoms, step, source, branch,
     root: plan.root, ply: plan.ply, actor: plan.actor, viewer: plan.viewer, beneficiary: plan.beneficiary, episode: plan.episode,
     mechanism: plan.mechanism, lifecycle: plan.lifecycle, tense: options.tense ?? plan.tense });
 }
@@ -277,6 +277,7 @@ export function planMove({ moves, index, entry, grade, voice, viewer = 'both', r
     plan.rejected.push({ reason: 'invalid branch prefix' }); return plan;
   }
   if (stale || !currentProof(event,entry,moves,index,consumer)) { plan.rejected.push({ reason: 'stale entry' }); return plan; }
+  plan.validated = true;
   if (terminal) {
     const finish = inspectMove(move).find(item => item.status === 'verified' &&
       (mateRoutes.includes(item.id) || ['stalemate','insufficient-material'].includes(item.id)));

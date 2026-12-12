@@ -58,3 +58,18 @@ route('tactical.absolute-pin tactical.discovered-check tactical.double-check', '
 route('promotion.promotion promotion.underpromotion promotion.en-passant', 'legal', 'primary', 'move', 'legal queen promotion, minor/rook promotion or en passant with no stronger event', 'review');
 route('narrative.endgame-transition', 'verified', 'character', '', 'recorded change to four consecutive Endgame entries', 'summary');
 routes['variation.find-preferred'].slots.push('primary');
+
+// Phase 6 stays inside the Review consumer. Explain is a narrower delivery
+// context, never a relaxation of the evidence/tense contract.
+route('position.central-control position.doubled-rooks position.hanging-pawns position.king-safety',
+  'geometric', 'primary secondary', 'observation', 'new central attacks, connected rooks or changed pawn cover or structure', 'review');
+for (const id of ['outpost','doubled-pawns','open-file','semi-open-file','seventh-rank','pawn-chain','isolated-pawn'])
+  routes['position.' + id].slots.push('secondary');
+route('endgame.rook-behind-passer', 'geometric', 'primary', 'observation', 'new unobstructed support from behind a passed pawn', 'review');
+route('promotion.passed-pawn promotion.protected-passer promotion.connected-passers defence.blockade-passer',
+  'geometric', 'primary', 'move', 'advanced pawn has no enemy pawn ahead on the same or adjacent files, or opponent blocks its advance', 'review');
+route('tactical.battery', 'geometric', 'primary', 'move', 'aligned sliders aimed at a specific opposing target', 'review');
+route('tactical.countercheck', 'legal', 'primary', 'move', 'legally answers a check while checking the other king', 'review');
+route('delivery.quiet-evidence', 'geometric', 'primary', 'payoff', 'a newly attacked or supported piece, released line or changed mobility on this board', 'review');
+route('delivery.first-move-purpose', 'legal', 'primary', 'move payoff', 'a concrete legal change after the initiating move, without inferred intent', 'review');
+routes['delivery.alternative-line'].predicate = 'checked defensive contrast or distinct unrestricted first choice at matching depth in Explain';

@@ -69,8 +69,6 @@
 .grade-title .grade-san { margin: 0; font-size: 13px; }
 .grade-title .grade-label { color: var(--quality, var(--gold-bright)); padding-inline-start: 5px; border-inline-start: 1px solid var(--line); }
 .coach-score { margin-inline-start: auto; padding: 4px 6px; border-radius: 4px; background: var(--bar); font-size: 12px; }
-.review-preview-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; padding-block: 3px; }
-.review-preview-note .text-button { min-height: 32px; }
 #review-trail { grid-template-columns: repeat(3, minmax(0, 1fr)); border: 0; padding: 0; box-shadow: none; background: transparent; gap: 6px; }
 #review-trail .button { min-width: 0; min-height: 44px; padding-inline: 5px; background: var(--raised); border-radius: 8px; }
 #review-trail .button[aria-pressed='true'] { color: var(--gold-bright); border-color: var(--edge); }

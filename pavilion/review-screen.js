@@ -5,7 +5,6 @@ import { displayFortune } from './fortune.js';
 import { phaseNames } from './ledger.js';
 import { seatsFor, seatPortrait } from './seats.js';
 import { decisionSwing, momentName, reviewGrade, historyGrade, reviewChartValue, reviewError } from './review-trail.js';
-import { pearlLine } from './hand.js';
 import { seal } from './icons.js';
 import { coachHighlight, coachSummary } from './coach-dialogue.js';
 
@@ -212,12 +211,11 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
 
 export function drawMoveGrade(entry, move, preview, dialogue) {
   const panel = id('review-selection');
-  const best = preview === 'best';
-  const label = move ? best ? 'Best' : reviewGrade(entry) ?? 'Unrated' : null;
-  const score = best ? entry?.best?.score : entry?.played?.score;
-  const shown = best && entry?.best ? pearlLine(move.before, entry.best.pv.slice(0, 1))[0] ?? move : move;
+  const label = move ? reviewGrade(entry) ?? 'Unrated' : null;
+  const score = entry?.played?.score;
+  const shown = move;
   const reason = dialogue?.text;
-  const key = JSON.stringify([label, move?.before, shown?.san, score, reason, dialogue?.personality, dialogue?.events, dialogue?.absence, dialogue?.trace?.episode, dialogue?.trace?.viewer]);
+  const key = JSON.stringify([preview,label, move?.before, shown?.san, score, reason, dialogue?.personality, dialogue?.events, dialogue?.absence, dialogue?.trace?.episode, dialogue?.trace?.viewer]);
   if (panel.dataset.key === key) return;
   panel.dataset.key = key;
   panel.replaceChildren();
@@ -230,7 +228,7 @@ export function drawMoveGrade(entry, move, preview, dialogue) {
     const fullMove = move.before.split(' ')[5];
     heading.append(node('span', 'grade-san mono', fullMove + (shown.color === 'w' ? '. ' : '… ') + shown.san));
   } else heading.textContent = 'Starting position';
-  if (label) heading.append(node('span', 'grade-label', best ? 'Best move' : label));
+  if (label) heading.append(node('span', 'grade-label', label));
   title.append(heading);
   panel.dataset.quality = label?.toLowerCase() ?? '';
   if (score && move) {

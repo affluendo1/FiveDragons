@@ -3,9 +3,12 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {manifest,manifestHash,fingerprint,compileBank,digest} from './coach-compiler.mjs';
 import {routes,blockedState} from '../pavilion/coach-routes.js';
-import {bank,enabled,stage,fixtures,sidecar,proofHash,proposal,fileHash} from './phase5-candidate.mjs';
+const current=process.argv.includes('--phase6');
+const {bank,enabled,stage,fixtures,sidecar,proofHash,proposal,fileHash}=current
+  ? await import('./phase6-candidate.mjs') : await import('./phase5-candidate.mjs');
 const read = path => JSON.parse(readFileSync(path));
-const data = 'docs/phase5/';
+const data = current?'docs/phase6/':'docs/phase5/';
+const archive=new Map(current?read('docs/phase5/audit.json').records.map(v=>[v.id,v.decision]):[]);
 const json = (name,value) => writeFileSync(data+name+'.json',JSON.stringify(value,null,2)+'\n');
 const csv = (name,rows) => {
   const keys=Object.keys(rows[0]);
@@ -31,9 +34,10 @@ const records=bank.variants.map((v,i)=>{
     special||blockedState[scenario]?'defer consumer':!rule||missing.length||!rule.slots.includes(slot)?'needs bridge':
       diagonalError||reasons.includes('claim review')||note.flags?'needs prose review':'needs use and fixture review';
   const blockers=[...reasons,...(diagonalError?['blocked flights are orthogonal to the king']:[]),...(note.flags?['technical vocabulary']:[]),...(!g?['no paired proof for this ID']:[])];
+  const context=g?.context??(g?.consumer==='review'?'ordinary or explain':g?.consumer??'unassigned');
   if (g) {
     const {variant,guard,key}=proposal(id);
-    queue.push({id,scenario,voice,slot,template,consumer:g.consumer,scope:g.scope,tense:g.tense,atoms:g.claims,
+    queue.push({id,scenario,voice,slot,context,template,consumer:g.consumer,scope:g.scope,tense:g.tense,atoms:g.claims,
       fixture:uses.get(id),technicalFlags:note.flags,originalFingerprint:g.fingerprint,
       proposedFingerprint:fingerprint(variant),proposedGuardDigest:digest(JSON.stringify(guard)),
       approvalKeyInput:key,decision:'pending',reviewer:'',date:''});
@@ -45,6 +49,9 @@ const records=bank.variants.map((v,i)=>{
   }
   return {id,scenario,voice,slot,structural:true,status:contract.status,adapter:Boolean(rule),slotWired:!!rule?.slots.includes(slot),
     tokens,missing,consumers:rule?.consumers??[],scopes:rule?.scopes??[],consumer:g?.consumer??'',scope:g?.scope??'',
+    ...(current && {phase5:archive.get(id),context,detector:contract.status,
+      evidence:rule?.predicate??blockedState[scenario]??'no verified Review projection',
+      use:g?g.claims.join(' '):'withhold',legacy:!g?'retain':'retain until approved'}),
     proof:uses.get(id)??'',claims:g?.claims??[],technicalFlags:note.flags,decision,blockers,
     migration:note.decision,fingerprint:fingerprint(v),oldFingerprint:note.old?fingerprint(note.old):note.decision==='unchanged'?fingerprint(v):''};
 });

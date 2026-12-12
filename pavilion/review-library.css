@@ -60,7 +60,6 @@
 .variation-spinner { width: 21px; height: 21px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: variation-turn .85s linear infinite; flex: none; }
 @keyframes variation-turn { to { rotate: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .variation-spinner { animation: none; } }
-#review-trail { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .review-history-branch {
   margin-block: 3px; border-inline-start: 2px solid var(--edge); padding-inline-start: 5px;
   display: flex; align-items: center; flex-wrap: wrap; gap: 3px;
@@ -73,6 +72,15 @@
   .import-sources { grid-template-columns: 1fr; }
   .import-sources button { min-height: 68px; }
   .review-history-branch { flex: none; flex-wrap: nowrap; }
-  #review-trail { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 #review-trail[data-variation] { grid-template-columns: 1fr; }
+
+#review-library-back { background: var(--gold); color: var(--on-gold, #182019); min-height: 40px; white-space: nowrap; }
+#review-trail { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+#review-trail[hidden] { display: none; }
+#review-trail .button[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--gold); }
+@media (max-width: 370px) {
+  #review-trail .button { padding-inline: 2px; font-size: 12px; }
+  #review-trail .button svg { display: none; }
+  #review-library-back { padding-inline: 7px; font-size: 12px; }
+}

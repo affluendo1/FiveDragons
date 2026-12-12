@@ -48,7 +48,7 @@ function risky(v) {
 }
 
 function guardValid(g, v, rule) {
-  if (!rule || !allowed(g, ['fingerprint','scope','consumer','tense','claims','requires','excludes','fixtures','decision']) ||
+  if (!rule || !allowed(g, ['fingerprint','context','scope','consumer','tense','claims','requires','excludes','fixtures','decision']) ||
       !rule.scopes.includes(g.scope) || !rule.consumers.includes(g.consumer) ||
       !['actual','conditional','summary'].includes(g.tense) || g.fingerprint !== fingerprint(v) ||
       !['test-only','approved'].includes(g.decision) || !uniqueStrings(g.claims) || !g.claims.length ||
@@ -56,6 +56,7 @@ function guardValid(g, v, rule) {
       !uniqueStrings(g.fixtures) || g.fixtures.length < 2 || g.fixtures.some(ref => !ref.trim()) ||
       !subset(v.claimIds ?? [], g.claims) || g.claims.some(id => !/^[a-z][a-z-]*$/.test(id)) ||
       g.claims.some(id => [...g.requires ?? [], ...g.excludes ?? []].includes(id))) return false;
+  if (g.context !== undefined && (g.consumer !== 'review' || !['ordinary','explain'].includes(g.context))) return false;
   if ((g.consumer === 'summary') !== (g.tense === 'summary')) return false;
   if (g.scope === 'conditional' && (g.tense !== 'conditional' ||
       !/\b(?:if|could|can|would|might|in this line)\b|\{(?:tacticalDetail|payoff)\}/i.test(v.template))) return false;

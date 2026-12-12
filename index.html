@@ -35,7 +35,7 @@
       <button class="icon-button review-flip" type="button" data-action="flip" aria-label="Flip review board" title="Flip review board"><span data-icon="flip"></span></button>
       <button class="button workspace-share" type="button" data-action="share"><span data-icon="share"></span> Share</button>
       <button class="button position-button" type="button" data-action="position" aria-label="FEN / PGN"><span data-icon="upload"></span> Import</button>
-      <button class="button" id="review-library-back" type="button" data-action="review-library" hidden><span data-icon="left"></span> Review library</button>
+      <button class="button primary" id="review-library-back" type="button" data-action="review-library" hidden>New Review</button>
     </section>
     <section id="review-home" class="review-home" aria-label="Review library" hidden>
       <div class="review-home-lead"><div><h2>Review library</h2><p>Revisit completed reviews and explore the moves that shaped each game.</p></div>
@@ -184,10 +184,7 @@
           <div class="dock-track">
             <section id="review-move-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-move">
               <div id="review-card-home"><div id="review-move-content"><div id="review-selection" class="review-selection"></div>
-              <div id="review-alternative-steps" class="review-preview-note" hidden>
-                <span id="review-line-position" class="section-note"></span>
-                <button type="button" class="text-button" data-action="review-return">Back to game</button>
-              </div></div></div>
+              </div></div>
               <div id="review-nav-slot"></div>
               <div id="review-history-home"><div id="review-history-slot" aria-label="Game moves"></div></div>
               <div id="review-move-chart"></div>
@@ -249,8 +246,7 @@
         <div id="review-trail-home">
         <nav id="review-trail" aria-label="Review actions" hidden>
           <button type="button" class="button" data-action="review-line"><span data-icon="branch"></span> Show line</button>
-          <button type="button" class="button" data-action="review-retry">Try another</button>
-          <button type="button" class="button" data-action="review-best"><span data-icon="compass"></span> Best</button>
+          <button type="button" class="button" data-action="review-explain"><span data-icon="compass"></span> Explain</button>
           <button type="button" class="button primary" data-action="review-next">Next</button>
         </nav>
         </div>

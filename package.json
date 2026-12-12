@@ -19,6 +19,8 @@
     "intelligence:bench": "node scripts/intelligence-benchmark.mjs",
     "coach:preview:build": "npm run openings:build && node scripts/jade.mjs && node scripts/phase5-build.mjs test-only",
     "coach:phase5:audit": "node scripts/phase5-audit.mjs",
+    "coach:phase6:audit": "node scripts/phase5-audit.mjs --phase6",
+    "coach:phase6:bench": "node scripts/phase6-benchmark.mjs",
     "coach:phase5:bench": "node scripts/phase5-benchmark.mjs"
   },
   "dependencies": {

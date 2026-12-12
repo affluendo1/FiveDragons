@@ -81,9 +81,10 @@ with sync_playwright() as p:
         page.locator('#review-launch-button').click()
         expect(page.locator('#review-selection')).to_contain_text('e4')
         inspect_coach(page, 'review', 1)
+        # Rewind to the decision point, then play directly on the board.
+        assert page.locator('[data-action=review-retry]').count()==0
+        page.locator('#review-transport [data-action=previous]').click()
         original = page.locator('#review-selection').inner_text()
-        page.locator('[data-action=review-retry]').click()
-        expect(page.locator('#review-selection')).to_contain_text('Try another move')
         now=time.perf_counter()
         move(page,'d2','d4')
         expect(page.locator('#review-selection')).to_contain_text('Analysing your move…',timeout=2500)
@@ -102,7 +103,7 @@ with sync_playwright() as p:
         expect(page.locator('.review-history-branch button')).to_have_count(2)
         page.locator('[data-action=review-next]').click()
         assert page.locator('#review-selection').inner_text()==original
-        expect(page.locator('#board-opening')).to_contain_text('King')
+        expect(page.locator('#review-trail [data-action=review-next]')).to_have_text('Next')
         now=time.perf_counter()
         page.locator('.review-history-branch button').first.click()
         expect(page.locator('#review-selection .grade-label')).to_be_visible(timeout=3000)

@@ -124,7 +124,8 @@ export function touchSavedReview(id, cursor, pane) {
   return transact(indexName, 'readwrite', async tx => {
     const store = tx.objectStore(indexName);
     const card = await requestResult(store.get(id));
-    if (card) store.put({ ...card, cursor, pane, opened: Date.now() });
+    if (!card) throw Error('Missing saved review');
+    store.put({ ...card, cursor, pane, opened: Date.now() });
   });
 }
 

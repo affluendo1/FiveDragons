@@ -5,6 +5,10 @@ import { routes } from './coach-routes.js';
 const limits = {
   enthusiastic: [3, 285], analytical: [4, 345], uninterested: [2, 155], 'uninterested-but-interested': [3, 250],
 };
+const explainLimits = {
+  enthusiastic:[4,445], analytical:[5,510], uninterested:[3,235], 'uninterested-but-interested':[4,390],
+};
+export const explainLimit = voice => explainLimits[voice][1];
 const order = ['primary', 'opening', 'secondary', 'continuation', 'consequence', 'comparison', 'closing', 'reaction'];
 const includes = (items, all) => items.every(item => all.includes(item));
 
@@ -23,7 +27,7 @@ export function createResolver(artifact, { mode = 'legacy', enabled = [] } = {})
     pools.get(key).push(variant);
   }
   const switches = new Set(enabled);
-  return Object.freeze({ mode, version: [mode, artifact.manifestHash, artifact.sourceHash, artifact.guardHash, ...enabled].join('/'),
+  return Object.freeze({ mode, expandedReview:artifact.expandedReview === true && switches.size>0, version: [mode, artifact.manifestHash, artifact.sourceHash, artifact.guardHash, ...enabled].join('/'),
     resolve(plan, ledger = []) {
       return { ...compose(plan, pools, id => mode !== 'legacy' && switches.has(id), ledger, artifact.sourceHash),
         catalogue: { mode, version: 5, source: artifact.fileHash ?? artifact.sourceHash,
@@ -44,6 +48,8 @@ function render(variant, fields) {
 
 function incompatible(plan, claim, v, ledger) {
   const g = v.guard;
+  if (g.context && g.context !== plan.context) return 'delivery context';
+  if (claim.slot && claim.slot !== v.slot) return 'different role';
   if (v.voice !== plan.voice || !routes[claim.route]?.slots.includes(v.slot)) return 'voice/slot';
   if (claim.source !== claimSource(plan, claim.route) || !Number.isFinite(claim.step) || claim.step < 0 ||
       claim.root !== plan.root || claim.branch !== plan.branch || claim.episode !== plan.episode ||
@@ -88,7 +94,7 @@ function compose(plan, pools, active, ledger, version) {
       options.push({ v, text, claim, slot, rank });
     }
   }
-  const [budget, length] = limits[plan.voice];
+  const [budget, length] = (plan.context==='explain' ? explainLimits : limits)[plan.voice];
   const selected = [], atoms = new Set(), forbidden = new Set(), used = new Set();
   let step = -1, text = '';
   const sorted = options.sort((a, b) => (summary ? a.claim.step - b.claim.step :

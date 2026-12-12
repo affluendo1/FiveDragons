@@ -22,7 +22,6 @@
   border-radius: 8px; background: var(--bar); box-shadow: 0 5px 22px var(--shadow);
 }
 #review-trail-count { font-size: 12px; color: var(--muted-strong); white-space: nowrap; }
-#review-alternative-steps { margin-block: 7px; align-items: center; }
 #review-resume { margin-block: 6px; }
 .spectrum-ranked { display: block; }
 .spectrum-move[data-recorded] { outline: 2px solid var(--gold); outline-offset: -2px; }

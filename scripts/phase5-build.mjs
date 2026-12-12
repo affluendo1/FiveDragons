@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { build } from 'vite';
-import { enabled, stage, reviewedArtifact } from './phase5-candidate.mjs';
+import { enabled, stage, reviewedArtifact } from './phase6-candidate.mjs';
 
 const [mode, file] = process.argv.slice(2);
 if (!['test-only','approved'].includes(mode)) throw Error('Explicit build mode required');

@@ -1,0 +1,640 @@
+{
+  "from": 5,
+  "to": 6,
+  "base": "84e51c16d1d268ae06be7368b03637f3ab2961f9",
+  "manifestHash": "9bb678ec4c175885e59cdb1834af59c48763698c014320c41579c30a24a7b904",
+  "fileHash": "0c921c279fac3979ca40fe46ad4a4ce3c1a2d681280c9006ffd5c3a1f9fc87ca",
+  "manifestChanges": [],
+  "schemaChanges": [],
+  "bankChanges": [],
+  "production": [],
+  "developerGuard": {
+    "version": 1,
+    "optionalField": "context",
+    "allowed": [
+      "ordinary",
+      "explain"
+    ],
+    "consumer": "review",
+    "absent": "existing consumer and proof restrictions apply in both contexts",
+    "receipt": "Recompute every key after changing a guard or proof digest."
+  },
+  "composition": {
+    "ordinary": "unchanged caps",
+    "explain": {
+      "enthusiastic": [
+        4,
+        445
+      ],
+      "analytical": [
+        5,
+        510
+      ],
+      "uninterested": [
+        3,
+        235
+      ],
+      "uninterested-but-interested": [
+        4,
+        390
+      ]
+    },
+    "units": [
+      "components",
+      "characters"
+    ],
+    "rule": "Only a primary or opening can introduce an additional positional observation. Preserve complete causal chains. No new author fields."
+  },
+  "projections": {
+    "before": 92,
+    "after": 105,
+    "changed": [
+      {
+        "id": "tactical.battery",
+        "from": null,
+        "to": {
+          "consumers": [
+            "review"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "aligned sliders aimed at a specific opposing target",
+          "required": [
+            "move"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "tactical.countercheck",
+        "from": null,
+        "to": {
+          "consumers": [
+            "review"
+          ],
+          "scopes": [
+            "legal"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "legally answers a check while checking the other king",
+          "required": [
+            "move"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "promotion.passed-pawn",
+        "from": null,
+        "to": {
+          "consumers": [
+            "review"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "advanced pawn has no enemy pawn ahead on the same or adjacent files, or opponent blocks its advance",
+          "required": [
+            "move"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "promotion.protected-passer",
+        "from": null,
+        "to": {
+          "consumers": [
+            "review"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "advanced pawn has no enemy pawn ahead on the same or adjacent files, or opponent blocks its advance",
+          "required": [
+            "move"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "promotion.connected-passers",
+        "from": null,
+        "to": {
+          "consumers": [
+            "review"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "advanced pawn has no enemy pawn ahead on the same or adjacent files, or opponent blocks its advance",
+          "required": [
+            "move"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "defence.blockade-passer",
+        "from": null,
+        "to": {
+          "consumers": [
+            "review"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "advanced pawn has no enemy pawn ahead on the same or adjacent files, or opponent blocks its advance",
+          "required": [
+            "move"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "position.isolated-pawn",
+        "from": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "changed board fact involving the moved piece, quiet move only",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        },
+        "to": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary",
+            "secondary"
+          ],
+          "predicate": "changed board fact involving the moved piece, quiet move only",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "position.doubled-pawns",
+        "from": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "changed board fact involving the moved piece, quiet move only",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        },
+        "to": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary",
+            "secondary"
+          ],
+          "predicate": "changed board fact involving the moved piece, quiet move only",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "position.pawn-chain",
+        "from": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "changed board fact involving the moved piece, quiet move only",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        },
+        "to": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary",
+            "secondary"
+          ],
+          "predicate": "changed board fact involving the moved piece, quiet move only",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "position.central-control",
+        "from": null,
+        "to": {
+          "consumers": [
+            "review"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary",
+            "secondary"
+          ],
+          "predicate": "new central attacks, connected rooks or changed pawn cover or structure",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "position.open-file",
+        "from": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "changed board fact involving the moved piece, quiet move only",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        },
+        "to": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary",
+            "secondary"
+          ],
+          "predicate": "changed board fact involving the moved piece, quiet move only",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "position.semi-open-file",
+        "from": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "changed board fact involving the moved piece, quiet move only",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        },
+        "to": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary",
+            "secondary"
+          ],
+          "predicate": "changed board fact involving the moved piece, quiet move only",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "position.seventh-rank",
+        "from": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "changed board fact involving the moved piece, quiet move only",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        },
+        "to": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary",
+            "secondary"
+          ],
+          "predicate": "changed board fact involving the moved piece, quiet move only",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "position.doubled-rooks",
+        "from": null,
+        "to": {
+          "consumers": [
+            "review"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary",
+            "secondary"
+          ],
+          "predicate": "new central attacks, connected rooks or changed pawn cover or structure",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "position.hanging-pawns",
+        "from": null,
+        "to": {
+          "consumers": [
+            "review"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary",
+            "secondary"
+          ],
+          "predicate": "new central attacks, connected rooks or changed pawn cover or structure",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "position.outpost",
+        "from": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "changed board fact involving the moved piece, quiet move only",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        },
+        "to": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary",
+            "secondary"
+          ],
+          "predicate": "changed board fact involving the moved piece, quiet move only",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "position.king-safety",
+        "from": null,
+        "to": {
+          "consumers": [
+            "review"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary",
+            "secondary"
+          ],
+          "predicate": "new central attacks, connected rooks or changed pawn cover or structure",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "endgame.rook-behind-passer",
+        "from": null,
+        "to": {
+          "consumers": [
+            "review"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "new unobstructed support from behind a passed pawn",
+          "required": [
+            "observation"
+          ],
+          "optional": []
+        }
+      },
+      {
+        "id": "delivery.quiet-evidence",
+        "from": null,
+        "to": {
+          "consumers": [
+            "review"
+          ],
+          "scopes": [
+            "geometric"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "a newly attacked or supported piece, released line or changed mobility on this board",
+          "required": [],
+          "optional": [
+            "payoff"
+          ]
+        }
+      },
+      {
+        "id": "delivery.first-move-purpose",
+        "from": null,
+        "to": {
+          "consumers": [
+            "review"
+          ],
+          "scopes": [
+            "legal"
+          ],
+          "slots": [
+            "primary"
+          ],
+          "predicate": "a concrete legal change after the initiating move, without inferred intent",
+          "required": [
+            "move"
+          ],
+          "optional": [
+            "payoff"
+          ]
+        }
+      },
+      {
+        "id": "delivery.alternative-line",
+        "from": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "engine-supported"
+          ],
+          "slots": [
+            "comparison"
+          ],
+          "predicate": "same capture legally recapturable after a verified stronger alternative",
+          "required": [
+            "best"
+          ],
+          "optional": []
+        },
+        "to": {
+          "consumers": [
+            "review",
+            "experiment"
+          ],
+          "scopes": [
+            "engine-supported"
+          ],
+          "slots": [
+            "comparison"
+          ],
+          "predicate": "checked defensive contrast or distinct unrestricted first choice at matching depth in Explain",
+          "required": [
+            "best"
+          ],
+          "optional": []
+        }
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "id": "v5.mate.dovetail-mate.analytical.001",
+      "originalFingerprint": "250eaa1b51215482c676754964fa298564e4a0d33ce8ee4a8baf46fd469ff213",
+      "original": "{move} completes the identified dovetail geometry, with the queen checking and two adjacent diagonal escapes obstructed.",
+      "template": "The protected queen checks diagonally with {move}. Two of the king’s own pieces block the exits opposite the queen.",
+      "proposedFingerprint": "b786d19d6982ab7d1a1362cc2d3e43a69de139f4bae88e5e1916a228f3800818",
+      "reason": "The queen checks diagonally. The two friendly obstructions lie on orthogonal flights from the king.",
+      "consumer": "review",
+      "scope": "verified",
+      "required": "Legal terminal board with protected adjacent checking queen and both opposite orthogonal exits occupied by defending pieces.",
+      "fen": "8/8/5K2/6Q1/2pk4/3p4/8/8 w - - 0 1",
+      "positive": "g5e5 Qe5# with c4 and d3 obstructed",
+      "negative": "g5g6 Qg6 leaves a live position",
+      "decision": "pending, excluded"
+    }
+  ]
+}
