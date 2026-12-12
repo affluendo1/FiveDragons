@@ -1,3 +1,4 @@
+import { installedCoach } from './coach-installation.js';
 import { comparisonForMove, variationComparison } from './review-variation.js';
 import { tacticalContinuation, episodeFact } from './review-results.js';
 import { planMove, rendererVersion } from './coach-plan.js';
@@ -161,7 +162,10 @@ function buildPlan(moves, facts, viewer, voice, timeline, observe, resolver) {
     const actor = actorFor(viewer, moves[index].color);
     const seed = salt + '/' + (index + 1);
     const plan = planMove({ moves, index, entry: fact.entry, grade, voice, viewer, recent: ledger.slice(-8),
-      opening, terminal, quiet, expanded: Boolean(resolver || debugCoach) });
+      opening, terminal, quiet: quiet && !cases.some(item =>
+        item.id === 'board-new-attack' || item.id.includes('exchange') || item.id.includes('recapture') ||
+        item.id === 'position-reply-capture' || item.id === 'position-material-gain'),
+      expanded: Boolean(resolver || debugCoach) });
     const desired = delivery.get(index) ?? 'observation';
     const state = {
       diagnostics: debugCoach ? plan.rejected : null, quiet, actualReply: fact.actualReply, claimOpen: fact.claimOpen,
@@ -292,12 +296,12 @@ function coachGame(entries, moves, headers) {
   return game;
 }
 
-export function planCoachReview(entries, moves, headers = {}, viewer = 'both', personality = catalogue.defaultPersonality, observe, resolver) {
+export function planCoachReview(entries, moves, headers = {}, viewer = 'both', personality = catalogue.defaultPersonality, observe, resolver = installedCoach) {
   const voice = catalogue.personalities.includes(personality) ? personality : catalogue.defaultPersonality;
   const game = coachGame(entries, moves, headers);
-  if (observe || resolver) return buildPlan(moves, game.facts, viewer, voice, game.events, observe, resolver);
-  const lens = rendererVersion + '/' + viewer + '/' + voice;
-  if (!game.perspectives.has(lens)) game.perspectives.set(lens, buildPlan(moves, game.facts, viewer, voice, game.events));
+  if (observe || resolver && resolver !== installedCoach) return buildPlan(moves, game.facts, viewer, voice, game.events, observe, resolver);
+  const lens = (resolver?.version ?? rendererVersion) + '/' + viewer + '/' + voice;
+  if (!game.perspectives.has(lens)) game.perspectives.set(lens, buildPlan(moves, game.facts, viewer, voice, game.events, undefined, resolver));
   return game.perspectives.get(lens);
 }
 
@@ -317,11 +321,13 @@ export function coachPreview(move, line, viewer = 'both', voice = catalogue.defa
   const first = best.lan !== move.lan && (action || ['uninterested', spectator].includes(voice))
     ? wording(coachCase('best-preview', { ...fields, move: move.san }), actor, voice, seed) : null;
   const episode = line && !line.bound && !line.score?.bound && inspectLine(move.before, line, { previous: context.history?.at(-1) });
-  if (context.resolver && episode?.connection && !best.san.endsWith('#')) {
+  const resolver = context.resolver ?? installedCoach;
+  if (resolver && episode?.connection && !line.provisional && !best.san.endsWith('#') &&
+      episode.steps.every((step,i)=>step.code===line.pv[i])) {
     const history = context.history ?? [];
     const projected = planMove({ consumer:'preview', origin:'engine-preview', moves:[...history, best], index:history.length,
       entry:{ tactical:[episodeFact({ ...episode, lifecycle:'created' }, best)] }, voice, viewer, grade:'Unrated' });
-    const resolved = context.resolver.resolve(projected);
+    const resolved = resolver.resolve(projected);
     if (resolved.message) return { ...resolved.message, trace:coachTrace(projected, resolved.message, resolved) };
   }
   const evidence = episode?.connection;
@@ -352,7 +358,7 @@ export function coachBoardNote(move) {
   return null;
 }
 
-export function coachSummary(entries, headers, moves, voice = catalogue.defaultPersonality, resolver) {
+export function coachSummary(entries, headers, moves, voice = catalogue.defaultPersonality, resolver = installedCoach) {
   const game = coachGame(entries, moves, headers);
   game.summaryEvidence ??= gameSummaryEvidence(entries, headers, moves, game);
   game.narrative ??= reviewNarrative(entries, moves, headers);
@@ -365,8 +371,19 @@ export function coachSummary(entries, headers, moves, voice = catalogue.defaultP
     const mention = !game.narrative.turns.length || (preset?.category === 'special' &&
       ['timeout', 'flag-', 'resign-', 'stalemate', 'castle-mate', 'underpromotion-mate', 'dead', 'agreement', 'ep-mate', 'threefold']
         .some(prefix => preset.id.startsWith(prefix)));
-    const text = composeGameNarrative(game.narrative, voice, mention && (!resolver || preset?.category === 'special') ? preset?.text : null, resolver, moves);
-    if (resolver) return text ? { id: preset?.id ?? 'game-narrative', text } : preset;
+    const ending = mention ? preset?.text : null;
+    if (resolver) {
+      let selected;
+      const preserve = preset?.category === 'special' && !['actual-checkmate','unknown-draw','unknown-win'].includes(preset.id) || game.narrative.termination ||
+        game.narrative.boardFinish && game.narrative.character !== 'short-mate';
+      composeGameNarrative(game.narrative, voice, preserve ? ending : null, resolver, moves,
+        (plan, decision, message) => {
+          if (message) selected = { ...message, trace: coachTrace(plan, message, decision) };
+        });
+      if (selected) return selected;
+      // Preserve the very same preset, including the non-special fallback.
+    }
+    const text = composeGameNarrative(game.narrative, voice, ending);
     game.summaries.set(voice, text ? { ...preset, id: preset?.id ?? 'game-narrative', text } : preset);
   }
   return game.summaries.get(voice);
@@ -418,7 +435,7 @@ export function coachVariation(entry, move, personality = catalogue.defaultPerso
 // Replay the immutable prefix in branch order. Navigation never supplies a
 // previous message. A fork has its own cache and only shares raw entry objects.
 const histories = new WeakMap();
-export function branchCoach(trial, voice, reference, resolver) {
+export function branchCoach(trial, voice, reference, resolver = installedCoach) {
   const { game, start, origin, entries } = trial;
   const key = [rendererVersion, voice, resolver?.version, start, origin].join('/');
   let cache = histories.get(trial);

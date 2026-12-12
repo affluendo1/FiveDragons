@@ -15,11 +15,11 @@ function raw(event) {
 // Whitelist chess data only. No headers, PGN, account, settings, URL or persistent identifiers.
 export function coachTrace(plan, message, decision, reason) {
   const { consumer, origin, ply, voice, viewer, actor, grade, legal, branch } = plan;
-  return { version: 1, consumer, origin, ply, voice, viewer, actor, grade, branch: hash(branch),
+  return { version: 1, catalogue: decision?.catalogue, beneficiary: plan.beneficiary, consumer, origin, ply, voice, viewer, actor, grade, branch: hash(branch),
     root: hash(plan.root), episode: hash(plan.episode), legal, priorMove: plan.event?.priorMove,
-    ranked: plan.ranked.slice(0, 8).map(row => ({ score: row.score, evidence: raw(row.event) })),
-    claims: plan.claims.slice(0, 12).map(({ route, fields, provenance, atoms, scope, source, step }) =>
-      ({ route, fields, provenance, atoms, scope, source, step })),
+    ranked: (plan.ranked ?? []).slice(0, 8).map(row => ({ score: row.score, evidence: raw(row.event) })),
+    claims: plan.claims.slice(0, 12).map(({ route, fields, provenance, atoms, scope, source, step, tense, lifecycle, mechanism }) =>
+      ({ route, fields, provenance, atoms, scope, source, step, tense, lifecycle, mechanism })),
     chosen: message.silent ? [] : message.components ?? [message, message.note, ...message.events ?? []].filter(Boolean)
       .map(({ id, scenario }, index) => ({ id, route: scenario, slot: index ? 'supplement' : 'legacy' })),
     fallback: reason ?? decision?.fallback, rejected: (decision?.rejected ?? plan.rejected).slice(0, 32),

@@ -90,6 +90,23 @@ try {
     const report = await run();
     const durationMs = performance.now() - start;
     const original = telemetry;
+    let coaching;
+    if (process.env.BESTMOVE_COACH === 'phase5') {
+      const { stage, resolverFor } = await import('./phase5-candidate.mjs');
+      const { planCoachReview, coachSummary } = await server.ssrLoadModule('/pavilion/coach-dialogue.js');
+      const { loadOpenings } = await server.ssrLoadModule('/pavilion/openings.js');
+      await loadOpenings(JSON.parse(await readFile(resolve(workspace,'public/openings.json'))));
+      const resolver = resolverFor(stage());
+      const initialSearches = original.searches.length;
+      const runCoach = active => {
+        const before = performance.now();
+        const plan = planCoachReview(report.entries, game.tiles, game.headers,'both','analytical',()=>{},active);
+        const summary = coachSummary(report.entries,game.headers,game.tiles,'analytical',active);
+        return {ms:performance.now()-before,staged:plan.messages.filter(m=>m.components).length,summary:summary?.id};
+      };
+      coaching = {legacy:runCoach(undefined),testOnly:runCoach(resolver),additionalSearches:original.searches.length-initialSearches};
+      if (coaching.additionalSearches) throw Error('Language started a search');
+    }
     telemetry = snapshot();
     const warmStart = performance.now();
     await run();
@@ -106,7 +123,7 @@ try {
       ...entry, fen: game.tiles[entry.index - 1].before,
       explanation: gradeReason(entry, game.tiles[entry.index - 1]),
     }));
-    results[engine] = { engine: report.engine, mode, plies: game.tiles.length, quickMs: phaseAt, durationMs, cachedMs,
+    results[engine] = { coaching, engine: report.engine, mode, plies: game.tiles.length, quickMs: phaseAt, durationMs, cachedMs,
       cachedSearches: telemetry.searches.length, verified: report.verified, bySide, selected,
       searchCount: original.searches.length, totalNodes: original.searches.reduce((sum, job) => sum + job.nodes, 0),
       averageDepth: original.searches.reduce((sum, job) => sum + job.depth, 0) / Math.max(1, original.searches.length),

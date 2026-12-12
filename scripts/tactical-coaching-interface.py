@@ -8,6 +8,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--url", default="http://127.0.0.1:8852/")
 parser.add_argument("--chromium")
 parser.add_argument("--inspect", action="store_true")
+parser.add_argument('--candidate',action='store_true')
 options = parser.parse_args()
 pgn = (Path(__file__).resolve().parents[1] / 'tests/fixtures/intelligence/nd3.pgn').read_text()
 voices = ['enthusiastic', 'analytical', 'uninterested', 'uninterested-but-interested']
@@ -43,11 +44,19 @@ with sync_playwright() as p:
                 expect(coach).to_contain_text(word)
             examples[voice] = coach.inner_text()
             if options.inspect:
-                inspector = page.locator('.coach-inspector')
+                inspector = page.locator('#review-selection .coach-inspector')
                 inspector.locator('summary').click()
                 expect(inspector.locator('pre')).to_contain_text('discovered-recovery')
                 trace = json.loads(inspector.locator('pre').inner_text())
                 assert trace['voice'] == voice and trace['actor'] == 'b'
+                if options.candidate:
+                    assert trace['catalogue']['mode'] == 'test-only'
+                    assert trace['catalogue']['source'].startswith('0c921c279fac')
+                    assert [v['claims'] for v in trace['chosen']] == [['ray'],['acceptance','recovery']]
+                    assert all(v['id'].startswith('v5.') for v in trace['chosen'])
+                    print(width, voice, [v['id'] for v in trace['chosen']], flush=True)
+                else:
+                    assert 'catalogue' not in trace
                 ray = next(c for c in trace['claims'] if c['route'] == 'tactical.discovered-attack')
                 assert ray['fields'] == {'attacker': 'the bishop on c5', 'targets': 'the knight on g1'}
                 inspector.locator('summary').click()

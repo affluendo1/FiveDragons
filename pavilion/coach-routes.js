@@ -30,7 +30,7 @@ route('opening.identified opening.variation', 'verified', 'opening', 'openingNam
 route('variation.stronger variation.near-equivalent variation.improve-on-blunder variation.find-preferred variation.repeat-original-error',
   'engine-supported', 'comparison', 'originalMove variantMove', 'exact same root and settings, matched cp, depth ≥13, corresponding relation or context', 'experiment');
 route('delivery.alternative-line', 'engine-supported', 'comparison', 'best', 'same capture legally recapturable after a verified stronger alternative');
-route('position.outpost position.doubled-pawns position.open-file position.semi-open-file position.seventh-rank position.pawn-chain position.isolated-pawn endgame.distant-opposition endgame.opposition',
+route('position.outpost position.doubled-pawns position.open-file position.semi-open-file position.seventh-rank position.pawn-chain position.isolated-pawn endgame.opposition',
   'geometric', 'primary', 'observation', 'changed board fact involving the moved piece, quiet move only');
 route('defence.stalemate defence.insufficient-material', 'verified', 'primary consequence', 'move', 'actual terminal board with the specific rule');
 export const mateRoutes = 'checkmate hook-mate morphy-mate greco-mate swallows-tail-mate damiano-mate lolli-mate suffocation-mate two-bishop-mate bishop-knight-mate queen-knight-mate queen-bishop-mate pawn-mate ladder-mate arabian-mate anastasia-mate boden-mate epaulette-mate dovetail-mate back-rank-mate smothered-mate'.split(' ');
@@ -49,3 +49,12 @@ export const blockedState = {
   'delivery.coaching-absence': 'Synthetic silence for six plies. No language slot or chess evidence.',
   'delivery.role-aware-actor': 'Legacy perspective guard only. Actual viewer and mover required. Beneficiary cannot establish either.',
 };
+
+// Phase 5. Geometry describes the board after the legal move. No claim about
+// the outcome of another move, even for a fork with a bounded search proof.
+route('tactical.fork', 'geometric', 'primary', pieces, 'new attack on exactly two qualifying targets, no adverse or refuted move', 'review');
+route('tactical.relative-pin tactical.skewer', 'geometric', 'primary', 'move', 'slider attacks front piece with the correctly ordered rear target', 'review');
+route('tactical.absolute-pin tactical.discovered-check tactical.double-check', 'legal', 'primary', 'move', 'recomputed checkers or pin to the king after legal replay', 'review');
+route('promotion.promotion promotion.underpromotion promotion.en-passant', 'legal', 'primary', 'move', 'legal queen promotion, minor/rook promotion or en passant with no stronger event', 'review');
+route('narrative.endgame-transition', 'verified', 'character', '', 'recorded change to four consecutive Endgame entries', 'summary');
+routes['variation.find-preferred'].slots.push('primary');

@@ -8,11 +8,12 @@ parser.add_argument('--url', default='http://127.0.0.1:8852/')
 parser.add_argument('--chromium')
 parser.add_argument('--screenshots')
 parser.add_argument('--inspect', action='store_true')
+parser.add_argument('--candidate', action='store_true')
 options = parser.parse_args()
 base = options.url + ('?coach-debug=1' if options.inspect else '')
 
 def inspect_coach(page, consumer, ply):
-    panel = page.locator('.coach-inspector')
+    panel = page.locator('#review-selection .coach-inspector')
     if not options.inspect:
         expect(panel).to_have_count(0)
         return
@@ -20,7 +21,7 @@ def inspect_coach(page, consumer, ply):
     summary.focus()
     page.keyboard.press('Enter')
     pre = panel.locator('pre')
-    expect(pre).to_contain_text('v4.2 default')
+    expect(pre).to_contain_text('test-only' if options.candidate else 'v4.2 default')
     import json
     trace = json.loads(pre.inner_text())
     assert trace['consumer'] == consumer and trace['ply'] == ply

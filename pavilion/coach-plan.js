@@ -1,10 +1,11 @@
 import { Chess } from 'chess.js';
+import { entryTactics } from './review-results.js';
 import { comparisonForMove } from './review-variation.js';
 import { tileCode } from './hand.js';
 import { positionFeatures } from './position-evidence.js';
 import { rankTactics, tacticalDelivery } from './coach-tactical.js';
 import { mateRoutes, routes } from './coach-routes.js';
-import { inspectMove, describePiece } from './chess-evidence.js';
+import { inspectLine, inspectMove, describePiece } from './chess-evidence.js';
 import { currentOpenings } from './openings.js';
 
 export const rendererVersion = '4.2/plan-1';
@@ -26,7 +27,7 @@ export function addClaim(plan, route, scope, fields, atoms, step = 0, options = 
   const provenance = Object.fromEntries(Object.keys(values).map(field => [field,
     options.provenance?.[field] ?? source]));
   plan.claims.push({ route, scope, fields: values, provenance, atoms, step, source, branch,
-    root: plan.root, ply: plan.ply, actor: plan.actor, beneficiary: plan.beneficiary, episode: plan.episode,
+    root: plan.root, ply: plan.ply, actor: plan.actor, viewer: plan.viewer, beneficiary: plan.beneficiary, episode: plan.episode,
     mechanism: plan.mechanism, lifecycle: plan.lifecycle, tense: options.tense ?? plan.tense });
 }
 
@@ -37,6 +38,7 @@ export function claimSource(plan, route) {
   return origins[plan.lifecycle] ?? (plan.tense === 'conditional' ? 'illustration' : plan.origin);
 }
 
+const recoveries = new WeakMap();
 function validEvent(event, move, moves, index, consumer) {
   if (!event?.detail || event.rootFen !== move.before || !event.continuation?.length) return false;
   const path = event.continuation;
@@ -45,8 +47,18 @@ function validEvent(event, move, moves, index, consumer) {
     const prior = moves[start];
     if (!prior || event.priorMove !== (consumer === 'review' ?
       prior.before.split(' ')[5] + (prior.color === 'w' ? '. ' : '… ') + prior.san : prior.san)) return false;
-    return Number.isInteger(start) && start >= 0 && start < index && start + path.length === index + 1 &&
-      path.every((code, offset) => code === moves[start + offset]?.lan) && event.payoff === move.san;
+    if (!Number.isInteger(start) || start < 0 || start >= index || start + path.length !== index + 1 ||
+        !path.every((code, offset) => code === moves[start + offset]?.lan) || event.payoff !== move.san) return false;
+    if (!lifecycleIsPayoff(event)) return true;
+    // Matching notation alone does not prove a knight was offered, accepted
+    // and recovered. Replay the linked captures from the actual earlier root.
+    const key = JSON.stringify([prior.before,prior.color,path,event.payoff,event.payoffSquare,event.beneficiary]);
+    if (recoveries.get(event) === key) return true;
+    const proof = inspectLine(prior.before, {pv:path}, {source:'game'})?.connection;
+    const valid = proof?.mechanism === event.mechanism && proof.payoff === event.payoff &&
+      proof.payoffSquare === event.payoffSquare && event.beneficiary === prior.color;
+    if (valid) recoveries.set(event,key);
+    return valid;
   }
   if (event.source === 'game' && event.lifecycle === 'executed') {
     if (consumer !== 'review' || !path.every((code, offset) => code === moves[index + offset]?.lan)) return false;
@@ -121,7 +133,8 @@ function projectTactic(plan, move, event) {
   const source = claimSource(plan, 'delivery.tactical-connection');
   const options = { source, provenance: { move: plan.origin, priorMove: plan.origin, reply: source, payoffMove: source } };
   const adverse = Boolean(origins[lifecycle]);
-  const atoms = mechanism === 'discovered-recovery' ? ['ray', 'acceptance', 'recovery'] : [mechanism];
+  if (lifecycleIsPayoff(event)) values.payoff = 'the offered material was recovered';
+  const atoms = lifecycleIsPayoff(event) ? ['prior','recovery'] : mechanism === 'discovered-recovery' ? ['ray', 'acceptance', 'recovery'] : [mechanism];
   if (!verifiedRoles(event, first, move)) {
     plan.rejected.push({ reason: 'unverified role or stale field' }); return;
   }
@@ -141,18 +154,86 @@ function projectTactic(plan, move, event) {
   }
   if (lifecycle !== 'continued' && lifecycle !== 'refuted') {
     addClaim(plan, 'delivery.tactical-connection', status, values,
-      event.contrast ? [...atoms, 'comparison'] : atoms, 0, options);
+      event.contrast && plan.voice !== 'uninterested' ? [...atoms, 'comparison'] : atoms, 0, options);
   }
   if (event.contrast) addClaim(plan, 'delivery.alternative-line', 'engine-supported',
     { best: event.contrast.move }, ['comparison'], 1, { source: 'preferred' });
 }
 
+// Do not substitute an incidental motif for an explanation of an error,
+// a recorded special event or a demonstrated continuation.
+const boardFacts = new WeakMap();
+function boardClaim(plan, move) {
+  if (plan.consumer !== 'review' || !['Good','Best','Excellent','Book','Unrated'].includes(plan.grade)) return false;
+  const special = move.promotion ? move.promotion === 'q' ? 'promotion' : 'underpromotion' :
+    move.isEnPassant() ? 'en-passant' : null;
+  if (special) {
+    addClaim(plan, 'promotion.' + special, 'legal', {move:move.san}, [special]);
+    return true;
+  }
+  if (!boardFacts.has(move)) {
+    const facts = inspectMove(move);
+    const fact = ['double-check','discovered-check','fork','pin','skewer']
+      .map(id => facts.find(item => item.id === id)).find(Boolean);
+    boardFacts.set(move, fact);
+  }
+  const fact = boardFacts.get(move);
+  if (!fact) return false;
+  if (fact.id === 'fork') {
+    if (fact.targets.length !== 2 || fact.attackers.length !== 1) return false;
+    addClaim(plan, 'tactical.fork', 'geometric', { attacker: describePiece(fact.attackers[0]),
+      targets: fact.targets.map(describePiece).join(' and ') }, ['fork']);
+  } else {
+    const id = fact.id === 'pin' ? fact.subtype + '-pin' : fact.id;
+    addClaim(plan, 'tactical.' + id, fact.id === 'discovered-check' ? 'legal' : fact.status, { move: move.san }, [id]);
+  }
+  return true;
+}
+
+const lifecycleIsPayoff = event => event.lifecycle === 'continued' && event.mechanism === 'discovered-recovery';
+// Board objects are immutable in River. Check the complete prefix, including
+// SAN and both FENs, once per move object, and detect edited copies.
+const replayed = new WeakMap();
+function legalPrefix(moves, index) {
+  for (let i = 0; i <= index; i++) {
+    const m = moves[i];
+    if (!m || i && moves[i-1].after !== m.before || tileCode(m) !== m.lan) return false;
+    const stamp = [m.before,m.lan,m.san,m.after,m.color,m.piece,m.captured,m.flags].join('|');
+    if (replayed.get(m) === stamp) continue;
+    try {
+      const actual = new Chess(m.before).move(m.lan);
+      if (['before','after','san','color','piece','captured','flags'].some(k=>actual[k]!==m[k])) return false;
+    } catch { return false; }
+    replayed.set(m,stamp);
+  }
+  return true;
+}
+
+const verifiedProofs = new WeakMap();
+function currentProof(event, entry, moves, index, consumer) {
+  if (!event || consumer === 'preview' || event.lifecycle === 'continued') return true;
+  // A stale cached explanation can have a perfectly legal first SAN. Verify
+  // the complete projection from this report's lines before permitting reuse.
+  const following = consumer === 'review' ? moves.slice(index+1,index+9) : [];
+  const key = JSON.stringify([consumer, entry, moves[index-1], moves[index], following]);
+  if (verifiedProofs.get(event) === key) return true;
+  const fresh = entryTactics(entry, moves[index], following, moves[index-1]).some(candidate =>
+    Object.keys({...candidate,...event}).every(k => JSON.stringify(candidate[k]) === JSON.stringify(event[k])));
+  if (fresh) verifiedProofs.set(event,key);
+  return fresh;
+}
+
 const observed = new WeakMap();
 function changedFeature(move) {
   if (!observed.has(move)) {
-    const before = positionFeatures(new Chess(move.before));
+    const hand = new Chess(move.before);
+    if (hand.inCheck()) {
+      observed.set(move, null);
+      return null;
+    }
+    const before = positionFeatures(hand);
     observed.set(move, positionFeatures(new Chess(move.after)).find(item =>
-      item.color === move.color && item.squares.includes(move.to) &&
+      item.id !== 'distant-opposition' && item.color === move.color && item.squares.includes(move.to) &&
       (routes['position.' + item.id] || routes['endgame.' + item.id]) &&
       !before.some(other => other.id === item.id && other.color === item.color && other.text === item.text)));
   }
@@ -162,12 +243,13 @@ function changedFeature(move) {
 export function planMove({ moves, index, entry, grade, voice, viewer = 'both', recent = [], opening,
   terminal, quiet, consumer = 'review', origin = 'recorded', start = 0, comparison, continued, expanded = true }) {
   const move = moves[index];
-  const stale = entry && (entry.move && entry.move !== move.san || entry.color && entry.color !== move.color ||
+  const stale = entry && (entry.index != null && consumer === 'review' && entry.index !== index + 1 ||
+    entry.move && entry.move !== move.san || entry.color && entry.color !== move.color ||
     entry.played?.pv?.length && entry.played.pv[0] !== move.lan);
   const ranked = rankTactics([...(entry?.tactical ?? []), ...(continued ? [continued] : [])], grade, recent);
   const rejected = [];
   const event = ranked.find(row => {
-    const reason = stale ? 'stale entry' : row.repeated ? 'repetition' : !validEvent(row.event, move, moves, index, consumer) ? 'stale or missing route' :
+    const reason = stale || entry?.provisional && row.event.status !== 'verified' ? 'stale entry' : row.repeated ? 'repetition' : !validEvent(row.event, move, moves, index, consumer) ? 'stale or missing route' :
       terminal ? !mateRoutes.includes(row.event.mechanism) || !move.san.endsWith('#') ? 'terminal boundary' : null :
         grade === 'Catastrophe' || !(row.score > 0) ? 'lower significance' : null;
     if (reason) rejected.push({ mechanism: row.event.mechanism, reason });
@@ -184,10 +266,10 @@ export function planMove({ moves, index, entry, grade, voice, viewer = 'both', r
     episode: [root, branch, mechanism].join('|'), beneficiary: event?.beneficiary,
     tense: event?.status === 'conditional' || origins[event?.lifecycle] || consumer === 'preview' ? 'conditional' : 'actual',
     legal: { move: move.san, before: move.before, after: move.after, path: event?.continuation } };
-  if (moves.slice(1,index + 1).some((item, offset) => moves[offset].after !== item.before)) {
+  if (!legalPrefix(moves,index)) {
     plan.rejected.push({ reason: 'invalid branch prefix' }); return plan;
   }
-  if (stale) { plan.rejected.push({ reason: 'stale entry' }); return plan; }
+  if (stale || !currentProof(event,entry,moves,index,consumer)) { plan.rejected.push({ reason: 'stale entry' }); return plan; }
   if (terminal) {
     const finish = inspectMove(move).find(item => item.status === 'verified' &&
       (mateRoutes.includes(item.id) || ['stalemate','insufficient-material'].includes(item.id)));
@@ -202,21 +284,25 @@ export function planMove({ moves, index, entry, grade, voice, viewer = 'both', r
     const identity = currentOpenings()?.identify(moves[0].before, moves, index + 1);
     if (identity?.ply === index + 1 && identity.name === opening.fields.openingName)
       addClaim(plan, 'opening.' + opening.id.slice(8), 'verified', { openingName: identity.name, eco: identity.eco }, ['name']);
-  } else if (quiet) {
+  } else if (!boardClaim(plan, move) && quiet && !/[+#]/.test(move.san)) {
     const feature = changedFeature(move);
     if (feature) addClaim(plan, (routes['position.' + feature.id] ? 'position.' : 'endgame.') + feature.id,
       'geometric', { observation: feature.text }, [feature.id]);
   }
   if (!terminal && !opening && !entry?.provisional && routes['grade.' + grade.toLowerCase()])
     addClaim(plan, 'grade.' + grade.toLowerCase(), 'verified', {}, ['reaction'], 20);
-  if (consumer === 'experiment' && comparisonForMove(comparison, move)) {
+  if (!terminal && consumer === 'experiment' && comparisonForMove(comparison, move)) {
     const route = 'variation.' + (comparison.context ?? comparison.relation);
     if (routes[route]) addClaim(plan, route, 'engine-supported', comparison, ['comparison'], 18,
       { source: 'comparison', provenance: { originalMove: 'recorded', variantMove: 'experiment' } });
   }
   if (!event && opening) plan.requiredAtoms = ['name'];
-  if (event) plan.requiredAtoms = mechanism === 'discovered-recovery' && ['created', 'executed'].includes(event.lifecycle)
-    ? ['ray', 'acceptance', 'recovery'] : [mechanism];
+  if (event) {
+    plan.requiredAtoms = [mechanism];
+    if (lifecycleIsPayoff(event)) plan.requiredAtoms = ['prior','recovery'];
+    else if (mechanism === 'discovered-recovery' && ['created','executed'].includes(event.lifecycle))
+      plan.requiredAtoms = ['ray','acceptance','recovery'];
+  }
   if (terminal) plan.requiredAtoms = [move.san.endsWith('#') ? 'mate' : 'draw'];
   return plan;
 }

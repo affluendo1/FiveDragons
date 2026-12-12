@@ -10,7 +10,8 @@ import { currentOpenings } from './openings.js';
 const bands = chance => chance >= .79 ? 'w' : chance <= .21 ? 'b' : chance >= .42 && chance <= .58 ? 'equal' : null;
 const turnLabel = move => move.before.split(' ')[5] + (move.color === 'w' ? '. ' : '… ') + move.san;
 const side = color => color === 'w' ? 'White' : 'Black';
-const reliable = (line, code) => line?.depth >= 10 && line.pv?.length && line.score &&
+const reliable = (line, code) => Number.isInteger(line?.depth) && line.depth >= 10 && line.pv?.length &&
+  ['cp','mate'].includes(line.score?.type) && Number.isFinite(line.score.value) &&
   (!code || line.pv[0] === code) && !line.bound && !line.score.bound;
 const whiteChance = (line, mover) => mover === 'w' ? expectedScore(line.score) : 1 - expectedScore(line.score);
 const finishedResults = new Set(['1-0', '0-1', '1/2-1/2']);
@@ -18,7 +19,8 @@ const finishedResults = new Set(['1-0', '0-1', '1/2-1/2']);
 export function reviewNarrative(entries, moves, headers = {}) {
   const readings = moves.flatMap((move, index) => {
     const entry = entries[index];
-    if (entry?.provisional || !reliable(entry?.best) || !reliable(entry?.played, tileCode(move)) ||
+    if (entry?.provisional || entry?.matched === false || entry?.index != null && entry.index !== index + 1 ||
+        entry?.move && entry.move !== move.san || entry?.color && entry.color !== move.color || !reliable(entry?.best) || !reliable(entry?.played, tileCode(move)) ||
         Math.abs(entry.best.depth - entry.played.depth) > 4) return [];
     const before = whiteChance(entry.best, move.color);
     const after = whiteChance(entry.played, move.color);
@@ -115,7 +117,8 @@ export function reviewNarrative(entries, moves, headers = {}) {
               winner && sustained === winner ? 'conversion' :
                 supported && readings.filter(point => point.to === 'equal').length / readings.length >= .7 ? 'balanced' : 'mixed';
   return { termination: reason, metadataConflict, turns, changes, episodes, character, sustained, winner, result, contradictory,
-    recovery, wasted, endgame, coverage: { compared: readings.length, plies: moves.length },
+    recovery, wasted, endgame, enteredEndgame: Boolean(phaseEntry && entries.slice(0,phaseEntry.index - 1)
+      .some(entry => ['Opening','Middlegame'].includes(entry.phase))), coverage: { compared: readings.length, plies: moves.length },
     opening: last && currentOpenings()?.identify(moves[0].before, moves),
     boardFinish: !contradictory && boardResult ? actualMate ? 'checkmate' : board.isStalemate() ? 'stalemate' : board.isInsufficientMaterial() ? 'insufficient material' : automatic : null };
 }
@@ -133,6 +136,8 @@ export function planSummary(narrative, moves, voice) {
       turningMove: turnLabel(moves.at(-1)), beneficiary: side(winner) }, ['finish'], moves.length);
     return plan;
   }
+  if (narrative.endgame && narrative.enteredEndgame && character === 'mixed' && !turns.length)
+    addClaim(plan, 'narrative.endgame-transition', 'verified', {}, ['character']);
   if (routes['narrative.' + character]) addClaim(plan, 'narrative.' + character, 'engine-supported', {}, ['character']);
   for (const [i, turn] of turns.entries()) {
     const values = { turningMove: turn.move, beneficiary: side(turn.beneficiary) };
@@ -187,15 +192,31 @@ function causeText(event, voice) {
   return '';
 }
 
-export function composeGameNarrative(n, voice, ending, resolver, moves = []) {
+export function composeGameNarrative(n, voice, ending, resolver, moves = [], observe) {
   const { turns, character, winner, opening, episodes = [] } = n;
   if (n.contradictory || n.metadataConflict) return finishText(n, voice);
   const close = finishText(n, voice);
-  const staged = resolver?.resolve(planSummary(n, moves, voice))?.message;
-  // Never trade a demonstrated cause, verified special finish or move for a generic template.
-  if (staged && !ending && !turns.some(turn => turn.consequence) &&
-      staged.components.filter(item => item.slot === 'turning-point').length >= turns.length)
-    return [staged.text, !staged.components.some(item => item.slot === 'closing') && close].filter(Boolean).join(' ');
+  if (resolver) {
+    const plan = planSummary(n, moves, voice);
+    const decision = resolver.resolve(plan);
+    const staged = decision.message;
+    // A generic recap cannot displace the material explanation or the
+    // documented result. Keep specialised legacy endings intact.
+    const protectedEpisode = episodes.some(event => event.source === 'game' && event.payoff &&
+      event.lifecycle === 'executed' && event.continuedAt?.includes(event.ply + event.payoffIndex));
+    const complete = staged && !ending && !protectedEpisode && !turns.some(turn => turn.consequence) &&
+      staged.components.filter(item => item.slot === 'turning-point').length >= turns.length;
+    if (complete) {
+      const conclusion = staged.components.some(item => item.slot === 'closing')
+        ? side(winner) + ' won.' : close;
+      const text = [staged.text, conclusion].filter(Boolean).join(' ');
+      if (text.length <= 550) {
+        observe?.(plan, decision, { ...staged, text });
+        return text;
+      }
+    }
+    observe?.(plan, decision);
+  }
   if (character === 'short-mate' || !turns.length && ending && (n.termination || n.boardFinish)) return ending || close;
   const context = {
     reversals: voiceText(voice, 'The lead changed hands more than once.', 'There were several clear reversals.',

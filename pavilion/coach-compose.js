@@ -15,15 +15,19 @@ export function createResolver(artifact, { mode = 'legacy', enabled = [] } = {})
       artifact.invalid || (mode === 'approved' && artifact.testOnly)) throw new Error('Invalid coach artifact or mode');
   const pools = new Map();
   for (const variant of artifact.compiled) {
-    if (!variant.approved || !routes[variant.scenario] ||
+    const quarantined = mode === 'test-only' && artifact.testOnly === true && variant.guard.decision === 'test-only';
+    if ((!variant.approved && !quarantined) || !routes[variant.scenario] ||
         (mode === 'approved' && variant.guard.decision !== 'approved')) throw new Error('Unapproved component');
-    if (!pools.has(variant.scenario)) pools.set(variant.scenario, []);
-    pools.get(variant.scenario).push(variant);
+    const key = variant.scenario + '/' + variant.voice;
+    if (!pools.has(key)) pools.set(key, []);
+    pools.get(key).push(variant);
   }
   const switches = new Set(enabled);
   return Object.freeze({ mode, version: [mode, artifact.manifestHash, artifact.sourceHash, artifact.guardHash, ...enabled].join('/'),
     resolve(plan, ledger = []) {
-      return compose(plan, pools, id => mode !== 'legacy' && switches.has(id), ledger, artifact.sourceHash);
+      return { ...compose(plan, pools, id => mode !== 'legacy' && switches.has(id), ledger, artifact.sourceHash),
+        catalogue: { mode, version: 5, source: artifact.fileHash ?? artifact.sourceHash,
+          manifest: artifact.manifestHash, guards: artifact.guardHash } };
     } });
 }
 
@@ -31,6 +35,7 @@ function render(variant, fields) {
   const text = variant.template.replace(/\{(\w+)\}/g, (_, name, i) => {
     const value = fields[name];
     const start = !i || /[.!?]\s+$/.test(variant.template.slice(0,i));
+    if (name === 'observation') return value.replace(/\.$/, '');
     return start && /^(?:the |a |an )/.test(value) ? value[0].toUpperCase() + value.slice(1) : value;
   }).replace(/([.!?])\.(?=\s|$)/g, '$1').trim();
   if (!safeWording(text) || /\b(the|an?)\s+(?:the|an?)\b/i.test(text) || /\s[,.]|\s{2,}/.test(text)) return null;
@@ -42,7 +47,7 @@ function incompatible(plan, claim, v, ledger) {
   if (v.voice !== plan.voice || !routes[claim.route]?.slots.includes(v.slot)) return 'voice/slot';
   if (claim.source !== claimSource(plan, claim.route) || !Number.isFinite(claim.step) || claim.step < 0 ||
       claim.root !== plan.root || claim.branch !== plan.branch || claim.episode !== plan.episode ||
-      claim.actor !== plan.actor || claim.beneficiary !== plan.beneficiary || claim.ply !== plan.ply ||
+      claim.viewer !== plan.viewer || claim.actor !== plan.actor || claim.beneficiary !== plan.beneficiary || claim.ply !== plan.ply ||
       claim.mechanism !== plan.mechanism || claim.lifecycle !== plan.lifecycle || claim.tense !== plan.tense ||
       g.consumer !== plan.consumer || g.tense !== claim.tense) return 'incompatible route';
   if (plan.consumer === 'summary' && !g.claims.includes(({ 'turning-point': claim.route === 'narrative.tactical-episode' ? 'episode' : 'turn',
@@ -64,7 +69,7 @@ function compose(plan, pools, active, ledger, version) {
   const rejected = [...plan.rejected], options = [], eligible = [];
   const seed = [version, plan.episode, plan.viewer, plan.voice].join('/');
   for (const claim of plan.claims) {
-    const pool = pools.get(claim.route);
+    const pool = pools.get(claim.route + '/' + plan.voice);
     if (!pool?.length || !active(claim.route)) {
       rejected.push({ route: claim.route, reason: !pool?.length ? 'no approved component' : 'route disabled' });
       continue;
@@ -73,6 +78,9 @@ function compose(plan, pools, active, ledger, version) {
       const reason = incompatible(plan, claim, v, ledger);
       const text = !reason && render(v, claim.fields);
       if (!text) { rejected.push({ id: v.id, reason: reason || 'grammar' }); continue; }
+      if (ledger.slice(-8).some(previous => previous.text === text)) {
+        rejected.push({id:v.id,reason:'recent wording'}); continue;
+      }
       const slot = v.slot;
       const recent = ledger.slice(-8).some(previous => previous.components?.some(item => item.id === v.id));
       const rank = (claim.route.startsWith('delivery.') ? 0 : 4) + hash(seed + v.id) - (recent ? 2 : 0);
@@ -87,7 +95,8 @@ function compose(plan, pools, active, ledger, version) {
     order.indexOf(a.slot) - order.indexOf(b.slot)) || b.rank - a.rank || a.v.id.localeCompare(b.v.id));
   for (const { v, claim, text: part, slot } of sorted) {
     const g = v.guard;
-    const reason = claim.step < step ? 'chronology' :
+    const reason = selected.some(item => item.id === v.id) && selected.at(-1)?.slot !== 'transition' ? 'repetition' :
+      claim.step < step ? 'chronology' :
       g.claims.some(id => atoms.has(id) && !(summary && id === 'turn' && step < claim.step) || forbidden.has(id)) || g.excludes?.some(id => atoms.has(id)) ? 'redundant or exclusive claim' :
       g.requires?.some(id => !atoms.has(id)) ? 'missing prerequisite' :
       used.has(slot) && !(summary && slot === 'turning-point' && claim.step !== step) ? 'slot occupied' :

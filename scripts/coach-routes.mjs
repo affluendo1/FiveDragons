@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { manifest, manifestHash } from './coach-compiler.mjs';
 import { routes, blockedState } from '../pavilion/coach-routes.js';
 
+import { fixtures, variants } from './phase5-candidate.mjs';
 const file = new URL('../docs/coach-v5-routing.json', import.meta.url);
 const checks = {
   recovery: ['positive normal review', 'conditional experiment'],
@@ -24,13 +25,15 @@ const evidence = {
 const rows = manifest.scenarios.map(s => {
   const rule = routes[s.id];
   if (!rule) return { id:s.id, status:s.status, gate:blockedState[s.id] ||
+    (s.runtime?.includes('analyse-position-plans') ? 'Analyse geometry only, no Review consumer' : null) ||
     (s.status === 'shared' ? 'no projection' : s.status === 'legacy' ? 'legacy only' : 'needs detector') };
   const {fields,...gates} = rule;
   return {id:s.id, status:s.status, ...gates, required:s.required, optional:fields.filter(f=>!s.required.includes(f)),
-    fixture:evidence[s.id] ?? null, activation:false};
+    fixture:evidence[s.id] ?? null, phase5:Object.keys(fixtures).filter(key =>
+      fixtures[key].some(id=>variants.get(id).scenario===s.id)), activation:false};
 });
 const inventory = {
-  version:1, manifestHash, contracts:rows.length, projections:Object.keys(routes).length,
+  version:2, phase5Key:'Each key in phase5 names /positive and /negative tests in tests/intelligence-phase5.test.js. Empty means no real-bank staging pair. See phase5/matrix.json.', manifestHash, contracts:rows.length, projections:Object.keys(routes).length,
   join:'Use id in v5-scenario-manifest.json for exact field grammar, detector fixtures, authoring quota, voices and restrictions.',
   voices:manifest.voices, activeV5:[], fallback:'Guarded v4.2 selection, then a brief factual reaction.',
   fixtureKey:'Positive and negative test name prefixes in tests/intelligence-phase4.test.js. Null means no dedicated staging pair. A projection or test does not authorise activation.',

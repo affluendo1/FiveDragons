@@ -120,7 +120,11 @@ export function compileBank(bank, sidecar, { testOnly = false, receipts = new Se
       else counts.developerApproved++;
     }
     else if (!testOnly) reasons.push('test only');
-    if (!reasons.length) compiled.push({ ...v, tokens, guard });
+    // Preserve the writer's approval bit and the outstanding reason in the audit.
+    // Quarantine is possible only for a valid test guard with no other blockers.
+    const quarantine = testOnly === true && guard?.decision === 'test-only' &&
+      reasons.length === 1 && reasons[0] === 'pending approval';
+    if (!reasons.length || quarantine) compiled.push({ ...v, tokens, guard });
     return { id: v.id, reasons };
   });
   const invalid = records.filter(r => r.reasons.some(reason =>

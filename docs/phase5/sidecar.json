@@ -1,0 +1,3796 @@
+{
+  "version": 1,
+  "manifestHash": "9bb678ec4c175885e59cdb1834af59c48763698c014320c41579c30a24a7b904",
+  "variants": {
+    "v5.opening.identified.enthusiastic.001": {
+      "fingerprint": "4baaa9bf3b89d3cae955a08cc28d86838974d2937f940464027219b18bd11238",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.enthusiastic.002": {
+      "fingerprint": "f07008ae6fa1ea16bb4e86feae4c90d6c840be35e5ba1586bf4add134d5b212e",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.enthusiastic.003": {
+      "fingerprint": "5bd08fe5b23d92e5f0a4407096214df102b4a2d5d47ad69320bcb622cad8040d",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.enthusiastic.004": {
+      "fingerprint": "79a3bced346329440afb7834d7a1b765892ceb19c61a1cc03e4dd3f36c3dfdb3",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.analytical.001": {
+      "fingerprint": "76bc0b0902717d326f0759d81cbc107c12853ee59710805e6dadfd5fd5167587",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.analytical.002": {
+      "fingerprint": "d1c6e4c304df707fb27c15590f9a6d439eeba4cd33fe37fe823655ebdd78abc5",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.analytical.003": {
+      "fingerprint": "edd8711e2aab4a0f2f0f7f7d3f02efff2ee7e151a20cefe72070693570c6e8da",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.analytical.004": {
+      "fingerprint": "ca653b7225ea437bc232391dcadc22741945f51595d73393eb94e95f2215c91c",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.uninterested.001": {
+      "fingerprint": "44ceefe38ee690b444e46856fdfbe21c6afdd55d8168e2b6334ccf44c17e52d5",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.uninterested.002": {
+      "fingerprint": "2bebbfbb81621201c130fe75b0c7ea42eb97b203169d8685188f4b9b00af0b9e",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.uninterested.003": {
+      "fingerprint": "6615378b2502c37b65b9b39c2b47a73edca0e175c3b3375ad63329092d7be7e3",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.uninterested.004": {
+      "fingerprint": "04702997c04e4ea6d0433dba106ca9e72b4236259f0bee2e0bfcad422daf5a38",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.uninterested-but-interested.001": {
+      "fingerprint": "3ca0dd4269cc14a050a62c48ea113055f9c64c80f5dad4c27bddec3221d3d472",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.uninterested-but-interested.002": {
+      "fingerprint": "c961b6755745814093ba55c202c6232db41a20d2babced31be9fea4606a9af0b",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.uninterested-but-interested.003": {
+      "fingerprint": "0b9a6543c99a48b171d9deb0590f6a8b520281148b9eb91e15fc130cd1c20a52",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.identified.uninterested-but-interested.004": {
+      "fingerprint": "dc9c0de2466bfc60b61cb4e952a4f85ebbf480f1f5939b0d71bbb5e3113036f2",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.identified/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.identified/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.enthusiastic.001": {
+      "fingerprint": "7c9ba180dc043f2ef4dad64a4f9b06b4f9a916522cdd529572a07031bca56541",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.enthusiastic.002": {
+      "fingerprint": "353351b3d781f05300fefcccb15b09df06fcdfeb3752e0f91fc87bdb8a6060d6",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.enthusiastic.003": {
+      "fingerprint": "11182dcbd888bfc2f4a46b33ea17bd11da6e7e379705d820693de8562bb1e1cf",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.enthusiastic.004": {
+      "fingerprint": "84aff532ebfb7b54d9602d72069d0925b593bc585a9d1baaa17c5878135d538b",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.analytical.001": {
+      "fingerprint": "f171faa5e694c7079953fe0e4a23301e860ab1d4c35ce25f6155846af2507706",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.analytical.002": {
+      "fingerprint": "c740576d72f87dc7e419c149a17ff521631a1744ba7df3bbcd2878fb9f9eb435",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.analytical.003": {
+      "fingerprint": "0b9a16cc15714f4373ca13f422055bd9bb26e633797c143ca7575fc2172088ff",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.analytical.004": {
+      "fingerprint": "5ef768abcdddc5d620021e1241c667bfe3391dc5e3bcd8d15bb7d68d72dc0605",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.uninterested.001": {
+      "fingerprint": "e476d321d12a272eab3bb68f543315f4cc2ad1d1c2cc5583b01e2835a553d97f",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.uninterested.002": {
+      "fingerprint": "c8bc3aa7a4b77a4a844398a52d5601e5ea9c21a7b72eb162166c8bac748f809d",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.uninterested.003": {
+      "fingerprint": "8c6daf5d4f58faa3558226f53f9542023178de23f2ecb7545ca2b3c30ab5942d",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.uninterested.004": {
+      "fingerprint": "3aaa6c8f128a062c4c6900f37c121a50a2d137f8e420ed77d71ba272d21fe425",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.uninterested-but-interested.001": {
+      "fingerprint": "7b9238fbaad0cc5f2603739657d3f4c2f6c9a253d2050a74b0cbe2623b5eadd3",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.uninterested-but-interested.002": {
+      "fingerprint": "7b82d64d02ad503d49a5efebb858b680c0ee771467ce7c48ac1bbf7a6780152c",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.uninterested-but-interested.003": {
+      "fingerprint": "d209d133fd3d1cf64400dde184de34ab8d602bf2fcc03a95412a0153b90bba42",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.opening.variation.uninterested-but-interested.004": {
+      "fingerprint": "1d0d8eac665d5ab600936c2af28508b1de696c3884ec4fcbbb7a5ac9d6538421",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "name"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#opening.variation/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#opening.variation/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.fork.enthusiastic.001": {
+      "fingerprint": "1d125779b0f1475002736156cb703b937310327f4373823159a56fa1c263a36a",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "fork"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.fork/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.fork/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.fork.analytical.001": {
+      "fingerprint": "cfa5940ccaee30ec72f59c3d88b0ec301acd48ac76999aa51be867bbdc41b7b1",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "fork"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.fork/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.fork/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.fork.uninterested.001": {
+      "fingerprint": "8f5d2803a7ca8a356d0b871b91eaa81069dcee05065b18dc61664910295b1103",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "fork"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.fork/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.fork/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.fork.uninterested-but-interested.001": {
+      "fingerprint": "595adf46c5038c27f1b24ca6385a91b43069619d7d1f6c6edf3618c41c119ba9",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "fork"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.fork/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.fork/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.absolute-pin.enthusiastic.001": {
+      "fingerprint": "f96d8889a4bf0aed4f08f8dc0a00ef296b6af23b4191cb6dce09db9c78b4e47d",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "absolute-pin"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.absolute-pin.analytical.001": {
+      "fingerprint": "c3c25abdc091d1699c44c959becaaa566656623300fcfead32fb417f032b6ea6",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "absolute-pin"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.absolute-pin.uninterested.001": {
+      "fingerprint": "a1264f120f4ed6dc7e8c71bce4eda750b0147b4d50fa2b9b40a0ba94fbc41951",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "absolute-pin"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.absolute-pin.uninterested-but-interested.001": {
+      "fingerprint": "d788daf98f38ae2bf63e555f365b7620c803dd615372bf9e267d42fedd8bf7ad",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "absolute-pin"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.absolute-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.relative-pin.enthusiastic.001": {
+      "fingerprint": "1693a4489c2f62513608fcf531c92a7cb2baa1a3a8452f7d535592692c99382a",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "relative-pin"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.relative-pin.analytical.001": {
+      "fingerprint": "a02fcc164c5373bde361e01c0232df6728f5249f87d441446f6367b0ef998583",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "relative-pin"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.relative-pin.uninterested.001": {
+      "fingerprint": "7f38ee74280f71b580859ec8bc9866963a3ce6980f727bdf9ddf28425547356d",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "relative-pin"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.relative-pin.uninterested-but-interested.001": {
+      "fingerprint": "f2eac62f1a0b35e151e11e153b9b270b6c0653fc405e08e9d0047aaf7d4b4d8a",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "relative-pin"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.relative-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.skewer.enthusiastic.001": {
+      "fingerprint": "ad55fbb102536cae9de222fad1170507eb83fadff2de998ac421437567c78cd2",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "skewer"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.skewer/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.skewer/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.skewer.analytical.001": {
+      "fingerprint": "f17762137773c76d38769a0e9051df885144ca5e970976defc027de1de439932",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "skewer"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.skewer/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.skewer/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.skewer.uninterested.001": {
+      "fingerprint": "fdaf6c367b77d6f598657a22027a0763a0023fddd13ed09987c7221abbb5bbdd",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "skewer"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.skewer/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.skewer/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.skewer.uninterested-but-interested.001": {
+      "fingerprint": "63246935f11ad0fc7693468d59ab5520ace7e700f6ff9232e552bb04b1d99bbf",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "skewer"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.skewer/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.skewer/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.discovered-check.enthusiastic.001": {
+      "fingerprint": "6366c8d7fc236043a36fbd44d0977fa536f4f959c3a0440c3197d69d3982885c",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "discovered-check"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.discovered-check.analytical.001": {
+      "fingerprint": "b13ec6da9d1d38fc2719dad2e5c6718c72cf8e162b613a8349271280be8938a4",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "discovered-check"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.discovered-check.uninterested.001": {
+      "fingerprint": "e03e36eb1150e90657911b8dd07fe5fa81f42e29a0a09d2de245ed804c4097d1",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "discovered-check"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.discovered-check.uninterested-but-interested.001": {
+      "fingerprint": "fa0ed1bf04028f4255a2a7d3bf0651dc3c566ce4e55af1a41b1892a64ddef3dc",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "discovered-check"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.discovered-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.double-check.enthusiastic.001": {
+      "fingerprint": "cdae2750fc2f97679816b29774f77c1246afd220fdcef0d236722b7a9a5758e3",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "double-check"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.double-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.double-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.double-check.analytical.001": {
+      "fingerprint": "3a8be2f9f23aac5f6244952c11d7f5cf8a83fe41af5e58ebd4b6f56b9b40d6f1",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "double-check"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.double-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.double-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.double-check.uninterested.001": {
+      "fingerprint": "79fd444de7b7d1cef7a64a36c931553575ef67a86b5aa4fdd187707fa4fa28d8",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "double-check"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.double-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.double-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.double-check.uninterested-but-interested.001": {
+      "fingerprint": "fa260d7ebc11b31991542329bfaee2a2a2740367970ef71969764e44c856a523",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "double-check"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.double-check/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.double-check/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.interposition.enthusiastic.p4-001": {
+      "fingerprint": "dc9f0396150c1cc341145c2096f9eabfdb3c958bfe1eae2e6b3f5042cc495a74",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "interposition"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.interposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.interposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.interposition.analytical.p4-001": {
+      "fingerprint": "e545850cd535fda15febff714b2ea0283aaa966f9ea4404103646f2eefbecec3",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "interposition"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.interposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.interposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.interposition.uninterested.p4-001": {
+      "fingerprint": "903215a1b30a71d9cbfc4ceee9b4b6727d02f431fe62c4bad287b5c32038df76",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "interposition"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.interposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.interposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.interposition.uninterested-but-interested.p4-001": {
+      "fingerprint": "15076e56d4bacb63ac05070cf34a5516442b4a5b3e183c26d027a3f6b02356d2",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "interposition"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.interposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.interposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.break-pin.enthusiastic.p4-001": {
+      "fingerprint": "2f1125ad46fa1fd72d33266b5e287a395531223cdba35f7bd1de921cfcd946f1",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "pin-break"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.break-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.break-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.break-pin.analytical.p4-001": {
+      "fingerprint": "45a0096c31a21badc8c6e38d112c8ad9f4d0c459be8dbd3c8d3769aed9e613a0",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "pin-break"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.break-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.break-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.break-pin.uninterested.p4-001": {
+      "fingerprint": "a3f721e442a9e07d6a947364773f46c990ce65892d721f0ab0fcaca9a6516014",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "pin-break"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.break-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.break-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.break-pin.uninterested-but-interested.p4-001": {
+      "fingerprint": "2c41d2352b0f39c8b24f59277cee91bf0337a7df8b4fd1f08130e91be43bee24",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "pin-break"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.break-pin/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.break-pin/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.promotion.promotion.enthusiastic.001": {
+      "fingerprint": "219f5d62de7b67445ff2390507060f7063840bd35db35a39f052069295418731",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "promotion"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#promotion.promotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#promotion.promotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.promotion.promotion.analytical.003": {
+      "fingerprint": "94318d2285a6ef77e4fa8367830c2c56721eb58170e0161bac5fc92d1e64fea9",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "promotion"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#promotion.promotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#promotion.promotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.promotion.promotion.uninterested.001": {
+      "fingerprint": "242e1a7264c21de85af7b320c5411bebae8e151e1d4c8b19f6914e665ae8a4b6",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "promotion"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#promotion.promotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#promotion.promotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.promotion.promotion.uninterested-but-interested.001": {
+      "fingerprint": "8a49809954ecfc88ae8be2ff4d2a1d157b81201321e7db166f24152e6f48e2a5",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "promotion"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#promotion.promotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#promotion.promotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.promotion.underpromotion.enthusiastic.001": {
+      "fingerprint": "8182ad640e62e986a5d47ee91d27ee267f8c191f42c1c944d5526f399d5bd3c2",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "underpromotion"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.promotion.underpromotion.analytical.001": {
+      "fingerprint": "db8ba17e629e807e4a862979b278f44703aa40d05a036a25ef885bdbd8c2f685",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "underpromotion"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.promotion.underpromotion.uninterested.001": {
+      "fingerprint": "663bd3d3fcb4a394a19f2757439f91682f54c418454abdbd0fcf32868472cd8f",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "underpromotion"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.promotion.underpromotion.uninterested-but-interested.001": {
+      "fingerprint": "20cd6039709274c1782df04bf89252234961d1dd9c8c1e225a0a9a69687d8777",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "underpromotion"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#promotion.underpromotion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.promotion.en-passant.enthusiastic.001": {
+      "fingerprint": "f69af28ad7607036928b2fd04a19682a8a2e3f658c68df46ffbc2a5815d8f2bc",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "en-passant"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#promotion.en-passant/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#promotion.en-passant/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.promotion.en-passant.analytical.001": {
+      "fingerprint": "d5f0d25e8e78bb23343b1fac8da05526ca860582e73b8802b0824cb8030d393c",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "en-passant"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#promotion.en-passant/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#promotion.en-passant/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.promotion.en-passant.uninterested.001": {
+      "fingerprint": "5ffea773b55fadd570561e553d409995af6564d4a3975b4d59856f7aa9cb6346",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "en-passant"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#promotion.en-passant/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#promotion.en-passant/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.promotion.en-passant.uninterested-but-interested.001": {
+      "fingerprint": "3ad6a8343d16aa435682eb739e1e6cb54e87480bfd8d7dcd2e8aae122baef305",
+      "consumer": "review",
+      "scope": "legal",
+      "tense": "actual",
+      "claims": [
+        "en-passant"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#promotion.en-passant/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#promotion.en-passant/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.hook-mate.enthusiastic.p4-001": {
+      "fingerprint": "33475daaa5b1f64324efe9ae06b31668ed5dd9b0b6dc423c5ded973a57371219",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.hook-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.hook-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.hook-mate.analytical.p4-001": {
+      "fingerprint": "87abcab668c27af1bb3d2fd3bf0ce01812006ba941672303e794d0a69f990c48",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.hook-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.hook-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.hook-mate.uninterested.p4-001": {
+      "fingerprint": "b15d7726a0b3868c6ac9cebd699459e69ba127d9c162eb778d531994d002f544",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.hook-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.hook-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.hook-mate.uninterested-but-interested.p4-001": {
+      "fingerprint": "4b5fbf62511818f979561b1afa0cf837fa63a2bce100d4cc15dbaeaff02a23f3",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.hook-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.hook-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.morphy-mate.enthusiastic.p4-001": {
+      "fingerprint": "dfd3e348f7c6045c795b290dca8a0d912c155fa42f257aae12c5e7ba2d5e4005",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.morphy-mate.analytical.p4-001": {
+      "fingerprint": "14dd38576558645223c4842d0889c8fb68e0f703eddef478470229695c365985",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.morphy-mate.uninterested.p4-001": {
+      "fingerprint": "530348c4f83143ee16fce6c3c14a24ca12857cfc27f79e9ebe4e27e9648f8535",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.morphy-mate.uninterested-but-interested.p4-001": {
+      "fingerprint": "af4a34d487723b176bd1f365dae642662f5967214733ede1a4acd474aa3b0ebd",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.morphy-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.greco-mate.enthusiastic.p4-001": {
+      "fingerprint": "dbeaacb5dd1fb3efb8d6789df3dfec13e8d70ef85fc6ca134883bb8b17b56ce0",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.greco-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.greco-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.greco-mate.analytical.p4-001": {
+      "fingerprint": "222dc56e0ac9485f91a8b353c5e2a053d978188f2f42487ef19f4e9a6f0b608a",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.greco-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.greco-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.greco-mate.uninterested.p4-001": {
+      "fingerprint": "b3f942cc4976720ef1d9e89eba0e9f22f1c880674ce69e933b8e88faea205507",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.greco-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.greco-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.greco-mate.uninterested-but-interested.p4-001": {
+      "fingerprint": "8bf65a9b0ca8ef7bc3734afb0373af84a3fa245640b69b730976c9502b8e9249",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.greco-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.greco-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.swallows-tail-mate.enthusiastic.p4-001": {
+      "fingerprint": "8e9b6768a1efe30baa3843e9b69e37854977cdace0a4f8cb9e8794d28cecec24",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.swallows-tail-mate.analytical.p4-001": {
+      "fingerprint": "954f1c452e7341dd93ee9525815e09800566eb1a0792fb9cbafe6bd7bd1dc7c7",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.swallows-tail-mate.uninterested.p4-001": {
+      "fingerprint": "5d933c1b568147ecaea2ecd387d2fac3bf0a7bd41bb12265cc7e9d2ea02f265b",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.swallows-tail-mate.uninterested-but-interested.p4-001": {
+      "fingerprint": "ecc04eea78565520cc2a1d3f2655db4f58324ecf05f60018428ab3bda347ed45",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.swallows-tail-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.damiano-mate.enthusiastic.p4-001": {
+      "fingerprint": "35e1af4b3dae930984f4aa5fdb6c1830d25c0028ef2923f9e2d24556f2af009e",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.damiano-mate.analytical.p4-001": {
+      "fingerprint": "e1336c1efe679032a42583f6c5436d27f6b88493e01d74e0d0636b8fc5899717",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.damiano-mate.uninterested.p4-001": {
+      "fingerprint": "28f3850e782172e47b61f010443b1834e940abe95b8ec87f8abca3911bed7ad5",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.damiano-mate.uninterested-but-interested.p4-001": {
+      "fingerprint": "eeab5870189512a0edf408b2117f62d88c62b922c298b9f41177fcc6af83edc5",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.damiano-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.lolli-mate.enthusiastic.p4-001": {
+      "fingerprint": "7c9266ce481c4ef9c75137fc3eb2ee86768b11e17179536b3f763de36842cf10",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.lolli-mate.analytical.p4-001": {
+      "fingerprint": "1325fa505fc27895e0a93ccf8f425e85755074d489a0ef196adb745d2ffeb1a4",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.lolli-mate.uninterested.p4-001": {
+      "fingerprint": "4eb1cadf1ff639d9ed6f2a42340c3cba1aa80739b27518fc36ae6c707493f888",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.lolli-mate.uninterested-but-interested.p4-001": {
+      "fingerprint": "2e55f5786d292e463bed19d1a8176f33406adfb79e33802c28d4370d8b15ddfb",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.lolli-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.two-bishop-mate.enthusiastic.p4-001": {
+      "fingerprint": "ef29ac66c0f98105ab5d7b634203987bff90a632d31db94b39ccc513cb8cfd34",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.two-bishop-mate.analytical.p4-001": {
+      "fingerprint": "f46b051ad471e202f839ea6837815fef81184b164ac5ab382c31cd467e18d67a",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.two-bishop-mate.uninterested.p4-001": {
+      "fingerprint": "7b413699f9684b09c5c665aaae2b1cad6033fee6965a9ed762c5df18cad8f39f",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.two-bishop-mate.uninterested-but-interested.p4-001": {
+      "fingerprint": "9966c00611d5f1f3d2b2fca523210f6300a0015ab2c63734c43822221ae8db69",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.two-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.bishop-knight-mate.enthusiastic.p4-001": {
+      "fingerprint": "20b8d26dfa80a2a99d79f75fcf587952dc7941850a67457e29bc8db1845c0ae8",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.bishop-knight-mate.analytical.p4-001": {
+      "fingerprint": "2623fc4643940114a39a768fbc81ea1fbba69054ab9ff64767c35635577e81c4",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.bishop-knight-mate.uninterested.p4-001": {
+      "fingerprint": "ec1d005086afe714c5d2f6a0b2f9fd798b08d18d5ae552f4ef9b385a1ec97f03",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.bishop-knight-mate.uninterested-but-interested.p4-001": {
+      "fingerprint": "8caea4f970dbb878dd9b6c89f800b658e0877f9a79c4ca12b3920eab3737f138",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.bishop-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.suffocation-mate.enthusiastic.p4-001": {
+      "fingerprint": "519b6bee63e6506d655d2ecbb31fdf82875ae1c0ffee450ffdcdc99450cee0d7",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.suffocation-mate.analytical.p4-001": {
+      "fingerprint": "a2fb81803f100eaf8f9f555996b99675d3c35a46941ee519f88354a1d9e58b05",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.suffocation-mate.uninterested.p4-001": {
+      "fingerprint": "1a423c5e38ca98aa0e3a29ebd2588258aab4529fee60bc101707a03c9adbb3b9",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.suffocation-mate.uninterested-but-interested.p4-001": {
+      "fingerprint": "58bdff3bd91c6a99cd756aeb245a3952c64e47cc4db3f5129efc943b234c5ecd",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.suffocation-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.queen-knight-mate.enthusiastic.p4-001": {
+      "fingerprint": "b83c1a097921c8f25b1c8f7c35e6fbb8921ccd73689049821d2a8d72e428aa57",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.queen-knight-mate.analytical.p4-001": {
+      "fingerprint": "df8c5c498858677b01be750d3eb7d827be978d0e721c3f382e9418056d895c86",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.queen-knight-mate.uninterested.p4-001": {
+      "fingerprint": "5368bc5244ae3606d4ac7f0c7f048c5bdca953f6ee9121203622b3ef49f96d61",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.queen-knight-mate.uninterested-but-interested.p4-001": {
+      "fingerprint": "792297b2d7de7feba6a1a6506abe052308c5201403d8d793c7185daab1b07960",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.queen-knight-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.queen-bishop-mate.enthusiastic.p4-001": {
+      "fingerprint": "4abfc20005415ef0e78d04d5dd8ff8f2b2387b9fb2b38a55d1fc4892625d6d7c",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.queen-bishop-mate.analytical.p4-001": {
+      "fingerprint": "52a79249752c14a56df7298e50e10511941b0d54d0cf6a25df5a712c47290ce6",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.queen-bishop-mate.uninterested.p4-001": {
+      "fingerprint": "bd6c6cafc7a95c3039f8b9c79dc8ef3f13abab9228c015aad83bd635fb305923",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.queen-bishop-mate.uninterested-but-interested.p4-001": {
+      "fingerprint": "88f362b07a9d27ce1eb83297f486a9df7fc3ac58e961cbcb4d09c190cd2a5a53",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.queen-bishop-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.pawn-mate.enthusiastic.p4-001": {
+      "fingerprint": "c97ad9f7e440748e00991349575caf9457aafa75f7c928fd54398dd6f707dfa4",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.pawn-mate.analytical.p4-001": {
+      "fingerprint": "08ab7deecbbb675f10c96f3c8b4831d3803df13d5332fadb8294be984b4315c5",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.pawn-mate.uninterested.p4-001": {
+      "fingerprint": "a9aa913035727ba3698b2e9461435e3567833ffedcd1ee3e2f78f7d2897c7cfe",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.mate.pawn-mate.uninterested-but-interested.p4-001": {
+      "fingerprint": "68dd6862ac6fd6080dcd3973e459bb754a80dbead6a25c219dc2e9a5691c3b9d",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "mate"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#mate.pawn-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.defence.stalemate.enthusiastic.001": {
+      "fingerprint": "5b7242952e6b07d02912205f19a640f50f292f07d585fb5e9be83214a61c4014",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "draw"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#defence.stalemate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#defence.stalemate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.defence.stalemate.analytical.001": {
+      "fingerprint": "67602955ea2cc1fbf81493c72b133686baff9f71279318f94c14fb5cdef82ed3",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "draw"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#defence.stalemate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#defence.stalemate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.defence.stalemate.uninterested.001": {
+      "fingerprint": "614a4fc30cc2c6c6b5101b77e8f4f283453756dfe0c68bbae944cff30bd48f32",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "draw"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#defence.stalemate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#defence.stalemate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.defence.stalemate.uninterested-but-interested.001": {
+      "fingerprint": "6711f2da1baceb3278b68e71338401891784f41f586e271fa573571a06e03ec6",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "draw"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#defence.stalemate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#defence.stalemate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.defence.insufficient-material.enthusiastic.001": {
+      "fingerprint": "3d5eed404e1dff8967508f8d008f309b42596c5b52cab519d160f3c2d149b8a7",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "draw"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.defence.insufficient-material.analytical.001": {
+      "fingerprint": "ced55a9420393f84e009ca84cf378647afacfe0fac403eda86705505caaca328",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "draw"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.defence.insufficient-material.uninterested.001": {
+      "fingerprint": "a05ee6d6163172aa7429e3f223616372efcebd2068c8a99727e16c0d1b8b6bcc",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "draw"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.defence.insufficient-material.uninterested-but-interested.001": {
+      "fingerprint": "1a7d6ee15bdb09674f3280c2afe7e95f849a2fb828fef18a5ce30979b2197739",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "draw"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#defence.insufficient-material/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.open-file.enthusiastic.001": {
+      "fingerprint": "1c090e2e1bc2b89621cf9578dcd953f1806a29bbaa7e3c8766f51a661fd5afd3",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "open-file"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.open-file.analytical.002": {
+      "fingerprint": "8630edf8b79de6f3fa0a4e0c191c26d29e4ccf1cb8d702aa93e7c865f9487df6",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "open-file"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.open-file.uninterested.001": {
+      "fingerprint": "b946fae357bc137e7b34d783d1051813837eb2e59afa4460405016ada1882f03",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "open-file"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.open-file.uninterested-but-interested.001": {
+      "fingerprint": "1a565fe908c3d3ea65b8c83516117d083a1067600be24d1bf1f7e1bc918bd5be",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "open-file"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.semi-open-file.enthusiastic.001": {
+      "fingerprint": "c6fbab8d79198e45a8a03fa00935a197d3a6a3819428cab23b6bbe4a1a24ad7e",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "semi-open-file"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.semi-open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.semi-open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.semi-open-file.analytical.001": {
+      "fingerprint": "716c16f75fe49711174cf6b8b370194de20356d6cb077ab250b462593f56cee6",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "semi-open-file"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.semi-open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.semi-open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.semi-open-file.uninterested.001": {
+      "fingerprint": "29eccb2c506fe2db2837c69512774879ca3523030c096929fdb55b37a80b8ad1",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "semi-open-file"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.semi-open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.semi-open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.semi-open-file.uninterested-but-interested.001": {
+      "fingerprint": "251a04c52d3af3e7546073d76021d9e73b77bc8d5aa0398c52f3d8d8d56e6f19",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "semi-open-file"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.semi-open-file/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.semi-open-file/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.seventh-rank.enthusiastic.001": {
+      "fingerprint": "4c4b1f7948d271ab12f81c0790e80abb82aaedd355f66c4da751f56cc122c779",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "seventh-rank"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.seventh-rank/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.seventh-rank/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.seventh-rank.analytical.003": {
+      "fingerprint": "761eb73f237140aa7e4a12764358eff84c34d0645a521dc8ecffcdcedc3f0541",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "seventh-rank"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.seventh-rank/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.seventh-rank/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.seventh-rank.uninterested.001": {
+      "fingerprint": "e9471a9ecf83fd772704168ae473518e3b0a115046ae8faf39eda60e901a5adf",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "seventh-rank"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.seventh-rank/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.seventh-rank/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.seventh-rank.uninterested-but-interested.001": {
+      "fingerprint": "afd07bd2def5cfa22af1fd9dee8c34fe0a5a662bea0944b82cba4617922e746c",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "seventh-rank"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.seventh-rank/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.seventh-rank/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.isolated-pawn.enthusiastic.001": {
+      "fingerprint": "4d5af8816e75f769cc7c73d8b7fbb6125d2c8789169be2034f052556b121a024",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "isolated-pawn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.isolated-pawn.analytical.003": {
+      "fingerprint": "3a0421e8954e61c047e1ebeedb11ae5d2a36a87f7d3a8ab07cf4ccf1638fa337",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "isolated-pawn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.isolated-pawn.uninterested.001": {
+      "fingerprint": "146235b24e5ffaaaa78e946a9f6b2ba525a9437ac998a834dfd14ff668b9c0a0",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "isolated-pawn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.isolated-pawn.uninterested-but-interested.001": {
+      "fingerprint": "ebd7fadcf894ccb98403b4bd6d9686fcbed37e8d201af62db6df32e971182c4a",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "isolated-pawn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.isolated-pawn/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.pawn-chain.enthusiastic.001": {
+      "fingerprint": "c5964bcaec951e305a6781474dd57ec6a631d62b416fbaa3a6dd4a92885e3be7",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "pawn-chain"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.pawn-chain/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.pawn-chain/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.pawn-chain.analytical.001": {
+      "fingerprint": "3fdd001a305a46d971061c66d4edfcfa989e3ab0cfd2b6b97699c4bf35ea3882",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "pawn-chain"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.pawn-chain/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.pawn-chain/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.pawn-chain.uninterested.001": {
+      "fingerprint": "588750b95c376aa6cf7995f0a23bc1a778960f349b714a0ac64778373c423376",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "pawn-chain"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.pawn-chain/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.pawn-chain/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.pawn-chain.uninterested-but-interested.001": {
+      "fingerprint": "db4460a1d7d59ede067fe8833af0bda5bf7442ec846fcafad07a177309360592",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "pawn-chain"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.pawn-chain/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.pawn-chain/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.outpost.enthusiastic.001": {
+      "fingerprint": "a13dc4dfab4e2eb64de23b765f71aadb899526b45d11f4461f58def288574e09",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "outpost"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.outpost/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.outpost/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.outpost.analytical.001": {
+      "fingerprint": "849055e525adeb6a854868bef8283baf7f6210763e632d3e78d05a7341deb11d",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "outpost"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.outpost/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.outpost/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.outpost.uninterested.001": {
+      "fingerprint": "ceb909d6f9a483edd9995ab0cabcda8bb4adc0d27777f93a6c329df2e0b78796",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "outpost"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.outpost/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.outpost/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.outpost.uninterested-but-interested.001": {
+      "fingerprint": "61b51c7b37b4b41e067d52fa8f2c007d02311c6182dea8370af09e7752f74272",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "outpost"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.outpost/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.outpost/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.doubled-pawns.enthusiastic.001": {
+      "fingerprint": "6b3e99842359c643d84221131129d116bf1a4d51927aba41f506b2eeb97f3b3b",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "doubled-pawns"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.doubled-pawns.analytical.002": {
+      "fingerprint": "ff1dee1fb1534dd124b21b96e86ea3dd742697ae6e18fcc0c95aeaa94ce2d05f",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "doubled-pawns"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.doubled-pawns.uninterested.001": {
+      "fingerprint": "ec78af94bc4fefecac56e5a817b71bb1f03ba108b0548c11238820ba6331ece3",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "doubled-pawns"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.position.doubled-pawns.uninterested-but-interested.001": {
+      "fingerprint": "8d3fc6dc4ed1d042b38cfa0c4153eccfa54fc47bad676409f2e1008b76cd7f7a",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "doubled-pawns"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#position.doubled-pawns/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.endgame.opposition.enthusiastic.001": {
+      "fingerprint": "f7520588a8ac7296402a7039ee4893d09824d59983eeacc68bb689d886977e7d",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "opposition"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#endgame.opposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#endgame.opposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.endgame.opposition.analytical.001": {
+      "fingerprint": "2c606ee98b321fe60e59d54fe1c3d058276ba10edbb995e757701b12a92c6d3f",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "opposition"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#endgame.opposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#endgame.opposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.endgame.opposition.uninterested.001": {
+      "fingerprint": "e9e2baffaf491922d079e8dd59bb6146291c034dfa965236feb8a20530af9e35",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "opposition"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#endgame.opposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#endgame.opposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.endgame.opposition.uninterested-but-interested.001": {
+      "fingerprint": "fb2b0326ebc14e38d42e037e6c978d6158eb6f8c5e3588026dc5bc496af4a032",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "opposition"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#endgame.opposition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#endgame.opposition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.discovered-attack.enthusiastic.002": {
+      "fingerprint": "886300c3b8622776840e523f9ff78b8b8f4dc6abb4ab649daad05e613b4e558a",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "ray"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.discovered-attack.analytical.001": {
+      "fingerprint": "cad6f73c40409480168638394bd80eb89c4869a176bdc26636e1f66257a016aa",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "ray"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.discovered-attack.uninterested.002": {
+      "fingerprint": "8d5c1bca3c30e2c4a772a2b9ed0342a15443cca845e06980c51ef5b6a7f0f923",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "ray"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.discovered-attack.uninterested-but-interested.004": {
+      "fingerprint": "7a26724f7749f0dede53645ea0fa75fa3f7764b327c1f32d506be09ed0e66f4a",
+      "consumer": "review",
+      "scope": "geometric",
+      "tense": "actual",
+      "claims": [
+        "ray"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.temporary-sacrifice.enthusiastic.007": {
+      "fingerprint": "22941b2bc79ec3d9fbde19f9d531556efd180a786a5928f6b7e58313dd39b5e3",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "acceptance",
+        "recovery"
+      ],
+      "requires": [
+        "ray"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.temporary-sacrifice.analytical.p4-002": {
+      "fingerprint": "4cc1fd34f0c954584e6694769060415b2c1d8e58d719896c8c26ce92c1cdad77",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "acceptance",
+        "recovery"
+      ],
+      "requires": [
+        "ray"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.temporary-sacrifice.uninterested.006": {
+      "fingerprint": "c472e76ed29b9d1619e67392049bf7ea9d30440f3a9ed67d543e55f245e1ec7d",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "acceptance",
+        "recovery"
+      ],
+      "requires": [
+        "ray"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.temporary-sacrifice.uninterested-but-interested.007": {
+      "fingerprint": "3f144064a98e81cfb6d8c2d25e56093ddd1acadf07d9145bf975600a5d336ff5",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "acceptance",
+        "recovery"
+      ],
+      "requires": [
+        "ray"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#recorded/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#recorded/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.lifecycle.continued.enthusiastic.p4-004": {
+      "fingerprint": "7afd51672e98bc3ebcaa699949eaf115afd948625adffcbabdb1f709e5086d13",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "prior",
+        "recovery"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#payoff/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#payoff/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.lifecycle.continued.uninterested.p4-004": {
+      "fingerprint": "864c51ef9b18db8b89dea0513f1f274c96b713e34ee4e012de5cebba0cb481ac",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "prior",
+        "recovery"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#payoff/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#payoff/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.lifecycle.continued.uninterested-but-interested.p4-004": {
+      "fingerprint": "bd1aa2cc9d21a7fb2fb36343d1e0d8c77cab2f5d3b94e11f19a1db3c1e8895d9",
+      "consumer": "review",
+      "scope": "verified",
+      "tense": "actual",
+      "claims": [
+        "prior",
+        "recovery"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#payoff/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#payoff/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.lifecycle.refuted.enthusiastic.p4-005": {
+      "fingerprint": "93cfdfb6d954933b7a95844331666303f805533c725648f4c73cb9cbb088f0af",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "capture-attacker"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#refuted/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#refuted/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.lifecycle.refuted.uninterested.p4-005": {
+      "fingerprint": "bdbb9518d54a3b8d10d1df7335d64b16b6b7e3c0c5b4d2aefbf33ab9034c7639",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "capture-attacker"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#refuted/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#refuted/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.lifecycle.refuted.uninterested-but-interested.p4-005": {
+      "fingerprint": "1e86e06137739c724632e20aeb40af245aefe58074861b39cd5b395b3321c7c2",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "capture-attacker"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#refuted/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#refuted/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.overloading.enthusiastic.001": {
+      "fingerprint": "b5a996a182a65ed0f78274ab2ed5a8ccd096368a1e0c28f3a64557f5ba139150",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "overloading"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.overloading/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.overloading/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.overloading.analytical.002": {
+      "fingerprint": "ded55dc53b7eb009b70f3f30634fe8f91bd9810bf0673dc192d07b061c3126aa",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "overloading"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.overloading/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.overloading/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.overloading.uninterested.001": {
+      "fingerprint": "f4ab5949cd439f444eb0518edd978f1e1c02a9ed62fc6e037c96e5137ff5a746",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "overloading"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.overloading/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.overloading/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.tactical.overloading.uninterested-but-interested.001": {
+      "fingerprint": "2814218c247a4413dd585d452e9c25e8c72782f5880679622bab361a17a9184d",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "overloading"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#tactical.overloading/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#tactical.overloading/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.enthusiastic.001": {
+      "fingerprint": "e5d3e25282fb24ff50845a067d71a9a326e27e43ec580c142312a1701fc06c24",
+      "consumer": "preview",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "ray",
+        "acceptance",
+        "recovery"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#preview/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#preview/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.analytical.001": {
+      "fingerprint": "1724eb81c59283d77de9f5cd50cbcf1cfbac4cd811f2374b3e79bfcb0fb7cb2f",
+      "consumer": "preview",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "ray",
+        "acceptance",
+        "recovery"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#preview/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#preview/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.uninterested.004": {
+      "fingerprint": "0b3cd6a6a7274222d6d3273ea29d3e232a32ab8a27a99d089e3eae4b8e02e4f4",
+      "consumer": "preview",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "ray",
+        "acceptance",
+        "recovery"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#preview/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#preview/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.uninterested-but-interested.001": {
+      "fingerprint": "88d83c90d006acda6507f8322712b2dc79f93a4982192d676dc1d89d6d3f8768",
+      "consumer": "preview",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "ray",
+        "acceptance",
+        "recovery"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#preview/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#preview/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.enthusiastic.003": {
+      "fingerprint": "2463139abdfd5ef6e0b5cd806d674b0995acda04a80bc9b800827aa596261d2e",
+      "consumer": "experiment",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "ray",
+        "acceptance",
+        "recovery"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#experiment/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#experiment/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.analytical.005": {
+      "fingerprint": "e7381b26d8c85ad822976a471f7a55310308103bae2bc9566465f6f6929c1af8",
+      "consumer": "experiment",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "ray",
+        "acceptance",
+        "recovery"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#experiment/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#experiment/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.uninterested.003": {
+      "fingerprint": "c1c0eebba632e01a5fd622d896de52e3b9840668d45ced5f6165065d45d425c3",
+      "consumer": "experiment",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "ray",
+        "acceptance",
+        "recovery"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#experiment/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#experiment/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.uninterested-but-interested.002": {
+      "fingerprint": "e4452ee1f7bb9c9c50960a7fcdda267b7bed4c5017822b29d5607253d724d7b4",
+      "consumer": "experiment",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "ray",
+        "acceptance",
+        "recovery"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#experiment/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#experiment/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.enthusiastic.004": {
+      "fingerprint": "e6debc9888ddee19020697d3fb2022a7a3cdec4fde8e0722fc51991affb1f5ac",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "abandoned-defence",
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#abandoned/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#abandoned/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.analytical.p4-002": {
+      "fingerprint": "428cf95d792f0168e1c7c38d52a61335ec5406073eca96db22b5f1d804fe6667",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "abandoned-defence",
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#abandoned/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#abandoned/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.uninterested-but-interested.005": {
+      "fingerprint": "673908056e1a7151e90051181543a2c8a32fff2f007673486033b996335f792a",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "abandoned-defence",
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#abandoned/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#abandoned/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.enthusiastic.005": {
+      "fingerprint": "962f14113ce1a6270828fb3f6ca7264120319e50342e0407d5887184d6975a87",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "x-ray"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#x-ray/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#x-ray/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.analytical.003": {
+      "fingerprint": "f60522e28878db56df9fb5b0258f403c873dfc1fc763b8e615332c835627d9cc",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "x-ray"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#x-ray/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#x-ray/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.uninterested.005": {
+      "fingerprint": "2747e0dbec4e3943de79a0a0e3ce72d9a0a6ef4cf5a71099128ff2c3650ae597",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "x-ray"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#x-ray/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#x-ray/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.uninterested-but-interested.003": {
+      "fingerprint": "31da7f18ab0d0f20d32807ede0e7c8c7db6d10f2cac064eb61ae81779a63a851",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "x-ray"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#x-ray/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#x-ray/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.enthusiastic.p4-001": {
+      "fingerprint": "835c6ceb046714d80c10831db3ba2640f432f95a04a212c081e2ab9b0b12303b",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "zwischencheck"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#zwischencheck/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#zwischencheck/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.analytical.p4-001": {
+      "fingerprint": "d79ea849a9800197deac119cad22c53e1a100c59ef0272417953ee7a917fa413",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "zwischencheck"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#zwischencheck/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#zwischencheck/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.uninterested.p4-002": {
+      "fingerprint": "36c33525b01d80cbeb2c59eeacd6f556fbf360fb6d7c7351df33b9fcfcf8c28c",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "zwischencheck"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#zwischencheck/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#zwischencheck/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.uninterested-but-interested.004": {
+      "fingerprint": "9b1119fc4f1ca0283c55666dcbe77c840bc126980c9f1a636780e16a92faf44d",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "zwischencheck"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#zwischencheck/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#zwischencheck/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.enthusiastic.p4-003": {
+      "fingerprint": "04f3d76b6f842f4ab69e7d4bdcad2f67cd6706fa5bcd8ef4b551207ca6489404",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "interference"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#interference/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#interference/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.analytical.004": {
+      "fingerprint": "3060b44103cdc74fcf1425affc58f5ae3962c551e6217b1c219c9ef0b3af1809",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "interference"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#interference/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#interference/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.uninterested.002": {
+      "fingerprint": "6017c21fde65464c8f094d04e2f75fd538a44b6951a1f2a6b5119757f8342b2e",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "interference"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#interference/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#interference/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.uninterested-but-interested.p4-001": {
+      "fingerprint": "a7749ec6d13ff312953c3daf15bc4f4a7ca257e73f6ec734810801d984bdde59",
+      "consumer": "review",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "interference"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#interference/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#interference/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.enthusiastic.p4-002": {
+      "fingerprint": "409fa8a169bdfa5fec86137ba3c867a389a927a4b66a3671c68610a61d03d29b",
+      "consumer": "preview",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "decoy"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#decoy/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#decoy/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.analytical.p4-003": {
+      "fingerprint": "0351c818295f59e203512e7422ba2ead4a5fffa0e6b2553d9a8d60a193a81f9c",
+      "consumer": "preview",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "decoy"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#decoy/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#decoy/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.uninterested.p4-003": {
+      "fingerprint": "1a7cadbd96b08a4922de5d4cce3695fe82bdd9afeac8fa753c027b5a496af9cd",
+      "consumer": "preview",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "decoy"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#decoy/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#decoy/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.delivery.tactical-connection.uninterested-but-interested.p4-002": {
+      "fingerprint": "1134ab346828d0e6377b5de9c6af6011976fc2d3ba2ea20f17b9980007c918fc",
+      "consumer": "preview",
+      "scope": "conditional",
+      "tense": "conditional",
+      "claims": [
+        "decoy"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#decoy/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#decoy/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.stronger.enthusiastic.002": {
+      "fingerprint": "29f1640e1792fb6d19399c7ffcb0c339988b83911e10fe0197db4d5710a185d3",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.stronger/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.stronger/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.stronger.analytical.001": {
+      "fingerprint": "badc9ed8b8965fed1e1e1c889c8795ac6c555d63b8e3354a8088eb111a1cb8a0",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.stronger/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.stronger/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.stronger.uninterested.002": {
+      "fingerprint": "4186f94587a676559f1666838fde5e14d81eeabc34a5df7184c7bec856c67714",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.stronger/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.stronger/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.stronger.uninterested-but-interested.002": {
+      "fingerprint": "da4554e59257e9692f2d08bfd1e954032a1990e35ff66b8f8252fbb36372b7a5",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.stronger/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.stronger/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.near-equivalent.enthusiastic.002": {
+      "fingerprint": "fe0ef9e93243d260e1139a79509b7e6a47f1e1a9826b087036d04220bf07d594",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.near-equivalent.analytical.002": {
+      "fingerprint": "8c7834d1f90e20bf7018132e867f93cb7eadd254f2fa85475ed6e5e93166c30d",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.near-equivalent.uninterested.001": {
+      "fingerprint": "9a118f56bc97136e8766ff38be5f40ea0c691f9b5cf80d5085b22a0286def42c",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.near-equivalent.uninterested-but-interested.001": {
+      "fingerprint": "7a489cb0be8129ca1c2f47ec905473cb3771d75b392c23a4a27a5ad94e08e9f3",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.near-equivalent/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.improve-on-blunder.enthusiastic.p4-002": {
+      "fingerprint": "a4a02cc5f42ee265c0f4430427776995be3d2357083f7cda2f0d6e11c50957a6",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.improve-on-blunder.analytical.p4-002": {
+      "fingerprint": "bb473ff87e348782cb468855f610ab56d274d3d1ab29b7e08a9f9e7d88397123",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.improve-on-blunder.uninterested.p4-002": {
+      "fingerprint": "1ba3f0feb59685f60e6c46b103b170ef68f55fc2ee0e811427f177c5dfbec230",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.improve-on-blunder.uninterested-but-interested.p4-002": {
+      "fingerprint": "82da41f5e9683ef9a6e6ab6e7c59bf5e686f4439619b89527d8fdac3db84fb0d",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.improve-on-blunder/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.repeat-original-error.enthusiastic.p4-002": {
+      "fingerprint": "6a0afeacd430e58c690389efddedadd85b801b17c8310a4710f1c87700c5d98b",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.repeat-original-error.analytical.p4-002": {
+      "fingerprint": "0bc951639bfece503c33ce597a39e886b52609c4ea1f24eaf96e278a2e4c11ff",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.repeat-original-error.uninterested.p4-002": {
+      "fingerprint": "f00dabac490e27bcbab6e949bb781a837a37585c4941b2abecb0d9d769c1f07f",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.repeat-original-error.uninterested-but-interested.p4-002": {
+      "fingerprint": "ca30412527d8ff77b4c97bb3e767dabd25229cc7fcd532200f87d317c8351827",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.repeat-original-error/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.find-preferred.enthusiastic.p4-001": {
+      "fingerprint": "ac1139f40eea453b0a4817a303382f48b84290bd01a62fbae47cc09e280ada80",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.find-preferred/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.find-preferred/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.find-preferred.analytical.p4-001": {
+      "fingerprint": "40d78a4c58d78d79b67986b64c10334c59972e0951dee68501288a6076344d6e",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.find-preferred/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.find-preferred/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.find-preferred.uninterested.p4-001": {
+      "fingerprint": "7b040f6817399b32e5dbfe0990163823b91d467f93bc82575b0e9a438db3edc2",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.find-preferred/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.find-preferred/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.variation.find-preferred.uninterested-but-interested.p4-001": {
+      "fingerprint": "b40faeda6c77936803ffb62e61bb460488aefe09d6f9ccfcfe31916c5a6a5da4",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "tense": "actual",
+      "claims": [
+        "comparison"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#variation.find-preferred/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#variation.find-preferred/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.advantage.enthusiastic.001": {
+      "fingerprint": "92471fea1fef3feae87225d6ce91afac48888e6640c219539df0450cc4e34ced",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.advantage/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.advantage/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.advantage.analytical.001": {
+      "fingerprint": "a302218e16a6e20a10f0e6bc964509fddf72727f7d8337c59923e2a754763abe",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.advantage/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.advantage/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.advantage.uninterested.001": {
+      "fingerprint": "0d3ce99b9dba0ab37c44d265f9a2ddddc67f70210312aab3a9338a2ad8a6ecd7",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.advantage/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.advantage/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.advantage.uninterested-but-interested.001": {
+      "fingerprint": "5a53e994ffe5d57f0e456b02decc844742812e0a13ec6554758e4ed32ecc40b2",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.advantage/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.advantage/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.reversal.enthusiastic.001": {
+      "fingerprint": "f60e55b2c2a1adda62cd3302e714f63b4b68d3235c7f104ae696cf37950fb3de",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.reversal.enthusiastic.002": {
+      "fingerprint": "db9a271b53fbdcc38f115cb76ad1a1a322710ed5561b70740960a4a7688e2a9d",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.reversal.analytical.001": {
+      "fingerprint": "2fdfa7b71eb3414a4924593ca74212b50d98f5dddbbdaee40a4a003be807bcd5",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.reversal.analytical.002": {
+      "fingerprint": "d5ff05045bab0c61f92cbe492702735c55ef7add0847ffb6941d5c44487fb16b",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.reversal.uninterested.001": {
+      "fingerprint": "f78ef1bae46500a92279ef54807b27906885bf64bd306d8f1fa475fab11f822c",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.reversal.uninterested.002": {
+      "fingerprint": "32576d022488185e0039a0cef8f6984d5e29cc7ee1abf510076c9bc7e575293a",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.reversal.uninterested-but-interested.001": {
+      "fingerprint": "1c9d6f635a7a8ad0d4d3f25e4d65fcb03bd44582cfc8e1e5bf2d5d76a84f9858",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.reversal.uninterested-but-interested.002": {
+      "fingerprint": "40a4f72f7dc6b16cc30a55c4d042a81fc94ec6abc08e1db23e5b0f34e98dd8c1",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.reversal/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.reversal/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.equaliser.enthusiastic.001": {
+      "fingerprint": "fb33d00c5253a8c35ad0810d7d8216099f3245eb067f54e1f4129d6674b94a58",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.equaliser/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.equaliser/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.equaliser.analytical.001": {
+      "fingerprint": "d7534705a0e4584724f36098f525ee2723ba5594eafde83b17fd5a69c57641e5",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.equaliser/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.equaliser/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.equaliser.uninterested.001": {
+      "fingerprint": "52083040d5f2121e3caf250c06465f26f47cd992cb9f183683d2cf6dae19ffb6",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.equaliser/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.equaliser/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.equaliser.uninterested-but-interested.001": {
+      "fingerprint": "ca97bd84c04d05ef4dfbdfa59eee353e2315457b0a08cc5251d087f607a3ca53",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "turn"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.equaliser/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.equaliser/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.balanced.enthusiastic.p4-001": {
+      "fingerprint": "d8af71750409bd4f1072f7a21fed4c9beeafc45c2e0208553ca409ab684f6f03",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.balanced/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.balanced/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.balanced.analytical.p4-001": {
+      "fingerprint": "227f7bbdd1068112e37350ee8cf8c2f3b777f92816afd7783565750e06cfac7b",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.balanced/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.balanced/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.balanced.uninterested.p4-001": {
+      "fingerprint": "a1437dc1f8b5887e3f3f2790f3ab0e6d79fa421a0d19948246a5e55572cd9781",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.balanced/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.balanced/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.balanced.uninterested-but-interested.001": {
+      "fingerprint": "d41323d7011188b62d0c344d3f265cb1566a4a982f6fdd03f9ec512c1ef55757",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.balanced/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.balanced/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.reversals.enthusiastic.001": {
+      "fingerprint": "0a1d8ce784f371c3d640713ac559e4cb426431ee190d78be23e76fc030aba7c3",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.reversals/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.reversals/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.reversals.analytical.001": {
+      "fingerprint": "b8f808d0fc4a8037cf27bcb49269e1866cbce94da9b81aa74b3906907ce58f52",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.reversals/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.reversals/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.reversals.uninterested.001": {
+      "fingerprint": "fffa07ab0f0c552c3a114c5a74bd33bd2f3343843c085a56beefa3f870607202",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.reversals/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.reversals/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.reversals.uninterested-but-interested.001": {
+      "fingerprint": "bda853695efe51aebcc0bd8d5835752e729f0e03a25fcd9ee810a482347b14ae",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.reversals/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.reversals/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.comeback.enthusiastic.004": {
+      "fingerprint": "dd48728c1b5d269b875279cb6801b7f97514506e2a49d10090e22651a452546c",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.comeback/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.comeback/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.comeback.analytical.004": {
+      "fingerprint": "9a092074d9bcc45ceb21d5c5a8c94093588de04abfeecd5bf098312ed2ba1952",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.comeback/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.comeback/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.comeback.uninterested.001": {
+      "fingerprint": "c573f7e84a765d8f6ed88bed937c314480ec51500926aa151911e2b1ad973f08",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.comeback/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.comeback/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.comeback.uninterested-but-interested.004": {
+      "fingerprint": "1b5c78d997186766110af83a462e096e20b3560ed2b86d16c555a910909a1c0d",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.comeback/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.comeback/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.failed-conversion.enthusiastic.p4-001": {
+      "fingerprint": "37e26f476f646de9005c5744c3fe9984c5d9e35cbacfe078d26a903df8f334a1",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.failed-conversion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.failed-conversion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.failed-conversion.uninterested.p4-001": {
+      "fingerprint": "92aeffcc5c11674a135a62dd772264ca46cc62d0d29b1613b17c62f6713de369",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.failed-conversion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.failed-conversion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.failed-conversion.uninterested-but-interested.004": {
+      "fingerprint": "8ce0a56795070d6a128461dfbd404db03072158e2a88f8225c8f22c8c6917177",
+      "consumer": "summary",
+      "scope": "engine-supported",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.failed-conversion/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.failed-conversion/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.endgame-transition.enthusiastic.005": {
+      "fingerprint": "5d973a272bc9cf82d348cbdb8e7aeeb6aa3922542ccb48ee75ea130932be43db",
+      "consumer": "summary",
+      "scope": "verified",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.endgame-transition.analytical.005": {
+      "fingerprint": "e210509b41c79ab4b1089da2261e75f6449c22ded08f0209519376bfb9845849",
+      "consumer": "summary",
+      "scope": "verified",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.endgame-transition.uninterested.005": {
+      "fingerprint": "d12f90b3db362bfda05b86ae88244ce7b7157532b03b55f718d484b01785a7c7",
+      "consumer": "summary",
+      "scope": "verified",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.endgame-transition.uninterested-but-interested.005": {
+      "fingerprint": "12deec1c0024081a8f86a8eb80d96075981a40579aff84330ae0089ed75e16c3",
+      "consumer": "summary",
+      "scope": "verified",
+      "tense": "summary",
+      "claims": [
+        "character"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.endgame-transition/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.short-mate.enthusiastic.003": {
+      "fingerprint": "fc4c0b4095860533b1f10c6684458b877073d3c01656b4d34fb4318a228ee5ec",
+      "consumer": "summary",
+      "scope": "verified",
+      "tense": "summary",
+      "claims": [
+        "finish"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.short-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.short-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.short-mate.analytical.003": {
+      "fingerprint": "0a47ad864dd13b57def13694ab0c2c2116592f883349c70eec19c2d70eedb250",
+      "consumer": "summary",
+      "scope": "verified",
+      "tense": "summary",
+      "claims": [
+        "finish"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.short-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.short-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.short-mate.uninterested.003": {
+      "fingerprint": "dd46cac1d1979b8d8d648c65db3f0ce16bdbf999355486b467a968828c03d0be",
+      "consumer": "summary",
+      "scope": "verified",
+      "tense": "summary",
+      "claims": [
+        "finish"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.short-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.short-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    },
+    "v5.narrative.short-mate.uninterested-but-interested.003": {
+      "fingerprint": "ac14b10257315f627f9bcf8dfeec50f11f2a5ff07735fed5bd401313584ac398",
+      "consumer": "summary",
+      "scope": "verified",
+      "tense": "summary",
+      "claims": [
+        "finish"
+      ],
+      "fixtures": [
+        "tests/intelligence-phase5.test.js#narrative.short-mate/positive@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211",
+        "tests/intelligence-phase5.test.js#narrative.short-mate/negative@b25295451c37a1c5f55a9ebaf9b9393f28619774b40b55ea0231cae74d506211"
+      ],
+      "decision": "test-only"
+    }
+  }
+}

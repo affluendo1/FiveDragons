@@ -145,8 +145,10 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
   const summaryNote = coachSummary(report.entries, headers, tiles, personality);
   const coachParagraph = id('review-coach-summary');
   coachParagraph.textContent = summaryNote?.text ?? '';
-  coachParagraph.dataset.coachScenario = summaryNote?.id ?? '';
+  coachParagraph.dataset.coachScenario = summaryNote?.scenario ?? summaryNote?.id ?? '';
+  coachParagraph.dataset.coachVariant = summaryNote?.id ?? '';
   coachParagraph.hidden = !summaryNote;
+  if (summaryNote?.trace) inspectCoach(coachParagraph, summaryNote.trace);
   id('review-result').replaceChildren(overviewText);
   const highlights = node('section', 'review-highlights');
   highlights.append(node('h2', '', 'Highlights'), lessons);
