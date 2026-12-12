@@ -7,6 +7,7 @@ export class ReviewVariations {
   clear() {
     this.cancel();
     this.items = [];
+    this.coachSession = {};
     this.active = null;
     this.serial = 0;
   }
@@ -21,7 +22,7 @@ export class ReviewVariations {
     const game = new River(original.root, original.tiles.slice(0, rootIndex),
       { White: original.headers.White, Black: original.headers.Black });
     for (const code of demo) game.play(code);
-    this.active = { game, start: game.index, anchor, rootIndex, origin, entries: [], id: null };
+    this.active = { coachSession:this.coachSession, game, start: game.index, anchor, rootIndex, origin, entries: [], id: null };
     return this.active;
   }
 

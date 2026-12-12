@@ -36,7 +36,10 @@ export function observeBoard(move) {
       text:'The '+names[moved.type]+' on '+to+' now attacks '+list.format(central)+'.'} : null);
   const shield = features.find(f=>f.id==='king-safety' && f.color===color && !'ah'.includes(f.squares[0][0]) &&
     !old.some(b=>b.id===f.id && b.color===color && b.text===f.text));
-  const detail = feature ?? (shield && {...shield,text:shield.text.split('. ')[0]+'.'});
+  const detail = feature?.id==='open-file' ?
+    {...feature,text:'The rook on '+to+' is on a file with no pawns.'} :
+    feature?.id==='opposition' ? {...feature,
+    text:'The kings on '+feature.squares.join(' and ')+' face each other with one square between them.'} : feature ?? (shield && {...shield,text:shield.text.split('. ')[0]+'.'});
   const motif = ['interposition','double-check','discovered-check','fork','pin','skewer','discovered-attack',
     'pin-break','battery','check'].map(id=>facts.find(f=>f.id===id)).find(Boolean);
   const arrows = [];
@@ -176,4 +179,36 @@ export function extendReview(plan, fact, moves, index, detailed = false) {
       lead.route.startsWith('promotion.') || lead.route.startsWith('defence.') ||
       !detailed && plan.voice==='uninterested')) return;
   addClaim(plan,route,'geometric',{observation:detail.text},[detail.id],lead?1:0,{slot:lead?'secondary':'primary'});
+}
+
+// Last resort for exhausted routine wording. Compare attacks by the moved
+// piece itself, not legal moves, threats, safety or ownership of a square.
+const changes=new WeakMap();
+export function changedCoverage(move) {
+  const stamp=[move.before,move.lan,move.after].join('/');
+  if(changes.get(move)?.stamp===stamp)return changes.get(move).lines;
+  const before=new Chess(move.before),after=new Chess(move.after);
+  const lines=[];
+  if(!move.promotion && !move.captured && !after.inCheck() && !before.inCheck()){
+    const gained=[],left=[],shared=[];
+    for(const [i,row] of after.board().entries())for(const [j,piece] of row.entries()){
+      const square='abcdefgh'[j]+(8-i);
+      if(piece||square===move.from||square===move.to||before.get(square))continue;
+      const old=before.attackers(square,move.color).includes(move.from);
+      const now=after.attackers(square,move.color).includes(move.to);
+      if(old!==now)(now?gained:left).push(square);
+      if(now&&!old&&after.isAttacked(square,other(move.color)))shared.push(square);
+    }
+    const who='The '+names[move.piece], subject=who+' on '+move.to;
+    if(shared.length) lines.push('Both sides cover '+list.format(shared.slice(0,2))+' after '+move.san+'.');
+    if(gained.length) {
+      const squares=list.format(gained.slice(0,3));
+      lines.push(subject+' now covers '+squares+'.');
+      if(left.length)lines.push(who+' switches from covering '+left[0]+' to covering '+gained[0]+'.');
+      if(gained.length>1)lines.push('From '+move.to+', '+who.toLowerCase()+' adds '+gained.length+' empty squares to its reach, including '+gained[0]+'.');
+    }
+    if(left.length)lines.push(who+' no longer covers '+list.format(left.slice(0,2))+'.');
+  }
+  changes.set(move,{stamp,lines});
+  return lines;
 }

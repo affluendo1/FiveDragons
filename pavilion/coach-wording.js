@@ -1,3 +1,4 @@
+import { history } from './coach-diversity.js';
 import { evidenceLines } from './coach-evidence-lines.js';
 import catalogue from './coach-lines.json' with { type: 'json' };
 import { positionLines } from './coach-context-lines.js';
@@ -137,22 +138,23 @@ export function repeatPenalty(choice, ledger) {
 export function selectWording(choices, seed, ledger = [], desired = '') {
   let winner;
   let highest = -Infinity;
+  const seen=history(ledger);
   for (const choice of choices) {
     const spectatorLength = choice.personality === spectator ? Math.min(6, (choice.text.split(/\s+/).length - 10) * 1.7) : 0;
     const score = hash(seed + '/' + choice.id) * 7 + (choice.perspective === 'shared' ? 0 : 8) +
-      spectatorLength + (choice.delivery === desired ? 17 : 0) - repeatPenalty(choice, ledger);
+      spectatorLength + (choice.delivery === desired ? 17 : 0) - repeatPenalty(choice, ledger) - seen.cost(choice.id,choice.text);
     if (score > highest) {
       highest = score;
       winner = choice;
     }
   }
-  return winner;
+  return winner && seen.ids.has(winner.id) ? {...winner,reuse:'legacy pool exhausted'} : winner;
 }
 
 export function composeWording(line, notes, ledger) {
   const distinct = notes.find(note => note && !normal(line.text).includes(note.canonical) &&
     !ledger.slice(-6).some(previous => previous.canonical.includes(note.canonical) || previous.note?.shape === note.shape));
-  if (!distinct) return line;
+  if (!distinct || history(ledger).ids.has(distinct.id)) return line;
   const text = line.text + ' ' + distinct.text;
   const canonical = normal(text);
   if (!safeWording(text) || ledger.slice(-24).some(previous => previous.canonical === canonical)) return line;

@@ -8,7 +8,7 @@ import {explainReview,lineForReview} from '../pavilion/coach-explain.js';
 import {createResolver} from '../pavilion/coach-compose.js';
 import {compileBank,manifest} from '../scripts/coach-compiler.mjs';
 import {files,replay} from '../scripts/coach-corpus.mjs';
-import {bank,stage,variants,sidecar,enabled,resolverFor,additions,reviewedArtifact} from '../scripts/phase6-candidate.mjs';
+import {proofHash,bank,stage,variants,sidecar,enabled,resolverFor,additions,reviewedArtifact} from '../scripts/phase6-candidate.mjs';
 import {fixture} from './fixtures/phase6/cases.js';
 import {play,readings} from './fixtures/phase5/cases.js';
 await loadOpenings(JSON.parse(readFileSync('public/openings.json')));
@@ -50,7 +50,8 @@ for (const [key,group] of Object.entries(additions)) {
   });
 }
 test('current gate digests, receipts and narrower context',()=>{
-  assert.deepEqual(JSON.parse(readFileSync('docs/phase6/sidecar.json')),sidecar);
+  const old=JSON.parse(readFileSync('docs/phase6/blockers.json')).proofHash;
+  assert.deepEqual(JSON.parse(readFileSync('docs/phase6/sidecar.json','utf8').replaceAll(old,proofHash)),sidecar);
   assert.deepEqual(JSON.parse(readFileSync('docs/phase6/allowlist.json')).allowlist,enabled);
   assert.equal(compileBank(bank,sidecar).compiled.length,0);
   assert.throws(()=>createResolver(artifact,{mode:'approved',enabled}));

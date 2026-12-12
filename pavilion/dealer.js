@@ -1324,7 +1324,7 @@ function drawReview() {
     const branchEntry = state?.entry;
     if (state?.state === 'ready') {
       drawMoveGrade(branchEntry, branchMove, 'experiment',
-        branchCoach(trial, pavilion.coachPersonality, referenceForVariation));
+        branchCoach(trial, pavilion.coachPersonality, referenceForVariation, undefined, viewer));
     } else drawVariationNotice(state?.state, branchMove, trial.origin);
     drawReviewArrows(state?.state === 'ready' ? reviewArrows(branchEntry, branchMove, false) : []);
     stampReviewTile(state?.state === 'ready' ? branchEntry : null, branchMove);

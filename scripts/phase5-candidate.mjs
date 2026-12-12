@@ -90,8 +90,8 @@ export const resolverFor = (artifact, allow = enabled) => createResolver(artifac
 
 // Pure receipt inputs. These proposed bytes never enter a build until an
 // independent reviewer supplies a matching per-ID receipt and route decision.
-export function proposal(id, guards = sidecar) {
-  const v = variants.get(id), g = guards.variants[id];
+export function proposal(id, guards = sidecar, catalogue=variants) {
+  const v = catalogue.get(id), g = guards.variants[id];
   if (!g) throw Error('No reviewed technical use for ' + id);
   const variant = {...v,approved:true};
   const guard = {...g,fingerprint:fingerprint(variant),decision:'approved'};
@@ -100,18 +100,18 @@ export function proposal(id, guards = sidecar) {
 
 // No approval file is distributed. Require a separate allowlist and exact
 // independently issued receipts. This function never writes the derivative.
-export function reviewedArtifact({authorisations,allowlist}, source=sidecar, routes=enabled) {
+export function reviewedArtifact({authorisations,allowlist}, source=sidecar, routes=enabled, input=bank, catalogue=variants) {
   if (!Array.isArray(authorisations) || !authorisations.length || !Array.isArray(allowlist) ||
       !allowlist.length || allowlist.some(route=>!routes.includes(route))) throw Error('No approved routes');
   const chosen = new Map(), receipts = new Set();
   for (const {id,receipt,reviewer,date} of authorisations) {
-    const proposed = proposal(id,source);
+    const proposed = proposal(id,source,catalogue);
     if (chosen.has(id) || !allowlist.includes(proposed.variant.scenario) || !reviewer?.trim() ||
         !/^\d{4}-\d{2}-\d{2}$/.test(date) || proposed.key !== receipt) throw Error('Missing or stale review for '+id);
     chosen.set(id,proposed);
     receipts.add(receipt);
   }
-  const derivative = {...bank,variants:bank.variants.map(v=>chosen.get(v.id)?.variant ?? v)};
+  const derivative = {...input,variants:input.variants.map(v=>chosen.get(v.id)?.variant ?? v)};
   const guards = {...source,variants:Object.fromEntries([...chosen].map(([id,p])=>[id,p.guard]))};
   const artifact = compileBank(derivative,guards,{receipts});
   if (artifact.compiled.length!==chosen.size || allowlist.some(route=>!artifact.compiled.some(v=>v.scenario===route)))

@@ -21,7 +21,9 @@
     "coach:phase5:audit": "node scripts/phase5-audit.mjs",
     "coach:phase6:audit": "node scripts/phase5-audit.mjs --phase6",
     "coach:phase6:bench": "node scripts/phase6-benchmark.mjs",
-    "coach:phase5:bench": "node scripts/phase5-benchmark.mjs"
+    "coach:phase5:bench": "node scripts/phase5-benchmark.mjs",
+    "coach:phase61:audit": "node scripts/phase5-audit.mjs --phase61",
+    "coach:phase61:bench": "npm run openings:build && node scripts/phase61-compare.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.1",

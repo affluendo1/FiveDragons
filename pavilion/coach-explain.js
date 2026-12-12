@@ -1,6 +1,7 @@
+import {hash} from './coach-wording.js';
 import { Chess } from 'chess.js';
 import { reviewDetailPlan, planCoachReview } from './coach-dialogue.js';
-import { observeBoard, legalEffect, mobility, arrow } from './coach-observe.js';
+import { changedCoverage, observeBoard, legalEffect, mobility, arrow } from './coach-observe.js';
 import { addClaim } from './coach-plan.js';
 import { installedCoach } from './coach-installation.js';
 import { coachTrace } from './coach-inspector.js';
@@ -65,10 +66,32 @@ function eventLine(event,move,moves,index) {
   return {moves:line,source:recorded?'recorded':codes[0]===move.lan?'illustration':'alternative'};
 }
 
+// The finite fork proof and this one illustrative capture are different
+// claims. Require the same attacker, original target and legal reply.
+function illustrateFork(plan,board,move,entry) {
+  const event=plan.event, fork=board.facts.find(f=>f.id==='fork'), pv=entry?.played;
+  if(!plan.validated || event?.mechanism!=='fork' || event.lifecycle!=='created' ||
+      event.source!=='engine' || !['bounded','conditional'].includes(event.status) ||
+      !['Best','Excellent','Good','Great','Brilliant'].includes(plan.grade) ||
+      entry.provisional || pv?.bound || pv?.score?.bound || pv?.provisional ||
+      !pv?.pv?.length || fork?.targets.length!==2 || fork.attackers.length!==1 ||
+      fork.attackers[0].square!==move.to || !event.continuation.slice(0,3).every((code,i)=>pv.pv[i]===code)) return;
+  const [first,reply,take]=replay(move,event.continuation.slice(0,3));
+  if(!take || first.lan!==move.lan || take.from!==move.to || !take.captured ||
+      !fork.targets.some(t=>t.square===take.to && t.type===take.captured)) return;
+  plan.tense='conditional';
+  plan.claims=[];
+  plan.requiredAtoms=['fork','capture'];
+  addClaim(plan,'tactical.fork','conditional',{attacker:describePiece(fork.attackers[0]),
+    targets:fork.targets.map(describePiece).join(' and '),reply:reply.san,
+    payoff:take.san+' can take '+describePiece(fork.targets.find(t=>t.square===take.to))},
+    plan.requiredAtoms,2,{source:'illustration',provenance:{attacker:plan.origin,targets:plan.origin}});
+}
+
 // Explain has its own chronological selection history. Build it lazily per
 // immutable report, resolver, voice and view. Never use click order or the
 // walkout schedule, and keep only component IDs and wording for repetition.
-function prepare(entries,moves,headers,index,viewer,voice) {
+function prepare(entries,moves,headers,index,viewer,voice,diverse) {
   const move=moves[index],entry=entries[index];
   const {fact,plan,history} = reviewDetailPlan(entries,moves,headers,index,viewer,voice);
   const board = observeBoard(move), before = new Chess(move.before);
@@ -77,10 +100,21 @@ function prepare(entries,moves,headers,index,viewer,voice) {
   const finish = board.facts.find(f=>f.status==='verified' && (f.id.includes('mate') || f.id==='insufficient-material'));
   const comparison = entry?.move===move.san && entry.color===move.color && plan.validated && !event && !finish && !forced && !fact.ending && !fact.events.length
     ? alternative(move,entry) : [];
+  if (event) illustrateFork(plan,board,move,entry);
   if (comparison.length && !fact.adverse) addClaim(plan,'delivery.alternative-line','engine-supported',
     {best:comparison[0].san},['comparison'],18,{source:'preferred'});
   if (forced && !event && !finish) plan.claims=[];
-  if (!event && fact.adverse) plan.claims=[];
+  if (!event && fact.adverse) {
+    plan.claims=[];
+    if(diverse && comparison.length>1 && !entry.provisional) {
+      const reason=planCoachReview(entries,moves,headers,viewer,voice,null,null).messages[index];
+      if(!reason.absence&&!reason.silent&&reason.text) {
+        plan.prefix=reason.text;
+        addClaim(plan,'delivery.alternative-line','engine-supported',{best:comparison[0].san},
+          ['comparison'],18,{source:'preferred'});
+      }
+    }
+  }
   return {fact,plan,history,board,forced,event,finish,comparison};
 }
 
@@ -91,12 +125,21 @@ function decide(resolver,prepared,entries,moves,headers,index,viewer,voice) {
   const cache=history.get(resolver), key=voice+'/'+viewer;
   if (!cache.has(key)) cache.set(key,[]);
   const ledger=cache.get(key);
-  for (let i=ledger.length;i<index;i++) {
-    const prior=prepare(entries,moves,headers,i,viewer,voice);
-    ledger.push(resolver.resolve(prior.plan,ledger.slice(-8)).message??{});
+  ledger.decisions??=[];
+  if(ledger.decisions[index]) return ledger.decisions[index];
+  // Only recorded decisions can influence Explain. Asking questions never
+  // changes the ordinary plan, even if a later move is inspected first.
+  if(resolver.diverse && !ledger.original)
+    ledger.original=planCoachReview(entries,moves,headers,viewer,voice,null,resolver).messages;
+  for(let i=ledger.length;i<index;i++) {
+    const prior=prepare(entries,moves,headers,i,viewer,voice,resolver.diverse);
+    ledger.decisions[i]=resolver.resolve(prior.plan,ledger,ledger.original);
+    ledger.push(ledger.decisions[i].message??{});
   }
-  const decision=resolver.resolve(plan,ledger.slice(Math.max(0,index-8),index));
-  if (ledger.length===index) ledger.push(decision.message??{});
+  const prior=ledger.length===index?ledger:ledger.slice(0,index);
+  const decision=resolver.resolve(plan,prior,ledger.original);
+  if(ledger.length===index) ledger.push(decision.message??{});
+  ledger.decisions[index]=decision;
   return decision;
 }
 
@@ -107,7 +150,7 @@ export function explainReview(entries,moves,headers,index,viewer='both',voice='a
   const move = moves[index], entry=entries[index];
   if (!move) return null;
   const short=voice==='uninterested';
-  const prepared=prepare(entries,moves,headers,index,viewer,voice);
+  const prepared=prepare(entries,moves,headers,index,viewer,voice,resolver?.diverse);
   const {fact,plan,board,forced,event,finish,comparison}=prepared;
   const decision=decide(resolver,prepared,entries,moves,headers,index,viewer,voice);
   observe?.(decision);
@@ -134,7 +177,10 @@ export function explainReview(entries,moves,headers,index,viewer='both',voice='a
   } else if (event) {
     demo = eventLine(event,move,moves,index) ?? demo;
     text ??= plan.delivery.fields.tacticalDetail;
-    if (event.mechanism==='discovered-recovery') {
+    if (event.mechanism==='fork' && plan.requiredAtoms.includes('capture') && !picked) {
+      const {reply,payoff}=plan.claims[0].fields;
+      extra='For example, after '+reply+', '+payoff+'.';
+    } else if (event.mechanism==='discovered-recovery') {
       if (event.lifecycle==='continued') {
         const start=moves[event.continuedFrom-1], answer=moves[event.continuedFrom];
         // The replay guard already verified the entire accepted offer.
@@ -176,11 +222,26 @@ export function explainReview(entries,moves,headers,index,viewer='both',voice='a
     } else if (forced) text=mobility(move);
     else if (fact.adverse && !entry?.provisional) {
       const reason=ordinary();
-      text = reason.absence || reason.silent ? null : reason.text;
+      text = reason.absence || reason.silent ? null : join(reason.text,text);
+      if(!comparison.length && !entry.played?.pv?.length &&
+          (reason.scenario==='local-grade'||reason.scenario.startsWith('grade-only-'))) {
+        const change=board.effect||legal||feature?.text||changedCoverage(move)[0];
+        if(change)extra=change;
+      }
     }
     if (!text && opening) text=({enthusiastic:'You can spot the opening here! ',analytical:'This reaches ',
       uninterested:'','uninterested-but-interested':'This position has a name. '})[voice]+opening.fields.openingName+'.';
     if (!text && board.counter) text=move.san+' gets the king out of check and checks the opposing king in turn.';
+    if (!text && tactic?.id==='check' && !forced) {
+      const after=new Chess(move.after);
+      const king=after.board().flat().find(p=>p?.type==='k'&&p.color!==move.color);
+      const checkers=after.attackers(king.square,move.color);
+      const replies=after.moves();
+      if(checkers.length===1&&replies.length)
+        text=cap(describePiece({...after.get(checkers[0]),square:checkers[0]}))+
+          ' checks the king on '+king.square+'. '+(replies.length===1?'Only '+replies[0]+' is legal.':
+            'One legal reply is '+replies[0]+'.');
+    }
     if (!text && tactic) text=tactic.explanation;
     if (!text && (move.promotion || move.isEnPassant())) text=board.facts.find(f=>['promotion','en-passant'].includes(f.id))?.explanation;
     if (!text && (move.captured || move.isKingsideCastle() || move.isQueensideCastle())) text=legal;
@@ -188,7 +249,13 @@ export function explainReview(entries,moves,headers,index,viewer='both',voice='a
       text=board.block?.text || board.passer.text.replace('No opposing pawn can stop '+move.to+' from its file or an adjacent file.',
         'The pawn on '+move.to+' has no enemy pawn ahead on its file or an adjacent one.');
     }
-    if (!text) text=board.effect || feature?.text || legal || mobility(move);
+    if (!text) {
+      text=board.effect || feature?.text || legal;
+      if(!text) {
+        const changes=changedCoverage(move);
+        text=changes.length?changes[Math.floor(hash(plan.episode+voice+viewer)*changes.length)]:mobility(move);
+      }
+    }
     if (fact.terminal || fact.ending && !forced) {
       arrows=[];
     } else if (comparison.length) {
@@ -221,7 +288,7 @@ export function explainReview(entries,moves,headers,index,viewer='both',voice='a
           !has('protected-passer') && !has('connected-passers')) extra=feature.text;
       else if (board.effect && !has('contact') && !text.includes(board.effect) && !tactic && !feature) extra=board.effect;
       else if (!has('exchange-or-castle') && legal && !text.includes(legal) && !feature && !tactic) extra=legal;
-      else if (tactic && move.san.endsWith('+') && !text.includes('legal repl')) extra=mobility(move);
+      else if (tactic && tactic.id!=='check' && move.san.endsWith('+') && !text.includes('legal repl')) extra=mobility(move);
     }
     const reply=moves[index+1];
     if (!fact.terminal && !fact.ending && !extra && !comparison.length && !forced && reply?.before===move.after && reply.captured && reply.to===move.to &&
@@ -235,6 +302,12 @@ export function explainReview(entries,moves,headers,index,viewer='both',voice='a
       handPhase(new Chess(move.after))==='Endgame' && moves.slice(index,index+4).length===4 &&
       moves.slice(index,index+4).every((m,j)=>m.before===moves[index+j-1]?.after && handPhase(new Chess(m.after))==='Endgame'))
     extra='After this capture, the remaining material puts the game in the endgame.';
+  if (!extra && !forced && !finish && !fact.terminal && !fact.ending && !fact.adverse && !event &&
+      plan.validated && !comparison.length && (!picked || !short)) {
+    const support=legalEffect(move,moves[index-1]);
+    if (!move.captured && support && !text.includes(support) && !board.motif &&
+        !board.detail?.text.includes(move.to) && !has('exchange-or-castle')) extra=support;
+  }
   if (!picked && !extra && !fact.terminal && !fact.ending && !forced && !event && !finish && !fact.adverse && !short && plan.validated) {
     const point=mobility(move);
     if (!text.includes(point) && !point.startsWith('From '+move.to+',') && !point.includes(' moved from ')) extra=point;

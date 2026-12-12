@@ -1,0 +1,1485 @@
+[
+  {
+    "fixture": "opening.identified",
+    "components": 23,
+    "routes": [
+      "opening.identified"
+    ],
+    "observed": [
+      "v5.opening.identified.enthusiastic.001",
+      "v5.opening.identified.enthusiastic.002",
+      "v5.opening.identified.enthusiastic.003",
+      "v5.opening.identified.enthusiastic.004",
+      "v5.opening.identified.analytical.001",
+      "v5.opening.identified.analytical.002",
+      "v5.opening.identified.analytical.003",
+      "v5.opening.identified.analytical.004",
+      "v5.opening.identified.uninterested.001",
+      "v5.opening.identified.uninterested.002",
+      "v5.opening.identified.uninterested.003",
+      "v5.opening.identified.uninterested.004",
+      "v5.opening.identified.uninterested-but-interested.001",
+      "v5.opening.identified.uninterested-but-interested.002",
+      "v5.opening.identified.uninterested-but-interested.003",
+      "v5.opening.identified.uninterested-but-interested.004",
+      "v5.opening.identified.enthusiastic.005",
+      "v5.opening.identified.enthusiastic.p4-001",
+      "v5.opening.identified.analytical.p4-001",
+      "v5.opening.identified.uninterested.005",
+      "v5.opening.identified.uninterested.p4-001",
+      "v5.opening.identified.uninterested-but-interested.005",
+      "v5.opening.identified.uninterested-but-interested.p4-001"
+    ]
+  },
+  {
+    "fixture": "opening.variation",
+    "components": 22,
+    "routes": [
+      "opening.variation"
+    ],
+    "observed": [
+      "v5.opening.variation.enthusiastic.001",
+      "v5.opening.variation.enthusiastic.002",
+      "v5.opening.variation.enthusiastic.003",
+      "v5.opening.variation.enthusiastic.004",
+      "v5.opening.variation.analytical.001",
+      "v5.opening.variation.analytical.002",
+      "v5.opening.variation.analytical.003",
+      "v5.opening.variation.analytical.004",
+      "v5.opening.variation.uninterested.001",
+      "v5.opening.variation.uninterested.002",
+      "v5.opening.variation.uninterested.003",
+      "v5.opening.variation.uninterested.004",
+      "v5.opening.variation.uninterested-but-interested.001",
+      "v5.opening.variation.uninterested-but-interested.002",
+      "v5.opening.variation.uninterested-but-interested.003",
+      "v5.opening.variation.uninterested-but-interested.004",
+      "v5.opening.variation.enthusiastic.005",
+      "v5.opening.variation.analytical.005",
+      "v5.opening.variation.analytical.p4-001",
+      "v5.opening.variation.uninterested.p4-001",
+      "v5.opening.variation.uninterested-but-interested.005",
+      "v5.opening.variation.uninterested-but-interested.p4-001"
+    ]
+  },
+  {
+    "fixture": "tactical.fork",
+    "components": 27,
+    "routes": [
+      "tactical.fork"
+    ],
+    "observed": [
+      "v5.tactical.fork.enthusiastic.001",
+      "v5.tactical.fork.analytical.001",
+      "v5.tactical.fork.uninterested.001",
+      "v5.tactical.fork.uninterested-but-interested.001",
+      "v5.tactical.fork.enthusiastic.002",
+      "v5.tactical.fork.enthusiastic.003",
+      "v5.tactical.fork.enthusiastic.004",
+      "v5.tactical.fork.enthusiastic.006",
+      "v5.tactical.fork.analytical.003",
+      "v5.tactical.fork.analytical.004",
+      "v5.tactical.fork.analytical.005",
+      "v5.tactical.fork.analytical.006",
+      "v5.tactical.fork.analytical.007",
+      "v5.tactical.fork.uninterested.002",
+      "v5.tactical.fork.uninterested.003",
+      "v5.tactical.fork.uninterested.004",
+      "v5.tactical.fork.uninterested.005",
+      "v5.tactical.fork.uninterested.006",
+      "v5.tactical.fork.uninterested-but-interested.002",
+      "v5.tactical.fork.uninterested-but-interested.003",
+      "v5.tactical.fork.uninterested-but-interested.004",
+      "v5.tactical.fork.uninterested-but-interested.005",
+      "v5.tactical.fork.uninterested-but-interested.006",
+      "v5.tactical.fork.enthusiastic.007",
+      "v5.tactical.fork.enthusiastic.p4-002",
+      "v5.tactical.fork.uninterested.p4-002",
+      "v5.tactical.fork.uninterested-but-interested.p4-002"
+    ]
+  },
+  {
+    "fixture": "tactical.absolute-pin",
+    "components": 15,
+    "routes": [
+      "tactical.absolute-pin"
+    ],
+    "observed": [
+      "v5.tactical.absolute-pin.enthusiastic.001",
+      "v5.tactical.absolute-pin.analytical.001",
+      "v5.tactical.absolute-pin.uninterested.001",
+      "v5.tactical.absolute-pin.uninterested-but-interested.001",
+      "v5.tactical.absolute-pin.enthusiastic.002",
+      "v5.tactical.absolute-pin.enthusiastic.003",
+      "v5.tactical.absolute-pin.enthusiastic.005",
+      "v5.tactical.absolute-pin.analytical.002",
+      "v5.tactical.absolute-pin.analytical.003",
+      "v5.tactical.absolute-pin.analytical.005",
+      "v5.tactical.absolute-pin.uninterested.002",
+      "v5.tactical.absolute-pin.uninterested.003",
+      "v5.tactical.absolute-pin.uninterested-but-interested.002",
+      "v5.tactical.absolute-pin.uninterested-but-interested.003",
+      "v5.tactical.absolute-pin.uninterested-but-interested.005"
+    ]
+  },
+  {
+    "fixture": "tactical.relative-pin",
+    "components": 12,
+    "routes": [
+      "tactical.relative-pin"
+    ],
+    "observed": [
+      "v5.tactical.relative-pin.enthusiastic.001",
+      "v5.tactical.relative-pin.analytical.001",
+      "v5.tactical.relative-pin.uninterested.001",
+      "v5.tactical.relative-pin.uninterested-but-interested.001",
+      "v5.tactical.relative-pin.enthusiastic.003",
+      "v5.tactical.relative-pin.enthusiastic.005",
+      "v5.tactical.relative-pin.analytical.003",
+      "v5.tactical.relative-pin.analytical.005",
+      "v5.tactical.relative-pin.uninterested.002",
+      "v5.tactical.relative-pin.uninterested.003",
+      "v5.tactical.relative-pin.uninterested-but-interested.003",
+      "v5.tactical.relative-pin.analytical.002"
+    ]
+  },
+  {
+    "fixture": "tactical.skewer",
+    "components": 15,
+    "routes": [
+      "tactical.skewer"
+    ],
+    "observed": [
+      "v5.tactical.skewer.enthusiastic.001",
+      "v5.tactical.skewer.analytical.001",
+      "v5.tactical.skewer.uninterested.001",
+      "v5.tactical.skewer.uninterested-but-interested.001",
+      "v5.tactical.skewer.enthusiastic.002",
+      "v5.tactical.skewer.enthusiastic.003",
+      "v5.tactical.skewer.enthusiastic.005",
+      "v5.tactical.skewer.analytical.002",
+      "v5.tactical.skewer.analytical.003",
+      "v5.tactical.skewer.analytical.005",
+      "v5.tactical.skewer.uninterested.002",
+      "v5.tactical.skewer.uninterested.003",
+      "v5.tactical.skewer.uninterested-but-interested.002",
+      "v5.tactical.skewer.uninterested-but-interested.003",
+      "v5.tactical.skewer.uninterested-but-interested.005"
+    ]
+  },
+  {
+    "fixture": "tactical.discovered-check",
+    "components": 15,
+    "routes": [
+      "tactical.discovered-check"
+    ],
+    "observed": [
+      "v5.tactical.discovered-check.enthusiastic.001",
+      "v5.tactical.discovered-check.analytical.001",
+      "v5.tactical.discovered-check.uninterested.001",
+      "v5.tactical.discovered-check.uninterested-but-interested.001",
+      "v5.tactical.discovered-check.enthusiastic.002",
+      "v5.tactical.discovered-check.enthusiastic.003",
+      "v5.tactical.discovered-check.enthusiastic.005",
+      "v5.tactical.discovered-check.analytical.002",
+      "v5.tactical.discovered-check.analytical.003",
+      "v5.tactical.discovered-check.analytical.005",
+      "v5.tactical.discovered-check.uninterested.002",
+      "v5.tactical.discovered-check.uninterested.003",
+      "v5.tactical.discovered-check.uninterested-but-interested.002",
+      "v5.tactical.discovered-check.uninterested-but-interested.003",
+      "v5.tactical.discovered-check.uninterested-but-interested.005"
+    ]
+  },
+  {
+    "fixture": "tactical.double-check",
+    "components": 15,
+    "routes": [
+      "tactical.double-check"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "tactical.break-pin",
+    "components": 8,
+    "routes": [
+      "tactical.break-pin"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "tactical.interposition",
+    "components": 4,
+    "routes": [
+      "tactical.interposition"
+    ],
+    "observed": [
+      "v5.tactical.interposition.enthusiastic.p4-004",
+      "v5.tactical.interposition.analytical.p4-004",
+      "v5.tactical.interposition.uninterested.p4-004",
+      "v5.tactical.interposition.uninterested-but-interested.p4-004"
+    ]
+  },
+  {
+    "fixture": "promotion.promotion",
+    "components": 10,
+    "routes": [
+      "promotion.promotion"
+    ],
+    "observed": [
+      "v5.promotion.promotion.enthusiastic.001",
+      "v5.promotion.promotion.analytical.003",
+      "v5.promotion.promotion.uninterested.001",
+      "v5.promotion.promotion.uninterested-but-interested.001",
+      "v5.promotion.promotion.enthusiastic.002",
+      "v5.promotion.promotion.enthusiastic.003",
+      "v5.promotion.promotion.analytical.002",
+      "v5.promotion.promotion.uninterested.002",
+      "v5.promotion.promotion.uninterested-but-interested.002",
+      "v5.promotion.promotion.uninterested-but-interested.003"
+    ]
+  },
+  {
+    "fixture": "promotion.underpromotion",
+    "components": 13,
+    "routes": [
+      "promotion.underpromotion"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "promotion.en-passant",
+    "components": 11,
+    "routes": [
+      "promotion.en-passant"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.hook-mate",
+    "components": 8,
+    "routes": [
+      "mate.hook-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.morphy-mate",
+    "components": 8,
+    "routes": [
+      "mate.morphy-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.greco-mate",
+    "components": 8,
+    "routes": [
+      "mate.greco-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.swallows-tail-mate",
+    "components": 8,
+    "routes": [
+      "mate.swallows-tail-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.damiano-mate",
+    "components": 8,
+    "routes": [
+      "mate.damiano-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.lolli-mate",
+    "components": 8,
+    "routes": [
+      "mate.lolli-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.two-bishop-mate",
+    "components": 8,
+    "routes": [
+      "mate.two-bishop-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.bishop-knight-mate",
+    "components": 8,
+    "routes": [
+      "mate.bishop-knight-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.back-rank-mate",
+    "components": 10,
+    "routes": [
+      "mate.back-rank-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.smothered-mate",
+    "components": 11,
+    "routes": [
+      "mate.smothered-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.arabian-mate",
+    "components": 11,
+    "routes": [
+      "mate.arabian-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.anastasia-mate",
+    "components": 13,
+    "routes": [
+      "mate.anastasia-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.epaulette-mate",
+    "components": 11,
+    "routes": [
+      "mate.epaulette-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.boden-mate",
+    "components": 13,
+    "routes": [
+      "mate.boden-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.ladder-mate",
+    "components": 12,
+    "routes": [
+      "mate.ladder-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.suffocation-mate",
+    "components": 8,
+    "routes": [
+      "mate.suffocation-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.queen-knight-mate",
+    "components": 8,
+    "routes": [
+      "mate.queen-knight-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.queen-bishop-mate",
+    "components": 8,
+    "routes": [
+      "mate.queen-bishop-mate"
+    ],
+    "observed": [
+      "v5.mate.queen-bishop-mate.enthusiastic.p4-001",
+      "v5.mate.queen-bishop-mate.analytical.p4-001",
+      "v5.mate.queen-bishop-mate.uninterested.p4-001",
+      "v5.mate.queen-bishop-mate.uninterested-but-interested.p4-001",
+      "v5.mate.queen-bishop-mate.enthusiastic.p4-004",
+      "v5.mate.queen-bishop-mate.analytical.p4-004",
+      "v5.mate.queen-bishop-mate.uninterested.p4-004",
+      "v5.mate.queen-bishop-mate.uninterested-but-interested.p4-004"
+    ]
+  },
+  {
+    "fixture": "mate.pawn-mate",
+    "components": 9,
+    "routes": [
+      "mate.pawn-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "mate.dovetail-mate",
+    "components": 9,
+    "routes": [
+      "mate.dovetail-mate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "defence.stalemate",
+    "components": 12,
+    "routes": [
+      "defence.stalemate"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "defence.insufficient-material",
+    "components": 12,
+    "routes": [
+      "defence.insufficient-material"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "position.open-file",
+    "components": 12,
+    "routes": [
+      "position.open-file"
+    ],
+    "observed": [
+      "v5.position.open-file.enthusiastic.001",
+      "v5.position.open-file.analytical.002",
+      "v5.position.open-file.uninterested.001",
+      "v5.position.open-file.uninterested-but-interested.001",
+      "v5.position.open-file.enthusiastic.003",
+      "v5.position.open-file.enthusiastic.004",
+      "v5.position.open-file.analytical.003",
+      "v5.position.open-file.analytical.004",
+      "v5.position.open-file.uninterested.003",
+      "v5.position.open-file.uninterested-but-interested.002",
+      "v5.position.open-file.uninterested-but-interested.003",
+      "v5.position.open-file.uninterested-but-interested.004"
+    ]
+  },
+  {
+    "fixture": "position.semi-open-file",
+    "components": 16,
+    "routes": [
+      "position.semi-open-file"
+    ],
+    "observed": [
+      "v5.position.semi-open-file.enthusiastic.001",
+      "v5.position.semi-open-file.analytical.001",
+      "v5.position.semi-open-file.uninterested.001",
+      "v5.position.semi-open-file.uninterested-but-interested.001",
+      "v5.position.semi-open-file.enthusiastic.002",
+      "v5.position.semi-open-file.enthusiastic.003",
+      "v5.position.semi-open-file.enthusiastic.004",
+      "v5.position.semi-open-file.analytical.002",
+      "v5.position.semi-open-file.analytical.003",
+      "v5.position.semi-open-file.analytical.004",
+      "v5.position.semi-open-file.uninterested.002",
+      "v5.position.semi-open-file.uninterested.003",
+      "v5.position.semi-open-file.uninterested.004",
+      "v5.position.semi-open-file.uninterested-but-interested.002",
+      "v5.position.semi-open-file.uninterested-but-interested.003",
+      "v5.position.semi-open-file.uninterested-but-interested.004"
+    ]
+  },
+  {
+    "fixture": "position.seventh-rank",
+    "components": 13,
+    "routes": [
+      "position.seventh-rank"
+    ],
+    "observed": [
+      "v5.position.seventh-rank.enthusiastic.001",
+      "v5.position.seventh-rank.analytical.003",
+      "v5.position.seventh-rank.uninterested.001",
+      "v5.position.seventh-rank.uninterested-but-interested.001",
+      "v5.position.seventh-rank.enthusiastic.002",
+      "v5.position.seventh-rank.enthusiastic.003",
+      "v5.position.seventh-rank.analytical.002",
+      "v5.position.seventh-rank.analytical.004",
+      "v5.position.seventh-rank.uninterested.002",
+      "v5.position.seventh-rank.uninterested.003",
+      "v5.position.seventh-rank.uninterested-but-interested.002",
+      "v5.position.seventh-rank.uninterested-but-interested.003",
+      "v5.position.seventh-rank.uninterested-but-interested.004"
+    ]
+  },
+  {
+    "fixture": "position.isolated-pawn",
+    "components": 13,
+    "routes": [
+      "position.isolated-pawn"
+    ],
+    "observed": [
+      "v5.position.isolated-pawn.enthusiastic.001",
+      "v5.position.isolated-pawn.analytical.003",
+      "v5.position.isolated-pawn.uninterested.001",
+      "v5.position.isolated-pawn.uninterested-but-interested.001",
+      "v5.position.isolated-pawn.enthusiastic.002",
+      "v5.position.isolated-pawn.enthusiastic.003",
+      "v5.position.isolated-pawn.analytical.002",
+      "v5.position.isolated-pawn.uninterested.003",
+      "v5.position.isolated-pawn.uninterested-but-interested.002",
+      "v5.position.isolated-pawn.uninterested-but-interested.003",
+      "v5.position.isolated-pawn.uninterested-but-interested.004",
+      "v5.position.isolated-pawn.enthusiastic.004",
+      "v5.position.isolated-pawn.uninterested.002"
+    ]
+  },
+  {
+    "fixture": "position.pawn-chain",
+    "components": 14,
+    "routes": [
+      "position.pawn-chain"
+    ],
+    "observed": [
+      "v5.position.pawn-chain.enthusiastic.001",
+      "v5.position.pawn-chain.analytical.001",
+      "v5.position.pawn-chain.uninterested.001",
+      "v5.position.pawn-chain.uninterested-but-interested.001",
+      "v5.position.pawn-chain.enthusiastic.003",
+      "v5.position.pawn-chain.enthusiastic.004",
+      "v5.position.pawn-chain.analytical.002",
+      "v5.position.pawn-chain.analytical.003",
+      "v5.position.pawn-chain.uninterested.003",
+      "v5.position.pawn-chain.uninterested.004",
+      "v5.position.pawn-chain.uninterested-but-interested.002",
+      "v5.position.pawn-chain.uninterested-but-interested.004",
+      "v5.position.pawn-chain.enthusiastic.002",
+      "v5.position.pawn-chain.uninterested-but-interested.003"
+    ]
+  },
+  {
+    "fixture": "position.outpost",
+    "components": 14,
+    "routes": [
+      "position.outpost"
+    ],
+    "observed": [
+      "v5.position.outpost.enthusiastic.001",
+      "v5.position.outpost.analytical.001",
+      "v5.position.outpost.uninterested.001",
+      "v5.position.outpost.uninterested-but-interested.001",
+      "v5.position.outpost.enthusiastic.002",
+      "v5.position.outpost.enthusiastic.004",
+      "v5.position.outpost.analytical.003",
+      "v5.position.outpost.uninterested.003",
+      "v5.position.outpost.uninterested.004",
+      "v5.position.outpost.uninterested-but-interested.002",
+      "v5.position.outpost.uninterested-but-interested.004",
+      "v5.position.outpost.uninterested-but-interested.005",
+      "v5.position.outpost.uninterested.002",
+      "v5.position.outpost.uninterested-but-interested.003"
+    ]
+  },
+  {
+    "fixture": "position.doubled-pawns",
+    "components": 14,
+    "routes": [
+      "position.doubled-pawns"
+    ],
+    "observed": [
+      "v5.position.doubled-pawns.enthusiastic.001",
+      "v5.position.doubled-pawns.analytical.002",
+      "v5.position.doubled-pawns.uninterested.001",
+      "v5.position.doubled-pawns.uninterested-but-interested.001",
+      "v5.position.doubled-pawns.enthusiastic.002",
+      "v5.position.doubled-pawns.enthusiastic.003",
+      "v5.position.doubled-pawns.enthusiastic.004",
+      "v5.position.doubled-pawns.analytical.003",
+      "v5.position.doubled-pawns.analytical.004",
+      "v5.position.doubled-pawns.uninterested.003",
+      "v5.position.doubled-pawns.uninterested-but-interested.002",
+      "v5.position.doubled-pawns.uninterested-but-interested.003",
+      "v5.position.doubled-pawns.uninterested-but-interested.004",
+      "v5.position.doubled-pawns.uninterested.004"
+    ]
+  },
+  {
+    "fixture": "endgame.opposition",
+    "components": 11,
+    "routes": [
+      "endgame.opposition"
+    ],
+    "observed": [
+      "v5.endgame.opposition.enthusiastic.001",
+      "v5.endgame.opposition.analytical.001",
+      "v5.endgame.opposition.uninterested.001",
+      "v5.endgame.opposition.uninterested-but-interested.001",
+      "v5.endgame.opposition.enthusiastic.003",
+      "v5.endgame.opposition.analytical.002",
+      "v5.endgame.opposition.analytical.003",
+      "v5.endgame.opposition.uninterested.002",
+      "v5.endgame.opposition.uninterested.003",
+      "v5.endgame.opposition.uninterested-but-interested.002",
+      "v5.endgame.opposition.uninterested-but-interested.003"
+    ]
+  },
+  {
+    "fixture": "recorded",
+    "components": 31,
+    "routes": [
+      "tactical.discovered-attack",
+      "tactical.temporary-sacrifice"
+    ],
+    "observed": [
+      "v5.tactical.discovered-attack.enthusiastic.002",
+      "v5.tactical.discovered-attack.analytical.001",
+      "v5.tactical.discovered-attack.uninterested-but-interested.004",
+      "v5.tactical.temporary-sacrifice.enthusiastic.007",
+      "v5.tactical.temporary-sacrifice.uninterested.006",
+      "v5.tactical.discovered-attack.enthusiastic.004",
+      "v5.tactical.discovered-attack.analytical.005",
+      "v5.tactical.discovered-attack.analytical.006",
+      "v5.tactical.discovered-attack.uninterested.001",
+      "v5.tactical.discovered-attack.uninterested.003",
+      "v5.tactical.discovered-attack.uninterested.004",
+      "v5.tactical.discovered-attack.uninterested-but-interested.p4-001",
+      "v5.tactical.temporary-sacrifice.enthusiastic.003",
+      "v5.tactical.temporary-sacrifice.uninterested.002",
+      "v5.tactical.temporary-sacrifice.uninterested-but-interested.002",
+      "v5.tactical.discovered-attack.enthusiastic.007",
+      "v5.tactical.discovered-attack.uninterested-but-interested.005",
+      "v5.tactical.temporary-sacrifice.analytical.007",
+      "v5.tactical.temporary-sacrifice.uninterested.003",
+      "v5.tactical.temporary-sacrifice.uninterested-but-interested.006"
+    ]
+  },
+  {
+    "fixture": "payoff",
+    "components": 3,
+    "routes": [
+      "lifecycle.continued"
+    ],
+    "observed": [
+      "v5.lifecycle.continued.enthusiastic.p4-004",
+      "v5.lifecycle.continued.uninterested.p4-004",
+      "v5.lifecycle.continued.uninterested-but-interested.p4-004"
+    ]
+  },
+  {
+    "fixture": "refuted",
+    "components": 3,
+    "routes": [
+      "lifecycle.refuted"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "tactical.overloading",
+    "components": 4,
+    "routes": [
+      "tactical.overloading"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "preview",
+    "components": 8,
+    "routes": [
+      "delivery.tactical-connection"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "experiment",
+    "components": 11,
+    "routes": [
+      "delivery.tactical-connection"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "abandoned",
+    "components": 3,
+    "routes": [
+      "delivery.tactical-connection"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "x-ray",
+    "components": 7,
+    "routes": [
+      "delivery.tactical-connection"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "zwischencheck",
+    "components": 4,
+    "routes": [
+      "delivery.tactical-connection"
+    ],
+    "observed": [
+      "v5.delivery.tactical-connection.enthusiastic.p4-001",
+      "v5.delivery.tactical-connection.analytical.p4-001",
+      "v5.delivery.tactical-connection.uninterested.p4-002",
+      "v5.delivery.tactical-connection.uninterested-but-interested.004"
+    ]
+  },
+  {
+    "fixture": "interference",
+    "components": 4,
+    "routes": [
+      "delivery.tactical-connection"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "decoy",
+    "components": 4,
+    "routes": [
+      "delivery.tactical-connection"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "variation.stronger",
+    "components": 27,
+    "routes": [
+      "variation.stronger"
+    ],
+    "observed": [
+      "v5.variation.stronger.enthusiastic.002",
+      "v5.variation.stronger.analytical.001",
+      "v5.variation.stronger.uninterested.002",
+      "v5.variation.stronger.uninterested-but-interested.002",
+      "v5.variation.stronger.enthusiastic.001",
+      "v5.variation.stronger.enthusiastic.003",
+      "v5.variation.stronger.enthusiastic.004",
+      "v5.variation.stronger.enthusiastic.005",
+      "v5.variation.stronger.enthusiastic.006",
+      "v5.variation.stronger.enthusiastic.p4-001",
+      "v5.variation.stronger.analytical.002",
+      "v5.variation.stronger.analytical.003",
+      "v5.variation.stronger.analytical.004",
+      "v5.variation.stronger.analytical.005",
+      "v5.variation.stronger.analytical.p4-001",
+      "v5.variation.stronger.uninterested.001",
+      "v5.variation.stronger.uninterested.003",
+      "v5.variation.stronger.uninterested.004",
+      "v5.variation.stronger.uninterested.005",
+      "v5.variation.stronger.uninterested.006",
+      "v5.variation.stronger.uninterested.p4-001",
+      "v5.variation.stronger.uninterested.p4-002",
+      "v5.variation.stronger.uninterested-but-interested.001",
+      "v5.variation.stronger.uninterested-but-interested.003",
+      "v5.variation.stronger.uninterested-but-interested.004",
+      "v5.variation.stronger.uninterested-but-interested.005",
+      "v5.variation.stronger.uninterested-but-interested.006"
+    ]
+  },
+  {
+    "fixture": "variation.near-equivalent",
+    "components": 27,
+    "routes": [
+      "variation.near-equivalent"
+    ],
+    "observed": [
+      "v5.variation.near-equivalent.enthusiastic.002",
+      "v5.variation.near-equivalent.analytical.002",
+      "v5.variation.near-equivalent.uninterested.001",
+      "v5.variation.near-equivalent.uninterested-but-interested.001",
+      "v5.variation.near-equivalent.enthusiastic.001",
+      "v5.variation.near-equivalent.enthusiastic.003",
+      "v5.variation.near-equivalent.enthusiastic.004",
+      "v5.variation.near-equivalent.enthusiastic.006",
+      "v5.variation.near-equivalent.enthusiastic.p4-001",
+      "v5.variation.near-equivalent.enthusiastic.p4-002",
+      "v5.variation.near-equivalent.analytical.001",
+      "v5.variation.near-equivalent.analytical.004",
+      "v5.variation.near-equivalent.analytical.006",
+      "v5.variation.near-equivalent.analytical.p4-001",
+      "v5.variation.near-equivalent.uninterested.002",
+      "v5.variation.near-equivalent.uninterested.003",
+      "v5.variation.near-equivalent.uninterested.004",
+      "v5.variation.near-equivalent.uninterested.005",
+      "v5.variation.near-equivalent.uninterested.006",
+      "v5.variation.near-equivalent.uninterested.p4-001",
+      "v5.variation.near-equivalent.uninterested.p4-002",
+      "v5.variation.near-equivalent.uninterested-but-interested.002",
+      "v5.variation.near-equivalent.uninterested-but-interested.003",
+      "v5.variation.near-equivalent.uninterested-but-interested.004",
+      "v5.variation.near-equivalent.uninterested-but-interested.005",
+      "v5.variation.near-equivalent.uninterested-but-interested.006",
+      "v5.variation.near-equivalent.uninterested-but-interested.p4-001"
+    ]
+  },
+  {
+    "fixture": "variation.improve-on-blunder",
+    "components": 6,
+    "routes": [
+      "variation.improve-on-blunder"
+    ],
+    "observed": [
+      "v5.variation.improve-on-blunder.enthusiastic.p4-002",
+      "v5.variation.improve-on-blunder.analytical.p4-002",
+      "v5.variation.improve-on-blunder.uninterested.p4-002",
+      "v5.variation.improve-on-blunder.uninterested-but-interested.p4-002",
+      "v5.variation.improve-on-blunder.enthusiastic.p4-007",
+      "v5.variation.improve-on-blunder.uninterested-but-interested.p4-007"
+    ]
+  },
+  {
+    "fixture": "variation.repeat-original-error",
+    "components": 5,
+    "routes": [
+      "variation.repeat-original-error"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "variation.find-preferred",
+    "components": 10,
+    "routes": [
+      "variation.find-preferred"
+    ],
+    "observed": [
+      "v5.variation.find-preferred.analytical.p4-001",
+      "v5.variation.find-preferred.enthusiastic.p4-005",
+      "v5.variation.find-preferred.uninterested.p4-005",
+      "v5.variation.find-preferred.uninterested-but-interested.p4-002"
+    ]
+  },
+  {
+    "fixture": "narrative.advantage",
+    "components": 12,
+    "routes": [
+      "narrative.advantage"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "narrative.reversal",
+    "components": 12,
+    "routes": [
+      "narrative.reversal"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "narrative.equaliser",
+    "components": 12,
+    "routes": [
+      "narrative.equaliser"
+    ],
+    "observed": [
+      "v5.narrative.equaliser.uninterested-but-interested.001",
+      "v5.narrative.equaliser.enthusiastic.002",
+      "v5.narrative.equaliser.analytical.004",
+      "v5.narrative.equaliser.uninterested.004"
+    ]
+  },
+  {
+    "fixture": "narrative.balanced",
+    "components": 10,
+    "routes": [
+      "narrative.balanced"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "narrative.reversals",
+    "components": 9,
+    "routes": [
+      "narrative.reversals"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "narrative.comeback",
+    "components": 6,
+    "routes": [
+      "narrative.comeback"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "narrative.failed-conversion",
+    "components": 5,
+    "routes": [
+      "narrative.failed-conversion"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "narrative.endgame-transition",
+    "components": 4,
+    "routes": [
+      "narrative.endgame-transition"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "narrative.short-mate",
+    "components": 7,
+    "routes": [
+      "narrative.short-mate"
+    ],
+    "observed": [
+      "v5.narrative.short-mate.analytical.003",
+      "v5.narrative.short-mate.uninterested-but-interested.003",
+      "v5.narrative.short-mate.enthusiastic.004",
+      "v5.narrative.short-mate.uninterested.004"
+    ]
+  },
+  {
+    "fixture": "tactical.battery",
+    "components": 14,
+    "routes": [
+      "tactical.battery"
+    ],
+    "observed": [
+      "v5.tactical.battery.enthusiastic.001",
+      "v5.tactical.battery.enthusiastic.002",
+      "v5.tactical.battery.enthusiastic.003",
+      "v5.tactical.battery.enthusiastic.005",
+      "v5.tactical.battery.analytical.001",
+      "v5.tactical.battery.analytical.003",
+      "v5.tactical.battery.uninterested.001",
+      "v5.tactical.battery.uninterested.002",
+      "v5.tactical.battery.uninterested.003",
+      "v5.tactical.battery.uninterested-but-interested.001",
+      "v5.tactical.battery.uninterested-but-interested.002",
+      "v5.tactical.battery.uninterested-but-interested.003",
+      "v5.tactical.battery.uninterested-but-interested.005",
+      "v5.tactical.battery.analytical.002"
+    ]
+  },
+  {
+    "fixture": "tactical.countercheck",
+    "components": 18,
+    "routes": [
+      "tactical.countercheck"
+    ],
+    "observed": [
+      "v5.tactical.countercheck.enthusiastic.002",
+      "v5.tactical.countercheck.enthusiastic.003",
+      "v5.tactical.countercheck.enthusiastic.p4-001",
+      "v5.tactical.countercheck.analytical.002",
+      "v5.tactical.countercheck.analytical.003",
+      "v5.tactical.countercheck.analytical.p4-001",
+      "v5.tactical.countercheck.uninterested.001",
+      "v5.tactical.countercheck.uninterested.002",
+      "v5.tactical.countercheck.uninterested.003",
+      "v5.tactical.countercheck.uninterested.005",
+      "v5.tactical.countercheck.uninterested-but-interested.001",
+      "v5.tactical.countercheck.uninterested-but-interested.002",
+      "v5.tactical.countercheck.uninterested-but-interested.003",
+      "v5.tactical.countercheck.uninterested-but-interested.005",
+      "v5.tactical.countercheck.uninterested-but-interested.p4-001",
+      "v5.tactical.countercheck.enthusiastic.001",
+      "v5.tactical.countercheck.analytical.005"
+    ]
+  },
+  {
+    "fixture": "checking-offer",
+    "components": 12,
+    "routes": [
+      "delivery.first-move-purpose",
+      "tactical.discovered-attack"
+    ],
+    "observed": [
+      "v5.delivery.first-move-purpose.enthusiastic.004",
+      "v5.delivery.first-move-purpose.analytical.001",
+      "v5.delivery.first-move-purpose.uninterested.001",
+      "v5.delivery.first-move-purpose.uninterested-but-interested.003",
+      "v5.tactical.discovered-attack.enthusiastic.008",
+      "v5.tactical.discovered-attack.uninterested.007",
+      "v5.tactical.discovered-attack.uninterested.p4-001",
+      "v5.tactical.discovered-attack.uninterested-but-interested.007",
+      "v5.tactical.discovered-attack.enthusiastic.p4-002",
+      "v5.tactical.discovered-attack.analytical.p4-002",
+      "v5.tactical.discovered-attack.uninterested-but-interested.p4-002"
+    ]
+  },
+  {
+    "fixture": "mate.checkmate",
+    "components": 10,
+    "routes": [
+      "mate.checkmate"
+    ],
+    "observed": [
+      "v5.mate.checkmate.enthusiastic.002",
+      "v5.mate.checkmate.analytical.001",
+      "v5.mate.checkmate.uninterested.001",
+      "v5.mate.checkmate.uninterested-but-interested.001",
+      "v5.mate.checkmate.enthusiastic.005",
+      "v5.mate.checkmate.analytical.003",
+      "v5.mate.checkmate.uninterested.003",
+      "v5.mate.checkmate.uninterested-but-interested.002",
+      "v5.mate.checkmate.uninterested-but-interested.003"
+    ]
+  },
+  {
+    "fixture": "promotion.passed-pawn",
+    "components": 9,
+    "routes": [
+      "promotion.passed-pawn"
+    ],
+    "observed": [
+      "v5.promotion.passed-pawn.enthusiastic.002",
+      "v5.promotion.passed-pawn.enthusiastic.003",
+      "v5.promotion.passed-pawn.analytical.001",
+      "v5.promotion.passed-pawn.analytical.003",
+      "v5.promotion.passed-pawn.uninterested.001",
+      "v5.promotion.passed-pawn.uninterested.002",
+      "v5.promotion.passed-pawn.uninterested.003",
+      "v5.promotion.passed-pawn.uninterested-but-interested.001",
+      "v5.promotion.passed-pawn.uninterested-but-interested.003"
+    ]
+  },
+  {
+    "fixture": "promotion.protected-passer",
+    "components": 12,
+    "routes": [
+      "promotion.protected-passer"
+    ],
+    "observed": [
+      "v5.promotion.protected-passer.enthusiastic.001",
+      "v5.promotion.protected-passer.enthusiastic.002",
+      "v5.promotion.protected-passer.enthusiastic.003",
+      "v5.promotion.protected-passer.analytical.001",
+      "v5.promotion.protected-passer.analytical.002",
+      "v5.promotion.protected-passer.uninterested.001",
+      "v5.promotion.protected-passer.uninterested.002",
+      "v5.promotion.protected-passer.uninterested.003",
+      "v5.promotion.protected-passer.uninterested-but-interested.002",
+      "v5.promotion.protected-passer.uninterested-but-interested.003"
+    ]
+  },
+  {
+    "fixture": "promotion.connected-passers",
+    "components": 11,
+    "routes": [
+      "promotion.connected-passers"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "defence.blockade-passer",
+    "components": 12,
+    "routes": [
+      "defence.blockade-passer"
+    ],
+    "observed": [
+      "v5.defence.blockade-passer.enthusiastic.001",
+      "v5.defence.blockade-passer.enthusiastic.002",
+      "v5.defence.blockade-passer.enthusiastic.003",
+      "v5.defence.blockade-passer.analytical.001",
+      "v5.defence.blockade-passer.analytical.003",
+      "v5.defence.blockade-passer.uninterested.001",
+      "v5.defence.blockade-passer.uninterested.002",
+      "v5.defence.blockade-passer.uninterested.003",
+      "v5.defence.blockade-passer.uninterested-but-interested.001",
+      "v5.defence.blockade-passer.uninterested-but-interested.002",
+      "v5.defence.blockade-passer.uninterested-but-interested.003"
+    ]
+  },
+  {
+    "fixture": "endgame.rook-behind-passer",
+    "components": 8,
+    "routes": [
+      "endgame.rook-behind-passer"
+    ],
+    "observed": [
+      "v5.endgame.rook-behind-passer.enthusiastic.001",
+      "v5.endgame.rook-behind-passer.enthusiastic.003",
+      "v5.endgame.rook-behind-passer.analytical.003",
+      "v5.endgame.rook-behind-passer.uninterested.001",
+      "v5.endgame.rook-behind-passer.uninterested.002",
+      "v5.endgame.rook-behind-passer.uninterested.003",
+      "v5.endgame.rook-behind-passer.uninterested-but-interested.002",
+      "v5.endgame.rook-behind-passer.uninterested-but-interested.003"
+    ]
+  },
+  {
+    "fixture": "position.central-control",
+    "components": 15,
+    "routes": [
+      "position.central-control"
+    ],
+    "observed": [
+      "v5.position.central-control.enthusiastic.001",
+      "v5.position.central-control.enthusiastic.002",
+      "v5.position.central-control.enthusiastic.003",
+      "v5.position.central-control.enthusiastic.004",
+      "v5.position.central-control.analytical.002",
+      "v5.position.central-control.analytical.003",
+      "v5.position.central-control.analytical.004",
+      "v5.position.central-control.uninterested.001",
+      "v5.position.central-control.uninterested.003",
+      "v5.position.central-control.uninterested-but-interested.002",
+      "v5.position.central-control.uninterested-but-interested.003",
+      "v5.position.central-control.uninterested-but-interested.004",
+      "v5.position.central-control.analytical.001",
+      "v5.position.central-control.uninterested.002",
+      "v5.position.central-control.uninterested.004"
+    ]
+  },
+  {
+    "fixture": "position.doubled-rooks",
+    "components": 13,
+    "routes": [
+      "position.doubled-rooks"
+    ],
+    "observed": [
+      "v5.position.doubled-rooks.enthusiastic.002",
+      "v5.position.doubled-rooks.enthusiastic.003",
+      "v5.position.doubled-rooks.analytical.002",
+      "v5.position.doubled-rooks.analytical.004",
+      "v5.position.doubled-rooks.uninterested.001",
+      "v5.position.doubled-rooks.uninterested.003",
+      "v5.position.doubled-rooks.uninterested-but-interested.001",
+      "v5.position.doubled-rooks.uninterested-but-interested.003",
+      "v5.position.doubled-rooks.uninterested-but-interested.004",
+      "v5.position.doubled-rooks.enthusiastic.001",
+      "v5.position.doubled-rooks.uninterested.004"
+    ]
+  },
+  {
+    "fixture": "position.hanging-pawns",
+    "components": 13,
+    "routes": [
+      "position.hanging-pawns"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "position.king-safety",
+    "components": 11,
+    "routes": [
+      "position.king-safety"
+    ],
+    "observed": [
+      "v5.position.king-safety.enthusiastic.001",
+      "v5.position.king-safety.enthusiastic.002",
+      "v5.position.king-safety.enthusiastic.003",
+      "v5.position.king-safety.enthusiastic.004",
+      "v5.position.king-safety.uninterested.001",
+      "v5.position.king-safety.uninterested.004",
+      "v5.position.king-safety.uninterested-but-interested.001",
+      "v5.position.king-safety.uninterested-but-interested.002",
+      "v5.position.king-safety.uninterested-but-interested.004",
+      "v5.position.king-safety.uninterested.002",
+      "v5.position.king-safety.uninterested-but-interested.003"
+    ]
+  },
+  {
+    "fixture": "also-central-control",
+    "components": 4,
+    "routes": [
+      "position.central-control"
+    ],
+    "observed": [
+      "v5.position.central-control.enthusiastic.005",
+      "v5.position.central-control.analytical.005",
+      "v5.position.central-control.uninterested.005",
+      "v5.position.central-control.uninterested-but-interested.005"
+    ]
+  },
+  {
+    "fixture": "also-pawn-chain",
+    "components": 4,
+    "routes": [
+      "position.pawn-chain"
+    ],
+    "observed": [
+      "v5.position.pawn-chain.enthusiastic.005",
+      "v5.position.pawn-chain.analytical.005",
+      "v5.position.pawn-chain.uninterested.005",
+      "v5.position.pawn-chain.uninterested-but-interested.005"
+    ]
+  },
+  {
+    "fixture": "also-isolated-pawn",
+    "components": 3,
+    "routes": [
+      "position.isolated-pawn"
+    ],
+    "observed": [
+      "v5.position.isolated-pawn.enthusiastic.005",
+      "v5.position.isolated-pawn.uninterested.004",
+      "v5.position.isolated-pawn.uninterested-but-interested.005"
+    ]
+  },
+  {
+    "fixture": "also-open-file",
+    "components": 3,
+    "routes": [
+      "position.open-file"
+    ],
+    "observed": [
+      "v5.position.open-file.enthusiastic.005",
+      "v5.position.open-file.uninterested.005",
+      "v5.position.open-file.uninterested-but-interested.005"
+    ]
+  },
+  {
+    "fixture": "also-semi-open-file",
+    "components": 3,
+    "routes": [
+      "position.semi-open-file"
+    ],
+    "observed": [
+      "v5.position.semi-open-file.enthusiastic.005",
+      "v5.position.semi-open-file.uninterested.005",
+      "v5.position.semi-open-file.uninterested-but-interested.005"
+    ]
+  },
+  {
+    "fixture": "also-seventh-rank",
+    "components": 3,
+    "routes": [
+      "position.seventh-rank"
+    ],
+    "observed": [
+      "v5.position.seventh-rank.analytical.005",
+      "v5.position.seventh-rank.uninterested.004",
+      "v5.position.seventh-rank.uninterested-but-interested.005"
+    ]
+  },
+  {
+    "fixture": "also-doubled-pawns",
+    "components": 4,
+    "routes": [
+      "position.doubled-pawns"
+    ],
+    "observed": [
+      "v5.position.doubled-pawns.enthusiastic.005",
+      "v5.position.doubled-pawns.analytical.005",
+      "v5.position.doubled-pawns.uninterested.005",
+      "v5.position.doubled-pawns.uninterested-but-interested.005"
+    ]
+  },
+  {
+    "fixture": "also-hanging-pawns",
+    "components": 3,
+    "routes": [
+      "position.hanging-pawns"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "also-king-safety",
+    "components": 3,
+    "routes": [
+      "position.king-safety"
+    ],
+    "observed": [
+      "v5.position.king-safety.enthusiastic.005",
+      "v5.position.king-safety.analytical.005",
+      "v5.position.king-safety.uninterested.005"
+    ]
+  },
+  {
+    "fixture": "also-doubled-rooks",
+    "components": 3,
+    "routes": [
+      "position.doubled-rooks"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "also-outpost",
+    "components": 4,
+    "routes": [
+      "position.outpost"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "delivery.quiet-evidence",
+    "components": 7,
+    "routes": [
+      "delivery.quiet-evidence"
+    ],
+    "observed": [
+      "v5.delivery.quiet-evidence.enthusiastic.005",
+      "v5.delivery.quiet-evidence.analytical.001",
+      "v5.delivery.quiet-evidence.uninterested.002",
+      "v5.delivery.quiet-evidence.uninterested-but-interested.005",
+      "v5.delivery.quiet-evidence.enthusiastic.002",
+      "v5.delivery.quiet-evidence.analytical.005",
+      "v5.delivery.quiet-evidence.uninterested-but-interested.002"
+    ]
+  },
+  {
+    "fixture": "delivery.first-move-purpose",
+    "components": 7,
+    "routes": [
+      "delivery.first-move-purpose"
+    ],
+    "observed": [
+      "v5.delivery.first-move-purpose.enthusiastic.002",
+      "v5.delivery.first-move-purpose.enthusiastic.003",
+      "v5.delivery.first-move-purpose.analytical.004",
+      "v5.delivery.first-move-purpose.uninterested.002",
+      "v5.delivery.first-move-purpose.uninterested.003",
+      "v5.delivery.first-move-purpose.uninterested-but-interested.001",
+      "v5.delivery.first-move-purpose.uninterested-but-interested.002"
+    ]
+  },
+  {
+    "fixture": "delivery.alternative-line",
+    "components": 20,
+    "routes": [
+      "delivery.alternative-line"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "grade.brilliant",
+    "components": 36,
+    "routes": [
+      "grade.brilliant"
+    ],
+    "observed": []
+  },
+  {
+    "fixture": "grade.great",
+    "components": 30,
+    "routes": [
+      "grade.great"
+    ],
+    "observed": [
+      "v5.grade.great.enthusiastic.004",
+      "v5.grade.great.enthusiastic.005",
+      "v5.grade.great.enthusiastic.006",
+      "v5.grade.great.analytical.001",
+      "v5.grade.great.analytical.004",
+      "v5.grade.great.uninterested.002",
+      "v5.grade.great.uninterested.003",
+      "v5.grade.great.uninterested.004",
+      "v5.grade.great.uninterested-but-interested.009",
+      "v5.grade.great.uninterested-but-interested.012"
+    ]
+  },
+  {
+    "fixture": "grade.best",
+    "components": 37,
+    "routes": [
+      "grade.best"
+    ],
+    "observed": [
+      "v5.grade.best.enthusiastic.001",
+      "v5.grade.best.enthusiastic.004",
+      "v5.grade.best.enthusiastic.005",
+      "v5.grade.best.enthusiastic.006",
+      "v5.grade.best.enthusiastic.007",
+      "v5.grade.best.enthusiastic.008",
+      "v5.grade.best.analytical.001",
+      "v5.grade.best.analytical.003",
+      "v5.grade.best.uninterested.001",
+      "v5.grade.best.uninterested.003",
+      "v5.grade.best.uninterested.004",
+      "v5.grade.best.uninterested.005",
+      "v5.grade.best.uninterested.007",
+      "v5.grade.best.uninterested.010",
+      "v5.grade.best.uninterested.011",
+      "v5.grade.best.uninterested.012",
+      "v5.grade.best.uninterested.013",
+      "v5.grade.best.uninterested.014",
+      "v5.grade.best.uninterested.p4-001",
+      "v5.grade.best.uninterested-but-interested.001",
+      "v5.grade.best.uninterested-but-interested.002",
+      "v5.grade.best.uninterested-but-interested.003",
+      "v5.grade.best.uninterested-but-interested.004",
+      "v5.grade.best.uninterested-but-interested.008",
+      "v5.grade.best.uninterested-but-interested.009",
+      "v5.grade.best.uninterested-but-interested.010",
+      "v5.grade.best.uninterested-but-interested.011",
+      "v5.grade.best.uninterested-but-interested.012",
+      "v5.grade.best.uninterested-but-interested.013",
+      "v5.grade.best.uninterested-but-interested.014",
+      "v5.grade.best.uninterested-but-interested.015",
+      "v5.grade.best.uninterested-but-interested.017",
+      "v5.grade.best.uninterested-but-interested.018",
+      "v5.grade.best.uninterested-but-interested.019",
+      "v5.grade.best.uninterested-but-interested.p4-001"
+    ]
+  },
+  {
+    "fixture": "grade.excellent",
+    "components": 21,
+    "routes": [
+      "grade.excellent"
+    ],
+    "observed": [
+      "v5.grade.excellent.enthusiastic.001",
+      "v5.grade.excellent.enthusiastic.002",
+      "v5.grade.excellent.enthusiastic.004",
+      "v5.grade.excellent.enthusiastic.007",
+      "v5.grade.excellent.enthusiastic.008",
+      "v5.grade.excellent.analytical.005",
+      "v5.grade.excellent.uninterested.001",
+      "v5.grade.excellent.uninterested.002",
+      "v5.grade.excellent.uninterested.003",
+      "v5.grade.excellent.uninterested.004",
+      "v5.grade.excellent.uninterested.005",
+      "v5.grade.excellent.uninterested.009",
+      "v5.grade.excellent.uninterested.p4-001",
+      "v5.grade.excellent.uninterested-but-interested.001",
+      "v5.grade.excellent.uninterested-but-interested.002",
+      "v5.grade.excellent.uninterested-but-interested.003",
+      "v5.grade.excellent.uninterested-but-interested.005",
+      "v5.grade.excellent.uninterested-but-interested.007",
+      "v5.grade.excellent.uninterested-but-interested.008",
+      "v5.grade.excellent.uninterested-but-interested.009",
+      "v5.grade.excellent.uninterested-but-interested.p4-001"
+    ]
+  },
+  {
+    "fixture": "grade.good",
+    "components": 27,
+    "routes": [
+      "grade.good"
+    ],
+    "observed": [
+      "v5.grade.good.enthusiastic.001",
+      "v5.grade.good.enthusiastic.004",
+      "v5.grade.good.enthusiastic.006",
+      "v5.grade.good.enthusiastic.008",
+      "v5.grade.good.enthusiastic.p4-002",
+      "v5.grade.good.analytical.p4-002",
+      "v5.grade.good.uninterested.001",
+      "v5.grade.good.uninterested.002",
+      "v5.grade.good.uninterested.003",
+      "v5.grade.good.uninterested.004",
+      "v5.grade.good.uninterested.005",
+      "v5.grade.good.uninterested.008",
+      "v5.grade.good.uninterested.009",
+      "v5.grade.good.uninterested.010",
+      "v5.grade.good.uninterested.011",
+      "v5.grade.good.uninterested.p4-001",
+      "v5.grade.good.uninterested-but-interested.001",
+      "v5.grade.good.uninterested-but-interested.002",
+      "v5.grade.good.uninterested-but-interested.003",
+      "v5.grade.good.uninterested-but-interested.004",
+      "v5.grade.good.uninterested-but-interested.006",
+      "v5.grade.good.uninterested-but-interested.008",
+      "v5.grade.good.uninterested-but-interested.010",
+      "v5.grade.good.uninterested-but-interested.011",
+      "v5.grade.good.uninterested-but-interested.012",
+      "v5.grade.good.uninterested-but-interested.013",
+      "v5.grade.good.uninterested-but-interested.p4-002"
+    ]
+  },
+  {
+    "fixture": "fork-line",
+    "components": 5,
+    "routes": [
+      "tactical.fork"
+    ],
+    "observed": [
+      "v5.tactical.fork.enthusiastic.009",
+      "v5.tactical.fork.analytical.009",
+      "v5.tactical.fork.uninterested.p4-003"
+    ]
+  }
+]

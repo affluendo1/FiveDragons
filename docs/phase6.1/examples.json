@@ -1,0 +1,4088 @@
+{
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/summary": {
+    "before": {
+      "text": "At 12. Be3, Black restored the balance. A good moment to revisit! Black won by checkmate.",
+      "ids": [
+        "v5.narrative.equaliser.enthusiastic.001"
+      ],
+      "scenario": "narrative.equaliser"
+    },
+    "after": {
+      "text": "Black found the route back to an equal position at 12. Be3. Black won by checkmate.",
+      "ids": [
+        "v5.narrative.equaliser.enthusiastic.002"
+      ],
+      "scenario": "narrative.equaliser"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/1": {
+    "before": {
+      "text": "There's a useful name for the position we've reached: King's Pawn Game. The pawn on e4 now attacks d5. The useful question is whether a piece can actually use those squares safely.",
+      "ids": [
+        "v5.opening.identified.enthusiastic.p4-001",
+        "v5.position.central-control.enthusiastic.005"
+      ],
+      "scenario": "opening.identified"
+    },
+    "after": {
+      "text": "The opening has a name now: King's Pawn Game (B00). The pawn on e4 now attacks d5. Look for a way to build on that.",
+      "ids": [
+        "v5.opening.identified.enthusiastic.004",
+        "v5.position.central-control.enthusiastic.005"
+      ],
+      "scenario": "opening.identified"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/1": {
+    "before": {
+      "text": "There's a useful name for the position we've reached: King's Pawn Game. The pawn on e4 now attacks d5. The useful question is whether a piece can actually use those squares safely.",
+      "ids": [
+        "v5.opening.identified.enthusiastic.p4-001",
+        "v5.position.central-control.enthusiastic.005"
+      ],
+      "scenario": "opening.identified"
+    },
+    "after": {
+      "text": "There's a useful name for the position we've reached: King's Pawn Game. The pawn on e4 now attacks d5.",
+      "ids": [
+        "v5.opening.identified.enthusiastic.p4-001"
+      ],
+      "scenario": "opening.identified"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/3": {
+    "before": {
+      "text": "The knight on f3 now attacks d4 and e5. Look at how the centre connects the two wings of the board.",
+      "ids": [
+        "v5.position.central-control.enthusiastic.002"
+      ],
+      "scenario": "position.central-control"
+    },
+    "after": {
+      "text": "The knight on f3 now attacks d4 and e5. Which piece could use that support?",
+      "ids": [
+        "v5.position.central-control.enthusiastic.004"
+      ],
+      "scenario": "position.central-control"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/3": {
+    "before": {
+      "text": "The knight on f3 now attacks d4 and e5. Look at how the centre connects the two wings of the board.",
+      "ids": [
+        "v5.position.central-control.enthusiastic.002"
+      ],
+      "scenario": "position.central-control"
+    },
+    "after": {
+      "text": "The knight on f3 now attacks d4 and e5. Central squares often give pieces more options, so notice who can contest them.",
+      "ids": [
+        "v5.position.central-control.enthusiastic.001"
+      ],
+      "scenario": "position.central-control"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/5": {
+    "before": {
+      "text": "One useful thing to notice in the position: The knight on c3 now supports the queen on d1. The knight on c3 now attacks e4 and d5. The useful question is whether a piece can actually use those squares safely.",
+      "ids": [
+        "v5.delivery.quiet-evidence.enthusiastic.005",
+        "v5.position.central-control.enthusiastic.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "Spot the change? The knight on c3 now supports the queen on d1. The knight on c3 now attacks e4 and d5. Look for a way to build on that.",
+      "ids": [
+        "v5.delivery.quiet-evidence.enthusiastic.002",
+        "v5.position.central-control.enthusiastic.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/8": {
+    "before": {
+      "text": "After exd4, here's the feature to study: The pawn takes the pawn on d4. Black has multiple pawns on one file. The rear pawn cannot advance past the front one. The extra open lines or control can matter as much as the structural inconvenience. In the game, 5. Nxd4 took back.",
+      "ids": [
+        "v5.delivery.first-move-purpose.enthusiastic.003",
+        "v5.position.doubled-pawns.enthusiastic.005"
+      ],
+      "scenario": "delivery.first-move-purpose"
+    },
+    "after": {
+      "text": "exd4 changes things here. The pawn takes the pawn on d4. Black has multiple pawns on one file. The rear pawn cannot advance past the front one. The extra open lines or control can matter as much as the structural inconvenience. In the game, 5. Nxd4 took back.",
+      "ids": [
+        "v5.delivery.first-move-purpose.enthusiastic.002",
+        "v5.position.doubled-pawns.enthusiastic.005"
+      ],
+      "scenario": "delivery.first-move-purpose"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/13": {
+    "before": {
+      "text": "One useful thing to notice in the position: The pawn on e5 now attacks the knight on f6.",
+      "ids": [
+        "v5.delivery.quiet-evidence.enthusiastic.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "One useful thing to notice in the position: The pawn on e5 now attacks the knight on f6. Right on target; this is among the leading choices.",
+      "ids": [
+        "v5.delivery.quiet-evidence.enthusiastic.005",
+        "v5.grade.best.enthusiastic.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/13": {
+    "before": {
+      "text": "One useful thing to notice in the position: The pawn on e5 now attacks the knight on f6. The queen on d4 covers the pawn on e5.",
+      "ids": [
+        "v5.delivery.quiet-evidence.enthusiastic.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "The pawn on e5 now attacks the knight on f6. The queen on d4 covers the pawn on e5.",
+      "ids": [],
+      "scenario": "explain"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/16": {
+    "before": {
+      "text": "See the alignment after Bxf6? The rear target comes into play when the first one gets out of the way.",
+      "ids": [
+        "v5.tactical.skewer.enthusiastic.002"
+      ],
+      "scenario": "tactical.skewer"
+    },
+    "after": {
+      "text": "Bxf6 skewers the front and rear targets along one line. Watch what is exposed when the front piece moves.",
+      "ids": [
+        "v5.tactical.skewer.enthusiastic.001"
+      ],
+      "scenario": "tactical.skewer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/16": {
+    "before": {
+      "text": "See the alignment after Bxf6? The rear target comes into play when the first one gets out of the way. The queen on d4 stands between the bishop on f6 and the knight on c3.",
+      "ids": [
+        "v5.tactical.skewer.enthusiastic.002"
+      ],
+      "scenario": "tactical.skewer"
+    },
+    "after": {
+      "text": "See how Bxf6 lines up two targets, with the valuable front one shielding the piece behind. The queen on d4 stands between the bishop on f6 and the knight on c3.",
+      "ids": [
+        "v5.tactical.skewer.enthusiastic.005"
+      ],
+      "scenario": "tactical.skewer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/17": {
+    "before": {
+      "text": "The piece pinned by Qd5 can still move if legal, but doing so may expose something valuable behind it.",
+      "ids": [
+        "v5.tactical.relative-pin.enthusiastic.005"
+      ],
+      "scenario": "tactical.relative-pin"
+    },
+    "after": {
+      "text": "With Qd5, moving the pinned piece could expose a more valuable target behind it.",
+      "ids": [
+        "v5.tactical.relative-pin.enthusiastic.001"
+      ],
+      "scenario": "tactical.relative-pin"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/23": {
+    "before": {
+      "text": "Look at the exchanges after Be3. d5 starts a line that costs White material. I’d look at Ne2 instead.",
+      "ids": [],
+      "scenario": "position-material-loss"
+    },
+    "after": {
+      "text": "Look at the exchanges after Be3. d5 starts a line that costs White material.",
+      "ids": [],
+      "scenario": "position-material-loss"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/24": {
+    "before": {
+      "text": "There’s a concrete idea here. If Bxd5 takes the pawn, Bxc3+ restores the material balance on c3.",
+      "ids": [],
+      "scenario": "tactical-connection"
+    },
+    "after": {
+      "text": "If Bxd5 takes the pawn, Bxc3+ restores the material balance on c3.",
+      "ids": [],
+      "scenario": "tactical-connection"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/26": {
+    "before": {
+      "text": "The clever part is that the pawn on d4 puts the knight on c3 and the bishop on e3 under pressure with a single move.",
+      "ids": [
+        "v5.tactical.fork.enthusiastic.002"
+      ],
+      "scenario": "tactical.fork"
+    },
+    "after": {
+      "text": "One piece, two appointments. The pawn on d4 attacks the knight on c3 and the bishop on e3.",
+      "ids": [
+        "v5.tactical.fork.enthusiastic.004"
+      ],
+      "scenario": "tactical.fork"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/28": {
+    "before": {
+      "text": "dxe3 puts pressure on the pawn on f2.",
+      "ids": [],
+      "scenario": "board-new-attack"
+    },
+    "after": {
+      "text": "From e3, the pawn now attacks the pawn on f2.",
+      "ids": [],
+      "scenario": "board-new-attack"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/29": {
+    "before": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on e3. Look at whether the square in front of the isolated pawn can be controlled.",
+      "ids": [
+        "v5.position.isolated-pawn.enthusiastic.003"
+      ],
+      "scenario": "position.isolated-pawn"
+    },
+    "after": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on e3. An isolated pawn can be a target, but it can also offer active play; check the actual position.",
+      "ids": [
+        "v5.position.isolated-pawn.enthusiastic.002"
+      ],
+      "scenario": "position.isolated-pawn"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/31": {
+    "before": {
+      "text": "One piece, two appointments. The knight on f6 attacks the queen on e8 and the king on g8. The check leaves 2 legal replies.",
+      "ids": [
+        "v5.tactical.fork.enthusiastic.004"
+      ],
+      "scenario": "tactical.fork"
+    },
+    "after": {
+      "text": "Nice fork: the knight on f6 attacks the queen on e8 and the king on g8 at once. Look at both threats before choosing a reply. The check leaves 2 legal replies.",
+      "ids": [
+        "v5.tactical.fork.enthusiastic.001"
+      ],
+      "scenario": "tactical.fork"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/34": {
+    "before": {
+      "text": "Qe5 establishes an absolute pin. Leaving the king exposed is not a legal option.",
+      "ids": [
+        "v5.tactical.absolute-pin.enthusiastic.001"
+      ],
+      "scenario": "tactical.absolute-pin"
+    },
+    "after": {
+      "text": "Notice the king behind the pinned piece after Qe5; some of that piece's usual moves are now illegal.",
+      "ids": [
+        "v5.tactical.absolute-pin.enthusiastic.002"
+      ],
+      "scenario": "tactical.absolute-pin"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/36": {
+    "before": {
+      "text": "There is no pawn on the d-file. With no pawns on that file, a rook can look along it subject to the other pieces.",
+      "ids": [
+        "v5.position.open-file.enthusiastic.004"
+      ],
+      "scenario": "position.open-file"
+    },
+    "after": {
+      "text": "The rook on d8 is on a file with no pawns. Control of an open file is most useful when there is a safe way to penetrate.",
+      "ids": [
+        "v5.position.open-file.enthusiastic.003"
+      ],
+      "scenario": "position.open-file"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/49": {
+    "before": {
+      "text": "The queen on e3 comes off the board with Qxe3.",
+      "ids": [],
+      "scenario": "simple-capture"
+    },
+    "after": {
+      "text": "Qxe3 captures the queen on e3. No dependable verdict here.",
+      "ids": [],
+      "scenario": "grade-only-unrated"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/50": {
+    "before": {
+      "text": "Rxe3. A capture on e3.",
+      "ids": [],
+      "scenario": "simple-capture"
+    },
+    "after": {
+      "text": "The queen on e3 comes off the board with Rxe3.",
+      "ids": [],
+      "scenario": "simple-capture"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/51": {
+    "before": {
+      "text": "The rook on h1 supports the pawn on h4 along the file. A rook behind a passer can keep contact along the file as the pawn advances.",
+      "ids": [
+        "v5.endgame.rook-behind-passer.enthusiastic.003"
+      ],
+      "scenario": "endgame.rook-behind-passer"
+    },
+    "after": {
+      "text": "The rook on h1 supports the pawn on h4 along the file. A rook behind a passer can maintain contact along its file as the pawn advances, if the line stays clear.",
+      "ids": [
+        "v5.endgame.rook-behind-passer.enthusiastic.001"
+      ],
+      "scenario": "endgame.rook-behind-passer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/56": {
+    "before": {
+      "text": "The rook on c2 has reached the opposing pawn rank. Look at the rook's sideways reach on the seventh rank and its available retreat squares.",
+      "ids": [
+        "v5.position.seventh-rank.enthusiastic.002"
+      ],
+      "scenario": "position.seventh-rank"
+    },
+    "after": {
+      "text": "The rook on c2 has reached the opposing pawn rank. Reaching the seventh rank can be useful, but the rook still needs legal targets and safe squares.",
+      "ids": [
+        "v5.position.seventh-rank.enthusiastic.003"
+      ],
+      "scenario": "position.seventh-rank"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/59": {
+    "before": {
+      "text": "The pawn on a2 protects the pawn on b3. Follow the diagonal support back to the base of the chain.",
+      "ids": [
+        "v5.position.pawn-chain.enthusiastic.004"
+      ],
+      "scenario": "position.pawn-chain"
+    },
+    "after": {
+      "text": "The pawn on a2 protects the pawn on b3. Follow the chain back to its base; that's often where its support begins.",
+      "ids": [
+        "v5.position.pawn-chain.enthusiastic.001"
+      ],
+      "scenario": "position.pawn-chain"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/59": {
+    "before": {
+      "text": "The pawn on a2 protects the pawn on b3. Follow the diagonal support back to the base of the chain.",
+      "ids": [
+        "v5.position.pawn-chain.enthusiastic.004"
+      ],
+      "scenario": "position.pawn-chain"
+    },
+    "after": {
+      "text": "The pawn on a2 protects the pawn on b3. Connected diagonal support is the useful feature here. Check which pawn supports the next one.",
+      "ids": [
+        "v5.position.pawn-chain.enthusiastic.002"
+      ],
+      "scenario": "position.pawn-chain"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/61": {
+    "before": {
+      "text": "There is no pawn on the e-file. With no pawns on that file, a rook can look along it subject to the other pieces.",
+      "ids": [
+        "v5.position.open-file.enthusiastic.004"
+      ],
+      "scenario": "position.open-file"
+    },
+    "after": {
+      "text": "The rook on e1 is on a file with no pawns. An open file gives a rook a route, but check which entry squares are actually usable.",
+      "ids": [
+        "v5.position.open-file.enthusiastic.001"
+      ],
+      "scenario": "position.open-file"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/73": {
+    "before": {
+      "text": "One useful thing to notice in the position: The rook on g3 now supports the pawn on g4.",
+      "ids": [
+        "v5.delivery.quiet-evidence.enthusiastic.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "Rg3 adds protection to the pawn on g4.",
+      "ids": [],
+      "scenario": "board-new-defence"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/75": {
+    "before": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on g5. An isolated pawn can be a target, but it can also offer active play; check the actual position.",
+      "ids": [
+        "v5.position.isolated-pawn.enthusiastic.002"
+      ],
+      "scenario": "position.isolated-pawn"
+    },
+    "after": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on g5. Look at whether the square in front of the isolated pawn can be controlled.",
+      "ids": [
+        "v5.position.isolated-pawn.enthusiastic.003"
+      ],
+      "scenario": "position.isolated-pawn"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/85": {
+    "before": {
+      "text": "The passer's next square is occupied in the position with Kc5. That's a useful defensive detail to check. The piece on c5 stands directly in front of the passed pawn on c6.",
+      "ids": [
+        "v5.defence.blockade-passer.enthusiastic.002"
+      ],
+      "scenario": "defence.blockade-passer"
+    },
+    "after": {
+      "text": "See the blockade after Kc5? Occupying the passer's advance square changes its immediate mobility. The piece on c5 stands directly in front of the passed pawn on c6.",
+      "ids": [
+        "v5.defence.blockade-passer.enthusiastic.001"
+      ],
+      "scenario": "defence.blockade-passer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/93": {
+    "before": {
+      "text": "The kings face each other with one square between them. Useful pawn moves may change who has to yield. Whose turn it is can determine which king has to yield a square.",
+      "ids": [
+        "v5.endgame.opposition.enthusiastic.003"
+      ],
+      "scenario": "endgame.opposition"
+    },
+    "after": {
+      "text": "The kings on c5 and e5 face each other with one square between them. Whose turn it is can determine which king has to yield a square.",
+      "ids": [
+        "v5.endgame.opposition.enthusiastic.003"
+      ],
+      "scenario": "endgame.opposition"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/93": {
+    "before": {
+      "text": "The kings face each other with one square between them. Useful pawn moves may change who has to yield. Notice whose turn it is; in king-and-pawn endings, that can change who has to yield ground.",
+      "ids": [
+        "v5.endgame.opposition.enthusiastic.001"
+      ],
+      "scenario": "endgame.opposition"
+    },
+    "after": {
+      "text": "The kings on c5 and e5 face each other with one square between them. Notice whose turn it is; in king-and-pawn endings, that can change who has to yield ground.",
+      "ids": [
+        "v5.endgame.opposition.enthusiastic.001"
+      ],
+      "scenario": "endgame.opposition"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/94": {
+    "before": {
+      "text": "The passer around f4 has no enemy pawn ahead on its file or neighbouring files.",
+      "ids": [
+        "v5.promotion.passed-pawn.enthusiastic.003"
+      ],
+      "scenario": "promotion.passed-pawn"
+    },
+    "after": {
+      "text": "Look at the passer after f4; other pieces may still need to be dealt with before promotion.",
+      "ids": [
+        "v5.promotion.passed-pawn.enthusiastic.002"
+      ],
+      "scenario": "promotion.passed-pawn"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/99": {
+    "before": {
+      "text": "Let’s see what the next move brings.",
+      "ids": [],
+      "scenario": "quiet-evidence"
+    },
+    "after": {
+      "text": "The king no longer covers b4 and c4.",
+      "ids": [],
+      "scenario": "local-coverage"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/105": {
+    "before": {
+      "text": "Let’s see what the next move brings.",
+      "ids": [],
+      "scenario": "quiet-evidence"
+    },
+    "after": {
+      "text": "There’s more to learn from how the position develops.",
+      "ids": [],
+      "scenario": "quiet-evidence"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/108": {
+    "before": {
+      "text": "A pawn has reached the final rank with f1=Q; the board now has a new piece. The king on e2 covers the queen on f1.",
+      "ids": [
+        "v5.promotion.promotion.enthusiastic.002"
+      ],
+      "scenario": "promotion.promotion"
+    },
+    "after": {
+      "text": "f1=Q brings the pawn all the way to promotion. Check what the new piece can do immediately! The king on e2 covers the queen on f1.",
+      "ids": [
+        "v5.promotion.promotion.enthusiastic.001"
+      ],
+      "scenario": "promotion.promotion"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/ordinary/112": {
+    "before": {
+      "text": "A little repositioning.",
+      "ids": [],
+      "scenario": "board-quiet"
+    },
+    "after": {
+      "text": "No fireworks this turn.",
+      "ids": [],
+      "scenario": "board-quiet"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/enthusiastic/explain/148": {
+    "before": {
+      "text": "That finishes it: Qa8# leaves no legal escape, capture or block. The check comes from a8, aimed at the king on g8.",
+      "ids": [
+        "v5.mate.checkmate.enthusiastic.002"
+      ],
+      "scenario": "mate.checkmate"
+    },
+    "after": {
+      "text": "That's the finish: after Qa8#, no legal move can save the king. The check comes from a8, aimed at the king on g8.",
+      "ids": [
+        "v5.mate.checkmate.enthusiastic.005"
+      ],
+      "scenario": "mate.checkmate"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/summary": {
+    "before": {
+      "text": "12. Be3 marks the recovery of balance for Black. Black won by checkmate.",
+      "ids": [
+        "v5.narrative.equaliser.analytical.001"
+      ],
+      "scenario": "narrative.equaliser"
+    },
+    "after": {
+      "text": "At 12. Be3, the previously worse side, Black, restores approximate equality. Black won by checkmate.",
+      "ids": [
+        "v5.narrative.equaliser.analytical.004"
+      ],
+      "scenario": "narrative.equaliser"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/1": {
+    "before": {
+      "text": "Opening identification: King's Pawn Game, ECO B00. The pawn on e4 now attacks d5. Geometric central control does not by itself establish a safe entry square.",
+      "ids": [
+        "v5.opening.identified.analytical.004",
+        "v5.position.central-control.analytical.005"
+      ],
+      "scenario": "opening.identified"
+    },
+    "after": {
+      "text": "The current position matches King's Pawn Game. The pawn on e4 now attacks d5. Check which of those squares the other side also covers.",
+      "ids": [
+        "v5.opening.identified.analytical.001",
+        "v5.position.central-control.analytical.005"
+      ],
+      "scenario": "opening.identified"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/1": {
+    "before": {
+      "text": "Opening identification: King's Pawn Game, ECO B00. The pawn on e4 now attacks d5. Geometric central control does not by itself establish a safe entry square.",
+      "ids": [
+        "v5.opening.identified.analytical.004",
+        "v5.position.central-control.analytical.005"
+      ],
+      "scenario": "opening.identified"
+    },
+    "after": {
+      "text": "The active opening history matches King's Pawn Game. The pawn on e4 now attacks d5.",
+      "ids": [
+        "v5.opening.identified.analytical.003"
+      ],
+      "scenario": "opening.identified"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/3": {
+    "before": {
+      "text": "The knight on f3 now attacks d4 and e5. Control of central squares and occupation of those squares are distinct features.",
+      "ids": [
+        "v5.position.central-control.analytical.004"
+      ],
+      "scenario": "position.central-control"
+    },
+    "after": {
+      "text": "The knight on f3 now attacks d4 and e5. Check the other side’s reply before moving a piece there.",
+      "ids": [
+        "v5.position.central-control.analytical.002"
+      ],
+      "scenario": "position.central-control"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/3": {
+    "before": {
+      "text": "The knight on f3 now attacks d4 and e5. Control of central squares and occupation of those squares are distinct features.",
+      "ids": [
+        "v5.position.central-control.analytical.004"
+      ],
+      "scenario": "position.central-control"
+    },
+    "after": {
+      "text": "The knight on f3 now attacks d4 and e5. Which central squares do both sides cover?",
+      "ids": [
+        "v5.position.central-control.analytical.004"
+      ],
+      "scenario": "position.central-control"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/5": {
+    "before": {
+      "text": "The concrete effect: The knight on c3 now supports the queen on d1. The knight on c3 now attacks e4 and d5. Geometric central control does not by itself establish a safe entry square.",
+      "ids": [
+        "v5.delivery.quiet-evidence.analytical.001",
+        "v5.position.central-control.analytical.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "The knight on c3 now supports the queen on d1. The knight on c3 now attacks e4 and d5. Check which of those squares the other side also covers.",
+      "ids": [
+        "v5.delivery.quiet-evidence.analytical.005",
+        "v5.position.central-control.analytical.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/8": {
+    "before": {
+      "text": "The important effect of exd4 is this: The pawn takes the pawn on d4. Black has multiple pawns on one file. The rear pawn cannot advance past the front one. Assess adjacent-file control and mobility rather than assigning an automatic penalty. In the game, 5. Nxd4 took back.",
+      "ids": [
+        "v5.delivery.first-move-purpose.analytical.004",
+        "v5.position.doubled-pawns.analytical.005"
+      ],
+      "scenario": "delivery.first-move-purpose"
+    },
+    "after": {
+      "text": "exd4 — The pawn takes the pawn on d4. Black has multiple pawns on one file. The rear pawn cannot advance past the front one. Assess adjacent-file control and mobility rather than assigning an automatic penalty. In the game, 5. Nxd4 took back.",
+      "ids": [
+        "v5.delivery.first-move-purpose.analytical.004",
+        "v5.position.doubled-pawns.analytical.005"
+      ],
+      "scenario": "delivery.first-move-purpose"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/13": {
+    "before": {
+      "text": "The concrete effect: The pawn on e5 now attacks the knight on f6.",
+      "ids": [
+        "v5.delivery.quiet-evidence.analytical.001"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "The pawn on e5 now attacks the knight on f6. The selected move is among the strongest supported choices.",
+      "ids": [
+        "v5.delivery.quiet-evidence.analytical.005",
+        "v5.grade.best.analytical.003"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/13": {
+    "before": {
+      "text": "The concrete effect: The pawn on e5 now attacks the knight on f6. The queen on d4 covers the pawn on e5.",
+      "ids": [
+        "v5.delivery.quiet-evidence.analytical.001"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "The pawn on e5 now attacks the knight on f6. The queen on d4 covers the pawn on e5.",
+      "ids": [],
+      "scenario": "explain"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/14": {
+    "before": {
+      "text": "exf6 starts a line that loses material for Black after Be7. Consider Ng8 here.",
+      "ids": [],
+      "scenario": "position-material-loss"
+    },
+    "after": {
+      "text": "exf6 starts a line that loses material for Black after Be7.",
+      "ids": [],
+      "scenario": "position-material-loss"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/16": {
+    "before": {
+      "text": "Bxf6 produces a skewer along a shared ray.",
+      "ids": [
+        "v5.tactical.skewer.analytical.001"
+      ],
+      "scenario": "tactical.skewer"
+    },
+    "after": {
+      "text": "The rear target in the line of Bxf6 becomes exposed if the front target moves clear.",
+      "ids": [
+        "v5.tactical.skewer.analytical.003"
+      ],
+      "scenario": "tactical.skewer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/16": {
+    "before": {
+      "text": "Bxf6 produces a skewer along a shared ray. The queen on d4 stands between the bishop on f6 and the knight on c3.",
+      "ids": [
+        "v5.tactical.skewer.analytical.001"
+      ],
+      "scenario": "tactical.skewer"
+    },
+    "after": {
+      "text": "The skewer in Bxf6 attacks the front target along a line containing a further target. The queen on d4 stands between the bishop on f6 and the knight on c3.",
+      "ids": [
+        "v5.tactical.skewer.analytical.005"
+      ],
+      "scenario": "tactical.skewer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/17": {
+    "before": {
+      "text": "Qd5 pins against a non-king target, so the restriction is tactical rather than a rule of legality. The pawn on b7 stands between the queen on d5 and the rook on a8.",
+      "ids": [
+        "v5.tactical.relative-pin.analytical.005"
+      ],
+      "scenario": "tactical.relative-pin"
+    },
+    "after": {
+      "text": "The relative pin following Qd5 imposes a material consideration, not an absolute legal constraint. The pawn on b7 stands between the queen on d5 and the rook on a8.",
+      "ids": [
+        "v5.tactical.relative-pin.analytical.002"
+      ],
+      "scenario": "tactical.relative-pin"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/18": {
+    "before": {
+      "text": "The pawn on b7 protects the pawn on c6. The chain is defined by diagonal support between friendly pawns.",
+      "ids": [
+        "v5.position.pawn-chain.analytical.001"
+      ],
+      "scenario": "position.pawn-chain"
+    },
+    "after": {
+      "text": "The pawn on b7 protects the pawn on c6. The base of a pawn chain is not supported by the next pawn ahead in the chain. A good move, without necessarily matching the preferred continuation.",
+      "ids": [
+        "v5.position.pawn-chain.analytical.002",
+        "v5.grade.good.analytical.p4-002"
+      ],
+      "scenario": "position.pawn-chain"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/26": {
+    "before": {
+      "text": "The pawn on d4 attacks the knight on c3 and the bishop on e3. Whether either can be won depends on the response.",
+      "ids": [
+        "v5.tactical.fork.analytical.003"
+      ],
+      "scenario": "tactical.fork"
+    },
+    "after": {
+      "text": "The pawn on d4 forks the knight on c3 and the bishop on e3, attacking both with one move.",
+      "ids": [
+        "v5.tactical.fork.analytical.004"
+      ],
+      "scenario": "tactical.fork"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/26": {
+    "before": {
+      "text": "The pawn on d4 attacks the knight on c3 and the bishop on e3. Whether either can be won depends on the response.",
+      "ids": [
+        "v5.tactical.fork.analytical.003"
+      ],
+      "scenario": "tactical.fork"
+    },
+    "after": {
+      "text": "The fork by the pawn on d4 puts the knight on c3 and the bishop on e3 under simultaneous attack; a move resolving one threat may leave another.",
+      "ids": [
+        "v5.tactical.fork.analytical.007"
+      ],
+      "scenario": "tactical.fork"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/29": {
+    "before": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on e3. Assess whether the isolated pawn can advance or be blockaded.",
+      "ids": [
+        "v5.position.isolated-pawn.analytical.003"
+      ],
+      "scenario": "position.isolated-pawn"
+    },
+    "after": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on e3. Isolation limits pawn-based support, although the practical weakness depends on piece activity.",
+      "ids": [
+        "v5.position.isolated-pawn.analytical.002"
+      ],
+      "scenario": "position.isolated-pawn"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/34": {
+    "before": {
+      "text": "The pin from Qe5 is absolute: the pinned piece may not make a move that exposes its own king.",
+      "ids": [
+        "v5.tactical.absolute-pin.analytical.005"
+      ],
+      "scenario": "tactical.absolute-pin"
+    },
+    "after": {
+      "text": "Qe5 establishes an absolute pin along a line to the king.",
+      "ids": [
+        "v5.tactical.absolute-pin.analytical.001"
+      ],
+      "scenario": "tactical.absolute-pin"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/34": {
+    "before": {
+      "text": "The pin from Qe5 is absolute: the pinned piece may not make a move that exposes its own king. The pawn on e3 stands between the queen on e5 and the king on e1.",
+      "ids": [
+        "v5.tactical.absolute-pin.analytical.005"
+      ],
+      "scenario": "tactical.absolute-pin"
+    },
+    "after": {
+      "text": "After Qe5, any move by the pinned piece that exposes its king is illegal. The pawn on e3 stands between the queen on e5 and the king on e1.",
+      "ids": [
+        "v5.tactical.absolute-pin.analytical.002"
+      ],
+      "scenario": "tactical.absolute-pin"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/36": {
+    "before": {
+      "text": "There is no pawn on the d-file. File openness is distinct from control of its entry squares.",
+      "ids": [
+        "v5.position.open-file.analytical.003"
+      ],
+      "scenario": "position.open-file"
+    },
+    "after": {
+      "text": "The rook on d8 is on a file with no pawns. The file offers vertical lines for rooks and queens; other pieces can still obstruct them.",
+      "ids": [
+        "v5.position.open-file.analytical.002"
+      ],
+      "scenario": "position.open-file"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/56": {
+    "before": {
+      "text": "The rook on c2 has reached the opposing pawn rank. Seventh-rank placement may create lateral pressure against the opponent's remaining pawns.",
+      "ids": [
+        "v5.position.seventh-rank.analytical.002"
+      ],
+      "scenario": "position.seventh-rank"
+    },
+    "after": {
+      "text": "The rook on c2 has reached the opposing pawn rank. Rank occupation alone does not establish a material gain or mating net.",
+      "ids": [
+        "v5.position.seventh-rank.analytical.003"
+      ],
+      "scenario": "position.seventh-rank"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/58": {
+    "before": {
+      "text": "The concrete effect: The king on g7 now attacks the pawn on h7.",
+      "ids": [
+        "v5.delivery.quiet-evidence.analytical.001"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "After Kg7, the king on g7 newly attacks the pawn on h7.",
+      "ids": [],
+      "scenario": "board-new-attack"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/60": {
+    "before": {
+      "text": "Rh8 pins against a non-king target, so the restriction is tactical rather than a rule of legality.",
+      "ids": [
+        "v5.tactical.relative-pin.analytical.005"
+      ],
+      "scenario": "tactical.relative-pin"
+    },
+    "after": {
+      "text": "Rh8 aligns a front piece with a more valuable rear target.",
+      "ids": [
+        "v5.tactical.relative-pin.analytical.001"
+      ],
+      "scenario": "tactical.relative-pin"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/61": {
+    "before": {
+      "text": "There is no pawn on the e-file. File openness is distinct from control of its entry squares.",
+      "ids": [
+        "v5.position.open-file.analytical.003"
+      ],
+      "scenario": "position.open-file"
+    },
+    "after": {
+      "text": "The rook on e1 is on a file with no pawns. The file offers vertical lines for rooks and queens; other pieces can still obstruct them.",
+      "ids": [
+        "v5.position.open-file.analytical.002"
+      ],
+      "scenario": "position.open-file"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/72": {
+    "before": {
+      "text": "Captured piece: the pawn on a4 on a4, by Rxa4.",
+      "ids": [],
+      "scenario": "simple-capture"
+    },
+    "after": {
+      "text": "Rxa4 captures the pawn on a4 on a4.",
+      "ids": [],
+      "scenario": "simple-capture"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/73": {
+    "before": {
+      "text": "The concrete effect: The rook on g3 now supports the pawn on g4.",
+      "ids": [
+        "v5.delivery.quiet-evidence.analytical.001"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "The rook on g3 legally defends the pawn on g4 after Rg3.",
+      "ids": [],
+      "scenario": "board-new-defence"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/77": {
+    "before": {
+      "text": "The next reply gives more context.",
+      "ids": [],
+      "scenario": "quiet-evidence"
+    },
+    "after": {
+      "text": "The king no longer covers g2 and g1.",
+      "ids": [],
+      "scenario": "local-coverage"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/85": {
+    "before": {
+      "text": "The passed pawn is blockaded after Kc5; the blockade may not last.",
+      "ids": [
+        "v5.defence.blockade-passer.analytical.002"
+      ],
+      "scenario": "defence.blockade-passer"
+    },
+    "after": {
+      "text": "The board associated with Kc5 contains a blockade directly ahead of the passed pawn.",
+      "ids": [
+        "v5.defence.blockade-passer.analytical.001"
+      ],
+      "scenario": "defence.blockade-passer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/85": {
+    "before": {
+      "text": "The passed pawn is blockaded after Kc5; the blockade may not last. The piece on c5 stands directly in front of the passed pawn on c6.",
+      "ids": [
+        "v5.defence.blockade-passer.analytical.002"
+      ],
+      "scenario": "defence.blockade-passer"
+    },
+    "after": {
+      "text": "The blockade at Kc5 denies the passed pawn its immediate forward square. The piece on c5 stands directly in front of the passed pawn on c6.",
+      "ids": [
+        "v5.defence.blockade-passer.analytical.003"
+      ],
+      "scenario": "defence.blockade-passer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/88": {
+    "before": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on f6. Assess whether the isolated pawn can advance or be blockaded.",
+      "ids": [
+        "v5.position.isolated-pawn.analytical.003"
+      ],
+      "scenario": "position.isolated-pawn"
+    },
+    "after": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on f6. Isolation limits pawn-based support, although the practical weakness depends on piece activity.",
+      "ids": [
+        "v5.position.isolated-pawn.analytical.002"
+      ],
+      "scenario": "position.isolated-pawn"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/93": {
+    "before": {
+      "text": "The kings face each other with one square between them. Useful pawn moves may change who has to yield. Opposition is a king-placement and move-order relationship; evaluate other legal moves too.",
+      "ids": [
+        "v5.endgame.opposition.analytical.003"
+      ],
+      "scenario": "endgame.opposition"
+    },
+    "after": {
+      "text": "The kings on c5 and e5 face each other with one square between them. Can either player move a pawn instead of giving way?",
+      "ids": [
+        "v5.endgame.opposition.analytical.002"
+      ],
+      "scenario": "endgame.opposition"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/93": {
+    "before": {
+      "text": "The kings face each other with one square between them. Useful pawn moves may change who has to yield. Opposition depends on king placement and the side to move.",
+      "ids": [
+        "v5.endgame.opposition.analytical.001"
+      ],
+      "scenario": "endgame.opposition"
+    },
+    "after": {
+      "text": "The kings on c5 and e5 face each other with one square between them. Check whose turn it is and which pawn moves are available.",
+      "ids": [
+        "v5.endgame.opposition.analytical.003"
+      ],
+      "scenario": "endgame.opposition"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/94": {
+    "before": {
+      "text": "The passed-pawn feature associated with f4 is defined by the absence of enemy pawns ahead on the same and adjacent files.",
+      "ids": [
+        "v5.promotion.passed-pawn.analytical.001"
+      ],
+      "scenario": "promotion.passed-pawn"
+    },
+    "after": {
+      "text": "The passed-pawn status at f4 concerns the opposing pawn structure; pieces may still stop it.",
+      "ids": [
+        "v5.promotion.passed-pawn.analytical.003"
+      ],
+      "scenario": "promotion.passed-pawn"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/explain/108": {
+    "before": {
+      "text": "The material and attack geometry change through the promotion f1=Q. The king on e2 covers the queen on f1.",
+      "ids": [
+        "v5.promotion.promotion.analytical.002"
+      ],
+      "scenario": "promotion.promotion"
+    },
+    "after": {
+      "text": "f1=Q replaces the pawn with its selected promotion piece. The king on e2 covers the queen on f1.",
+      "ids": [
+        "v5.promotion.promotion.analytical.003"
+      ],
+      "scenario": "promotion.promotion"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/analytical/ordinary/148": {
+    "before": {
+      "text": "Qa8# delivers checkmate; the checked side has no legal reply.",
+      "ids": [
+        "v5.mate.checkmate.analytical.001"
+      ],
+      "scenario": "mate.checkmate"
+    },
+    "after": {
+      "text": "The check from Qa8# cannot be blocked, captured or escaped legally.",
+      "ids": [
+        "v5.mate.checkmate.analytical.003"
+      ],
+      "scenario": "mate.checkmate"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/summary": {
+    "before": {
+      "text": "Black equalised at 12. Be3. Black won by checkmate.",
+      "ids": [
+        "v5.narrative.equaliser.uninterested.001"
+      ],
+      "scenario": "narrative.equaliser"
+    },
+    "after": {
+      "text": "Black equalises at 12. Be3. Black won by checkmate.",
+      "ids": [
+        "v5.narrative.equaliser.uninterested.004"
+      ],
+      "scenario": "narrative.equaliser"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/1": {
+    "before": {
+      "text": "King's Pawn Game.",
+      "ids": [
+        "v5.opening.identified.uninterested.p4-001"
+      ],
+      "scenario": "opening.identified"
+    },
+    "after": {
+      "text": "King's Pawn Game, B00.",
+      "ids": [
+        "v5.opening.identified.uninterested.004"
+      ],
+      "scenario": "opening.identified"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/1": {
+    "before": {
+      "text": "King's Pawn Game. The pawn on e4 now attacks d5. Control is not access.",
+      "ids": [
+        "v5.opening.identified.uninterested.p4-001",
+        "v5.position.central-control.uninterested.005"
+      ],
+      "scenario": "opening.identified"
+    },
+    "after": {
+      "text": "That's King's Pawn Game. The pawn on e4 now attacks d5. Check who else covers the centre.",
+      "ids": [
+        "v5.opening.identified.uninterested.002",
+        "v5.position.central-control.uninterested.005"
+      ],
+      "scenario": "opening.identified"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/3": {
+    "before": {
+      "text": "The knight on f3 now attacks d4 and e5. Control, not necessarily safe occupation.",
+      "ids": [
+        "v5.position.central-control.uninterested.003"
+      ],
+      "scenario": "position.central-control"
+    },
+    "after": {
+      "text": "The knight on f3 now attacks d4 and e5. Central influence.",
+      "ids": [
+        "v5.position.central-control.uninterested.004"
+      ],
+      "scenario": "position.central-control"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/3": {
+    "before": {
+      "text": "The knight on f3 now attacks d4 and e5. Control, not necessarily safe occupation.",
+      "ids": [
+        "v5.position.central-control.uninterested.003"
+      ],
+      "scenario": "position.central-control"
+    },
+    "after": {
+      "text": "The knight on f3 now attacks d4 and e5. Check the reply.",
+      "ids": [
+        "v5.position.central-control.uninterested.003"
+      ],
+      "scenario": "position.central-control"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/5": {
+    "before": {
+      "text": "The knight on c3 now supports the queen on d1. The knight on c3 now attacks e4 and d5. Control is not access.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested.002",
+        "v5.position.central-control.uninterested.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "The knight on c3 now supports the queen on d1. The knight on c3 now attacks e4 and d5. Check who else covers the centre.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested.002",
+        "v5.position.central-control.uninterested.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/8": {
+    "before": {
+      "text": "Note after exd4: The pawn takes the pawn on d4. Black has multiple pawns on one file. The rear pawn cannot advance past the front one. Not automatically a weakness. In the game, 5. Nxd4 took back.",
+      "ids": [
+        "v5.delivery.first-move-purpose.uninterested.003",
+        "v5.position.doubled-pawns.uninterested.005"
+      ],
+      "scenario": "delivery.first-move-purpose"
+    },
+    "after": {
+      "text": "exd4 in brief. The pawn takes the pawn on d4. Black has multiple pawns on one file. The rear pawn cannot advance past the front one. Not automatically a weakness. In the game, 5. Nxd4 took back.",
+      "ids": [
+        "v5.delivery.first-move-purpose.uninterested.002",
+        "v5.position.doubled-pawns.uninterested.005"
+      ],
+      "scenario": "delivery.first-move-purpose"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/16": {
+    "before": {
+      "text": "Skewer with Bxf6.",
+      "ids": [
+        "v5.tactical.skewer.uninterested.001"
+      ],
+      "scenario": "tactical.skewer"
+    },
+    "after": {
+      "text": "Two targets in line after Bxf6.",
+      "ids": [
+        "v5.tactical.skewer.uninterested.002"
+      ],
+      "scenario": "tactical.skewer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/17": {
+    "before": {
+      "text": "Relative pin with Qd5. The pawn on b7 stands between the queen on d5 and the rook on a8.",
+      "ids": [
+        "v5.tactical.relative-pin.uninterested.001"
+      ],
+      "scenario": "tactical.relative-pin"
+    },
+    "after": {
+      "text": "Pinned for value, not legality: Qd5. The pawn on b7 stands between the queen on d5 and the rook on a8.",
+      "ids": [
+        "v5.tactical.relative-pin.uninterested.003"
+      ],
+      "scenario": "tactical.relative-pin"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/18": {
+    "before": {
+      "text": "The pawn on b7 protects the pawn on c6. Follow the supporting pawns.",
+      "ids": [
+        "v5.position.pawn-chain.uninterested.004"
+      ],
+      "scenario": "position.pawn-chain"
+    },
+    "after": {
+      "text": "The pawn on b7 protects the pawn on c6. Follow the supporting pawns. Reasonable.",
+      "ids": [
+        "v5.position.pawn-chain.uninterested.004",
+        "v5.grade.good.uninterested.008"
+      ],
+      "scenario": "position.pawn-chain"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/20": {
+    "before": {
+      "text": "The point of O-O: The king reaches g8 and the rook moves to f8.",
+      "ids": [
+        "v5.delivery.first-move-purpose.uninterested.002"
+      ],
+      "scenario": "delivery.first-move-purpose"
+    },
+    "after": {
+      "text": "The king reaches g8 and the rook moves to f8.",
+      "ids": [],
+      "scenario": "explain"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/26": {
+    "before": {
+      "text": "Two threats from the pawn on d4: the knight on c3 and the bishop on e3.",
+      "ids": [
+        "v5.tactical.fork.uninterested.002"
+      ],
+      "scenario": "tactical.fork"
+    },
+    "after": {
+      "text": "The pawn on d4 forks the knight on c3 and the bishop on e3.",
+      "ids": [
+        "v5.tactical.fork.uninterested.001"
+      ],
+      "scenario": "tactical.fork"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/27": {
+    "before": {
+      "text": "The knight on e4 now attacks the bishop on f6.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested.002"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "No verdict.",
+      "ids": [],
+      "scenario": "grade-only-unrated"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/28": {
+    "before": {
+      "text": "Attacks the pawn on f2.",
+      "ids": [],
+      "scenario": "board-new-attack"
+    },
+    "after": {
+      "text": "New pressure.",
+      "ids": [],
+      "scenario": "board-new-attack"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/29": {
+    "before": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on e3. A potential target.",
+      "ids": [
+        "v5.position.isolated-pawn.uninterested.003"
+      ],
+      "scenario": "position.isolated-pawn"
+    },
+    "after": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on e3. No neighbouring pawn support.",
+      "ids": [
+        "v5.position.isolated-pawn.uninterested.002"
+      ],
+      "scenario": "position.isolated-pawn"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/31": {
+    "before": {
+      "text": "The knight on f6 forks the queen on e8 and the king on g8. Check the replies. The check leaves 2 legal replies.",
+      "ids": [
+        "v5.tactical.fork.uninterested.004"
+      ],
+      "scenario": "tactical.fork"
+    },
+    "after": {
+      "text": "The knight on f6 has a fork on the queen on e8 and the king on g8. The check leaves 2 legal replies.",
+      "ids": [
+        "v5.tactical.fork.uninterested.006"
+      ],
+      "scenario": "tactical.fork"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/34": {
+    "before": {
+      "text": "Absolute pin after Qe5. The pawn on e3 stands between the queen on e5 and the king on e1.",
+      "ids": [
+        "v5.tactical.absolute-pin.uninterested.001"
+      ],
+      "scenario": "tactical.absolute-pin"
+    },
+    "after": {
+      "text": "Can't uncover check after Qe5. The pawn on e3 stands between the queen on e5 and the king on e1.",
+      "ids": [
+        "v5.tactical.absolute-pin.uninterested.003"
+      ],
+      "scenario": "tactical.absolute-pin"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/42": {
+    "before": {
+      "text": "There is no pawn on the e-file. Open file.",
+      "ids": [
+        "v5.position.open-file.uninterested.001"
+      ],
+      "scenario": "position.open-file"
+    },
+    "after": {
+      "text": "The rook on e8 is on a file with no pawns. Check the entry squares.",
+      "ids": [
+        "v5.position.open-file.uninterested.003"
+      ],
+      "scenario": "position.open-file"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/48": {
+    "before": {
+      "text": "Unrated.",
+      "ids": [],
+      "scenario": "grade-only-unrated"
+    },
+    "after": {
+      "text": "King moved.",
+      "ids": [],
+      "scenario": "board-quiet-king"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/51": {
+    "before": {
+      "text": "The rook on h1 supports the pawn on h4 along the file. Follow the file.",
+      "ids": [
+        "v5.endgame.rook-behind-passer.uninterested.002"
+      ],
+      "scenario": "endgame.rook-behind-passer"
+    },
+    "after": {
+      "text": "The rook on h1 supports the pawn on h4 along the file. Rook behind the pawn.",
+      "ids": [
+        "v5.endgame.rook-behind-passer.uninterested.003"
+      ],
+      "scenario": "endgame.rook-behind-passer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/51": {
+    "before": {
+      "text": "The rook on h1 supports the pawn on h4 along the file. Follow the file.",
+      "ids": [
+        "v5.endgame.rook-behind-passer.uninterested.002"
+      ],
+      "scenario": "endgame.rook-behind-passer"
+    },
+    "after": {
+      "text": "The rook on h1 supports the pawn on h4 along the file. Rook behind passer.",
+      "ids": [
+        "v5.endgame.rook-behind-passer.uninterested.001"
+      ],
+      "scenario": "endgame.rook-behind-passer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/59": {
+    "before": {
+      "text": "The pawn on a2 protects the pawn on b3. Follow the supporting pawns.",
+      "ids": [
+        "v5.position.pawn-chain.uninterested.004"
+      ],
+      "scenario": "position.pawn-chain"
+    },
+    "after": {
+      "text": "The pawn on a2 protects the pawn on b3. Note the base.",
+      "ids": [
+        "v5.position.pawn-chain.uninterested.003"
+      ],
+      "scenario": "position.pawn-chain"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/61": {
+    "before": {
+      "text": "There is no pawn on the e-file. Check the entry squares.",
+      "ids": [
+        "v5.position.open-file.uninterested.003"
+      ],
+      "scenario": "position.open-file"
+    },
+    "after": {
+      "text": "The rook on e1 is on a file with no pawns. Check the entry squares.",
+      "ids": [
+        "v5.position.open-file.uninterested.003"
+      ],
+      "scenario": "position.open-file"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/62": {
+    "before": {
+      "text": "The rook on a2 has reached the opposing pawn rank. Advanced rook.",
+      "ids": [
+        "v5.position.seventh-rank.uninterested.003"
+      ],
+      "scenario": "position.seventh-rank"
+    },
+    "after": {
+      "text": "The rook on a2 has reached the opposing pawn rank. Rook on the seventh.",
+      "ids": [
+        "v5.position.seventh-rank.uninterested.001"
+      ],
+      "scenario": "position.seventh-rank"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/69": {
+    "before": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on g4. Isolated pawn.",
+      "ids": [
+        "v5.position.isolated-pawn.uninterested.001"
+      ],
+      "scenario": "position.isolated-pawn"
+    },
+    "after": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on g4. No neighbouring pawn support.",
+      "ids": [
+        "v5.position.isolated-pawn.uninterested.002"
+      ],
+      "scenario": "position.isolated-pawn"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/73": {
+    "before": {
+      "text": "The rook on g3 now supports the pawn on g4.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested.002"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "Another defender.",
+      "ids": [],
+      "scenario": "board-new-defence"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/85": {
+    "before": {
+      "text": "Kc5. The advance square is occupied.",
+      "ids": [
+        "v5.defence.blockade-passer.uninterested.002"
+      ],
+      "scenario": "defence.blockade-passer"
+    },
+    "after": {
+      "text": "Passer blockaded after Kc5.",
+      "ids": [
+        "v5.defence.blockade-passer.uninterested.001"
+      ],
+      "scenario": "defence.blockade-passer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/89": {
+    "before": {
+      "text": "One piece off.",
+      "ids": [],
+      "scenario": "simple-capture"
+    },
+    "after": {
+      "text": "Capture on b7.",
+      "ids": [],
+      "scenario": "simple-capture"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/91": {
+    "before": {
+      "text": "The kings face each other with one square between them. Useful pawn moves may change who has to yield. Opposition.",
+      "ids": [
+        "v5.endgame.opposition.uninterested.001"
+      ],
+      "scenario": "endgame.opposition"
+    },
+    "after": {
+      "text": "The kings face each other with one square between them. Useful pawn moves may change who has to yield. Who moves next?",
+      "ids": [
+        "v5.endgame.opposition.uninterested.002"
+      ],
+      "scenario": "endgame.opposition"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/93": {
+    "before": {
+      "text": "The kings face each other with one square between them. Useful pawn moves may change who has to yield. Opposition.",
+      "ids": [
+        "v5.endgame.opposition.uninterested.001"
+      ],
+      "scenario": "endgame.opposition"
+    },
+    "after": {
+      "text": "The kings on c5 and e5 face each other with one square between them. Who moves next?",
+      "ids": [
+        "v5.endgame.opposition.uninterested.002"
+      ],
+      "scenario": "endgame.opposition"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/94": {
+    "before": {
+      "text": "Passed pawn after f4.",
+      "ids": [
+        "v5.promotion.passed-pawn.uninterested.001"
+      ],
+      "scenario": "promotion.passed-pawn"
+    },
+    "after": {
+      "text": "The passer in the f4 position still needs a path.",
+      "ids": [
+        "v5.promotion.passed-pawn.uninterested.002"
+      ],
+      "scenario": "promotion.passed-pawn"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/95": {
+    "before": {
+      "text": "King moves.",
+      "ids": [],
+      "scenario": "board-quiet-king"
+    },
+    "after": {
+      "text": "The king on c4 now covers b3, c3 and d3.",
+      "ids": [],
+      "scenario": "local-coverage"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/98": {
+    "before": {
+      "text": "Passed pawn at f3.",
+      "ids": [
+        "v5.promotion.passed-pawn.uninterested.003"
+      ],
+      "scenario": "promotion.passed-pawn"
+    },
+    "after": {
+      "text": "The passer in the f3 position still needs a path.",
+      "ids": [
+        "v5.promotion.passed-pawn.uninterested.002"
+      ],
+      "scenario": "promotion.passed-pawn"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/108": {
+    "before": {
+      "text": "New piece with f1=Q. The king on e2 covers the queen on f1.",
+      "ids": [
+        "v5.promotion.promotion.uninterested.002"
+      ],
+      "scenario": "promotion.promotion"
+    },
+    "after": {
+      "text": "Promotion: f1=Q. The king on e2 covers the queen on f1.",
+      "ids": [
+        "v5.promotion.promotion.uninterested.001"
+      ],
+      "scenario": "promotion.promotion"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/ordinary/147": {
+    "before": {
+      "text": "One option.",
+      "ids": [],
+      "scenario": "forced"
+    },
+    "after": {
+      "text": "Had to.",
+      "ids": [],
+      "scenario": "forced"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested/explain/148": {
+    "before": {
+      "text": "Checkmate. Qa8#. The check comes from a8, aimed at the king on g8.",
+      "ids": [
+        "v5.mate.checkmate.uninterested.001"
+      ],
+      "scenario": "mate.checkmate"
+    },
+    "after": {
+      "text": "Qa8#. Checkmate. The check comes from a8, aimed at the king on g8.",
+      "ids": [
+        "v5.mate.checkmate.uninterested.003"
+      ],
+      "scenario": "mate.checkmate"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/1": {
+    "before": {
+      "text": "Apparently the opening answers to King's Pawn Game. The pawn on e4 now attacks d5. Owning a square in theory and visiting it are different matters.",
+      "ids": [
+        "v5.opening.identified.uninterested-but-interested.005",
+        "v5.position.central-control.uninterested-but-interested.005"
+      ],
+      "scenario": "opening.identified"
+    },
+    "after": {
+      "text": "Look at that, King's Pawn Game. The game now has a title. The pawn on e4 now attacks d5. Owning a square in theory and visiting it are different matters.",
+      "ids": [
+        "v5.opening.identified.uninterested-but-interested.001",
+        "v5.position.central-control.uninterested-but-interested.005"
+      ],
+      "scenario": "opening.identified"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/explain/1": {
+    "before": {
+      "text": "Apparently the opening answers to King's Pawn Game. The pawn on e4 now attacks d5. Owning a square in theory and visiting it are different matters.",
+      "ids": [
+        "v5.opening.identified.uninterested-but-interested.005",
+        "v5.position.central-control.uninterested-but-interested.005"
+      ],
+      "scenario": "opening.identified"
+    },
+    "after": {
+      "text": "We have a title and catalogue number: King's Pawn Game (B00). The pawn on e4 now attacks d5.",
+      "ids": [
+        "v5.opening.identified.uninterested-but-interested.004"
+      ],
+      "scenario": "opening.identified"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/3": {
+    "before": {
+      "text": "The knight on f3 now attacks d4 and e5. The centre has attracted some attention. Sensible place for it.",
+      "ids": [
+        "v5.position.central-control.uninterested-but-interested.004"
+      ],
+      "scenario": "position.central-control"
+    },
+    "after": {
+      "text": "The knight on f3 now attacks d4 and e5. The centre has attracted some attention. Sensible place for it. Fine! It has not made the situation dramatically worse, and I appreciate that.",
+      "ids": [
+        "v5.position.central-control.uninterested-but-interested.004",
+        "v5.grade.good.uninterested-but-interested.011"
+      ],
+      "scenario": "position.central-control"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/explain/3": {
+    "before": {
+      "text": "The knight on f3 now attacks d4 and e5. The centre has attracted some attention. Sensible place for it.",
+      "ids": [
+        "v5.position.central-control.uninterested-but-interested.004"
+      ],
+      "scenario": "position.central-control"
+    },
+    "after": {
+      "text": "The knight on f3 now attacks d4 and e5. Useful squares, assuming nobody walks into a tactic trying to use them.",
+      "ids": [
+        "v5.position.central-control.uninterested-but-interested.002"
+      ],
+      "scenario": "position.central-control"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/explain/6": {
+    "before": {
+      "text": "The knight on c6 now supports the queen on d8. The knight on c6 now attacks d4 and e5.",
+      "ids": [],
+      "scenario": "explain"
+    },
+    "after": {
+      "text": "Here's the detail worth noticing: The knight on c6 now supports the queen on d8. The knight on c6 now attacks d4 and e5.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested-but-interested.002"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/explain/8": {
+    "before": {
+      "text": "The interesting part of exd4 isn't the notation. It's this: The pawn takes the pawn on d4. Black has multiple pawns on one file. The rear pawn cannot advance past the front one. An untidy arrangement, perhaps, but let's see whether it does anything useful. In the game, 5. Nxd4 took back.",
+      "ids": [
+        "v5.delivery.first-move-purpose.uninterested-but-interested.002",
+        "v5.position.doubled-pawns.uninterested-but-interested.005"
+      ],
+      "scenario": "delivery.first-move-purpose"
+    },
+    "after": {
+      "text": "exd4 has my attention. The pawn takes the pawn on d4. Black has multiple pawns on one file. The rear pawn cannot advance past the front one. An untidy arrangement, perhaps, but let's see whether it does anything useful. In the game, 5. Nxd4 took back.",
+      "ids": [
+        "v5.delivery.first-move-purpose.uninterested-but-interested.002",
+        "v5.position.doubled-pawns.uninterested-but-interested.005"
+      ],
+      "scenario": "delivery.first-move-purpose"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/explain/13": {
+    "before": {
+      "text": "There is one detail worth mentioning: The pawn on e5 now attacks the knight on f6. The queen on d4 covers the pawn on e5.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested-but-interested.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "The pawn on e5 now attacks the knight on f6. The queen on d4 covers the pawn on e5.",
+      "ids": [],
+      "scenario": "explain"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/16": {
+    "before": {
+      "text": "The piece in front of the skewer after Bxf6 is providing very inconvenient shelter for the one behind.",
+      "ids": [
+        "v5.tactical.skewer.uninterested-but-interested.005"
+      ],
+      "scenario": "tactical.skewer"
+    },
+    "after": {
+      "text": "The piece in front of the skewer after Bxf6 is providing very inconvenient shelter for the one behind. Excellent, a completely sensible decision. I have very little to complain about, which is a pleasant change.",
+      "ids": [
+        "v5.tactical.skewer.uninterested-but-interested.005",
+        "v5.grade.best.uninterested-but-interested.009"
+      ],
+      "scenario": "tactical.skewer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/explain/16": {
+    "before": {
+      "text": "The piece in front of the skewer after Bxf6 is providing very inconvenient shelter for the one behind. The queen on d4 stands between the bishop on f6 and the knight on c3.",
+      "ids": [
+        "v5.tactical.skewer.uninterested-but-interested.005"
+      ],
+      "scenario": "tactical.skewer"
+    },
+    "after": {
+      "text": "Bxf6 is making the second piece wait for its own problem. The queen on d4 stands between the bishop on f6 and the knight on c3.",
+      "ids": [
+        "v5.tactical.skewer.uninterested-but-interested.003"
+      ],
+      "scenario": "tactical.skewer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/17": {
+    "before": {
+      "text": "Qd5 makes walking off that line an expensive-looking decision.",
+      "ids": [
+        "v5.tactical.relative-pin.uninterested-but-interested.001"
+      ],
+      "scenario": "tactical.relative-pin"
+    },
+    "after": {
+      "text": "Qd5 puts a very awkward responsibility on the front piece.",
+      "ids": [
+        "v5.tactical.relative-pin.uninterested-but-interested.003"
+      ],
+      "scenario": "tactical.relative-pin"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/18": {
+    "before": {
+      "text": "The pawn on b7 protects the pawn on c6. The pawns have actually organised themselves.",
+      "ids": [
+        "v5.position.pawn-chain.uninterested-but-interested.001"
+      ],
+      "scenario": "position.pawn-chain"
+    },
+    "after": {
+      "text": "The pawn on b7 protects the pawn on c6. Follow the chain backwards before deciding where it might break.",
+      "ids": [
+        "v5.position.pawn-chain.uninterested-but-interested.002"
+      ],
+      "scenario": "position.pawn-chain"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/20": {
+    "before": {
+      "text": "Best move. It is nice to have one of those without a whole dramatic incident attached.",
+      "ids": [],
+      "scenario": "grade-only-best"
+    },
+    "after": {
+      "text": "I like that decision. I will not be putting together a presentation on the subject.",
+      "ids": [],
+      "scenario": "grade-only-best"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/26": {
+    "before": {
+      "text": "The defence has a scheduling problem: the pawn on d4 is attacking the knight on c3 and the bishop on e3 at once.",
+      "ids": [
+        "v5.tactical.fork.uninterested-but-interested.006"
+      ],
+      "scenario": "tactical.fork"
+    },
+    "after": {
+      "text": "The pawn on d4 has put the knight on c3 and the bishop on e3 on the same to-do list.",
+      "ids": [
+        "v5.tactical.fork.uninterested-but-interested.001"
+      ],
+      "scenario": "tactical.fork"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/explain/26": {
+    "before": {
+      "text": "The defence has a scheduling problem: the pawn on d4 is attacking the knight on c3 and the bishop on e3 at once.",
+      "ids": [
+        "v5.tactical.fork.uninterested-but-interested.006"
+      ],
+      "scenario": "tactical.fork"
+    },
+    "after": {
+      "text": "That's a fork: the pawn on d4 is making trouble for the knight on c3 and the bishop on e3 simultaneously.",
+      "ids": [
+        "v5.tactical.fork.uninterested-but-interested.002"
+      ],
+      "scenario": "tactical.fork"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/27": {
+    "before": {
+      "text": "There is one detail worth mentioning: The knight on e4 now attacks the bishop on f6.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested-but-interested.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "Here's the detail worth noticing: The knight on e4 now attacks the bishop on f6.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested-but-interested.002"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/29": {
+    "before": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on e3. Keep an eye on the lonely pawn, especially if something can sit in front of it.",
+      "ids": [
+        "v5.position.isolated-pawn.uninterested-but-interested.003"
+      ],
+      "scenario": "position.isolated-pawn"
+    },
+    "after": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on e3. The pawn is doing its own thing; whether that's a problem depends on the pieces.",
+      "ids": [
+        "v5.position.isolated-pawn.uninterested-but-interested.002"
+      ],
+      "scenario": "position.isolated-pawn"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/34": {
+    "before": {
+      "text": "After Qe5, the pinned piece has a king-shaped reason not to wander off.",
+      "ids": [
+        "v5.tactical.absolute-pin.uninterested-but-interested.002"
+      ],
+      "scenario": "tactical.absolute-pin"
+    },
+    "after": {
+      "text": "After Qe5, the pinned piece has to observe the small matter of keeping its king safe.",
+      "ids": [
+        "v5.tactical.absolute-pin.uninterested-but-interested.005"
+      ],
+      "scenario": "tactical.absolute-pin"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/explain/34": {
+    "before": {
+      "text": "After Qe5, the pinned piece has a king-shaped reason not to wander off. The pawn on e3 stands between the queen on e5 and the king on e1.",
+      "ids": [
+        "v5.tactical.absolute-pin.uninterested-but-interested.002"
+      ],
+      "scenario": "tactical.absolute-pin"
+    },
+    "after": {
+      "text": "Qe5 has given that piece a very strict travel policy. The pawn on e3 stands between the queen on e5 and the king on e1.",
+      "ids": [
+        "v5.tactical.absolute-pin.uninterested-but-interested.001"
+      ],
+      "scenario": "tactical.absolute-pin"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/36": {
+    "before": {
+      "text": "There is no pawn on the d-file. The pawns have left a corridor. The rooks may take an interest.",
+      "ids": [
+        "v5.position.open-file.uninterested-but-interested.004"
+      ],
+      "scenario": "position.open-file"
+    },
+    "after": {
+      "text": "The rook on d8 is on a file with no pawns. A pawn-free lane for the long-range pieces.",
+      "ids": [
+        "v5.position.open-file.uninterested-but-interested.001"
+      ],
+      "scenario": "position.open-file"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/46": {
+    "before": {
+      "text": "The king has left the previous square and is now occupying a different one. I am following along diligently.",
+      "ids": [],
+      "scenario": "board-quiet-king"
+    },
+    "after": {
+      "text": "A royal relocation. Nobody has called for the trumpets, which is probably for the best.",
+      "ids": [],
+      "scenario": "board-quiet-king"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/explain/51": {
+    "before": {
+      "text": "The rook on h1 supports the pawn on h4 along the file. Rook and passer are on the same route, with the rook in the rear.",
+      "ids": [
+        "v5.endgame.rook-behind-passer.uninterested-but-interested.002"
+      ],
+      "scenario": "endgame.rook-behind-passer"
+    },
+    "after": {
+      "text": "The rook on h1 supports the pawn on h4 along the file. For once the rook has chosen to follow rather than get in the way.",
+      "ids": [
+        "v5.endgame.rook-behind-passer.uninterested-but-interested.003"
+      ],
+      "scenario": "endgame.rook-behind-passer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/56": {
+    "before": {
+      "text": "The rook on c2 has reached the opposing pawn rank. A rook has reached the neighbours' front garden.",
+      "ids": [
+        "v5.position.seventh-rank.uninterested-but-interested.004"
+      ],
+      "scenario": "position.seventh-rank"
+    },
+    "after": {
+      "text": "The rook on c2 has reached the opposing pawn rank. That's an interesting place for a rook to start looking sideways.",
+      "ids": [
+        "v5.position.seventh-rank.uninterested-but-interested.002"
+      ],
+      "scenario": "position.seventh-rank"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/explain/59": {
+    "before": {
+      "text": "The pawn on a2 protects the pawn on b3. The pawns have actually organised themselves.",
+      "ids": [
+        "v5.position.pawn-chain.uninterested-but-interested.001"
+      ],
+      "scenario": "position.pawn-chain"
+    },
+    "after": {
+      "text": "The pawn on a2 protects the pawn on b3. At least some of the pawns have organised themselves into a team.",
+      "ids": [
+        "v5.position.pawn-chain.uninterested-but-interested.004"
+      ],
+      "scenario": "position.pawn-chain"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/explain/61": {
+    "before": {
+      "text": "There is no pawn on the e-file. A pawn-free lane for the long-range pieces.",
+      "ids": [
+        "v5.position.open-file.uninterested-but-interested.001"
+      ],
+      "scenario": "position.open-file"
+    },
+    "after": {
+      "text": "The rook on e1 is on a file with no pawns. Someone has a lane worth investigating.",
+      "ids": [
+        "v5.position.open-file.uninterested-but-interested.003"
+      ],
+      "scenario": "position.open-file"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/explain/69": {
+    "before": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on g4. It is a rather solitary arrangement; the pieces may have to help.",
+      "ids": [
+        "v5.position.isolated-pawn.uninterested-but-interested.004"
+      ],
+      "scenario": "position.isolated-pawn"
+    },
+    "after": {
+      "text": "No friendly pawn on an adjacent file can support the pawn on g4. The pawn is doing its own thing; whether that's a problem depends on the pieces.",
+      "ids": [
+        "v5.position.isolated-pawn.uninterested-but-interested.002"
+      ],
+      "scenario": "position.isolated-pawn"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/70": {
+    "before": {
+      "text": "There is one detail worth mentioning: The pawn on a4 now attacks the pawn on b3.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested-but-interested.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "a4. An exciting development for one individual pawn, if not for the wider audience.",
+      "ids": [],
+      "scenario": "board-quiet-pawn"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/73": {
+    "before": {
+      "text": "There is one detail worth mentioning: The rook on g3 now supports the pawn on g4.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested-but-interested.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "Somebody has finally arranged a bit of security for the pawn on g4. Very responsible.",
+      "ids": [],
+      "scenario": "board-new-defence"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/74": {
+    "before": {
+      "text": "A modest royal excursion. The game continues in its usual fashion.",
+      "ids": [],
+      "scenario": "board-quiet-king"
+    },
+    "after": {
+      "text": "No dependable verdict on Kg6. I won't pretend to know more than I do.",
+      "ids": [],
+      "scenario": "grade-only-unrated"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/85": {
+    "before": {
+      "text": "Kc5: the passed pawn has something parked directly in front of it.",
+      "ids": [
+        "v5.defence.blockade-passer.uninterested-but-interested.001"
+      ],
+      "scenario": "defence.blockade-passer"
+    },
+    "after": {
+      "text": "The passer around Kc5 has run into a roadblock.",
+      "ids": [
+        "v5.defence.blockade-passer.uninterested-but-interested.003"
+      ],
+      "scenario": "defence.blockade-passer"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/91": {
+    "before": {
+      "text": "The kings face each other with one square between them. Useful pawn moves may change who has to yield. The kings are facing a standoff. Someone has to move first.",
+      "ids": [
+        "v5.endgame.opposition.uninterested-but-interested.001"
+      ],
+      "scenario": "endgame.opposition"
+    },
+    "after": {
+      "text": "The kings face each other with one square between them. Useful pawn moves may change who has to yield. A staring contest, except somebody may have to blink.",
+      "ids": [
+        "v5.endgame.opposition.uninterested-but-interested.003"
+      ],
+      "scenario": "endgame.opposition"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/explain/93": {
+    "before": {
+      "text": "The kings face each other with one square between them. Useful pawn moves may change who has to yield. The kings are facing a standoff. Someone has to move first.",
+      "ids": [
+        "v5.endgame.opposition.uninterested-but-interested.001"
+      ],
+      "scenario": "endgame.opposition"
+    },
+    "after": {
+      "text": "The kings on c5 and e5 face each other with one square between them. A staring contest, except somebody may have to blink.",
+      "ids": [
+        "v5.endgame.opposition.uninterested-but-interested.003"
+      ],
+      "scenario": "endgame.opposition"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/94": {
+    "before": {
+      "text": "That pawn has fewer pawn-shaped obstacles after f4. The pieces remain employed.",
+      "ids": [
+        "v5.promotion.passed-pawn.uninterested-but-interested.003"
+      ],
+      "scenario": "promotion.passed-pawn"
+    },
+    "after": {
+      "text": "f4 features a pawn with no opposing pawns ahead in its lane or the neighbouring lanes. Pieces can still get in the way.",
+      "ids": [
+        "v5.promotion.passed-pawn.uninterested-but-interested.001"
+      ],
+      "scenario": "promotion.passed-pawn"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/108": {
+    "before": {
+      "text": "f1=Q. The pawn has finally got its career change.",
+      "ids": [
+        "v5.promotion.promotion.uninterested-but-interested.001"
+      ],
+      "scenario": "promotion.promotion"
+    },
+    "after": {
+      "text": "The pawn's long journey ends in a change of career with f1=Q.",
+      "ids": [
+        "v5.promotion.promotion.uninterested-but-interested.003"
+      ],
+      "scenario": "promotion.promotion"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/114": {
+    "before": {
+      "text": "No dependable verdict on Kg3. I won't pretend to know more than I do.",
+      "ids": [],
+      "scenario": "grade-only-unrated"
+    },
+    "after": {
+      "text": "The king on g3 now covers f4, g4 and h4.",
+      "ids": [],
+      "scenario": "local-coverage"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/147": {
+    "before": {
+      "text": "Well, that was a short meeting. There was one legal answer.",
+      "ids": [],
+      "scenario": "forced"
+    },
+    "after": {
+      "text": "Kg8. I'm delighted by the sheer breadth of available choices.",
+      "ids": [],
+      "scenario": "forced"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/ordinary/148": {
+    "before": {
+      "text": "Qa8#, and the king is officially out of options.",
+      "ids": [
+        "v5.mate.checkmate.uninterested-but-interested.001"
+      ],
+      "scenario": "mate.checkmate"
+    },
+    "after": {
+      "text": "That's it! Qa8# closes the board for business.",
+      "ids": [
+        "v5.mate.checkmate.uninterested-but-interested.002"
+      ],
+      "scenario": "mate.checkmate"
+    }
+  },
+  "tests/fixtures/analysis-benchmark.pgn/uninterested-but-interested/explain/148": {
+    "before": {
+      "text": "Qa8#, and the king is officially out of options. The check comes from a8, aimed at the king on g8.",
+      "ids": [
+        "v5.mate.checkmate.uninterested-but-interested.001"
+      ],
+      "scenario": "mate.checkmate"
+    },
+    "after": {
+      "text": "Qa8# has left the king with no further business to conduct. The check comes from a8, aimed at the king on g8.",
+      "ids": [
+        "v5.mate.checkmate.uninterested-but-interested.003"
+      ],
+      "scenario": "mate.checkmate"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/explain/14": {
+    "before": {
+      "text": "Qxh4 creates a relative pin. Look for what would be exposed if the front piece moved. The bishop on h3 stands between the queen on h4 and the rook on h1.",
+      "ids": [
+        "v5.tactical.relative-pin.enthusiastic.003"
+      ],
+      "scenario": "tactical.relative-pin"
+    },
+    "after": {
+      "text": "The piece pinned by Qxh4 can still move if legal, but doing so may expose something valuable behind it. The bishop on h3 stands between the queen on h4 and the rook on h1.",
+      "ids": [
+        "v5.tactical.relative-pin.enthusiastic.005"
+      ],
+      "scenario": "tactical.relative-pin"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/explain/18": {
+    "before": {
+      "text": "See how the pieces line up after Qh4? A battery concentrates their action along one ray. The rook on h8 backs up the queen on h4 on the line towards the rook on h1.",
+      "ids": [
+        "v5.tactical.battery.enthusiastic.001"
+      ],
+      "scenario": "tactical.battery"
+    },
+    "after": {
+      "text": "Nice alignment with Qh4; the battery gives the pieces a shared line of action. The rook on h8 backs up the queen on h4 on the line towards the rook on h1.",
+      "ids": [
+        "v5.tactical.battery.enthusiastic.003"
+      ],
+      "scenario": "tactical.battery"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/ordinary/25": {
+    "before": {
+      "text": "The knight on c3 now attacks e4 and d5. Controlling a central square and occupying it safely are different things; check both.",
+      "ids": [
+        "v5.position.central-control.enthusiastic.003"
+      ],
+      "scenario": "position.central-control"
+    },
+    "after": {
+      "text": "A slightly bigger jurisdiction for the knight: e4 and d5.",
+      "ids": [],
+      "scenario": "board-new-control"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/explain/43": {
+    "before": {
+      "text": "Qg6 establishes an absolute pin. Leaving the king exposed is not a legal option. The pawn on f7 stands between the queen on g6 and the king on e8.",
+      "ids": [
+        "v5.tactical.absolute-pin.enthusiastic.001"
+      ],
+      "scenario": "tactical.absolute-pin"
+    },
+    "after": {
+      "text": "Moving the pinned piece off the line after Qg6 would expose its king; that's the important restriction. The pawn on f7 stands between the queen on g6 and the king on e8.",
+      "ids": [
+        "v5.tactical.absolute-pin.enthusiastic.005"
+      ],
+      "scenario": "tactical.absolute-pin"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/ordinary/63": {
+    "before": {
+      "text": "Notice the king's cover: White has 1 pawn on the three squares immediately in front of the king. Look for actual attacking lines before calling it dangerous.",
+      "ids": [
+        "v5.position.king-safety.enthusiastic.001"
+      ],
+      "scenario": "position.king-safety"
+    },
+    "after": {
+      "text": "White has 1 pawn on the three squares immediately in front of the king. It's worth checking which enemy pieces can exploit the exposed areas.",
+      "ids": [
+        "v5.position.king-safety.enthusiastic.002"
+      ],
+      "scenario": "position.king-safety"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/explain/63": {
+    "before": {
+      "text": "Notice the king's cover: White has 1 pawn on the three squares immediately in front of the king. Look for actual attacking lines before calling it dangerous.",
+      "ids": [
+        "v5.position.king-safety.enthusiastic.001"
+      ],
+      "scenario": "position.king-safety"
+    },
+    "after": {
+      "text": "Notice the king's cover: White has 1 pawn on the three squares immediately in front of the king. Look for actual attacking lines before calling it dangerous. The rook on a1 covers the king on e1.",
+      "ids": [
+        "v5.position.king-safety.enthusiastic.001"
+      ],
+      "scenario": "position.king-safety"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/ordinary/122": {
+    "before": {
+      "text": "Nice feature to recognise: The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. Look at the piece's influence from that square.",
+      "ids": [
+        "v5.position.outpost.enthusiastic.001"
+      ],
+      "scenario": "position.outpost"
+    },
+    "after": {
+      "text": "The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. Pawn protection gives a piece a potentially stable foothold, though exchanges can still remove it.",
+      "ids": [
+        "v5.position.outpost.enthusiastic.004"
+      ],
+      "scenario": "position.outpost"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/explain/122": {
+    "before": {
+      "text": "Nice feature to recognise: The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. Look at the piece's influence from that square.",
+      "ids": [
+        "v5.position.outpost.enthusiastic.001"
+      ],
+      "scenario": "position.outpost"
+    },
+    "after": {
+      "text": "The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. A protected knight outpost can be a useful base; check which exchanges remain possible.",
+      "ids": [
+        "v5.position.outpost.enthusiastic.002"
+      ],
+      "scenario": "position.outpost"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/ordinary/140": {
+    "before": {
+      "text": "The passer around b4 has no enemy pawn ahead on its file or neighbouring files.",
+      "ids": [
+        "v5.promotion.passed-pawn.enthusiastic.003"
+      ],
+      "scenario": "promotion.passed-pawn"
+    },
+    "after": {
+      "text": "Look at the passer after b4; other pieces may still need to be dealt with before promotion.",
+      "ids": [
+        "v5.promotion.passed-pawn.enthusiastic.002"
+      ],
+      "scenario": "promotion.passed-pawn"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/ordinary/155": {
+    "before": {
+      "text": "The rook on d3 supports the pawn on d4 along the file. A rook behind a passer can keep contact along the file as the pawn advances.",
+      "ids": [
+        "v5.endgame.rook-behind-passer.enthusiastic.003"
+      ],
+      "scenario": "endgame.rook-behind-passer"
+    },
+    "after": {
+      "text": "The rook on d3 supports the pawn on d4 along the file. A rook behind a passer can maintain contact along its file as the pawn advances, if the line stays clear.",
+      "ids": [
+        "v5.endgame.rook-behind-passer.enthusiastic.001"
+      ],
+      "scenario": "endgame.rook-behind-passer"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/ordinary/159": {
+    "before": {
+      "text": "That's a resource worth knowing: Qxh5+ gives check in answer to a check.",
+      "ids": [
+        "v5.tactical.countercheck.enthusiastic.p4-001"
+      ],
+      "scenario": "tactical.countercheck"
+    },
+    "after": {
+      "text": "The example with Qxh5+ answers a check while giving one in return. Notice how the obligation changes sides.",
+      "ids": [
+        "v5.tactical.countercheck.enthusiastic.001"
+      ],
+      "scenario": "tactical.countercheck"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/explain/159": {
+    "before": {
+      "text": "That's a resource worth knowing: Qxh5+ gives check in answer to a check. The check leaves 2 legal replies.",
+      "ids": [
+        "v5.tactical.countercheck.enthusiastic.p4-001"
+      ],
+      "scenario": "tactical.countercheck"
+    },
+    "after": {
+      "text": "Qxh5+ is a countercheck: the response resolves the original check and creates a new one. The check leaves 2 legal replies.",
+      "ids": [
+        "v5.tactical.countercheck.enthusiastic.002"
+      ],
+      "scenario": "tactical.countercheck"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/ordinary/169": {
+    "before": {
+      "text": "The king has received a notification. Rb6+.",
+      "ids": [],
+      "scenario": "check-only"
+    },
+    "after": {
+      "text": "A small interruption to the king's afternoon: Rb6+.",
+      "ids": [],
+      "scenario": "check-only"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/ordinary/188": {
+    "before": {
+      "text": "See the blockade after Kf5? Occupying the passer's advance square changes its immediate mobility.",
+      "ids": [
+        "v5.defence.blockade-passer.enthusiastic.001"
+      ],
+      "scenario": "defence.blockade-passer"
+    },
+    "after": {
+      "text": "The passer's next square is occupied in the position with Kf5. That's a useful defensive detail to check.",
+      "ids": [
+        "v5.defence.blockade-passer.enthusiastic.002"
+      ],
+      "scenario": "defence.blockade-passer"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/enthusiastic/ordinary/194": {
+    "before": {
+      "text": "e1=Q brings the pawn all the way to promotion. Check what the new piece can do immediately!",
+      "ids": [
+        "v5.promotion.promotion.enthusiastic.001"
+      ],
+      "scenario": "promotion.promotion"
+    },
+    "after": {
+      "text": "A pawn has reached the final rank with e1=Q; the board now has a new piece.",
+      "ids": [
+        "v5.promotion.promotion.enthusiastic.002"
+      ],
+      "scenario": "promotion.promotion"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/analytical/explain/5": {
+    "before": {
+      "text": "The pawn on g3 protects the pawn on h4. The base of a pawn chain is not supported by the next pawn ahead in the chain.",
+      "ids": [
+        "v5.position.pawn-chain.analytical.002"
+      ],
+      "scenario": "position.pawn-chain"
+    },
+    "after": {
+      "text": "The pawn on g3 protects the pawn on h4. The pawn chain's direction determines the squares controlled and the possible breaks.",
+      "ids": [
+        "v5.position.pawn-chain.analytical.003"
+      ],
+      "scenario": "position.pawn-chain"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/analytical/explain/18": {
+    "before": {
+      "text": "Qh4 establishes a battery directed along a common attacking line. The rook on h8 backs up the queen on h4 on the line towards the rook on h1.",
+      "ids": [
+        "v5.tactical.battery.analytical.001"
+      ],
+      "scenario": "tactical.battery"
+    },
+    "after": {
+      "text": "The pieces line up after Qh4. Whether the target can be taken depends on the reply. The rook on h8 backs up the queen on h4 on the line towards the rook on h1.",
+      "ids": [
+        "v5.tactical.battery.analytical.003"
+      ],
+      "scenario": "tactical.battery"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/analytical/ordinary/25": {
+    "before": {
+      "text": "The knight on c3 now attacks e4 and d5. Central coverage is relevant to mobility and possible routes between wings.",
+      "ids": [
+        "v5.position.central-control.analytical.003"
+      ],
+      "scenario": "position.central-control"
+    },
+    "after": {
+      "text": "The relocation Nc3 adds geometric control of e4 and d5.",
+      "ids": [],
+      "scenario": "board-new-control"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/analytical/ordinary/37": {
+    "before": {
+      "text": "The pawn on d2 protects the pawn on e3. The base of a pawn chain is not supported by the next pawn ahead in the chain.",
+      "ids": [
+        "v5.position.pawn-chain.analytical.002"
+      ],
+      "scenario": "position.pawn-chain"
+    },
+    "after": {
+      "text": "The pawn advance fxe3 establishes central influence over d4.",
+      "ids": [],
+      "scenario": "pawn-centre"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/analytical/ordinary/40": {
+    "before": {
+      "text": "The battery after Qh4 is a geometric relationship, not proof that the target can be won.",
+      "ids": [
+        "v5.tactical.battery.analytical.003"
+      ],
+      "scenario": "tactical.battery"
+    },
+    "after": {
+      "text": "The aligned pieces following Qh4 form a battery with an identified target on the ray.",
+      "ids": [
+        "v5.tactical.battery.analytical.002"
+      ],
+      "scenario": "tactical.battery"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/analytical/ordinary/110": {
+    "before": {
+      "text": "The passed-pawn status at b3 concerns the opposing pawn structure; pieces may still stop it.",
+      "ids": [
+        "v5.promotion.passed-pawn.analytical.003"
+      ],
+      "scenario": "promotion.passed-pawn"
+    },
+    "after": {
+      "text": "The passed-pawn feature associated with b3 is defined by the absence of enemy pawns ahead on the same and adjacent files.",
+      "ids": [
+        "v5.promotion.passed-pawn.analytical.001"
+      ],
+      "scenario": "promotion.passed-pawn"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/analytical/explain/122": {
+    "before": {
+      "text": "The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. The protected outpost establishes pawn-related stability, not immunity from exchange.",
+      "ids": [
+        "v5.position.outpost.analytical.001"
+      ],
+      "scenario": "position.outpost"
+    },
+    "after": {
+      "text": "The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. Pawn protection and the absence of an adjacent attacking pawn distinguish this from a temporary placement.",
+      "ids": [
+        "v5.position.outpost.analytical.003"
+      ],
+      "scenario": "position.outpost"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/analytical/ordinary/159": {
+    "before": {
+      "text": "Qxh5+ legally resolves the existing check while delivering a countercheck.",
+      "ids": [
+        "v5.tactical.countercheck.analytical.001"
+      ],
+      "scenario": "tactical.countercheck"
+    },
+    "after": {
+      "text": "Qxh5+ answers the preceding check with a countercheck; both king-safety conditions matter.",
+      "ids": [
+        "v5.tactical.countercheck.analytical.005"
+      ],
+      "scenario": "tactical.countercheck"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/analytical/explain/159": {
+    "before": {
+      "text": "Qxh5+ legally resolves the existing check while delivering a countercheck. The check leaves 2 legal replies.",
+      "ids": [
+        "v5.tactical.countercheck.analytical.001"
+      ],
+      "scenario": "tactical.countercheck"
+    },
+    "after": {
+      "text": "Qxh5+ both answers the original check and requires the opposing side to resolve a new check. The check leaves 2 legal replies.",
+      "ids": [
+        "v5.tactical.countercheck.analytical.003"
+      ],
+      "scenario": "tactical.countercheck"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/analytical/ordinary/208": {
+    "before": {
+      "text": "The next reply gives more context. The supplied record ends at Qg3; the game result is unfinished or unknown.",
+      "ids": [],
+      "scenario": "quiet-evidence"
+    },
+    "after": {
+      "text": "Watch how the position develops from here. The supplied record ends at Qg3; the game result is unfinished or unknown.",
+      "ids": [],
+      "scenario": "quiet-evidence"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/ordinary/7": {
+    "before": {
+      "text": "Relative pin with Bh3.",
+      "ids": [
+        "v5.tactical.relative-pin.uninterested.001"
+      ],
+      "scenario": "tactical.relative-pin"
+    },
+    "after": {
+      "text": "Bh3 exposes the rear target if the front piece leaves.",
+      "ids": [
+        "v5.tactical.relative-pin.uninterested.002"
+      ],
+      "scenario": "tactical.relative-pin"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/ordinary/15": {
+    "before": {
+      "text": "Absolute pin after Qxg6.",
+      "ids": [
+        "v5.tactical.absolute-pin.uninterested.001"
+      ],
+      "scenario": "tactical.absolute-pin"
+    },
+    "after": {
+      "text": "Qxg6 ties the piece to its king's line.",
+      "ids": [
+        "v5.tactical.absolute-pin.uninterested.002"
+      ],
+      "scenario": "tactical.absolute-pin"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/ordinary/18": {
+    "before": {
+      "text": "Battery after Qh4.",
+      "ids": [
+        "v5.tactical.battery.uninterested.001"
+      ],
+      "scenario": "tactical.battery"
+    },
+    "after": {
+      "text": "Aligned attackers with Qh4.",
+      "ids": [
+        "v5.tactical.battery.uninterested.002"
+      ],
+      "scenario": "tactical.battery"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/explain/18": {
+    "before": {
+      "text": "Battery after Qh4. The rook on h8 backs up the queen on h4 on the line towards the rook on h1.",
+      "ids": [
+        "v5.tactical.battery.uninterested.001"
+      ],
+      "scenario": "tactical.battery"
+    },
+    "after": {
+      "text": "Qh4. Shared attacking line. The rook on h8 backs up the queen on h4 on the line towards the rook on h1.",
+      "ids": [
+        "v5.tactical.battery.uninterested.003"
+      ],
+      "scenario": "tactical.battery"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/ordinary/25": {
+    "before": {
+      "text": "The knight on c3 now attacks e4 and d5. Control, not necessarily safe occupation.",
+      "ids": [
+        "v5.position.central-control.uninterested.003"
+      ],
+      "scenario": "position.central-control"
+    },
+    "after": {
+      "text": "More squares.",
+      "ids": [],
+      "scenario": "board-new-control"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/ordinary/27": {
+    "before": {
+      "text": "White has 1 pawn on the three squares immediately in front of the king. Check king cover.",
+      "ids": [
+        "v5.position.king-safety.uninterested.004"
+      ],
+      "scenario": "position.king-safety"
+    },
+    "after": {
+      "text": "White has 1 pawn on the three squares immediately in front of the king. Check actual threats.",
+      "ids": [
+        "v5.position.king-safety.uninterested.001"
+      ],
+      "scenario": "position.king-safety"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/ordinary/36": {
+    "before": {
+      "text": "The bishop on h6 now supports the pawn on e3.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested.002"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "Right.",
+      "ids": [],
+      "scenario": "board-quiet"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/ordinary/37": {
+    "before": {
+      "text": "The pawn on d2 protects the pawn on e3. Note the base.",
+      "ids": [
+        "v5.position.pawn-chain.uninterested.003"
+      ],
+      "scenario": "position.pawn-chain"
+    },
+    "after": {
+      "text": "Pawn forward.",
+      "ids": [],
+      "scenario": "pawn-centre"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/explain/63": {
+    "before": {
+      "text": "White has 1 pawn on the three squares immediately in front of the king. Check actual threats.",
+      "ids": [
+        "v5.position.king-safety.uninterested.001"
+      ],
+      "scenario": "position.king-safety"
+    },
+    "after": {
+      "text": "King cover: White has 1 pawn on the three squares immediately in front of the king.",
+      "ids": [
+        "v5.position.king-safety.uninterested.002"
+      ],
+      "scenario": "position.king-safety"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/ordinary/90": {
+    "before": {
+      "text": "The pawn on a5 now attacks the pawn on b4.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested.002"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "Another pawn.",
+      "ids": [],
+      "scenario": "board-quiet-pawn"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/explain/122": {
+    "before": {
+      "text": "The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. Protected outpost.",
+      "ids": [
+        "v5.position.outpost.uninterested.001"
+      ],
+      "scenario": "position.outpost"
+    },
+    "after": {
+      "text": "Outpost: The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing.",
+      "ids": [
+        "v5.position.outpost.uninterested.002"
+      ],
+      "scenario": "position.outpost"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/explain/143": {
+    "before": {
+      "text": "The rook on e7 has reached the opposing pawn rank. Rook on the seventh.",
+      "ids": [
+        "v5.position.seventh-rank.uninterested.001"
+      ],
+      "scenario": "position.seventh-rank"
+    },
+    "after": {
+      "text": "The rook on e7 has reached the opposing pawn rank. Check lateral threats.",
+      "ids": [
+        "v5.position.seventh-rank.uninterested.002"
+      ],
+      "scenario": "position.seventh-rank"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/explain/151": {
+    "before": {
+      "text": "Two targets in line after Qe8+. The king on e7 stands between the queen on e8 and the knight on e6.",
+      "ids": [
+        "v5.tactical.skewer.uninterested.002"
+      ],
+      "scenario": "tactical.skewer"
+    },
+    "after": {
+      "text": "Skewer with Qe8+. The king on e7 stands between the queen on e8 and the knight on e6.",
+      "ids": [
+        "v5.tactical.skewer.uninterested.001"
+      ],
+      "scenario": "tactical.skewer"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/ordinary/159": {
+    "before": {
+      "text": "Countercheck: Qxh5+.",
+      "ids": [
+        "v5.tactical.countercheck.uninterested.001"
+      ],
+      "scenario": "tactical.countercheck"
+    },
+    "after": {
+      "text": "Qxh5+. Now the other king is checked.",
+      "ids": [
+        "v5.tactical.countercheck.uninterested.003"
+      ],
+      "scenario": "tactical.countercheck"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/explain/159": {
+    "before": {
+      "text": "Countercheck: Qxh5+. The check leaves 2 legal replies.",
+      "ids": [
+        "v5.tactical.countercheck.uninterested.001"
+      ],
+      "scenario": "tactical.countercheck"
+    },
+    "after": {
+      "text": "Countercheck with Qxh5+. The check leaves 2 legal replies.",
+      "ids": [
+        "v5.tactical.countercheck.uninterested.005"
+      ],
+      "scenario": "tactical.countercheck"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested/explain/188": {
+    "before": {
+      "text": "Passer blockaded after Kf5. The piece on f5 stands directly in front of the passed pawn on f4.",
+      "ids": [
+        "v5.defence.blockade-passer.uninterested.001"
+      ],
+      "scenario": "defence.blockade-passer"
+    },
+    "after": {
+      "text": "Kf5. The advance square is occupied. The piece on f5 stands directly in front of the passed pawn on f4.",
+      "ids": [
+        "v5.defence.blockade-passer.uninterested.002"
+      ],
+      "scenario": "defence.blockade-passer"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/ordinary/18": {
+    "before": {
+      "text": "Qh4: two pieces, one line of business.",
+      "ids": [
+        "v5.tactical.battery.uninterested-but-interested.003"
+      ],
+      "scenario": "tactical.battery"
+    },
+    "after": {
+      "text": "A battery after Qh4. At least the pieces are working in the same direction.",
+      "ids": [
+        "v5.tactical.battery.uninterested-but-interested.002"
+      ],
+      "scenario": "tactical.battery"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/ordinary/25": {
+    "before": {
+      "text": "The knight on c3 now attacks e4 and d5. The centre has attracted some attention. Sensible place for it.",
+      "ids": [
+        "v5.position.central-control.uninterested-but-interested.004"
+      ],
+      "scenario": "position.central-control"
+    },
+    "after": {
+      "text": "Nc3. A very pleasant move for those of us who enjoy watching pieces change addresses.",
+      "ids": [],
+      "scenario": "board-quiet"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/ordinary/27": {
+    "before": {
+      "text": "White has 1 pawn on the three squares immediately in front of the king. The king's shelter needs inspection, not a premature obituary.",
+      "ids": [
+        "v5.position.king-safety.uninterested-but-interested.001"
+      ],
+      "scenario": "position.king-safety"
+    },
+    "after": {
+      "text": "White has 1 pawn on the three squares immediately in front of the king. The enemy pieces still have to get there.",
+      "ids": [
+        "v5.position.king-safety.uninterested-but-interested.002"
+      ],
+      "scenario": "position.king-safety"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/ordinary/44": {
+    "before": {
+      "text": "There is one detail worth mentioning: The rook on h6 now attacks the queen on g6.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested-but-interested.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "A new attack on the queen on g6. That certainly gives the other side something to think about.",
+      "ids": [],
+      "scenario": "board-new-attack"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/explain/46": {
+    "before": {
+      "text": "Qg4 puts a very awkward responsibility on the front piece. The pawn on g3 stands between the queen on g4 and the knight on g1.",
+      "ids": [
+        "v5.tactical.relative-pin.uninterested-but-interested.003"
+      ],
+      "scenario": "tactical.relative-pin"
+    },
+    "after": {
+      "text": "Qg4 makes walking off that line an expensive-looking decision. The pawn on g3 stands between the queen on g4 and the knight on g1.",
+      "ids": [
+        "v5.tactical.relative-pin.uninterested-but-interested.001"
+      ],
+      "scenario": "tactical.relative-pin"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/explain/63": {
+    "before": {
+      "text": "White has 1 pawn on the three squares immediately in front of the king. The king's accommodation deserves an inspection, not an eviction notice.",
+      "ids": [
+        "v5.position.king-safety.uninterested-but-interested.004"
+      ],
+      "scenario": "position.king-safety"
+    },
+    "after": {
+      "text": "White has 1 pawn on the three squares immediately in front of the king. The king's accommodation deserves an inspection, not an eviction notice. The rook on a1 covers the king on e1.",
+      "ids": [
+        "v5.position.king-safety.uninterested-but-interested.004"
+      ],
+      "scenario": "position.king-safety"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/ordinary/79": {
+    "before": {
+      "text": "The board has undergone a minor change of scenery. We proceed.",
+      "ids": [],
+      "scenario": "board-quiet"
+    },
+    "after": {
+      "text": "Bg4 reveals another threat. That was a rather entertaining surprise.",
+      "ids": [],
+      "scenario": "discovered-attack"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/ordinary/108": {
+    "before": {
+      "text": "A new attack on the rook on a3. That certainly gives the other side something to think about.",
+      "ids": [],
+      "scenario": "board-new-attack"
+    },
+    "after": {
+      "text": "axb4. Let’s see what the other side does with that.",
+      "ids": [],
+      "scenario": "position-literal"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/ordinary/122": {
+    "before": {
+      "text": "The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. The knight has a fairly respectable address.",
+      "ids": [
+        "v5.position.outpost.uninterested-but-interested.001"
+      ],
+      "scenario": "position.outpost"
+    },
+    "after": {
+      "text": "The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. Rather a comfortable address, provided the other pieces don't arrange an eviction.",
+      "ids": [
+        "v5.position.outpost.uninterested-but-interested.005"
+      ],
+      "scenario": "position.outpost"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/explain/122": {
+    "before": {
+      "text": "The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. The knight has a fairly respectable address.",
+      "ids": [
+        "v5.position.outpost.uninterested-but-interested.001"
+      ],
+      "scenario": "position.outpost"
+    },
+    "after": {
+      "text": "The pawn on e4 supports the knight on d3. No opposing pawn on a neighbouring file can challenge that square by advancing. No immediate pawn eviction; piece exchanges are still on the table.",
+      "ids": [
+        "v5.position.outpost.uninterested-but-interested.002"
+      ],
+      "scenario": "position.outpost"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/ordinary/155": {
+    "before": {
+      "text": "The rook on d3 supports the pawn on d4 along the file. For once the rook has chosen to follow rather than get in the way.",
+      "ids": [
+        "v5.endgame.rook-behind-passer.uninterested-but-interested.003"
+      ],
+      "scenario": "endgame.rook-behind-passer"
+    },
+    "after": {
+      "text": "The rook on d3 supports the pawn on d4 along the file. Rook and passer are on the same route, with the rook in the rear.",
+      "ids": [
+        "v5.endgame.rook-behind-passer.uninterested-but-interested.002"
+      ],
+      "scenario": "endgame.rook-behind-passer"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/ordinary/159": {
+    "before": {
+      "text": "Qxh5+ returns the check to sender.",
+      "ids": [
+        "v5.tactical.countercheck.uninterested-but-interested.001"
+      ],
+      "scenario": "tactical.countercheck"
+    },
+    "after": {
+      "text": "Qxh5+ has answered a rather urgent question with another urgent question.",
+      "ids": [
+        "v5.tactical.countercheck.uninterested-but-interested.p4-001"
+      ],
+      "scenario": "tactical.countercheck"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/explain/159": {
+    "before": {
+      "text": "Qxh5+ returns the check to sender. The check leaves 2 legal replies.",
+      "ids": [
+        "v5.tactical.countercheck.uninterested-but-interested.001"
+      ],
+      "scenario": "tactical.countercheck"
+    },
+    "after": {
+      "text": "The checking obligation changes hands with Qxh5+. That's rather efficient. The check leaves 2 legal replies.",
+      "ids": [
+        "v5.tactical.countercheck.uninterested-but-interested.002"
+      ],
+      "scenario": "tactical.countercheck"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/explain/188": {
+    "before": {
+      "text": "The passer around Kf5 has run into a roadblock. The piece on f5 stands directly in front of the passed pawn on f4.",
+      "ids": [
+        "v5.defence.blockade-passer.uninterested-but-interested.003"
+      ],
+      "scenario": "defence.blockade-passer"
+    },
+    "after": {
+      "text": "Kf5: the passed pawn has something parked directly in front of it. The piece on f5 stands directly in front of the passed pawn on f4.",
+      "ids": [
+        "v5.defence.blockade-passer.uninterested-but-interested.001"
+      ],
+      "scenario": "defence.blockade-passer"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/explain/190": {
+    "before": {
+      "text": "e3 features a pawn with no opposing pawns ahead in its lane or the neighbouring lanes. Pieces can still get in the way.",
+      "ids": [
+        "v5.promotion.passed-pawn.uninterested-but-interested.001"
+      ],
+      "scenario": "promotion.passed-pawn"
+    },
+    "after": {
+      "text": "That pawn has fewer pawn-shaped obstacles after e3. The pieces remain employed.",
+      "ids": [
+        "v5.promotion.passed-pawn.uninterested-but-interested.003"
+      ],
+      "scenario": "promotion.passed-pawn"
+    }
+  },
+  "tests/fixtures/analysis-stress.pgn/uninterested-but-interested/explain/194": {
+    "before": {
+      "text": "A full journey down the board ends with e1=Q and a new piece. The queen on e1 now attacks e4 and e5.",
+      "ids": [
+        "v5.promotion.promotion.uninterested-but-interested.002"
+      ],
+      "scenario": "promotion.promotion"
+    },
+    "after": {
+      "text": "The pawn's long journey ends in a change of career with e1=Q. The queen on e1 now attacks e4 and e5.",
+      "ids": [
+        "v5.promotion.promotion.uninterested-but-interested.003"
+      ],
+      "scenario": "promotion.promotion"
+    }
+  },
+  "tests/fixtures/intelligence/nd3.pgn/enthusiastic/ordinary/2": {
+    "before": {
+      "text": "That sequence brings us to English Opening: King's English Variation. The full label is useful for finding the line later.",
+      "ids": [
+        "v5.opening.variation.enthusiastic.005"
+      ],
+      "scenario": "opening.variation"
+    },
+    "after": {
+      "text": "We can narrow the opening down to English Opening: King's English Variation (A20).",
+      "ids": [
+        "v5.opening.variation.enthusiastic.004"
+      ],
+      "scenario": "opening.variation"
+    }
+  },
+  "tests/fixtures/intelligence/nd3.pgn/enthusiastic/explain/2": {
+    "before": {
+      "text": "That sequence brings us to English Opening: King's English Variation. The full label is useful for finding the line later. The pawn on e5 now attacks d4.",
+      "ids": [
+        "v5.opening.variation.enthusiastic.005"
+      ],
+      "scenario": "opening.variation"
+    },
+    "after": {
+      "text": "The opening has narrowed to English Opening: King's English Variation. Nice to recognise the more specific line! The pawn on e5 now attacks d4. Look for a way to build on that.",
+      "ids": [
+        "v5.opening.variation.enthusiastic.001",
+        "v5.position.central-control.enthusiastic.005"
+      ],
+      "scenario": "opening.variation"
+    }
+  },
+  "tests/fixtures/intelligence/nd3.pgn/analytical/explain/2": {
+    "before": {
+      "text": "The current history identifies the more specific variation English Opening: King's English Variation. The pawn on e5 now attacks d4.",
+      "ids": [
+        "v5.opening.variation.analytical.005"
+      ],
+      "scenario": "opening.variation"
+    },
+    "after": {
+      "text": "The current variation is English Opening: King's English Variation, ECO A20. The pawn on e5 now attacks d4. Check which of those squares the other side also covers.",
+      "ids": [
+        "v5.opening.variation.analytical.004",
+        "v5.position.central-control.analytical.005"
+      ],
+      "scenario": "opening.variation"
+    }
+  },
+  "tests/fixtures/intelligence/nd3.pgn/analytical/ordinary/3": {
+    "before": {
+      "text": "The current variation is English Opening: The Whale, ECO C20.",
+      "ids": [
+        "v5.opening.variation.analytical.004"
+      ],
+      "scenario": "opening.variation"
+    },
+    "after": {
+      "text": "The opening identification refines to English Opening: The Whale.",
+      "ids": [
+        "v5.opening.variation.analytical.p4-001"
+      ],
+      "scenario": "opening.variation"
+    }
+  },
+  "tests/fixtures/intelligence/nd3.pgn/analytical/ordinary/22": {
+    "before": {
+      "text": "The move exposes a previously obstructed attack by the bishop on c5 on the knight on g1. Material recovery need not be a recapture of the original offered piece. In the line Nd3+ Bxd3, Bxg1 recovered the offered material.",
+      "ids": [
+        "v5.tactical.discovered-attack.analytical.p4-001",
+        "v5.tactical.temporary-sacrifice.analytical.p4-002"
+      ],
+      "scenario": "tactical.discovered-attack"
+    },
+    "after": {
+      "text": "The bishop on c5 stayed put, but now attacks the knight on g1. After Nd3+, the reply was Bxd3. Then Bxg1 recovered the offered material.",
+      "ids": [
+        "v5.tactical.discovered-attack.analytical.005",
+        "v5.tactical.temporary-sacrifice.analytical.007"
+      ],
+      "scenario": "tactical.discovered-attack"
+    }
+  },
+  "tests/fixtures/intelligence/nd3.pgn/uninterested/ordinary/2": {
+    "before": {
+      "text": "Now English Opening: King's English Variation.",
+      "ids": [
+        "v5.opening.variation.uninterested.004"
+      ],
+      "scenario": "opening.variation"
+    },
+    "after": {
+      "text": "More precisely: English Opening: King's English Variation.",
+      "ids": [
+        "v5.opening.variation.uninterested.p4-001"
+      ],
+      "scenario": "opening.variation"
+    }
+  },
+  "tests/fixtures/intelligence/nd3.pgn/uninterested/explain/2": {
+    "before": {
+      "text": "Now English Opening: King's English Variation. The pawn on e5 now attacks d4.",
+      "ids": [
+        "v5.opening.variation.uninterested.004"
+      ],
+      "scenario": "opening.variation"
+    },
+    "after": {
+      "text": "Now it's English Opening: King's English Variation. The pawn on e5 now attacks d4.",
+      "ids": [
+        "v5.opening.variation.uninterested.002"
+      ],
+      "scenario": "opening.variation"
+    }
+  },
+  "tests/fixtures/intelligence/nd3.pgn/uninterested/ordinary/22": {
+    "before": {
+      "text": "Line opened: the bishop on c5 attacks the knight on g1. Temporary offer with Nd3+. After Bxd3: Bxg1 recovered the offered material.",
+      "ids": [
+        "v5.tactical.discovered-attack.uninterested.006",
+        "v5.tactical.temporary-sacrifice.uninterested.002"
+      ],
+      "scenario": "tactical.discovered-attack"
+    },
+    "after": {
+      "text": "New line: the bishop on c5 to the knight on g1. Recovery in the line Nd3+ Bxd3: Bxg1 recovered the offered material.",
+      "ids": [
+        "v5.tactical.discovered-attack.uninterested.004",
+        "v5.tactical.temporary-sacrifice.uninterested.003"
+      ],
+      "scenario": "tactical.discovered-attack"
+    }
+  },
+  "tests/fixtures/intelligence/nd3.pgn/uninterested-but-interested/ordinary/2": {
+    "before": {
+      "text": "The opening description has become considerably more particular: English Opening: King's English Variation.",
+      "ids": [
+        "v5.opening.variation.uninterested-but-interested.005"
+      ],
+      "scenario": "opening.variation"
+    },
+    "after": {
+      "text": "English Opening: King's English Variation now. The opening has acquired a more elaborate name.",
+      "ids": [
+        "v5.opening.variation.uninterested-but-interested.001"
+      ],
+      "scenario": "opening.variation"
+    }
+  },
+  "tests/fixtures/intelligence/nd3.pgn/uninterested-but-interested/explain/2": {
+    "before": {
+      "text": "The opening description has become considerably more particular: English Opening: King's English Variation. The pawn on e5 now attacks d4.",
+      "ids": [
+        "v5.opening.variation.uninterested-but-interested.005"
+      ],
+      "scenario": "opening.variation"
+    },
+    "after": {
+      "text": "The opening has acquired a more detailed name: English Opening: King's English Variation. The pawn on e5 now attacks d4. Owning a square in theory and visiting it are different matters.",
+      "ids": [
+        "v5.opening.variation.uninterested-but-interested.003",
+        "v5.position.central-control.uninterested-but-interested.005"
+      ],
+      "scenario": "opening.variation"
+    }
+  },
+  "tests/fixtures/intelligence/nd3.pgn/uninterested-but-interested/ordinary/22": {
+    "before": {
+      "text": "It is the piece behind the move that has become interesting: the bishop on c5 attacks the knight on g1. Before declaring the piece gone, follow Nd3+ Bxd3: Bxg1 recovered the offered material.",
+      "ids": [
+        "v5.tactical.discovered-attack.uninterested-but-interested.004",
+        "v5.tactical.temporary-sacrifice.uninterested-but-interested.002"
+      ],
+      "scenario": "tactical.discovered-attack"
+    },
+    "after": {
+      "text": "It is the piece behind the move that has become interesting: the bishop on c5 attacks the knight on g1. There is a second half to Nd3+. Try Bxd3: Bxg1 recovered the offered material.",
+      "ids": [
+        "v5.tactical.discovered-attack.uninterested-but-interested.004",
+        "v5.tactical.temporary-sacrifice.uninterested-but-interested.006"
+      ],
+      "scenario": "tactical.discovered-attack"
+    }
+  },
+  "tests/fixtures/analysis-cases/claimed-repetition.pgn/analytical/ordinary/5": {
+    "before": {
+      "text": "The knight on f3 now attacks d4 and e5. Control of a square does not establish that occupying it is tactically sound.",
+      "ids": [
+        "v5.position.central-control.analytical.002"
+      ],
+      "scenario": "position.central-control"
+    },
+    "after": {
+      "text": "Nf3 develops the knight to f3, gaining control of d4 and e5.",
+      "ids": [],
+      "scenario": "development"
+    }
+  },
+  "tests/fixtures/analysis-cases/converted-mate.pgn/enthusiastic/summary": {
+    "before": {
+      "text": "2. Qg7# delivered checkmate before the game had much time to develop. White won.",
+      "ids": [
+        "v5.narrative.short-mate.enthusiastic.003"
+      ],
+      "scenario": "narrative.short-mate"
+    },
+    "after": {
+      "text": "A short game with a definite finish: checkmate at 2. Qg7#. White won.",
+      "ids": [
+        "v5.narrative.short-mate.enthusiastic.004"
+      ],
+      "scenario": "narrative.short-mate"
+    }
+  },
+  "tests/fixtures/analysis-cases/converted-mate.pgn/enthusiastic/ordinary/2": {
+    "before": {
+      "text": "That finishes it: Qg7# leaves no legal escape, capture or block.",
+      "ids": [
+        "v5.mate.checkmate.enthusiastic.002"
+      ],
+      "scenario": "mate.checkmate"
+    },
+    "after": {
+      "text": "That's the finish: after Qg7#, no legal move can save the king.",
+      "ids": [
+        "v5.mate.checkmate.enthusiastic.005"
+      ],
+      "scenario": "mate.checkmate"
+    }
+  },
+  "tests/fixtures/analysis-cases/converted-mate.pgn/analytical/explain/2": {
+    "before": {
+      "text": "Qg7# delivers checkmate; the checked side has no legal reply. The check comes from g7, aimed at the king on g8.",
+      "ids": [
+        "v5.mate.checkmate.analytical.001"
+      ],
+      "scenario": "mate.checkmate"
+    },
+    "after": {
+      "text": "The check from Qg7# cannot be blocked, captured or escaped legally. The check comes from g7, aimed at the king on g8.",
+      "ids": [
+        "v5.mate.checkmate.analytical.003"
+      ],
+      "scenario": "mate.checkmate"
+    }
+  },
+  "tests/fixtures/analysis-cases/converted-mate.pgn/uninterested/summary": {
+    "before": {
+      "text": "2. Qg7#. Already mate. White won.",
+      "ids": [
+        "v5.narrative.short-mate.uninterested.003"
+      ],
+      "scenario": "narrative.short-mate"
+    },
+    "after": {
+      "text": "Short mate at 2. Qg7#. White won.",
+      "ids": [
+        "v5.narrative.short-mate.uninterested.004"
+      ],
+      "scenario": "narrative.short-mate"
+    }
+  },
+  "tests/fixtures/analysis-cases/converted-mate.pgn/uninterested/ordinary/2": {
+    "before": {
+      "text": "Checkmate. Qg7#.",
+      "ids": [
+        "v5.mate.checkmate.uninterested.001"
+      ],
+      "scenario": "mate.checkmate"
+    },
+    "after": {
+      "text": "Qg7#. Checkmate.",
+      "ids": [
+        "v5.mate.checkmate.uninterested.003"
+      ],
+      "scenario": "mate.checkmate"
+    }
+  },
+  "closed/uninterested/ordinary/16": {
+    "before": {
+      "text": "Fine by me.",
+      "ids": [],
+      "scenario": "grade-only-best"
+    },
+    "after": {
+      "text": "That'll do.",
+      "ids": [],
+      "scenario": "grade-only-best"
+    }
+  },
+  "dragon/enthusiastic/ordinary/6": {
+    "before": {
+      "text": "Black has multiple pawns on one file. The rear pawn cannot advance past the front one. Two pawns sharing a file cannot protect each other diagonally.",
+      "ids": [
+        "v5.position.doubled-pawns.enthusiastic.004"
+      ],
+      "scenario": "position.doubled-pawns"
+    },
+    "after": {
+      "text": "Black has multiple pawns on one file. The rear pawn cannot advance past the front one. The important question is whether the two pawns restrict each other or offer useful squares.",
+      "ids": [
+        "v5.position.doubled-pawns.enthusiastic.003"
+      ],
+      "scenario": "position.doubled-pawns"
+    }
+  },
+  "dragon/uninterested/ordinary/6": {
+    "before": {
+      "text": "Black has multiple pawns on one file. The rear pawn cannot advance past the front one. Check their mobility.",
+      "ids": [
+        "v5.position.doubled-pawns.uninterested.003"
+      ],
+      "scenario": "position.doubled-pawns"
+    },
+    "after": {
+      "text": "Black has multiple pawns on one file. The rear pawn cannot advance past the front one. Pawns share a file.",
+      "ids": [
+        "v5.position.doubled-pawns.uninterested.004"
+      ],
+      "scenario": "position.doubled-pawns"
+    }
+  },
+  "dragon/uninterested/ordinary/12": {
+    "before": {
+      "text": "The bishop on g7 now supports the rook on h8.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested.002"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    },
+    "after": {
+      "text": "The bishop on g7 now supports the rook on h8. Among the leading moves.",
+      "ids": [
+        "v5.delivery.quiet-evidence.uninterested.002",
+        "v5.grade.best.uninterested.005"
+      ],
+      "scenario": "delivery.quiet-evidence"
+    }
+  },
+  "dragon/uninterested-but-interested/ordinary/6": {
+    "before": {
+      "text": "Black has multiple pawns on one file. The rear pawn cannot advance past the front one. Two pawns have decided to share a lane.",
+      "ids": [
+        "v5.position.doubled-pawns.uninterested-but-interested.001"
+      ],
+      "scenario": "position.doubled-pawns"
+    },
+    "after": {
+      "text": "Black has multiple pawns on one file. The rear pawn cannot advance past the front one. That file is a little crowded now.",
+      "ids": [
+        "v5.position.doubled-pawns.uninterested-but-interested.002"
+      ],
+      "scenario": "position.doubled-pawns"
+    }
+  },
+  "exchange/enthusiastic/ordinary/16": {
+    "before": {
+      "text": "There is no friendly pawn on the e-file. With no friendly pawn on that file, a rook may be able to pressure the opposing pawn.",
+      "ids": [
+        "v5.position.semi-open-file.enthusiastic.001"
+      ],
+      "scenario": "position.semi-open-file"
+    },
+    "after": {
+      "text": "There is no friendly pawn on the e-file. The side without a pawn on the file can direct heavy-piece pressure towards the opposing pawn structure.",
+      "ids": [
+        "v5.position.semi-open-file.enthusiastic.004"
+      ],
+      "scenario": "position.semi-open-file"
+    }
+  },
+  "exchange/analytical/ordinary/16": {
+    "before": {
+      "text": "There is no friendly pawn on the e-file. The file contains opposing pawns but no friendly pawn for the identified side.",
+      "ids": [
+        "v5.position.semi-open-file.analytical.001"
+      ],
+      "scenario": "position.semi-open-file"
+    },
+    "after": {
+      "text": "There is no friendly pawn on the e-file. A semi-open file can support pressure against opposing pawns if the intervening squares permit it.",
+      "ids": [
+        "v5.position.semi-open-file.analytical.002"
+      ],
+      "scenario": "position.semi-open-file"
+    }
+  },
+  "exchange/uninterested/ordinary/16": {
+    "before": {
+      "text": "There is no friendly pawn on the e-file. Semi-open file.",
+      "ids": [
+        "v5.position.semi-open-file.uninterested.001"
+      ],
+      "scenario": "position.semi-open-file"
+    },
+    "after": {
+      "text": "There is no friendly pawn on the e-file. Open from one side. Among the leading moves.",
+      "ids": [
+        "v5.position.semi-open-file.uninterested.002",
+        "v5.grade.best.uninterested.005"
+      ],
+      "scenario": "position.semi-open-file"
+    }
+  },
+  "exchange/uninterested-but-interested/ordinary/16": {
+    "before": {
+      "text": "There is no friendly pawn on the e-file. One side has left the file rather more accessible than the other.",
+      "ids": [
+        "v5.position.semi-open-file.uninterested-but-interested.004"
+      ],
+      "scenario": "position.semi-open-file"
+    },
+    "after": {
+      "text": "There is no friendly pawn on the e-file. Half-open, not a free pass all the way down the board.",
+      "ids": [
+        "v5.position.semi-open-file.uninterested-but-interested.002"
+      ],
+      "scenario": "position.semi-open-file"
+    }
+  },
+  "gambit/analytical/ordinary/13": {
+    "before": {
+      "text": "White has multiple pawns on one file. The rear pawn cannot advance past the front one. Shared-file pawns do not provide mutual pawn support.",
+      "ids": [
+        "v5.position.doubled-pawns.analytical.004"
+      ],
+      "scenario": "position.doubled-pawns"
+    },
+    "after": {
+      "text": "White has multiple pawns on one file. The rear pawn cannot advance past the front one. Doubled pawns cannot defend one another directly along that file.",
+      "ids": [
+        "v5.position.doubled-pawns.analytical.002"
+      ],
+      "scenario": "position.doubled-pawns"
+    }
+  },
+  "race/analytical/ordinary/8": {
+    "before": {
+      "text": "The material and attack geometry change through the promotion h1=Q+.",
+      "ids": [
+        "v5.promotion.promotion.analytical.002"
+      ],
+      "scenario": "promotion.promotion"
+    },
+    "after": {
+      "text": "The material and attack geometry change through the promotion h1=Q+. The selected move is among the strongest supported choices.",
+      "ids": [
+        "v5.promotion.promotion.analytical.002",
+        "v5.grade.best.analytical.003"
+      ],
+      "scenario": "promotion.promotion"
+    }
+  },
+  "race/uninterested/ordinary/8": {
+    "before": {
+      "text": "Promotion: h1=Q+.",
+      "ids": [
+        "v5.promotion.promotion.uninterested.001"
+      ],
+      "scenario": "promotion.promotion"
+    },
+    "after": {
+      "text": "Promotion: h1=Q+. Yep.",
+      "ids": [
+        "v5.promotion.promotion.uninterested.001",
+        "v5.grade.best.uninterested.001"
+      ],
+      "scenario": "promotion.promotion"
+    }
+  },
+  "scholar/analytical/explain/7": {
+    "before": {
+      "text": "The queen on f7 supplies the identified check in the verified queen-bishop mate at Qxf7#. Look at the pieces on f7 and c4. The queen gives check while the bishop covers an escape square.",
+      "ids": [
+        "v5.mate.queen-bishop-mate.analytical.p4-004"
+      ],
+      "scenario": "mate.queen-bishop-mate"
+    },
+    "after": {
+      "text": "The queen on f7 gives check with Qxf7#, completing a queen and bishop mate. Look at the pieces on f7 and c4. The queen gives check while the bishop covers an escape square.",
+      "ids": [
+        "v5.mate.queen-bishop-mate.analytical.p4-004"
+      ],
+      "scenario": "mate.queen-bishop-mate"
+    }
+  },
+  "scholar/uninterested/explain/7": {
+    "before": {
+      "text": "Queen-and-bishop mate. Qxf7#. Look at the pieces on f7 and c4. The queen gives check while the bishop covers an escape square.",
+      "ids": [
+        "v5.mate.queen-bishop-mate.uninterested.p4-001"
+      ],
+      "scenario": "mate.queen-bishop-mate"
+    },
+    "after": {
+      "text": "Qxf7#: the queen on f7. Mate. Look at the pieces on f7 and c4. The queen gives check while the bishop covers an escape square.",
+      "ids": [
+        "v5.mate.queen-bishop-mate.uninterested.p4-004"
+      ],
+      "scenario": "mate.queen-bishop-mate"
+    }
+  },
+  "stronger/enthusiastic/experiment/a3": {
+    "before": {
+      "text": "This alternative is stronger than e4 at the same depth. Follow the line to see why.",
+      "ids": [
+        "v5.variation.stronger.enthusiastic.002"
+      ],
+      "scenario": "variation.stronger"
+    },
+    "after": {
+      "text": "Nice improvement! At this depth, your a3 is stronger than the recorded e4.",
+      "ids": [
+        "v5.variation.stronger.enthusiastic.001"
+      ],
+      "scenario": "variation.stronger"
+    }
+  },
+  "near/enthusiastic/experiment/a4": {
+    "before": {
+      "text": "The analysis puts a4 and e4 close together. There may be different ways to handle the position.",
+      "ids": [
+        "v5.variation.near-equivalent.enthusiastic.002"
+      ],
+      "scenario": "variation.near-equivalent"
+    },
+    "after": {
+      "text": "Both a4 and the original e4 hold up similarly in the current analysis.",
+      "ids": [
+        "v5.variation.near-equivalent.enthusiastic.004"
+      ],
+      "scenario": "variation.near-equivalent"
+    }
+  },
+  "adverse/enthusiastic/experiment/a4": {
+    "before": {
+      "text": "With a4, the experiment has improved on e4. Keep checking for an even stronger solution.",
+      "ids": [
+        "v5.variation.improve-on-blunder.enthusiastic.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "You’ve improved on e4! Keep looking, though. The alternative still gets a poor assessment.",
+      "ids": [
+        "v5.variation.improve-on-blunder.enthusiastic.p4-007"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    }
+  },
+  "adverse/enthusiastic/experiment/b3": {
+    "before": {
+      "text": "With b3, the experiment has improved on e4. Keep checking for an even stronger solution.",
+      "ids": [
+        "v5.variation.improve-on-blunder.enthusiastic.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "Better than the game’s e4. There’s still a stronger option to find.",
+      "ids": [],
+      "scenario": "variation-improve-on-blunder"
+    }
+  },
+  "adverse/enthusiastic/experiment/c3": {
+    "before": {
+      "text": "With c3, the experiment has improved on e4. Keep checking for an even stronger solution.",
+      "ids": [
+        "v5.variation.improve-on-blunder.enthusiastic.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "From c3, the pawn now controls d4. Better than the game’s e4. There’s still a stronger option to find.",
+      "ids": [],
+      "scenario": "board-new-control"
+    }
+  },
+  "adverse/enthusiastic/experiment/d4": {
+    "before": {
+      "text": "With d4, the experiment has improved on e4. Keep checking for an even stronger solution.",
+      "ids": [
+        "v5.variation.improve-on-blunder.enthusiastic.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "d4 claims d4 and controls d4 and e5. Better than the game’s e4. There’s still a stronger option to find.",
+      "ids": [],
+      "scenario": "pawn-centre"
+    }
+  },
+  "adverse/enthusiastic/experiment/Nc3": {
+    "before": {
+      "text": "With Nc3, the experiment has improved on e4. Keep checking for an even stronger solution.",
+      "ids": [
+        "v5.variation.improve-on-blunder.enthusiastic.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "From c3, the knight has a say over e4 and d5. Better than the game’s e4. There’s still a stronger option to find.",
+      "ids": [],
+      "scenario": "development"
+    }
+  },
+  "retry/enthusiastic/experiment/Nf3": {
+    "before": {
+      "text": "Nice find! The unrestricted comparison puts this move first at the current depth.",
+      "ids": [
+        "v5.variation.find-preferred.enthusiastic.p4-001"
+      ],
+      "scenario": "variation.find-preferred"
+    },
+    "after": {
+      "text": "Compare Nf3 with e4. You’ve found the move the engine prefers here!",
+      "ids": [
+        "v5.variation.find-preferred.enthusiastic.p4-005"
+      ],
+      "scenario": "variation.find-preferred"
+    }
+  },
+  "stronger/analytical/experiment/a3": {
+    "before": {
+      "text": "At this depth, the analysis favours a3 over the recorded e4.",
+      "ids": [
+        "v5.variation.stronger.analytical.001"
+      ],
+      "scenario": "variation.stronger"
+    },
+    "after": {
+      "text": "Compared from the same decision point, a3 improves on e4 in the current analysis.",
+      "ids": [
+        "v5.variation.stronger.analytical.004"
+      ],
+      "scenario": "variation.stronger"
+    }
+  },
+  "near/analytical/experiment/a3": {
+    "before": {
+      "text": "The comparison finds little separation between this move and e4.",
+      "ids": [
+        "v5.variation.near-equivalent.analytical.002"
+      ],
+      "scenario": "variation.near-equivalent"
+    },
+    "after": {
+      "text": "a3 and e4 are near-equivalent at the matched depth.",
+      "ids": [
+        "v5.variation.near-equivalent.analytical.001"
+      ],
+      "scenario": "variation.near-equivalent"
+    }
+  },
+  "adverse/analytical/experiment/a3": {
+    "before": {
+      "text": "a3 is superior to the recorded blunder e4 under the comparable search.",
+      "ids": [
+        "v5.variation.improve-on-blunder.analytical.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "a3 improves on e4, but the new move still gets a poor assessment.",
+      "ids": [
+        "v5.variation.improve-on-blunder.analytical.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    }
+  },
+  "adverse/analytical/experiment/a4": {
+    "before": {
+      "text": "a4 is superior to the recorded blunder e4 under the comparable search.",
+      "ids": [
+        "v5.variation.improve-on-blunder.analytical.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "This improves on e4, though a stronger continuation remains.",
+      "ids": [],
+      "scenario": "variation-improve-on-blunder"
+    }
+  },
+  "adverse/analytical/experiment/c3": {
+    "before": {
+      "text": "c3 is superior to the recorded blunder e4 under the comparable search.",
+      "ids": [
+        "v5.variation.improve-on-blunder.analytical.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "The relocation c3 adds geometric control of d4. This improves on e4, though a stronger continuation remains.",
+      "ids": [],
+      "scenario": "board-new-control"
+    }
+  },
+  "adverse/analytical/experiment/d4": {
+    "before": {
+      "text": "d4 is superior to the recorded blunder e4 under the comparable search.",
+      "ids": [
+        "v5.variation.improve-on-blunder.analytical.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "The pawn advance d4 establishes central influence over d4 and e5. This improves on e4, though a stronger continuation remains.",
+      "ids": [],
+      "scenario": "pawn-centre"
+    }
+  },
+  "adverse/analytical/experiment/Nc3": {
+    "before": {
+      "text": "Nc3 is superior to the recorded blunder e4 under the comparable search.",
+      "ids": [
+        "v5.variation.improve-on-blunder.analytical.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "Nc3 develops the knight to c3, gaining control of e4 and d5. This improves on e4, though a stronger continuation remains.",
+      "ids": [],
+      "scenario": "development"
+    }
+  },
+  "stronger/uninterested/experiment/a3": {
+    "before": {
+      "text": "a3 improves on e4 in this comparison.",
+      "ids": [
+        "v5.variation.stronger.uninterested.002"
+      ],
+      "scenario": "variation.stronger"
+    },
+    "after": {
+      "text": "Improvement on e4.",
+      "ids": [
+        "v5.variation.stronger.uninterested.006"
+      ],
+      "scenario": "variation.stronger"
+    }
+  },
+  "near/uninterested/experiment/a3": {
+    "before": {
+      "text": "Close to e4 at this depth.",
+      "ids": [
+        "v5.variation.near-equivalent.uninterested.001"
+      ],
+      "scenario": "variation.near-equivalent"
+    },
+    "after": {
+      "text": "Little difference from e4 in this comparison.",
+      "ids": [
+        "v5.variation.near-equivalent.uninterested.003"
+      ],
+      "scenario": "variation.near-equivalent"
+    }
+  },
+  "adverse/uninterested/experiment/a4": {
+    "before": {
+      "text": "a4 improves on e4.",
+      "ids": [
+        "v5.variation.improve-on-blunder.uninterested.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "An improvement on e4. There’s a better move.",
+      "ids": [],
+      "scenario": "variation-improve-on-blunder"
+    }
+  },
+  "adverse/uninterested/experiment/c4": {
+    "before": {
+      "text": "c4 improves on e4.",
+      "ids": [
+        "v5.variation.improve-on-blunder.uninterested.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "Controls d5. An improvement on e4. There’s a better move.",
+      "ids": [],
+      "scenario": "board-new-control"
+    }
+  },
+  "adverse/uninterested/experiment/d4": {
+    "before": {
+      "text": "d4 improves on e4.",
+      "ids": [
+        "v5.variation.improve-on-blunder.uninterested.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "Pawn to d4. An improvement on e4. There’s a better move.",
+      "ids": [],
+      "scenario": "pawn-centre"
+    }
+  },
+  "weaker/uninterested/experiment/d4": {
+    "before": {
+      "text": "Controls e5. The game’s e4 was stronger.",
+      "ids": [],
+      "scenario": "board-new-control"
+    },
+    "after": {
+      "text": "The game’s e4 was stronger.",
+      "ids": [],
+      "scenario": "variation-weaker"
+    }
+  },
+  "retry/uninterested/experiment/Nf3": {
+    "before": {
+      "text": "First choice in the search.",
+      "ids": [
+        "v5.variation.find-preferred.uninterested.p4-001"
+      ],
+      "scenario": "variation.find-preferred"
+    },
+    "after": {
+      "text": "Top pick instead of e4.",
+      "ids": [
+        "v5.variation.find-preferred.uninterested.p4-005"
+      ],
+      "scenario": "variation.find-preferred"
+    }
+  },
+  "stronger/uninterested-but-interested/experiment/a3": {
+    "before": {
+      "text": "The search favours a3 over e4 at the same depth.",
+      "ids": [
+        "v5.variation.stronger.uninterested-but-interested.002"
+      ],
+      "scenario": "variation.stronger"
+    },
+    "after": {
+      "text": "The alternate version with a3 has rather more to recommend it than e4.",
+      "ids": [
+        "v5.variation.stronger.uninterested-but-interested.004"
+      ],
+      "scenario": "variation.stronger"
+    }
+  },
+  "stronger/uninterested-but-interested/experiment/e3": {
+    "before": {
+      "text": "The search favours e3 over e4 at the same depth.",
+      "ids": [
+        "v5.variation.stronger.uninterested-but-interested.002"
+      ],
+      "scenario": "variation.stronger"
+    },
+    "after": {
+      "text": "e3. An exciting development for one individual pawn, if not for the wider audience. I’d take this over the game’s e4.",
+      "ids": [],
+      "scenario": "pawn-centre"
+    }
+  },
+  "near/uninterested-but-interested/experiment/a3": {
+    "before": {
+      "text": "a3 and e4 are practically neighbours in this comparison.",
+      "ids": [
+        "v5.variation.near-equivalent.uninterested-but-interested.001"
+      ],
+      "scenario": "variation.near-equivalent"
+    },
+    "after": {
+      "text": "Two different moves, a3 and e4, without much separating them in the analysis.",
+      "ids": [
+        "v5.variation.near-equivalent.uninterested-but-interested.004"
+      ],
+      "scenario": "variation.near-equivalent"
+    }
+  },
+  "adverse/uninterested-but-interested/experiment/a4": {
+    "before": {
+      "text": "a4 has made a better case than e4; that does not automatically make it a masterpiece.",
+      "ids": [
+        "v5.variation.improve-on-blunder.uninterested-but-interested.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "Well, a4 improves on e4. Still some trouble, unfortunately.",
+      "ids": [
+        "v5.variation.improve-on-blunder.uninterested-but-interested.p4-007"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    }
+  },
+  "adverse/uninterested-but-interested/experiment/b3": {
+    "before": {
+      "text": "b3 has made a better case than e4; that does not automatically make it a masterpiece.",
+      "ids": [
+        "v5.variation.improve-on-blunder.uninterested-but-interested.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "Not the decision I would have wanted to see. I shall try to remain optimistic. Better than e4. I’m still leaving the board out for another try.",
+      "ids": [],
+      "scenario": "grade-only-mistake"
+    }
+  },
+  "adverse/uninterested-but-interested/experiment/c4": {
+    "before": {
+      "text": "c4 has made a better case than e4; that does not automatically make it a masterpiece.",
+      "ids": [
+        "v5.variation.improve-on-blunder.uninterested-but-interested.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "A few extra squares under control. The board’s property market is unusually active today. Better than e4. I’m still leaving the board out for another try.",
+      "ids": [],
+      "scenario": "board-new-control"
+    }
+  },
+  "adverse/uninterested-but-interested/experiment/Nf3": {
+    "before": {
+      "text": "Nf3 has made a better case than e4; that does not automatically make it a masterpiece.",
+      "ids": [
+        "v5.variation.improve-on-blunder.uninterested-but-interested.p4-002"
+      ],
+      "scenario": "variation.improve-on-blunder"
+    },
+    "after": {
+      "text": "Another piece has come into play. I am very pleased that attendance is improving. Better than e4. I’m still leaving the board out for another try.",
+      "ids": [],
+      "scenario": "development"
+    }
+  },
+  "retry/uninterested-but-interested/experiment/Nf3": {
+    "before": {
+      "text": "Well, that is the move the unrestricted search prefers at this depth.",
+      "ids": [
+        "v5.variation.find-preferred.uninterested-but-interested.p4-001"
+      ],
+      "scenario": "variation.find-preferred"
+    },
+    "after": {
+      "text": "e4 has competition. In fact, Nf3 tops the list.",
+      "ids": [
+        "v5.variation.find-preferred.uninterested-but-interested.p4-002"
+      ],
+      "scenario": "variation.find-preferred"
+    }
+  }
+}

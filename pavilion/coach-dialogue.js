@@ -1,4 +1,5 @@
-import { extendReview } from './coach-observe.js';
+import { history, signature } from './coach-diversity.js';
+import { extendReview, changedCoverage, observeBoard, legalEffect } from './coach-observe.js';
 import { installedCoach } from './coach-installation.js';
 import { comparisonForMove, variationComparison } from './review-variation.js';
 import { tacticalContinuation, episodeFact } from './review-results.js';
@@ -47,7 +48,7 @@ function actorFor(viewer, mover) {
 }
 
 function wording(evidence, actor, voice, seed, state = {}) {
-  return selectWording(choicesFor(evidence, actor, voice, state), seed);
+  return selectWording(choicesFor(evidence, actor, voice, state), seed, state.ledger);
 }
 
 function bind(evidence, move, fields) {
@@ -168,6 +169,10 @@ function buildPlan(moves, facts, viewer, voice, timeline, observe, resolver) {
         item.id === 'position-reply-capture' || item.id === 'position-material-gain'),
       expanded: Boolean(resolver || debugCoach) });
     if (resolver?.expandedReview) extendReview(plan,fact,moves,index);
+    // Reactions can follow a short board fact, never substitute for it.
+    plan.react = resolver?.diverse && !adverse && !terminal && !gift && !opening &&
+      !fact.entry?.provisional && fact.entry?.label===grade && !plan.event &&
+      !/^(Forced|Book|Catastrophe)$/.test(grade) && (critical || index===0 || hash(seed+'/reaction')<.36);
     const desired = delivery.get(index) ?? 'observation';
     const state = {
       diagnostics: debugCoach ? plan.rejected : null, quiet, actualReply: fact.actualReply, claimOpen: fact.claimOpen,
@@ -249,6 +254,41 @@ function buildPlan(moves, facts, viewer, voice, timeline, observe, resolver) {
       }
     }
     line ??= best(from(coachCase('quiet-evidence')));
+    if (quiet && !gift && !line.components && !line.tacticalKey && !absenceLine &&
+        history(ledger).texts.has(line.text) && !line.scenario.startsWith('ordinary-recapture')) {
+      // Stay inside the already guarded quiet lane. Never discard a causal fact.
+      const pool=regular.filter(item=>quietOverlays.has(item.id)||item.id===gradePool ||
+        ['position-central-control','position-king-support','position-pawn-support'].includes(item.id));
+      if (line.generic || line.quietDeadpan || pool.some(item=>item.id===line.scenario))
+        line=best(pool.flatMap(item=>from(item)).filter(x=>!history(ledger).texts.has(x.text)),desired)??line;
+    }
+    // Debug visibility and rollback must never affect a wording decision.
+    // The normal fast path projects the full legal prefix only on demand.
+    const validFallback=()=>plan.root ? plan.validated :
+      planMove({moves,index,entry:fact.entry,grade,voice,viewer,terminal,expanded:true}).validated;
+    const used=history(ledger);
+    const staleJoke=line.humour && (used.ids.has(line.id)||used.shapes.has(signature(line.text).shape));
+    if (!line.components && !line.tacticalKey && !absenceLine && !opening && !gift &&
+        !terminal && !ending && !critical && !adverse && !events.length &&
+        /^(quiet-evidence|board-quiet(-king)?|grade-only-(unrated|good|excellent|best))$/.test(line.scenario) &&
+        (staleJoke||used.texts.has(line.text)) && validFallback()) {
+      const move=moves[index], seen=used;
+      const choices=[observeBoard(move).effect,legalEffect(move,moves[index-1]),...changedCoverage(move)]
+        .filter(t=>t&&!seen.texts.has(t)&&t.length<100);
+      const score=t=>seen.cost(null,t)+hash(seed+t);
+      const text=choices.sort((a,b)=>score(a)-score(b))[0];
+      if(text)line={id:'local/coverage',scenario:'local-coverage',perspective:'shared',personality:voice,
+        canonical:text.toLowerCase(),families:[],shape:'local/coverage',text};
+    }
+    // An incomplete report may have a final grade but no trustworthy
+    // reason. State that grade without attributing it to a nearby motif.
+    if(adverse && !absenceLine && !terminal && !ending && !events.length && !gift &&
+        !fact.entry.provisional && (line.scenario==='quiet-evidence' ||
+          line.scenario===gradePool && staleJoke) && validFallback()){
+      const text=moves[index].san+' is marked as '+(/^[AEIOU]/.test(grade)?'an ':'a ')+grade.toLowerCase()+'.';
+      line={id:'local/grade',scenario:'local-grade',perspective:'shared',personality:voice,
+        canonical:text.toLowerCase(),families:[],shape:'local/grade',text};
+    }
     const notes = [];
     if (!line.components && !line.tacticalKey && (voice === 'enthusiastic' || voice === 'analytical')) {
       const defence = adverse && (byId('position-alternative-defends') || byId('position-alternative-exchange'));
@@ -423,30 +463,30 @@ export function coachHighlight(entry, move, largestSwing, viewer, voice = catalo
 
 export function coachVariation(entry, move, personality = catalogue.defaultPersonality, comparison, continued, context = {}) {
   const voice = catalogue.personalities.includes(personality) ? personality : catalogue.defaultPersonality;
-  const { moves = [move], index = 0, start = 0, origin = 'continuation', resolver, recent = [] } = context;
+  const { moves = [move], index = 0, start = 0, origin = 'continuation', viewer='both', resolver, recent = [], ledger = recent } = context;
   comparison = comparisonForMove(comparison, move);
-  const seed = 'variation/' + move.before + '/' + move.san;
+  const seed = ['variation',moves[0].before,moves.slice(0,index+1).map(m=>m.lan).join(' '),viewer,voice,origin].join('/');
   const fields = { ...moveFields(move), grade: reviewGrade(entry) ?? 'Unrated' };
-  const plan = planMove({ consumer: 'experiment', origin, start, moves, index, entry, voice, comparison, continued, recent,
+  const plan = planMove({ consumer: 'experiment', viewer, origin, start, moves, index, entry, voice, comparison, continued, recent,
     grade: fields.grade, terminal: Boolean(entry.terminal || move.san.endsWith('#')),
     quiet: !entry.tactical?.length && ['Good','Best','Excellent','Book'].includes(fields.grade),
     expanded: Boolean(debugCoach || resolver) });
   if (debugCoach && !resolver) plan.rejected.unshift({ route: 'v5', reason: 'pending approval · v4.2 default' });
-  const decision = resolver?.resolve(plan, recent);
-  let primary = decision?.message || (plan.delivery && wording(plan.delivery, 'shared', voice, seed));
+  const decision = resolver?.resolve(plan, ledger);
+  let primary = decision?.message || (plan.delivery && wording(plan.delivery, 'shared', voice, seed,{ledger}));
   if (!primary) {
     for (const item of reviewCases(entry, move)) {
       const fact = bind(item, move, fields);
       const line = wording(fact, 'shared', voice, seed, {
-        comparison: Boolean(fact.fields.best && fact.fields.best !== move.san),
+        ledger, comparison: Boolean(fact.fields.best && fact.fields.best !== move.san),
         fallback: item.id.startsWith('grade-only-'),
       });
       if (line && !line.generic) { primary = line; break; }
     }
   }
   const relationship = comparison?.context ?? comparison?.relation;
-  const comparisonLine = !decision?.message && relationship && wording(coachCase('variation-' + relationship, comparison), 'shared', voice, seed);
-  const picked = !primary ? comparisonLine || wording(coachCase('quiet-evidence'), 'shared', voice, seed) :
+  const comparisonLine = !decision?.message && relationship && wording(coachCase('variation-' + relationship, comparison), 'shared', voice, seed,{ledger});
+  const picked = !primary ? comparisonLine || wording(coachCase('quiet-evidence'), 'shared', voice, seed,{ledger}) :
     comparisonLine ? { ...primary, text: primary.text + ' ' + comparisonLine.text, note: comparisonLine } : primary;
   if (debugCoach || resolver) picked.trace = coachTrace(plan, picked, decision, !resolver ? 'v4.2 default · no production v5 approval' : undefined);
   return picked;
@@ -455,31 +495,34 @@ export function coachVariation(entry, move, personality = catalogue.defaultPerso
 // Replay the immutable prefix in branch order. Navigation never supplies a
 // previous message. A fork has its own cache and only shares raw entry objects.
 const histories = new WeakMap();
-export function branchCoach(trial, voice, reference, resolver = installedCoach) {
-  const { game, start, origin, entries } = trial;
-  const key = [rendererVersion, voice, resolver?.version, start, origin].join('/');
-  let cache = histories.get(trial);
-  if (cache?.key !== key) {
-    cache = { key, rows: [] };
-    histories.set(trial, cache);
+export function branchCoach(trial, voice, reference, resolver = installedCoach, viewer='both') {
+  const {game,start,origin,entries}=trial;
+  // The session belongs to this ReviewVariations instance until clear().
+  // Key each decision by the complete path, exact analysis and comparison.
+  const owner=trial.coachSession??trial;
+  if (!histories.has(owner)) histories.set(owner,new Map());
+  const byResolver=histories.get(owner);
+  if(!byResolver.has(resolver)) byResolver.set(resolver,new Map());
+  const sessions=byResolver.get(resolver), key=voice+'/'+viewer;
+  if (!sessions.has(key)) sessions.set(key,{ledger:[],saved:new Map()});
+  const {ledger,saved}=sessions.get(key);
+  const recent=[];
+  let message;
+  for (let index=start;index<game.index;index++) {
+    const state=entries[index-start];
+    if(state?.state!=='ready') return;
+    const move=game.tiles[index],original=reference(game,index);
+    const continued=tacticalContinuation(i=>entries[i-start]?.entry?.tactical,index,game.tiles,{recorded:false,start});
+    const identity=JSON.stringify([game.root,game.tiles.slice(0,index+1).map(m=>m.lan),
+      start,origin,state.entry,original,continued]);
+    if (!saved.has(identity)) {
+      const choice=coachVariation(state.entry,move,voice,variationComparison(state.entry,original,move),continued,
+        {moves:game.tiles,index,origin,start,viewer,resolver,ledger,recent:recent.slice(-8)});
+      saved.set(identity,choice);
+      if(choice) ledger.push(choice);
+    }
+    message=saved.get(identity);
+    if(message)recent.push(message);
   }
-  const rows = cache.rows;
-  for (let index = start; index < game.index; index++) {
-    const offset = index - start;
-    const state = entries[offset];
-    const move = game.tiles[index];
-    const original = reference(game, index);
-    const row = rows[offset];
-    if (row && row.state === state && row.move === move && row.original === original) continue;
-    rows.length = offset;
-    const continued = tacticalContinuation(i => entries[i - start]?.entry?.tactical,
-      index, game.tiles, { recorded: false, start });
-    const message = state?.state === 'ready' && coachVariation(state.entry, move, voice,
-      variationComparison(state.entry, original, move), continued, {
-        moves:game.tiles, index, origin, start, resolver,
-        recent:rows.slice(-8).map(prev => prev.message).filter(Boolean),
-      });
-    rows.push({ state, move, original, message });
-  }
-  return rows[game.index - start - 1]?.message;
+  return message;
 }

@@ -1,3 +1,4 @@
+import { history, relationship } from './coach-diversity.js';
 import { hash, safeWording } from './coach-wording.js';
 import { claimSource } from './coach-plan.js';
 import { routes } from './coach-routes.js';
@@ -27,9 +28,9 @@ export function createResolver(artifact, { mode = 'legacy', enabled = [] } = {})
     pools.get(key).push(variant);
   }
   const switches = new Set(enabled);
-  return Object.freeze({ mode, expandedReview:artifact.expandedReview === true && switches.size>0, version: [mode, artifact.manifestHash, artifact.sourceHash, artifact.guardHash, ...enabled].join('/'),
-    resolve(plan, ledger = []) {
-      return { ...compose(plan, pools, id => mode !== 'legacy' && switches.has(id), ledger, artifact.sourceHash),
+  return Object.freeze({ mode, diverse:artifact.diverse===true && switches.size>0, expandedReview:artifact.expandedReview === true && switches.size>0, version: [mode, artifact.manifestHash, artifact.sourceHash, artifact.guardHash, ...enabled].join('/'),
+    resolve(plan, ledger = [], cross = []) {
+      return { ...compose(plan, pools, id => mode !== 'legacy' && switches.has(id), ledger, artifact.sourceHash, cross, artifact.diverse),
         catalogue: { mode, version: 5, source: artifact.fileHash ?? artifact.sourceHash,
           manifest: artifact.manifestHash, guards: artifact.guardHash } };
     } });
@@ -64,17 +65,27 @@ function incompatible(plan, claim, v, ledger) {
   if (missing) return 'missing field ' + missing;
   for (const token of v.tokens) {
     const expected = token === 'originalMove' ? 'recorded' : token === 'variantMove' ? 'experiment' :
-      ['move','priorMove'].includes(token) ? plan.origin : claim.source;
+      ['move','priorMove'].includes(token) || (claim.route==='tactical.fork' && claim.scope==='conditional' &&
+      ['attacker','targets'].includes(token)) ? plan.origin : claim.source;
     if (claim.provenance[token] !== expected) return 'incompatible field source';
   }
   if (ledger.slice(-2).some(previous => previous.components?.some(item => item.id === v.id))) return 'repetition';
 }
 
-function compose(plan, pools, active, ledger, version) {
+function compose(plan, pools, active, ledger, version, cross, diverse) {
+  const seen=history(ledger), other=history(cross);
   const summary = plan.consumer === 'summary';
   const rejected = [...plan.rejected], options = [], eligible = [];
+  const supporting=plan.claims.some(c=>c.slot==='secondary');
   const seed = [version, plan.episode, plan.viewer, plan.voice].join('/');
   for (const claim of plan.claims) {
+    const fact=relationship(claim,plan);
+    if (diverse && fact && seen.facts.has(fact) && plan.context==='ordinary') {
+      rejected.push({route:claim.route,reason:'unchanged relationship'});
+      continue;
+    }
+    if (diverse && claim.route.startsWith('grade.') && (!plan.react ||
+        ledger.slice(-3).some(m=>m?.components?.some(c=>c.slot==='reaction')))) continue;
     const pool = pools.get(claim.route + '/' + plan.voice);
     if (!pool?.length || !active(claim.route)) {
       rejected.push({ route: claim.route, reason: !pool?.length ? 'no approved component' : 'route disabled' });
@@ -89,19 +100,45 @@ function compose(plan, pools, active, ledger, version) {
       }
       const slot = v.slot;
       const recent = ledger.slice(-8).some(previous => previous.components?.some(item => item.id === v.id));
-      const rank = (claim.route.startsWith('delivery.') ? 0 : 4) + hash(seed + v.id) - (recent ? 2 : 0);
+      const cost=diverse ? seen.cost(v.id,text)+other.cost(v.id,text) : 0;
+      const rank = (claim.route.startsWith('delivery.') ? 0 : 10000) +
+        hash(diverse ? [v.id,seed,plan.context].join('/') : seed + v.id) - (recent ? 2 : 0) - cost;
       eligible.push({ id: v.id, route: claim.route, slot, voice: v.voice });
-      options.push({ v, text, claim, slot, rank });
+      const spent=seen.ids.has(v.id)||other.ids.has(v.id);
+      // A new capture or support relationship can carry an independent
+      // observation. Don't repeat a caption just to decorate a lone fact.
+      if (diverse && spent && (slot==='reaction' ||
+          !plan.event && (slot==='secondary' && (seen.texts.has(text)||other.texts.has(text)) ||
+          !supporting && ['delivery.quiet-evidence','delivery.first-move-purpose'].includes(claim.route)))) {
+        rejected.push({id:v.id,reason:'optional wording spent'});
+        continue;
+      }
+      options.push({ v, text, claim, slot, rank, fact });
     }
   }
   const [budget, length] = (plan.context==='explain' ? explainLimits : limits)[plan.voice];
   const selected = [], atoms = new Set(), forbidden = new Set(), used = new Set();
   let step = -1, text = '';
+  // A complete experimental comparison may stand on its own. Don't
+  // exhaust every primary before considering the other equivalent slot.
+  const interchangeable=diverse && plan.consumer==='experiment' && !plan.event &&
+    !options.some(x=>x.slot==='primary'&&!x.claim.route.startsWith('variation.'));
+  const priority=item=>interchangeable && item.claim.route.startsWith('variation.') ? 0 : order.indexOf(item.slot);
   const sorted = options.sort((a, b) => (summary ? a.claim.step - b.claim.step :
-    order.indexOf(a.slot) - order.indexOf(b.slot)) || b.rank - a.rank || a.v.id.localeCompare(b.v.id));
-  for (const { v, claim, text: part, slot } of sorted) {
+    priority(a) - priority(b)) || b.rank - a.rank || a.v.id.localeCompare(b.v.id));
+  const sortedLead=sorted[0];
+  if(diverse && !summary && sortedLead && seen.sequences.size) {
+    // Break ties between similar secondary choices with the same
+    // observation. Keep the original ranking for causal dependencies.
+    for(const option of options)if(option.slot==='secondary' &&
+        seen.sequences.has(sortedLead.v.id+'/'+option.v.id))option.rank-=40;
+    sorted.sort((a,b)=>priority(a)-priority(b)||b.rank-a.rank||a.v.id.localeCompare(b.v.id));
+  }
+  for (const { v, claim, text: part, slot, fact } of sorted) {
     const g = v.guard;
-    const reason = selected.some(item => item.id === v.id) && selected.at(-1)?.slot !== 'transition' ? 'repetition' :
+    const reason = diverse && slot==='reaction' && (selected.length>1 || plan.event || text.length>125) ? 'preserve concise lead' :
+      selected.some(item => item.id === v.id) && selected.at(-1)?.slot !== 'transition' ? 'repetition' :
+      plan.prefix && (plan.prefix.length+1+part.length>length || plan.prefix.includes(claim.fields.best)) ? 'comparison already covered or too long' :
       claim.step < step ? 'chronology' :
       g.claims.some(id => atoms.has(id) && !(summary && id === 'turn' && step < claim.step) || forbidden.has(id)) || g.excludes?.some(id => atoms.has(id)) ? 'redundant or exclusive claim' :
       g.requires?.some(id => !atoms.has(id)) ? 'missing prerequisite' :
@@ -115,7 +152,8 @@ function compose(plan, pools, active, ledger, version) {
     used.add(slot);
     g.claims.forEach(id => atoms.add(id));
     g.excludes?.forEach(id => forbidden.add(id));
-    selected.push({ id: v.id, route: claim.route, claims: g.claims, slot, step });
+    selected.push({ id: v.id, route: claim.route, claims: g.claims, slot, step,
+      ...(diverse && {text:part, fact, ...((seen.ids.has(v.id)||other.ids.has(v.id)) && {reuse:'compatible wording exhausted'})}) });
     text = text ? text + ' ' + part : part;
   }
   // Never replace a complete causal explanation with half the story.

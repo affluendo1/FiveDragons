@@ -1,0 +1,2153 @@
+{
+  "fileHash": "0c921c279fac3979ca40fe46ad4a4ce3c1a2d681280c9006ffd5c3a1f9fc87ca",
+  "manifestHash": "9bb678ec4c175885e59cdb1834af59c48763698c014320c41579c30a24a7b904",
+  "proofHash": "798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+  "guardHash": "78f6294e9855989c2ffd0eb6d7db69750cada91109aa81a46dab03c50af74314",
+  "sourceHash": "53b34026a3d4513bf69b5925c408119122551fe9ee659bf3d8776156a4bf4cca",
+  "test": {
+    "authored": 4058,
+    "schemaValid": 4058,
+    "authorEligible": 4058,
+    "bankApproved": 0,
+    "developerApproved": 0,
+    "compiled": 0,
+    "testCompiled": 1127
+  },
+  "production": {
+    "authored": 4058,
+    "schemaValid": 4058,
+    "authorEligible": 4058,
+    "bankApproved": 0,
+    "developerApproved": 0,
+    "compiled": 0,
+    "testCompiled": 0
+  },
+  "technical": 1127,
+  "humanReviewed": 0,
+  "counts": {
+    "test-only, needs human review": 1127,
+    "needs use and fixture review": 868,
+    "needs bridge": 1398,
+    "needs prose review": 37,
+    "preserve v4.2": 595,
+    "defer consumer": 33
+  },
+  "groups": {
+    "family": {
+      "tactical": {
+        "total": 815,
+        "test-only, needs human review": 191,
+        "pending approval": 815,
+        "test only": 191,
+        "needs use and fixture review": 298,
+        "no sidecar": 624,
+        "no paired proof for this ID": 624,
+        "needs bridge": 326,
+        "unwired slot": 120,
+        "no verified adapter": 206,
+        "claim review": 3,
+        "technical vocabulary": 1,
+        "unavailable field": 40
+      },
+      "mate": {
+        "total": 566,
+        "test-only, needs human review": 197,
+        "pending approval": 566,
+        "test only": 197,
+        "needs use and fixture review": 64,
+        "no sidecar": 369,
+        "no paired proof for this ID": 369,
+        "needs bridge": 208,
+        "unwired slot": 80,
+        "no verified adapter": 222,
+        "technical vocabulary": 9,
+        "needs prose review": 3,
+        "blocked flights are orthogonal to the king": 4,
+        "preserve v4.2": 94
+      },
+      "promotion": {
+        "total": 175,
+        "test-only, needs human review": 66,
+        "pending approval": 175,
+        "test only": 66,
+        "needs bridge": 72,
+        "unwired slot": 24,
+        "no sidecar": 109,
+        "no paired proof for this ID": 109,
+        "needs use and fixture review": 4,
+        "no verified adapter": 80,
+        "technical vocabulary": 2,
+        "needs prose review": 1,
+        "claim review": 4,
+        "preserve v4.2": 32
+      },
+      "defence": {
+        "total": 157,
+        "test-only, needs human review": 36,
+        "pending approval": 157,
+        "test only": 36,
+        "needs use and fixture review": 8,
+        "no sidecar": 121,
+        "no paired proof for this ID": 121,
+        "needs bridge": 19,
+        "no verified adapter": 109,
+        "unwired slot": 4,
+        "preserve v4.2": 94,
+        "technical vocabulary": 2
+      },
+      "position": {
+        "total": 337,
+        "test-only, needs human review": 185,
+        "pending approval": 337,
+        "test only": 185,
+        "needs use and fixture review": 22,
+        "no sidecar": 152,
+        "no paired proof for this ID": 152,
+        "needs prose review": 12,
+        "claim review": 17,
+        "needs bridge": 60,
+        "no verified adapter": 118,
+        "preserve v4.2": 58,
+        "technical vocabulary": 1
+      },
+      "endgame": {
+        "total": 159,
+        "test-only, needs human review": 19,
+        "pending approval": 159,
+        "test only": 19,
+        "needs prose review": 1,
+        "claim review": 14,
+        "no sidecar": 140,
+        "no paired proof for this ID": 140,
+        "needs bridge": 56,
+        "unwired slot": 8,
+        "no verified adapter": 127,
+        "needs use and fixture review": 4,
+        "technical vocabulary": 2,
+        "defer consumer": 33,
+        "preserve v4.2": 46
+      },
+      "lifecycle": {
+        "total": 188,
+        "needs bridge": 131,
+        "no verified adapter": 47,
+        "pending approval": 188,
+        "no sidecar": 182,
+        "no paired proof for this ID": 182,
+        "unwired slot": 84,
+        "needs use and fixture review": 47,
+        "technical vocabulary": 7,
+        "test-only, needs human review": 6,
+        "test only": 6,
+        "needs prose review": 4,
+        "claim review": 1
+      },
+      "grade": {
+        "total": 508,
+        "test-only, needs human review": 151,
+        "pending approval": 508,
+        "test only": 151,
+        "needs use and fixture review": 286,
+        "no sidecar": 357,
+        "no paired proof for this ID": 357,
+        "needs prose review": 13,
+        "claim review": 18,
+        "needs bridge": 58,
+        "no verified adapter": 58,
+        "technical vocabulary": 1
+      },
+      "opening": {
+        "total": 47,
+        "test-only, needs human review": 45,
+        "pending approval": 47,
+        "test only": 45,
+        "needs use and fixture review": 2,
+        "no sidecar": 2,
+        "no paired proof for this ID": 2
+      },
+      "narrative": {
+        "total": 590,
+        "test-only, needs human review": 77,
+        "pending approval": 590,
+        "test only": 77,
+        "needs use and fixture review": 87,
+        "no sidecar": 513,
+        "no paired proof for this ID": 513,
+        "needs bridge": 201,
+        "unwired slot": 177,
+        "unavailable field": 79,
+        "no verified adapter": 248,
+        "needs prose review": 1,
+        "technical vocabulary": 2,
+        "preserve v4.2": 224
+      },
+      "delivery": {
+        "total": 200,
+        "needs bridge": 43,
+        "unwired slot": 24,
+        "pending approval": 200,
+        "no sidecar": 121,
+        "no paired proof for this ID": 121,
+        "test-only, needs human review": 79,
+        "test only": 79,
+        "needs use and fixture review": 30,
+        "needs prose review": 1,
+        "technical vocabulary": 1,
+        "no verified adapter": 66,
+        "preserve v4.2": 47
+      },
+      "variation": {
+        "total": 316,
+        "needs bridge": 224,
+        "no verified adapter": 165,
+        "pending approval": 316,
+        "no sidecar": 241,
+        "no paired proof for this ID": 241,
+        "technical vocabulary": 6,
+        "test-only, needs human review": 75,
+        "test only": 75,
+        "needs use and fixture review": 16,
+        "unwired slot": 49,
+        "unavailable field": 35,
+        "needs prose review": 1,
+        "claim review": 1
+      }
+    },
+    "voice": {
+      "enthusiastic": {
+        "total": 1017,
+        "test-only, needs human review": 283,
+        "pending approval": 1017,
+        "test only": 283,
+        "needs use and fixture review": 212,
+        "no sidecar": 734,
+        "no paired proof for this ID": 734,
+        "needs bridge": 353,
+        "unwired slot": 143,
+        "no verified adapter": 372,
+        "unavailable field": 38,
+        "claim review": 12,
+        "technical vocabulary": 4,
+        "needs prose review": 5,
+        "blocked flights are orthogonal to the king": 2,
+        "preserve v4.2": 155,
+        "defer consumer": 9
+      },
+      "analytical": {
+        "total": 996,
+        "test-only, needs human review": 228,
+        "pending approval": 996,
+        "test only": 228,
+        "needs use and fixture review": 234,
+        "no sidecar": 768,
+        "no paired proof for this ID": 768,
+        "needs bridge": 352,
+        "unwired slot": 143,
+        "no verified adapter": 363,
+        "claim review": 34,
+        "technical vocabulary": 30,
+        "unavailable field": 39,
+        "blocked flights are orthogonal to the king": 2,
+        "needs prose review": 25,
+        "preserve v4.2": 149,
+        "defer consumer": 8
+      },
+      "uninterested": {
+        "total": 971,
+        "test-only, needs human review": 295,
+        "pending approval": 971,
+        "test only": 295,
+        "needs bridge": 337,
+        "unwired slot": 140,
+        "no sidecar": 676,
+        "no paired proof for this ID": 676,
+        "needs use and fixture review": 193,
+        "no verified adapter": 338,
+        "unavailable field": 38,
+        "preserve v4.2": 136,
+        "claim review": 5,
+        "defer consumer": 8,
+        "needs prose review": 2
+      },
+      "uninterested-but-interested": {
+        "total": 1074,
+        "test-only, needs human review": 321,
+        "pending approval": 1074,
+        "test only": 321,
+        "needs bridge": 356,
+        "unwired slot": 144,
+        "no sidecar": 753,
+        "no paired proof for this ID": 753,
+        "needs use and fixture review": 229,
+        "no verified adapter": 373,
+        "unavailable field": 39,
+        "preserve v4.2": 155,
+        "needs prose review": 5,
+        "claim review": 7,
+        "defer consumer": 8
+      }
+    },
+    "slot": {
+      "primary": {
+        "total": 1704,
+        "test-only, needs human review": 697,
+        "pending approval": 1704,
+        "test only": 697,
+        "needs use and fixture review": 261,
+        "no sidecar": 1007,
+        "no paired proof for this ID": 1007,
+        "needs bridge": 467,
+        "no verified adapter": 728,
+        "claim review": 20,
+        "technical vocabulary": 13,
+        "needs prose review": 10,
+        "blocked flights are orthogonal to the king": 4,
+        "preserve v4.2": 244,
+        "defer consumer": 25,
+        "unwired slot": 8
+      },
+      "secondary": {
+        "total": 200,
+        "needs bridge": 108,
+        "unwired slot": 64,
+        "pending approval": 200,
+        "no sidecar": 155,
+        "no paired proof for this ID": 155,
+        "no verified adapter": 56,
+        "test-only, needs human review": 45,
+        "test only": 45,
+        "needs use and fixture review": 28,
+        "needs prose review": 7,
+        "claim review": 7,
+        "preserve v4.2": 12
+      },
+      "continuation": {
+        "total": 328,
+        "test-only, needs human review": 11,
+        "pending approval": 328,
+        "test only": 11,
+        "needs use and fixture review": 55,
+        "no sidecar": 317,
+        "no paired proof for this ID": 317,
+        "needs bridge": 262,
+        "no verified adapter": 114,
+        "unwired slot": 148,
+        "unavailable field": 64,
+        "technical vocabulary": 4
+      },
+      "consequence": {
+        "total": 333,
+        "test-only, needs human review": 10,
+        "pending approval": 333,
+        "test only": 10,
+        "needs use and fixture review": 71,
+        "no sidecar": 323,
+        "no paired proof for this ID": 323,
+        "needs bridge": 188,
+        "unwired slot": 132,
+        "claim review": 12,
+        "no verified adapter": 116,
+        "technical vocabulary": 9,
+        "preserve v4.2": 52,
+        "defer consumer": 8,
+        "needs prose review": 4
+      },
+      "closing": {
+        "total": 332,
+        "needs use and fixture review": 70,
+        "pending approval": 332,
+        "no sidecar": 325,
+        "no paired proof for this ID": 325,
+        "needs bridge": 75,
+        "no verified adapter": 239,
+        "preserve v4.2": 180,
+        "unwired slot": 16,
+        "unavailable field": 8,
+        "test-only, needs human review": 7,
+        "test only": 7,
+        "technical vocabulary": 1
+      },
+      "reaction": {
+        "total": 620,
+        "test-only, needs human review": 151,
+        "pending approval": 620,
+        "test only": 151,
+        "needs use and fixture review": 286,
+        "no sidecar": 469,
+        "no paired proof for this ID": 469,
+        "needs prose review": 13,
+        "claim review": 18,
+        "needs bridge": 123,
+        "no verified adapter": 129,
+        "technical vocabulary": 4,
+        "unwired slot": 41,
+        "preserve v4.2": 47,
+        "unavailable field": 1
+      },
+      "opening": {
+        "total": 47,
+        "test-only, needs human review": 45,
+        "pending approval": 47,
+        "test only": 45,
+        "needs use and fixture review": 2,
+        "no sidecar": 2,
+        "no paired proof for this ID": 2
+      },
+      "turning-point": {
+        "total": 104,
+        "test-only, needs human review": 36,
+        "pending approval": 104,
+        "test only": 36,
+        "needs bridge": 47,
+        "unwired slot": 47,
+        "unavailable field": 47,
+        "no sidecar": 68,
+        "no paired proof for this ID": 68,
+        "needs use and fixture review": 8,
+        "needs prose review": 1,
+        "technical vocabulary": 1,
+        "preserve v4.2": 12,
+        "no verified adapter": 12
+      },
+      "transition": {
+        "total": 174,
+        "needs use and fixture review": 24,
+        "pending approval": 174,
+        "no sidecar": 174,
+        "no paired proof for this ID": 174,
+        "needs bridge": 102,
+        "unwired slot": 102,
+        "unavailable field": 24,
+        "preserve v4.2": 48,
+        "no verified adapter": 48
+      },
+      "character": {
+        "total": 88,
+        "test-only, needs human review": 34,
+        "pending approval": 88,
+        "test only": 34,
+        "needs use and fixture review": 42,
+        "no sidecar": 54,
+        "no paired proof for this ID": 54,
+        "needs bridge": 12,
+        "unwired slot": 12
+      },
+      "comparison": {
+        "total": 128,
+        "needs use and fixture review": 21,
+        "pending approval": 128,
+        "no sidecar": 37,
+        "no paired proof for this ID": 37,
+        "test-only, needs human review": 91,
+        "test only": 91,
+        "needs prose review": 2,
+        "technical vocabulary": 2,
+        "needs bridge": 14,
+        "no verified adapter": 4,
+        "unavailable field": 10,
+        "claim review": 1
+      }
+    },
+    "route": {
+      "tactical.fork": {
+        "total": 50,
+        "test-only, needs human review": 32,
+        "pending approval": 50,
+        "test only": 32,
+        "needs use and fixture review": 10,
+        "no sidecar": 18,
+        "no paired proof for this ID": 18,
+        "needs bridge": 8,
+        "unwired slot": 8
+      },
+      "tactical.royal-fork": {
+        "total": 24,
+        "needs bridge": 24,
+        "no verified adapter": 24,
+        "pending approval": 24,
+        "no sidecar": 24,
+        "no paired proof for this ID": 24,
+        "claim review": 1
+      },
+      "tactical.family-fork": {
+        "total": 24,
+        "needs bridge": 24,
+        "no verified adapter": 24,
+        "pending approval": 24,
+        "no sidecar": 24,
+        "no paired proof for this ID": 24,
+        "technical vocabulary": 1
+      },
+      "tactical.multiple-fork": {
+        "total": 24,
+        "needs bridge": 24,
+        "no verified adapter": 24,
+        "pending approval": 24,
+        "no sidecar": 24,
+        "no paired proof for this ID": 24
+      },
+      "tactical.absolute-pin": {
+        "total": 23,
+        "test-only, needs human review": 15,
+        "pending approval": 23,
+        "test only": 15,
+        "needs bridge": 8,
+        "unwired slot": 8,
+        "unavailable field": 4,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8
+      },
+      "tactical.relative-pin": {
+        "total": 23,
+        "test-only, needs human review": 12,
+        "pending approval": 23,
+        "test only": 12,
+        "needs use and fixture review": 3,
+        "no sidecar": 11,
+        "no paired proof for this ID": 11,
+        "needs bridge": 8,
+        "unwired slot": 8,
+        "unavailable field": 4
+      },
+      "tactical.skewer": {
+        "total": 23,
+        "test-only, needs human review": 15,
+        "pending approval": 23,
+        "test only": 15,
+        "needs bridge": 8,
+        "unwired slot": 8,
+        "unavailable field": 4,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8
+      },
+      "tactical.discovered-attack": {
+        "total": 44,
+        "test-only, needs human review": 29,
+        "pending approval": 44,
+        "test only": 29,
+        "needs use and fixture review": 7,
+        "no sidecar": 15,
+        "no paired proof for this ID": 15,
+        "needs bridge": 8,
+        "unwired slot": 8,
+        "unavailable field": 8
+      },
+      "tactical.discovered-check": {
+        "total": 23,
+        "test-only, needs human review": 15,
+        "pending approval": 23,
+        "test only": 15,
+        "needs bridge": 8,
+        "unwired slot": 8,
+        "unavailable field": 4,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8
+      },
+      "tactical.double-check": {
+        "total": 24,
+        "test-only, needs human review": 15,
+        "pending approval": 24,
+        "test only": 15,
+        "needs bridge": 8,
+        "unwired slot": 8,
+        "unavailable field": 4,
+        "no sidecar": 9,
+        "no paired proof for this ID": 9,
+        "needs use and fixture review": 1
+      },
+      "tactical.remove-defender": {
+        "total": 32,
+        "needs use and fixture review": 32,
+        "pending approval": 32,
+        "no sidecar": 32,
+        "no paired proof for this ID": 32
+      },
+      "tactical.pinned-defender": {
+        "total": 33,
+        "needs bridge": 33,
+        "no verified adapter": 33,
+        "pending approval": 33,
+        "no sidecar": 33,
+        "no paired proof for this ID": 33
+      },
+      "tactical.zwischencheck": {
+        "total": 30,
+        "needs use and fixture review": 30,
+        "pending approval": 30,
+        "no sidecar": 30,
+        "no paired proof for this ID": 30
+      },
+      "tactical.temporary-sacrifice": {
+        "total": 38,
+        "needs use and fixture review": 28,
+        "pending approval": 38,
+        "no sidecar": 28,
+        "no paired proof for this ID": 28,
+        "test-only, needs human review": 10,
+        "test only": 10
+      },
+      "tactical.material-offer": {
+        "total": 23,
+        "needs use and fixture review": 15,
+        "pending approval": 23,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23,
+        "needs bridge": 8,
+        "unwired slot": 8,
+        "unavailable field": 4
+      },
+      "tactical.quiet-tactical-move": {
+        "total": 23,
+        "needs bridge": 23,
+        "no verified adapter": 23,
+        "pending approval": 23,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23
+      },
+      "tactical.overloading": {
+        "total": 30,
+        "test-only, needs human review": 4,
+        "pending approval": 30,
+        "test only": 4,
+        "needs use and fixture review": 18,
+        "no sidecar": 26,
+        "no paired proof for this ID": 26,
+        "needs bridge": 8,
+        "unwired slot": 8
+      },
+      "tactical.deflection": {
+        "total": 26,
+        "needs use and fixture review": 26,
+        "pending approval": 26,
+        "no sidecar": 26,
+        "no paired proof for this ID": 26
+      },
+      "tactical.interference": {
+        "total": 25,
+        "needs use and fixture review": 21,
+        "pending approval": 25,
+        "no sidecar": 25,
+        "no paired proof for this ID": 25,
+        "needs bridge": 4,
+        "unwired slot": 4
+      },
+      "tactical.square-clearance": {
+        "total": 24,
+        "needs use and fixture review": 24,
+        "pending approval": 24,
+        "no sidecar": 24,
+        "no paired proof for this ID": 24
+      },
+      "tactical.battery": {
+        "total": 23,
+        "test-only, needs human review": 14,
+        "pending approval": 23,
+        "test only": 14,
+        "needs bridge": 8,
+        "unwired slot": 8,
+        "unavailable field": 4,
+        "no sidecar": 9,
+        "no paired proof for this ID": 9,
+        "needs use and fixture review": 1
+      },
+      "tactical.cross-pin": {
+        "total": 23,
+        "needs bridge": 23,
+        "no verified adapter": 23,
+        "pending approval": 23,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23
+      },
+      "tactical.x-ray": {
+        "total": 25,
+        "needs use and fixture review": 25,
+        "pending approval": 25,
+        "no sidecar": 25,
+        "no paired proof for this ID": 25
+      },
+      "tactical.two-piece-double-threat": {
+        "total": 24,
+        "needs bridge": 24,
+        "no verified adapter": 24,
+        "pending approval": 24,
+        "no sidecar": 24,
+        "no paired proof for this ID": 24,
+        "claim review": 1
+      },
+      "tactical.zwischenzug": {
+        "total": 26,
+        "needs use and fixture review": 26,
+        "pending approval": 26,
+        "no sidecar": 26,
+        "no paired proof for this ID": 26
+      },
+      "tactical.countercheck": {
+        "total": 31,
+        "test-only, needs human review": 18,
+        "pending approval": 31,
+        "test only": 18,
+        "needs bridge": 12,
+        "unwired slot": 12,
+        "unavailable field": 4,
+        "no sidecar": 13,
+        "no paired proof for this ID": 13,
+        "needs use and fixture review": 1
+      },
+      "tactical.delay-recapture": {
+        "total": 31,
+        "needs bridge": 31,
+        "no verified adapter": 31,
+        "pending approval": 31,
+        "no sidecar": 31,
+        "no paired proof for this ID": 31
+      },
+      "tactical.break-pin": {
+        "total": 21,
+        "test-only, needs human review": 8,
+        "pending approval": 21,
+        "test only": 8,
+        "needs use and fixture review": 5,
+        "no sidecar": 13,
+        "no paired proof for this ID": 13,
+        "needs bridge": 8,
+        "unwired slot": 8,
+        "claim review": 1
+      },
+      "tactical.interposition": {
+        "total": 21,
+        "needs use and fixture review": 5,
+        "pending approval": 21,
+        "no sidecar": 17,
+        "no paired proof for this ID": 17,
+        "needs bridge": 12,
+        "unwired slot": 12,
+        "test-only, needs human review": 4,
+        "test only": 4
+      },
+      "tactical.decoy": {
+        "total": 24,
+        "needs use and fixture review": 20,
+        "pending approval": 24,
+        "no sidecar": 24,
+        "no paired proof for this ID": 24,
+        "needs bridge": 4,
+        "unwired slot": 4
+      },
+      "mate.checkmate": {
+        "total": 18,
+        "test-only, needs human review": 10,
+        "pending approval": 18,
+        "test only": 10,
+        "needs use and fixture review": 8,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8
+      },
+      "mate.back-rank-mate": {
+        "total": 16,
+        "test-only, needs human review": 10,
+        "pending approval": 16,
+        "test only": 10,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 6,
+        "no paired proof for this ID": 6,
+        "needs use and fixture review": 2
+      },
+      "mate.smothered-mate": {
+        "total": 15,
+        "test-only, needs human review": 11,
+        "pending approval": 15,
+        "test only": 11,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 4,
+        "no paired proof for this ID": 4
+      },
+      "mate.underpromotion-mate": {
+        "total": 16,
+        "needs bridge": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16
+      },
+      "mate.engine-mate": {
+        "total": 16,
+        "needs bridge": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16,
+        "technical vocabulary": 1
+      },
+      "mate.mate-allowed": {
+        "total": 16,
+        "needs bridge": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16,
+        "technical vocabulary": 2
+      },
+      "mate.mate-missed": {
+        "total": 16,
+        "needs bridge": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16
+      },
+      "mate.mate-avoided": {
+        "total": 16,
+        "needs bridge": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16
+      },
+      "mate.ladder-mate": {
+        "total": 18,
+        "test-only, needs human review": 12,
+        "pending approval": 18,
+        "test only": 12,
+        "needs use and fixture review": 2,
+        "no sidecar": 6,
+        "no paired proof for this ID": 6,
+        "needs bridge": 4,
+        "unwired slot": 4
+      },
+      "mate.arabian-mate": {
+        "total": 16,
+        "test-only, needs human review": 11,
+        "pending approval": 16,
+        "test only": 11,
+        "needs use and fixture review": 1,
+        "no sidecar": 5,
+        "no paired proof for this ID": 5,
+        "needs bridge": 4,
+        "unwired slot": 4
+      },
+      "mate.anastasia-mate": {
+        "total": 17,
+        "test-only, needs human review": 13,
+        "pending approval": 17,
+        "test only": 13,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 4,
+        "no paired proof for this ID": 4
+      },
+      "mate.boden-mate": {
+        "total": 17,
+        "test-only, needs human review": 13,
+        "pending approval": 17,
+        "test only": 13,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 4,
+        "no paired proof for this ID": 4
+      },
+      "mate.epaulette-mate": {
+        "total": 16,
+        "test-only, needs human review": 11,
+        "pending approval": 16,
+        "test only": 11,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 5,
+        "no paired proof for this ID": 5,
+        "needs use and fixture review": 1
+      },
+      "mate.dovetail-mate": {
+        "total": 16,
+        "needs prose review": 3,
+        "pending approval": 16,
+        "no sidecar": 7,
+        "blocked flights are orthogonal to the king": 4,
+        "no paired proof for this ID": 7,
+        "test-only, needs human review": 9,
+        "test only": 9,
+        "needs bridge": 4,
+        "unwired slot": 4
+      },
+      "mate.scholar-mate": {
+        "total": 17,
+        "needs bridge": 17,
+        "no verified adapter": 17,
+        "pending approval": 17,
+        "no sidecar": 17,
+        "no paired proof for this ID": 17
+      },
+      "mate.legal-mate": {
+        "total": 16,
+        "needs bridge": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16
+      },
+      "mate.opera-mate": {
+        "total": 15,
+        "needs bridge": 15,
+        "no verified adapter": 15,
+        "pending approval": 15,
+        "no sidecar": 15,
+        "no paired proof for this ID": 15,
+        "technical vocabulary": 1
+      },
+      "mate.greco-mate": {
+        "total": 16,
+        "test-only, needs human review": 8,
+        "pending approval": 16,
+        "test only": 8,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8,
+        "needs use and fixture review": 4,
+        "technical vocabulary": 1
+      },
+      "mate.morphy-mate": {
+        "total": 17,
+        "test-only, needs human review": 8,
+        "pending approval": 17,
+        "test only": 8,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 9,
+        "no paired proof for this ID": 9,
+        "needs use and fixture review": 5
+      },
+      "mate.swallows-tail-mate": {
+        "total": 16,
+        "test-only, needs human review": 8,
+        "pending approval": 16,
+        "test only": 8,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8,
+        "needs use and fixture review": 4
+      },
+      "mate.hook-mate": {
+        "total": 17,
+        "test-only, needs human review": 8,
+        "pending approval": 17,
+        "test only": 8,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 9,
+        "no paired proof for this ID": 9,
+        "needs use and fixture review": 5
+      },
+      "mate.damiano-mate": {
+        "total": 16,
+        "test-only, needs human review": 8,
+        "pending approval": 16,
+        "test only": 8,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8,
+        "needs use and fixture review": 4
+      },
+      "mate.lolli-mate": {
+        "total": 16,
+        "test-only, needs human review": 8,
+        "pending approval": 16,
+        "test only": 8,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8,
+        "needs use and fixture review": 4
+      },
+      "mate.suffocation-mate": {
+        "total": 16,
+        "test-only, needs human review": 8,
+        "pending approval": 16,
+        "test only": 8,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8,
+        "needs use and fixture review": 4,
+        "technical vocabulary": 1
+      },
+      "mate.two-bishop-mate": {
+        "total": 16,
+        "test-only, needs human review": 8,
+        "pending approval": 16,
+        "test only": 8,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8,
+        "needs use and fixture review": 4
+      },
+      "mate.bishop-knight-mate": {
+        "total": 16,
+        "test-only, needs human review": 8,
+        "pending approval": 16,
+        "test only": 8,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8,
+        "needs use and fixture review": 4
+      },
+      "mate.queen-knight-mate": {
+        "total": 16,
+        "test-only, needs human review": 8,
+        "pending approval": 16,
+        "test only": 8,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8,
+        "needs use and fixture review": 4,
+        "technical vocabulary": 1
+      },
+      "mate.queen-bishop-mate": {
+        "total": 16,
+        "test-only, needs human review": 8,
+        "pending approval": 16,
+        "test only": 8,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8,
+        "needs use and fixture review": 4
+      },
+      "mate.pawn-mate": {
+        "total": 17,
+        "test-only, needs human review": 9,
+        "pending approval": 17,
+        "test only": 9,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8,
+        "needs use and fixture review": 4
+      },
+      "mate.fools-mate": {
+        "total": 15,
+        "preserve v4.2": 15,
+        "no verified adapter": 15,
+        "pending approval": 15,
+        "no sidecar": 15,
+        "no paired proof for this ID": 15
+      },
+      "mate.discovered-mate": {
+        "total": 15,
+        "preserve v4.2": 15,
+        "no verified adapter": 15,
+        "pending approval": 15,
+        "no sidecar": 15,
+        "no paired proof for this ID": 15
+      },
+      "mate.en-passant-mate": {
+        "total": 15,
+        "preserve v4.2": 15,
+        "no verified adapter": 15,
+        "pending approval": 15,
+        "no sidecar": 15,
+        "no paired proof for this ID": 15
+      },
+      "mate.castle-mate": {
+        "total": 16,
+        "preserve v4.2": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16
+      },
+      "mate.mate-converted": {
+        "total": 16,
+        "preserve v4.2": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16
+      },
+      "mate.mate-delayed": {
+        "total": 17,
+        "preserve v4.2": 17,
+        "no verified adapter": 17,
+        "pending approval": 17,
+        "no sidecar": 17,
+        "no paired proof for this ID": 17,
+        "technical vocabulary": 2
+      },
+      "promotion.promotion": {
+        "total": 15,
+        "test-only, needs human review": 10,
+        "pending approval": 15,
+        "test only": 10,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 5,
+        "no paired proof for this ID": 5,
+        "needs use and fixture review": 1
+      },
+      "promotion.underpromotion": {
+        "total": 17,
+        "test-only, needs human review": 13,
+        "pending approval": 17,
+        "test only": 13,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 4,
+        "no paired proof for this ID": 4
+      },
+      "promotion.underpromotion-mate": {
+        "total": 16,
+        "needs bridge": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16
+      },
+      "promotion.en-passant": {
+        "total": 15,
+        "test-only, needs human review": 11,
+        "pending approval": 15,
+        "test only": 11,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 4,
+        "no paired proof for this ID": 4
+      },
+      "promotion.en-passant-discovery": {
+        "total": 16,
+        "needs bridge": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16,
+        "technical vocabulary": 1
+      },
+      "promotion.pawn-race": {
+        "total": 16,
+        "needs bridge": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16
+      },
+      "promotion.passed-pawn": {
+        "total": 16,
+        "needs use and fixture review": 2,
+        "pending approval": 16,
+        "no sidecar": 7,
+        "no paired proof for this ID": 7,
+        "test-only, needs human review": 9,
+        "test only": 9,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "needs prose review": 1,
+        "claim review": 1
+      },
+      "promotion.protected-passer": {
+        "total": 16,
+        "test-only, needs human review": 12,
+        "pending approval": 16,
+        "test only": 12,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 4,
+        "no paired proof for this ID": 4,
+        "claim review": 1
+      },
+      "promotion.connected-passers": {
+        "total": 16,
+        "test-only, needs human review": 11,
+        "pending approval": 16,
+        "test only": 11,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 5,
+        "no paired proof for this ID": 5,
+        "needs use and fixture review": 1
+      },
+      "promotion.underpromotion-avoids-stalemate": {
+        "total": 16,
+        "preserve v4.2": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16
+      },
+      "promotion.underpromotion-knight-fork": {
+        "total": 16,
+        "preserve v4.2": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16,
+        "technical vocabulary": 1,
+        "claim review": 2
+      },
+      "defence.stalemate": {
+        "total": 16,
+        "test-only, needs human review": 12,
+        "pending approval": 16,
+        "test only": 12,
+        "needs use and fixture review": 4,
+        "no sidecar": 4,
+        "no paired proof for this ID": 4
+      },
+      "defence.insufficient-material": {
+        "total": 16,
+        "test-only, needs human review": 12,
+        "pending approval": 16,
+        "test only": 12,
+        "needs use and fixture review": 4,
+        "no sidecar": 4,
+        "no paired proof for this ID": 4
+      },
+      "defence.defensive-prevention": {
+        "total": 15,
+        "needs bridge": 15,
+        "no verified adapter": 15,
+        "pending approval": 15,
+        "no sidecar": 15,
+        "no paired proof for this ID": 15
+      },
+      "defence.blockade-passer": {
+        "total": 16,
+        "test-only, needs human review": 12,
+        "pending approval": 16,
+        "test only": 12,
+        "needs bridge": 4,
+        "unwired slot": 4,
+        "no sidecar": 4,
+        "no paired proof for this ID": 4
+      },
+      "defence.perpetual": {
+        "total": 16,
+        "preserve v4.2": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16
+      },
+      "defence.threefold-claim": {
+        "total": 16,
+        "preserve v4.2": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16
+      },
+      "defence.fivefold": {
+        "total": 16,
+        "preserve v4.2": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16,
+        "technical vocabulary": 1
+      },
+      "defence.fifty-move-claim": {
+        "total": 15,
+        "preserve v4.2": 15,
+        "no verified adapter": 15,
+        "pending approval": 15,
+        "no sidecar": 15,
+        "no paired proof for this ID": 15
+      },
+      "defence.seventy-five-move": {
+        "total": 15,
+        "preserve v4.2": 15,
+        "no verified adapter": 15,
+        "pending approval": 15,
+        "no sidecar": 15,
+        "no paired proof for this ID": 15
+      },
+      "defence.legal-draw-claim": {
+        "total": 16,
+        "preserve v4.2": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16,
+        "technical vocabulary": 1
+      },
+      "position.isolated-pawn": {
+        "total": 19,
+        "test-only, needs human review": 16,
+        "pending approval": 19,
+        "test only": 16,
+        "needs use and fixture review": 1,
+        "no sidecar": 3,
+        "no paired proof for this ID": 3,
+        "needs prose review": 2,
+        "claim review": 2
+      },
+      "position.doubled-pawns": {
+        "total": 20,
+        "test-only, needs human review": 18,
+        "pending approval": 20,
+        "test only": 18,
+        "needs use and fixture review": 2,
+        "no sidecar": 2,
+        "no paired proof for this ID": 2
+      },
+      "position.pawn-islands": {
+        "total": 19,
+        "needs bridge": 19,
+        "no verified adapter": 19,
+        "pending approval": 19,
+        "no sidecar": 19,
+        "no paired proof for this ID": 19,
+        "claim review": 1
+      },
+      "position.pawn-chain": {
+        "total": 20,
+        "test-only, needs human review": 18,
+        "pending approval": 20,
+        "test only": 18,
+        "needs use and fixture review": 2,
+        "no sidecar": 2,
+        "no paired proof for this ID": 2
+      },
+      "position.bishop-pair": {
+        "total": 20,
+        "needs bridge": 20,
+        "no verified adapter": 20,
+        "pending approval": 20,
+        "no sidecar": 20,
+        "no paired proof for this ID": 20
+      },
+      "position.central-control": {
+        "total": 20,
+        "test-only, needs human review": 19,
+        "pending approval": 20,
+        "test only": 19,
+        "needs use and fixture review": 1,
+        "no sidecar": 1,
+        "no paired proof for this ID": 1
+      },
+      "position.open-file": {
+        "total": 20,
+        "test-only, needs human review": 15,
+        "pending approval": 20,
+        "test only": 15,
+        "needs use and fixture review": 4,
+        "no sidecar": 5,
+        "no paired proof for this ID": 5,
+        "needs prose review": 1,
+        "claim review": 1
+      },
+      "position.semi-open-file": {
+        "total": 20,
+        "test-only, needs human review": 19,
+        "pending approval": 20,
+        "test only": 19,
+        "needs prose review": 1,
+        "claim review": 1,
+        "no sidecar": 1,
+        "no paired proof for this ID": 1
+      },
+      "position.seventh-rank": {
+        "total": 19,
+        "test-only, needs human review": 16,
+        "pending approval": 19,
+        "test only": 16,
+        "needs prose review": 2,
+        "claim review": 2,
+        "no sidecar": 3,
+        "no paired proof for this ID": 3,
+        "needs use and fixture review": 1
+      },
+      "position.doubled-rooks": {
+        "total": 20,
+        "test-only, needs human review": 16,
+        "pending approval": 20,
+        "test only": 16,
+        "needs use and fixture review": 3,
+        "no sidecar": 4,
+        "no paired proof for this ID": 4,
+        "needs prose review": 1,
+        "claim review": 1
+      },
+      "position.hanging-pawns": {
+        "total": 20,
+        "test-only, needs human review": 16,
+        "pending approval": 20,
+        "test only": 16,
+        "needs use and fixture review": 3,
+        "no sidecar": 4,
+        "no paired proof for this ID": 4,
+        "needs prose review": 1,
+        "claim review": 1
+      },
+      "position.outpost": {
+        "total": 21,
+        "test-only, needs human review": 18,
+        "pending approval": 21,
+        "test only": 18,
+        "needs use and fixture review": 2,
+        "no sidecar": 3,
+        "no paired proof for this ID": 3,
+        "needs prose review": 1,
+        "claim review": 1
+      },
+      "position.backward-pawn": {
+        "total": 21,
+        "needs bridge": 21,
+        "no verified adapter": 21,
+        "pending approval": 21,
+        "no sidecar": 21,
+        "no paired proof for this ID": 21,
+        "claim review": 2
+      },
+      "position.king-safety": {
+        "total": 20,
+        "test-only, needs human review": 14,
+        "pending approval": 20,
+        "test only": 14,
+        "needs prose review": 3,
+        "claim review": 3,
+        "no sidecar": 6,
+        "no paired proof for this ID": 6,
+        "needs use and fixture review": 3
+      },
+      "position.development": {
+        "total": 20,
+        "preserve v4.2": 20,
+        "no verified adapter": 20,
+        "pending approval": 20,
+        "no sidecar": 20,
+        "no paired proof for this ID": 20
+      },
+      "position.connected-rooks": {
+        "total": 18,
+        "preserve v4.2": 18,
+        "no verified adapter": 18,
+        "pending approval": 18,
+        "no sidecar": 18,
+        "no paired proof for this ID": 18,
+        "technical vocabulary": 1
+      },
+      "position.limited-king-cover": {
+        "total": 20,
+        "preserve v4.2": 20,
+        "no verified adapter": 20,
+        "pending approval": 20,
+        "no sidecar": 20,
+        "no paired proof for this ID": 20,
+        "claim review": 2
+      },
+      "endgame.opposition": {
+        "total": 16,
+        "test-only, needs human review": 11,
+        "pending approval": 16,
+        "test only": 11,
+        "needs prose review": 1,
+        "claim review": 2,
+        "no sidecar": 5,
+        "no paired proof for this ID": 5,
+        "needs bridge": 4,
+        "unwired slot": 4
+      },
+      "endgame.pawn-race": {
+        "total": 16,
+        "needs bridge": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16,
+        "claim review": 3
+      },
+      "endgame.rook-behind-passer": {
+        "total": 16,
+        "test-only, needs human review": 8,
+        "pending approval": 16,
+        "test only": 8,
+        "needs use and fixture review": 4,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8,
+        "needs bridge": 4,
+        "unwired slot": 4
+      },
+      "endgame.opposite-bishops": {
+        "total": 16,
+        "needs bridge": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16,
+        "claim review": 1
+      },
+      "endgame.rook-cutoff": {
+        "total": 16,
+        "needs bridge": 16,
+        "no verified adapter": 16,
+        "claim review": 2,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16,
+        "technical vocabulary": 1
+      },
+      "endgame.distant-opposition": {
+        "total": 16,
+        "defer consumer": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16,
+        "claim review": 1
+      },
+      "endgame.wrong-bishop-rook-pawn": {
+        "total": 17,
+        "defer consumer": 17,
+        "no verified adapter": 17,
+        "pending approval": 17,
+        "no sidecar": 17,
+        "no paired proof for this ID": 17,
+        "claim review": 1,
+        "technical vocabulary": 1
+      },
+      "endgame.king-activity": {
+        "total": 15,
+        "preserve v4.2": 15,
+        "no verified adapter": 15,
+        "pending approval": 15,
+        "no sidecar": 15,
+        "no paired proof for this ID": 15,
+        "claim review": 3
+      },
+      "endgame.king-support": {
+        "total": 15,
+        "preserve v4.2": 15,
+        "no verified adapter": 15,
+        "pending approval": 15,
+        "no sidecar": 15,
+        "no paired proof for this ID": 15,
+        "claim review": 1
+      },
+      "endgame.endgame-simplification": {
+        "total": 16,
+        "preserve v4.2": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16
+      },
+      "lifecycle.available": {
+        "total": 15,
+        "needs bridge": 15,
+        "no verified adapter": 15,
+        "pending approval": 15,
+        "no sidecar": 15,
+        "no paired proof for this ID": 15
+      },
+      "lifecycle.created": {
+        "total": 16,
+        "needs bridge": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16
+      },
+      "lifecycle.executed": {
+        "total": 16,
+        "needs bridge": 16,
+        "no verified adapter": 16,
+        "pending approval": 16,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16
+      },
+      "lifecycle.missed": {
+        "total": 24,
+        "needs bridge": 20,
+        "unwired slot": 20,
+        "pending approval": 24,
+        "no sidecar": 24,
+        "no paired proof for this ID": 24,
+        "needs use and fixture review": 4,
+        "technical vocabulary": 2
+      },
+      "lifecycle.allowed": {
+        "total": 24,
+        "needs bridge": 16,
+        "unwired slot": 16,
+        "pending approval": 24,
+        "no sidecar": 24,
+        "no paired proof for this ID": 24,
+        "needs use and fixture review": 8
+      },
+      "lifecycle.prevented": {
+        "total": 23,
+        "needs bridge": 15,
+        "unwired slot": 15,
+        "pending approval": 23,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23,
+        "needs use and fixture review": 8
+      },
+      "lifecycle.continued": {
+        "total": 37,
+        "needs bridge": 17,
+        "unwired slot": 17,
+        "pending approval": 37,
+        "no sidecar": 34,
+        "no paired proof for this ID": 34,
+        "needs use and fixture review": 14,
+        "test-only, needs human review": 3,
+        "test only": 3,
+        "technical vocabulary": 4,
+        "needs prose review": 3,
+        "claim review": 1
+      },
+      "lifecycle.refuted": {
+        "total": 33,
+        "needs bridge": 16,
+        "unwired slot": 16,
+        "pending approval": 33,
+        "no sidecar": 30,
+        "no paired proof for this ID": 30,
+        "needs use and fixture review": 13,
+        "test-only, needs human review": 3,
+        "test only": 3,
+        "needs prose review": 1,
+        "technical vocabulary": 1
+      },
+      "grade.brilliant": {
+        "total": 42,
+        "test-only, needs human review": 36,
+        "pending approval": 42,
+        "test only": 36,
+        "needs use and fixture review": 4,
+        "no sidecar": 6,
+        "no paired proof for this ID": 6,
+        "needs prose review": 2,
+        "claim review": 2
+      },
+      "grade.great": {
+        "total": 39,
+        "test-only, needs human review": 30,
+        "pending approval": 39,
+        "test only": 30,
+        "needs use and fixture review": 8,
+        "no sidecar": 9,
+        "no paired proof for this ID": 9,
+        "needs prose review": 1,
+        "claim review": 1
+      },
+      "grade.best": {
+        "total": 52,
+        "test-only, needs human review": 37,
+        "pending approval": 52,
+        "test only": 37,
+        "needs use and fixture review": 15,
+        "no sidecar": 15,
+        "no paired proof for this ID": 15
+      },
+      "grade.excellent": {
+        "total": 37,
+        "test-only, needs human review": 21,
+        "pending approval": 37,
+        "test only": 21,
+        "needs use and fixture review": 15,
+        "no sidecar": 16,
+        "no paired proof for this ID": 16,
+        "needs prose review": 1,
+        "claim review": 1
+      },
+      "grade.good": {
+        "total": 47,
+        "test-only, needs human review": 27,
+        "pending approval": 47,
+        "test only": 27,
+        "needs use and fixture review": 20,
+        "no sidecar": 20,
+        "no paired proof for this ID": 20
+      },
+      "grade.book": {
+        "total": 40,
+        "needs use and fixture review": 39,
+        "pending approval": 40,
+        "no sidecar": 40,
+        "no paired proof for this ID": 40,
+        "needs prose review": 1,
+        "claim review": 1
+      },
+      "grade.forced": {
+        "total": 36,
+        "needs use and fixture review": 32,
+        "pending approval": 36,
+        "no sidecar": 36,
+        "no paired proof for this ID": 36,
+        "needs prose review": 4,
+        "claim review": 4
+      },
+      "grade.inaccuracy": {
+        "total": 35,
+        "needs use and fixture review": 32,
+        "pending approval": 35,
+        "no sidecar": 35,
+        "no paired proof for this ID": 35,
+        "needs prose review": 3,
+        "claim review": 3
+      },
+      "grade.mistake": {
+        "total": 40,
+        "needs use and fixture review": 40,
+        "pending approval": 40,
+        "no sidecar": 40,
+        "no paired proof for this ID": 40
+      },
+      "grade.miss": {
+        "total": 39,
+        "needs use and fixture review": 39,
+        "pending approval": 39,
+        "no sidecar": 39,
+        "no paired proof for this ID": 39
+      },
+      "grade.blunder": {
+        "total": 43,
+        "needs use and fixture review": 42,
+        "pending approval": 43,
+        "no sidecar": 43,
+        "no paired proof for this ID": 43,
+        "needs prose review": 1,
+        "claim review": 1
+      },
+      "grade.catastrophe": {
+        "total": 35,
+        "needs bridge": 35,
+        "no verified adapter": 35,
+        "pending approval": 35,
+        "no sidecar": 35,
+        "no paired proof for this ID": 35,
+        "technical vocabulary": 1,
+        "claim review": 3
+      },
+      "grade.unrated": {
+        "total": 23,
+        "needs bridge": 23,
+        "no verified adapter": 23,
+        "pending approval": 23,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23,
+        "claim review": 2
+      },
+      "opening.identified": {
+        "total": 24,
+        "test-only, needs human review": 23,
+        "pending approval": 24,
+        "test only": 23,
+        "needs use and fixture review": 1,
+        "no sidecar": 1,
+        "no paired proof for this ID": 1
+      },
+      "opening.variation": {
+        "total": 23,
+        "test-only, needs human review": 22,
+        "pending approval": 23,
+        "test only": 22,
+        "needs use and fixture review": 1,
+        "no sidecar": 1,
+        "no paired proof for this ID": 1
+      },
+      "narrative.advantage": {
+        "total": 20,
+        "test-only, needs human review": 12,
+        "pending approval": 20,
+        "test only": 12,
+        "needs use and fixture review": 8,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8
+      },
+      "narrative.equaliser": {
+        "total": 20,
+        "test-only, needs human review": 12,
+        "pending approval": 20,
+        "test only": 12,
+        "needs use and fixture review": 8,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8
+      },
+      "narrative.reversal": {
+        "total": 20,
+        "test-only, needs human review": 12,
+        "pending approval": 20,
+        "test only": 12,
+        "needs use and fixture review": 8,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8
+      },
+      "narrative.reversals": {
+        "total": 27,
+        "test-only, needs human review": 9,
+        "pending approval": 27,
+        "test only": 9,
+        "needs bridge": 11,
+        "unwired slot": 11,
+        "no sidecar": 18,
+        "no paired proof for this ID": 18,
+        "needs use and fixture review": 7
+      },
+      "narrative.balanced": {
+        "total": 28,
+        "needs use and fixture review": 6,
+        "pending approval": 28,
+        "no sidecar": 18,
+        "no paired proof for this ID": 18,
+        "needs bridge": 12,
+        "unwired slot": 12,
+        "test-only, needs human review": 10,
+        "test only": 10
+      },
+      "narrative.conversion": {
+        "total": 28,
+        "needs bridge": 24,
+        "unwired slot": 24,
+        "unavailable field": 20,
+        "pending approval": 28,
+        "no sidecar": 28,
+        "no paired proof for this ID": 28,
+        "needs use and fixture review": 4
+      },
+      "narrative.short-mate": {
+        "total": 24,
+        "needs use and fixture review": 13,
+        "pending approval": 24,
+        "no sidecar": 17,
+        "no paired proof for this ID": 17,
+        "test-only, needs human review": 7,
+        "test only": 7,
+        "needs bridge": 4,
+        "unwired slot": 4
+      },
+      "narrative.termination-contradiction": {
+        "total": 24,
+        "needs bridge": 24,
+        "no verified adapter": 24,
+        "pending approval": 24,
+        "no sidecar": 24,
+        "no paired proof for this ID": 24
+      },
+      "narrative.comeback": {
+        "total": 27,
+        "needs use and fixture review": 2,
+        "pending approval": 27,
+        "no sidecar": 21,
+        "no paired proof for this ID": 21,
+        "needs bridge": 19,
+        "unwired slot": 19,
+        "unavailable field": 15,
+        "test-only, needs human review": 6,
+        "test only": 6
+      },
+      "narrative.failed-conversion": {
+        "total": 28,
+        "needs use and fixture review": 7,
+        "pending approval": 28,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23,
+        "needs bridge": 16,
+        "unwired slot": 16,
+        "unavailable field": 12,
+        "test-only, needs human review": 5,
+        "test only": 5
+      },
+      "narrative.gradual-advantage": {
+        "total": 28,
+        "needs use and fixture review": 16,
+        "pending approval": 28,
+        "no sidecar": 28,
+        "no paired proof for this ID": 28,
+        "needs bridge": 12,
+        "unwired slot": 12,
+        "unavailable field": 12
+      },
+      "narrative.decisive-swing": {
+        "total": 28,
+        "needs bridge": 28,
+        "unwired slot": 28,
+        "unavailable field": 16,
+        "pending approval": 28,
+        "no sidecar": 28,
+        "no paired proof for this ID": 28
+      },
+      "narrative.endgame-transition": {
+        "total": 27,
+        "needs bridge": 23,
+        "unwired slot": 23,
+        "pending approval": 27,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23,
+        "test-only, needs human review": 4,
+        "test only": 4,
+        "unavailable field": 4
+      },
+      "narrative.tactical-episode": {
+        "total": 37,
+        "needs bridge": 28,
+        "unwired slot": 28,
+        "pending approval": 37,
+        "no sidecar": 37,
+        "no paired proof for this ID": 37,
+        "needs use and fixture review": 8,
+        "needs prose review": 1,
+        "technical vocabulary": 1
+      },
+      "narrative.resignation": {
+        "total": 23,
+        "preserve v4.2": 23,
+        "no verified adapter": 23,
+        "pending approval": 23,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23
+      },
+      "narrative.timeout": {
+        "total": 27,
+        "preserve v4.2": 27,
+        "no verified adapter": 27,
+        "pending approval": 27,
+        "no sidecar": 27,
+        "no paired proof for this ID": 27
+      },
+      "narrative.agreed-draw": {
+        "total": 22,
+        "preserve v4.2": 22,
+        "no verified adapter": 22,
+        "pending approval": 22,
+        "no sidecar": 22,
+        "no paired proof for this ID": 22
+      },
+      "narrative.recorded-abandonment": {
+        "total": 23,
+        "preserve v4.2": 23,
+        "no verified adapter": 23,
+        "pending approval": 23,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23
+      },
+      "narrative.recorded-adjudication": {
+        "total": 23,
+        "preserve v4.2": 23,
+        "no verified adapter": 23,
+        "pending approval": 23,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23
+      },
+      "narrative.unknown-ending": {
+        "total": 23,
+        "preserve v4.2": 23,
+        "no verified adapter": 23,
+        "pending approval": 23,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23,
+        "technical vocabulary": 1
+      },
+      "narrative.draw-offer": {
+        "total": 20,
+        "preserve v4.2": 20,
+        "no verified adapter": 20,
+        "pending approval": 20,
+        "no sidecar": 20,
+        "no paired proof for this ID": 20
+      },
+      "narrative.draw-acceptance": {
+        "total": 23,
+        "preserve v4.2": 23,
+        "no verified adapter": 23,
+        "pending approval": 23,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23
+      },
+      "narrative.draw-decline": {
+        "total": 20,
+        "preserve v4.2": 20,
+        "no verified adapter": 20,
+        "pending approval": 20,
+        "no sidecar": 20,
+        "no paired proof for this ID": 20
+      },
+      "narrative.rare-move": {
+        "total": 20,
+        "preserve v4.2": 20,
+        "no verified adapter": 20,
+        "pending approval": 20,
+        "no sidecar": 20,
+        "no paired proof for this ID": 20
+      },
+      "delivery.quiet-evidence": {
+        "total": 31,
+        "needs bridge": 24,
+        "unwired slot": 24,
+        "pending approval": 31,
+        "no sidecar": 24,
+        "no paired proof for this ID": 24,
+        "test-only, needs human review": 7,
+        "test only": 7
+      },
+      "delivery.first-move-purpose": {
+        "total": 19,
+        "needs use and fixture review": 8,
+        "pending approval": 19,
+        "no sidecar": 8,
+        "no paired proof for this ID": 8,
+        "test-only, needs human review": 11,
+        "test only": 11
+      },
+      "delivery.tactical-connection": {
+        "total": 58,
+        "test-only, needs human review": 41,
+        "pending approval": 58,
+        "test only": 41,
+        "needs use and fixture review": 17,
+        "no sidecar": 17,
+        "no paired proof for this ID": 17
+      },
+      "delivery.alternative-line": {
+        "total": 26,
+        "needs use and fixture review": 5,
+        "pending approval": 26,
+        "no sidecar": 6,
+        "no paired proof for this ID": 6,
+        "test-only, needs human review": 20,
+        "test only": 20,
+        "needs prose review": 1,
+        "technical vocabulary": 1
+      },
+      "delivery.ending-close": {
+        "total": 19,
+        "needs bridge": 19,
+        "no verified adapter": 19,
+        "pending approval": 19,
+        "no sidecar": 19,
+        "no paired proof for this ID": 19
+      },
+      "delivery.contextual-reaction": {
+        "total": 28,
+        "preserve v4.2": 28,
+        "no verified adapter": 28,
+        "pending approval": 28,
+        "no sidecar": 28,
+        "no paired proof for this ID": 28
+      },
+      "delivery.optional-humour": {
+        "total": 19,
+        "preserve v4.2": 19,
+        "no verified adapter": 19,
+        "pending approval": 19,
+        "no sidecar": 19,
+        "no paired proof for this ID": 19
+      },
+      "variation.enter": {
+        "total": 23,
+        "needs bridge": 23,
+        "no verified adapter": 23,
+        "pending approval": 23,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23
+      },
+      "variation.retry-original": {
+        "total": 23,
+        "needs bridge": 23,
+        "no verified adapter": 23,
+        "pending approval": 23,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23,
+        "technical vocabulary": 1
+      },
+      "variation.continue-board": {
+        "total": 31,
+        "needs bridge": 31,
+        "no verified adapter": 31,
+        "pending approval": 31,
+        "no sidecar": 31,
+        "no paired proof for this ID": 31
+      },
+      "variation.from-engine-demonstration": {
+        "total": 32,
+        "needs bridge": 32,
+        "no verified adapter": 32,
+        "pending approval": 32,
+        "no sidecar": 32,
+        "no paired proof for this ID": 32
+      },
+      "variation.stronger": {
+        "total": 32,
+        "test-only, needs human review": 27,
+        "pending approval": 32,
+        "test only": 27,
+        "needs use and fixture review": 5,
+        "no sidecar": 5,
+        "no paired proof for this ID": 5
+      },
+      "variation.near-equivalent": {
+        "total": 32,
+        "test-only, needs human review": 27,
+        "pending approval": 32,
+        "test only": 27,
+        "needs use and fixture review": 5,
+        "no sidecar": 5,
+        "no paired proof for this ID": 5
+      },
+      "variation.return-original": {
+        "total": 24,
+        "needs bridge": 24,
+        "no verified adapter": 24,
+        "pending approval": 24,
+        "no sidecar": 24,
+        "no paired proof for this ID": 24
+      },
+      "variation.insufficient-evidence": {
+        "total": 32,
+        "needs bridge": 32,
+        "no verified adapter": 32,
+        "pending approval": 32,
+        "no sidecar": 32,
+        "no paired proof for this ID": 32,
+        "technical vocabulary": 3
+      },
+      "variation.find-preferred": {
+        "total": 29,
+        "test-only, needs human review": 10,
+        "pending approval": 29,
+        "test only": 10,
+        "needs bridge": 17,
+        "unwired slot": 16,
+        "no sidecar": 19,
+        "no paired proof for this ID": 19,
+        "unavailable field": 9,
+        "technical vocabulary": 1,
+        "needs use and fixture review": 2
+      },
+      "variation.repeat-original-error": {
+        "total": 29,
+        "needs bridge": 21,
+        "unwired slot": 17,
+        "pending approval": 29,
+        "no sidecar": 24,
+        "no paired proof for this ID": 24,
+        "test-only, needs human review": 5,
+        "test only": 5,
+        "unavailable field": 13,
+        "needs use and fixture review": 2,
+        "needs prose review": 1,
+        "technical vocabulary": 1
+      },
+      "variation.improve-on-blunder": {
+        "total": 29,
+        "needs bridge": 21,
+        "unwired slot": 16,
+        "pending approval": 29,
+        "no sidecar": 23,
+        "no paired proof for this ID": 23,
+        "test-only, needs human review": 6,
+        "test only": 6,
+        "unavailable field": 13,
+        "claim review": 1,
+        "needs use and fixture review": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,1134 @@
+{
+  "canonical": "0c921c279fac3979ca40fe46ad4a4ce3c1a2d681280c9006ffd5c3a1f9fc87ca",
+  "derivative": "53b34026a3d4513bf69b5925c408119122551fe9ee659bf3d8776156a4bf4cca",
+  "manifestHash": "9bb678ec4c175885e59cdb1834af59c48763698c014320c41579c30a24a7b904",
+  "proofHash": "798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+  "guardHash": "78f6294e9855989c2ffd0eb6d7db69750cada91109aa81a46dab03c50af74314",
+  "contractsChanged": false,
+  "approvals": 0,
+  "edits": [
+    {
+      "id": "v5.tactical.fork.enthusiastic.009",
+      "original": "Try {reply} against the fork on {targets} by {attacker}; in that line, {payoff}.",
+      "originalFingerprint": "ad33339c0da1a12eb0abfa173247d641eac2984fb6d6637c5c47df3a0c7d8d1d",
+      "revised": "{attacker} forks {targets}. Try {reply} and see what follows. In this line, {payoff}.",
+      "revisedFingerprint": "0a40db8c283a6ebcbeed00100302315884a372cf4fafc1e968badeacb9bb85b9",
+      "reason": "Name the forking piece once, avoid stacked square phrases and keep example replies conditional.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "conditional",
+      "requires": [
+        "fork",
+        "capture"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#fork-line/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#fork-line/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.tactical.fork.enthusiastic.010",
+      "original": "The payoff of the fork by {attacker} on {targets}, if {reply} follows: {payoff}.",
+      "originalFingerprint": "78134d186db136ff685a963c50b361e22ae480b1b5d8b1acaab31336d492620a",
+      "revised": "{attacker} attacks {targets} together! If the reply is {reply}, {payoff}.",
+      "revisedFingerprint": "a9c0bff62133a7f2344bc3537332323931eff7a63666816e85623edb9951d766",
+      "reason": "Name the forking piece once, avoid stacked square phrases and keep example replies conditional.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "conditional",
+      "requires": [
+        "fork",
+        "capture"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#fork-line/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#fork-line/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.tactical.fork.enthusiastic.p4-002",
+      "original": "Before counting the reward, ask whether the fork by {attacker} on {targets} can be answered by taking the attacker.",
+      "originalFingerprint": "f43c105c10c82e75e93a5a03a3ab57b80768c9af2682f9d5fc099f20a674908c",
+      "revised": "{attacker} forks {targets}. Can the other side take the attacker?",
+      "revisedFingerprint": "4d02f683011b4f5debe3b0e52b56b55efcf28dcf1a55e5d02bbaade9d66c8ae5",
+      "reason": "Name the forking piece once, avoid stacked square phrases and keep example replies conditional.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "fork"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#tactical.fork/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#tactical.fork/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.tactical.fork.analytical.004",
+      "original": "The simultaneous attacks by {attacker} on {targets} form the fork.",
+      "originalFingerprint": "09aa31011f1272c121a6aba126f4a535691a203cc2e879a4c1ce29648964cad7",
+      "revised": "{attacker} forks {targets}, attacking both with one move.",
+      "revisedFingerprint": "c1aaa8088a7a97f10c9bea3ddf401aad4fb73ff98ba38744af0b4637a6994892",
+      "reason": "Name the forking piece once, avoid stacked square phrases and keep example replies conditional.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "fork"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#tactical.fork/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#tactical.fork/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.tactical.fork.analytical.005",
+      "original": "The attacks by {attacker} on {targets} are visible; a material gain requires checking the defences.",
+      "originalFingerprint": "72938b08f69fac6f8859f626eb65448c26f685733043b010a05caef0446becdb",
+      "revised": "{attacker} attacks {targets}. Check the defences before counting any material gain.",
+      "revisedFingerprint": "f16f78ac4230fdb5df14497c67f6ce2cee944f046840084f866147cf73f1459d",
+      "reason": "Name the forking piece once, avoid stacked square phrases and keep example replies conditional.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "fork"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#tactical.fork/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#tactical.fork/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.tactical.fork.analytical.009",
+      "original": "If the reply is {reply}, the fork by {attacker} on {targets} leads to this consequence: {payoff}.",
+      "originalFingerprint": "7899c28e024f14bdaef92764c2a54213acc1f95716b3c373826cecd3ee1d8de0",
+      "revised": "{attacker} forks {targets}. If the reply is {reply}, {payoff}.",
+      "revisedFingerprint": "831e84aa079293dede4f438dc3bf1dcb9d7e266356712b3d987fb7ed1a013566",
+      "reason": "Name the forking piece once, avoid stacked square phrases and keep example replies conditional.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "conditional",
+      "requires": [
+        "fork",
+        "capture"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#fork-line/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#fork-line/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.tactical.fork.uninterested.p4-003",
+      "original": "Fork by {attacker} on {targets}; if {reply}, {payoff}.",
+      "originalFingerprint": "cd353cb8b4cce87333f3dc7356acb413afffd8039ae25ee65abbb78a910df15e",
+      "revised": "{attacker} forks {targets}. If {reply}, {payoff}.",
+      "revisedFingerprint": "6ae706b16d5fe84205c7ff82d967188b349875453049ce585100b5379457bdfd",
+      "reason": "Name the forking piece once, avoid stacked square phrases and keep example replies conditional.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "conditional",
+      "requires": [
+        "fork",
+        "capture"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#fork-line/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#fork-line/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.tactical.fork.uninterested-but-interested.004",
+      "original": "The fork from {attacker} on {targets} is an invitation to calculate, not a receipt for free material.",
+      "originalFingerprint": "4e98a98290cf37bc8cdb10cd8436787a62c2865c786b004859c6ac2fec77e012",
+      "revised": "{attacker} forks {targets}. An invitation to calculate, not a receipt for free material.",
+      "revisedFingerprint": "01dc6e33d871f399aeabc50c4617cde2536cffc5c2ad63e1bb6586931c486c0e",
+      "reason": "Name the forking piece once, avoid stacked square phrases and keep example replies conditional.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "fork"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#tactical.fork/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#tactical.fork/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.tactical.fork.uninterested-but-interested.p4-002",
+      "original": "The fork by {attacker} on {targets} looks nice; the attacker still needs to survive the calculation.",
+      "originalFingerprint": "611d30a66cca2222e981749f5dae2f2cf336084db22dea1cce5b15af2cc606f3",
+      "revised": "{attacker} attacks {targets}. Lovely fork. How long does the attacker last?",
+      "revisedFingerprint": "a2d1e4dc15d8284ea402c5c2de207e9bfc7c738cb543d2de18da031640ae6f5c",
+      "reason": "Name the forking piece once, avoid stacked square phrases and keep example replies conditional.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "fork"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#tactical.fork/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#tactical.fork/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.tactical.discovered-attack.analytical.005",
+      "original": "The discovered attack by {attacker} on {targets} is distinct from any threat created by the moving piece itself.",
+      "originalFingerprint": "2deebc132d0f69681063caffef545e5d96a3fe41b2886cbffdba063228fe9bbb",
+      "revised": "{attacker} stayed put, but now attacks {targets}.",
+      "revisedFingerprint": "f508aca8e5d20ca56c570b9124f0d9f0dd17b533e65a16d30afdd8041c24803c",
+      "reason": "Replace proof terminology with the opened line and the recorded move order.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "ray"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#recorded/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#recorded/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.tactical.discovered-attack.analytical.006",
+      "original": "The displacement opens a line from {attacker} to {targets}; the attacker need not be the piece that moved.",
+      "originalFingerprint": "789977660e23b74d128e2c21bc1e0d58b40c45684ea307e95bb21c85ace3a63c",
+      "revised": "The move clears a path from {attacker} to {targets}.",
+      "revisedFingerprint": "90659e4a62c5bbd303f0edc0f1e2896b4277a25b5f2598c4eb6dd66e47ae8219",
+      "reason": "Replace proof terminology with the opened line and the recorded move order.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "ray"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#recorded/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#recorded/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.tactical.discovered-attack.analytical.p4-001",
+      "original": "The move exposes a previously obstructed attack by {attacker} on {targets}.",
+      "originalFingerprint": "d4c168a1df01f0caacad1c0e40f642bc4ca9f4a657766aa4b3c05e5dff2e75ea",
+      "revised": "{attacker} can now see {targets} along the line that opened up.",
+      "revisedFingerprint": "4003856678ec38b1e2cb4a95a48c6ae4b276d034304729843b1d24a36462b2ef",
+      "reason": "Replace proof terminology with the opened line and the recorded move order.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "ray"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#recorded/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#recorded/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.tactical.discovered-attack.analytical.p4-002",
+      "original": "A distinct supporting motif is the newly opened line of attack by {attacker} on {targets}.",
+      "originalFingerprint": "d2c286c2aadddc4c60d3c3c35854df92d1188fd202737c3bb7e84373e195c1a1",
+      "revised": "The same move frees {attacker} to attack {targets}.",
+      "revisedFingerprint": "d531cd436c07af7821f8ec16690f0028b7601af58d839c8b728c918dd4400251",
+      "reason": "Replace proof terminology with the opened line and the recorded move order.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "geometric",
+      "requires": [
+        "ray"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#checking-offer/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#checking-offer/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.tactical.temporary-sacrifice.analytical.007",
+      "original": "On the acceptance branch beginning with {move} and {reply}, the material consequence is this: {payoff}.",
+      "originalFingerprint": "7a005347d1bc6312d459e9ade4b155bd3024d774783b4df301c1077567732288",
+      "revised": "After {move}, the reply was {reply}. Then {payoff}.",
+      "revisedFingerprint": "88129495688504f0af92ded21fdb46be41c5c1bf6dbe9c4b7a95a35f74c0ad4a",
+      "reason": "Replace proof terminology with the opened line and the recorded move order.",
+      "consumer": "review",
+      "scope": "verified",
+      "requires": [
+        "acceptance",
+        "recovery"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#recorded/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#recorded/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.tactical.battery.analytical.003",
+      "original": "The battery after {move} is a geometric relationship, not proof that the target can be won.",
+      "originalFingerprint": "3e06ccb5255a688adf8d1a298b565c7bda5621135c975492b3ce926a52090472",
+      "revised": "The pieces line up after {move}. Whether the target can be taken depends on the reply.",
+      "revisedFingerprint": "75edb22cfadffe2fcf1dd05feb86bbea5c9085d375fb8fb4ad3aec1fba6af842",
+      "reason": "Remove diagnostic language while retaining the scoped fact.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "battery"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#tactical.battery/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#tactical.battery/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.mate.dovetail-mate.analytical.001",
+      "original": "{move} completes the identified dovetail geometry, with the queen checking and two adjacent diagonal escapes obstructed.",
+      "originalFingerprint": "250eaa1b51215482c676754964fa298564e4a0d33ce8ee4a8baf46fd469ff213",
+      "revised": "The protected queen checks diagonally with {move}. Two of the king’s own pieces block the exits opposite the queen.",
+      "revisedFingerprint": "b786d19d6982ab7d1a1362cc2d3e43a69de139f4bae88e5e1916a228f3800818",
+      "reason": "The queen checks diagonally. The two friendly obstructions lie on orthogonal flights from the king.",
+      "consumer": "review",
+      "scope": "verified",
+      "requires": [
+        "mate"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#mate.dovetail-mate/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#mate.dovetail-mate/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.mate.swallows-tail-mate.analytical.p4-004",
+      "original": "The checker in the verified swallow's-tail finish at {move} is {attacker}.",
+      "originalFingerprint": "cb26e0f50fc28351594ba4eb2abaf80985fd36476bf9d83398a9c4a0470e9a74",
+      "revised": "In this swallow’s-tail mate, {attacker} gives check with {move}.",
+      "revisedFingerprint": "5e083a3ba3e85e41ccc80df4bb3f632e97487d3f311aeb704c3ac1735415c882",
+      "reason": "Remove diagnostic language while retaining the scoped fact.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "verified",
+      "requires": [
+        "mate"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#mate.swallows-tail-mate/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#mate.swallows-tail-mate/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.mate.hook-mate.analytical.p4-004",
+      "original": "In the verified hook mate at {move}, {attacker} supplies the checking role.",
+      "originalFingerprint": "520e6da2f942954f206a5ea31c19416171b31844d16c78699325033a6ad9f07f",
+      "revised": "{attacker} gives the final check in this hook mate with {move}.",
+      "revisedFingerprint": "c391cc332aee9359db6dbc502ba0deda75ecf64aa238d410bb02aa3f243114b5",
+      "reason": "Remove diagnostic language while retaining the scoped fact.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "verified",
+      "requires": [
+        "mate"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#mate.hook-mate/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#mate.hook-mate/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.mate.lolli-mate.analytical.p4-004",
+      "original": "At {move}, {attacker} gives the verified check in the Lolli pattern.",
+      "originalFingerprint": "30fff002601948097401c2347646895c22a1df083cb1b446c8824b89f36bac20",
+      "revised": "{move} completes a Lolli mate. The check comes from {attacker}.",
+      "revisedFingerprint": "f6036b9e716c29b62df983919630f21ff548ed30549ee3571271e0c1f46f9ce4",
+      "reason": "Remove diagnostic language while retaining the scoped fact.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "verified",
+      "requires": [
+        "mate"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#mate.lolli-mate/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#mate.lolli-mate/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.mate.two-bishop-mate.analytical.p4-004",
+      "original": "{attacker} provides the check at {move} in the verified two-bishop bare-king finish.",
+      "originalFingerprint": "8c908274c5ecb2ee7689480c0af8e933077d755d0f8b493f9c07cacc8ab85c7a",
+      "revised": "{move} is two-bishop mate. The check comes from {attacker}.",
+      "revisedFingerprint": "4d121ae1a18403f7731bd40aeebb3ab407461bbbc764951b9521cd7c377f1e72",
+      "reason": "Remove diagnostic language while retaining the scoped fact.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "verified",
+      "requires": [
+        "mate"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#mate.two-bishop-mate/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#mate.two-bishop-mate/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.mate.bishop-knight-mate.analytical.p4-004",
+      "original": "{attacker} supplies the checking role in the verified bishop-knight mate at {move}.",
+      "originalFingerprint": "50bc5287ee9f52a708493bcb4990176e37c5dd9589d5d4f8157dce8b421eea25",
+      "revised": "In this bishop and knight mate, {attacker} delivers the check with {move}.",
+      "revisedFingerprint": "250c3d0882addb6c63acc2e2fcd7ca6b9faa31b9ecdac4d3a9b20de97bc4a4c3",
+      "reason": "Remove diagnostic language while retaining the scoped fact.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "verified",
+      "requires": [
+        "mate"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#mate.bishop-knight-mate/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#mate.bishop-knight-mate/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.mate.queen-knight-mate.analytical.p4-004",
+      "original": "At {move}, {attacker} is the checker in the verified queen-knight cage.",
+      "originalFingerprint": "7224d54f99bdd4ff34fa81e92ec75aab57870c0927506c6b24332f08ccf8ea5b",
+      "revised": "{move} completes a queen and knight mate. The check comes from {attacker}.",
+      "revisedFingerprint": "4ba76fe63d4a5594fb36f6deb2e96196ea6c17cf1a0afe97c8871bb9009d388e",
+      "reason": "Remove diagnostic language while retaining the scoped fact.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "verified",
+      "requires": [
+        "mate"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#mate.queen-knight-mate/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#mate.queen-knight-mate/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.mate.queen-bishop-mate.analytical.p4-004",
+      "original": "{attacker} supplies the identified check in the verified queen-bishop mate at {move}.",
+      "originalFingerprint": "e739f7193bea59106a479bb060e51ead142ab2fd5bb911ecba19cf79415a726c",
+      "revised": "{attacker} gives check with {move}, completing a queen and bishop mate.",
+      "revisedFingerprint": "1808b06668b2caacee7c31b8822d48fb9909ea429508d3c1bc1093b4f9cfa5bc",
+      "reason": "Remove diagnostic language while retaining the scoped fact.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "verified",
+      "requires": [
+        "mate"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#mate.queen-bishop-mate/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#mate.queen-bishop-mate/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.mate.pawn-mate.analytical.p4-004",
+      "original": "{attacker} supplies the pawn check in the verified mating position at {move}.",
+      "originalFingerprint": "4c1d3aaff273773d52238be31f920439d9048c942dc96348859ddde4dc0a4165",
+      "revised": "{move} completes a pawn mate. The checking piece is {attacker}.",
+      "revisedFingerprint": "fbf9744b5d3e085667f05f083b6580190dbcea118b6503ad0e86d2acbbf9cbd7",
+      "reason": "Remove diagnostic language while retaining the scoped fact.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "verified",
+      "requires": [
+        "mate"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#mate.pawn-mate/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#mate.pawn-mate/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.defence.insufficient-material.analytical.001",
+      "original": "The position after {move} is drawn by verified insufficient mating material.",
+      "originalFingerprint": "ced55a9420393f84e009ca84cf378647afacfe0fac403eda86705505caaca328",
+      "revised": "After {move}, neither side has enough material to give mate. The game is drawn.",
+      "revisedFingerprint": "422e3d5acf733fdc1ad88e06cd0391b1697aa560dda627633aed961eb8f51d6e",
+      "reason": "Remove diagnostic language while retaining the scoped fact.",
+      "consumer": "review",
+      "scope": "verified",
+      "requires": [
+        "draw"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#defence.insufficient-material/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#defence.insufficient-material/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.position.central-control.enthusiastic.003",
+      "original": "{observation}. Controlling a central square and occupying it safely are different things; check both.",
+      "originalFingerprint": "2759e972a5c29d03f0c695e8b738b9c9ded6854ea6db4a516e5b7810c9067af2",
+      "revised": "{observation}. Can the other side challenge that piece?",
+      "revisedFingerprint": "d50709177eb79d483ef277b5ac344ee5e54b6e9c310211e9bc5c6f0e7857d0e9",
+      "reason": "Replace abstract central-control terminology with a concrete question or check.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "central-control"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#position.central-control/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#position.central-control/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.position.central-control.enthusiastic.004",
+      "original": "{observation}. Central influence can give pieces more choices without requiring a pawn to occupy every square.",
+      "originalFingerprint": "cbe8da52613530f5b9626251193af41ca4fd3ebf06a12cf6c5b3606a48b16072",
+      "revised": "{observation}. Which piece could use that support?",
+      "revisedFingerprint": "06cab38b438a6bcc09a65d4eb31189d2c96a708e63f2242d4516a6ebc0485755",
+      "reason": "Replace abstract central-control terminology with a concrete question or check.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "central-control"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#position.central-control/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#position.central-control/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.position.central-control.enthusiastic.005",
+      "original": "{observation}. The useful question is whether a piece can actually use those squares safely.",
+      "originalFingerprint": "2a27595aa7d471a2df3f255ed1713058780af00c6fad50d3ae417c82f66994f5",
+      "revised": "{observation}. Look for a way to build on that.",
+      "revisedFingerprint": "8c2af5a7d23dea9fb4495c106c10bff9dba7af2b692f7bd518b7605f8f0fb4fc",
+      "reason": "Replace abstract central-control terminology with a concrete question or check.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "central-control"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#also-central-control/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#also-central-control/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.position.central-control.analytical.001",
+      "original": "{observation}. The centre is subject to the indicated geometric control.",
+      "originalFingerprint": "c6d77433ad54f6631e27c3a6d9befc18c89bd24fd344b62c9f0adb60c72b36f9",
+      "revised": "{observation}. Which opposing pieces cover the same squares?",
+      "revisedFingerprint": "6dc42e0f99eff531aa58e3a6cdfec4ae32cdb6cc361dc09b8328062c21921616",
+      "reason": "Replace abstract central-control terminology with a concrete question or check.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "central-control"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#position.central-control/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#position.central-control/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.position.central-control.analytical.002",
+      "original": "{observation}. Control of a square does not establish that occupying it is tactically sound.",
+      "originalFingerprint": "0a13e6f46e70b392caf31c69cf8bcdc0a873a6bae855b13f9fe240f08550316f",
+      "revised": "{observation}. Check the other side’s reply before moving a piece there.",
+      "revisedFingerprint": "cd80227d8c46109496e69b41e3b190c3cd67f4e8ea12b8c786573acf2f66f54b",
+      "reason": "Replace abstract central-control terminology with a concrete question or check.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "central-control"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#position.central-control/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#position.central-control/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.position.central-control.analytical.003",
+      "original": "{observation}. Central coverage is relevant to mobility and possible routes between wings.",
+      "originalFingerprint": "8bee99fa70e45c8ef1ba363a80177b7cb9a5f4c2d98487c826dcc74037405ba9",
+      "revised": "{observation}. Can the other side challenge that?",
+      "revisedFingerprint": "91ff47f55272e78287a61d653051f8fd6c446475ff7bbb4259d96b0354ccba96",
+      "reason": "Replace abstract central-control terminology with a concrete question or check.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "central-control"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#position.central-control/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#position.central-control/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.position.central-control.analytical.004",
+      "original": "{observation}. Control of central squares and occupation of those squares are distinct features.",
+      "originalFingerprint": "9d32e54ed0156e5fee625717b6e6615670893f176172d6acb0e84ad25f642ccc",
+      "revised": "{observation}. Which central squares do both sides cover?",
+      "revisedFingerprint": "0fedcbe74c8341cff649de6a76351906268c7e888f6f5cdb86486489f3cbe0cf",
+      "reason": "Replace abstract central-control terminology with a concrete question or check.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "central-control"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#position.central-control/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#position.central-control/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.position.central-control.analytical.005",
+      "original": "{observation}. Geometric central control does not by itself establish a safe entry square.",
+      "originalFingerprint": "c809b6be3266e94e283d4ea39f207499cad020b1e5d40779502471b9765bd072",
+      "revised": "{observation}. Check which of those squares the other side also covers.",
+      "revisedFingerprint": "c0f01882b3cdfbbaaf5d522f54fb36607ce2df4d306176fba6bbb1cd5d4928bb",
+      "reason": "Replace abstract central-control terminology with a concrete question or check.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "central-control"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#also-central-control/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#also-central-control/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.position.central-control.uninterested.002",
+      "original": "{observation}. Note the centre squares.",
+      "originalFingerprint": "a430cea6825af3585c1dda1190587ce59f9cedfb4540e4c958474e7bd0ecec43",
+      "revised": "{observation}. Check the replies.",
+      "revisedFingerprint": "3bff76c887b7a1553cb5edf6a3ab55bcc2a0ffa80c26ed48087081f8810100a7",
+      "reason": "Replace abstract central-control terminology with a concrete question or check.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "central-control"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#position.central-control/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#position.central-control/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.position.central-control.uninterested.003",
+      "original": "{observation}. Control, not necessarily safe occupation.",
+      "originalFingerprint": "5204a23bb51f64d2e3a0e4006269723d2912d523e3c387484ce30ea3edd1c044",
+      "revised": "{observation}. Check the reply.",
+      "revisedFingerprint": "7cb7ea477a7f8db0327897afa3b54a7a7fce0088f9a4f447be17bf113ab9228e",
+      "reason": "Replace abstract central-control terminology with a concrete question or check.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "central-control"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#position.central-control/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#position.central-control/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.position.central-control.uninterested.005",
+      "original": "{observation}. Control is not access.",
+      "originalFingerprint": "5bfdef214d95fcd0dcaaf0c8217d2598a421c2ab85751f317eab43f91ab43a05",
+      "revised": "{observation}. Check who else covers the centre.",
+      "revisedFingerprint": "48a6242f8abd28174632aa4ec2d9d23297d77227da0b8ecb8fe1fab38e0deea6",
+      "reason": "Replace abstract central-control terminology with a concrete question or check.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "central-control"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#also-central-control/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#also-central-control/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.position.open-file.analytical.003",
+      "original": "{observation}. File openness is distinct from control of its entry squares.",
+      "originalFingerprint": "d3c0555416746599f3dbc6f9f8c6d101727b10f713e0cbadc53c3c25c265cd24",
+      "revised": "{observation}. Which entry squares can the other side cover?",
+      "revisedFingerprint": "8cc21510a8146e412b054abd8177db82252fd4c3200263a95789b600b0ed31aa",
+      "reason": "Replace abstract file-access terminology with a question about the rook.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "open-file"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#position.open-file/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#position.open-file/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.position.open-file.analytical.004",
+      "original": "{observation}. Absence of pawns provides potential file access for heavy pieces.",
+      "originalFingerprint": "c47028aac771a412a33e7dfa3ffb99bca72aa20a3a302d853fed8f35fbd5f717",
+      "revised": "{observation}. Check where the rook can enter the opposing half.",
+      "revisedFingerprint": "fab89ebb00c0575ef72d63ffa0c807e6bab3161894a22c624ab65ff592423917",
+      "reason": "Replace abstract file-access terminology with a question about the rook.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "open-file"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#position.open-file/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#position.open-file/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.endgame.opposition.analytical.002",
+      "original": "{observation}. Assess the available pawn moves and legal king entries before deriving an outcome from opposition.",
+      "originalFingerprint": "c23f7c54d61bd5b0387ca3e364850c730a5f9a3778f702dae0024f31113270b2",
+      "revised": "{observation}. Can either player move a pawn instead of giving way?",
+      "revisedFingerprint": "225563a49aaeecc246eb51dac48d6055adb2d74666e29186162bd24bfb439810",
+      "reason": "Focus the opposition prompt on move order without predicting the result.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "opposition"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#endgame.opposition/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#endgame.opposition/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.endgame.opposition.analytical.003",
+      "original": "{observation}. Opposition is a king-placement and move-order relationship; evaluate other legal moves too.",
+      "originalFingerprint": "c23cda14fd1cb23959e2b3e89db5bc56f3f78ce3f7eae5343f71e96897688b41",
+      "revised": "{observation}. Check whose turn it is and which pawn moves are available.",
+      "revisedFingerprint": "696a2c4cc456003534f05440ab6fc447605af8ba94bd8dc0030dcf6839d09eef",
+      "reason": "Focus the opposition prompt on move order without predicting the result.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "opposition"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#endgame.opposition/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#endgame.opposition/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.endgame.opposition.uninterested.002",
+      "original": "{observation}. Whose move matters.",
+      "originalFingerprint": "d0de5010afbb257a119413487d73f78f59cf943ffe40ac6b540cba0737e01aee",
+      "revised": "{observation}. Who moves next?",
+      "revisedFingerprint": "39fd36fda88577da7d948b42d7537e9506fe0f20293bba1c7da3c05db424823c",
+      "reason": "Focus the opposition prompt on move order without predicting the result.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "opposition"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#endgame.opposition/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#endgame.opposition/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.delivery.quiet-evidence.enthusiastic.002",
+      "original": "The useful board detail here is {payoff}",
+      "originalFingerprint": "903e3f648363efa5e95b6b81f924a61f558f49e78ba2a03fd8b8a378914934e7",
+      "revised": "Spot the change? {payoff}",
+      "revisedFingerprint": "ea4bbf5fc007efd00f778559ad55af27007d3c96a35f3c5c1add59dcf5c18f67",
+      "reason": "Let the concrete board effect lead without a repeated capture or diagnostic introduction.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "contact"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#delivery.quiet-evidence/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#delivery.quiet-evidence/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.delivery.quiet-evidence.analytical.005",
+      "original": "The position-specific consequence is this: {payoff}.",
+      "originalFingerprint": "1f0e88cb040acb009123064f43720fdcaac4b7896a3c49ae2375a4031a530000",
+      "revised": "{payoff}",
+      "revisedFingerprint": "de630b286dcb309db375edda7ed7c4af4f59954638ca31a521b17e387b4a4524",
+      "reason": "Let the concrete board effect lead without a repeated capture or diagnostic introduction.",
+      "consumer": "review",
+      "scope": "geometric",
+      "requires": [
+        "contact"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#delivery.quiet-evidence/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#delivery.quiet-evidence/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.delivery.first-move-purpose.enthusiastic.002",
+      "original": "Look beyond the notation of {move}: {payoff}",
+      "originalFingerprint": "9bf927c0b1b6aa0599e6f96d3f87e1fe72103358f960ae298994f7d5f86e239b",
+      "revised": "{move} changes things here. {payoff}",
+      "revisedFingerprint": "160da9565a26818838bc8886c80d665bdb6119b7ab222809efe877b74bc785dc",
+      "reason": "Let the concrete board effect lead without a repeated capture or diagnostic introduction.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "legal",
+      "requires": [
+        "exchange-or-castle"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#delivery.first-move-purpose/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#delivery.first-move-purpose/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.delivery.first-move-purpose.enthusiastic.003",
+      "original": "After {move}, here's the feature to study: {payoff}",
+      "originalFingerprint": "19c31170d753e5169a7ad97966bc2a68218231fd4658123b42fd1110c020735a",
+      "revised": "Look closely at {move}. {payoff}",
+      "revisedFingerprint": "0b0b7d8210a617ef19342b29a9d48fff0ea7cf8be34453c159c020a4d5d601f8",
+      "reason": "Let the concrete board effect lead without a repeated capture or diagnostic introduction.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "legal",
+      "requires": [
+        "exchange-or-castle"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#delivery.first-move-purpose/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#delivery.first-move-purpose/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.delivery.first-move-purpose.analytical.004",
+      "original": "The important effect of {move} is this: {payoff}.",
+      "originalFingerprint": "64b51eed5ad5da24c51586f2749083c1781d0726406227e31865535cc77a5d5b",
+      "revised": "{move} — {payoff}",
+      "revisedFingerprint": "1f65f5b4f62dd4376ed3b9231be66ac8d6b7518063e11e50cf3eff02e48b6e2c",
+      "reason": "Let the concrete board effect lead without a repeated capture or diagnostic introduction.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "legal",
+      "requires": [
+        "exchange-or-castle"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#delivery.first-move-purpose/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#delivery.first-move-purpose/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.delivery.first-move-purpose.uninterested.002",
+      "original": "The point of {move}: {payoff}",
+      "originalFingerprint": "80a035bd9c5f736698d562603b84b61e018ad8ccaff3cc37488d9da9fc51ebbe",
+      "revised": "{move} in brief. {payoff}",
+      "revisedFingerprint": "986202f22a0b68697beebc53bc3f414831535c226099c225d7edd482ab5c62aa",
+      "reason": "Let the concrete board effect lead without a repeated capture or diagnostic introduction.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "legal",
+      "requires": [
+        "exchange-or-castle"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#delivery.first-move-purpose/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#delivery.first-move-purpose/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.delivery.first-move-purpose.uninterested.003",
+      "original": "Note after {move}: {payoff}",
+      "originalFingerprint": "11348bd764bf5bec28358ebafff73558644e3bb280080363eec0e6238959a7b9",
+      "revised": "{payoff} That’s {move}.",
+      "revisedFingerprint": "55da53f37367049fcd06d3a92bfefe08ffb4dc1bb4898ab2db3e0c7392b02f16",
+      "reason": "Let the concrete board effect lead without a repeated capture or diagnostic introduction.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "legal",
+      "requires": [
+        "exchange-or-castle"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#delivery.first-move-purpose/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#delivery.first-move-purpose/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.delivery.first-move-purpose.uninterested-but-interested.001",
+      "original": "{move} has a point worth noticing: {payoff}",
+      "originalFingerprint": "ef84293e0b1c4b5911b3c7b2153d76a3cbbcbf6c75e360c591fd5ee3bae46f32",
+      "revised": "So what changed with {move}? {payoff}",
+      "revisedFingerprint": "60f891dac7f860f29ae51ead6b6e83b189006ca84abdf4d3205bbacb30cb3743",
+      "reason": "Let the concrete board effect lead without a repeated capture or diagnostic introduction.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "legal",
+      "requires": [
+        "exchange-or-castle"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#delivery.first-move-purpose/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#delivery.first-move-purpose/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.delivery.first-move-purpose.uninterested-but-interested.002",
+      "original": "The interesting part of {move} isn't the notation. It's this: {payoff}",
+      "originalFingerprint": "b4c513ebdbd58995f0f9c2674b44c8e9f515d9dc300c31f3e52eb7281524413f",
+      "revised": "{move} has my attention. {payoff}",
+      "revisedFingerprint": "d0fea93fe24886ec800c0484ce7d6f361b8967ab6d827cd69f20d6a97a942548",
+      "reason": "Let the concrete board effect lead without a repeated capture or diagnostic introduction.",
+      "consumer": "review",
+      "context": "explain",
+      "scope": "legal",
+      "requires": [
+        "exchange-or-castle"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#delivery.first-move-purpose/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#delivery.first-move-purpose/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.variation.find-preferred.enthusiastic.p4-002",
+      "original": "The experiment with {variantMove} has found the search's leading option. Now explore why it works.",
+      "originalFingerprint": "0a7d153e0e810ead160fca273a6a1d5cdb014e799d37819981bfac4015e819c9",
+      "revised": "Nice find! At this depth, {variantMove} ranks first, ahead of {originalMove}.",
+      "revisedFingerprint": "cd53e359824cf6bfeb24b2b08933064e094e94f286195ea652d1b89610415770",
+      "reason": "Anchor the branch comparison in recorded SAN and state the assessed outcome in plain language.",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "requires": [
+        "comparison"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#variation.find-preferred/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#variation.find-preferred/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.variation.find-preferred.enthusiastic.p4-005",
+      "original": "The experiment has found the top-ranked move. Compare its continuation with the one that actually occurred in the game.",
+      "originalFingerprint": "20dc156207128c387d696055f105eef749910cbc79548335d6c63e2d8ae3912b",
+      "revised": "Compare {variantMove} with {originalMove}. You’ve found the move the engine prefers here!",
+      "revisedFingerprint": "abb6e8485f2188023492f9f65a5b5b96cc98da293687152079b52f6d762e7acb",
+      "reason": "Anchor the branch comparison in recorded SAN and state the assessed outcome in plain language.",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "requires": [
+        "comparison"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#variation.find-preferred/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#variation.find-preferred/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.variation.find-preferred.analytical.p4-002",
+      "original": "{variantMove} is first in the unrestricted comparison at this depth.",
+      "originalFingerprint": "eae49d5c1ccf3d10b1a410a35c85610efda549f5c741c95f8ebd2dac4bd05af8",
+      "revised": "At this depth {variantMove} ranks first, ahead of {originalMove}.",
+      "revisedFingerprint": "cc0a8f19985698367f34e262581b5d571107eecc03ad6fa7f8d7450f6c81faad",
+      "reason": "Anchor the branch comparison in recorded SAN and state the assessed outcome in plain language.",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "requires": [
+        "comparison"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#variation.find-preferred/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#variation.find-preferred/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.variation.find-preferred.uninterested.p4-002",
+      "original": "{variantMove}: preferred.",
+      "originalFingerprint": "a6af4d95151d7ebfa6e7b942b70110f50b938d751b50af0bbb2fede9d176e21e",
+      "revised": "{variantMove} over {originalMove}. First choice.",
+      "revisedFingerprint": "351c8bc011c00b28fd7f628d78eaf369378b2584714dd92537ebb058a1cf9ea2",
+      "reason": "Anchor the branch comparison in recorded SAN and state the assessed outcome in plain language.",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "requires": [
+        "comparison"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#variation.find-preferred/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#variation.find-preferred/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.variation.find-preferred.uninterested.p4-005",
+      "original": "Preferred move found.",
+      "originalFingerprint": "161b9e7ba4564196c1b27fa34378f8d62d919eb4b9c7ca7033a233362688c7a5",
+      "revised": "Top pick instead of {originalMove}.",
+      "revisedFingerprint": "69d862f27313dc99371ab704b95ee58ffbc68f9b86483eccd6a9403b0593a491",
+      "reason": "Anchor the branch comparison in recorded SAN and state the assessed outcome in plain language.",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "requires": [
+        "comparison"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#variation.find-preferred/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#variation.find-preferred/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.variation.find-preferred.uninterested-but-interested.p4-002",
+      "original": "{variantMove} has come out at the top of the list. Worth finding out why.",
+      "originalFingerprint": "600043f2661947a8e79e7776fa9feeea00e837c88870d686d9161705b0c61ed8",
+      "revised": "{originalMove} has competition. In fact, {variantMove} tops the list.",
+      "revisedFingerprint": "27f1f041b2fc7bbfa0c0b6388480600283866916765a8e6f9cde5b91d18bf17a",
+      "reason": "Anchor the branch comparison in recorded SAN and state the assessed outcome in plain language.",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "requires": [
+        "comparison"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#variation.find-preferred/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#variation.find-preferred/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.variation.repeat-original-error.analytical.p4-002",
+      "original": "The replay of {originalMove} reproduces the adverse original decision under comparable analysis.",
+      "originalFingerprint": "0bc951639bfece503c33ce597a39e886b52609c4ea1f24eaf96e278a2e4c11ff",
+      "revised": "Playing {originalMove} again leaves the same problem in the assessment.",
+      "revisedFingerprint": "9cb6971e8823686022375ffada41aafa9ac78f6388a14548ad0d2a95816afd08",
+      "reason": "Anchor the branch comparison in recorded SAN and state the assessed outcome in plain language.",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "requires": [
+        "comparison"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#variation.repeat-original-error/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#variation.repeat-original-error/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.variation.repeat-original-error.uninterested-but-interested.p4-007",
+      "original": "The notation is identical; unfortunately so is the problem in the current analysis.",
+      "originalFingerprint": "91f420417c1836fae1f68ed6f8d964b629fd68fa2a40430e2bb245494f3b7445",
+      "revised": "Same {originalMove}, same poor assessment. I was hoping for a plot twist.",
+      "revisedFingerprint": "0e57d093a4867ffe2b9b32a429606e20b7a07863b58b81ff610314c62935a86d",
+      "reason": "Anchor the branch comparison in recorded SAN and state the assessed outcome in plain language.",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "requires": [
+        "comparison"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#variation.repeat-original-error/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#variation.repeat-original-error/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.variation.improve-on-blunder.enthusiastic.p4-007",
+      "original": "The original move set a difficult starting point. This alternative reduces the damage without proving the problem is solved.",
+      "originalFingerprint": "224f7ee971e52ba5a5e62b0bfabb683fa104dc08a0d521dc64c0086b6e708a82",
+      "revised": "You’ve improved on {originalMove}! Keep looking, though. The alternative still gets a poor assessment.",
+      "revisedFingerprint": "791a6958b960812102dcb44b606827bbb5318f03c6d63552f0470afe5008d9a1",
+      "reason": "Anchor the branch comparison in recorded SAN and state the assessed outcome in plain language.",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "requires": [
+        "comparison"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#variation.improve-on-blunder/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#variation.improve-on-blunder/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.variation.improve-on-blunder.analytical.p4-002",
+      "original": "{variantMove} is superior to the recorded blunder {originalMove} under the comparable search.",
+      "originalFingerprint": "bb473ff87e348782cb468855f610ab56d274d3d1ab29b7e08a9f9e7d88397123",
+      "revised": "{variantMove} improves on {originalMove}, but the new move still gets a poor assessment.",
+      "revisedFingerprint": "11664aa95350c4c4adff6d9d1b52808888c081a2b6ab2f49de937dd8f5593c36",
+      "reason": "Anchor the branch comparison in recorded SAN and state the assessed outcome in plain language.",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "requires": [
+        "comparison"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#variation.improve-on-blunder/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#variation.improve-on-blunder/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    },
+    {
+      "id": "v5.variation.improve-on-blunder.uninterested-but-interested.p4-007",
+      "original": "The position may still have problems. At least this version is an improvement.",
+      "originalFingerprint": "fa89104fcbe0aff8d7bd5822f50987dc60c3499186ecce847297827f7c351efa",
+      "revised": "Well, {variantMove} improves on {originalMove}. Still some trouble, unfortunately.",
+      "revisedFingerprint": "5fc9d2f74fa5e21d738240f58fc8bc2f5885eecfa7a0ef0aefd8ab5d3fe7ff43",
+      "reason": "Anchor the branch comparison in recorded SAN and state the assessed outcome in plain language.",
+      "consumer": "experiment",
+      "scope": "engine-supported",
+      "requires": [
+        "comparison"
+      ],
+      "examples": [
+        "tests/intelligence-phase61.test.js#variation.improve-on-blunder/positive@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c",
+        "tests/intelligence-phase61.test.js#variation.improve-on-blunder/negative@798d53457ac0517d6acc0eb84397a86041a7719132fc731f3a9fbebdc8f57a3c"
+      ],
+      "status": "test-only, pending independent review"
+    }
+  ]
+}

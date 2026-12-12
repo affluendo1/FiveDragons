@@ -171,7 +171,7 @@ function projectTactic(plan, move, event) {
 // a recorded special event or a demonstrated continuation.
 const boardFacts = new WeakMap();
 function boardClaim(plan, move) {
-  if (plan.consumer !== 'review' || !['Good','Best','Excellent','Book','Unrated'].includes(plan.grade)) return false;
+  if (plan.consumer !== 'review' || !['Good','Best','Excellent','Great','Brilliant','Book','Unrated'].includes(plan.grade)) return false;
   const special = move.promotion ? move.promotion === 'q' ? 'promotion' : 'underpromotion' :
     move.isEnPassant() ? 'en-passant' : null;
   if (special) {

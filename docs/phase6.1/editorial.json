@@ -1,0 +1,366 @@
+[
+  {
+    "id": "v5.tactical.battery.analytical.003",
+    "original": "The battery after {move} is a geometric relationship, not proof that the target can be won.",
+    "previous": "test-only, needs human review",
+    "finding": "Remove diagnostic language while retaining the scoped fact.",
+    "status": "test-only, pending independent review"
+  },
+  {
+    "id": "v5.mate.dovetail-mate.enthusiastic.001",
+    "original": "{move} finishes the dovetail mate. Notice the pair of diagonally placed obstructions around the king.",
+    "previous": "needs prose review",
+    "finding": "Incorrect diagonal flights. Keep blocked.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.mate.dovetail-mate.enthusiastic.003",
+    "original": "The protected queen checks close to the king in {move}, with its reverse diagonal escapes blocked.",
+    "previous": "needs prose review",
+    "finding": "Incorrect diagonal flights. Keep blocked.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.mate.dovetail-mate.analytical.001",
+    "original": "{move} completes the identified dovetail geometry, with the queen checking and two adjacent diagonal escapes obstructed.",
+    "previous": "needs prose review",
+    "finding": "The queen checks diagonally. The two friendly obstructions lie on orthogonal flights from the king.",
+    "status": "test-only, pending independent review"
+  },
+  {
+    "id": "v5.mate.dovetail-mate.analytical.004",
+    "original": "The queen's protection and the two diagonal obstructions complete the dovetail pattern after {move}.",
+    "previous": "needs prose review",
+    "finding": "Incorrect diagonal flights. Keep blocked.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.mate.swallows-tail-mate.analytical.p4-004",
+    "original": "The checker in the verified swallow's-tail finish at {move} is {attacker}.",
+    "previous": "test-only, needs human review",
+    "finding": "Remove diagnostic language while retaining the scoped fact.",
+    "status": "test-only, pending independent review"
+  },
+  {
+    "id": "v5.mate.hook-mate.analytical.p4-004",
+    "original": "In the verified hook mate at {move}, {attacker} supplies the checking role.",
+    "previous": "test-only, needs human review",
+    "finding": "Remove diagnostic language while retaining the scoped fact.",
+    "status": "test-only, pending independent review"
+  },
+  {
+    "id": "v5.mate.lolli-mate.analytical.p4-004",
+    "original": "At {move}, {attacker} gives the verified check in the Lolli pattern.",
+    "previous": "test-only, needs human review",
+    "finding": "Remove diagnostic language while retaining the scoped fact.",
+    "status": "test-only, pending independent review"
+  },
+  {
+    "id": "v5.mate.two-bishop-mate.analytical.p4-004",
+    "original": "{attacker} provides the check at {move} in the verified two-bishop bare-king finish.",
+    "previous": "test-only, needs human review",
+    "finding": "Remove diagnostic language while retaining the scoped fact.",
+    "status": "test-only, pending independent review"
+  },
+  {
+    "id": "v5.mate.bishop-knight-mate.analytical.p4-004",
+    "original": "{attacker} supplies the checking role in the verified bishop-knight mate at {move}.",
+    "previous": "test-only, needs human review",
+    "finding": "Remove diagnostic language while retaining the scoped fact.",
+    "status": "test-only, pending independent review"
+  },
+  {
+    "id": "v5.mate.queen-knight-mate.analytical.p4-004",
+    "original": "At {move}, {attacker} is the checker in the verified queen-knight cage.",
+    "previous": "test-only, needs human review",
+    "finding": "Remove diagnostic language while retaining the scoped fact.",
+    "status": "test-only, pending independent review"
+  },
+  {
+    "id": "v5.mate.queen-bishop-mate.analytical.p4-004",
+    "original": "{attacker} supplies the identified check in the verified queen-bishop mate at {move}.",
+    "previous": "test-only, needs human review",
+    "finding": "Remove diagnostic language while retaining the scoped fact.",
+    "status": "test-only, pending independent review"
+  },
+  {
+    "id": "v5.mate.pawn-mate.analytical.p4-004",
+    "original": "{attacker} supplies the pawn check in the verified mating position at {move}.",
+    "previous": "test-only, needs human review",
+    "finding": "Remove diagnostic language while retaining the scoped fact.",
+    "status": "test-only, pending independent review"
+  },
+  {
+    "id": "v5.promotion.passed-pawn.uninterested-but-interested.002",
+    "original": "A passed pawn after {move}. Clearer roads, not a guaranteed arrival.",
+    "previous": "needs prose review",
+    "finding": "Potential overclaim about safety, magnitude or outcome.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.defence.insufficient-material.analytical.001",
+    "original": "The position after {move} is drawn by verified insufficient mating material.",
+    "previous": "test-only, needs human review",
+    "finding": "Remove diagnostic language while retaining the scoped fact.",
+    "status": "test-only, pending independent review"
+  },
+  {
+    "id": "v5.position.isolated-pawn.analytical.004",
+    "original": "{observation}. Without friendly pawns on adjacent files, support must come from pieces.",
+    "previous": "needs prose review",
+    "finding": "Legitimate terminology. Verify the pawn, target or entry advice for Explain separately.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.position.isolated-pawn.analytical.005",
+    "original": "{observation}. Consider mobility and the opponent's ability to attack it before calling it weak.",
+    "previous": "needs prose review",
+    "finding": "Legitimate terminology. Verify the pawn, target or entry advice for Explain separately.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.position.central-control.analytical.001",
+    "original": "{observation}. The centre is subject to the indicated geometric control.",
+    "previous": "needs prose review",
+    "finding": "Replace abstract central-control terminology with a concrete question or check.",
+    "status": "test-only, pending independent review"
+  },
+  {
+    "id": "v5.position.central-control.analytical.005",
+    "original": "{observation}. Geometric central control does not by itself establish a safe entry square.",
+    "previous": "test-only, needs human review",
+    "finding": "Replace abstract central-control terminology with a concrete question or check.",
+    "status": "test-only, pending independent review"
+  },
+  {
+    "id": "v5.position.open-file.analytical.005",
+    "original": "{observation}. File openness should be distinguished from control and penetration.",
+    "previous": "needs prose review",
+    "finding": "Abstract or diagnostic. Prefer concrete squares or the actual reason for the grade.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.position.semi-open-file.analytical.005",
+    "original": "{observation}. A semi-open file identifies access, not a guaranteed capture.",
+    "previous": "needs prose review",
+    "finding": "Potential overclaim about safety, magnitude or outcome.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.position.seventh-rank.enthusiastic.004",
+    "original": "{observation}. From there a rook can potentially attack pawns along the rank and limit the king's space.",
+    "previous": "needs prose review",
+    "finding": "Legitimate terminology. Verify the pawn, target or entry advice for Explain separately.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.position.seventh-rank.enthusiastic.005",
+    "original": "{observation}. Look at the rook's actual targets; rank alone does not prove a win.",
+    "previous": "needs prose review",
+    "finding": "Legitimate terminology. Verify the pawn, target or entry advice for Explain separately.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.position.doubled-rooks.analytical.005",
+    "original": "{observation}. Alignment does not guarantee penetration past opposing pieces.",
+    "previous": "needs prose review",
+    "finding": "Potential overclaim about safety, magnitude or outcome.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.position.hanging-pawns.uninterested-but-interested.005",
+    "original": "{observation}. The pawns are not obliged to become weaknesses just because they have a label.",
+    "previous": "needs prose review",
+    "finding": "Legitimate terminology. Verify the pawn, target or entry advice for Explain separately.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.position.outpost.analytical.004",
+    "original": "{observation}. The outpost is resistant to the identified opposing pawn challenge; other attacks remain possible.",
+    "previous": "needs prose review",
+    "finding": "Abstract or diagnostic. Prefer concrete squares or the actual reason for the grade.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.position.king-safety.analytical.001",
+    "original": "{observation}. Pawn-cover geometry alone does not prove an attack or a mating threat.",
+    "previous": "needs prose review",
+    "finding": "Abstract or diagnostic. Prefer concrete squares or the actual reason for the grade.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.position.king-safety.analytical.004",
+    "original": "{observation}. King shelter and attacking access must be evaluated together.",
+    "previous": "needs prose review",
+    "finding": "Abstract or diagnostic. Prefer concrete squares or the actual reason for the grade.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.position.king-safety.uninterested-but-interested.005",
+    "original": "{observation}. An imperfect roof is not evidence of a checkmate.",
+    "previous": "needs prose review",
+    "finding": "Legitimate terminology. Verify the pawn, target or entry advice for Explain separately.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.endgame.opposition.enthusiastic.002",
+    "original": "{observation}. The king geometry is important here, but opposition is a means of gaining entry, not an automatic win.",
+    "previous": "needs prose review",
+    "finding": "Legitimate terminology. Verify the pawn, target or entry advice for Explain separately.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.lifecycle.continued.analytical.p4-004",
+    "original": "The verified continuation at {move}, linked to {priorMove}, has this consequence: {payoff}.",
+    "previous": "needs prose review",
+    "finding": "Internal proof vocabulary distracts from the concrete move or continuation.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.lifecycle.continued.analytical.p4-006",
+    "original": "{move} is the verified payoff at {payoffSquare} in the episode initiated by {priorMove}.",
+    "previous": "needs prose review",
+    "finding": "Internal proof vocabulary distracts from the concrete move or continuation.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.lifecycle.continued.analytical.p4-009",
+    "original": "The current {move} belongs to the same verified episode as the earlier {priorMove} and the already played payoff {payoffMove}.",
+    "previous": "needs prose review",
+    "finding": "Internal proof vocabulary distracts from the concrete move or continuation.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.lifecycle.refuted.analytical.p4-005",
+    "original": "The scoped refutation of {move}: {tacticalDetail}",
+    "previous": "needs prose review",
+    "finding": "Internal proof vocabulary distracts from the concrete move or continuation.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.grade.brilliant.analytical.006",
+    "original": "Brilliant is the classification here; the reason belongs in the accompanying chess explanation.",
+    "previous": "needs prose review",
+    "finding": "Abstract or diagnostic. Prefer concrete squares or the actual reason for the grade.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.grade.brilliant.analytical.p4-001",
+    "original": "The classification is Brilliant; its precise mechanism must be established independently.",
+    "previous": "needs prose review",
+    "finding": "Abstract or diagnostic. Prefer concrete squares or the actual reason for the grade.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.grade.great.uninterested-but-interested.003",
+    "original": "Great move. We should probably put that somewhere safe before the game gets complicated again.",
+    "previous": "needs prose review",
+    "finding": "Voice-appropriate but presumes a game phase or opening grade linkage.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.grade.excellent.analytical.p4-001",
+    "original": "The classification indicates a high-quality move, without establishing uniqueness.",
+    "previous": "needs prose review",
+    "finding": "Abstract or diagnostic. Prefer concrete squares or the actual reason for the grade.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.grade.book.analytical.004",
+    "original": "Book recognition identifies a known line, not a guarantee of optimal play.",
+    "previous": "needs prose review",
+    "finding": "Voice-appropriate but presumes a game phase or opening grade linkage.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.grade.forced.analytical.003",
+    "original": "Move quality is not a choice here because only one move is legal.",
+    "previous": "needs prose review",
+    "finding": "Natural only after proving a single legal move. Preserve the dedicated handler.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.grade.forced.uninterested.002",
+    "original": "Only legal move.",
+    "previous": "needs prose review",
+    "finding": "Natural only after proving a single legal move. Preserve the dedicated handler.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.grade.forced.uninterested.007",
+    "original": "Only move.",
+    "previous": "needs prose review",
+    "finding": "Natural only after proving a single legal move. Preserve the dedicated handler.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.grade.forced.uninterested-but-interested.011",
+    "original": "An impressively straightforward decision, largely because it was not a decision.",
+    "previous": "needs prose review",
+    "finding": "Natural only after proving a single legal move. Preserve the dedicated handler.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.grade.inaccuracy.analytical.005",
+    "original": "The move loses a limited amount of advantage relative to the preferred choice.",
+    "previous": "needs prose review",
+    "finding": "Potential overclaim about safety, magnitude or outcome.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.grade.inaccuracy.analytical.007",
+    "original": "The improvement is meaningful but not large enough for a more severe classification.",
+    "previous": "needs prose review",
+    "finding": "Potential overclaim about safety, magnitude or outcome.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.grade.inaccuracy.analytical.p4-001",
+    "original": "The classification indicates a loss of precision, not necessarily a decisive change.",
+    "previous": "needs prose review",
+    "finding": "Abstract or diagnostic. Prefer concrete squares or the actual reason for the grade.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.grade.blunder.analytical.p4-001",
+    "original": "A substantial deterioration. The specific cause should take precedence over a generic reaction.",
+    "previous": "needs prose review",
+    "finding": "Abstract or diagnostic. Prefer concrete squares or the actual reason for the grade.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.narrative.tactical-episode.analytical.p4-005",
+    "original": "{turningMove} and {payoffMove} belong to the same verified tactical sequence.",
+    "previous": "needs prose review",
+    "finding": "Internal proof vocabulary distracts from the concrete move or continuation.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.delivery.alternative-line.analytical.p4-001",
+    "original": "Examine the legal continuation after {best} to understand the engine-supported alternative.",
+    "previous": "needs prose review",
+    "finding": "Internal proof vocabulary distracts from the concrete move or continuation.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.variation.repeat-original-error.analytical.p4-002",
+    "original": "The replay of {originalMove} reproduces the adverse original decision under comparable analysis.",
+    "previous": "test-only, needs human review",
+    "finding": "Anchor the branch comparison in recorded SAN and state the assessed outcome in plain language.",
+    "status": "test-only, pending independent review"
+  },
+  {
+    "id": "v5.variation.repeat-original-error.analytical.p4-007",
+    "original": "Repeating the original move qualifies here because its adverse evaluation is comparable, not simply because the notation matches.",
+    "previous": "needs prose review",
+    "finding": "Internal proof vocabulary distracts from the concrete move or continuation.",
+    "status": "withheld"
+  },
+  {
+    "id": "v5.variation.improve-on-blunder.analytical.p4-002",
+    "original": "{variantMove} is superior to the recorded blunder {originalMove} under the comparable search.",
+    "previous": "test-only, needs human review",
+    "finding": "Anchor the branch comparison in recorded SAN and state the assessed outcome in plain language.",
+    "status": "test-only, pending independent review"
+  }
+]

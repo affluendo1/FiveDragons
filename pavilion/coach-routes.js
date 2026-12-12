@@ -52,7 +52,7 @@ export const blockedState = {
 
 // Phase 5. Geometry describes the board after the legal move. No claim about
 // the outcome of another move, even for a fork with a bounded search proof.
-route('tactical.fork', 'geometric', 'primary', pieces, 'new attack on exactly two qualifying targets, no adverse or refuted move', 'review');
+route('tactical.fork', 'geometric conditional', 'primary continuation consequence', pieces + ' reply payoff', 'two qualifying targets, no adverse or refuted move. Conditional Explain additionally replays a reply and same-attacker capture of an original target', 'review');
 route('tactical.relative-pin tactical.skewer', 'geometric', 'primary', 'move', 'slider attacks front piece with the correctly ordered rear target', 'review');
 route('tactical.absolute-pin tactical.discovered-check tactical.double-check', 'legal', 'primary', 'move', 'recomputed checkers or pin to the king after legal replay', 'review');
 route('promotion.promotion promotion.underpromotion promotion.en-passant', 'legal', 'primary', 'move', 'legal queen promotion, minor/rook promotion or en passant with no stronger event', 'review');
