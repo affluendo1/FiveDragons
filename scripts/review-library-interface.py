@@ -127,7 +127,6 @@ with sync_playwright() as p:
         page.locator('#review-import-lichess [name=url]').fill('yyznGmXs')
         page.get_by_role('button', name='Find games').click()
         expect(page.locator('#review-import-preview')).to_contain_text('Lichess sample')
-        page.locator('#review-source-back').click()
         page.locator('[data-import-source=chesscom]').click()
         page.locator('#review-import-chesscom [name=username]').fill('ada')
         page.locator('#review-import-chesscom [name=month]').fill('2025-03')

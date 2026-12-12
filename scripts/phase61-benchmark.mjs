@@ -1,3 +1,4 @@
+import {createResolver} from '../pavilion/coach-compose.js';
 import { readFileSync,writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { River } from '../pavilion/hand.js';
@@ -12,10 +13,14 @@ import scores from '../tests/fixtures/intelligence/phase4-scores.json' with {typ
 import live from '../tests/fixtures/phase5/live-scores.json' with {type:'json'};
 const openings = readFileSync('public/openings.json');
 await loadOpenings(JSON.parse(openings));
-const release=process.argv.includes('--release');
+const production=process.argv.includes('--approved');
+const release=production||process.argv.includes('--release');
 const prior=process.argv.includes('--prior');
-const {stage,resolverFor,enabled,fixtures,variants}=await import(release?'./phase62-release.mjs':prior?'./phase6-candidate.mjs':'./phase61-candidate.mjs');
-const started=performance.now(),artifact=stage(), staged=resolverFor(artifact);
+const {stage,resolverFor,enabled,fixtures,variants,approved,packageHash}=await import(release?'./phase62-release.mjs':prior?'./phase6-candidate.mjs':'./phase61-candidate.mjs');
+const policy=production?JSON.parse(readFileSync('release/policy.json')):null;
+const started=performance.now(),artifact=production?approved(policy):stage();
+const staged=production?createResolver(artifact,{mode:'approved',enabled:policy.allowlist}):resolverFor(artifact);
+const summaries={};
 const compileMs=performance.now()-started;
 const games=files.map(file=>({name:file,...replay(file,scores.standard)}));
 const extra=live.map(({name,moves,plies})=>{
@@ -125,6 +130,9 @@ for(const [set,list] of [['controlled',controlled],['stress',stress]])for(const 
   const args=[entries,g.tiles,g.headers];
   for(const v of voices){
     const summary=coachSummary(entries,g.headers,g.tiles,v,staged);
+    const data=summaries[set+'/'+v]??={calls:0,served:0};
+    data.calls++;
+    if(ids(summary).length)data.served++;
     for(const id of ids(summary)){
       summaryIDs.add(id);
       (cohortIDs[set]??=new Set()).add(id);
@@ -198,7 +206,7 @@ function retained(){
   const delta=process.memoryUsage().heapUsed-start;
   return {bytes:delta,plies:plan.messages.length,exposedGC:!!global.gc};
 }
-const report={compileMs,retained:retained(),cohorts:Object.fromEntries(Object.entries(cohortIDs).map(([k,v])=>[k,[...v].sort()])),stage:artifact.compiled.length,routes:enabled.length,metrics,times,summaryIDs:[...summaryIDs].sort(),
+const report={packageHash,summaries,mode:staged.mode,compileMs,retained:retained(),cohorts:Object.fromEntries(Object.entries(cohortIDs).map(([k,v])=>[k,[...v].sort()])),stage:artifact.compiled.length,routes:production?policy.allowlist.length:enabled.length,metrics,times,summaryIDs:[...summaryIDs].sort(),
   allObserved:[...new Set([...summaryIDs,...observed])].sort(),uses};
 for(const k of ['default/ordinary','controlled/ordinary','controlled/explain','stress/ordinary','stress/explain','branches/experiment']){
  const g=metrics[k];console.log(k,g.calls,g.served,g.multi,g.unique,g.exact,g.template,g.reusedID,g.intro,g.last8);

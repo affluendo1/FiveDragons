@@ -126,3 +126,32 @@ test('a corrupt original is rejected without deleting its library card', async (
   await assert.rejects(readSavedReview(card.id), /could not be restored/);
   assert.equal((await listSavedReviews({ query: 'Corruption' })).rows.length, 1);
 });
+
+test('archive UUIDs require a matching public record and preserve canonical provider identity',async()=>{
+  const uuid='11223344-5566-7788-99aa-bbccddeeff00',url='https://www.chess.com/game/live/'+uuid;
+  const numeric='https://www.chess.com/game/live/777';
+  const item={url:numeric,pgn:sample,uuid,rules:'chess'};
+  const params={username:'Ada',month:'2026-12',url};
+  const request=async(path,opts)=>{
+    assert.equal(path,'https://api.chess.com/pub/player/ada/games/2026/12');
+    assert.equal(opts.cache,'no-store');
+    return Response.json({games:[item,item]});
+  };
+  assert.equal(providerLink('chesscom','https://www.chess.com/analysis/game/live/777/analysis?tab=review').url,numeric);
+  assert.equal(providerLink('chesscom','chess.com/live/game/'+uuid).url,url);
+  assert.throws(()=>providerLink('chesscom',url+'-1'));
+  const games=await chesscomGames(params,null,request);
+  assert.equal(games.length,1);
+  assert.equal(games[0].source.id,'live/777');
+  await assert.rejects(chesscomGames({...params,url:url.replace('live','daily')},null,request),/UUID/);
+  await assert.rejects(chesscomGames(params,null,()=>Response.json({games:[{...item,uuid:null}]})),/PGN/);
+  await assert.rejects(chesscomGames({...params,username:''},null,request),/player username/);
+});
+
+test('provider lookup fails clearly on restrictions and never forwards conflicting inputs',async()=>{
+  await assert.rejects(lichessGames({username:'foo',url:'yyznGmXs'},null,()=>assert.fail()),/either/);
+  await assert.rejects(lichessGames({username:'tester'},null,()=>new Response('',{status:404})),/game link/);
+  await assert.rejects(lichessGames({username:'tester'},null,()=>new Response('<html>')),/notation/);
+  await assert.rejects(chesscomGames({username:'tester'},null,()=>new Response('<html>')),/archive/);
+  assert.throws(()=>pgnGames('♟'.repeat(1_400_000)),/4 MB/);
+});

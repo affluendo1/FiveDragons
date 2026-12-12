@@ -1,0 +1,1476 @@
+{
+  "prior": {
+    "public": "ebc85135ca02fd0c2a33d052095681d2e368452f",
+    "phase61": "9229ee99466c862700193f118a1c68cc24eafed5"
+  },
+  "corpus": [
+    {
+      "name": "phase5/games/caro",
+      "plies": 20,
+      "depth": 14
+    },
+    {
+      "name": "phase5/games/closed",
+      "plies": 24,
+      "depth": 14
+    },
+    {
+      "name": "phase5/games/dragon",
+      "plies": 24,
+      "depth": 14
+    },
+    {
+      "name": "phase5/games/exchange",
+      "plies": 24,
+      "depth": 14
+    },
+    {
+      "name": "phase5/games/gambit",
+      "plies": 20,
+      "depth": 14
+    },
+    {
+      "name": "phase5/games/opposition",
+      "plies": 13,
+      "depth": 14
+    },
+    {
+      "name": "phase5/games/queens",
+      "plies": 30,
+      "depth": 14
+    },
+    {
+      "name": "phase5/games/race",
+      "plies": 9,
+      "depth": 14
+    },
+    {
+      "name": "phase5/games/scholar",
+      "plies": 7,
+      "depth": 14
+    },
+    {
+      "name": "phase5/games/trap",
+      "plies": 13,
+      "depth": 14
+    },
+    {
+      "name": "phase62/qe6",
+      "plies": 21,
+      "depth": 14
+    },
+    {
+      "name": "phase62/complete",
+      "plies": 74,
+      "depth": 14
+    },
+    {
+      "name": "analysis-cases/opera",
+      "plies": 33,
+      "depth": 15
+    },
+    {
+      "name": "analysis-benchmark",
+      "plies": 148,
+      "depth": 15
+    }
+  ],
+  "tally": {
+    "public": {
+      "Book": 46,
+      "Best": 209,
+      "Good": 47,
+      "Great": 29,
+      "Excellent": 62,
+      "Inaccuracy": 22,
+      "Mistake": 13,
+      "Blunder": 17,
+      "Brilliant": 2,
+      "Forced": 10,
+      "Catastrophe": 1,
+      "Miss": 2
+    },
+    "phase61": {
+      "Book": 46,
+      "Best": 208,
+      "Good": 47,
+      "Great": 31,
+      "Excellent": 62,
+      "Inaccuracy": 22,
+      "Mistake": 13,
+      "Blunder": 17,
+      "Forced": 10,
+      "Catastrophe": 1,
+      "Miss": 2,
+      "Brilliant": 1
+    },
+    "candidate": {
+      "Book": 46,
+      "Best": 237,
+      "Good": 47,
+      "Excellent": 62,
+      "Inaccuracy": 20,
+      "Mistake": 13,
+      "Blunder": 18,
+      "Great": 2,
+      "Forced": 10,
+      "Catastrophe": 3,
+      "Miss": 1,
+      "Brilliant": 1
+    }
+  },
+  "changed": [
+    {
+      "name": "phase5/games/closed",
+      "ply": 13,
+      "san": "Bb3",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": 33,
+        "wdl": [
+          70,
+          924,
+          6
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 33,
+        "wdl": [
+          70,
+          924,
+          6
+        ]
+      }
+    },
+    {
+      "name": "phase5/games/gambit",
+      "ply": 20,
+      "san": "f6",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": 185,
+        "wdl": [
+          972,
+          28,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 185,
+        "wdl": [
+          972,
+          28,
+          0
+        ]
+      }
+    },
+    {
+      "name": "phase5/games/opposition",
+      "ply": 9,
+      "san": "Kf6",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": 600,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 600,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "phase5/games/opposition",
+      "ply": 13,
+      "san": "Ke6",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": 648,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 648,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "phase5/games/queens",
+      "ply": 14,
+      "san": "Nxd5",
+      "grades": {
+        "public": "Brilliant",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": 298,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 298,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "phase5/games/queens",
+      "ply": 20,
+      "san": "Kxd8",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": 296,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 296,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "phase5/games/queens",
+      "ply": 25,
+      "san": "Bxe4",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": -30,
+        "wdl": [
+          0,
+          989,
+          11
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": -30,
+        "wdl": [
+          0,
+          989,
+          11
+        ]
+      }
+    },
+    {
+      "name": "phase5/games/race",
+      "ply": 9,
+      "san": "Qxh1",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": 866,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 866,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "phase5/games/scholar",
+      "ply": 7,
+      "san": "Qxf7#",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "mate",
+        "value": 1
+      },
+      "played": {
+        "type": "mate",
+        "value": 1
+      }
+    },
+    {
+      "name": "phase5/games/trap",
+      "ply": 11,
+      "san": "Bxf7+",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "mate",
+        "value": 2,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "mate",
+        "value": 2,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "phase5/games/trap",
+      "ply": 13,
+      "san": "Nd5#",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "mate",
+        "value": 1
+      },
+      "played": {
+        "type": "mate",
+        "value": 1
+      }
+    },
+    {
+      "name": "phase62/qe6",
+      "ply": 18,
+      "san": "Qe6",
+      "grades": {
+        "public": "Blunder",
+        "phase61": "Blunder",
+        "candidate": "Catastrophe"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": -144,
+        "wdl": [
+          0,
+          131,
+          869
+        ]
+      },
+      "played": {
+        "type": "mate",
+        "value": -1,
+        "wdl": [
+          0,
+          0,
+          1000
+        ]
+      },
+      "witness": "d1d8"
+    },
+    {
+      "name": "phase62/qe6",
+      "ply": 19,
+      "san": "Bxc6+",
+      "grades": {
+        "public": "Inaccuracy",
+        "phase61": "Inaccuracy",
+        "candidate": "Miss"
+      },
+      "depth": 14,
+      "best": {
+        "type": "mate",
+        "value": 1,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 590,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "witness": "mate"
+    },
+    {
+      "name": "phase62/qe6",
+      "ply": 20,
+      "san": "bxc6",
+      "grades": {
+        "public": "Inaccuracy",
+        "phase61": "Inaccuracy",
+        "candidate": "Catastrophe"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": -569,
+        "wdl": [
+          0,
+          0,
+          1000
+        ]
+      },
+      "played": {
+        "type": "mate",
+        "value": -1,
+        "wdl": [
+          0,
+          0,
+          1000
+        ]
+      },
+      "witness": "d1d8"
+    },
+    {
+      "name": "phase62/complete",
+      "ply": 10,
+      "san": "d5",
+      "grades": {
+        "public": "Miss",
+        "phase61": "Miss",
+        "candidate": "Blunder"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": 425,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 78,
+        "wdl": [
+          302,
+          697,
+          1
+        ]
+      }
+    },
+    {
+      "name": "phase62/complete",
+      "ply": 30,
+      "san": "Rxf5",
+      "grades": {
+        "public": "Miss",
+        "phase61": "Miss",
+        "candidate": "Blunder"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": 296,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": -98,
+        "wdl": [
+          0,
+          535,
+          465
+        ]
+      }
+    },
+    {
+      "name": "phase62/complete",
+      "ply": 31,
+      "san": "Rxg1",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": 117,
+        "wdl": [
+          755,
+          245,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 117,
+        "wdl": [
+          755,
+          245,
+          0
+        ]
+      }
+    },
+    {
+      "name": "phase62/complete",
+      "ply": 34,
+      "san": "Kxg7",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": 378,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 378,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "phase62/complete",
+      "ply": 45,
+      "san": "Rxc1",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": 437,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 437,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "phase62/complete",
+      "ply": 74,
+      "san": "Kxh4",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 14,
+      "best": {
+        "type": "cp",
+        "value": 0
+      },
+      "played": {
+        "type": "cp",
+        "value": 0
+      }
+    },
+    {
+      "name": "analysis-cases/opera",
+      "ply": 19,
+      "san": "Nxb5",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "cp",
+        "value": 298,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 298,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "analysis-cases/opera",
+      "ply": 21,
+      "san": "Bxb5+",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "cp",
+        "value": 423,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 423,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "analysis-cases/opera",
+      "ply": 31,
+      "san": "Qb8+",
+      "grades": {
+        "public": "Best",
+        "phase61": "Best",
+        "candidate": "Brilliant"
+      },
+      "depth": 15,
+      "best": {
+        "type": "mate",
+        "value": 2,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "mate",
+        "value": 2,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "witness": "forced-clearance"
+    },
+    {
+      "name": "analysis-cases/opera",
+      "ply": 33,
+      "san": "Rd8#",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "mate",
+        "value": 1
+      },
+      "played": {
+        "type": "mate",
+        "value": 1
+      }
+    },
+    {
+      "name": "analysis-benchmark",
+      "ply": 11,
+      "san": "Qxd4",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "cp",
+        "value": 137,
+        "wdl": [
+          834,
+          166,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 137,
+        "wdl": [
+          834,
+          166,
+          0
+        ]
+      }
+    },
+    {
+      "name": "analysis-benchmark",
+      "ply": 27,
+      "san": "Ne4",
+      "grades": {
+        "public": "Brilliant",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "cp",
+        "value": 26,
+        "wdl": [
+          21,
+          978,
+          1
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 26,
+        "wdl": [
+          21,
+          978,
+          1
+        ]
+      }
+    },
+    {
+      "name": "analysis-benchmark",
+      "ply": 31,
+      "san": "Nxf6+",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "cp",
+        "value": 465,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 465,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "analysis-benchmark",
+      "ply": 33,
+      "san": "Bxf5",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "cp",
+        "value": 429,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 429,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "analysis-benchmark",
+      "ply": 40,
+      "san": "Qxe3+",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "cp",
+        "value": 0,
+        "wdl": [
+          2,
+          996,
+          2
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 0,
+        "wdl": [
+          2,
+          996,
+          2
+        ]
+      }
+    },
+    {
+      "name": "analysis-benchmark",
+      "ply": 43,
+      "san": "Qxf6+",
+      "grades": {
+        "public": "Best",
+        "phase61": "Brilliant",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "cp",
+        "value": 0,
+        "wdl": [
+          2,
+          996,
+          2
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 0,
+        "wdl": [
+          2,
+          996,
+          2
+        ]
+      }
+    },
+    {
+      "name": "analysis-benchmark",
+      "ply": 49,
+      "san": "Qxe3",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "cp",
+        "value": 146,
+        "wdl": [
+          950,
+          50,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 146,
+        "wdl": [
+          950,
+          50,
+          0
+        ]
+      }
+    },
+    {
+      "name": "analysis-benchmark",
+      "ply": 58,
+      "san": "Kg7",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "cp",
+        "value": 96,
+        "wdl": [
+          442,
+          558,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 96,
+        "wdl": [
+          442,
+          558,
+          0
+        ]
+      }
+    },
+    {
+      "name": "analysis-benchmark",
+      "ply": 60,
+      "san": "Rh8",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "cp",
+        "value": 178,
+        "wdl": [
+          993,
+          7,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 178,
+        "wdl": [
+          993,
+          7,
+          0
+        ]
+      }
+    },
+    {
+      "name": "analysis-benchmark",
+      "ply": 66,
+      "san": "Kxh7",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "cp",
+        "value": 176,
+        "wdl": [
+          993,
+          7,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 176,
+        "wdl": [
+          993,
+          7,
+          0
+        ]
+      }
+    },
+    {
+      "name": "analysis-benchmark",
+      "ply": 82,
+      "san": "Kxg5",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "cp",
+        "value": 672,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 672,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "analysis-benchmark",
+      "ply": 104,
+      "san": "f2",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 15,
+      "best": {
+        "type": "cp",
+        "value": 1324,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 1324,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "focused": [
+    {
+      "name": "phase62/qe6",
+      "ply": 18,
+      "san": "Qe6",
+      "grades": {
+        "public": "Blunder",
+        "phase61": "Blunder",
+        "candidate": "Catastrophe"
+      },
+      "depth": 18,
+      "best": {
+        "type": "cp",
+        "value": -127,
+        "wdl": [
+          0,
+          237,
+          763
+        ]
+      },
+      "played": {
+        "type": "mate",
+        "value": -1,
+        "wdl": [
+          0,
+          0,
+          1000
+        ]
+      },
+      "witness": "d1d8"
+    },
+    {
+      "name": "phase62/qe6",
+      "ply": 19,
+      "san": "Bxc6+",
+      "grades": {
+        "public": "Inaccuracy",
+        "phase61": "Inaccuracy",
+        "candidate": "Miss"
+      },
+      "depth": 18,
+      "best": {
+        "type": "mate",
+        "value": 1,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 570,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "witness": "mate"
+    },
+    {
+      "name": "phase62/qe6",
+      "ply": 20,
+      "san": "bxc6",
+      "grades": {
+        "public": "Inaccuracy",
+        "phase61": "Inaccuracy",
+        "candidate": "Catastrophe"
+      },
+      "depth": 18,
+      "best": {
+        "type": "cp",
+        "value": -567,
+        "wdl": [
+          0,
+          0,
+          1000
+        ]
+      },
+      "played": {
+        "type": "mate",
+        "value": -1,
+        "wdl": [
+          0,
+          0,
+          1000
+        ]
+      },
+      "witness": "d1d8"
+    },
+    {
+      "name": "phase62/qe6",
+      "ply": 21,
+      "san": "Qd8#",
+      "grades": {
+        "public": "Best",
+        "phase61": "Best",
+        "candidate": "Best"
+      },
+      "depth": 18,
+      "best": {
+        "type": "mate",
+        "value": 1
+      },
+      "played": {
+        "type": "mate",
+        "value": 1
+      }
+    },
+    {
+      "name": "intelligence/nd3",
+      "ply": 22,
+      "san": "Nd3+",
+      "grades": {
+        "public": "Good",
+        "phase61": "Good",
+        "candidate": "Good"
+      },
+      "depth": 18,
+      "best": {
+        "type": "cp",
+        "value": 422,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 336,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "phase62/complete",
+      "ply": 30,
+      "san": "Rxf5",
+      "grades": {
+        "public": "Miss",
+        "phase61": "Miss",
+        "candidate": "Miss"
+      },
+      "depth": 18,
+      "best": {
+        "type": "cp",
+        "value": 315,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": -128,
+        "wdl": [
+          0,
+          144,
+          856
+        ]
+      },
+      "witness": "material"
+    },
+    {
+      "name": "phase62/complete",
+      "ply": 31,
+      "san": "Rxg1",
+      "grades": {
+        "public": "Great",
+        "phase61": "Great",
+        "candidate": "Best"
+      },
+      "depth": 18,
+      "best": {
+        "type": "cp",
+        "value": 101,
+        "wdl": [
+          522,
+          478,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 101,
+        "wdl": [
+          522,
+          478,
+          0
+        ]
+      }
+    },
+    {
+      "name": "phase62/complete",
+      "ply": 33,
+      "san": "Rxg7+",
+      "grades": {
+        "public": "Blunder",
+        "phase61": "Blunder",
+        "candidate": "Blunder"
+      },
+      "depth": 18,
+      "best": {
+        "type": "cp",
+        "value": 212,
+        "wdl": [
+          999,
+          1,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": -391,
+        "wdl": [
+          0,
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "name": "phase62/complete",
+      "ply": 39,
+      "san": "Nd2",
+      "grades": {
+        "public": "Best",
+        "phase61": "Best",
+        "candidate": "Best"
+      },
+      "depth": 18,
+      "best": {
+        "type": "cp",
+        "value": -360,
+        "wdl": [
+          0,
+          0,
+          1000
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": -369,
+        "wdl": [
+          0,
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "name": "phase62/complete",
+      "ply": 40,
+      "san": "Rxc4",
+      "grades": {
+        "public": "Blunder",
+        "phase61": "Blunder",
+        "candidate": "Blunder"
+      },
+      "depth": 18,
+      "best": {
+        "type": "cp",
+        "value": 361,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": -220,
+        "wdl": [
+          0,
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "name": "phase62/complete",
+      "ply": 41,
+      "san": "Nxc4",
+      "grades": {
+        "public": "Best",
+        "phase61": "Best",
+        "candidate": "Best"
+      },
+      "depth": 18,
+      "best": {
+        "type": "cp",
+        "value": 252,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": 252,
+        "wdl": [
+          1000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "phase62/complete",
+      "ply": 44,
+      "san": "Rxc1+",
+      "grades": {
+        "public": "Blunder",
+        "phase61": "Blunder",
+        "candidate": "Blunder"
+      },
+      "depth": 18,
+      "best": {
+        "type": "cp",
+        "value": -81,
+        "wdl": [
+          0,
+          768,
+          232
+        ]
+      },
+      "played": {
+        "type": "cp",
+        "value": -440,
+        "wdl": [
+          0,
+          0,
+          1000
+        ]
+      }
+    }
+  ]
+}

@@ -91,8 +91,9 @@ try {
     const durationMs = performance.now() - start;
     const original = telemetry;
     let coaching;
-    if (process.env.BESTMOVE_COACH === 'phase5') {
-      const { stage, resolverFor } = await import('./phase5-candidate.mjs');
+    if (['phase5','release'].includes(process.env.BESTMOVE_COACH)) {
+      const { stage, resolverFor } = await import(process.env.BESTMOVE_COACH==='release'?
+        './phase62-release.mjs':'./phase5-candidate.mjs');
       const { planCoachReview, coachSummary } = await server.ssrLoadModule('/pavilion/coach-dialogue.js');
       const { loadOpenings } = await server.ssrLoadModule('/pavilion/openings.js');
       await loadOpenings(JSON.parse(await readFile(resolve(workspace,'public/openings.json'))));

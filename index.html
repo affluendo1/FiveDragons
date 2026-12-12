@@ -339,32 +339,38 @@
   <dialog id="review-import-dialog" class="review-import-dialog" aria-labelledby="review-import-title">
     <div class="dialog-header"><h2 id="review-import-title">New Game Review</h2>
       <button type="button" class="icon-button" data-action="close" aria-label="Close import"><span data-icon="close"></span></button></div>
-    <div id="review-import-sources" class="import-sources">
-      <button type="button" data-import-source="pgn"><span data-icon="upload"></span><strong>Import PGN</strong><small>Paste notation or select a file</small></button>
-      <button type="button" data-import-source="chesscom"><span data-icon="knight"></span><strong>Chess.com</strong><small>Find a game in a public archive</small></button>
-      <button type="button" data-import-source="lichess"><span data-icon="history"></span><strong>Lichess</strong><small>Use a public game link, ID or username</small></button>
+    <div id="review-import-sources" class="import-sources" role="group" aria-label="Game source">
+      <button type="button" data-import-source="pgn" aria-controls="review-import-pgn"><span data-icon="upload"></span>PGN</button>
+      <button type="button" data-import-source="chesscom" aria-controls="review-import-chesscom"><span data-icon="knight"></span>Chess.com</button>
+      <button type="button" data-import-source="lichess" aria-controls="review-import-lichess"><span data-icon="history"></span>Lichess</button>
     </div>
-    <button id="review-source-back" class="text-button" type="button" hidden>Back to sources</button>
-    <form id="review-import-pgn" class="review-source-form" hidden>
-      <label>PGN <textarea name="pgn" rows="5" spellcheck="false" placeholder="Paste a game or drop a PGN file here"></textarea></label>
-      <label>PGN file <input name="file" type="file" accept=".pgn,.txt,application/x-chess-pgn,text/plain"></label>
-      <button type="submit" class="button primary">Preview PGN</button>
+    <form id="review-import-pgn" class="review-source-form">
+      <label>Game notation<textarea name="pgn" rows="5" spellcheck="false" placeholder="Paste your PGN or drop a file here"></textarea></label>
+      <div class="import-actions">
+        <label class="button import-file"><span data-icon="upload"></span>Choose file<input name="file" type="file" accept=".pgn,.txt,application/x-chess-pgn,text/plain"></label>
+        <small>Up to 4 MB</small>
+        <button type="submit" class="button primary">Preview PGN</button>
+      </div>
     </form>
     <form id="review-import-chesscom" class="review-source-form" hidden>
-      <label>Player username <input name="username" required maxlength="32" autocomplete="off"></label>
-      <label>Archive month <input name="month" type="month"></label>
-      <label>Public game URL (optional) <input name="url" inputmode="url" maxlength="500" autocomplete="off"></label>
-      <p>Leave the month empty to search the latest archive.</p>
-      <button type="submit" class="button primary">Find games</button>
+      <div class="archive-fields">
+        <label>Player username<input name="username" required maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        <label>Archive month<input name="month" type="month"></label>
+      </div>
+      <label>Game link (optional)<input name="url" placeholder="chess.com/game/live/…" inputmode="url" maxlength="500" autocomplete="off" spellcheck="false"></label>
+      <small>Search a player’s public archive. Leave the month blank for the latest games.</small>
     </form>
     <form id="review-import-lichess" class="review-source-form" hidden>
-      <label>Public game link or ID <input name="url" maxlength="500" autocomplete="off"></label>
-      <label>Or browse by username <input name="username" maxlength="30" autocomplete="off"></label>
-      <button type="submit" class="button primary">Find games</button>
+      <label>Public game link or ID<input name="url" placeholder="lichess.org/…" maxlength="500" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <label>Or browse by username<input name="username" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
     </form>
+    <div id="provider-actions" class="import-actions" hidden>
+      <button type="submit" class="button primary">Find games</button>
+      <button type="button" class="button" id="review-refresh" hidden><span aria-hidden="true">↻</span> Refresh</button>
+    </div>
     <p id="review-import-status" role="status"></p>
-    <div id="review-import-results"></div>
-    <div id="review-import-preview"></div>
+    <div id="review-import-results" aria-label="Games" role="group"></div>
+    <div id="review-import-preview" aria-live="polite"></div>
   </dialog>
   <dialog id="library-delete-dialog" aria-labelledby="library-delete-title">
     <form method="dialog">

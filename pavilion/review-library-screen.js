@@ -1,7 +1,7 @@
 import { Chess } from 'chess.js';
 import { faceSource } from './tile-table.js';
 import { gameSummary, listSavedReviews, findSavedReview, deleteSavedReview, exportSavedPGN } from './review-library.js';
-import { chesscomGames, lichessGames, pgnGames, validatedReview } from './review-import.js';
+import { chesscomGames, lichessGames, importKey, pgnGames, validatedReview } from './review-import.js';
 
 const get = id => document.getElementById(id);
 const providerName = { pgn: 'PGN', chesscom: 'Chess.com', lichess: 'Lichess', play: 'BestMove' };
@@ -137,25 +137,39 @@ export function reviewLibraryScreen({ style, open }) {
 export function reviewImporter({ style, load, open }) {
   const dialog = get('review-import-dialog'), status = get('review-import-status');
   const results = get('review-import-results'), preview = get('review-import-preview');
-  const sources = get('review-import-sources'), back = get('review-source-back');
+  const sources = get('review-import-sources'), actions = get('provider-actions');
+  const find = actions.querySelector('[type=submit]'), refresh = get('review-refresh');
   const forms = [...dialog.querySelectorAll('form')];
   const pgnForm = get('review-import-pgn');
-  let controller, generation = 0;
-  const clear = () => {
+  let controller, generation = 0, selected, active;
+  function loading(busy) {
+    find.disabled = refresh.disabled = busy;
+    results.inert = preview.inert = busy;
+    results.setAttribute('aria-busy', String(busy));
+  }
+  function clear() {
     generation++;
     controller?.abort();
+    loading(false);
+    selected = null;
+    refresh.hidden = true;
+    find.hidden = false;
     results.replaceChildren();
     preview.replaceChildren();
     status.textContent = '';
-  };
-  const show = source => {
+  }
+  function show(source) {
     clear();
-    sources.hidden = Boolean(source);
-    back.hidden = !source;
-    for (const form of forms) form.hidden = form.id !== 'review-import-' + source;
-    (source ? get('review-import-' + source).querySelector('input, textarea') : sources.querySelector('button')).focus();
-  };
+    active = get('review-import-' + source);
+    for (const option of sources.querySelectorAll('button'))
+      option.setAttribute('aria-pressed', String(option.dataset.importSource === source));
+    for (const form of forms) form.hidden = form !== active;
+    actions.hidden = active === pgnForm;
+    find.setAttribute('form', active.id);
+    active.querySelector('input, textarea').focus();
+  }
   const inspect = async (candidate, version) => {
+    selected = importKey(candidate);
     preview.replaceChildren();
     try {
       const filled = candidate.game ? candidate : validatedReview(candidate.pgn, candidate.source);
@@ -166,7 +180,7 @@ export function reviewImporter({ style, load, open }) {
       card.append(...cardInfo(details, style()));
       const info = node('p', [details.plies + (details.plies === 1 ? ' ply' : ' plies'),
         details.timeControl && 'Time control ' + details.timeControl].filter(Boolean).join(' · '), 'library-card-caption');
-      card.append(info);
+      card.lastElementChild.append(info);
       let force = false;
       const start = button('Start Game Review', () => {
         dialog.close();
@@ -187,34 +201,64 @@ export function reviewImporter({ style, load, open }) {
           preview.insertBefore(existing, start);
         }
       } catch {} finally { start.disabled = false; }
+      if (version === generation && dialog.open && !refresh.hidden)
+        preview.scrollIntoView({ block: 'nearest' });
     } catch (error) { if (version === generation) status.textContent = error.message; }
   };
   function showResults(games, version) {
     if (version !== generation || !dialog.open) return;
+    const previous = selected;
+    selected = null;
+    results.replaceChildren();
+    preview.replaceChildren();
     if (!games.length) { status.textContent = 'No matching standard chess games.'; return; }
     if (games.length === 1) { inspect(games[0], version); return; }
-    status.textContent = 'Choose a game to preview.';
+    status.textContent = games.length + ' games · Choose one to preview';
     let offset = 0;
-    const more = button('Show more games', append);
-    function append() {
+    const more = button('Show more games', () => append(20));
+    function append(count) {
       more.remove();
-      for (const [index, game] of games.slice(offset, offset + 20).entries()) {
-        const h = game.game?.headers;
-        const title = h ? [h.White, h.Black].filter(name => name && name !== '?').join(' vs ') :
-          [game.white, game.black].filter(Boolean).join(' vs ');
-        results.append(button((offset + index + 1) + '. ' + (title || 'Game') + (game.date ? ' · ' + game.date : ''), () => {
-          inspect(game, ++generation);
-        }));
+      for (const candidate of games.slice(offset, offset + count)) {
+        const number = ++offset;
+        const row = button('', () => {
+          for (const other of results.querySelectorAll('.import-game'))
+            other.setAttribute('aria-pressed', String(other === row));
+          inspect(candidate, ++generation);
+        }, 'import-game');
+        row.setAttribute('aria-pressed', String(importKey(candidate) === previous));
+        const title = node('strong', number + '. Game');
+        row.append(title);
+        results.append(row);
+        // Parse only the visible page of long archives, never the entire month.
+        try {
+          const filled = candidate.game ? candidate : validatedReview(candidate.pgn, candidate.source);
+          const d = gameSummary(filled.game, filled.source);
+          const player = (name, elo) => name + (elo ? ' (' + elo + ')' : '');
+          title.textContent = number + '. ' + player(d.white, d.whiteElo) + ' vs ' + player(d.black, d.blackElo);
+          const meta = [/^\d{4}-\d\d-\d\d$/.test(d.date) ? d.date : candidate.date,
+            d.timeControl, d.opening || filled.game.headers.Opening]
+            .filter(s => s && !/[?]/.test(s));
+          row.append(node('strong', d.score), node('small', meta.join(' · ')));
+          findSavedReview(filled.game, filled.source).then(saved => {
+            if (saved && row.isConnected) row.append(node('small', 'Saved', 'import-saved'));
+          }).catch(() => {});
+        } catch { title.textContent += ' · Check notation'; }
       }
-      offset += 20;
       if (offset < games.length) results.append(more);
     }
-    append();
+    const index = games.findIndex(g => importKey(g) === previous);
+    // Bring a retained selection to the first page even if the archive grew.
+    if (index >= 20) games.unshift(...games.splice(index, 1));
+    append(20);
+    if (index >= 0) {
+      results.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
+      inspect(index >= 20 ? games[0] : games[index], version);
+    }
   }
-  for (const form of forms) form.addEventListener('submit', async event => {
-    event.preventDefault();
-    clear();
-    const version = generation;
+  async function retrieve(form, repeat) {
+    if (form !== active || refresh.disabled || !dialog.open || !form.reportValidity()) return;
+    if (!repeat) clear();
+    const version = ++generation;
     controller = new AbortController();
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]);
     const fields = Object.fromEntries(new FormData(form).entries());
@@ -222,20 +266,32 @@ export function reviewImporter({ style, load, open }) {
       if (form === pgnForm) {
         const strings = pgnGames(fields.pgn);
         if (strings.length > 100) throw new Error('Select a PGN file with 100 games or fewer.');
-        const games = strings.map(pgn => {
-          try { return validatedReview(pgn); } catch { return { pgn }; }
-        });
-        showResults(games, version);
+        showResults(strings.map(pgn => ({ pgn })), version);
       } else {
-        status.textContent = 'Retrieving public games…';
+        loading(true);
+        status.textContent = repeat ? 'Refreshing games…' : 'Retrieving public games…';
         const request = form.id.endsWith('chesscom') ? chesscomGames : lichessGames;
         const options = Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, value.trim()]));
-        showResults(await request(options, signal), version);
+        const games = await request(options, signal);
+        if (version !== generation || !dialog.open) return;
+        find.hidden = true;
+        refresh.hidden = false;
+        showResults(games, version);
       }
     } catch (error) {
       if (version === generation) status.textContent = signal.aborted ? 'The request timed out. Try again or paste a PGN.' : error.message;
+    } finally {
+      if (version === generation) loading(false);
     }
-  });
+  }
+  refresh.addEventListener('click', () => retrieve(active, true));
+  for (const form of forms) {
+    form.addEventListener('input', clear);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      retrieve(form, !refresh.hidden);
+    });
+  }
   async function importFile(file) {
     if (!file) return;
     clear();
@@ -248,14 +304,16 @@ export function reviewImporter({ style, load, open }) {
       pgnForm.requestSubmit();
     } catch (error) { if (version === generation) status.textContent = error.message; }
   }
-  pgnForm.elements.file.addEventListener('change', event => importFile(event.target.files[0]));
+  pgnForm.elements.file.addEventListener('change', event => {
+    importFile(event.target.files[0]);
+    event.target.value = '';
+  });
   pgnForm.addEventListener('dragover', event => event.preventDefault());
   pgnForm.addEventListener('drop', event => { event.preventDefault(); importFile(event.dataTransfer.files[0]); });
   sources.addEventListener('click', event => {
     const source = event.target.closest('[data-import-source]')?.dataset.importSource;
-    if (source) show(source);
+    if (source && active.id !== 'review-import-' + source) show(source);
   });
-  back.addEventListener('click', () => show());
   dialog.addEventListener('close', clear);
-  return { show() { for (const form of forms) form.reset(); dialog.showModal(); show(); } };
+  return { show() { for (const form of forms) form.reset(); dialog.showModal(); show('pgn'); } };
 }

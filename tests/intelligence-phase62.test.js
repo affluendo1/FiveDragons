@@ -9,7 +9,7 @@ import {planCoachReview,coachVariation} from '../pavilion/coach-dialogue.js';
 import {explainReview} from '../pavilion/coach-explain.js';
 import {decisionMessage,recordedMessage} from '../pavilion/coach-decision.js';
 import {stage,approved,packageHash,resolverFor,enabled,proposal} from '../scripts/phase62-release.mjs';
-import {sidecar} from '../scripts/phase61-candidate.mjs';
+import {sidecar} from '../scripts/release-candidate.mjs';
 import {createResolver} from '../pavilion/coach-compose.js';
 
 const line=(pv,value,type='cp',depth=18)=>({pv:pv.split(' '),depth,score:{type,value}});
@@ -162,10 +162,10 @@ test('release rehearsal has exact nominations, cannot be approved and refuses mi
   const input={mode:'approved',packageHash,allowlist:enabled,authorisations:[]};
   for(const p of [undefined,{},input,{...input,authorisations:[{id:ids[0],receipt:'stale'}]},
       {...input,packageHash:'outdated',authorisations:[{id:ids[0]}]}])assert.throws(()=>approved(p));
-  const snapshot=JSON.parse(readFileSync('docs/phase6.2/recommendations.json'));
+  const snapshot=JSON.parse(readFileSync('docs/release/recommendations.json'));
   assert.equal(snapshot.packageHash,packageHash);
   assert.deepEqual(snapshot.rows.map(r=>r.input),ids.map(id=>proposal(id).key));
-  assert.deepEqual(JSON.parse(readFileSync('docs/phase6.2/sidecar.json')),sidecar);
+  assert.deepEqual(JSON.parse(readFileSync('docs/release/sidecar.json')),sidecar);
 });
 
 test('a clearance sacrifice differs from simply executing the last mate',()=>{

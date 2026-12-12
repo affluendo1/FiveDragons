@@ -180,7 +180,10 @@ export function explainReview(entries,moves,headers,index,viewer='both',voice='a
       arrows=checkers.slice(0,2).map(s=>arrow(s,king,'Checks'));
       const squares=finish.attackers.map(a=>a.square);
       text ??= move.san+' is '+finish.headline.toLowerCase()+'.';
-      extra = squares.length>1 ? 'Look at the pieces on '+new Intl.ListFormat('en-AU').format(squares)+'. '+finish.explanation :
+      // The detailed dovetail lead already explains both blocked flights.
+      const explained = picked && finish.id==='dovetail-mate' && squares.length>1 &&
+        /diagonal/i.test(text) && /block|obstruct/i.test(text);
+      extra = explained ? 'Find the queen’s protector on '+squares[1]+'.' : squares.length>1 ? 'Look at the pieces on '+new Intl.ListFormat('en-AU').format(squares)+'. '+finish.explanation :
         checkers.length ? 'The check comes from '+checkers.join(' and ')+', aimed at the king on '+king+'.' : null;
     } else text ??= finish.explanation;
   } else if (event) {
@@ -292,7 +295,7 @@ export function explainReview(entries,moves,headers,index,viewer='both',voice='a
     } else {
       if (has('protected-passer')) extra='The pawn on '+board.passer.squares[1]+' supports '+move.to+'.';
       else if (has('connected-passers')) extra='The other passer is on '+board.passer.squares[1]+'.';
-      else if (has('blockade-passer')) extra=board.block.text;
+      else if (has('blockade-passer')) extra='The blocked pawn is on '+board.block.squares[0]+'.';
       else if (feature && !has(feature.id) && !text.includes(feature.text) && !tactic && !has('passed-pawn') &&
           !has('protected-passer') && !has('connected-passers')) extra=feature.text;
       else if (board.effect && !has('contact') && !text.includes(board.effect) && !tactic && !feature) extra=board.effect;

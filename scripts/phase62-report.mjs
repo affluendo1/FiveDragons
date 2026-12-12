@@ -17,7 +17,7 @@ const openings=JSON.parse(readFileSync('public/openings.json'));
 await loadOpenings(openings);
 const tmp=mkdtempSync(tmpdir()+'/bestmove62-');
 const prior={public:'ebc85135ca02fd0c2a33d052095681d2e368452f',phase61:'9229ee99466c862700193f118a1c68cc24eafed5'};
-const output=(name,obj)=>writeFileSync('docs/phase6.2/'+name+'.json',JSON.stringify(obj,null,2)+'\n');
+const output=(name,obj)=>writeFileSync('docs/release/'+name+'.json',JSON.stringify(obj,null,2)+'\n');
 const resolver=resolverFor(stage()),current={planCoachReview,coachSummary,explainReview,resolver};
 const inc=(obj,label)=>obj[label]=(obj[label]??0)+1;
 const tally={public:{},phase61:{},candidate:{}},changed=[],all=[],examples=[],summary=[];

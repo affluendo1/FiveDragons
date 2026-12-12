@@ -129,7 +129,7 @@ export function matingGeometry(hand, king, checkers, pieces) {
           (files.indexOf(checker.square[0]) + Number(checker.square[1])) % 2 &&
         other.some(square => guarded(piece, square) && !guarded(checker, square) && !blocked(square)));
       if (bishop) return outcome('boden-mate', 'Boden’s mate',
-        'Two bishops cut across the king’s position. The king’s own pieces block the opposite side.', bishop, flank.filter(blocked));
+        'One bishop checks and the other covers a way out. The king’s own pieces block at least two nearby squares.', bishop, flank.filter(blocked));
     }
   }
   if (checker.type === 'n' && neighbors.filter(blocked).length >= 2) {
