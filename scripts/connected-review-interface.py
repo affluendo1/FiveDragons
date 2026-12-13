@@ -14,6 +14,8 @@ with sync_playwright() as playwright:
                                 has_touch=width < 600, is_mobile=width < 600)
         page.add_init_script("""localStorage.setItem('bestmove-chess.preferences.v1',
             JSON.stringify({reviewMode:'fast', mode:'fast', motion:false, coachPersonality:'analytical'}))""")
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(args.url, wait_until="domcontentloaded")
         at = page.locator
 
@@ -44,7 +46,7 @@ with sync_playwright() as playwright:
         expect(at(".review-history-branch")).to_have_count(0)
 
         # Leaving Review must hide its compact slots. Re-enter the same game.
-        for mode in ("position", "review", "play", "review"):
+        for mode in ("position", "review", "play", "review", "position", "review"):
             at(f'[data-mode="{mode}"]').filter(visible=True).first.click()
             if mode != "review":
                 for slot in ("game-review", "review-card-slot", "review-mobile-replay", "review-tape-slot"):
@@ -53,6 +55,14 @@ with sync_playwright() as playwright:
                 assert at("#review-transport").evaluate("rail => rail.parentElement.id") == "review-transport-home"
             else:
                 expect(at("#game-review")).to_be_visible()
+        if width < 600:
+            page.set_viewport_size({"width": 900, "height": width})
+            at('[data-mode="position"]').filter(visible=True).first.click()
+            expect(at("#review-card-slot")).to_be_hidden()
+            page.set_viewport_size({"width": width, "height": 900})
+            at('[data-mode="review"]').filter(visible=True).first.click()
+            expect(at("#review-selection .grade-heading")).to_contain_text("e4")
+        assert not errors, errors
         page.close()
-        print(f"{width}px branch navigation and tab transitions passed")
+        print(f"{width}px branch navigation, tab transitions and applicable rotation passed")
     browser.close()

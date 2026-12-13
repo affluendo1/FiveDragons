@@ -9,8 +9,10 @@ import './review-trail.css';
 import './hall.css';
 import './coach-board.css';
 import './review-library.css';
+import './profile-screen.css';
+import { mountProfileHome } from './profile-screen.js';
 import { reviewLibraryScreen, reviewImporter } from './review-library-screen.js';
-import { readSavedReview, needsRegrade, snapshotCompatible, storeCompletedReview, touchSavedReview } from './review-library.js';
+import { readSavedReview, findSavedReview, reviewIdentity, needsRegrade, snapshotCompatible, storeCompletedReview, touchSavedReview } from './review-library.js';
 import { ReviewVariations } from './review-variation.js';
 import releaseText from '../CHANGELOG.md?raw';
 import { Chess } from 'chess.js';
@@ -68,6 +70,49 @@ let branch;
 let branchBase = 0;
 let active = 'main';
 let mode = 'position';
+let homeSelection = 0;
+const profilePreview = import.meta.env.DEV && new URLSearchParams(location.search).get('profile-preview') === '1';
+const home = profilePreview && mountProfileHome(byId('bestmove-home'), byId('local-profile-name'), {
+  async openGame(review, signal, target) {
+    if (signal.aborted || mode !== 'home') return;
+    const selection = ++homeSelection;
+    const current = () => !signal.aborted && mode === 'home' && selection === homeSelection;
+    if (target === 'position') {
+      branchBase = 0;
+      branch = review.game;
+      active = 'branch';
+      setMode('position');
+      return;
+    }
+    let card, saved;
+    try { card = await findSavedReview(review.game, review.source); } catch {}
+    if (card) {
+      try {
+        if (card.identity !== await reviewIdentity(review.game)) throw new Error('Mismatched saved game');
+        saved = await readSavedReview(card.id);
+      } catch {
+        if (current()) byId('profile-status').textContent = 'The saved game could not be matched. Open the existing review from the library.';
+        return;
+      }
+    }
+    if (current()) installReview(review, { saved });
+  },
+  async openSaved(id, signal) {
+    const selection = ++homeSelection;
+    const current = () => !signal.aborted && mode === 'home' && selection === homeSelection;
+    try {
+      const saved = await readSavedReview(id);
+      if (current()) installReview(saved, { saved });
+    } catch {
+      if (current()) byId('profile-status').textContent = 'The saved review could not be opened.';
+    }
+  },
+});
+if (home) {
+  document.documentElement.dataset.profilePreview = '';
+  byId('profile-shortcut').hidden = byId('home-tab').hidden = false;
+}
+
 let report = { entries: [], total: 0, state: 'idle' };
 let reviewGame;
 let reviewSelection = 0;
@@ -185,6 +230,7 @@ function setPavilion(key, value) {
   sealPavilion(pavilion);
   updatePavilion();
   if (mode === 'play') { sparring.show(pavilion); return; }
+  if (mode === 'home') return;
   const engineChanged = key === 'hash' || (mode === 'review'
     ? ['reviewMode', 'reviewEngine'].includes(key) : ['mode', 'depth', 'seconds'].includes(key));
   if (mode === 'review' && reviewBranch) {
@@ -837,6 +883,14 @@ function drawSpectrum(container, fen) {
   });
   const summary = create('summary', '', 'Compare all ' + scan.field.length + ' scored moves');
   summary.dataset.focusCode = 'ranked-moves';
+  summary.addEventListener('click', event => {
+    // Keep the user choice even if a worker redraw replaces this details
+    // element before the browser delivers its native toggle event.
+    event.preventDefault();
+    spectrumExpanded = !expanded.open;
+    expanded.open = spectrumExpanded;
+    showMoves();
+  });
   expanded.append(summary);
   showMoves();
   container.append(expanded);
@@ -1336,7 +1390,8 @@ function drawReview() {
     const branchEntry = state?.entry;
     if (state?.state === 'ready') {
       drawMoveGrade(branchEntry, branchMove, 'experiment',
-        branchCoach(trial, pavilion.coachPersonality, referenceForVariation, undefined, viewer));
+        branchCoach(trial, pavilion.coachPersonality, referenceForVariation, undefined, viewer),
+        { viewer, previous: trial.game.tiles[trial.game.index - 2] });
     } else drawVariationNotice(state?.state, branchMove, trial.origin);
     drawReviewArrows(state?.state === 'ready' ? reviewArrows(branchEntry, branchMove, false) : []);
     stampReviewTile(state?.state === 'ready' ? branchEntry : null, branchMove);
@@ -1344,7 +1399,8 @@ function drawReview() {
   } else if (reviewFan.index === 0) {
     const plan = detail ? null : planCoachReview(report.entries, current.tiles, current.headers, viewer, pavilion.coachPersonality);
     const dialogue = detail?.dialogue ?? (move ? plan.messages[current.index - 1] : { events: plan.openingEvents });
-    drawMoveGrade(inspected, move, reviewBranch, dialogue);
+    drawMoveGrade(inspected, move, reviewBranch, dialogue,
+      { viewer, previous: current.tiles[current.index - 2] });
   }
   drawReviewChart(report, summary ? current.tiles.length : inspected?.index ?? current.index, index => {
     stopReplay();
@@ -1547,17 +1603,26 @@ function explore() {
 
 function displayReviewWorkspace() {
   const reviewing = mode === 'review';
+  byId('bestmove-home').hidden = mode !== 'home';
   byId('review-home').hidden = !reviewing || Boolean(reviewGame);
-  byId('analysis-workspace').hidden = mode === 'play' || reviewing && !reviewGame;
+  byId('analysis-workspace').hidden = mode === 'play' || mode === 'home' || reviewing && !reviewGame;
   byId('review-library-back').hidden = !reviewing || !reviewGame;
-  document.querySelector('.workspace-share').hidden = reviewing && !reviewGame;
+  document.querySelector('.workspace-share').hidden = mode === 'home' || reviewing && !reviewGame;
   byId('position-dock').hidden = reviewing;
   byId('game-review').hidden = !reviewing;
   if (reviewing && !reviewGame) library.render();
 }
 
-function setMode(next, loadReview = true) {
-  if (mode === next) return;
+function setMode(next, loadReview = true, focusProfile = false) {
+  if (next === 'home' && !home) return;
+  if (mode === next) {
+    if (focusProfile && home) byId('profile-form').elements.displayName.focus();
+    return;
+  }
+  if (mode === 'home') {
+    homeSelection++;
+    home.leave();
+  }
   if (mode === 'review') {
     rememberReviewCursor();
     resumeVariation(false);
@@ -1572,7 +1637,7 @@ function setMode(next, loadReview = true) {
   mode = next;
   clearPresentation();
   document.documentElement.dataset.workbench = next;
-  byId('title').textContent = next === 'play' ? 'Play chess' : next === 'review' ? 'Game review' : 'Position analysis';
+  byId('title').textContent = next === 'play' ? 'Play chess' : next === 'review' ? 'Game review' : next === 'home' ? 'Home' : 'Position analysis';
   byId('play-workspace').hidden = next !== 'play';
   document.querySelector('.position-button').hidden = next !== 'position';
   byId('setup-button').hidden = next !== 'position';
@@ -1585,7 +1650,11 @@ function setMode(next, loadReview = true) {
   for (const button of document.querySelectorAll('[data-mode]')) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   }
-  if (mode === 'play') {
+  if (mode === 'home') {
+    stampReviewTile();
+    fourWinds.controller?.abort();
+    home.enter(focusProfile);
+  } else if (mode === 'play') {
     stampReviewTile();
     fourWinds.controller?.abort();
     sparring.show(pavilion);
@@ -1751,7 +1820,7 @@ document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   const { action, mode: nextMode, ply, piece, reviewIndex } = button.dataset;
-  if (nextMode) setMode(nextMode);
+  if (nextMode) setMode(nextMode, true, button.id === 'profile-shortcut');
   if (mode === 'review' && !reviewReady() && (navigation.includes(action) ||
       ['history', 'review-explain', 'review-line', 'review-next', 'review-jump', 'review-start',
         'review-autoplay', 'review-grade-filter'].includes(action))) return;
@@ -1879,7 +1948,7 @@ document.addEventListener('change', event => {
 });
 
 document.addEventListener('keydown', event => {
-  if (mode === 'play' || event.defaultPrevented || document.querySelector('dialog[open]') ||
+  if (mode === 'play' || mode === 'home' || event.defaultPrevented || document.querySelector('dialog[open]') ||
       event.target.closest('input, textarea, select, [contenteditable]')) return;
   if (event.key === 'Escape' && mode === 'review') {
     if (variations.active) resumeVariation();
@@ -1966,5 +2035,5 @@ if (recovered) {
 
 loadOpenings().then(() => {
   if (mode === 'play') sparring.paint();
-  else { drawBoard(); if (mode === 'review') { drawReview(); if (!reviewGame) library.render(); } }
+  else if (mode !== 'home') { drawBoard(); if (mode === 'review') { drawReview(); if (!reviewGame) library.render(); } }
 }).catch(() => {});

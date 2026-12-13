@@ -27,6 +27,10 @@ Previous development reports and inventories remain historical references. The o
 
 Plan a delayed/public spectator board, opt-in game following and review preparation after confirmed completion. Where supported only by archives, show completed games when available. Add historical clocks independently, with clear provenance and no invented readings. Plan in-app completion notices first. Push, ongoing participant precomputation and independent spectator analysis require their own provider and feasibility gates. Continue engine, classification, coaching and site quality without waiting for live integrations. [Spectate, following, notifications and clocks](roadmap-2.1-spectate.md)
 
+## Implementation checkpoint
+
+See the [development report](connected-coach-development.md) for verified increments, candidate flags, benchmarks and open gates.
+
 ## Decision flow
 
 ```mermaid

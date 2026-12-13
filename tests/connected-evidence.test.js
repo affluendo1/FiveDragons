@@ -80,3 +80,14 @@ test('comparative fixture preserves only the reconstructed 40-ply game', () => {
   assert.equal(game.tiles[39].san, 'Rxd7');
   assert.equal(game.headers.Result, '*');
 });
+
+test('recorded material interval distinguishes gross queen capture from the net end of the observed exchange', () => {
+  const history = createPieceHistory(comparative.root, comparative.tiles);
+  assert.equal(history.materialBetween(36, 37).netWhite, 9);
+  const trade = history.materialBetween(36, 40);
+  assert.equal(trade.whiteCaptured, 12);
+  assert.equal(trade.blackCaptured, 8);
+  assert.equal(trade.netWhite, 4);
+  assert.deepEqual(trade.steps.map(step => step.netWhite), [9, 4, 7, 4]);
+  assert.throws(() => history.materialBetween(40, 36), RangeError);
+});

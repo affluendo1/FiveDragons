@@ -1,5 +1,6 @@
 import { Chess } from 'chess.js';
 
+const materialValue = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 const identity = ({ color, square }) => color + ':' + square;
 
 // Build a provenance index from a validated starting position and exact
@@ -44,7 +45,7 @@ export function createPieceHistory(initialFen, moves) {
     }
     if (!piece || capture && !capture.piece || rook && !rook.piece) throw new Error('Piece identity could not be replayed');
     const event = { ply: events.length + 1, from: move.from, to: move.to,
-      piece: { ...piece, role: move.promotion ?? piece.role },
+      piece: { ...piece, role: move.promotion ?? piece.role }, previousRole: piece.role,
       ...(capture && { capture }), ...(rook && { rook }) };
     apply(live, event);
     prefix.push(move.lan);
@@ -67,6 +68,25 @@ export function createPieceHistory(initialFen, moves) {
     moveAt(ply) {
       validate(ply);
       return structuredClone(events[ply - 1]);
+    },
+    materialBetween(fromPly, throughPly) {
+      validate(fromPly);
+      validate(throughPly);
+      if (fromPly > throughPly) throw new RangeError('Material interval runs backwards');
+      let netWhite = 0;
+      let whiteCaptured = 0, blackCaptured = 0;
+      const steps = events.slice(fromPly, throughPly).flatMap(event => {
+        const captured = event.capture ? materialValue[event.capture.piece.role] : 0;
+        const promotion = materialValue[event.piece.role] - materialValue[event.previousRole];
+        if (!captured && !promotion) return [];
+        if (event.piece.color === 'w') whiteCaptured += captured;
+        else blackCaptured += captured;
+        netWhite += (event.piece.color === 'w' ? 1 : -1) * (captured + promotion);
+        return [{ ply: event.ply, captured, promotion, netWhite }];
+      });
+      // This is an observed interval. A score for an unresolved game line
+      // does not establish whether the exchange is over or the gain is forced.
+      return { root, fromPly, throughPly, whiteCaptured, blackCaptured, netWhite, steps };
     },
     fork(ply, continuation) {
       validate(ply);

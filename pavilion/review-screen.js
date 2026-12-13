@@ -1,4 +1,5 @@
 import { inspectCoach } from './coach-inspector.js';
+import { conversationalCoach } from './coach-language.js';
 import { currentOpenings } from './openings.js';
 import { reviewNarrative } from './review-narrative.js';
 import { displayFortune } from './fortune.js';
@@ -209,7 +210,11 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
   summary.replaceChildren(highlights, ...(timeline.childNodes.length ? [timeline] : []), breakdown, metrics, phases);
 }
 
-export function drawMoveGrade(entry, move, preview, dialogue) {
+const plainCoachPreview = import.meta.env.DEV && typeof location !== 'undefined' &&
+  new URLSearchParams(location.search).get('coach-language') === 'plain';
+
+export function drawMoveGrade(entry, move, preview, dialogue, context) {
+  if (plainCoachPreview && preview !== 'explain') dialogue = conversationalCoach(dialogue, { ...context, move, entry });
   const panel = id('review-selection');
   const label = move ? reviewGrade(entry) ?? 'Unrated' : null;
   const score = entry?.played?.score;
@@ -357,9 +362,10 @@ export function drawVariationNotice(state, move, mode) {
   if (state === 'loading') live.append(node('span', 'variation-spinner'));
   const title = state === 'loading' ? 'Analysing your move…' : state === 'failed' ? 'Analysis interrupted' :
     state === 'insufficient' ? 'Insufficient evidence' : mode === 'retry' ? 'Try another move' : 'Explore this position';
-  const detail = state === 'loading' ? move.san + ' · Comparing legal alternatives' :
+  const detail = state === 'loading' ? (plainCoachPreview ? 'Comparing legal alternatives.' : move.san + ' · Comparing legal alternatives') :
     state === 'failed' ? 'The variation is still available. Retry the search or play another move.' :
-      state === 'insufficient' ? 'The search did not find a reliable comparison for ' + move.san + '.' :
+      state === 'insufficient' ? (plainCoachPreview ? 'The search did not find a reliable comparison for this move.' :
+      'The search did not find a reliable comparison for ' + move.san + '.') :
         'Play a legal move for either side, or resume the original review.';
   const text = node('div');
   text.append(node('h3', 'grade-heading', title), node('p', 'grade-reason', detail));
