@@ -23,7 +23,8 @@ const moves = game.history({ verbose: true });
 assert.equal(moves.length, 40);
 const worker = spawn(process.execPath, [engine], { stdio: ['pipe', 'pipe', 'inherit'] });
 const stream = createInterface({ input: worker.stdout })[Symbol.asyncIterator]();
-const watchdog = setTimeout(() => worker.kill(), 180000);
+const amendments = process.argv.includes('--amendments');
+const watchdog = setTimeout(() => worker.kill(), amendments ? 900000 : 180000);
 
 async function request(commands, until, collect) {
   worker.stdin.write(commands.join('\n') + '\n');
@@ -64,20 +65,29 @@ try {
   await request(['setoption name Threads value 1', 'setoption name Hash value 32',
     'setoption name UCI_ShowWDL value true', 'isready'], 'readyok');
   const rows = [];
-  for (const ply of [27, 28, 34, 35, 36, 37]) {
-    const move = moves[ply - 1];
-    const root = moves[0].before;
-    const prefixMoves = moves.slice(0, ply - 1).map(tile => tile.lan);
+  const cases = amendments ? JSON.parse(readFileSync('tests/fixtures/connected-coach/amendment-probes.json')) :
+    [27, 28, 34, 35, 36, 37].map(ply => ({ ply }));
+  for (const probe of cases) {
+    const { ply } = probe;
+    let sequence = moves;
+    if (probe.game) {
+      const board = new Chess();
+      board.loadPgn(readFileSync('tests/fixtures/' + probe.game + '.pgn', 'utf8'));
+      sequence = board.history({ verbose: true });
+    } else if (probe.root) sequence = [new Chess(probe.root).move(probe.move)];
+    const move = sequence[(ply ?? 1) - 1];
+    const root = sequence[0].before;
+    const prefixMoves = sequence.slice(0, (ply ?? 1) - 1).map(tile => tile.lan);
     const path = prefixMoves.join(' ');
     const prefix = hash32(path).toString(16);
-    const position = 'position fen ' + root + ' moves ' + path;
-    for (const limit of ['depth 18', 'nodes 500000', 'nodes 1500000']) {
+    const position = 'position fen ' + root + (path ? ' moves ' + path : '');
+    for (const limit of amendments ? ['depth 18', 'nodes 1500000'] : ['depth 18', 'nodes 500000', 'nodes 1500000']) {
       const unrestricted = await search(position, limit, 3);
       const preferred = unrestricted.lines[0].pv[0];
       const compared = unrestricted.lines.some(row => row.pv[0] === move.lan) ? unrestricted
         : await search(position, limit, 2, [preferred, move.lan]);
       // The restricted comparison reports its achieved depth separately.
-      rows.push({ ply, move: move.san, perspective: move.color, fen: move.before, root, prefix, prefixMoves, limit, unrestricted, compared });
+      rows.push({ ...(amendments && { name: probe.game ?? probe.name }), ply, move: move.san, perspective: move.color, fen: move.before, root, prefix, prefixMoves, limit, unrestricted, compared });
     }
   }
   console.log(JSON.stringify({ engineId, hashes, threads: 1, hashMB: 32, rows }, null, 2));

@@ -26,7 +26,7 @@ export function decisionMessage(entry,move,voice='analytical',detail=false){
       families:['clearance'],canonical:text.toLowerCase(),shape:'clearance',tacticalKey:'clearance'};
   }
   if(!entry || !move || entry.move!==move.san || entry.color!==move.color || entry.provisional ||
-    !(entry.label==='Miss'||entry.label==='Catastrophe'&&entry.immediateMate))return;
+    !(entry.label==='Miss'||['Catastrophe','Blunder'].includes(entry.label)&&entry.immediateMate))return;
   const hand=new Chess(move.before), count=hand.moves().length;
   if(count<2 || !hand.moves().includes(move.san) || hand.move(move.san).after!==move.after)return;
   const {best,played}=entry;
@@ -39,7 +39,7 @@ export function decisionMessage(entry,move,voice='analytical',detail=false){
   const opener=short?'':voice==='enthusiastic'?'Here’s the chance! ':
     voice==='uninterested-but-interested'?'One small detail. ':'';
   let text,codes,kind;
-  if(proof.immediateMate && proof.immediateMate===entry.immediateMate && entry.label==='Catastrophe'){
+  if(proof.immediateMate && proof.immediateMate===entry.immediateMate && ['Catastrophe','Blunder'].includes(entry.label)){
     const reply=hand.move(danger);
     kind='mate-in-one';
     codes=[move.lan,danger];

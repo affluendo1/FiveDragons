@@ -1356,7 +1356,8 @@ function showReviewLine(branch, refreshOnly = false, step) {
     createPieceHistory(game.root, game.tiles.slice(0, index)).recordedQueenExchangeAt(index);
   const move = game.tiles[index - 1];
   const usePlayedBoard = !recordedExchange && (editorial || explain && plainCoachPreview &&
-    explainOnPlayedBoard(move, entry, game.tiles[index - 2]));
+    (plan && editorialLens(game, plan, viewer)?.at(index - 1)?.projection === 'defend-the-priest' ||
+      explainOnPlayedBoard(move, entry, game.tiles[index - 2])));
   const frame = presentation = { ...data, index, owner: reviewGame, ...(usePlayedBoard && {
     editorial, source: 'recorded', moves: [move],
     arrows: editorial?.arrows ?? [{ code: move.lan, tone: 'best', label: 'P', role: 'Played', san: move.san }],

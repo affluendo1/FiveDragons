@@ -44,16 +44,19 @@ test('piece history tracks castling rook, underpromotion lineage and en passant 
   assert.equal(ep.view(1).board.d4, undefined);
 });
 
-test('offline grading trials require comparable scope and preserve exact reported checkmate', () => {
+test('trial and activated grading require comparable scope and preserve exact reported checkmate', () => {
   const move = comparative.tiles[34];
   const field = [
     { rank: 1, depth: 18, score: { type: 'cp', value: 437, wdl: [1000, 0, 0] }, pv: ['d3c5', 'd7e7', 'd1f3'] },
     { rank: 2, depth: 18, score: { type: 'cp', value: 89, wdl: [348, 652, 0] }, pv: ['e5g7', 'd7f5'] },
   ];
   const meta = { move, index: 35, legalMoves: new Chess(move.before).moves().length, rating: 516 };
-  const entry = rateLedger(meta, field, undefined, true, true);
+  const grade = rateLedger(meta, field, undefined, true, true);
+  assert.equal(grade.label, 'Great');
+  assert.equal(grade.resource, 'capture-and-discovered-threat');
+  const entry = rateLedger(meta, field, undefined, true, false);
   assert.equal(entry.label, 'Best');
-  assert.deepEqual(candidateLabel(entry, meta, field), { label: 'Great', reason: 'capture-and-discovered-threat' });
+  assert.deepEqual(candidateLabel({ ...entry, constrained: false }, meta, field), { label: 'Great', reason: 'capture-and-discovered-threat' });
   assert.equal(candidateLabel({ ...entry, constrained: true }, meta, field).label, 'Best');
   assert.equal(candidateLabel({ ...entry, provisional: true }, meta, field).label, 'Best');
   assert.equal(candidateLabel({ label: 'Catastrophe', beforeChance: .05 }, meta, field).label, 'Blunder');

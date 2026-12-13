@@ -16,11 +16,11 @@ const line=(pv,value,type='cp',depth=18)=>({pv:pv.split(' '),depth,score:{type,v
 const queen=review('phase62/qe6'), long=review('phase62/complete');
 const artifact=stage(), resolver=resolverFor(artifact);
 
-test('SF18 depth 18 verifies two fresh immediate mates and the defence in between',()=>{
+test('SF18 depth 18 verifies two immediate mates but only one collapse from a viable position',()=>{
   const {game,entries,sides}=queen;
-  assert.deepEqual(entries.slice(-4).map(e=>e.label),['Catastrophe','Miss','Catastrophe','Best']);
+  assert.deepEqual(entries.slice(-4).map(e=>e.label),['Catastrophe','Miss','Blunder','Best']);
   assert.equal(sides[0].counts.Miss,1);
-  assert.equal(sides[1].counts.Catastrophe,2);
+  assert.equal(sides[1].counts.Catastrophe,1);
   assert.equal(entries[18].opportunity,'mate');
   assert.equal(entries[19].best.score.value,-567);
   const h=new Chess(game.tiles[19].before);
@@ -39,7 +39,7 @@ test('local mate takes precedence without conversion, across saturation, Book an
   for(const cp of [500,20,-300,-800]){
     const safe={...best,score:{type:'cp',value:cp}};
     const grade=rateLedger({...meta,book:{eco:'A00'}},[safe]);
-    assert.equal(grade.label,'Catastrophe');
+    assert.equal(grade.label,cp===-800?'Blunder':'Catastrophe');
     assert.equal(grade.provisional,false);
     assert.ok(grade.played.legalProof);
     assert.equal(grade.matched,false);
@@ -147,6 +147,9 @@ test('real links require the original capture, identity and legal reply',()=>{
 test('only a compatible previous classifier takes the automatic raw-cache regrade path',()=>{
   const snapshot={...queen,state:'complete',reviewSettings:'fast'};
   assert.ok(snapshotCompatible(snapshot,queen.game,'fast'));
+  const prior={...snapshot,versions:{...snapshot.versions,classification:'5.0-decision-proof'}};
+  assert.equal(snapshotCompatible(prior,queen.game,'fast'),false);
+  assert.equal(needsRegrade(prior,queen.game,'fast'),true);
   const old={...snapshot,versions:{...snapshot.versions,classification:'4.1-variation-evidence'}};
   assert.equal(snapshotCompatible(old,queen.game,'fast'),false);
   assert.equal(needsRegrade(old,queen.game,'fast'),true);

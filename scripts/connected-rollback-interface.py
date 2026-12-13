@@ -49,6 +49,12 @@ with sync_playwright() as pw:
     at('[data-mode=review]').filter(visible=True).first.click()
     expect(at('.library-card-open')).to_have_count(1)
     at('.library-card-open').click()
+    # A 2.0 engine must never trust 5.1 grades. Reanalyse the original
+    # PGN through the old version's normal incompatibility flow.
+    resume = at('#review-resume')
+    expect(resume).to_have_text('Reanalyse with current settings')
+    expect(at('#review-error')).to_contain_text('different engine, model or search setting')
+    resume.click()
     expect(at('.grade-table')).to_be_visible(timeout=60000)
     at('#review-library-back').click()
     at('.library-menu summary').click()
@@ -56,6 +62,6 @@ with sync_playwright() as pw:
         page.get_by_role('button', name='Export PGN').click()
     text = download.value.path().read_text(encoding='utf-8-sig').strip()
     assert text == pgn, text
-    print('2.0 approved build reopened a 2.1 saved review and exported the original %clk/%emt PGN without byte changes')
+    print('2.0 approved build reanalysed a 2.1 saved review and exported the original %clk/%emt PGN without byte changes')
     browser.close()
 server.shutdown()

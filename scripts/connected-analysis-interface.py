@@ -110,6 +110,12 @@ with sync_playwright() as playwright:
             expect(at(".grade-table")).to_be_visible(timeout=60000)
             at('[data-action="review-start"]').filter(visible=True).first.click()
             review_board = board_bounds(board)
+            assert review_board[2] == review_board[3], review_board
+            key = at("#review-arrow-key")
+            key.evaluate("key => key.hidden = true")
+            assert board_bounds(board) == review_board
+            key.evaluate("key => key.hidden = false")
+            assert board_bounds(board) == review_board
             pane = at("#analysis-workspace .details")
             pane.evaluate("pane => pane.scrollTop = pane.scrollHeight")
             assert board_bounds(board) == review_board, review_board

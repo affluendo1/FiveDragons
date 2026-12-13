@@ -223,6 +223,17 @@ dialog { border-color: var(--hall-hairline); border-radius: var(--hall-radius); 
   .board-area :is(.board-body, .play-board-stage) > .table-frame {
     flex: none; width: min(calc(100% - var(--evaluation-space, 0px)), 100cqh);
   }
+  /* Reserve the legend before the first arrows arrive. A wrapped or
+     hidden legend must never resize the board while stepping through Review. */
+  [data-workbench='review'] #review-arrow-key {
+    display: flex !important; flex-wrap: nowrap; block-size: 20px;
+    white-space: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin;
+  }
+  [data-workbench='review'] #review-arrow-key[hidden] { visibility: hidden; }
+  .board-area .board-body > .table-frame {
+    width: auto; height: 100%; aspect-ratio: 1;
+    max-width: calc(100% - var(--evaluation-space, 0px));
+  }
   .board-body { flex-direction: row; align-items: stretch; gap: 7px; }
   .board-area .board-opening {
     block-size: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;

@@ -93,6 +93,10 @@ export function investment(fen,played){
   if(path.length===3 && played.score.type==='mate' && played.score.value===2 &&
      offer.san.endsWith('+') && recover.san.endsWith('#') && 'rbq'.includes(recover.piece) &&
      !mates(fen).length && new Chess(offer.after).moves().length===1){
+    // A king decoy need not clear a slider's ray. Enumerating every legal
+    // reply establishes acceptance. The new king square must be the mate.
+    if (accept.piece === 'k' && accept.to === offer.to && proof.given >= 3 &&
+        recover.from !== offer.to && new Chess(recover.after).isCheckmate()) return 'forced-king-decoy';
     const blocked=new Chess(offer.after);
     const attacks=()=>blocked.attackers(recover.to,offer.color).includes(recover.from);
     if(!attacks()){
@@ -113,6 +117,23 @@ export function investment(fen,played){
       !mates(fen).length && path.slice(2).some(m=>m.color===offer.color&&m.from!==offer.from&&m.san.endsWith('+')))
     return 'accepted-mating-offer';
 }
+// A non-checking capture gains a piece and opens a second attack on
+// the same queen. Geometry alone never establishes a won queen.
+export function discoveredResource(move) {
+  if (!['b','n','r'].includes(move.captured) || move.promotion || move.piece === 'k') return false;
+  const before = new Chess(move.before), after = new Chess(move.after);
+  const actual = replay(move.before, {pv:[move.lan]})[0];
+  if (!actual || actual.after !== move.after || actual.captured !== move.captured ||
+      actual.from !== move.from || actual.to !== move.to || actual.color !== move.color) return false;
+  if (before.isCheck() || after.isCheck() || after.moves({verbose:true}).some(r => r.captured && r.to === move.to)) return false;
+  const queens = after.findPiece({ type: 'q', color: after.turn() });
+  if (queens.length !== 1) return false;
+  const attackers = after.attackers(queens[0], move.color);
+  const old = before.attackers(queens[0], move.color);
+  return attackers.includes(move.to) && !old.includes(move.from) &&
+    attackers.some(square => square !== move.to && !old.includes(square) && 'brq'.includes(after.get(square).type));
+}
+
 export function decisionProof(move,best,played,second,danger){
   const data={};
   if(!reliable(best,10)||best.rank>1||!move.lan)return data;

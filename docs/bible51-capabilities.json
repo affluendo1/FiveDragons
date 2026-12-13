@@ -1,6 +1,6 @@
 {
   "contract": "bible51-editorial-contract/0.1",
-  "revision": 8,
+  "revision": 9,
   "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
   "routes": [
     {
@@ -347,8 +347,18 @@
   "unlisted": "evidence-needed or adapter-needed, subject to route review",
   "fixtures": "tests/bible51.test.js",
   "activation": "disabled",
-  "revisionNotes": "Revision 7 adds a fingerprint-bound development Game Review preview with separate proof adapters. Candidate statuses and production eligibility stay bound to the original exchange and approval gates. Revision 8 adds paired Conversational.1 runtime proof profiles with exact Explain fixtures. The exchange inspector routes remain unchanged.",
+  "revisionNotes": "Revision 7 adds a fingerprint-bound development Game Review preview with separate proof adapters. Candidate statuses and production eligibility stay bound to the original exchange and approval gates. Revision 8 adds paired Conversational.1 runtime proof profiles with exact Explain fixtures. The exchange inspector routes remain unchanged. Revision 9 adds guarded Explain intensity, retained pawn guards, first bishop support and a recorded-only ordinary acknowledgement profile.",
   "developmentPreview": {
+    "amendment": {
+      "group": "defend-the-priest",
+      "projection": "defend-the-priest",
+      "branch": "recorded",
+      "classification": ["Best", "Excellent", "Good", "Book", "Inaccuracy", "Mistake", "Blunder", "Unrated"],
+      "fallback": true,
+      "explain": "independent-played-position",
+      "claims": ["legal-quiet-relocation", "reply-side-to-move", "no-supported-ordinary-line"],
+      "ordinaryFixtures": ["defend-the-priest:positive", "defend-the-priest:negative"]
+    },
     "contract": "bible51-game-review-preview/1",
     "exchangeSha256": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
     "matrixSha256": "dd462d62ca0c7cfd61d04027c3082c4bbb570fb7854553b1300a10768a5c7c06",

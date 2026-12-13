@@ -21,13 +21,13 @@ export function containsChessNotation(text) {
 
 export const neutralCoaching = 'I don’t have a clear explanation for this position yet.';
 export const safeProse = text => !containsChessNotation(text) && !/[<>]|&(?:#|[a-z]+;)/iu.test(text);
-const priority = new Set(['checkmate', 'allows-mate', 'lost-defence', 'fork', 'missed-immediate-mate', 'escape-contrast',
+const priority = new Set(['king-decoy', 'checkmate', 'allows-mate', 'lost-defence', 'fork', 'missed-immediate-mate', 'escape-contrast',
   'missed-material', 'exposed-capture', 'block-check', 'takes-checker', 'only-move', 'countercheck', 'pin-to-king',
   'discovered-pressure', 'possible-fork', 'alternative-fork', 'persistent-queen-attacks']);
 const gradeCauseKinds = new Set(['checkmate', 'stalemate', 'dead-material', 'allows-mate', 'missed-immediate-mate',
   'missed-material', 'escape-contrast', 'exposed-capture', 'alternative-fork', 'alternative-pin', 'mate-distance',
   'lost-defence', 'possible-fork', 'queen-capture-reply']);
-const onBoardKinds = new Set(['recapture', 'queen-capture-reply', 'check', 'opens-king-steps', 'king-keeps-pawn-cover', 'flank-passer-can-advance',
+const onBoardKinds = new Set(['king-decoy', 'recapture', 'queen-capture-reply', 'check', 'opens-king-steps', 'king-keeps-pawn-cover', 'flank-passer-can-advance',
   'rook-backs-pawn', 'frees-bishop-development', 'covers-attacked-piece', 'develops-with-cover', 'makes-room-for-rook']);
 const adverseLabels = new Set(['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe']);
 const routine = /^(?:grade-only-.*|board-quiet(?:-.*)?|board-grade-factual|position-literal|quiet-evidence)$/;
@@ -104,8 +104,12 @@ function explainRecapture(proposition, move, viewer) {
 }
 
 function explainReply(proposition, move, viewer) {
-  if (!['queen-capture-reply', 'check', 'allows-mate'].includes(proposition?.kind)) return null;
+  if (!['king-decoy', 'queen-capture-reply', 'check', 'allows-mate'].includes(proposition?.kind)) return null;
   const board = new Chess(move.after), side = board.turn();
+  if (proposition.kind === 'king-decoy') {
+    const role = exchangeRoles[proposition.mover.role], finish = exchangeRoles[proposition.finish.role];
+    return 'The king has to take the ' + role + '. From there, the ' + finish + ' can give checkmate immediately.';
+  }
   if (proposition.reply) {
     let reply;
     try { reply = board.move(proposition.reply); } catch { return null; }

@@ -302,11 +302,11 @@ export class FourWinds {
       const legalMoves = before.moves().length;
       const outcome = handStatus(river.hand);
       const terminal = outcome.ended ? river.hand.isCheckmate() ? 'mate' : outcome.title.toLowerCase() : null;
-      const meta = { move, index: river.index, phase: handPhase(before), legalMoves, terminal,
+      const meta = { move, previous: river.tiles[river.index - 2], index: river.index, phase: handPhase(before), legalMoves, terminal,
         rating: Number(river.headers[move.color === 'w' ? 'WhiteElo' : 'BlackElo']) };
-      const finish = (lines, unrestricted) => {
+      const finish = (lines, unrestricted, width = lines.length) => {
         const measured = legalMoves > 1 && lines.length < 2 && terminal !== 'mate' ? [] : lines;
-        const entry = rateLedger(meta, measured, undefined, true, unrestricted);
+        const entry = rateLedger(meta, measured, undefined, true, unrestricted, width);
         const result = { ...entry, tactical: entryTactics(entry, move, [], river.tiles[river.index - 2]) };
         if (result.label !== 'Unrated') keep(this.variationCache, key, result, 48);
         return result;
@@ -343,7 +343,7 @@ export class FourWinds {
         if (options.some(line => line.pv[0] === code) && options.some(line => line.pv[0] === preferred)) return finish(options, false);
         return finish([], false);
       }
-      return finish(options, true);
+      return finish(options, true, Math.min(3, legalMoves));
     });
     this.queue = job.catch(() => {});
     return job;
@@ -467,7 +467,7 @@ export class FourWinds {
           parent.move(moves[index]);
           const outcome = handStatus(parent);
           const terminal = outcome.ended ? parent.isCheckmate() ? 'mate' : outcome.title.toLowerCase() : null;
-          return { index: index + 1, move, legalMoves, book, terminal, phase, sparse, rating: ratings[move.color] };
+          return { index: index + 1, move, previous: tiles[index - 1], legalMoves, book, terminal, phase, sparse, rating: ratings[move.color] };
         });
         const lines = [];
         if (target && cached) {
@@ -543,7 +543,7 @@ export class FourWinds {
             const retry = await probe(index, pair.length, limit, time, pair);
             if (retry.length === pair.length) { roots = pair; options = retry; }
           }
-          let refined = rateLedger(meta, options, undefined, true, !roots);
+          let refined = rateLedger(meta, options, undefined, true, !roots, count);
           if (refined.matched && refined.loss <= 65 &&
               refined.best?.depth >= 10 && fortuneValue(refined.played.score) >= -45) {
             const offer = offerRoots(metadata[index].move.before, options).find(idea => tileCode(idea.move) === code);

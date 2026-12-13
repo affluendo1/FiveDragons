@@ -29,7 +29,7 @@ export function review(name,focused=true,rate=rateLedger,final=finalReview,score
       throw Error('Rooted score mismatch at ' + name + ' ply ' + (i + 1));
     const outcome=handStatus(hand);
     const terminal=outcome.ended?hand.isCheckmate()?'mate':outcome.title.toLowerCase():null;
-    const meta={move,index:i+1,legalMoves,terminal,phase,book:inBook,sparse,rating:Number(headers[move.color==='w'?'WhiteElo':'BlackElo'])};
+    const meta={move,previous:tiles[i-1],index:i+1,legalMoves,terminal,phase,book:inBook,sparse,rating:Number(headers[move.color==='w'?'WhiteElo':'BlackElo'])};
     const options=row.compared??row.field;
     if(!options.some(l=>l.pv[0]===move.lan)||options.some(l=>l.depth!==options[0].depth||l.bound||l.score.bound))throw Error('Unmatched '+name+' '+move.san);
     inputs[i]=[meta,options,undefined,true,!row.compared];

@@ -1,0 +1,94 @@
+[
+  {
+    "game": "phase5/games/scholar",
+    "ply": 6
+  },
+  {
+    "game": "phase62/qe6",
+    "ply": 18
+  },
+  {
+    "game": "phase62/qe6",
+    "ply": 20
+  },
+  {
+    "game": "analysis-cases/opera",
+    "ply": 31
+  },
+  {
+    "game": "analysis-benchmark",
+    "ply": 43
+  },
+  {
+    "game": "analysis-stress",
+    "ply": 114
+  },
+  {
+    "game": "analysis-stress",
+    "ply": 136
+  },
+  {
+    "game": "analysis-stress",
+    "ply": 138
+  },
+  {
+    "game": "analysis-stress",
+    "ply": 144
+  },
+  {
+    "game": "analysis-cases/missed-short-mate",
+    "ply": 3
+  },
+  {
+    "game": "analysis-cases/fools-mate",
+    "ply": 3
+  },
+  {
+    "game": "intelligence/nd3",
+    "ply": 22
+  },
+  {
+    "game": "connected-coach/comparative",
+    "ply": 35
+  },
+  {
+    "name": "decoy",
+    "root": "3q1r1k/4N1pp/8/8/8/R6Q/8/K7 w - - 0 1",
+    "move": "h3h7"
+  },
+  {
+    "name": "other-mating-line",
+    "root": "5r1k/4N1pp/8/8/8/R6Q/8/K7 w - - 0 1",
+    "move": "h3h7"
+  },
+  {
+    "name": "king-escape",
+    "root": "5r1k/4N2p/8/8/8/R6Q/8/K7 w - - 0 1",
+    "move": "h3h7"
+  },
+  {
+    "name": "double-attack",
+    "root": "r3q2k/5p1p/5b2/8/4N3/8/5PPP/3RR1K1 w - - 0 1",
+    "move": "e4f6"
+  },
+  {
+    "name": "recapturable",
+    "root": "4q1k1/5ppp/5b2/8/4N3/8/5PPP/4R1K1 w - - 0 1",
+    "move": "e4f6"
+  },
+  {
+    "name": "winning-alternative",
+    "root": "r3q2k/5p1p/5b2/8/4N3/8/5PPP/3QR1K1 w - - 0 1",
+    "move": "e4f6"
+  },
+  {
+    "name": "holding-net",
+    "root": "r4rk1/5ppp/8/8/8/3Q4/5PPP/4R1K1 w - - 0 1",
+    "move": "d3h7"
+  },
+  {
+    "name": "check-decoy",
+    "root": "2b2r1k/4N1pp/8/8/8/R6Q/PP6/1K6 w - - 0 1",
+    "move": "h3h7"
+  }
+]

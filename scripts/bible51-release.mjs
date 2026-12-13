@@ -10,7 +10,9 @@ const implementation = [
   'pavilion/coach-positional-evidence.js', 'pavilion/coach-board.js', 'pavilion/coach-language.js',
   'pavilion/piece-history.js', 'pavilion/dealer.js', 'pavilion/review-screen.js', 'scripts/bible51-review-preview.mjs',
   'tests/bible51-integrated.test.js', 'package-lock.json', 'scripts/release-build.mjs',
-  'pavilion/coach-editorial-installation.js',
+  'pavilion/coach-editorial-installation.js', 'pavilion/decision-proof.js', 'pavilion/ledger-pass.js',
+  'pavilion/fortune.js', 'pavilion/four-winds.js', 'pavilion/coach-decision.js', 'coach-dialogue/bible-5.1-amendments/release.json',
+  'coach-dialogue/bible-5.1-amendments/defend-the-priest.json',
 ];
 
 export function proposeEditorialRelease() {
@@ -20,7 +22,14 @@ export function proposeEditorialRelease() {
     for (const row of [...group.ordinary, ...group.explain]) {
       const item = useMap.get(row.candidate_id) ?? { row, uses: [] };
       item.uses.push({ group: group.group, branch: group.branch, projection: group.projection,
-        classification: group.classification, links: (row.surface === 'explain-prose' ? group.ordinary : group.explain)
+        classification: group.classification,
+        intensity: row.template.includes('!') ? 'salient-viewer-safe-recent-four-v2' : 'calm',
+        ...(group.retainedGuardId === row.candidate_id && { requires: ['previous-distinct-pawn-guard-retained'],
+          fixtures: ['bishop-additional:positive', 'bishop-additional:negative'] }),
+        ...(group.projection === 'extra-pawn-guard' && { requires: ['previous-distinct-pawn-guard-retained'] }),
+        ...(group.projection === 'king-approaches-passer' && { requires: ['closer-single-passer-no-immediate-promotion'] }),
+        ...(group.fallback && { explain: group.detail, priority: 'after-supported-ordinary-before-uncertainty' }),
+        links: (row.surface === 'explain-prose' ? group.ordinary : group.explain)
           .filter(other => other.voice === row.voice && other.scope === row.scope).map(other => other.candidate_id) });
       useMap.set(row.candidate_id, item);
     }

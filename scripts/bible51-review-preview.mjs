@@ -21,6 +21,42 @@ function readMatrix(bytes) {
   return rows.map(row => Object.fromEntries(fields.map((field, i) => [field, row[i]])));
 }
 
+function applyAmendments(groups) {
+  const read = name => JSON.parse(readFileSync(new URL('../coach-dialogue/bible-5.1-amendments/' + name, import.meta.url)));
+  const amendment = read('release.json'), section = read('defend-the-priest.json');
+  const group = groups.find(item => item.group === 'c5-bishop-development');
+  const guard = group.ordinary.find(row => row.candidate_id === amendment.anotherGuard);
+  if (!guard || amendment.approved !== false || section.approved !== false ||
+      section.section !== config.amendment.group) throw Error('Unexpected editorial amendment');
+  const { rowFingerprint, ...parent } = guard;
+  const support = { ...parent, ...amendment.support, source_ids: [parent.candidate_id],
+    positive_fixtures: ['bishop-support:positive', 'bishop-additional:positive'],
+    negative_fixtures: ['bishop-support:negative'] };
+  group.ordinary.push({ ...support, rowFingerprint: fingerprint(support) });
+  group.retainedGuardId = guard.candidate_id;
+
+  const { explain: detail, ...contract } = config.amendment;
+  const ordinary = [], texts = new Set();
+  for (const voice of ['analytical', 'enthusiastic', 'uninterested', 'uninterested-but-interested']) {
+    const lines = Object.entries(section.voices[voice]);
+    if (lines.length !== 20) throw Error('Incomplete acknowledgement pool');
+    for (const [key, template] of lines) {
+      const required_slots = [...new Set([...template.matchAll(/\{(\w+)\}/gu)].map(match => match[1]))];
+      if (required_slots.some(slot => !['piece_np','role_np','reply_side'].includes(slot)) ||
+          texts.has(template) || !template.trim() || /[{}!]/u.test(template.replace(/\{\w+\}/gu, '')))
+        throw Error('Invalid acknowledgement ' + key);
+      texts.add(template);
+      const row = { candidate_id: 'v5.1.' + section.section + '.' + voice + '.ordinary.' + key,
+        source_ids: [], scenario: section.section, voice, slot: 'primary', surface: 'ordinary', template,
+        required_slots, scope: 'observed', claims: contract.claims, positive_fixtures: [contract.ordinaryFixtures[0]],
+        negative_fixtures: [contract.ordinaryFixtures[1]], status: 'unreviewed', approved: false,
+        notes: 'Defend the Priest v1. Recorded acknowledgement only. No grade cause, advice or continuation claim.' };
+      ordinary.push({ ...row, rowFingerprint: fingerprint(row) });
+    }
+  }
+  groups.push({ ...contract, detail, ordinary, explain: [] });
+}
+
 export function buildBible51ReviewPreview(exchange = readFileSync(file('dialogue-library-v5.1-candidate.json')),
     matrixBytes = readFileSync(file('ordinary-explain-coverage.csv'))) {
   if (digest(exchange) !== config.exchangeSha256 || digest(matrixBytes) !== config.matrixSha256)
@@ -54,6 +90,7 @@ export function buildBible51ReviewPreview(exchange = readFileSync(file('dialogue
       ordinary: ordinary.filter(row => explain.some(detail => detail.scope === row.scope && detail.voice === row.voice)), explain };
   });
   if (groups.some(group => !group.ordinary.length || !group.explain.length)) throw Error('Empty preview proof profile');
+  applyAmendments(groups);
   return { contract: config.contract, fingerprint: config.exchangeSha256, edition: config.edition,
     activation: 'development-only', groups };
 }

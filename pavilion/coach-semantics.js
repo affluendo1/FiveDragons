@@ -1,6 +1,6 @@
 import { captureSquare } from './coach-board.js';
 import { Chess } from 'chess.js';
-import { decisionProof, escapeContrast, legalLine, reliable } from './decision-proof.js';
+import { investment, decisionProof, escapeContrast, legalLine, reliable } from './decision-proof.js';
 import { positionalWitness } from './coach-positional-evidence.js';
 import { inspectMove } from './chess-evidence.js';
 import { tileWorth } from './seats-bar.js';
@@ -193,7 +193,7 @@ function comparisonWitness(move, entry, reply) {
 export function coachProposition(move, { entry, previous, branch = 'recorded' } = {}) {
   if (!move || typeof move !== 'object') return null;
   const stamp = JSON.stringify([move.before, move.lan, move.after, previous?.before, previous?.lan, branch,
-    entry?.move, entry?.color, entry?.label, entry?.terminal, entry?.matched, entry?.provisional,
+    entry?.move, entry?.color, entry?.label, entry?.investment, entry?.terminal, entry?.matched, entry?.provisional,
     entry?.immediateMate, entry?.opportunity, entry?.playedSource, entry?.constrained, entry?.best, entry?.played]);
   const cached = decisionWitnesses.get(move);
   if (cached?.stamp === stamp) return cached.witness;
@@ -215,6 +215,13 @@ function deriveProposition(move, { entry, previous, branch }) {
   if ((played.captured || entry?.terminal === 'insufficient material') && after.isInsufficientMaterial())
     return create('dead-material', 'verified');
   const boundPlayed = entry?.played?.pv?.[0] === played.lan;
+  if (boundPlayed && entry.investment === 'forced-king-decoy' && entry.matched && !entry.provisional &&
+      investment(move.before, entry.played) === 'forced-king-decoy') {
+    const board = new Chess(played.after);
+    board.move(entry.played.pv[1]);
+    const finish = board.move(entry.played.pv[2]);
+    return create('king-decoy', 'verified', { mover: named(played.piece, actor), finish: named(finish.piece, actor) });
+  }
   const mate = boundPlayed && replay(played.after, entry.immediateMate);
   if (mate?.board?.isCheckmate()) return create('allows-mate', 'legal', { reply: mate.played.lan });
 
@@ -388,6 +395,7 @@ export function realiseCoachProposition(proposition, viewer, voice) {
       const args = naturalCoachArguments(proposition, viewer);
       return args ? args.current_event_clause + '.' : null;
     }
+    case 'king-decoy': return capitalise(own(mover.role)) + ' draws the king into a mating net.';
     case 'allows-mate': return (voice === 'enthusiastic' && you ? 'Oops! ' : '') +
       say('left ', 'leaves ') + own('k') + ' open to immediate checkmate.';
     case 'stalemate': return 'It’s stalemate. The side to move has no legal move, and its king is outside check.';

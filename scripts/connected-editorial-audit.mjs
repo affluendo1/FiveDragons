@@ -13,7 +13,8 @@ const holdout = process.argv[2] && JSON.parse(readFileSync(process.argv[2], 'utf
 const games = holdout ? [...new Set(holdout.rows.map(row => row.name))] : names;
 if (holdout && games.some(name => names.includes(name))) throw Error('The holdout shares a frozen game');
 const voices = ['enthusiastic', 'analytical', 'uninterested', 'uninterested-but-interested'];
-const count = { decisions: 0, protected: 0, eligible: 0, spoken: 0, uncertainty: 0, authored: 0, authoredExplain: 0,
+const count = { silence: 0, absence: 0, acknowledgement: 0, supportedOrdinary: 0, otherOrdinary: 0,
+  meaningfulOrdinaryIndependent: null, meaningfulExplainIndependent: null, decisions: 0, protected: 0, eligible: 0, spoken: 0, uncertainty: 0, authored: 0, authoredExplain: 0,
   typedOrAuthored: 0, explainAvailable: 0, explainUnresolved: 0, explainDuringSilence: 0,
   explainGradeCauseMissing: 0, authoredPairMismatches: 0, repeatedFallbackPairs: 0, authoredExactRepeats: 0, authoredNearRepeats: 0,
   ordinaryExclamations: 0, authoredExclamations: 0, explainExclamations: 0, notation: 0 };
@@ -42,6 +43,9 @@ for (const name of games) {
         { source: 'recorded', moves: [move], step: 1 }, context);
       times.push(performance.now() - start);
       const text = ordinary?.text ?? fallback.text;
+      const acknowledgement = ordinary?.projection === 'defend-the-priest';
+      if (acknowledgement && (explanation || fallback.text !== neutralCoaching))
+        throw Error('Acknowledgement displaced evidence or supplied Explain');
       count.decisions++;
       count.ordinaryExclamations += exclamations(text);
       count.explainExclamations += exclamations(detail.text);
@@ -52,6 +56,8 @@ for (const name of games) {
       }
       if (message.silent || message.absence) {
         count.protected++;
+        if (message.silent) count.silence++;
+        else count.absence++;
         if (!ordinary && !explanation && text && text === detail.text) count.repeatedFallbackPairs++;
       if (detail.text && detail.trace?.explanationProof !== 'unresolved' && message.silent) count.explainDuringSilence++;
         if (ordinary) throw Error('Authored speech entered a protected turn');
@@ -59,7 +65,12 @@ for (const name of games) {
         count.eligible++;
         if (!text || text === neutralCoaching) count.uncertainty++;
         else count.spoken++;
-        if (ordinary || fallback.semantic) { count.typedOrAuthored++; voiceCount.typed++; }
+        if (acknowledgement) count.acknowledgement++;
+        else if (ordinary || fallback.semantic) {
+          count.typedOrAuthored++;
+          count.supportedOrdinary++;
+          voiceCount.typed++;
+        } else if (text && text !== neutralCoaching) count.otherOrdinary++;
       }
       for (const [hit, field] of [[ordinary, 'ordinary'], [explanation, 'explain']]) if (hit) {
         const totals = byProjection[hit.projection] ??= { ordinary: 0, explain: 0 };
@@ -77,7 +88,7 @@ for (const name of games) {
       }
       if (explanation) { count.authoredExplain++; explainIDs.add(explanation.id); }
       if (detail.trace?.explanationLimitation === 'grade-cause-unverified') count.explainGradeCauseMissing++;
-      if (ordinary && (!explanation || explanation.evidenceId !== ordinary.evidenceId ||
+      if (ordinary && !acknowledgement && (!explanation || explanation.evidenceId !== ordinary.evidenceId ||
           explanation.ordinaryId !== ordinary.id || explanation.text === ordinary.text)) count.authoredPairMismatches++;
       if (!ordinary && !explanation && text && text === detail.text) count.repeatedFallbackPairs++;
       if (detail.text && detail.trace?.explanationProof !== 'unresolved') { count.explainAvailable++; voiceCount.explained++; }

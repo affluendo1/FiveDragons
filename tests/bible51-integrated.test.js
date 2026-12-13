@@ -27,6 +27,7 @@ const at = (ply, options) => {
 const irrelevant = frameFor(standard, 'h2h3', { entry: { label: 'Blunder' } });
 
 const frames = {
+  'defend-the-priest': () => ({ ...frameFor('8/7k/8/8/8/8/R7/4K3 w - - 0 1', 'a2a3'), acknowledge: true }),
   'fork': () => frameFor(comparative.tiles[27].before, 'd8d4'),
   'checkmate': () => frameFor(River.fromPGN('1. f3 e5 2. g4 *').hand.fen(), 'd8h4'),
   'passed-pawn': () => frameFor('7k/8/4P3/8/8/8/8/K7 w - - 0 1', 'e6e7'),
@@ -177,4 +178,90 @@ test('ply 24 keeps the current bishop, predecessor and experimental scope in bot
           { ...context, previous: comparative.tiles[21], explicit: true });
         assert.doesNotMatch(detached.text, /just captured/);
       }
+});
+
+const amendments = JSON.parse(readFileSync('coach-dialogue/bible-5.1-amendments/release.json'));
+function isolated(group, move, voice, { viewer = 'both', label = 'Good', message, through = 1 } = {}) {
+  return createEditorialSession({ ...packet, groups: [group] }, {
+    root: move.before, moves: [move], viewer, voice, recordedThrough: through,
+    entries: [{ label, move: move.san, color: move.color }],
+    messages: [{ personality: voice, text: move.san, ...message }],
+  });
+}
+
+test('all three expressive Explain rows work as counterparts and standalone, only from a safe perspective', () => {
+  const checked = new Set();
+  for (const group of packet.groups) for (const row of group.explain.filter(r => r.template.includes('!'))) {
+    const move = frames[group.projection]().move;
+    const one = { ...group, explain: [row] };
+    for (const viewer of ['both', move.color]) {
+      const lens = isolated(one, move, row.voice, { viewer });
+      assert.ok(lens.at(0));
+      assert.equal(lens.explain(0).id, row.candidate_id);
+      assert.equal(lens.explain(0).ordinaryId, lens.at(0).id);
+      assert.equal(isolated(one, move, row.voice, { viewer, message: { silent: true } }).explain(0).id, row.candidate_id);
+    }
+    const losing = isolated(one, move, row.voice, { viewer: move.color === 'w' ? 'b' : 'w' });
+    assert.equal(losing.at(0), null);
+    assert.equal(losing.explain(0), null);
+    checked.add(row.candidate_id);
+  }
+  assert.equal(checked.size, 3);
+});
+
+test('another guard must survive on the same pawn, first and replacement guards allow some support', () => {
+  const group = packet.groups.find(g => g.projection === 'bishop-development');
+  const get = (id, move) => isolated({ ...group, ordinary: group.ordinary.filter(r => r.candidate_id === id) }, move, 'analytical');
+  const frame = ({ fen, move }) => frameFor(fen, move).move;
+  const blocked = frameFor('7k/8/8/4P3/8/2BP4/8/7K w - - 0 1', 'd3d4');
+  assert.equal(editorialArguments('extra-pawn-guard', blocked, 'both'), null);
+  assert.ok(editorialArguments('new-pawn-guard', blocked, 'both'));
+  const first = frame(amendments.fixtures['bishop-support'].positive);
+  const added = frame(amendments.fixtures['bishop-additional'].positive);
+  const replacement = frame(amendments.fixtures['bishop-additional'].negative);
+  for (const move of [first, replacement, added]) {
+    const lens = get(amendments.support.candidate_id, move);
+    assert.match(lens.at(0).text, /some support/);
+    assert.equal(lens.explain(0).ordinaryId, lens.at(0).id);
+    assert.equal(Boolean(get(amendments.anotherGuard, move).at(0)), move === added);
+  }
+  for (const move of [frame(amendments.fixtures['bishop-support'].negative),
+    frameFor('7k/8/8/4P3/8/8/8/2B4K w - - 0 1', 'c1d2').move,
+    frameFor('7k/8/8/6P1/8/8/8/2B4K w - - 0 1', 'c1f4').move]) {
+    for (const id of [amendments.anotherGuard, amendments.support.candidate_id]) assert.equal(get(id, move).at(0), null);
+  }
+});
+
+test('king proximity stays geometric and declines an immediate promotion or ambiguous passer', () => {
+  for (const fen of ['7k/8/8/8/8/8/4p3/K7 w - - 0 1', '7k/8/8/4pp2/8/8/8/K7 w - - 0 1'])
+    assert.equal(editorialArguments('king-approaches-passer', frameFor(fen, 'a1b2'), 'both'), null);
+  const group = packet.groups.find(g => g.projection === 'king-approaches-passer');
+  const lens = isolated(group, frames[group.projection]().move, 'analytical');
+  assert.match(lens.explain(0).text, /Whether it can stop promotion depends/);
+});
+
+test('80 distinct ordinary acknowledgements render on exact quiet replay only and leave Explain independent', () => {
+  const group = packet.groups.find(g => g.fallback);
+  assert.equal(group.ordinary.length, 80);
+  const move = frames[group.projection]().move;
+  for (const voice of ['analytical','enthusiastic','uninterested','uninterested-but-interested']) {
+    const lines = group.ordinary.filter(row => row.voice === voice);
+    assert.equal(lines.length, 20);
+    for (const row of lines) for (const viewer of ['w','b','both']) {
+      const lens = isolated({ ...group, ordinary: [row] }, move, voice, { viewer });
+      const ordinary = lens.at(0);
+      assert.equal(ordinary.id, row.candidate_id);
+      assert.ok(safeProse(ordinary.text));
+      assert.doesNotMatch(ordinary.text, /[{}!]|knight|bishop|pawn|queen|White/);
+      assert.equal(lens.explain(0), null);
+      assert.equal(lens.at(0), ordinary);
+    }
+    for (const options of [{ message: { text: 'The rook moves.' } }, { through: 0 }, { message: { silent: true } },
+      { message: { absence: 'departure' } }, { message: { events: [{}] } },
+      ...['Great','Brilliant','Catastrophe','Miss','Forced'].map(label => ({ label }))])
+      assert.equal(isolated(group, move, voice, options).at(0), null);
+    const negative = amendments.fixtures['defend-the-priest'].negative;
+    assert.equal(isolated(group, frameFor(negative.fen, negative.move).move, voice).at(0), null);
+    assert.equal(isolated(group, frames['central-control']().move, voice).at(0), null);
+  }
 });

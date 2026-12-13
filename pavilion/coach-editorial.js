@@ -5,7 +5,7 @@ import { isPassed } from './coach-board.js';
 import { centralSquares } from './coach-positional-evidence.js';
 import { createPieceHistory } from './piece-history.js';
 import { hash } from './coach-wording.js';
-import { safeProse } from './coach-language.js';
+import { conversationalCoach, neutralCoaching, safeProse } from './coach-language.js';
 
 const adverse = new Set(['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe']);
 const outcomes = new Set(['checkmate', 'stalemate', 'dead-material']);
@@ -56,11 +56,19 @@ export function editorialArguments(profile, frame, viewer) {
 
   const enemy = after.turn();
   const friendlyPawn = filter => after.findPiece({ type: 'p', color: own }).find(square => square !== move.to && gained(square) && filter(square));
+  const retainsGuard = square => before.attackers(square, own).some(from =>
+    from !== move.from && from !== move.to && after.attackers(square, own).includes(from));
   const pawnArgument = square => ({ target_np: phrase({ role: 'p', color: own, square }) });
   const checkers = () => after.attackers(after.findPiece({ type: 'k', color: enemy })[0], own);
   const quiet = allowedQuiet && !move.captured && !after.isCheck();
 
   switch (profile) {
+    case 'defend-the-priest': {
+      if (!frame.acknowledge || fact || move.captured || move.promotion || before.isCheck() ||
+          after.isCheck() || after.isGameOver() || move.isKingsideCastle() || move.isQueensideCastle()) return null;
+      return { piece_np: piece(), role_np: { p:'pawn', n:'knight', b:'bishop', r:'rook', q:'queen', k:'king' }[role],
+        reply_side: enemy === 'w' ? 'White' : 'Black' };
+    }
     case 'double-check': return after.isCheck() && !after.isCheckmate() && checkers().length === 2 ? {} : null;
     case 'double-check-mate': return kind === 'checkmate' && checkers().length === 2 ? {} : null;
     case 'promotion-check': return move.promotion && after.isCheck() && !after.isCheckmate() &&
@@ -73,12 +81,13 @@ export function editorialArguments(profile, frame, viewer) {
       if (!quiet || !firstMove || !homes.includes(move.from) || move.from[1] === move.to[1] ||
           profile === 'bishop-development' && role !== 'b') return null;
       const target = friendlyPawn(square => profile === 'bishop-development' || centralSquares.includes(square));
-      return target ? { ...pawnArgument(target), attacker_np: piece(), piece_np: piece() } : null;
+      if (!target) return null;
+      return { ...pawnArgument(target), attacker_np: piece(), piece_np: piece(), retainedGuard: retainsGuard(target) };
     }
     case 'extra-pawn-guard':
     case 'new-pawn-guard': {
       if (!quiet || role !== 'p' || move.promotion) return null;
-      const target = friendlyPawn(square => profile === 'new-pawn-guard' || before.isAttacked(square, own));
+      const target = friendlyPawn(square => profile === 'new-pawn-guard' || retainsGuard(square));
       return target ? { ...pawnArgument(target), attacker_np: piece() } : null;
     }
     case 'king-support':
@@ -88,9 +97,11 @@ export function editorialArguments(profile, frame, viewer) {
         const target = friendlyPawn(() => true);
         return target ? pawnArgument(target) : null;
       }
-      const target = after.findPiece({ type: 'p', color: enemy }).find(square =>
-        distance(move.to, square) < distance(move.from, square) && isPassed(after, { type: 'p', color: enemy, square }));
-      return target ? { target_np: phrase({ role: 'p', color: enemy }) } : null;
+      const passers = after.findPiece({ type: 'p', color: enemy }).filter(square =>
+        isPassed(after, { type: 'p', color: enemy, square }));
+      const [target] = passers;
+      return passers.length === 1 && distance(move.to, target) < distance(move.from, target) &&
+        !after.moves({ verbose: true }).some(reply => reply.from === target && reply.promotion) ? { target_np: phrase({ role: 'p', color: enemy }) } : null;
     }
     case 'fork': case 'checkmate': case 'passed-pawn': case 'central-control': return checkFact(profile);
     case 'stalemate': case 'dead-material': return kind === profile ? {} : null;
@@ -154,7 +165,7 @@ const priority = ['double-check-mate', 'checkmate', 'stalemate', 'dead-material'
   'skewer', 'relative-pin', 'discovered-attack', 'castle', 'knight-captures-queen', 'knight-recapture-pawn',
   'bishop-recapture-knight', 'recapture', 'block-passer', 'passed-pawn', 'opposition', 'rook-open-entry', 'open-file',
   'semi-open-file', 'connected-rooks', 'king-support', 'king-approaches-passer', 'develops-and-defends-pawn',
-  'bishop-development', 'extra-pawn-guard', 'new-pawn-guard', 'knight-development', 'central-pawn-advance', 'bishop-access', 'opens-bishop', 'central-control'];
+  'bishop-development', 'extra-pawn-guard', 'new-pawn-guard', 'knight-development', 'central-pawn-advance', 'bishop-access', 'opens-bishop', 'central-control', 'defend-the-priest'];
 
 export function createEditorialSession(packet, { root, moves, entries, messages, viewer, voice, recordedThrough = moves.length }) {
   const history = createPieceHistory(root, moves, { recordedThrough });
@@ -164,6 +175,10 @@ export function createEditorialSession(packet, { root, moves, entries, messages,
   const moved = new Set();
   const development = moves.map((_, index) => {
     const event = history.moveAt(index + 1);
+    const move = moves[index];
+    if (move.piece !== event.previousRole || move.from !== event.from || move.to !== event.to ||
+        move.color !== event.piece.color || move.captured !== event.capture?.piece.role)
+      throw Error('Move metadata diverges from legal replay');
     const first = !moved.has(event.piece.id);
     moved.add(event.piece.id);
     if (event.rook) moved.add(event.rook.piece.id);
@@ -173,12 +188,12 @@ export function createEditorialSession(packet, { root, moves, entries, messages,
 
   function options(index, explicit, fixed) {
     const move = moves[index], entry = entries[index], message = messages[index];
-    if (!move || !explicit && (!message || message.silent || message.absence || message.recordEnding || message.events?.length)) return [];
+    if (!move || !['w','b','both'].includes(viewer) || !explicit && (!message || message.silent || message.absence || message.recordEnding || message.events?.length)) return [];
     const branch = index < recordedThrough ? 'recorded' : 'experimental';
     const fact = coachProposition(move, { entry, previous: moves[index - 1], branch });
     const before = new Chess(move.before), after = new Chess(move.after);
     const isAdverse = adverse.has(entry?.label);
-    const decisive = ['allows-mate', 'missed-immediate-mate', 'missed-material', 'alternative-fork', 'escape-contrast',
+    const decisive = ['king-decoy', 'allows-mate', 'missed-immediate-mate', 'missed-material', 'alternative-fork', 'escape-contrast',
       'exposed-capture', 'mate-distance', 'sampled-mate', 'possible-fork', 'reply-pin', 'alternative-pin'].includes(fact?.kind);
     if (decisive) return [];
     const recapture = fact?.kind === 'recapture' && history.evidenceAt(index + 1).recaptureAt(index + 1);
@@ -188,12 +203,18 @@ export function createEditorialSession(packet, { root, moves, entries, messages,
       findings: () => motif ??= inspectMove(move, before, after) };
     for (const group of pool) {
       if (fixed && group.group !== fixed.group || group.branch !== branch ||
-          group.classification && entry?.label !== group.classification ||
+          (group.fallback ? explicit || !group.classification.includes(entry?.label) :
+            group.classification && entry?.label !== group.classification) ||
           outcomes.has(fact?.kind) && group.projection !== fact.kind &&
             !(fact.kind === 'checkmate' && group.projection === 'double-check-mate') ||
-          isAdverse && !mistakeProofs.has(group.projection) && !outcomes.has(fact?.kind)) continue;
+          isAdverse && !group.fallback && !mistakeProofs.has(group.projection) && !outcomes.has(fact?.kind)) continue;
       const rows = (explicit ? group.explain : group.ordinary).filter(row => row.voice === voice);
-      if (!rows.length || !explicit && !group.explain.some(row => row.voice === voice)) continue;
+      if (!rows.length || !explicit && !group.fallback && !group.explain.some(row => row.voice === voice)) continue;
+      if (group.fallback) {
+        if (fact || entry.terminal || !message.text || message.personality !== voice ||
+            entry.move !== move.san || entry.color !== move.color) continue;
+        frame.acknowledge = conversationalCoach(message, { move, entry, previous: moves[index - 1], viewer, branch }).text === neutralCoaching;
+      }
       const args = editorialArguments(group.projection, frame, viewer);
       if (!args) continue;
       const seriousDefenceLoss = ['Miss', 'Blunder'].includes(entry?.label) &&
@@ -203,14 +224,17 @@ export function createEditorialSession(packet, { root, moves, entries, messages,
         (viewer === 'both' || viewer === move.color);
       const recentStrong = ordinary.slice(Math.max(branch === 'recorded' ? 0 : recordedThrough, index - 4), index)
         .some(previous => previous?.text.includes('!'));
-      const usable = (row, text) => text && (!text.includes('!') || !explicit && salience &&
-          (!recentStrong || outcomes.has(fact?.kind))) && (!fixed || row.scope === fixed.scope && norm(text) !== norm(fixed.text));
+      // Use the same gate for counterpart discovery and explicit requests. Opening
+      // Explain never records intensity or changes the later ordinary timeline.
+      const usable = (row, text) => text && (row.candidate_id !== group.retainedGuardId || args.retainedGuard) &&
+        (!text.includes('!') || voice === 'enthusiastic' && salience && (!recentStrong || fact?.kind === 'checkmate')) &&
+        (!fixed || row.scope === fixed.scope && norm(text) !== norm(fixed.text)) &&
+        (entry?.label !== 'Unrated' && entry || !/\b(?:nice|great|excellent|brilliant|best|good)\b/iu.test(text));
       const distinctDetails = explicit ? [] : group.explain.filter(row => row.voice === voice)
-        .map(row => ({ scope: row.scope, text: interpolate(row, args) }))
-        .filter(detail => detail.text && !detail.text.includes('!'));
+        .map(row => ({ row, scope: row.scope, text: interpolate(row, args) }))
+        .filter(detail => usable(detail.row, detail.text));
       const lines = rows.map(row => ({ row, text: interpolate(row, args) })).filter(item => usable(item.row, item.text) &&
-        (explicit || distinctDetails.some(detail => detail.scope === item.row.scope && norm(detail.text) !== norm(item.text))) &&
-        (entry?.label !== 'Unrated' && entry || !/\b(?:nice|great|excellent|brilliant|best|good)\b/iu.test(item.text)));
+        (group.fallback || explicit || distinctDetails.some(detail => detail.scope === item.row.scope && norm(detail.text) !== norm(item.text))));
       if (!lines.length) continue;
       const arrows = [{ code: move.lan, tone: 'best', label: 'P', role: 'Played', san: move.san }];
       if (group.projection === 'fork') {
@@ -241,7 +265,9 @@ export function createEditorialSession(packet, { root, moves, entries, messages,
     const recent = prior.slice(-8);
     const weight = item => {
       const key = norm(item.text);
-      return 100 * recent.filter(other => nearby(other, key)).length +
+      const repeatedPrompt = item.projection === 'defend-the-priest' &&
+        ordinary.slice(-8).some(previous => previous?.id === item.id);
+      return (repeatedPrompt ? 100 : 0) + 100 * recent.filter(other => nearby(other, key)).length +
         prior.filter(other => other === key).length + hash(item.evidenceId + viewer + voice + item.id);
     };
     return candidates.map(item => ({ item, score: weight(item) })).sort((a, b) => a.score - b.score)[0]?.item ?? null;
