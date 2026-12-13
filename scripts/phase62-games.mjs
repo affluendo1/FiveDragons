@@ -10,14 +10,14 @@ import extended from '../tests/fixtures/phase62/extended.json' with {type:'json'
 const pool=[...cohort.rows,...extended.rows];
 import specific from '../tests/fixtures/phase62/stockfish.json' with {type:'json'};
 const book=new FlowerBook(readdirSync('pavilion/flowers').filter(f=>f.endsWith('.json')).sort().flatMap(f=>JSON.parse(readFileSync('pavilion/flowers/'+f))));
-export function review(name,focused=true,rate=rateLedger,final=finalReview){
+export function review(name,focused=true,rate=rateLedger,final=finalReview,scoreRows=pool){
   const game=River.fromPGN(readFileSync('tests/fixtures/'+name+'.pgn','utf8'));
   const {tiles,headers}=game;
   const hand=new Chess(game.root);
   let inBook=true;
   const inputs=[];
   const entries=tiles.map((move,i)=>{
-    const row=(focused?specific.rows.find(r=>r.name===name&&r.ply===i+1):undefined)??pool.find(r=>r.name===name&&r.ply===i+1);
+    const row=(focused?specific.rows.find(r=>r.name===name&&r.ply===i+1):undefined)??scoreRows.find(r=>r.name===name&&r.ply===i+1);
     const legalMoves=hand.moves().length,phase=handPhase(hand);
     inBook=inBook && book.find(hand,move.lan);
     const material=hand.board().flat().filter(Boolean);

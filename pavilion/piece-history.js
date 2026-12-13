@@ -136,9 +136,45 @@ export function createPieceHistory(initialFen, moves, { recordedThrough = moves.
     };
   }
 
+  function materialBetween(fromPly, throughPly) {
+    validate(fromPly);
+    validate(throughPly);
+    if (fromPly > throughPly) throw new RangeError('Material interval runs backwards');
+    let netWhite = 0;
+    let whiteCaptured = 0, blackCaptured = 0;
+    const steps = events.slice(fromPly, throughPly).flatMap(event => {
+      const captured = event.capture ? materialValue[event.capture.piece.role] : 0;
+      const promotion = materialValue[event.piece.role] - materialValue[event.previousRole];
+      if (!captured && !promotion) return [];
+      if (event.piece.color === 'w') whiteCaptured += captured;
+      else blackCaptured += captured;
+      netWhite += (event.piece.color === 'w' ? 1 : -1) * (captured + promotion);
+      return [{ ply: event.ply, captured, promotion, netWhite }];
+    });
+    return { root, fromPly, throughPly, whiteCaptured, blackCaptured, netWhite, steps };
+  }
+
+  // Bound the observation by capture of the original queen-taker. The
+  // observed material change says nothing about subsequent play or force.
+  function recordedQueenExchangeAt(throughPly) {
+    validate(throughPly);
+    if (throughPly < 4 || throughPly > recordedThrough) return null;
+    const window = events.slice(throughPly - 4, throughPly);
+    const [first, , , last] = window;
+    if (first.capture?.piece.role !== 'q' || last.capture?.piece.id !== first.piece.id ||
+        window.some(event => !event.capture || event.previousRole !== event.piece.role)) return null;
+    return { kind: 'recorded-queen-exchange', scope: 'observed-interval',
+      ...materialBetween(throughPly - window.length, throughPly),
+      start: positions[throughPly - window.length], end: positions[throughPly],
+      codes: prefix.slice(throughPly - window.length, throughPly),
+      captures: window.map(event => ({ by: event.piece.color, role: event.capture.piece.role })) };
+  }
+
   return {
     root,
     evidenceAt,
+    materialBetween,
+    recordedQueenExchangeAt,
     plies: events.length,
     view(ply) {
       validate(ply);
@@ -150,25 +186,6 @@ export function createPieceHistory(initialFen, moves, { recordedThrough = moves.
     moveAt(ply) {
       validate(ply);
       return structuredClone(events[ply - 1]);
-    },
-    materialBetween(fromPly, throughPly) {
-      validate(fromPly);
-      validate(throughPly);
-      if (fromPly > throughPly) throw new RangeError('Material interval runs backwards');
-      let netWhite = 0;
-      let whiteCaptured = 0, blackCaptured = 0;
-      const steps = events.slice(fromPly, throughPly).flatMap(event => {
-        const captured = event.capture ? materialValue[event.capture.piece.role] : 0;
-        const promotion = materialValue[event.piece.role] - materialValue[event.previousRole];
-        if (!captured && !promotion) return [];
-        if (event.piece.color === 'w') whiteCaptured += captured;
-        else blackCaptured += captured;
-        netWhite += (event.piece.color === 'w' ? 1 : -1) * (captured + promotion);
-        return [{ ply: event.ply, captured, promotion, netWhite }];
-      });
-      // This is an observed interval. A score for an unresolved game line
-      // does not establish whether the exchange is over or the gain is forced.
-      return { root, fromPly, throughPly, whiteCaptured, blackCaptured, netWhite, steps };
     },
     fork(ply, continuation) {
       validate(ply);

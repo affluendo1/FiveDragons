@@ -37,6 +37,7 @@ import { historyGrade, reviewGrade, reviewTrail } from './review-trail.js';
 import { drawMoveGrade, drawVariationNotice, drawReviewChart, drawReviewOverview, gradeBadge, plainCoachPreview } from './review-screen.js';
 import { explainReview, lineForReview } from './coach-explain.js';
 import { branchCoach, planCoachReview } from './coach-dialogue.js';
+import { createPieceHistory } from './piece-history.js';
 
 const byId = id => document.getElementById(id);
 const create = (tag, cls, content) => {
@@ -1166,8 +1167,8 @@ function controlTactic(action) {
 function reviewVariant() {
   if (!reviewBranch || !presentation || presentation.owner !== reviewGame ||
       presentation.index !== river().index) return null;
-  const { moves } = presentation;
-  const hand = river().replay(river().index - 1);
+  const { moves, recordedExchange } = presentation;
+  const hand = river().replay(recordedExchange?.fromPly ?? river().index - 1);
   for (const tile of moves.slice(0, reviewStep)) hand.move(tile.lan);
   return { moves, move: moves[reviewStep - 1], hand };
 }
@@ -1293,15 +1294,23 @@ function showReviewLine(branch, refreshOnly = false, step) {
   if (!data?.moves.length) return leaveReviewLine();
   const previousStep = plainCoachPreview && refreshOnly && presentation?.index === index && reviewBranch === branch
     ? reviewStep : undefined;
-  const frame = presentation = { ...data, index, owner: reviewGame };
+  const latestCaptures = plainCoachPreview && explain && data.source === 'recorded' && index >= 4 &&
+    game.tiles.slice(index - 4, index);
+  const recordedExchange = latestCaptures && latestCaptures[0].captured === 'q' &&
+    latestCaptures.every(move => move.captured && !move.promotion) &&
+    createPieceHistory(game.root, game.tiles.slice(0, index)).recordedQueenExchangeAt(index);
+  const frame = presentation = { ...data, index, owner: reviewGame, ...(recordedExchange && {
+    recordedExchange, moves: latestCaptures, arrows: [],
+  }) };
   reviewBranch = branch;
   const startAfterMove = explain && (data.source !== 'alternative' || plainCoachPreview && !motionAllowed());
-  reviewStep = Math.min(step ?? previousStep ?? (startAfterMove ? 1 : 0), data.moves.length);
+  reviewStep = Math.min(step ?? previousStep ?? (recordedExchange ? frame.moves.length : startAfterMove ? 1 : 0),
+    frame.moves.length);
   board.selected = null;
-  if (!motionAllowed() && step == null && !explain) reviewStep = data.moves.length;
+  if (!motionAllowed() && step == null && !explain) reviewStep = frame.moves.length;
   drawBoard();
   drawReview();
-  if (refreshOnly || !motionAllowed() || reviewStep >= data.moves.length) return;
+  if (refreshOnly || !motionAllowed() || reviewStep >= frame.moves.length) return;
   const timer = replayTimer = setInterval(() => {
     if (presentation !== frame || replayTimer !== timer || mode !== 'review' ||
         reviewGame !== frame.owner || game.index !== index || variations.active) {
@@ -1403,7 +1412,8 @@ function drawReview() {
     const dialogue = detail?.dialogue ?? (move ? plan.messages[current.index - 1] : { events: plan.openingEvents });
     drawMoveGrade(inspected, move, reviewBranch, dialogue,
       { viewer, previous: current.tiles[current.index - 2], ...(plainCoachPreview && detail && {
-        explanation: { source: detail.source, moves: detail.moves, step: reviewStep, seek: step => {
+        explanation: { source: detail.source, moves: detail.moves, step: reviewStep,
+          recordedExchange: detail.recordedExchange, seek: step => {
           if (presentation !== detail) return;
           stopReplay();
           reviewStep = step;

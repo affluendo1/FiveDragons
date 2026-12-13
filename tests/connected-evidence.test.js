@@ -91,6 +91,12 @@ test('recorded material interval distinguishes gross queen capture from the net 
   assert.equal(trade.netWhite, 4);
   assert.deepEqual(trade.steps.map(step => step.netWhite), [9, 4, 7, 4]);
   assert.throws(() => history.materialBetween(40, 36), RangeError);
+  for (const ply of [36, 37, 38, 39]) assert.equal(history.recordedQueenExchangeAt(ply), null);
+  const observed = history.recordedQueenExchangeAt(40);
+  assert.equal(observed.scope, 'observed-interval');
+  assert.equal(observed.netWhite, 4);
+  assert.deepEqual(observed.codes, comparative.tiles.slice(36).map(move => move.lan));
+  assert.equal(history.fork(39, [comparative.tiles[39].lan]).recordedQueenExchangeAt(40), null);
 });
 
 test('review comparison diagnoses reconstructed scores separately from same-root and terminal proofs', async () => {

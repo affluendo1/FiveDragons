@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { Chess } from 'chess.js';
 import { River } from '../pavilion/hand.js';
 import { conversationalCoach, conversationalExplanation, containsChessNotation } from '../pavilion/coach-language.js';
+import { coachProposition } from '../pavilion/coach-semantics.js';
+import { createPieceHistory } from '../pavilion/piece-history.js';
 
 test('rendered notation detector catches notation, spacing and invisible joins without matching ordinary words', () => {
   for (const text of ['Nxd3+', 'Qh5#', 'e2e4', 'Ng1-f3', '0–0–0', 'exd8=Q+', 'e7e8q',
@@ -11,6 +14,77 @@ test('rendered notation detector catches notation, spacing and invisible joins w
   for (const text of ['A pawn blocks the file.', 'Checkmate!', 'One move.', 'Nice work!',
     'You’re giving your advanced pawn more protection.', 'Go back and try that again.'])
     assert.equal(containsChessNotation(text), false, text);
+});
+
+test('quiet development explains its actual central effect with distinct voice and ownership', () => {
+  const move = new Chess().move('g1f3');
+  const context = { move, viewer: 'w' };
+  const original = { scenario: 'grade-only-best', text: 'Nf3 is good.' };
+  const lines = ['analytical', 'enthusiastic', 'uninterested', 'uninterested-but-interested']
+    .map(personality => conversationalCoach({ ...original, personality }, context).text);
+  assert.equal(new Set(lines).size, 4);
+  assert.ok(lines.every(line => /centr/.test(line) && !containsChessNotation(line)));
+  assert.match(conversationalCoach({ ...original, personality: 'analytical' }, { ...context, viewer: 'b' }).text,
+    /^Your opponent brings their knight/);
+  const uncertain = conversationalCoach({ ...original, personality: 'analytical' }, {
+    ...context, entry: { label: 'Blunder' },
+  });
+  assert.match(uncertain.text, /clear explanation/);
+});
+
+test('a legal recapture gives a quiet move a defensive purpose while a pinned piece cannot supply it', () => {
+  const free = new Chess('k4r2/8/8/2p5/3P4/8/8/K5N1 w - - 0 1').move('g1f3');
+  const pinned = new Chess('k4r2/8/8/2p5/3P4/8/8/5KN1 w - - 0 1').move('g1f3');
+  const dialogue = { text: 'Nf3.', personality: 'analytical' };
+  const reply = conversationalCoach(dialogue, { move: free, viewer: 'w' });
+  assert.equal(reply.semantic.kind, 'new-defender');
+  assert.equal(reply.semantic.scope, 'conditional');
+  assert.match(reply.text, /knight can take back/);
+  const block = conversationalCoach(dialogue, { move: pinned, viewer: 'w' });
+  assert.equal(block.semantic.kind, 'block-check');
+  assert.match(block.text, /blocks|blocked/);
+  assert.doesNotMatch(block.text, /take back|recaptur/);
+  const bishop = River.fromPGN('1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nf3 e6 5. Be2 c5 6. Be3').tiles.at(-1);
+  assert.match(conversationalCoach({ ...dialogue, text: 'Be3.' }, { move: bishop, viewer: 'both' }).text,
+    /develops the bishop.*the bishop can take back/);
+});
+
+test('a capture keeps the new attack and a terminal replacement keeps the return announcement', () => {
+  const game = River.fromPGN('1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nf3 e6 5. Be2 c5 6. Be3 cxd4');
+  const capture = conversationalCoach({ personality: 'analytical', text: 'cxd4 attacks the bishop.' },
+    { move: game.tiles.at(-1), viewer: 'both' });
+  assert.match(capture.text, /captures the pawn.*attacks White’s bishop/);
+  const mate = River.fromPGN('1. f3 e5 2. g4 Qh4#').tiles.at(-1);
+  const finish = conversationalCoach({
+    personality: 'uninterested', absence: 'return-terminal', absenceAnnouncement: 'I’m back.',
+    text: 'I’m back. Qh4# ends it.',
+  }, { move: mate, viewer: 'w' });
+  assert.equal(finish.text, 'I’m back. Your opponent delivers checkmate.');
+  assert.equal(finish.absence, 'return-terminal');
+  assert.equal(containsChessNotation(finish.text), false);
+});
+
+test('a late record note survives notation replacement as a separate ordinary event', () => {
+  const move = new Chess().move('e2e4');
+  const dialogue = { personality: 'analytical', text: 'e4 takes space. The record ends at e4.',
+    recordEnding: { id: 'last-move-incomplete' } };
+  const result = conversationalCoach(dialogue, { move, viewer: 'w' });
+  assert.equal(result.events[0].text, 'The supplied game record ends here.');
+  assert.equal(containsChessNotation(result.text), false);
+});
+
+test('a sampled mate needs the entire legal line, including the terminal board', () => {
+  const game = River.fromPGN(readFileSync('tests/fixtures/analysis-benchmark.pgn', 'utf8'));
+  const move = game.tiles[143];
+  const board = new Chess(move.after);
+  const reply = board.move('Kh8'), finish = board.move('Qg7#');
+  const played = { score: { type: 'mate', value: 2 }, depth: 15, pv: [move.lan, reply.lan, finish.lan] };
+  const dialogue = { personality: 'analytical', text: 'Kf6 maintains mate.' };
+  const render = entry => conversationalCoach(dialogue, { move, entry, viewer: 'both' });
+  assert.equal(render({ played }).semantic.kind, 'sampled-mate');
+  assert.match(render({ played }).text, /queen delivers checkmate/);
+  assert.doesNotMatch(render({ played: { ...played, pv: [move.lan, reply.lan] } }).text, /checkmate/);
+  assert.doesNotMatch(render({ played, provisional: true }).text, /checkmate/);
 });
 
 test('candidate rewrites composed fallback prose, preserves absence and selects the correct viewer', () => {
@@ -75,4 +149,48 @@ test('Explain grounds conversational detail in the displayed move and keeps line
   assert.equal(later.text, 'In this line, you captured the queen.');
   assert.equal(later.events, undefined);
   assert.equal(containsChessNotation(later.text), false);
+});
+
+test('comparative P0 coaching distinguishes added guards, fork evidence and persistent threats', () => {
+  const game = River.fromPGN(readFileSync('tests/fixtures/connected-coach/comparative.pgn', 'utf8'));
+  const source = { text: 'Qd4 attacks a1.', personality: 'analytical' };
+  const render = (ply, entry, viewer = 'both') => conversationalCoach(source, { move: game.tiles[ply - 1], entry, viewer });
+  assert.match(render(5, undefined, 'w').text, /You developed your knight and added protection to your pawn in the centre/);
+  assert.match(render(17).text, /pawn now has another defender/);
+  assert.doesNotMatch(render(18).text, /another defender/);
+  const threat = { label: 'Mistake', played: { pv: [game.tiles[26].lan, 'd8d4'] } };
+  assert.match(render(27, threat).text, /Black could use the queen.*knight and rook/);
+  const move = game.tiles[27];
+  const preferred = {
+    label: 'Mistake', move: move.san, color: move.color, matched: true, constrained: false, playedSource: 'root-search',
+    best: { rank: 1, depth: 16, score: { type: 'cp', value: 250 }, pv: ['d8d4'] },
+    played: { depth: 16, score: { type: 'cp', value: 60 }, pv: [move.lan] },
+  };
+  assert.equal(render(28, preferred).semantic.scope, 'engine-supported');
+  assert.match(render(28, preferred).text, /The engine preferred a queen move.*knight and rook/);
+  assert.equal(render(28, { ...preferred, constrained: true }).semantic.scope, 'conditional');
+  assert.equal(render(28, { ...preferred, playedSource: 'reconstructed-child' }).semantic.scope, 'conditional');
+  assert.doesNotMatch(render(28, { ...preferred, best: { ...preferred.best, pv: [move.lan] } }).text, /engine preferred|at once/);
+  const abandoned = coachProposition(game.tiles[33]);
+  assert.equal(abandoned.kind, 'lost-defence');
+  assert.equal(abandoned.targetSquare, 'c5');
+  assert.equal(abandoned.reply, game.tiles[34].lan);
+  assert.match(render(34).text, /moves the queen away, leaving the bishop undefended/);
+  assert.match(render(35).text, /captures the bishop and creates two new attacks/);
+  assert.match(render(36).text, /attacks White’s rook.*while the queen remains under attack from two pieces/);
+  assert.equal(render(37).text, 'White captures the queen.');
+});
+
+test('Explain accounts for all four observed captures only at the endpoint of the recorded replay', () => {
+  const game = River.fromPGN(readFileSync('tests/fixtures/connected-coach/comparative.pgn', 'utf8'));
+  const recordedExchange = createPieceHistory(game.root, game.tiles).recordedQueenExchangeAt(40);
+  const source = { text: 'Rxd7 captures the knight.', personality: 'analytical' };
+  const moves = game.tiles.slice(36);
+  const render = (step, kind = 'recorded', sequence = moves) => conversationalExplanation(source,
+    { source: kind, moves: sequence, step, recordedExchange }, { viewer: 'both' }).text;
+  assert.equal(render(4), 'Across those four recorded captures, White took a queen and a bishop and Black took a rook and a knight. White gained 4 points of material over that sequence.');
+  assert.equal(render(1), 'White captures the queen.');
+  assert.doesNotMatch(render(4, 'illustration'), /gained 4 points/);
+  assert.doesNotMatch(render(1, 'recorded', [moves[3]]), /gained 4 points/);
+  assert.equal(containsChessNotation(render(4)), false);
 });

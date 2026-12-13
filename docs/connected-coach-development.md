@@ -101,3 +101,37 @@ These are single browser samples per fixture and mode with the standard engine. 
 ### Next increment
 
 Project exact recorded and illustrated exchanges separately from the same rooted piece history. Start with the comparative queen-capture sequence and prove each capture, reply and bounded endpoint before claiming net material. Add positive and interrupted-exchange controls and use the live Explain step to present the result. The language audit makes quiet positions and missing defensive context the next ordinary-prose priorities. Hold candidate clocks, historical payoff and broader editorial routes inactive until their evidence contracts and reader checks pass.
+## Candidate.1 engineering and conversational audit · 13 December 2026
+
+The [Bible 5.1 integration record](bible51-integration.md) gives the attachment fingerprint, source verification and candidate checks. Revision 5 of the [capability table](bible51-capabilities.json) records the comparative proofs exercised by the development preview. Direct captures, conditional replies, matching engine alternatives and observed material intervals have separate evidence. The preview and Explain render the new facts deterministically. Classifications, the canonical v5 catalogue, the writer's proof requirements and deployment defaults were preserved.
+
+The audit used the frozen 14-game set and a four-game holdout disjoint from it. The holdout contains 222 positions scored with Stockfish 18 Lite at requested depth 14. Both audits ran four personalities and all three perspectives. The comparison uses the exact prior renderer from `2adc79f1aa770f1d540f7fa2ae95cd2baf3c2f1d`. Re-create the holdout and run the audit from the repository root.
+
+```sh
+node scripts/phase62-search.mjs --language-holdout /tmp/bestmove-language-holdout.json
+node scripts/connected-language-audit.mjs --examples
+node scripts/connected-language-audit.mjs --holdout /tmp/bestmove-language-holdout.json --examples
+```
+
+For the baseline, add `--renderer-checkout` pointing at a checkout of `2adc79f`. The holdout score file used here had SHA-256 `f8bcfedb20fe5406bb06dc65c5a2b7631f7a98d05b2063f8828db6df3b723b45`.
+
+| Measure | Frozen baseline | Frozen preview | Holdout baseline | Holdout preview |
+| --- | ---: | ---: | ---: | ---: |
+| Eligible ordinary decisions | 5,436 | 5,436 | 2,616 | 2,616 |
+| Uncertainty, eligible decisions | 2,235 (41.1%) | 499 (9.2%) | 1,325 (50.6%) | 462 (17.7%) |
+| Delivered ordinary explanations | 3,201 (58.9%) | 4,937 (90.8%) | 1,291 (49.4%) | 2,154 (82.3%) |
+| Specific typed explanations | — | 3,190 | — | 1,582 |
+| Low-information flags | 1,318 | 993 | 386 | 347 |
+| Exact repeats within eight delivered lines | 242 | 629 | 417 | 507 |
+| Near repeats within eight delivered lines | 2 | 173 | 0 | 96 |
+| Four distinct voice strings when all speak | 2 / 411 | 81 / 1,101 | 3 / 204 | 21 / 480 |
+| Analytical ordinary and Explain anchor fact matches | — | 384 / 384 | — | 165 / 165 |
+| Detected notation leaks in prose or attached events | 0 | 0 | 0 | 0 |
+| Preserved silence and absence announcements | 63 + 21 | 63 + 21 | 36 + 12 | 36 + 12 |
+| First perspective render p50 / p95 | 0.20 / 0.76 ms | 0.41 / 4.82 ms | 0.31 / 2.27 ms | 0.77 / 10.53 ms |
+
+Against all 5,520 frozen decisions, the original 40.5% fallback rate fell to 9.0%. Analytical fell from 960 to 207 fallbacks in 1,380 decisions. The mixed render p95 was 0.32 ms on the frozen preview and 0.58 ms on the holdout preview. That mix includes reuse across views of the same decision. All timings are local Node samples of the renderer, excluding engine search and DOM work.
+
+Delivered coverage is an upper bound on meaningful coverage and remains below 95% on both cohorts. The specificity and low-information columns use typed evidence and route heuristics. More positions now get a sentence, and exact and near repetition also rose. Different strings are only a proxy for personality. The legal replays and focused regressions check factual scope, causal language, perspective, grammatical ownership, ignored non-recorded moves and material overstatement. The broad runs do not assign corpus-wide rates for unsupported facts, incorrect causality, perspective or grammar errors, or lost educational detail. Reporting those requires annotation and independent editorial assessment. Explain fact matches compare the typed observation at the anchor, with separate browser checks for the board and line controls.
+
+The full test suite passed 1,022 tests and the development build succeeded. The release build rejected the stale approval package. Chromium verified comparative Explain step controls and exact return, the four-capture replay and review restore with zero searches. Branch navigation passed at widths 1,366, 390 and 320. The desktop regression at 1,366×768, 1,024×600 and 900×550 kept the board bounds unchanged and window scroll at zero when a tactical alert arrived, Tactics opened and the user scrolled. In the sampled Deep Spectrum run, an initial three-move preview appeared before all 20 legal moves were scored while Lines was still refining.

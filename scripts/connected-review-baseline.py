@@ -84,6 +84,17 @@ with sync_playwright() as playwright:
         at('[data-action="review-next"]').click()
         expect(evidence).to_have_count(0)
         expect(selection.locator(".grade-reason")).to_have_text(original)
+        at('[data-ply="40"]').filter(visible=True).first.click()
+        at('[data-action="review-explain"]').click()
+        expect(evidence.locator('button')).to_have_count(4)
+        expect(evidence.locator('[data-explain-step="4"]')).to_have_attribute("aria-current", "step")
+        expect(selection.locator(".grade-reason")).to_contain_text("White gained 4 points of material")
+        evidence.locator('[data-explain-step="1"]').click()
+        expect(selection.locator(".grade-reason")).to_have_text("White captures the queen.")
+        evidence.locator('[data-explain-step="4"]').click()
+        expect(selection.locator(".grade-reason")).to_contain_text("White gained 4 points of material")
+        at('[data-ply="39"]').filter(visible=True).first.click()
+        expect(evidence).to_have_count(0)
     memory = page.evaluate("performance.memory?.usedJSHeapSize ?? null")
     saved = None
     if args.restore:

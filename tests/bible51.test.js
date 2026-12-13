@@ -14,7 +14,7 @@ const fixture = (scenario = 'tactical.fork', surface = 'ordinary') => {
     candidate_id: 'v5.1.test-only.fixture', source_ids: [], scenario, surface, slot: route.slot,
     voice: 'analytical', scope: route.scope, claims: route.claims, status: 'compatible', approved: false,
     required_slots: route.required, positive_fixtures: route.positiveFixtures, negative_fixtures: route.negativeFixtures,
-    template: scenario === 'tactical.fork' ? '{attacker_np} attacks {targets_np}.' : '{current_event_clause}.',
+    template: scenario === 'tactical.fork' ? '{attacker_np} attacks {targets_np}.' : '{' + route.required[0] + '}.',
     notes: 'Synthetic test fixture only',
   }] };
 };
@@ -71,10 +71,12 @@ for (const branch of ['recorded', 'experimental']) {
     assert.equal(fact.scope, 'geometric');
     const row = fixture('tactical.fork', surface).candidates[0];
     assert.equal(renderBible51Fixture(row, fact, 'b'), 'Your queen attacks your opponent’s knight and rook.');
+    assert.equal(renderBible51Fixture({ ...row, template: 'A fork! {attacker_np} attacks {targets_np}.' }, fact, 'b'),
+      'A fork! Your queen attacks your opponent’s knight and rook.');
     assert.equal(renderBible51Fixture(row, { ...fact, branch: branch === 'recorded' ? 'experimental' : 'recorded' }, 'b'), null);
     assert.equal(renderBible51Fixture(row, { ...fact, scope: 'conditional' }, 'b'), null);
     assert.deepEqual(naturalCoachArguments(fact, 'b'), { attacker_np: 'your queen', targets_np: 'your opponent’s knight and rook' });
-    assert.equal(naturalCoachArguments(coachProposition(game.tiles[27], { branch }), 'b'), null);
+    assert.equal(renderBible51Fixture(row, coachProposition(game.tiles[27], { branch }), 'b'), null);
     assert.equal(naturalCoachArguments(coachProposition({ ...move, after: game.tiles[27].after }, { branch }), 'b'), null);
   });
 
@@ -99,6 +101,27 @@ test('relevance wins over incidental notation-free commentary and voices may omi
   assert.equal(render('uninterested', { silent: true }), '');
   assert.equal(render('uninterested', { absence: 'return' }), 'Central control.');
   assert.doesNotMatch(render('enthusiastic'), /wins|free|double/);
+});
+
+test('centre-ordinary:positive and centre-ordinary:negative require newly backed central coverage', () => {
+  const accepted = new Chess().move('g1f3');
+  const fact = coachProposition(accepted);
+  const row = fixture('position.central-control').candidates[0];
+  assert.equal(renderBible51Fixture(row, fact, 'w'), 'Your knight now covers new squares in the centre.');
+  assert.equal(renderBible51Fixture(row, fact, 'b'), 'Your opponent’s knight now covers new squares in the centre.');
+  assert.equal(renderBible51Fixture(row, fact, 'both'), 'The knight now covers new squares in the centre.');
+  assert.equal(renderBible51Fixture(row, { ...fact, squares: ['a4', 'h5'] }, 'w'), null);
+  assert.equal(renderBible51Fixture(row, coachProposition(new Chess().move('h2h3')), 'w'), null);
+});
+
+test('passer-ordinary:positive and passer-ordinary:negative distinguish a passer from an opposed pawn', () => {
+  const advanced = new Chess('7k/8/4P3/8/8/8/8/K7 w - - 0 1').move('e6e7');
+  const fact = coachProposition(advanced);
+  const row = fixture('promotion.passed-pawn').candidates[0];
+  assert.equal(renderBible51Fixture(row, fact, 'w'), 'You advanced your passed pawn.');
+  assert.equal(renderBible51Fixture(row, { ...fact, alreadyPassed: false }, 'w'), null);
+  const opposed = new Chess('7k/5p2/8/4P3/8/8/8/K7 w - - 0 1').move('e5e6');
+  assert.equal(renderBible51Fixture(row, coachProposition(opposed), 'w'), null);
 });
 
 test('ordinary output rejects notation hidden in markup, entities, events and fallbacks', () => {

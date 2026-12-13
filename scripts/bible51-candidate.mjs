@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { Chess } from 'chess.js';
 import { readFileSync, statSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -97,11 +98,14 @@ export function renderBible51Fixture(row, proposition, viewer) {
     contract: capabilities.contract, source_commit: capabilities.source_commit, candidates: [row],
   }));
   if (report.rows[0]?.status !== 'eligible-for-editorial-review') return null;
-  const scenario = { fork: 'tactical.fork', checkmate: 'mate.checkmate' }[proposition?.kind];
+  const scenario = {
+    fork: 'tactical.fork', checkmate: 'mate.checkmate',
+    'central-control': 'position.central-control', 'passed-pawn': 'promotion.passed-pawn',
+  }[proposition?.kind];
   if (!['recorded', 'experimental'].includes(proposition?.branch) || row.scenario !== scenario || row.scope !== proposition.scope ||
       row.surface !== (proposition.branch === 'recorded' ? 'ordinary' : 'experimental')) return null;
   // Rebuild the supported board fact. The submitted object is not itself proof.
-  // These two routes need only the exact local legal move, not a historical episode.
+  // These routes need only the exact local legal move.
   const basis = proposition.basis;
   if (typeof basis?.before !== 'string' || typeof basis?.move !== 'string') return null;
   let replayed;
@@ -110,13 +114,15 @@ export function renderBible51Fixture(row, proposition, viewer) {
     const played = board.move(basis.move);
     replayed = coachProposition(played, { branch: proposition.branch });
   } catch { return null; }
-  if (!replayed || replayed.kind !== proposition.kind || replayed.scope !== proposition.scope ||
-      replayed.actor !== proposition.actor) return null;
+  if (!isDeepStrictEqual(replayed, proposition)) return null;
   const args = naturalCoachArguments(replayed, viewer);
-  const claimed = naturalCoachArguments(proposition, viewer);
-  if (!args || !claimed || Object.keys(args).some(slot => args[slot] !== claimed[slot])) return null;
+  if (!args) return null;
   if (!row.required_slots.every(slot => typeof args?.[slot] === 'string' && args[slot].trim())) return null;
-  const rendered = row.template.replace(tokenSyntax, (_, slot) => args[slot]);
+  const rendered = row.template.replace(tokenSyntax, (_, slot, offset, template) => {
+    const preceding = template.slice(0, offset).trimEnd();
+    const argument = args[slot];
+    return !preceding || /[.!?]$/u.test(preceding) ? argument[0].toUpperCase() + argument.slice(1) : argument;
+  });
   return containsChessNotation(rendered) || /[<>]|&(?:#|[a-z]+;)/iu.test(rendered) ? null
     : rendered[0].toUpperCase() + rendered.slice(1);
 }

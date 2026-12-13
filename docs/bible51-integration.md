@@ -14,6 +14,25 @@ Run `node scripts/bible51-candidate.mjs path/to/exchange.json` to get a SHA-256 
 
 Revision 2 supports the primary fork-geometry and completed-checkmate projections on ordinary and experimental surfaces. The fork route names two distinct newly attacked non-pawn pieces using geometric scope. The mate route requires a replayed terminal board. Neither route includes a payoff, a prior event, an alternative comparison or a result header. The same source functions serve all four voices. The preview selects salient facts ahead of incidental legacy prose, with a final safety gate for other legacy output. Detailed Explain, full-game summaries and the absence route remain outside exchange support.
 
+Revision 4 adds two ordinary-only geometric projections. `position.central-control` can name a new central attack by the moved piece or a pawn occupying a central square. `promotion.passed-pawn` can name the creation or advance of a passer after checking the opposing pawns ahead on its file and the adjacent files. Both supply `verified_observation_clause` with grammatical ownership and a finite verb. The slot name describes a replay-checked observation at the route's stated scope. It carries no approval of an evaluation improvement, forced promotion or future payoff. Positive and negative fixtures rebuild the local move and reject mismatched witness data. The exchange remains disabled for runtime activation.
+
+## Editorial Candidate.1 integration
+
+The exact 16 files under `coach-dialogue/bible-5.1/` were imported from the attachment named `BestMove-Bible-5.1-Editorial-Candidate(2).zip`. Its SHA-256 was `170bdba04acf95b73e43f9bdd9637ae8ddd21d4d154920a780682190ef16bc63`, matching the supplied Candidate.1 fingerprint. The manifest's 15 file digests and lengths, four source blob pins, and development and released commit pins were checked. The independent cross-check covered all 4,058 canonical records in both directions of the migration map, all 1,509 existing release receipts, 3,804 coverage cells, 114 proposed fixture pairs and 112 semantic requests. All 464 drafts remain unapproved. The declared split is 16 compatible, 428 adapter-needed, 16 evidence-needed and four blocked across 116 pools and 97 scenarios.
+
+Reproduce the development checks from the repository root.
+
+```sh
+node scripts/bible51-candidate.mjs coach-dialogue/bible-5.1/dialogue-library-v5.1-candidate.json
+node coach-dialogue/bible-5.1/verify-board-fixtures.mjs "$PWD" /tmp/bible51-boards.json
+node coach-dialogue/bible-5.1/verify-render.mjs "$PWD"
+node --test tests/bible51.test.js tests/connected-coach.test.js tests/connected-evidence.test.js
+```
+
+The inspector reports 16 rows eligible for editorial review and 448 quarantined, with activation disabled. The archive's board checker extracted 126 legacy fixture pairs and passed 17 comparative board assertions. Its render harness exercised 120 positive renders, 912 rejection assertions, 30 four-voice groups, seven fallback cases and two silence or return checks. Sentence-start casing for whole slot arguments is handled by the isolated fixture renderer. The package wording, proof requirements and canonical approval history are preserved.
+
+Revision 5 lists replay-backed comparative proofs independently of exchange row eligibility. The ordinary preview can describe the added pawn guard, a legal fork reply or candidate move, an abandoned bishop, and direct and uncovered queen pressure. A root-matched engine preference has a stronger gate than a replayed alternative. Explain can step through the four recorded captures at the end of the comparative game. It gives the signed material change at the final board, excludes an identical-looking experimental continuation, and confines the statement to the observed sequence. These are bounded preview capabilities. The remaining requests still require their own proofs and fixtures before review eligibility can change.
+
 ## Revision 3 hardening (development only)
 
 The supported route set and the original exchange contract remain unchanged. Required capability arguments must all be present, even when the template and its declared token list otherwise agree. Fixture rendering replays the supplied local move to reconstruct the board fact and rejects inconsistent actor, scope or natural arguments. This is local legal replay, not proof of historical ancestry. Fork phrases retain every distinct attacked role and multiplicity; they still make no material-payoff claim. The notation gate also recognises lower-case algebraic tokens, single-dot move numbering and bidi-obscured notation. The new historical interval metadata distinguishes geometric defence from attack; neither is proof of a legal defence, forced capture or exchange closure. No external writer rows have been activated.

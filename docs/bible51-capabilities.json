@@ -1,6 +1,6 @@
 {
   "contract": "bible51-editorial-contract/0.1",
-  "revision": 3,
+  "revision": 5,
   "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
   "routes": [
     {
@@ -126,6 +126,66 @@
       ]
     },
     {
+      "scenario": "position.central-control",
+      "surface": "ordinary",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "primary",
+      "scope": "geometric",
+      "required": [
+        "verified_observation_clause"
+      ],
+      "optional": [],
+      "claims": [
+        "new-central-coverage-or-occupation"
+      ],
+      "source": [
+        "pavilion/coach-positional-evidence.js#positionalWitness",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "centre-ordinary:positive"
+      ],
+      "negativeFixtures": [
+        "centre-ordinary:negative"
+      ]
+    },
+    {
+      "scenario": "promotion.passed-pawn",
+      "surface": "ordinary",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "primary",
+      "scope": "geometric",
+      "required": [
+        "verified_observation_clause"
+      ],
+      "optional": [],
+      "claims": [
+        "passed-pawn-on-board"
+      ],
+      "source": [
+        "pavilion/coach-positional-evidence.js#positionalWitness",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "passer-ordinary:positive"
+      ],
+      "negativeFixtures": [
+        "passer-ordinary:negative"
+      ]
+    },
+    {
       "scenario": "delivery.coaching-absence",
       "surface": "ordinary-announcement",
       "voices": [
@@ -150,8 +210,41 @@
       ]
     }
   ],
+  "previewProofs": [
+    {
+      "fixtures": ["comparative-5", "comparative-17"],
+      "fact": "new-defender",
+      "scope": "conditional",
+      "proof": "The moved piece adds a guard to a named pawn and can recapture after a legally replayed capture. The prior guard count and central or advanced pawn status are checked separately."
+    },
+    {
+      "fixtures": ["comparative-27", "comparative-28"],
+      "fact": "possible-fork or alternative-fork",
+      "scope": "conditional, with separate engine-supported preference",
+      "proof": "Replay the relevant move at its own root and check two distinct new targets. A same-depth, unrestricted and replayable direct score pair with a sufficient gap is required for the preference claim."
+    },
+    {
+      "fixtures": ["comparative-34"],
+      "fact": "lost-defence",
+      "scope": "geometric with legal capture witness",
+      "proof": "Verify the moved piece was the sole guard, no guard remains and the opposing piece has a legal capture. Availability carries no claim that the opponent must take."
+    },
+    {
+      "fixtures": ["comparative-35", "comparative-36", "comparative-37"],
+      "fact": "capture and persistent-queen-attacks",
+      "scope": "legal capture with separately geometric pressure",
+      "proof": "Identify newly opened and direct attacks by identity, verify surviving pre-existing attacks across the bishop move and keep the first queen capture separate from net material."
+    },
+    {
+      "fixtures": ["comparative-40"],
+      "fact": "recorded-queen-exchange",
+      "scope": "observed-interval, Explain only",
+      "proof": "Require four recorded captures through the endpoint and verify the last capture removes the original queen-taker by stable identity. Calculate signed material over that interval and replay its four moves. Reject an incomplete prefix, promotion or experimental continuation."
+    }
+  ],
+  "previewProofTests": ["tests/connected-coach.test.js", "tests/connected-evidence.test.js", "scripts/connected-review-baseline.py"],
   "unlisted": "evidence-needed or adapter-needed, subject to route review",
   "fixtures": "tests/bible51.test.js",
   "activation": "disabled",
-  "revisionNotes": "No schema or route changes. Required slot completeness, local fixture replay and phrase/notation hardening; integration regressions pending full checkout."
+  "revisionNotes": "Revision 4 added isolated central coverage and passed-pawn routes. Revision 5 records the comparative preview proofs separately from exchange routes. Candidate acceptance and activation rules remain as before."
 }
