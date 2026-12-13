@@ -2,12 +2,14 @@
 
 ## The Connected Coach · 2.1.0
 
-- Bible 5.1 Conversational.1 connects notation-free ordinary comments and deeper explanations to the same chess evidence. The approved-build proposal covers 799 templates across 47 proof profiles. Ask for Explain during the Uninterested coach’s quiet turns.
+- Bible 5.1 Conversational.1 connects notation-free ordinary comments and deeper explanations to the same chess evidence. The approved-build proposal covers 880 templates across 48 proof profiles. Enthusiastic Explain can use an exclamation for a significant event from the appropriate perspective. A bishop can provide first support or join a defender that remains in place. Ask for Explain during the Uninterested coach’s quiet turns.
 - Spectrum shows an early set of moves and refines it as more engine results arrive. Desktop analysis keeps the board fixed as panels open and change.
 - Game Review tracks recorded moves and experimental branches separately. Opening a saved review can reuse its completed search work.
 - Historical clocks retain annotated remaining and elapsed time, preserve the precision of the source PGN, and recognise staged time controls.
 - All four coaching personalities run locally and keep their own style. The delivery adjusts to the significance of the position. When the exact reason for a grade is unclear, Explain can show a supported observation and say where the evidence ends.
-- Stockfish searches handle verified results more reliably. Existing grading policies and supported public-game imports carry forward.
+- Stockfish searches handle verified results more reliably. Supported public-game imports carry forward.
+- Defend the Priest adds 20 ordinary acknowledgements per voice. These only appear on eligible quiet recorded moves where the coach lacks a supported ordinary explanation. They add no claim about why a move received its grade.
+- Grading 5.1 recognises a compulsory king decoy into mate for Brilliant and a significant capture with a double attack on the queen for Great. An immediate mating loss in a position already evaluated as heavily lost can be a Blunder. Old saved grades are reanalysed. Accuracy and performance formulas stay unchanged.
 - Broader grading research, profiles, Spectate and following, notifications, derived clocks and deeper coaching coverage move to [BestMove 2.2](docs/ROADMAP-2.2.md).
 
 ## 2.0.0

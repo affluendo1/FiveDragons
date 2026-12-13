@@ -17,9 +17,18 @@ The owner moved the work below from the original 2.1 plan to 2.2. The [original 
 
 P0 means early 2.2 evidence work, P1 follows its listed prerequisites, and P2 is contingent on external feasibility.
 
+## Approval integrity
+
+The owner explicitly moved these two changes into 2.2. Both depend on the [current review process](bible51-conversational-approval.md), the [compiler](../scripts/bible51-release.mjs) and [stale receipt tests](../tests/bible51-release.test.js).
+
+| Requirement | Current boundary and reason | Work and acceptance | Priority |
+| --- | --- | --- | --- |
+| Stronger independent reviewer authentication | 2.1 checks reviewer fields and dates and relies on authenticated repository review for identity. The trust infrastructure needs a separate migration. | Define an authorised reviewer roster and attestations. Reject forged, expired, revoked and mismatched identities. Retain original receipts and rehearse rollback. | P0 |
+| Comprehensive dependency fingerprinting | The existing identity covers a named implementation list and dependency lock. It does not automatically track every nested import. | Trace production decision dependencies from compiler to renderer. Mutation tests must invalidate stale approvals for indirect semantic changes while excluding unrelated documentation. | P0 |
+
 ## Coaching evidence, history and editorial integration
 
-2.1 carries Conversational.1, the existing deterministic proof profiles and limitation messages where an explanation or grade cause cannot be verified. The deferred goals concern wider evidence, catalogue selection and independently measured usefulness. The frozen archive contains 2,433 templates. The 2.1 proposal covers 799 ordinary, Explain and experimental templates across 47 profiles. Keep the other 1,634 submissions, including summary material, in their original archive. [2.1 coaching requirements](ROADMAP-2.1.md) · [Communication design](roadmap-2.1-communication.md) · [Historical evidence design](roadmap-2.1-history.md) · [Archived Conversational.1](../coach-dialogue/bible-5.1-candidate.5-conversational.1) · [Evidence registry](bible51-capabilities.json)
+2.1 carries Conversational.1, the existing deterministic proof profiles and limitation messages where an explanation or grade cause cannot be verified. The deferred goals concern wider evidence, catalogue selection and independently measured usefulness. The frozen archive contains 2,433 templates. The 2.1 proposal covers 799 of those IDs plus 81 release amendments across 48 profiles. Defend the Priest acknowledgements stay separate from meaningful coverage. Keep the other 1,634 submissions, including summary material, in their original archive. [2.1 coaching requirements](ROADMAP-2.1.md) · [Communication design](roadmap-2.1-communication.md) · [Historical evidence design](roadmap-2.1-history.md) · [Archived Conversational.1](../coach-dialogue/bible-5.1-candidate.5-conversational.1) · [Evidence registry](bible51-capabilities.json)
 
 | Original 2.1 requirement | Existing implementation and limitation | 2.2 work and dependency | Acceptance | Priority |
 | --- | --- | --- | --- | --- |
@@ -37,12 +46,10 @@ P0 means early 2.2 evidence work, P1 follows its listed prerequisites, and P2 is
 
 ## Classification and estimates
 
-2.1 retains the validated 2.0 classification policy. Offline calibration and search evidence stay with 2.2 because revised thresholds, rare-class adjudication and uncertainty estimates need independent comparisons over broader workloads. Keep the existing grade and accuracy versions readable in saved reviews. [Original engine plan](roadmap-2.1-engine.md) · [2.1 benchmark](roadmap-2.1-benchmark.md) · [Grading](../pavilion/ledger-pass.js) · [Reference harness](../scripts/connected-reference.mjs) · [Calibration](../scripts/connected-calibration.mjs) · [Fixtures](../tests/fixtures/phase62)
+The final owner amendment returned Brilliant, Great and Catastrophe to 2.1. The 5.1 classifier adds forced king decoys and significant discovered double attacks and limits Catastrophe from heavily lost baselines. See the [comparison](release/connected-grading-5.1.md). Broader independent measurement, Miss adjudication and estimate research continue here. Keep the existing grade and accuracy versions readable in saved reviews. [Original engine plan](roadmap-2.1-engine.md) · [2.1 benchmark](roadmap-2.1-benchmark.md) · [Grading](../pavilion/ledger-pass.js) · [Reference harness](../scripts/connected-reference.mjs) · [Calibration](../scripts/connected-calibration.mjs) · [Fixtures](../tests/fixtures/phase62)
 
 | Original 2.1 requirement | Existing implementation and limitation | 2.2 work and dependency | Acceptance | Priority |
 | --- | --- | --- | --- | --- |
-| Broader Great eligibility | Validated Great requires a concrete supported resource and meaningful comparison. Wider candidate cases remain unevaluated for false positives. | Independently adjudicate useful quiet, defensive and comparative resources with matched searches and exclusions for forced and trivial moves. | Publish Great precision and coverage with disagreements and rare-case intervals before changing eligibility. | P0 |
-| Stricter Catastrophe calibration | Current precedence handles verified new immediate mate. Wider and stricter loss calibration has offline fixtures. | Label actually avoidable collapse, forced losses and recorded continuations independently. Compare candidate thresholds with frozen 2.0. | Publish false positives, false negatives and effects on adjacent grades for an untouched test cohort. | P0 |
 | Additional Miss adjudication and classification threshold research | Existing Miss guards handle selected missed opportunities. Stockfish 18 Full references and held-out decisions are available. | Re-label missed tactical, positional and defensive chances across search modes. Evaluate interactions with Brilliant, Great and Forced before changing thresholds. | Report precision, recall and category coverage with versioned fixtures, search provenance and explicit promotion criteria. | P0 |
 | Independent accuracy and performance estimation | Accuracy 2.0 and the one-game rating estimate remain versioned. Existing estimates have limited generalisation evidence. | Collect independent comparisons by strength, provider, phase, game length and mode. Separate accuracy, estimated playing strength and runtime measurements. | Report calibration and uncertainty with game-level splits, including missing ratings. Retain readable prior reviews and document any future version change. | P0 |
 

@@ -4,7 +4,46 @@
 
 The checked development starting point was `354d404e5c3aab791eb49e24cd2ec266e61fc5b2`. Main was `5087eb865561c2da293573866842a80b03fe198c` and planning was `994679cd5683fde4e8915c0f55bc36f644baf389`. The Candidate.3 and Candidate.4 archives were added at `3f990e0d26af0a7e7cb2cb47e795ca4dd05981b6`. The 2.0 publication and rollback record remains authoritative for 2.0. [Roadmap](ROADMAP-2.1.md) · [2.0 release record](release-readiness.md)
 
-## Revised production decision · 14 December 2026
+## Final amended production decision · 14 December 2026
+
+**RELEASE BLOCKED** pending genuine independent decisions for the amended inventory and protected production verification. Owner authorisation to merge and deploy remains valid once those gates pass. No 2.1 production artefact, main merge, release tag, deployment run or live 2.1 verification exists. The previous approved main remains `5087eb865561c2da293573866842a80b03fe198c` with 1,509 approved components.
+
+| Item | Current result |
+| --- | --- |
+| Reconciled starting point | Clean development branch at `2ea079c22d8692f0d68eb824484c24f8453248e8`. The historical 2.1 roadmap and archive remain intact. |
+| Tested development implementation | [df0f390b4278ad186a13f0f9e676d30ea6914bf1](https://github.com/affluendo1/FiveDragons/commit/df0f390b4278ad186a13f0f9e676d30ea6914bf1) |
+| Release identity | `edfd3c952a66d0440bb50479563f02c96ad93deba251b7b44ee2673dfaaf7df6` proposed. **0 approved, 0 activated** for 2.1. |
+| Review JSON | `0f5d08be370a02e626e58d077fc65f7e9c4cc393df24bd239de3118ba5baeb4b` from `node scripts/bible51-release.mjs` |
+| Inventory | 880 distinct IDs across 48 guarded profiles and 890 associations. 541 ordinary including 80 Defend the Priest and one new bishop line, 311 Explain and 28 experimental. The 799 frozen rows retain their original wording. The other 1,634 frozen rows stay archived. |
+| Independent review | The owner accepted the targeted punctuation, bishop and king resolutions. The designated separate ChatGPT editorial reviewer must decide all amended uses. The earlier inspection granted no receipts. [Exact requirements](bible51-conversational-approval.md) |
+| Grading | [5.1-connected-resources](release/connected-grading-5.1.md) runs on development. It adds a verified forced king decoy and significant discovered double attack, and excludes already lost baselines from Catastrophe. 879 paired direct decisions, 18 comparative Full reference rows and 42 targeted Full results. Rare-grade human adjudication and population precision remain unmeasured. |
+| Scope | Connected ordinary and Explain, protected silence, deterministic voices, historical and tactical proofs, bounded engine searches, progressive Spectrum, fixed desktop board, annotated clocks, saved reviews, variations and core Analyse, Play, library and PGN flows stay in 2.1. See the [2.2 roadmap](ROADMAP-2.2.md) for the remaining research, provider, Spectate, clock, platform, authentication and dependency work. |
+
+### Coaching and browser evidence
+
+[Runtime captures and per-profile totals](release/bible51-amended-runtime.json) come from the isolated development selector and Chromium. The first three cohorts contain 10,020 decisions. The separate sensitivity set includes a known comparative fixture. “Supported ordinary” counts authored or typed propositions, and “other” counts remaining delivered prose without that attribution. Acknowledgements are excluded from both. These metrics do not establish independent meaningful coverage.
+
+| Corpus | Eligible | Supported ordinary | Other | Defend the Priest | Uncertainty | Silence / absence | Explain facts / turns | Grade cause unverified |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Frozen | 5,436 | 4,590 | 593 | 224 | 29 | 63 / 21 | 5,520 / 5,520 | 372 |
+| Disjoint | 2,616 | 2,035 | 280 | 301 | 0 | 36 / 12 | 2,664 / 2,664 | 324 |
+| Historical | 1,836 | 1,431 | 233 | 172 | 0 | 0 / 0 | 1,812 / 1,836 | 72 |
+| Sensitivity | 504 | 419 | 35 | 50 | 0 | 18 / 6 | 528 / 528 | 120 |
+
+Across the first three cohorts 697 acknowledgements used 79 distinct new IDs. Isolated legal fixture tests rendered all 80 under all three views. Zero notation detections or mismatched authored pairs. The 9,996 supported Explain turns still leave Capablanca–Tartakower plies 96 and 98 with honest limitations in all 12 configurations. The audit still counts 3,484 repeated ordinary and Explain fallback pairs in the three cohorts. Further variation, unsupported grade causes and independently assessed meaning remain 2.2 work. Explicit Explain remained available during all 99 ordinary silent turns in those cohorts.
+
+Four Chromium 158 preview sessions covered all 40 comparative plies in each voice, White, Black and neutral lenses, Quick, Balanced and Deep, branch return and saved restoration. The 160 review steps included 78 authored ordinary cards, 20 of those acknowledgements, and 61 authored explanations. Engine review times were 4.53, 13.35, 23.41 and 4.57 seconds in run order. Restores took 306–389 ms with no fresh searches. The renderer audit p95 was 1.66–2.61 ms across the three main cohorts. These are local samples only.
+
+### Final engineering verification and recovery
+
+- Node 24.24.0 on Linux. `npm test` passed 1,048 tests with zero failures or skips in 16.10 seconds of test runner time. 61 focused proof, release and integration tests passed separately. The frozen inspector independently yielded 139 eligible, 2,294 quarantined, zero rejected. The board verifier extracted 126 historical fixture pairs and passed 17 comparative checks.
+- Ran `node scripts/connected-reference.mjs` with and without `--amendments`, the calibration harness on both comparison sets, and `node scripts/connected-editorial-audit.mjs` on all four cohorts. The [grading record](release/connected-grading-5.1.md) includes score provenance, historical controls, limitations and reproduction.
+- `npm run build` passed with a bundle-size warning. The development build contained the new grading version, zero proposed candidate IDs and no unapproved preview label or endpoint. Both `npm run build:release` and `GITHUB_ACTIONS=true GITHUB_REF=refs/heads/main npm run build` rejected the missing or stale Connected Coach package. No protected artefact can be smoke-tested yet.
+- All six compiled-development Chromium suites passed using `scripts/{release,importer,review-library,intelligence,connected-analysis,connected-review}-interface.py`. Mocked Home and provider error screens plus authored review passed on Vite. Physical iOS and Android, Safari, assistive technologies and real provider-origin reachability remain unverified.
+- The initial 1024×600 review check intermittently caught a 354×336 board. Reserving the arrow legend and enforcing a square frame passed three consecutive targeted reruns plus the final suite. Deep Spectrum first showed three moves at 577 ms and all 20 at 695 ms, then refined further. The board remained fixed through tactics with zero page scroll at 1366×768, 1024×600 and 900×550.
+- The previous direct snapshot rollback check failed as expected on the changed grading version. The revised `scripts/connected-rollback-interface.py` verified that approved 2.0 detects the model change, reanalyses the saved game and exports the exact original clock-annotated PGN. A protected 2.1 artefact still needs the same [recovery and publication checks](release-2.1-publication.md).
+
+## Superseded scope and review packet · 14 December 2026
 
 **RELEASE BLOCKED — independent editorial approval pending.** The owner froze the revised Connected Coach scope and authorised merging and deployment after the exact independent review and protected production validation pass. The owner designated their separate ChatGPT editorial review agent. The retrieved repository branches, pull requests and saved-file search yielded no 2.1 approval receipts. The tracked policy still holds the 2.0 approvals. Approved and activated 2.1 templates **0**. No main merge, 2.1 production deployment or 2.1 live-site verification took place.
 

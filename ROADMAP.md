@@ -2,11 +2,11 @@
 
 ## BestMove Chess 2.1.0
 
-The Connected Coach implementation is complete for the revised core scope. The development candidate provides notation-free ordinary coaching linked to Explain, four deterministic personalities, progressive Spectrum, stable desktop review, annotated PGN clocks and saved-review reuse. Publication awaits authenticated independent approval of the exact Bible 5.1 inventory and verification of the resulting protected build. See the [2.1 release ledger](docs/release-readiness-2.1.md), [publication process](docs/release-2.1-publication.md) and [original 2.1 roadmap](docs/ROADMAP-2.1.md).
+The Connected Coach candidate adds 80 Defend the Priest acknowledgements, guarded bishop support, expressive Explain and the 5.1 Brilliant, Great and Catastrophe changes. The development candidate provides notation-free ordinary coaching linked to Explain, four deterministic personalities, progressive Spectrum, stable desktop review, annotated PGN clocks and saved-review reuse. Publication awaits authenticated independent approval of the exact Bible 5.1 inventory and verification of the resulting protected build. See the [2.1 release ledger](docs/release-readiness-2.1.md), [publication process](docs/release-2.1-publication.md) and [original 2.1 roadmap](docs/ROADMAP-2.1.md).
 
 ## BestMove Chess 2.2
 
-The [2.2 roadmap](docs/ROADMAP-2.2.md) carries the deferred classification, provider, passive Spectate, following, notification, advanced clock, coaching intelligence and broader device-verification work. The earlier development record follows.
+The [2.2 roadmap](docs/ROADMAP-2.2.md) carries the remaining Miss and statistical research, approval hardening, provider, passive Spectate, following, notification, advanced clock, coaching intelligence and broader device-verification work. The earlier development record follows.
 
 The openings, tactics, analytics and coaching work now share one development cycle. The previous planning-only roadmap is preserved on `docs/openings-and-tactics-roadmap`. The development branch is `development/chess-intelligence`. The final v5 writing submission is pinned in `coach-dialogue/phase5` for development.
 
