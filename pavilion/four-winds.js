@@ -1,10 +1,10 @@
 import packageInfo from '../package.json' with { type: 'json' };
 import { Chess } from 'chess.js';
-import { Jade } from './jade.js';
+import { coherentJadeRound, Jade } from './jade.js';
 import { fiveDragons, fortuneLoss, fortuneValue, heavenlyHand, readField } from './fortune.js';
 import { handStatus, tileCode } from './hand.js';
 import { accuracyMethod, handPhase, ratingMethod } from './ledger.js';
-import { ledgerBudget, verificationCandidates, verificationMethod, rateLedger, ledgerMethod } from './ledger-pass.js';
+import { ledgerBudget, verificationAllowance, verificationCandidates, verificationMethod, rateLedger, ledgerMethod } from './ledger-pass.js';
 import { visibleLines, windBudget } from './pavilion.js';
 import { drawDoors, drawWind, windPlans } from './open-wall.js';
 import { offerRoots, offeredTile, judgeOffer } from './tile-offers.js';
@@ -423,8 +423,9 @@ export class FourWinds {
           fen: tiles[position.gameIndex]?.before ?? tiles.at(-1)?.after,
           position, count, depth: maxDepth, time, roots, lane,
           engine: { asset: engineUrl.split('/').at(-1), version: engineVersion }, hash, threads });
-        if (!target && raw.has(searchKey)) {
-          const options = raw.get(searchKey);
+        const stored = !target && raw.get(searchKey);
+        if (coherentJadeRound(stored, count, roots)) {
+          const options = stored;
           if (trace) trace.record({ ...details, source: 'raw-cache', lines: options.map(scoreDetails) });
           return options;
         }
@@ -443,7 +444,7 @@ export class FourWinds {
               inspect: trace ? sample => { measured = sample; } : undefined });
             if (trace) trace.record({ ...details, attempt: attempt + 1, source: 'worker', measured,
               lines: options.map(scoreDetails) });
-            if (options.length && !signal.aborted) raw.set(searchKey, options);
+            if (coherentJadeRound(options, count, roots) && !signal.aborted) raw.set(searchKey, options);
             return options;
           } catch (error) {
             if (trace) trace.record({ ...details, attempt: attempt + 1,
@@ -529,20 +530,26 @@ export class FourWinds {
           let roots = !target && first?.pv[0] && first.pv[0] !== code ? [first.pv[0], code] : undefined;
           const limit = target ? Math.min(27, depth + 4) : depth;
           const time = target ? Math.max(1800, budget.verifyTime * 2) : budget.verifyTime;
+          const allowance = verificationAllowance(time, Boolean(target));
+          const probe = (ply, count, depth, time, roots) => {
+            const granted = allowance(time);
+            return granted ? search(positionAt(ply), count, depth, granted, roots, lane) : [];
+          };
           const count = roots ? roots.length : Math.min(target ? 3 : 2, meta.legalMoves);
-          let options = await search(positionAt(index), count, limit, time, roots, lane);
+          let options = await probe(index, count, limit, time, roots);
           if (!roots && options.length && !options.some(line => line.pv[0] === code) &&
               (target || reviewed[index].label === 'Unrated')) {
-            roots = [options[0].pv[0], code];
-            options = await search(positionAt(index), roots.length, limit, time, roots, lane);
+            const pair = [options[0].pv[0], code];
+            const retry = await probe(index, pair.length, limit, time, pair);
+            if (retry.length === pair.length) { roots = pair; options = retry; }
           }
           let refined = rateLedger(meta, options, undefined, true, !roots);
           if (refined.matched && refined.loss <= 65 &&
               refined.best?.depth >= 10 && fortuneValue(refined.played.score) >= -45) {
             const offer = offerRoots(metadata[index].move.before, options).find(idea => tileCode(idea.move) === code);
             if (offer) {
-              const [response] = await search(positionAt(index + 1), 1, Math.min(depth, 15),
-                Math.min(430, budget.verifyTime), [tileCode(offer.capture)], lane);
+              const [response] = await probe(index + 1, 1, Math.min(depth, 15),
+                Math.min(430, budget.verifyTime), [tileCode(offer.capture)]);
               const line = judgeOffer(offer, response);
               if (line?.kind === 'Sacrifice' && response.depth >= 9) {
                 refined = { ...refined, acceptance: line.pv, acceptanceAnalysis: response };

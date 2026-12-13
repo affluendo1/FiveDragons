@@ -67,7 +67,8 @@ try {
   for (const ply of [27, 28, 34, 35, 36, 37]) {
     const move = moves[ply - 1];
     const root = moves[0].before;
-    const path = moves.slice(0, ply - 1).map(tile => tile.lan).join(' ');
+    const prefixMoves = moves.slice(0, ply - 1).map(tile => tile.lan);
+    const path = prefixMoves.join(' ');
     const prefix = hash32(path).toString(16);
     const position = 'position fen ' + root + ' moves ' + path;
     for (const limit of ['depth 18', 'nodes 500000', 'nodes 1500000']) {
@@ -76,7 +77,7 @@ try {
       const compared = unrestricted.lines.some(row => row.pv[0] === move.lan) ? unrestricted
         : await search(position, limit, 2, [preferred, move.lan]);
       // The restricted comparison reports its achieved depth separately.
-      rows.push({ ply, move: move.san, perspective: move.color, fen: move.before, root, prefix, limit, unrestricted, compared });
+      rows.push({ ply, move: move.san, perspective: move.color, fen: move.before, root, prefix, prefixMoves, limit, unrestricted, compared });
     }
   }
   console.log(JSON.stringify({ engineId, hashes, threads: 1, hashMB: 32, rows }, null, 2));

@@ -17,6 +17,13 @@ export function readJade(line) {
   };
 }
 
+export function coherentJadeRound(lines, count, roots) {
+  return lines?.length === count && new Set(lines.map(line => line.pv?.[0])).size === count &&
+    lines.every((line, index) => line.rank === index + 1 && Number.isInteger(line.depth) && line.depth === lines[0].depth &&
+      line.pv?.[0] && (!roots?.length || roots.includes(line.pv[0])) && !line.bound && !line.score?.bound &&
+      ['cp', 'mate'].includes(line.score?.type) && Number.isFinite(line.score.value));
+}
+
 export class Jade {
   constructor(url, createWorker = source => new Worker(source), startupTime = 20000) {
     this.waiters = new Map();
@@ -81,9 +88,9 @@ export class Jade {
     if (signal.aborted) throw stopError();
 
     return new Promise((resolve, reject) => {
-      const rounds = new Map();
       let latest = [];
       let coherent = [];
+      let pending = [];
       let deadline;
       let watchdog;
       let stopping = false;
@@ -109,16 +116,22 @@ export class Jade {
             if (/\bupperbound\b/.test(line)) measured.boundLines.upper++;
           }
           const entry = readJade(line);
-          if (!entry) return;
-
-          if (!rounds.has(entry.depth)) rounds.set(entry.depth, new Map());
-          const round = rounds.get(entry.depth);
-          round.set(entry.rank, entry);
-          if (round.size === count && (!coherent.length || coherent[0].depth <= entry.depth)) {
-            coherent = Array.from(round.values()).sort((a, b) => a.rank - b.rank);
+          if (!entry) {
+            if (line.startsWith('info ') && /\bscore\b/.test(line)) pending = [];
+            return;
+          }
+          if (entry.rank < 1 || entry.rank > count || roots?.length && !roots.includes(entry.pv[0])) return;
+          // Start a new ordered iteration at rank 1. An incomplete, duplicate
+          // or restarted iteration cannot inherit other ranks at that depth.
+          if (entry.rank === 1) pending = [entry];
+          else if (pending[0]?.depth === entry.depth && entry.rank === pending.length + 1 &&
+              !pending.some(row => row.pv[0] === entry.pv[0])) pending.push(entry);
+          else { pending = []; return; }
+          if (pending.length === count && (!coherent.length || coherent[0].depth <= entry.depth)) {
+            coherent = pending;
             latest = coherent;
             progress?.(coherent);
-          } else if (entry.rank === 1 && !coherent.length) {
+          } else if (entry.rank === 1 && !coherent.length && (!latest.length || latest[0].depth <= entry.depth)) {
             latest = [entry];
             progress?.(latest);
           }

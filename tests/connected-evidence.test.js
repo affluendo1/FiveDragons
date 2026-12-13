@@ -6,9 +6,16 @@ import { River } from '../pavilion/hand.js';
 import { createPieceHistory } from '../pavilion/piece-history.js';
 import { createReviewDiagnostics, reviewSearchDetails } from '../pavilion/review-diagnostics.js';
 import { candidateLabel, quietFork } from '../scripts/connected-candidate.mjs';
-import { rateLedger } from '../pavilion/ledger-pass.js';
+import { rateLedger, verificationAllowance } from '../pavilion/ledger-pass.js';
 
 const comparative = River.fromPGN(readFileSync('tests/fixtures/connected-coach/comparative.pgn', 'utf8'));
+
+test('automatic and manual verification cannot spend the same follow-up time twice', () => {
+  const auto = verificationAllowance(850);
+  assert.deepEqual([auto(850), auto(850), auto(430)], [850, 430, 0]);
+  const manual = verificationAllowance(1800, true);
+  assert.deepEqual([manual(1800), manual(1800), manual(430), manual(1)], [1800, 1800, 430, 0]);
+});
 
 test('stable identity tracks the whole comparative prefix and hides future branch information', () => {
   const history = createPieceHistory(comparative.root, comparative.tiles);

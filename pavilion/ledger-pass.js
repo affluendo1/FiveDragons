@@ -103,7 +103,16 @@ export function rateLedger(meta, options, reply, verified = false, unrestricted 
 
 // The scheduler version invalidates derived in-session/engine-cache reports,
 // while compatible saved snapshots remain available until explicitly reanalysed.
-export const verificationMethod = '2-unmatched-comparison';
+export const verificationMethod = '3-bounded-followup';
+
+export function verificationAllowance(time, manual = false) {
+  let remaining = time * (manual ? 2 : 1) + Math.min(430, time);
+  return requested => {
+    const granted = Math.min(remaining, requested);
+    remaining -= granted;
+    return granted;
+  };
+}
 
 export function verificationPriority(entry) {
   if (entry.exact) return { priority: 0, reason: 'exact' };
