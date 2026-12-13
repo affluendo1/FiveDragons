@@ -4,7 +4,79 @@
 
 The checked development starting point was `354d404e5c3aab791eb49e24cd2ec266e61fc5b2`. Main was `5087eb865561c2da293573866842a80b03fe198c` and planning was `994679cd5683fde4e8915c0f55bc36f644baf389`. The Candidate.3 and Candidate.4 archives were added at `3f990e0d26af0a7e7cb2cb47e795ca4dd05981b6`. The 2.0 publication and rollback record remains authoritative for 2.0. [Roadmap](ROADMAP-2.1.md) · [2.0 release record](release-readiness.md)
 
-## Integration checklist
+## Conversational.1 release-candidate closure
+
+**HOLD · 13 December 2026.** The development branch contains the frozen Conversational.1 baseline and the approval-bound 2.1.0 compiler. The 2.1.0 production build remains gated. The previous Candidate.4 checklist and data below remain historical milestones.
+
+| Gate | Current evidence and disposition |
+| --- | --- |
+| Exact source and lineage | The supplied archive SHA-256 is `6135fc8b62b4a84821eb5166d3e55d039f48bc0973a8ef2eaeed2dba5a07463b`. Verified 57 outer checksum entries, 52 internal manifest entries, both embedded predecessor archives, source Git pins, all 4,058 canonical migration keys and all 1,710 Candidate.4 IDs. Verified all 2,433 candidate fingerprints, 215 matrix groups, exact placeholder counts, and schema acceptance against the archived contract. Only the three handoff directories were tracked. [Archive](https://github.com/affluendo1/FiveDragons/commit/c888f4ce9d9e55673538ec42f5fee3322de6012f) |
+| Static eligibility | Current inspector returned 139 eligible for review, 2,294 quarantined, zero rejected. Authored writing changed 583 rows, including 377 Explain rows. Punctuation stayed at 73 exclamation marks, down from 477 in original Candidate.5. |
+| Integrated proof profiles | Registry revision 8 registers 47 branch-specific profiles. The development and proposed production inventory has 799 distinct drafts: 460 ordinary, 28 experimental and 311 Explain. The selector preserves exact fixture groups, row scope, voice, branch and classification, suppresses excited lines on routine plies and on verified outcomes against the viewer, and separately keeps the ordinary silence schedule. New profiles include bishop and pawn support, king activity, connected rooks, forced king moves, double check and checking promotion. |
+| Approval and package | Exchange SHA-256 `6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836`. Proposed 2.1.0 catalogue fingerprint `39444b9fd1847866f7958173798f8a3ee65fdced14f4c57211d8613284cc24f1`. None of the 799 uses is approved. Policy rejects missing receipts, duplicates, stale wording, stale permitted uses, and the older approval. The 2.1.0 version and changelog are staged on development. The exact reviewed production bundle is not available. [Independent review packet](bible51-conversational-approval.md) |
+| Rollback | Rebuilt the unmodified 2.0.0 release commit `5087eb865561c2da293573866842a80b03fe198c` in a detached worktree with the original approved 1,509 components. No publish action was run. |
+| Search and classification | Reproduced 18 Stockfish 18 Full reference rows across six positions and three budgets. Calibration examined 460 frozen positions, 222 game-disjoint positions, and the separate 44-position sensitivity set. Great and Catastrophe experimental rules were not promoted. Retaining the validated 2.0 grading policies for this release remains an explicit scope decision. The browser mode tests are coverage checks and do not provide device-wide performance or accuracy estimates. |
+| Home, Profile and Spectate | Mock-provider and guest browser regressions were exercised separately from real provider calls. In this environment the latest public endpoint probes returned a timeout for Lichess profile, HTTP 404 for Lichess completed-game listing and HTTP 403 for Chess.com profile. Keep provider features gated until verified from the intended origin or obtain an explicit approved deferral. Propose deferring unsupported live feeds, following and notices until provider-supported delivery, confirmed game completion, delay/fair-play rules and notification consent are verifiable. |
+| Historical clocks | Existing remaining and elapsed PGN annotations and staged/increment metadata stay separate from Play. Clock differences do not establish elapsed time without a validated provider and stage contract. Proposed deferral of provider-specific elapsed reconstruction. |
+
+The development preview uses `BESTMOVE_EDITORIAL_PREVIEW=1 npm run dev` and `?coach-language=bible51`. Deployment builds require the authorised install path. The ordinary bundle build succeeded and contains neither the unapproved packet nor its preview endpoint and label.
+
+### Measured dialogue and Explain
+
+| Measure | Frozen 14 games | Disjoint four games |
+| --- | ---: | ---: |
+| Eligible ordinary decisions | 5,436 | 2,616 |
+| Delivered ordinary lines, upper bound on meaningful coverage | 5,114 (94.1%) | 2,243 (85.7%) |
+| Typed or authored ordinary lines | 4,445 (81.8%) | 1,928 (73.7%) |
+| Uncertainty fallbacks | 322 (5.9%) | 373 (14.3%) |
+| Authored ordinary uses | 2,177 | 333 |
+| Authored Explain uses | 2,262 | 345 |
+| Explain with a supported fact | 5,424 / 5,520 (98.3%) | 2,616 / 2,664 (98.2%) |
+| Explain unresolved | 96 turns across 8 positions | 48 turns across 4 positions |
+| Protected silent and absence decisions | 84 | 48 |
+| Exact plus recent near repeats within authored sessions | 125 + 32 | 18 + 0 |
+| Ordinary exclamation marks, all delivery / authored only | 103 / 2 | 36 / 0 |
+| Detected notation leaks and authored link mismatches | 0 / 0 | 0 / 0 |
+| Matched-window Node renderer median / p95 | 0.25 / 0.92 ms | 0.19 / 1.40 ms |
+
+The audit separates a concrete fact from independent review of its value or the reason for the grade. It identified 216 frozen and 228 disjoint Explain decisions with a fallback fact and an explicitly unverified adverse-grade cause. The two original cohorts retain 12 unresolved positions. The current 44-position sensitivity set had a supported fact on 528 of 528 decisions, including 72 with unverified grade cause. Its 454 delivered ordinary lines out of 504 eligible decisions cannot establish 95% independent holdout coverage.
+
+| Outstanding positions | What still needs evidence |
+| --- | --- |
+| `phase5/games/opposition` plies 4 and 10 | King sidesteps away from direct opposition. Show the specific access the move preserves or gives up without inferring it from king distance alone. |
+| `phase62/complete` plies 48 and 69 | Quiet king approach and rook repositioning. Verify pawn support or containment against the alternative. |
+| `analysis-benchmark` plies 74, 95, 97 and 114 | Rook-endgame king step, two lateral responses against a lone passer, and a king step in queen conversion. A grade or proximity alone does not establish the purpose. |
+| `analysis-stress` plies 101, 156, 166 and 177 | Quiet king steps and a rook retreat. Compare exact defensive options and stable board threats before attributing a reason. |
+
+No independent human finding establishes a numeric meaningful coverage rate, a general unsupported-claim rate, or voice fidelity. Those assessments remain open. The automated evidence and pair tests cover wrong-board, wrong-branch, viewer, identity, and unsupported-use cases and preserve the comparative bishop recapture at ply 24. The fallback remains eligible only where its claim is supported.
+
+### Current application verification
+
+The implementation snapshot is [`ad9e488f3113fe24430d3cf9767e6f4926762c60`](https://github.com/affluendo1/FiveDragons/commit/ad9e488f3113fe24430d3cf9767e6f4926762c60). The [runtime evidence](release/bible51-conversational-runtime-samples.json) contains actual rendered text, both row and exchange fingerprints, rooted evidence IDs, per-profile delivery counts and all current unresolved audit positions.
+
+| Browser review | Setup | Cold latency | Searches | Saved reopen | Authored ordinary / Explain |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 40-ply tactical | Quick · Analytical · neutral | 5.72 s | 54 | 0.35 s | 14 / 14 |
+| 40-ply tactical | Balanced · Enthusiastic · White | 13.72 s | 60 | 0.39 s | 12 / 14 |
+| 40-ply tactical | Deep · Uninterested · Black | 23.75 s | 63 | 0.51 s | 13 / 14 |
+| 40-ply tactical | Quick · Uninterested but Interested · neutral | 4.99 s | 54 | 0.45 s | 17 / 17 |
+| 74-ply endgame | Quick · Analytical · neutral | 5.04 s | 92 | 0.68 s | 24 / 24 |
+| 74-ply endgame | Quick · Uninterested but Interested · neutral | 4.85 s | 92 | 0.66 s | 23 / 23 |
+| 33-ply checkmate | Quick · Analytical · neutral | 4.05 s | 41 | 0.27 s | 17 / 17 |
+| 33-ply checkmate | Quick · Uninterested but Interested · neutral | 3.94 s | 41 | 0.25 s | 18 / 18 |
+
+All 374 browser plies displayed an Explain card. Six intentional Uninterested silent plies retained explicit Explain, and every restored session reused the report without new searches. The experiment resumed its exact anchor. All recorded authored pairs compared in the browser retained the same proof profile, ordinary ID and evidence identity. The sample tested checkmate, a dead-material draw and a recorded four-capture exchange. Timings are single samples from local Chromium and include engine/runtime overhead.
+
+Current Chromium regression suites passed at desktop and mobile emulated widths for Spectrum, Lines, Tactics, opening information, Analyse, Play, guest Home, mocked Profile, PGN import and export, review navigation, library restores and error recovery. Desktop runs at 1,366×768, 1,024×600 and 900×550 kept the board fixed. Spectrum displayed 3 of 20 moves first and reached 20 while Lines was still refining. The production downgrade rehearsal rebuilt 2.0.0 successfully. Its old browser suite still exhibited the rapid Spectrum disclosure reset when repainting immediately, a regression that passed on 2.1.0. The remaining 2.0 smoke tests passed at all three widths. The approved 2.0.0 browser also reopened a review saved by 2.1.0 at the same origin and re-exported the original annotated PGN byte-for-byte.
+
+### Verification and remaining approval
+
+- Ran fresh `npm test` on Node 24.24.0, 1,036 passed, zero skipped or failed. `npm run build`, the final Vite bundle build, `npm run intelligence:bench`, and the earlier-Bible rehearsal build succeeded. The 2.1.0 release build exited nonzero with “Missing or stale Connected Coach approval package.” The original 2.0.0 approved release build passed the rollback build and saved-review compatibility rehearsal. Reproduce with `python scripts/connected-rollback-interface.py --current dist --rollback /path/to/2.0/dist --chromium /path/to/chromium`.
+- Ran the pinned Candidate.5 legal replay verifier and the revision 8 inspector. Reproduced the C4 lineage, independent row hash and schema checks. The supplied fixed-fixture render reports are editorial fixtures; the integrated browser runs use the application selector.
+- Run the exact review packet command from the [approval instructions](bible51-conversational-approval.md), `node scripts/connected-editorial-audit.mjs` with the original and disjoint caches, and `node scripts/connected-reference.mjs` plus `node scripts/connected-calibration.mjs` to reproduce the Node evidence. Cohort score fingerprints below remain valid.
+- Physical iOS/Android, Safari and assistive-technology testing remain open. The 95% meaningful ordinary gate, unresolved Explain cases and independent factual and editorial assessment remain mandatory. Require an explicit owner decision for any proposed deferral, the exact fingerprint-bound receipts and a successful protected 2.1.0 build before requesting publication authorisation.
+
+## Candidate.4 integration checklist (historical)
 
 - [x] Verify the handoff, exact source pins, guarded pools, IDs, fixture references and ordinary-to-Explain matrix. Keep Candidates 1 through 4 independently available.
 - [x] Connect a checked subset to Game Review through an explicitly enabled development server. Bind the authored pair and board demonstration to the same replayed evidence.
@@ -15,7 +87,7 @@ The checked development starting point was `354d404e5c3aab791eb49e24cd2ec266e61f
 - [ ] Confirm provider, physical-device and browser gates or obtain explicit scope disposition.
 - [ ] Prepare the 2.1 package version, labels, changelog and rollback receipt against the final approved tree. Bring the verified snapshot to the owner for publication authorisation.
 
-## Roadmap dispositions
+## Candidate.4 roadmap dispositions (historical)
 
 | Requirement | Evidence and status | Release gate |
 | --- | --- | --- |
@@ -37,7 +109,7 @@ The checked development starting point was `354d404e5c3aab791eb49e24cd2ec266e61f
 | Candidate.5 | Writer handoff is published with exact proof adapter groups, fixture references and release limitations. [Handoff](bible51-integration.md#candidate4-live-development-preview-and-candidate5-handoff) | Candidate.5 delivery and independent import validation are pending. |
 | Release artefact and rollback | The development build works and excludes the 5.1 preview inventory. The protected 2.1 build rejects the historical approval. The 2.0 policy, catalogue and workflow remain authoritative for 2.0. | An exact approved package, protected production build, package/review fingerprints, 2.1 version and changelog, rollback dry run and final owner authorisation are required. |
 
-## Coaching and Explain benchmark
+## Candidate.4 coaching and Explain benchmark (historical)
 
 The frozen set contains 14 games. The original disjoint set contains four games and 222 positions generated at Stockfish 18 Lite depth 14. The Node integration audit uses the same compiled packet, game ledger and fallback renderer as the development preview. It measures typed or authored evidence separately from delivered text. Those counts and the labelled board observations require human adjudication before they can be treated as educational quality.
 
@@ -62,7 +134,7 @@ Ordinary availability improved from 4,937 to 4,956 frozen and from 2,166 to 2,17
 
 Unresolved positions mostly involve quiet piece manoeuvres with unchanged geometric reach and no more important local proof. Examples on the original holdout are `analysis-stress` plies 101, 128, 156, 166, 175, 177 and 184. The audit emits the game, ply, move, grade and reason for every unresolved position. The cases with a concrete board fact and an unresolved grade cause are counted separately.
 
-## Verification commands
+## Candidate.4 verification commands (historical)
 
 Executed from the repository checkout with Node 24.24.0 and the lockfile dependencies. Chromium 158 exercised both the gated Vite runtime and a served development build. Browser results apply to the local Linux environment.
 

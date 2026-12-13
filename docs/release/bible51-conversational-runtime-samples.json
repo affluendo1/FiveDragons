@@ -1,0 +1,1866 @@
+{
+  "catalogueFingerprint": "39444b9fd1847866f7958173798f8a3ee65fdced14f4c57211d8613284cc24f1",
+  "exchangeFingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+  "implementationCommit": "ad9e488f3113fe24430d3cf9767e6f4926762c60",
+  "environment": "Local Linux Chromium 158.0.8127.0 and Node 24.24.0",
+  "status": "unapproved development observation",
+  "nodeCohorts": {
+    "frozen": {
+      "games": [
+        "phase5/games/caro",
+        "phase5/games/closed",
+        "phase5/games/dragon",
+        "phase5/games/exchange",
+        "phase5/games/gambit",
+        "phase5/games/opposition",
+        "phase5/games/queens",
+        "phase5/games/race",
+        "phase5/games/scholar",
+        "phase5/games/trap",
+        "phase62/qe6",
+        "phase62/complete",
+        "analysis-cases/opera",
+        "analysis-benchmark"
+      ],
+      "count": {
+        "decisions": 5520,
+        "protected": 84,
+        "eligible": 5436,
+        "spoken": 5114,
+        "uncertainty": 322,
+        "authored": 2177,
+        "authoredExplain": 2262,
+        "typedOrAuthored": 4445,
+        "explainAvailable": 5424,
+        "explainUnresolved": 96,
+        "explainDuringSilence": 60,
+        "explainGradeCauseMissing": 216,
+        "authoredPairMismatches": 0,
+        "authoredExactRepeats": 125,
+        "authoredNearRepeats": 32,
+        "ordinaryExclamations": 103,
+        "authoredExclamations": 2,
+        "explainExclamations": 81,
+        "notation": 0
+      },
+      "byVoice": {
+        "enthusiastic": {
+          "authored": 530,
+          "typed": 1210,
+          "explained": 1356,
+          "exclamations": 86,
+          "ordinaryWords": 13027,
+          "ordinarySpoken": 1267
+        },
+        "analytical": {
+          "authored": 558,
+          "typed": 1230,
+          "explained": 1356,
+          "exclamations": 0,
+          "ordinaryWords": 13787,
+          "ordinarySpoken": 1236
+        },
+        "uninterested": {
+          "authored": 531,
+          "typed": 907,
+          "explained": 1356,
+          "exclamations": 0,
+          "ordinaryWords": 7718,
+          "ordinarySpoken": 1247
+        },
+        "uninterested-but-interested": {
+          "authored": 558,
+          "typed": 1098,
+          "explained": 1356,
+          "exclamations": 17,
+          "ordinaryWords": 16399,
+          "ordinarySpoken": 1364
+        }
+      },
+      "byProjection": {
+        "central-pawn-advance": {
+          "ordinary": 447,
+          "explain": 468
+        },
+        "central-control": {
+          "ordinary": 204,
+          "explain": 228
+        },
+        "relative-pin": {
+          "ordinary": 93,
+          "explain": 96
+        },
+        "develops-and-defends-pawn": {
+          "ordinary": 69,
+          "explain": 72
+        },
+        "extra-pawn-guard": {
+          "ordinary": 48,
+          "explain": 48
+        },
+        "knight-recapture-pawn": {
+          "ordinary": 48,
+          "explain": 48
+        },
+        "castle": {
+          "ordinary": 120,
+          "explain": 120
+        },
+        "knight-development": {
+          "ordinary": 165,
+          "explain": 168
+        },
+        "absolute-pin": {
+          "ordinary": 57,
+          "explain": 60
+        },
+        "new-pawn-guard": {
+          "ordinary": 24,
+          "explain": 24
+        },
+        "bishop-access": {
+          "ordinary": 12,
+          "explain": 12
+        },
+        "bishop-development": {
+          "ordinary": 81,
+          "explain": 84
+        },
+        "discovered-attack": {
+          "ordinary": 12,
+          "explain": 12
+        },
+        "recapture": {
+          "ordinary": 276,
+          "explain": 276
+        },
+        "semi-open-file": {
+          "ordinary": 24,
+          "explain": 24
+        },
+        "fork": {
+          "ordinary": 12,
+          "explain": 24
+        },
+        "king-approaches-passer": {
+          "ordinary": 36,
+          "explain": 36
+        },
+        "opposition": {
+          "ordinary": 24,
+          "explain": 24
+        },
+        "passed-pawn": {
+          "ordinary": 216,
+          "explain": 216
+        },
+        "interposition": {
+          "ordinary": 36,
+          "explain": 36
+        },
+        "bishop-recapture-knight": {
+          "ordinary": 12,
+          "explain": 12
+        },
+        "promotion-check": {
+          "ordinary": 11,
+          "explain": 12
+        },
+        "checkmate": {
+          "ordinary": 45,
+          "explain": 45
+        },
+        "knight-captures-queen": {
+          "ordinary": 18,
+          "explain": 24
+        },
+        "rook-open-entry": {
+          "ordinary": 24,
+          "explain": 24
+        },
+        "dead-material": {
+          "ordinary": 12,
+          "explain": 12
+        },
+        "forced-king": {
+          "ordinary": 21,
+          "explain": 24
+        },
+        "abandoned-defender": {
+          "ordinary": 9,
+          "explain": 12
+        },
+        "king-support": {
+          "ordinary": 12,
+          "explain": 12
+        },
+        "block-passer": {
+          "ordinary": 9,
+          "explain": 9
+        }
+      },
+      "unresolved": [
+        {
+          "game": "phase5/games/opposition",
+          "ply": 4,
+          "move": "Kd6",
+          "grade": "Best",
+          "reason": "No selected fact beyond the legal move"
+        },
+        {
+          "game": "phase5/games/opposition",
+          "ply": 10,
+          "move": "Kd7",
+          "grade": "Excellent",
+          "reason": "No selected fact beyond the legal move"
+        },
+        {
+          "game": "phase62/complete",
+          "ply": 48,
+          "move": "Kg6",
+          "grade": "Best",
+          "reason": "No selected fact beyond the legal move"
+        },
+        {
+          "game": "phase62/complete",
+          "ply": 69,
+          "move": "Rb7",
+          "grade": "Excellent",
+          "reason": "No selected fact beyond the legal move"
+        },
+        {
+          "game": "analysis-benchmark",
+          "ply": 74,
+          "move": "Kg6",
+          "grade": "Excellent",
+          "reason": "No selected fact beyond the legal move"
+        },
+        {
+          "game": "analysis-benchmark",
+          "ply": 95,
+          "move": "Kc4",
+          "grade": "Excellent",
+          "reason": "No selected fact beyond the legal move"
+        },
+        {
+          "game": "analysis-benchmark",
+          "ply": 97,
+          "move": "Kc3",
+          "grade": "Best",
+          "reason": "No selected fact beyond the legal move"
+        },
+        {
+          "game": "analysis-benchmark",
+          "ply": 114,
+          "move": "Kg3",
+          "grade": "Excellent",
+          "reason": "No selected fact beyond the legal move"
+        }
+      ],
+      "renderMs": {
+        "median": 0.2529640000011568,
+        "p95": 0.9155490000011923
+      }
+    },
+    "holdout": {
+      "games": [
+        "analysis-stress",
+        "analysis-cases/claimed-repetition",
+        "analysis-cases/converted-mate",
+        "analysis-cases/missed-short-mate"
+      ],
+      "count": {
+        "decisions": 2664,
+        "protected": 48,
+        "eligible": 2616,
+        "spoken": 2243,
+        "uncertainty": 373,
+        "authored": 333,
+        "authoredExplain": 345,
+        "typedOrAuthored": 1928,
+        "explainAvailable": 2616,
+        "explainUnresolved": 48,
+        "explainDuringSilence": 36,
+        "explainGradeCauseMissing": 228,
+        "authoredPairMismatches": 0,
+        "authoredExactRepeats": 18,
+        "authoredNearRepeats": 0,
+        "ordinaryExclamations": 36,
+        "authoredExclamations": 0,
+        "explainExclamations": 29,
+        "notation": 0
+      },
+      "byVoice": {
+        "enthusiastic": {
+          "authored": 75,
+          "typed": 525,
+          "explained": 654,
+          "exclamations": 29,
+          "ordinaryWords": 6313,
+          "ordinarySpoken": 546
+        },
+        "analytical": {
+          "authored": 87,
+          "typed": 528,
+          "explained": 654,
+          "exclamations": 0,
+          "ordinaryWords": 6260,
+          "ordinarySpoken": 531
+        },
+        "uninterested": {
+          "authored": 84,
+          "typed": 416,
+          "explained": 654,
+          "exclamations": 0,
+          "ordinaryWords": 4559,
+          "ordinarySpoken": 543
+        },
+        "uninterested-but-interested": {
+          "authored": 87,
+          "typed": 459,
+          "explained": 654,
+          "exclamations": 7,
+          "ordinaryWords": 7950,
+          "ordinarySpoken": 623
+        }
+      },
+      "byProjection": {
+        "bishop-access": {
+          "ordinary": 12,
+          "explain": 12
+        },
+        "knight-development": {
+          "ordinary": 36,
+          "explain": 36
+        },
+        "central-pawn-advance": {
+          "ordinary": 24,
+          "explain": 24
+        },
+        "recapture": {
+          "ordinary": 12,
+          "explain": 12
+        },
+        "central-control": {
+          "ordinary": 81,
+          "explain": 84
+        },
+        "abandoned-defender": {
+          "ordinary": 27,
+          "explain": 36
+        },
+        "discovered-attack": {
+          "ordinary": 36,
+          "explain": 36
+        },
+        "relative-pin": {
+          "ordinary": 9,
+          "explain": 9
+        },
+        "rook-open-entry": {
+          "ordinary": 36,
+          "explain": 36
+        },
+        "forced-king": {
+          "ordinary": 24,
+          "explain": 24
+        },
+        "passed-pawn": {
+          "ordinary": 24,
+          "explain": 24
+        },
+        "skewer": {
+          "ordinary": 3,
+          "explain": 3
+        },
+        "checkmate": {
+          "ordinary": 9,
+          "explain": 9
+        }
+      },
+      "unresolved": [
+        {
+          "game": "analysis-stress",
+          "ply": 101,
+          "move": "Kd1",
+          "grade": "Excellent",
+          "reason": "No selected fact beyond the legal move"
+        },
+        {
+          "game": "analysis-stress",
+          "ply": 156,
+          "move": "Kg5",
+          "grade": "Good",
+          "reason": "No selected fact beyond the legal move"
+        },
+        {
+          "game": "analysis-stress",
+          "ply": 166,
+          "move": "Kh7",
+          "grade": "Best",
+          "reason": "No selected fact beyond the legal move"
+        },
+        {
+          "game": "analysis-stress",
+          "ply": 177,
+          "move": "Rb8",
+          "grade": "Good",
+          "reason": "No selected fact beyond the legal move"
+        }
+      ],
+      "renderMs": {
+        "median": 0.1884939999999915,
+        "p95": 1.4042890000000625
+      }
+    },
+    "extra": {
+      "games": [
+        "connected-coach/comparative",
+        "analysis-cases/fools-mate"
+      ],
+      "count": {
+        "decisions": 528,
+        "protected": 24,
+        "eligible": 504,
+        "spoken": 454,
+        "uncertainty": 50,
+        "authored": 213,
+        "authoredExplain": 225,
+        "typedOrAuthored": 419,
+        "explainAvailable": 528,
+        "explainUnresolved": 0,
+        "explainDuringSilence": 18,
+        "explainGradeCauseMissing": 72,
+        "authoredPairMismatches": 0,
+        "authoredExactRepeats": 5,
+        "authoredNearRepeats": 10,
+        "ordinaryExclamations": 6,
+        "authoredExclamations": 3,
+        "explainExclamations": 1,
+        "notation": 0
+      },
+      "byVoice": {
+        "enthusiastic": {
+          "authored": 48,
+          "typed": 114,
+          "explained": 132,
+          "exclamations": 6,
+          "ordinaryWords": 1212,
+          "ordinarySpoken": 114
+        },
+        "analytical": {
+          "authored": 57,
+          "typed": 114,
+          "explained": 132,
+          "exclamations": 0,
+          "ordinaryWords": 1387,
+          "ordinarySpoken": 114
+        },
+        "uninterested": {
+          "authored": 51,
+          "typed": 83,
+          "explained": 132,
+          "exclamations": 0,
+          "ordinaryWords": 668,
+          "ordinarySpoken": 99
+        },
+        "uninterested-but-interested": {
+          "authored": 57,
+          "typed": 108,
+          "explained": 132,
+          "exclamations": 0,
+          "ordinaryWords": 1533,
+          "ordinarySpoken": 127
+        }
+      },
+      "byProjection": {
+        "central-pawn-advance": {
+          "ordinary": 72,
+          "explain": 72
+        },
+        "recapture": {
+          "ordinary": 48,
+          "explain": 48
+        },
+        "knight-recapture-pawn": {
+          "ordinary": 12,
+          "explain": 12
+        },
+        "castle": {
+          "ordinary": 24,
+          "explain": 24
+        },
+        "rook-open-entry": {
+          "ordinary": 9,
+          "explain": 12
+        },
+        "queen-abandons-bishop": {
+          "ordinary": 8,
+          "explain": 12
+        },
+        "capture-double-queen": {
+          "ordinary": 10,
+          "explain": 12
+        },
+        "continued-queen-pressure": {
+          "ordinary": 12,
+          "explain": 12
+        },
+        "knight-captures-queen": {
+          "ordinary": 9,
+          "explain": 12
+        },
+        "checkmate": {
+          "ordinary": 9,
+          "explain": 9
+        }
+      },
+      "unresolved": [],
+      "renderMs": {
+        "median": 0.19099000000005617,
+        "p95": 0.6730009999999993
+      }
+    }
+  },
+  "browser": [
+    {
+      "fixture": "comparative.pgn",
+      "mode": "fast",
+      "voice": "analytical",
+      "viewer": "both",
+      "reviewMs": 5719,
+      "restoreMs": 353,
+      "searches": 54,
+      "plies": 40,
+      "ordinarySilent": 0,
+      "scoredAuthoredOrdinary": 14,
+      "scoredAuthoredExplain": 14,
+      "visibleExplain": 40,
+      "ordinaryExclamations": 0,
+      "byProjection": {
+        "ordinary": {
+          "central-pawn-advance": 4,
+          "recapture": 4,
+          "knight-recapture-pawn": 1,
+          "castle": 1,
+          "queen-abandons-bishop": 1,
+          "capture-double-queen": 1,
+          "continued-queen-pressure": 1,
+          "knight-captures-queen": 1
+        },
+        "explain": {
+          "central-pawn-advance": 4,
+          "recapture": 4,
+          "knight-recapture-pawn": 1,
+          "castle": 1,
+          "queen-abandons-bishop": 1,
+          "capture-double-queen": 1,
+          "continued-queen-pressure": 1,
+          "knight-captures-queen": 1
+        }
+      },
+      "samples": [
+        {
+          "ply": 1,
+          "ordinary": {
+            "text": "Moving the pawn forward changes which central squares it can attack.",
+            "id": "v5.1.position.central-control.analytical.ordinary.c5-variant-118-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "d85a4040a51b6998d54fd669ecc20cbc54737b93db327afc6442d9711a024c41",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4",
+            "personality": "analytical"
+          },
+          "explain": {
+            "text": "Advancing the pawn puts a new central square on one of its forward diagonals. A pawn can influence the centre without standing in it.",
+            "id": "v5.1.position.central-control.analytical.explain-prose.c4-pair-126",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.position.central-control.analytical.ordinary.c5-variant-118-01",
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "51f43d2eee87f9f0d37d74bca5f9ae8479b2dc9847a69ff706dde477fd9eb66d",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4",
+            "personality": "analytical"
+          }
+        },
+        {
+          "ply": 22,
+          "ordinary": {
+            "text": "The knight takes the pawn that just captured.",
+            "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-variant-109-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "knight-recapture-pawn",
+            "rowFingerprint": "5eb3abf5ae2f70182dcf07ee0cf764c167f466c59bf6317f9e8c51853d994dce",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 109 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5",
+            "personality": "analytical"
+          },
+          "explain": {
+            "text": "The knight takes the pawn that just captured. That's a recapture, but count both sides' captures before deciding who gained material.",
+            "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-pair-109",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-variant-109-01",
+            "projection": "knight-recapture-pawn",
+            "rowFingerprint": "bfd34db82b731fd456a3378fa0443c1eb2dc4111410eba0ec3430cf518c07660",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 109 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5",
+            "personality": "analytical"
+          }
+        },
+        {
+          "ply": 24,
+          "ordinary": {
+            "text": "Black trades the knight for White’s knight.",
+            "id": "plain-coach-candidate",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "analytical"
+          },
+          "explain": {
+            "text": "Black trades the knight for White’s knight.",
+            "id": "explain/move",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "analytical"
+          }
+        },
+        {
+          "ply": 34,
+          "ordinary": {
+            "text": "The queen was guarding the bishop. Now the opposing knight can take it.",
+            "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-34.c2-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "queen-abandons-bishop",
+            "rowFingerprint": "69d790a90a7d0e348a49d3e9cac7dfcc7c7ad0356bb54a696be20632533385f5",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 122 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7",
+            "personality": "analytical"
+          },
+          "explain": {
+            "text": "The queen was the only piece covering the bishop. After it moves away, the opposing knight can legally take the bishop.",
+            "id": "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-pair-122",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-34.c2-01",
+            "projection": "queen-abandons-bishop",
+            "rowFingerprint": "ee2eef354dc3db619ba581383d57ee2f311958ca0152aa96dca3dded8780ddf1",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 122 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7",
+            "personality": "analytical"
+          }
+        },
+        {
+          "ply": 35,
+          "ordinary": {
+            "text": "The knight takes the bishop and attacks the queen, opening a second attack from its own queen.",
+            "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-35.c2-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "capture-double-queen",
+            "rowFingerprint": "ba414b53942f4f8d087b409f1c197fb1ad0ea9390494837a0e63506837c0c474",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 112 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5",
+            "personality": "analytical"
+          },
+          "explain": {
+            "text": "The knight's capture attacks the opposing queen in two ways: the knight attacks it from its new square, and its own queen gets an open line to it.",
+            "id": "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-pair-112-02",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-35.c2-01",
+            "projection": "capture-double-queen",
+            "rowFingerprint": "70e944230d33f97e9afb690a361154714864f75d5a9352117922b7177c7175eb",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 112 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5",
+            "personality": "analytical"
+          }
+        },
+        {
+          "ply": 36,
+          "ordinary": {
+            "text": "The bishop attacks the rook, but both attacks on the queen remain.",
+            "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-36",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "continued-queen-pressure",
+            "rowFingerprint": "1ecb1e8040fe0eee2769111a5bf0318ecbe5c9d791932dc98a60797eed7d3a3b",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 113 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5 c8a6",
+            "personality": "analytical"
+          },
+          "explain": {
+            "text": "The bishop moves and attacks the rook, but both attacks on its queen remain. Check which captures are actually possible before counting material.",
+            "id": "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-pair-113",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-36",
+            "projection": "continued-queen-pressure",
+            "rowFingerprint": "89360271fb8c1e1b1cdf58a3c89c0b7c1a6b3c3a211db733fdd5ca9469bc4095",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 113 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5 c8a6",
+            "personality": "analytical"
+          }
+        },
+        {
+          "ply": 40,
+          "ordinary": {
+            "text": "Black captures the knight.",
+            "id": "plain-coach-candidate",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "analytical"
+          },
+          "explain": {
+            "text": "Across those four recorded captures, White took a queen and a bishop and Black took a rook and a knight. White gained 4 points of material over that sequence.",
+            "id": "explain/zwischenzug",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "analytical"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "comparative.pgn",
+      "mode": "balanced",
+      "voice": "enthusiastic",
+      "viewer": "w",
+      "reviewMs": 13717,
+      "restoreMs": 390,
+      "searches": 60,
+      "plies": 40,
+      "ordinarySilent": 0,
+      "scoredAuthoredOrdinary": 12,
+      "scoredAuthoredExplain": 14,
+      "visibleExplain": 40,
+      "ordinaryExclamations": 1,
+      "byProjection": {
+        "ordinary": {
+          "central-pawn-advance": 4,
+          "recapture": 4,
+          "knight-recapture-pawn": 1,
+          "castle": 1,
+          "capture-double-queen": 1,
+          "continued-queen-pressure": 1
+        },
+        "explain": {
+          "central-pawn-advance": 4,
+          "recapture": 4,
+          "knight-recapture-pawn": 1,
+          "castle": 1,
+          "queen-abandons-bishop": 1,
+          "capture-double-queen": 1,
+          "continued-queen-pressure": 1,
+          "knight-captures-queen": 1
+        }
+      },
+      "samples": [
+        {
+          "ply": 1,
+          "ordinary": {
+            "text": "Your pawn now attacks a new central square.",
+            "id": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "3e314615a11dcd5d593a43aca60137b4ff0d506ec1f28b50afdc0cbd478bcaf5",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4",
+            "personality": "enthusiastic"
+          },
+          "explain": {
+            "text": "Your pawn moves forward and reaches a new central square diagonally. Pawns can influence the centre without standing on every square they attack.",
+            "id": "v5.1.position.central-control.enthusiastic.explain-prose.c5-variant-190-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-01",
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "57358b85b0ef70b1edbb38af29e915127f13e22f67960aece4eb4a49d3562427",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4",
+            "personality": "enthusiastic"
+          }
+        },
+        {
+          "ply": 22,
+          "ordinary": {
+            "text": "Taken back.",
+            "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.comparative-22",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "knight-recapture-pawn",
+            "rowFingerprint": "d2b7abdf051d5dc7e8fee4fee11ffe3130353a1ba1fd5d00afb82fb456dc47bb",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 109 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5",
+            "personality": "enthusiastic"
+          },
+          "explain": {
+            "text": "The knight takes back the pawn on the same square as the previous capture. That's a recapture; count the whole exchange separately.",
+            "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-pair-109",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.comparative-22",
+            "projection": "knight-recapture-pawn",
+            "rowFingerprint": "b4e66bcd6db2b2cb466b617ac321d959010e8667b9b53bc7a9dbc26347fc55fa",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 109 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5",
+            "personality": "enthusiastic"
+          }
+        },
+        {
+          "ply": 24,
+          "ordinary": {
+            "text": "Your opponent trades your opponent’s knight for your knight.",
+            "id": "plain-coach-candidate",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "enthusiastic"
+          },
+          "explain": {
+            "text": "Your opponent trades your opponent’s knight for your knight.",
+            "id": "explain/move",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "enthusiastic"
+          }
+        },
+        {
+          "ply": 34,
+          "ordinary": {
+            "text": "Your opponent moves their queen away, leaving your opponent’s bishop undefended, so you could take it with your knight.",
+            "id": "plain-coach-candidate",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "enthusiastic"
+          },
+          "explain": {
+            "text": "Before the queen moved, it was the bishop's last guard. Now the opposing knight has a legal capture. Check what that capture would lead to.",
+            "id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-pair-122-02",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "queen-abandons-bishop",
+            "rowFingerprint": "78fef28b1e20469a5bc0c8e9e664fa63e1d1de058aacbea381a6739fbbf944fd",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 122 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7",
+            "personality": "enthusiastic"
+          }
+        },
+        {
+          "ply": 35,
+          "ordinary": {
+            "text": "Look at that! The knight takes the bishop and opens a second attack on the queen.",
+            "id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-35.c2-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "capture-double-queen",
+            "rowFingerprint": "c474f9fa03187629122d662af3318eae48d55cd8b930232365bc6df251098834",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 112 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5",
+            "personality": "enthusiastic"
+          },
+          "explain": {
+            "text": "The knight's old square matters too. It takes the bishop and attacks the queen, and moving out of the way opens another attack from its own queen.",
+            "id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-pair-112-02",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-35.c2-01",
+            "projection": "capture-double-queen",
+            "rowFingerprint": "72b7556204effb75bc0a9a926f3db6e98128b97f06471f2e58e60e4111b1ebe1",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 112 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5",
+            "personality": "enthusiastic"
+          }
+        },
+        {
+          "ply": 36,
+          "ordinary": {
+            "text": "The bishop attacks the rook, but the queen still has two attackers.",
+            "id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c4-variant-113-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "continued-queen-pressure",
+            "rowFingerprint": "fe192e126550932b638bf44accfc750d7793d7c2a4d4c8e43080a9eecf61f517",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 113 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5 c8a6",
+            "personality": "enthusiastic"
+          },
+          "explain": {
+            "text": "Both attacks on the queen are still there. The bishop now attacks the rook too, without removing either of those queen attacks.",
+            "id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-pair-113",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c4-variant-113-01",
+            "projection": "continued-queen-pressure",
+            "rowFingerprint": "5c30ff762932d879513dd5079f6f21155d9e17e3a6bb49cc161b0a99c6a53d7c",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 113 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5 c8a6",
+            "personality": "enthusiastic"
+          }
+        },
+        {
+          "ply": 40,
+          "ordinary": {
+            "text": "Your opponent captures the knight.",
+            "id": "plain-coach-candidate",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "enthusiastic"
+          },
+          "explain": {
+            "text": "Across those four recorded captures, White took a queen and a bishop and Black took a rook and a knight. White gained 4 points of material over that sequence.",
+            "id": "explain/zwischenzug",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "enthusiastic"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "comparative.pgn",
+      "mode": "deep",
+      "voice": "uninterested",
+      "viewer": "b",
+      "reviewMs": 23754,
+      "restoreMs": 512,
+      "searches": 63,
+      "plies": 40,
+      "ordinarySilent": 6,
+      "scoredAuthoredOrdinary": 13,
+      "scoredAuthoredExplain": 14,
+      "visibleExplain": 40,
+      "ordinaryExclamations": 0,
+      "byProjection": {
+        "ordinary": {
+          "central-pawn-advance": 4,
+          "recapture": 4,
+          "knight-recapture-pawn": 1,
+          "castle": 1,
+          "capture-double-queen": 1,
+          "continued-queen-pressure": 1,
+          "knight-captures-queen": 1
+        },
+        "explain": {
+          "central-pawn-advance": 4,
+          "recapture": 4,
+          "knight-recapture-pawn": 1,
+          "castle": 1,
+          "queen-abandons-bishop": 1,
+          "capture-double-queen": 1,
+          "continued-queen-pressure": 1,
+          "knight-captures-queen": 1
+        }
+      },
+      "samples": [
+        {
+          "ply": 1,
+          "ordinary": {
+            "text": "Your opponent’s pawn covers a new central square.",
+            "id": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "ac683c3c4dc0bbaa9e6c2798cf830336675ef0b496232eeda2c344ee811313ff",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4",
+            "personality": "uninterested"
+          },
+          "explain": {
+            "text": "Your opponent’s pawn now attacks a new central square. Pawns attack diagonally.",
+            "id": "v5.1.position.central-control.uninterested.explain-prose.c5-variant-190-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-01",
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "ac906f87dffa274541150bde22d73f90af419111e719c84c2fa0c5d19764fb46",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4",
+            "personality": "uninterested"
+          }
+        },
+        {
+          "ply": 22,
+          "ordinary": {
+            "text": "Knight recaptures.",
+            "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.comparative-22.c2-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "knight-recapture-pawn",
+            "rowFingerprint": "bc9f9573766b419f45f148a3cb9be90dda7037a45623c70314b5bc9dc1fa5baf",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 109 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5",
+            "personality": "uninterested"
+          },
+          "explain": {
+            "text": "The knight takes the pawn that just captured. Count earlier captures separately.",
+            "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-pair-109",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.first-move-purpose.uninterested.ordinary.comparative-22.c2-01",
+            "projection": "knight-recapture-pawn",
+            "rowFingerprint": "bbde9be2ad110694d17f8cbcd34f4dbf4210d41ca939da51152b85f70d4363ce",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 109 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5",
+            "personality": "uninterested"
+          }
+        },
+        {
+          "ply": 24,
+          "ordinary": {
+            "text": "You recaptured the knight.",
+            "id": "plain-coach-candidate",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "uninterested"
+          },
+          "explain": {
+            "text": "You recaptured the knight.",
+            "id": "explain/move",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "uninterested"
+          }
+        },
+        {
+          "ply": 28,
+          "ordinary": null,
+          "explain": {
+            "text": "In this line, your queen attacks your opponent’s knight and rook.",
+            "id": "explain/fork",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "uninterested"
+          }
+        },
+        {
+          "ply": 29,
+          "ordinary": null,
+          "explain": {
+            "text": "Your opponent’s knight can recapture if your bishop takes your opponent’s pawn.",
+            "id": "explain/move",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "uninterested"
+          }
+        },
+        {
+          "ply": 30,
+          "ordinary": null,
+          "explain": {
+            "text": "Your rook now backs up your queen. The available evidence does not explain the grade.",
+            "id": "explain/move",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "uninterested"
+          }
+        },
+        {
+          "ply": 31,
+          "ordinary": null,
+          "explain": {
+            "text": "Your opponent’s bishop now covers a new square in the centre. That changes which central moves it can support or challenge. The available evidence does not explain the grade.",
+            "id": "explain/discovered-attack",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "uninterested"
+          }
+        },
+        {
+          "ply": 32,
+          "ordinary": null,
+          "explain": {
+            "text": "Your pawn now attacks your opponent’s bishop. The available evidence does not explain the grade.",
+            "id": "explain/move",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "uninterested"
+          }
+        },
+        {
+          "ply": 33,
+          "ordinary": null,
+          "explain": {
+            "text": "Your opponent captures the pawn.",
+            "id": "explain/move",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "uninterested"
+          }
+        },
+        {
+          "ply": 34,
+          "ordinary": {
+            "text": "Now then. What’s happened?",
+            "id": "uninterested-return.42.u.008",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "uninterested"
+          },
+          "explain": {
+            "text": "The queen was the last guard. Now the knight can legally take the bishop.",
+            "id": "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-pair-122",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "queen-abandons-bishop",
+            "rowFingerprint": "990072ccb499ff309108053a61c3ff3a69e2ae0de3bc251d90ae3c1d430503f1",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 122 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7",
+            "personality": "uninterested"
+          }
+        },
+        {
+          "ply": 35,
+          "ordinary": {
+            "text": "Knight takes bishop and opens a second attack on the queen.",
+            "id": "v5.1.delivery.quiet-evidence.uninterested.ordinary.comparative-35.c2-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "capture-double-queen",
+            "rowFingerprint": "d5d78ab45927e2c43d98e0608f73806508ab2e6725093ba00b5810722dfb8bba",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 112 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5",
+            "personality": "uninterested"
+          },
+          "explain": {
+            "text": "The knight takes the bishop and attacks the queen. Its old square opens the other queen's attack too.",
+            "id": "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-pair-112",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.quiet-evidence.uninterested.ordinary.comparative-35.c2-01",
+            "projection": "capture-double-queen",
+            "rowFingerprint": "46fef7e4b93e0e4461d4a171696fd45349d9d68edd0c49fa990cfd9877838893",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 112 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5",
+            "personality": "uninterested"
+          }
+        },
+        {
+          "ply": 36,
+          "ordinary": {
+            "text": "Queen still attacked twice. Rook attacked too.",
+            "id": "v5.1.delivery.quiet-evidence.uninterested.ordinary.comparative-36",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "continued-queen-pressure",
+            "rowFingerprint": "532c877587619e9074047c2a8814513ac7b5189933b30fab49ec0f2698a133b9",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 113 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5 c8a6",
+            "personality": "uninterested"
+          },
+          "explain": {
+            "text": "The bishop attacks the rook, but both earlier queen attacks remain. Check which captures are legal.",
+            "id": "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-pair-113",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.quiet-evidence.uninterested.ordinary.comparative-36",
+            "projection": "continued-queen-pressure",
+            "rowFingerprint": "f78ed6e91f1ebdd5c0752c7500f817cfa80b4b9c888cf14c5adbe249d302e42f",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 113 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5 c8a6",
+            "personality": "uninterested"
+          }
+        },
+        {
+          "ply": 40,
+          "ordinary": {
+            "text": "You captured the knight.",
+            "id": "plain-coach-candidate",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "uninterested"
+          },
+          "explain": {
+            "text": "White gained 4 points of material over those four captures.",
+            "id": "explain/zwischenzug",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "uninterested"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "comparative.pgn",
+      "mode": "fast",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "reviewMs": 4994,
+      "restoreMs": 448,
+      "searches": 54,
+      "plies": 40,
+      "ordinarySilent": 0,
+      "scoredAuthoredOrdinary": 17,
+      "scoredAuthoredExplain": 17,
+      "visibleExplain": 40,
+      "ordinaryExclamations": 0,
+      "byProjection": {
+        "ordinary": {
+          "central-pawn-advance": 4,
+          "recapture": 5,
+          "knight-recapture-pawn": 1,
+          "bishop-recapture-knight": 1,
+          "castle": 2,
+          "queen-abandons-bishop": 1,
+          "capture-double-queen": 1,
+          "continued-queen-pressure": 1,
+          "knight-captures-queen": 1
+        },
+        "explain": {
+          "central-pawn-advance": 4,
+          "recapture": 5,
+          "knight-recapture-pawn": 1,
+          "bishop-recapture-knight": 1,
+          "castle": 2,
+          "queen-abandons-bishop": 1,
+          "capture-double-queen": 1,
+          "continued-queen-pressure": 1,
+          "knight-captures-queen": 1
+        }
+      },
+      "samples": [
+        {
+          "ply": 1,
+          "ordinary": {
+            "text": "The pawn is doing a bit more in the centre now.",
+            "id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-02",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "87bb9b6746131eb2fc328f49a19e54ae9b8d9d852d78d75d658c6207ee6b3303",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4",
+            "personality": "uninterested-but-interested"
+          },
+          "explain": {
+            "text": "The pawn doesn't need to sit in the middle to influence it. The advance adds a central attack.",
+            "id": "v5.1.position.central-control.uninterested-but-interested.explain-prose.c5-variant-190-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-02",
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "f31cba26926e3663da04ef0336eb5bf99fdd9790760afa869cc6423730ee72c1",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4",
+            "personality": "uninterested-but-interested"
+          }
+        },
+        {
+          "ply": 22,
+          "ordinary": {
+            "text": "And there's the recapture.",
+            "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.comparative-22.c2-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "knight-recapture-pawn",
+            "rowFingerprint": "f69f888f46735b904f0e74d1d1e93cfe635e455ec1f830f3d5c4717f0e842d0f",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 109 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5",
+            "personality": "uninterested-but-interested"
+          },
+          "explain": {
+            "text": "The knight takes back the pawn that just captured. Count the whole trade, not just that move.",
+            "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-pair-109",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.comparative-22.c2-01",
+            "projection": "knight-recapture-pawn",
+            "rowFingerprint": "83ffc5d864a276ac1d4120f5d79036323a39fe6cb3afa089433b03a057721ed6",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 109 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5",
+            "personality": "uninterested-but-interested"
+          }
+        },
+        {
+          "ply": 24,
+          "ordinary": {
+            "text": "The bishop's taken the knight back.",
+            "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.comparative-24.c3-05",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "bishop-recapture-knight",
+            "rowFingerprint": "5788030ef04cf3068cb7c8c707d622b47ad042ae1c8b2c0c9d58b3b0713b14f2",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 110 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5",
+            "personality": "uninterested-but-interested"
+          },
+          "explain": {
+            "text": "The knight made the previous capture. Now the bishop takes it off the board, so don't stop counting at the first capture.",
+            "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-pair-110-02",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.comparative-24.c3-05",
+            "projection": "bishop-recapture-knight",
+            "rowFingerprint": "deedcbf03cdb92d257a7d9035c1c2783583c3ceddf6da7bdea0854f4943cffc9",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 110 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5",
+            "personality": "uninterested-but-interested"
+          }
+        },
+        {
+          "ply": 34,
+          "ordinary": {
+            "text": "The queen moved away. Now the bishop’s undefended.",
+            "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-34",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "queen-abandons-bishop",
+            "rowFingerprint": "f6da7f2fd63d35ed48552aaa739f07b5e93a82ccbbb4646e184bdcd4a8e4e82c",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 122 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7",
+            "personality": "uninterested-but-interested"
+          },
+          "explain": {
+            "text": "The queen had a job before it moved: guarding the bishop. With no guard left, the opposing knight can take it.",
+            "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-pair-122",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-34",
+            "projection": "queen-abandons-bishop",
+            "rowFingerprint": "d44f20102dcd488f6526cf435d828f09f2b431e265315122b419df8b61c55dbb",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 122 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7",
+            "personality": "uninterested-but-interested"
+          }
+        },
+        {
+          "ply": 35,
+          "ordinary": {
+            "text": "The knight gets the bishop and its own queen joins the attack. Interesting.",
+            "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-35.c2-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "capture-double-queen",
+            "rowFingerprint": "6cc49e384bd9c54301d51af35b0f26e55462a17c2743932a91a0001a9fdc2b86",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 112 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5",
+            "personality": "uninterested-but-interested"
+          },
+          "explain": {
+            "text": "Two attackers come from one move: the knight takes the bishop, and the queen gets a line to the same opposing queen. The exchange is not finished yet.",
+            "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-pair-112-02",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-35.c2-01",
+            "projection": "capture-double-queen",
+            "rowFingerprint": "9e85166ca415b2402ba5e8bf5f19dc80f192f3af0caf9683449193c932dd90b2",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 112 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5",
+            "personality": "uninterested-but-interested"
+          }
+        },
+        {
+          "ply": 36,
+          "ordinary": {
+            "text": "The queen's still got two attackers. Now the rook's involved too.",
+            "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-36",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "continued-queen-pressure",
+            "rowFingerprint": "5d4d7b280fe0c47e7e5db18343cb87e432e12e46188fb465fe1802d4c386f014",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 113 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5 c8a6",
+            "personality": "uninterested-but-interested"
+          },
+          "explain": {
+            "text": "The bishop has found the rook, but its queen still has both attackers to worry about. No need to count material before the captures.",
+            "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-pair-113",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-36",
+            "projection": "continued-queen-pressure",
+            "rowFingerprint": "21f7c48ea7fae5243ab73c9ef074a216091ca19d1afe5b7b5b88c311e84330f4",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 113 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 c7c6 d2d4 d7d5 b1c3 g8f6 f1d3 d5e4 d3e4 f6e4 c3e4 e7e6 g1f3 c6c5 d4c5 b8d7 b2b4 b7b6 a2a3 b6c5 b4c5 d7c5 e4c5 f8c5 e1g1 e8g8 f3e5 d8d6 e5d3 f8d8 c1f4 e6e5 f4e5 d6d7 d3c5 c8a6",
+            "personality": "uninterested-but-interested"
+          }
+        },
+        {
+          "ply": 40,
+          "ordinary": {
+            "text": "Black captures the knight.",
+            "id": "plain-coach-candidate",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "uninterested-but-interested"
+          },
+          "explain": {
+            "text": "Across those four recorded captures, White took a queen and a bishop and Black took a rook and a knight. White gained 4 points of material over that sequence.",
+            "id": "explain/zwischenzug",
+            "fingerprint": null,
+            "ordinaryId": null,
+            "projection": null,
+            "rowFingerprint": null,
+            "evidence": null,
+            "personality": "uninterested-but-interested"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "complete.pgn",
+      "mode": "fast",
+      "voice": "analytical",
+      "viewer": "both",
+      "reviewMs": 5040,
+      "restoreMs": 677,
+      "searches": 92,
+      "plies": 74,
+      "ordinarySilent": 0,
+      "scoredAuthoredOrdinary": 24,
+      "scoredAuthoredExplain": 24,
+      "visibleExplain": 74,
+      "ordinaryExclamations": 0,
+      "byProjection": {
+        "ordinary": {
+          "central-pawn-advance": 4,
+          "develops-and-defends-pawn": 1,
+          "extra-pawn-guard": 2,
+          "knight-development": 1,
+          "bishop-development": 1,
+          "knight-captures-queen": 1,
+          "recapture": 6,
+          "rook-open-entry": 1,
+          "central-control": 3,
+          "semi-open-file": 1,
+          "passed-pawn": 2,
+          "dead-material": 1
+        },
+        "explain": {
+          "central-pawn-advance": 4,
+          "develops-and-defends-pawn": 1,
+          "extra-pawn-guard": 2,
+          "knight-development": 1,
+          "bishop-development": 1,
+          "knight-captures-queen": 1,
+          "recapture": 6,
+          "rook-open-entry": 1,
+          "central-control": 3,
+          "semi-open-file": 1,
+          "passed-pawn": 2,
+          "dead-material": 1
+        }
+      },
+      "samples": [
+        {
+          "ply": 1,
+          "ordinary": {
+            "text": "The pawn gains a new attack in the centre.",
+            "id": "v5.1.position.central-control.analytical.ordinary.c4-variant-126-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "9cb9cf2c84408fe1ad4572fb0abf605cd508e2e90c100c57fb5dca8e187a01d0",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 c2c4",
+            "personality": "analytical"
+          },
+          "explain": {
+            "text": "Advancing the pawn changes its two forward diagonals. It now attacks at least one new central square.",
+            "id": "v5.1.position.central-control.analytical.explain-prose.c5-variant-190-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.position.central-control.analytical.ordinary.c4-variant-126-01",
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "a895c2fc01a034eb156d3ddecc52a075495990ae2f766820bf465d826fb05030",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 c2c4",
+            "personality": "analytical"
+          }
+        },
+        {
+          "ply": 8,
+          "ordinary": {
+            "text": "The bishop develops and its new diagonal covers the pawn.",
+            "id": "v5.1.position.development.analytical.ordinary.c5-bishop-development-02",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "bishop-development",
+            "rowFingerprint": "bdcdc20b553a0ab3c8f22f3614e66b70d11865183aab89e34e763b6ebba71832",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 c5-bishop-development rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 c2c4 e7e5 e2e4 b8c6 d2d3 g8f6 b2b3 f8c5",
+            "personality": "analytical"
+          },
+          "explain": {
+            "text": "The bishop comes into play and now covers the pawn along its new diagonal.",
+            "id": "v5.1.position.development.analytical.explain-prose.c5-bishop-development",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.position.development.analytical.ordinary.c5-bishop-development-02",
+            "projection": "bishop-development",
+            "rowFingerprint": "e7784417de4f63e2a6f40d1627799e6556c5b512e67076a715d9011d19dc5e33",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 c5-bishop-development rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 c2c4 e7e5 e2e4 b8c6 d2d3 g8f6 b2b3 f8c5",
+            "personality": "analytical"
+          }
+        },
+        {
+          "ply": 74,
+          "ordinary": {
+            "text": "Neither side can give checkmate with the pieces left on the board.",
+            "id": "v5.1.defence.insufficient-material.analytical.ordinary.defence.insufficient-material",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "dead-material",
+            "rowFingerprint": "3a989e73d8b9d2696e0029e4df8b6ab417239fdb376d6530f3c4d15e714d960d",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 54 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 c2c4 e7e5 e2e4 b8c6 d2d3 g8f6 b2b3 f8c5 h2h3 d7d5 g2g3 d5e4 d3e4 f6e4 d1d8 c6d8 a2a4 e4f2 h1h2 e8g8 g3g4 f2d3 f1d3 c5g1 h2h1 f7f5 g4f5 c8f5 d3f5 f8f5 h1g1 e5e4 g1g7 g8g7 b3b4 c7c5 b4c5 f5c5 b1d2 c5c4 d2c4 a8c8 c4b2 c8c1 a1c1 d8c6 h3h4 g7g6 e1f1 g6h5 a4a5 c6a5 c1e1 h5h4 e1e4 h4g5 e4e5 g5f6 e5a5 b7b6 a5a7 f6g6 a7b7 h7h5 b7b6 g6g5 b2d3 h5h4 b6b7 g5h5 b7h7 h5g4 h7h4 g4h4",
+            "personality": "analytical"
+          },
+          "explain": {
+            "text": "There's no legal sequence of moves that would let either side give mate with these pieces. The position is drawn.",
+            "id": "v5.1.defence.insufficient-material.analytical.explain-prose.c4-pair-054",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.defence.insufficient-material.analytical.ordinary.defence.insufficient-material",
+            "projection": "dead-material",
+            "rowFingerprint": "02a58314e49b486fe6ff7a4f4b2e845ab80ba5eb9a33f65699c4dc7ffadde9e9",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 54 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 c2c4 e7e5 e2e4 b8c6 d2d3 g8f6 b2b3 f8c5 h2h3 d7d5 g2g3 d5e4 d3e4 f6e4 d1d8 c6d8 a2a4 e4f2 h1h2 e8g8 g3g4 f2d3 f1d3 c5g1 h2h1 f7f5 g4f5 c8f5 d3f5 f8f5 h1g1 e5e4 g1g7 g8g7 b3b4 c7c5 b4c5 f5c5 b1d2 c5c4 d2c4 a8c8 c4b2 c8c1 a1c1 d8c6 h3h4 g7g6 e1f1 g6h5 a4a5 c6a5 c1e1 h5h4 e1e4 h4g5 e4e5 g5f6 e5a5 b7b6 a5a7 f6g6 a7b7 h7h5 b7b6 g6g5 b2d3 h5h4 b6b7 g5h5 b7h7 h5g4 h7h4 g4h4",
+            "personality": "analytical"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "complete.pgn",
+      "mode": "fast",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "reviewMs": 4847,
+      "restoreMs": 664,
+      "searches": 92,
+      "plies": 74,
+      "ordinarySilent": 0,
+      "scoredAuthoredOrdinary": 23,
+      "scoredAuthoredExplain": 23,
+      "visibleExplain": 74,
+      "ordinaryExclamations": 1,
+      "byProjection": {
+        "ordinary": {
+          "central-pawn-advance": 3,
+          "develops-and-defends-pawn": 1,
+          "extra-pawn-guard": 2,
+          "knight-development": 1,
+          "bishop-development": 1,
+          "knight-captures-queen": 1,
+          "recapture": 6,
+          "rook-open-entry": 1,
+          "central-control": 3,
+          "semi-open-file": 1,
+          "passed-pawn": 2,
+          "dead-material": 1
+        },
+        "explain": {
+          "central-pawn-advance": 3,
+          "develops-and-defends-pawn": 1,
+          "extra-pawn-guard": 2,
+          "knight-development": 1,
+          "bishop-development": 1,
+          "knight-captures-queen": 1,
+          "recapture": 6,
+          "rook-open-entry": 1,
+          "central-control": 3,
+          "semi-open-file": 1,
+          "passed-pawn": 2,
+          "dead-material": 1
+        }
+      },
+      "samples": [
+        {
+          "ply": 1,
+          "ordinary": {
+            "text": "The pawn is doing a bit more in the centre now.",
+            "id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-02",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "87bb9b6746131eb2fc328f49a19e54ae9b8d9d852d78d75d658c6207ee6b3303",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 c2c4",
+            "personality": "uninterested-but-interested"
+          },
+          "explain": {
+            "text": "The pawn doesn't need to sit in the middle to influence it. The advance adds a central attack.",
+            "id": "v5.1.position.central-control.uninterested-but-interested.explain-prose.c5-variant-190-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-02",
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "f31cba26926e3663da04ef0336eb5bf99fdd9790760afa869cc6423730ee72c1",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 c2c4",
+            "personality": "uninterested-but-interested"
+          }
+        },
+        {
+          "ply": 8,
+          "ordinary": {
+            "text": "The bishop has found a job away from home: covering the pawn.",
+            "id": "v5.1.position.development.uninterested-but-interested.ordinary.c5-bishop-development-02",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "bishop-development",
+            "rowFingerprint": "68739128802e23aa3458dcf266a3296aca9b910333718f63a95ee4569dcdf0f1",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 c5-bishop-development rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 c2c4 e7e5 e2e4 b8c6 d2d3 g8f6 b2b3 f8c5",
+            "personality": "uninterested-but-interested"
+          },
+          "explain": {
+            "text": "The bishop isn't just leaving home. Its new diagonal also covers the pawn.",
+            "id": "v5.1.position.development.uninterested-but-interested.explain-prose.c5-bishop-development",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.position.development.uninterested-but-interested.ordinary.c5-bishop-development-02",
+            "projection": "bishop-development",
+            "rowFingerprint": "085eecb28c1ccc5db254089202ab0f430105945074002977cdfd19853160bcd0",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 c5-bishop-development rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 c2c4 e7e5 e2e4 b8c6 d2d3 g8f6 b2b3 f8c5",
+            "personality": "uninterested-but-interested"
+          }
+        },
+        {
+          "ply": 74,
+          "ordinary": {
+            "text": "Not enough material for either side to mate. That's it.",
+            "id": "v5.1.defence.insufficient-material.uninterested-but-interested.ordinary.defence.insufficient-material",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "dead-material",
+            "rowFingerprint": "075e44fc94d88edb4d85f4b5bb9822237b07ce15b6827d91361b59670a20d98e",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 54 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 c2c4 e7e5 e2e4 b8c6 d2d3 g8f6 b2b3 f8c5 h2h3 d7d5 g2g3 d5e4 d3e4 f6e4 d1d8 c6d8 a2a4 e4f2 h1h2 e8g8 g3g4 f2d3 f1d3 c5g1 h2h1 f7f5 g4f5 c8f5 d3f5 f8f5 h1g1 e5e4 g1g7 g8g7 b3b4 c7c5 b4c5 f5c5 b1d2 c5c4 d2c4 a8c8 c4b2 c8c1 a1c1 d8c6 h3h4 g7g6 e1f1 g6h5 a4a5 c6a5 c1e1 h5h4 e1e4 h4g5 e4e5 g5f6 e5a5 b7b6 a5a7 f6g6 a7b7 h7h5 b7b6 g6g5 b2d3 h5h4 b6b7 g5h5 b7h7 h5g4 h7h4 g4h4",
+            "personality": "uninterested-but-interested"
+          },
+          "explain": {
+            "text": "No possible mate with what's left. That's why the game ends here, rather than because someone ran out of moves.",
+            "id": "v5.1.defence.insufficient-material.uninterested-but-interested.explain-prose.c4-pair-054",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.defence.insufficient-material.uninterested-but-interested.ordinary.defence.insufficient-material",
+            "projection": "dead-material",
+            "rowFingerprint": "d9fda71818f3d8205e21a913f2bb216e0e49f36fdb5d89f271dbbda1573bb50f",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 54 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 c2c4 e7e5 e2e4 b8c6 d2d3 g8f6 b2b3 f8c5 h2h3 d7d5 g2g3 d5e4 d3e4 f6e4 d1d8 c6d8 a2a4 e4f2 h1h2 e8g8 g3g4 f2d3 f1d3 c5g1 h2h1 f7f5 g4f5 c8f5 d3f5 f8f5 h1g1 e5e4 g1g7 g8g7 b3b4 c7c5 b4c5 f5c5 b1d2 c5c4 d2c4 a8c8 c4b2 c8c1 a1c1 d8c6 h3h4 g7g6 e1f1 g6h5 a4a5 c6a5 c1e1 h5h4 e1e4 h4g5 e4e5 g5f6 e5a5 b7b6 a5a7 f6g6 a7b7 h7h5 b7b6 g6g5 b2d3 h5h4 b6b7 g5h5 b7h7 h5g4 h7h4 g4h4",
+            "personality": "uninterested-but-interested"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "opera.pgn",
+      "mode": "fast",
+      "voice": "analytical",
+      "viewer": "both",
+      "reviewMs": 4050,
+      "restoreMs": 267,
+      "searches": 41,
+      "plies": 33,
+      "ordinarySilent": 0,
+      "scoredAuthoredOrdinary": 17,
+      "scoredAuthoredExplain": 17,
+      "visibleExplain": 33,
+      "ordinaryExclamations": 0,
+      "byProjection": {
+        "ordinary": {
+          "central-pawn-advance": 4,
+          "knight-development": 1,
+          "relative-pin": 2,
+          "recapture": 4,
+          "bishop-development": 1,
+          "interposition": 1,
+          "castle": 1,
+          "central-control": 1,
+          "knight-captures-queen": 1,
+          "checkmate": 1
+        },
+        "explain": {
+          "central-pawn-advance": 4,
+          "knight-development": 1,
+          "relative-pin": 2,
+          "recapture": 4,
+          "bishop-development": 1,
+          "interposition": 1,
+          "castle": 1,
+          "central-control": 1,
+          "knight-captures-queen": 1,
+          "checkmate": 1
+        }
+      },
+      "samples": [
+        {
+          "ply": 1,
+          "ordinary": {
+            "text": "Moving the pawn forward changes which central squares it can attack.",
+            "id": "v5.1.position.central-control.analytical.ordinary.c5-variant-118-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "d85a4040a51b6998d54fd669ecc20cbc54737b93db327afc6442d9711a024c41",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4",
+            "personality": "analytical"
+          },
+          "explain": {
+            "text": "Advancing the pawn puts a new central square on one of its forward diagonals. A pawn can influence the centre without standing in it.",
+            "id": "v5.1.position.central-control.analytical.explain-prose.c4-pair-126",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.position.central-control.analytical.ordinary.c5-variant-118-01",
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "51f43d2eee87f9f0d37d74bca5f9ae8479b2dc9847a69ff706dde477fd9eb66d",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4",
+            "personality": "analytical"
+          }
+        },
+        {
+          "ply": 11,
+          "ordinary": {
+            "text": "The bishop develops and its new diagonal covers the pawn.",
+            "id": "v5.1.position.development.analytical.ordinary.c5-bishop-development-02",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "bishop-development",
+            "rowFingerprint": "bdcdc20b553a0ab3c8f22f3614e66b70d11865183aab89e34e763b6ebba71832",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 c5-bishop-development rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4",
+            "personality": "analytical"
+          },
+          "explain": {
+            "text": "The bishop comes into play and now covers the pawn along its new diagonal.",
+            "id": "v5.1.position.development.analytical.explain-prose.c5-bishop-development",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.position.development.analytical.ordinary.c5-bishop-development-02",
+            "projection": "bishop-development",
+            "rowFingerprint": "e7784417de4f63e2a6f40d1627799e6556c5b512e67076a715d9011d19dc5e33",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 c5-bishop-development rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4",
+            "personality": "analytical"
+          }
+        },
+        {
+          "ply": 33,
+          "ordinary": {
+            "text": "White delivers checkmate. The king can't get out of check.",
+            "id": "v5.1.mate.checkmate.analytical.ordinary.mate-ordinary.c3-02",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "checkmate",
+            "rowFingerprint": "06e4087d0fa9f6adae0480be84d75f81b5c4d57d93b8d6f6445ee77fce34d0f9",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 2 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1 e7e6 b5d7 f6d7 b3b8 d7b8 d1d8",
+            "personality": "analytical"
+          },
+          "explain": {
+            "text": "White delivers checkmate. The king is in check and no legal move gets it out of check. That's why the game is over here.",
+            "id": "v5.1.mate.checkmate.analytical.explain-prose.c4-pair-002",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.mate.checkmate.analytical.ordinary.mate-ordinary.c3-02",
+            "projection": "checkmate",
+            "rowFingerprint": "8b47f28f4d11191d024f0d3c323d78f65203b36875cad8751f2426daac2a3a8c",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 2 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1 e7e6 b5d7 f6d7 b3b8 d7b8 d1d8",
+            "personality": "analytical"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "opera.pgn",
+      "mode": "fast",
+      "voice": "uninterested-but-interested",
+      "viewer": "both",
+      "reviewMs": 3944,
+      "restoreMs": 247,
+      "searches": 41,
+      "plies": 33,
+      "ordinarySilent": 0,
+      "scoredAuthoredOrdinary": 18,
+      "scoredAuthoredExplain": 18,
+      "visibleExplain": 33,
+      "ordinaryExclamations": 0,
+      "byProjection": {
+        "ordinary": {
+          "central-pawn-advance": 4,
+          "knight-development": 1,
+          "relative-pin": 2,
+          "recapture": 5,
+          "bishop-development": 1,
+          "interposition": 1,
+          "castle": 1,
+          "central-control": 1,
+          "knight-captures-queen": 1,
+          "checkmate": 1
+        },
+        "explain": {
+          "central-pawn-advance": 4,
+          "knight-development": 1,
+          "relative-pin": 2,
+          "recapture": 5,
+          "bishop-development": 1,
+          "interposition": 1,
+          "castle": 1,
+          "central-control": 1,
+          "knight-captures-queen": 1,
+          "checkmate": 1
+        }
+      },
+      "samples": [
+        {
+          "ply": 1,
+          "ordinary": {
+            "text": "The pawn is doing a bit more in the centre now.",
+            "id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-02",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "87bb9b6746131eb2fc328f49a19e54ae9b8d9d852d78d75d658c6207ee6b3303",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4",
+            "personality": "uninterested-but-interested"
+          },
+          "explain": {
+            "text": "The pawn doesn't need to sit in the middle to influence it. The advance adds a central attack.",
+            "id": "v5.1.position.central-control.uninterested-but-interested.explain-prose.c5-variant-190-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-02",
+            "projection": "central-pawn-advance",
+            "rowFingerprint": "f31cba26926e3663da04ef0336eb5bf99fdd9790760afa869cc6423730ee72c1",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 126 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4",
+            "personality": "uninterested-but-interested"
+          }
+        },
+        {
+          "ply": 11,
+          "ordinary": {
+            "text": "The bishop's finally out, and the pawn gets some support.",
+            "id": "v5.1.position.development.uninterested-but-interested.ordinary.c5-bishop-development",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "bishop-development",
+            "rowFingerprint": "0a0c06300b66ebf02ad908dd5d5f63489075a780e130351b3b480d8e2b96d345",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 c5-bishop-development rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4",
+            "personality": "uninterested-but-interested"
+          },
+          "explain": {
+            "text": "The bishop has left the back rank, and its diagonal now reaches the pawn. At least it has something to do.",
+            "id": "v5.1.position.development.uninterested-but-interested.explain-prose.c5-bishop-development-02",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.position.development.uninterested-but-interested.ordinary.c5-bishop-development",
+            "projection": "bishop-development",
+            "rowFingerprint": "23152600b8bc7ab183619572f2c7f636d9566ab59bce0c48ccfd2aadd6d353cd",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 c5-bishop-development rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4",
+            "personality": "uninterested-but-interested"
+          }
+        },
+        {
+          "ply": 33,
+          "ordinary": {
+            "text": "Well, White delivers checkmate.",
+            "id": "v5.1.mate.checkmate.uninterested-but-interested.ordinary.mate-ordinary.c3-02",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": null,
+            "projection": "checkmate",
+            "rowFingerprint": "2aeb7f1c988b07ef2c0a07d7be3b743d3784f13f3e5d509adfc0818c45142d81",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 2 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1 e7e6 b5d7 f6d7 b3b8 d7b8 d1d8",
+            "personality": "uninterested-but-interested"
+          },
+          "explain": {
+            "text": "White delivers checkmate. No king escape, block or capture gets rid of the check.",
+            "id": "v5.1.mate.checkmate.uninterested-but-interested.explain-prose.c5-variant-135-01",
+            "fingerprint": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+            "ordinaryId": "v5.1.mate.checkmate.uninterested-but-interested.ordinary.mate-ordinary.c3-02",
+            "projection": "checkmate",
+            "rowFingerprint": "143757e503f40d4150fef427b3f4f13f3f94af7e453d9c550072ff1839a34905",
+            "evidence": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836 2 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1 e7e6 b5d7 f6d7 b3b8 d7b8 d1d8",
+            "personality": "uninterested-but-interested"
+          }
+        }
+      ]
+    }
+  ]
+}
