@@ -24,6 +24,9 @@ export function review(name,focused=true,rate=rateLedger,final=finalReview,score
     const sparse=material.length<=4&&['w','b'].some(side=>material.filter(p=>p.color===side).length===1);
     hand.move(move.lan);
     if(!row)return {index:i+1,move:move.san,color:move.color,label:'Unrated',phase};
+    if (row.fen !== undefined && (row.fen !== move.before || row.root !== game.root || !Array.isArray(row.prefix) ||
+        row.prefix.length !== i || row.prefix.some((code, index) => code !== tiles[index].lan)))
+      throw Error('Rooted score mismatch at ' + name + ' ply ' + (i + 1));
     const outcome=handStatus(hand);
     const terminal=outcome.ended?hand.isCheckmate()?'mate':outcome.title.toLowerCase():null;
     const meta={move,index:i+1,legalMoves,terminal,phase,book:inBook,sparse,rating:Number(headers[move.color==='w'?'WhiteElo':'BlackElo'])};

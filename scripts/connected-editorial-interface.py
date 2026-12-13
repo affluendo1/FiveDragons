@@ -1,0 +1,112 @@
+"""Capture authored and fallback coaching from real reviews in the isolated Vite preview."""
+import argparse
+import json
+from pathlib import Path
+from time import perf_counter
+
+from playwright.sync_api import expect, sync_playwright
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--url", default="http://127.0.0.1:8873/")
+parser.add_argument("--chromium", required=True)
+parser.add_argument("--output", type=Path, required=True)
+parser.add_argument("--mode", choices=("fast", "balanced", "deep"))
+args = parser.parse_args()
+
+fixture = Path("tests/fixtures/connected-coach/comparative.pgn").read_text()
+configurations = [
+    ("fast", "analytical", "both"),
+    ("balanced", "enthusiastic", "w"),
+    ("deep", "uninterested", "b"),
+    ("fast", "uninterested-but-interested", "both"),
+]
+sessions = []
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=args.chromium, args=["--no-sandbox"])
+    for mode, voice, viewer in configurations:
+        if args.mode and args.mode != mode:
+            continue
+        page = browser.new_page(viewport={"width": 1366, "height": 900}, reduced_motion="reduce")
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        prefs = json.dumps({"reviewMode": mode, "mode": mode, "motion": False, "coachPersonality": voice})
+        page.add_init_script("localStorage.setItem('bestmove-chess.preferences.v1'," + json.dumps(prefs) + ")")
+        page.goto(args.url + "?coach-language=bible51&review-debug=1&coach-debug=1")
+        at = page.locator
+        at("[data-mode=review]").filter(visible=True).first.click()
+        at("[data-action=review-new]").click()
+        at("[data-import-source=pgn]").click()
+        at("#review-import-pgn textarea").fill(fixture)
+        page.get_by_role("button", name="Preview PGN").click()
+        start = perf_counter()
+        page.get_by_role("button", name="Start Game Review").click()
+        expect(at(".grade-table")).to_be_visible(timeout=90000)
+        engine_ms = round((perf_counter() - start) * 1000)
+        trace = page.evaluate("window.bestMoveReviewDiagnostics()")
+        assert len([item for item in trace if item["kind"] == "decision"]) == 40
+        at("[data-action=review-start]").filter(visible=True).first.click()
+        at("#review-side").select_option(viewer, force=True)
+        reason = at("#review-selection .grade-reason")
+        explain = at("[data-action=review-explain]")
+        rows = []
+
+        def snapshot():
+            if reason.count() == 0:
+                return None
+            return reason.evaluate("""p => ({text:p.textContent, id:p.dataset.coachVariant,
+                fingerprint:p.dataset.coachFingerprint ?? null, ordinaryId:p.dataset.ordinaryVariant ?? null,
+                projection:p.dataset.coachProjection ?? null, personality:p.dataset.coachPersonality})""")
+
+        for ply in range(1, 41):
+            at(f'[data-ply="{ply}"]').filter(visible=True).first.click()
+            ordinary = snapshot()
+            expect(explain).to_be_enabled()
+            explain.click()
+            expect(explain).to_have_attribute("aria-pressed", "true")
+            expect(at(".review-explain-evidence")).to_be_visible()
+            detail = snapshot()
+            if ordinary and ordinary["fingerprint"] and detail and detail["fingerprint"]:
+                assert ordinary["id"] == detail["ordinaryId"], (ply, ordinary, detail)
+                assert ordinary["projection"] == detail["projection"]
+            for result in (ordinary, detail):
+                if result:
+                    assert result["personality"] == voice
+                    assert page.evaluate("""async text => (await import('/pavilion/coach-language.js')).safeProse(text)""", result["text"])
+            rows.append({"ply": ply, "ordinary": ordinary, "explain": detail})
+            explain.click()
+            expect(explain).to_have_attribute("aria-pressed", "false")
+            assert snapshot() == ordinary
+
+        assert any(row["ordinary"] and row["ordinary"]["fingerprint"] for row in rows), rows[:3]
+        assert any(row["explain"] and row["explain"]["fingerprint"] for row in rows)
+        if voice == "uninterested":
+            assert any(not row["ordinary"] and row["explain"] for row in rows), "Silent ordinary turns never explained"
+        if voice == "analytical":
+            at('[data-ply="1"]').filter(visible=True).first.click()
+            anchor = snapshot()
+            for square in ("c7", "c5"):
+                at(f'#table [data-square="{square}"]').click()
+            expect(at("[data-action=review-next]")).to_have_text("Resume")
+            explain.click()
+            expect(at(".review-explain-evidence")).to_be_visible()
+            assert snapshot()
+            at("[data-action=review-next]").click()
+            assert snapshot() == anchor
+
+        at("#review-library-back").click()
+        expect(at(".library-card-open")).to_have_count(1)
+        page.reload()
+        at("[data-mode=review]").filter(visible=True).first.click()
+        start = perf_counter()
+        at(".library-card-open").click()
+        expect(at(".grade-table")).to_be_visible(timeout=15000)
+        restore_ms = round((perf_counter() - start) * 1000)
+        assert not any(row["kind"] == "search" for row in page.evaluate("window.bestMoveReviewDiagnostics()"))
+        assert not errors, errors
+        sessions.append({"mode": mode, "voice": voice, "viewer": viewer, "reviewMs": engine_ms, "restoreMs": restore_ms,
+                         "searches": sum(item["kind"] == "search" for item in trace), "rows": rows})
+        args.output.write_text(json.dumps(sessions, indent=2) + "\n")
+        print(mode, voice, viewer, engine_ms, "ms", flush=True)
+        page.close()
+    browser.close()
