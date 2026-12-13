@@ -1,15 +1,17 @@
 import { Chess, DEFAULT_POSITION } from 'chess.js';
-import { readPgnClocks } from './pgn-clocks.js';
+import { readPgnClockAnnotations, pgnTimeControl } from './pgn-clocks.js';
 
 export const tileCode = move => move.from + move.to + (move.promotion ?? '');
 export const readTile = code => ({ from: code.slice(0, 2), to: code.slice(2, 4), promotion: code[4] });
 
 export class River {
-  constructor(root = DEFAULT_POSITION, tiles = [], headers = {}, clocks = []) {
+  constructor(root = DEFAULT_POSITION, tiles = [], headers = {}, clocks = [], elapsed = []) {
     this.root = root;
     this.tiles = tiles;
     this.headers = headers;
     this.clocks = Object.freeze(clocks);
+    this.elapsed = Object.freeze(elapsed);
+    this.timeControl = pgnTimeControl(headers.TimeControl);
     this.index = tiles.length;
     this.hand = this.replay(this.index);
   }
@@ -18,7 +20,8 @@ export class River {
     const hand = new Chess();
     hand.loadPgn(text.trim());
     const tiles = hand.history({ verbose: true });
-    return new River(tiles[0]?.before ?? hand.fen(), tiles, hand.getHeaders(), readPgnClocks(text.trim(), tiles));
+    const { clocks, elapsed } = readPgnClockAnnotations(text.trim(), tiles);
+    return new River(tiles[0]?.before ?? hand.fen(), tiles, hand.getHeaders(), clocks, elapsed);
   }
 
   static fromFEN(text) {
@@ -68,13 +71,15 @@ export class River {
     }
     this.tiles = [...this.tiles.slice(0, this.index), tile];
     if (this.index < this.clocks.length) this.clocks = Object.freeze(this.clocks.slice(0, this.index));
+    if (this.index < this.elapsed.length) this.elapsed = Object.freeze(this.elapsed.slice(0, this.index));
     if (this.headers.Result) this.headers = { ...this.headers, Result: '*' };
     this.index++;
     return tile;
   }
 
   fork(line = [], step = 0) {
-    const river = new River(this.root, this.tiles.slice(0, this.index), { ...this.headers }, this.clocks.slice(0, this.index));
+    const river = new River(this.root, this.tiles.slice(0, this.index), { ...this.headers },
+      this.clocks.slice(0, this.index), this.elapsed.slice(0, this.index));
     for (const code of line) river.play(code);
     river.seek(this.index + step);
     return river;
@@ -99,8 +104,9 @@ export class River {
     const hand = new Chess(this.root);
     for (const [index, tile] of this.tiles.entries()) {
       hand.move(tileCode(tile));
-      const clock = this.clocks[index];
-      if (clock) hand.setComment('[%clk ' + clock.notation + ']');
+      const clock = this.clocks[index], elapsed = this.elapsed[index];
+      const comments = [clock && '[%clk ' + clock.notation + ']', elapsed && '[%emt ' + elapsed.notation + ']'].filter(Boolean);
+      if (comments.length) hand.setComment(comments.join(' '));
     }
     for (const [name, value] of Object.entries(this.headers)) hand.setHeader(name, value);
     if (hand.isCheckmate()) hand.setHeader('Result', hand.turn() === 'w' ? '0-1' : '1-0');

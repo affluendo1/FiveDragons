@@ -524,7 +524,8 @@ function drawBoard() {
     return original?.lan === tile.lan && original.before === tile.before;
   }));
   const clocks = current.clocks.some(Boolean) ? recorded ? current.clocksAt(seats.index) : { w: null, b: null } : undefined;
-  showSeats([byId('analysis-top'), byId('analysis-bottom')], seats, bottom, names, pavilion, false, clocks);
+  const elapsed = recorded ? current.elapsed[seats.index - 1] : null;
+  showSeats([byId('analysis-top'), byId('analysis-bottom')], seats, bottom, names, pavilion, false, clocks, elapsed);
   byId('turn').textContent = status.ended ? status.title : (names[hand.turn()] || (hand.turn() === bottom ? 'Your turn' : 'Opponent to move'));
   if (!status.ended && names[hand.turn()]) byId('turn').textContent += ' to move';
   byId('turn-icon').dataset.side = hand.turn();
