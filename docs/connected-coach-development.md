@@ -135,3 +135,51 @@ Against all 5,520 frozen decisions, the original 40.5% fallback rate fell to 9.0
 Delivered coverage is an upper bound on meaningful coverage and remains below 95% on both cohorts. The specificity and low-information columns use typed evidence and route heuristics. More positions now get a sentence, and exact and near repetition also rose. Different strings are only a proxy for personality. The legal replays and focused regressions check factual scope, causal language, perspective, grammatical ownership, ignored non-recorded moves and material overstatement. The broad runs do not assign corpus-wide rates for unsupported facts, incorrect causality, perspective or grammar errors, or lost educational detail. Reporting those requires annotation and independent editorial assessment. Explain fact matches compare the typed observation at the anchor, with separate browser checks for the board and line controls.
 
 The full test suite passed 1,022 tests and the development build succeeded. The release build rejected the stale approval package. Chromium verified comparative Explain step controls and exact return, the four-capture replay and review restore with zero searches. Branch navigation passed at widths 1,366, 390 and 320. The desktop regression at 1,366×768, 1,024×600 and 900×550 kept the board bounds unchanged and window scroll at zero when a tactical alert arrived, Tactics opened and the user scrolled. In the sampled Deep Spectrum run, an initial three-move preview appeared before all 20 legal moves were scored while Lines was still refining.
+## Conversational contracts, review clocks and bounded verification · 13 December 2026
+
+Candidate.2 was imported byte-for-byte in development as a separate archive. Capability revision 6 adds the narrow central pawn-advance profile and a literal recapture profile with exact ancestry. Offline rehearsal exercises authored punctuation and fragments with explicit proofs and a deterministic repetition preference. Read the [Candidate.3 handoff](bible51-integration.md#candidate2-and-the-candidate3-writer-handoff) for route and fixture keys. All editorial candidates are inactive. The coaching preview gained a conditional explanation for a newly exposed piece when legal replay shows an opposing capture and rules out immediate recapture. It neither expects a particular reply nor names the engine score as the cause.
+
+Historical `%clk` values are attached to the corresponding legal PGN mainline ply. No defaults are invented at the root. A missing, malformed or duplicated field leaves that side unavailable at its unannotated move. The timeline stores remaining time and recorded precision, preserves clocks on PGN export and recreates them on saved-review restore. Review and Analyse show those values without ticking. A variation does not display recorded clocks beyond its ancestry. Explain now shares its actual root with the board, labels, clocks and the branch created from a displayed step. Elapsed time, increments and staged controls remain separate work. Player clocks and Spectate retain their separate ownership.
+
+Stockfish round handling discards mixed-depth, out-of-order, duplicate-root, off-root and bound mixtures. Partial first lines can display while a complete round is unavailable. The raw cache only reuses complete comparable rounds and will replace a legacy partial raw result on a fresh search. The automatic verification allowance is the configured primary search time plus at most one additional slice of up to 430 ms, shared between a paired follow-up and a sacrifice probe. Manual analysis retains the longer paired allowance. These are requested UCI budgets. Worker startup, recovery and teardown have their own timing.
+
+### Measured results
+
+| Ordinary coaching measure | Frozen at `ac2103f` → this increment | Holdout at `ac2103f` → this increment |
+| --- | ---: | ---: |
+| Eligible decisions | 5,436 | 2,616 |
+| Uncertainty | 499 → 499 (9.2%) | 462 → 450 (17.2%) |
+| Delivered | 4,937 → 4,937 (90.8%) | 2,154 → 2,166 (82.8%) |
+| Typed explanation with specific detail | 3,190 → 3,190 | 1,582 → 1,594 |
+| Low-information flags | 993 → 993 | 347 → 347 |
+| Exact repeats within game / near repeats in recent eight | 862 / 173 | 829 / 96 |
+| Typed root and actor check | 3,940 / 3,940 | 1,781 / 1,781 |
+| Same typed fact in Analytical Explain anchors | 384 / 384 | 166 / 166 |
+| Notation leaks | 0 → 0 | 0 → 0 |
+
+The audit preserved 63 silences and 21 absence announcements on the frozen set and 36 silences and 12 absence announcements on the holdout. Median frozen lengths were 11 words for Enthusiastic, 11 for Analytical, four for Uninterested and 13 for Uninterested but Interested. The audit counted 697 typed deliveries of five words or fewer on the frozen set and 167 on the holdout. Length is measured separately from specificity. First-perspective p95 was 4.95 ms frozen and 9.15 ms holdout in this Node run, including diagnostic trace creation. Delivered coverage sets an upper bound on meaningful coverage. The 95% target and perceptual editorial assessment remain open.
+
+The Full Stockfish 18 reference replay verified 18 exact paths, made up of six comparative positions at three search limits. Offline trials applied the same thresholds to 460 frozen decisions and 222 decisions from four game-disjoint holdouts. The Catastrophe trial downgraded one frozen case and four holdout cases already judged lost. All four holdout cases were from the same game. The Great trial supported the one comparative bishop capture under all three limits. The unmodified depth-14 holdout cannot establish Great precision at the trial's minimum depth of 16. The grade rules, accuracy and performance model versions are unchanged.
+
+The paired Quick comparative browser sample returned 54 complete worker searches on each revision. The old/new cold results were 5.43/4.46 s, the forced regrade used 54 raw-cache hits and zero fresh searches on both, and saved reviews reopened with zero searches. Matched decision counts were 26/25. These single local samples show the new round and cache paths work. A broad speed or score-quality improvement still needs repeated runs.
+
+Chromium checked desktop board stability, progressive Spectrum, mobile and desktop review navigation and clock restoration after a variation, and mocked Home/profile/import across three widths. Actual credential-free probes returned HTTP 403 for the Chess.com public profile, HTTP 200 for the Lichess public profile and HTTP 404 for that Lichess completed-game listing request in this environment. Provider calls still use supported endpoints and give accurate failures and manual PGN access. Game imports preserve the provider's retry delay for Home and use a bounded request. Production reachability, physical mobile verification and Spectate/following gates remain open.
+
+### Reproduction commands
+
+```sh
+npm test
+npm run build
+npm run intelligence:bench
+node scripts/release-build.mjs release  # Expected stale approval rejection
+node scripts/bible51-candidate.mjs coach-dialogue/bible-5.1-candidate.2/dialogue-library-v5.1-candidate.json
+node coach-dialogue/bible-5.1-candidate.2/verify-board-fixtures.mjs "$PWD" /tmp/bible51-c2-boards.json
+node coach-dialogue/bible-5.1-candidate.2/verify-render.mjs "$PWD"
+node scripts/phase62-search.mjs --language-holdout /tmp/bestmove-holdout.json
+node scripts/connected-language-audit.mjs
+node scripts/connected-language-audit.mjs --holdout /tmp/bestmove-holdout.json
+node scripts/connected-reference.mjs > /tmp/bestmove-reference.json
+node scripts/connected-calibration.mjs /tmp/bestmove-reference.json --holdout /tmp/bestmove-holdout.json
+```
+
+Against a development server, run `scripts/connected-review-interface.py`, `scripts/connected-analysis-interface.py`, `scripts/connected-home-interface.py` and `scripts/connected-review-baseline.py --plain --explain --restore --warm-raw --output /tmp/bestmove-review.json`, with `--url` and an available `--chromium` executable.

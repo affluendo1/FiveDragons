@@ -381,7 +381,7 @@ function beginVariation() {
   stopReplay();
   const demo = reviewVariant();
   variations.draft(game, { index: game.index, kind: reviewBranch, step: reviewStep, pane: reviewFan.index }, {
-    rootIndex: demo ? game.index - 1 : game.index,
+    rootIndex: demo ? demo.start : game.index,
     demo: demo ? demo.moves.slice(0, reviewStep).map(tileCode) : [],
     origin: demo && presentation.source !== 'recorded' ? 'engine' : 'continuation',
   });
@@ -484,10 +484,17 @@ function drawBoard() {
   const bottom = pavilion.flipped ? 'b' : 'w';
   const names = { w: current.headers.White, b: current.headers.Black };
   for (const color of ['w', 'b']) if (names[color] === '?') names[color] = '';
+  const lineStart = variant?.start;
+  const shownLine = variant ? variant.moves.slice(0, reviewStep) : [];
   const seats = overview ? { hand, index: current.tiles.length, tiles: current.tiles } : variant ?
-    { hand, index: current.index - 1 + reviewStep, tiles: [...current.tiles.slice(0, current.index - 1), ...variant.moves.slice(0, reviewStep)] } : trial?.game ?? current;
+    { hand, index: lineStart + reviewStep, tiles: [...current.tiles.slice(0, lineStart), ...shownLine] } : trial?.game ?? current;
   showOpening(byId('board-opening'), variant ? {root:current.root,...seats} : trial?.game ?? current, seats.index);
-  showSeats([byId('analysis-top'), byId('analysis-bottom')], seats, bottom, names, pavilion);
+  const recorded = !trial && (!variant || shownLine.every((tile, index) => {
+    const original = current.tiles[lineStart + index];
+    return original?.lan === tile.lan && original.before === tile.before;
+  }));
+  const clocks = current.clocks.some(Boolean) ? recorded ? current.clocksAt(seats.index) : { w: null, b: null } : undefined;
+  showSeats([byId('analysis-top'), byId('analysis-bottom')], seats, bottom, names, pavilion, false, clocks);
   byId('turn').textContent = status.ended ? status.title : (names[hand.turn()] || (hand.turn() === bottom ? 'Your turn' : 'Opponent to move'));
   if (!status.ended && names[hand.turn()]) byId('turn').textContent += ' to move';
   byId('turn-icon').dataset.side = hand.turn();
@@ -1168,9 +1175,10 @@ function reviewVariant() {
   if (!reviewBranch || !presentation || presentation.owner !== reviewGame ||
       presentation.index !== river().index) return null;
   const { moves, recordedExchange } = presentation;
-  const hand = river().replay(recordedExchange?.fromPly ?? river().index - 1);
+  const start = recordedExchange?.fromPly ?? river().index - 1;
+  const hand = river().replay(start);
   for (const tile of moves.slice(0, reviewStep)) hand.move(tile.lan);
-  return { moves, move: moves[reviewStep - 1], hand };
+  return { moves, move: moves[reviewStep - 1], hand, start };
 }
 
 function currentTrail() {

@@ -1,4 +1,4 @@
-import { archivePath } from './game-scrolls.js';
+import { archivePath, providerRateLimit } from './game-scrolls.js';
 import { River } from './hand.js';
 
 const maxBytes = 4_000_000;
@@ -101,12 +101,14 @@ export function validatedReview(pgn, source) {
 async function requestResource(url, accept, provider, signal, request) {
   let response;
   try {
-    response = await request(url, { credentials: 'omit', cache: 'no-store', headers: { Accept: accept }, signal });
+    const bounded = AbortSignal.any([signal, AbortSignal.timeout(12000)].filter(Boolean));
+    response = await request(url, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+      headers: { Accept: accept }, signal: bounded });
   } catch (error) {
     if (signal?.aborted) throw error;
     throw new Error('Couldn’t reach ' + provider + '. You can still import its PGN.');
   }
-  if (response.status === 429) throw new Error(provider + ' is rate limiting requests. Wait a minute before retrying.');
+  if (response.status === 429) throw providerRateLimit(response, provider + ' is rate limiting requests. Try again later.');
   if (response.status === 404 && url.startsWith('https://lichess.org/api/games/user/'))
     throw new Error('Lichess couldn’t return this player’s games. Check the username, use a public game link or paste a PGN.');
   if ([401, 403, 404].includes(response.status)) throw new Error(provider + ' could not find an accessible public game or archive.');

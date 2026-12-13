@@ -91,6 +91,11 @@ with sync_playwright() as playwright:
         expect(selection.locator(".grade-reason")).to_contain_text("White gained 4 points of material")
         evidence.locator('[data-explain-step="1"]').click()
         expect(selection.locator(".grade-reason")).to_have_text("White captures the queen.")
+        for square in ("a6", "f1"):
+            at(f'#table [data-square="{square}"]').click()
+        expect(at('[data-action="review-next"]')).to_contain_text("Resume")
+        at('[data-action="review-next"]').click()
+        expect(evidence.locator('[data-explain-step="1"]')).to_have_attribute("aria-current", "step")
         evidence.locator('[data-explain-step="4"]').click()
         expect(selection.locator(".grade-reason")).to_contain_text("White gained 4 points of material")
         at('[data-ply="39"]').filter(visible=True).first.click()

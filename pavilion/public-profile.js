@@ -1,5 +1,6 @@
 import { chesscomGames, lichessGames, validatedReview } from './review-import.js';
 import { safePortrait } from './seats.js';
+import { providerRateLimit } from './game-scrolls.js';
 
 export const profileKey = 'bestmove-chess.profile.v1';
 export const platforms = Object.freeze({ chesscom: 'Chess.com', lichess: 'Lichess' });
@@ -45,15 +46,7 @@ async function publicJson(url, platform, signal, request) {
     if (signal?.aborted || !(error instanceof TypeError || error?.name === 'TimeoutError')) throw error;
     throw new Error('Couldn’t reach ' + platform + ' for public profile data. Try again later.', { cause: error });
   }
-  if (response.status === 429) {
-    const retry = response.headers.get('Retry-After');
-    const now = Date.now();
-    const specified = /^\d+$/.test(retry ?? '') ? now + Number(retry) * 1000 : Date.parse(retry);
-    throw Object.assign(new Error('This platform is rate limiting requests. Try again later.'), {
-      rateLimited: true,
-      retryAt: Number.isFinite(specified) ? Math.max(now + 1000, specified) : now + 60000,
-    });
-  }
+  if (response.status === 429) throw providerRateLimit(response, 'This platform is rate limiting requests. Try again later.');
   if (!response.ok) throw new Error('The public profile is unavailable. Check the username or try again later.');
   const data = await response.json();
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('The provider returned an invalid profile.');
