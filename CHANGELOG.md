@@ -2,11 +2,13 @@
 
 ## The Connected Coach · 2.1.0
 
-- The coach connects short comments and deeper explanations to the same chess evidence. Ask for Explain during the Uninterested coach’s quiet turns.
+- Bible 5.1 Conversational.1 connects notation-free ordinary comments and deeper explanations to the same chess evidence. The approved-build proposal covers 799 templates across 47 proof profiles. Ask for Explain during the Uninterested coach’s quiet turns.
 - Spectrum shows an early set of moves and refines it as more engine results arrive. Desktop analysis keeps the board fixed as panels open and change.
 - Game Review tracks recorded moves and experimental branches separately. Opening a saved review can reuse its completed search work.
 - Historical clocks retain annotated remaining and elapsed time, preserve the precision of the source PGN, and recognise staged time controls.
-- All four coaching personalities run locally and keep their own style.
+- All four coaching personalities run locally and keep their own style. The delivery adjusts to the significance of the position. When the exact reason for a grade is unclear, Explain can show a supported observation and say where the evidence ends.
+- Stockfish searches handle verified results more reliably. Existing grading policies and supported public-game imports carry forward.
+- Broader grading research, profiles, Spectate and following, notifications, derived clocks and deeper coaching coverage move to [BestMove 2.2](docs/ROADMAP-2.2.md).
 
 ## 2.0.0
 

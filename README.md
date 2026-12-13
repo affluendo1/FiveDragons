@@ -1,6 +1,6 @@
 # BestMove Chess
 
-BestMove Chess is a free chess workbench for local games, position exploration and post-game review. **2.0.0** uses 1,509 approved Bible v5 components on 94 routes in the production build. The [editorial packet](docs/release/README.md) covers 1,500 distinct written templates and nine additional formatters. See [release verification](docs/release-readiness.md).
+BestMove Chess is a free chess workbench for local games, position exploration and post-game review. **2.1.0 — The Connected Coach** connects ordinary commentary and Explain to shared chess evidence, uses four deterministic personalities, refines Spectrum progressively, and preserves annotated PGN clocks and saved reviews. The 2.1 production proposal covers 799 Bible 5.1 templates across 47 proof profiles. Check the publication status and known limits in the [2.1 release ledger](docs/release-readiness-2.1.md). The [2.0 production record](docs/release-readiness.md) documents the previous approved build and its 1,509 components.
 
 [Open BestMove Chess](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md) · [Review model](.pavilion/review-model-1.9.md) · [1.9 benchmark](.pavilion/review-benchmark-1.9.md)
 
@@ -15,7 +15,7 @@ npm test
 npm run build
 ```
 
-Use `npm run preview` to serve the last build. Local development defaults to legacy coaching. Run `npm run build:release` followed by `node scripts/phase62-artifacts.mjs --release` to build and check the approved catalogue. Production is a static GitHub Pages site published by [.github/workflows/four-winds.yml](.github/workflows/four-winds.yml). The repository's Pages source is GitHub Actions. On `main`, the build now stops unless the reviewed release policy selects an authorised subset or explicit legacy rollback. See the [deployment checklist](docs/release-readiness.md). A successful stable version also publishes release notes and a Git tag. The site uses relative asset paths so that it can run under a project subdirectory.
+Use `npm run preview` to serve the last build. Ordinary local builds use the legacy fallback. The protected `npm run build:release` command for 2.1 requires independently recorded Bible 5.1 approvals. The [publication and rollback procedure](docs/release-2.1-publication.md) covers the approval-bound artefact and production verification through [GitHub Pages](.github/workflows/four-winds.yml). The site uses relative asset paths for project-subdirectory hosting.
 
 ## Use the workbench
 
@@ -36,13 +36,17 @@ On a phone, switch between the Play, Analyse and Game Review workspaces from the
 ## Review notes and limits
 
 - Game Review defaults to Deep with Stockfish 18 Lite. Review settings also offers Stockfish 19 Lite and Full via Stockfish.js 19.0.2. Stockfish 19 Full uses a single thread and fetches about 95 MiB on its first run. Search depths vary by position, mode and device. The existing isolated Stockfish 18 Full session can return to the selected engine through Review settings.
-- The Move Spectrum is a separate, shallower search. It can rank a different move first. Relative samples fill missing middle ranges when distinct ranks are available, and the blunder band requires a qualifying loss. If no complete scan reaches depth four, it shows that the budget ran out.
-- Brilliant and Great are BestMove Chess heuristics. Engine-confirmed refers to passing depth and score checks, and even that assessment can change with deeper analysis. Opponent threats are conditional on one of up to three screened moves. PGN import keeps the main line and headers. Comments, NAGs and nested variations are omitted.
+- Move Spectrum can show an initial scored set and then refine it. The Spectrum search is separate and shallower. It can rank a different move first. Relative samples fill missing middle ranges when distinct ranks are available, and the blunder band requires a qualifying loss. If no complete scan reaches depth four, it shows that the budget ran out.
+- Brilliant and Great are BestMove Chess heuristics. Engine-confirmed refers to passing depth and score checks, and even that assessment can change with deeper analysis. Opponent threats are conditional on one of up to three screened moves. PGN import keeps the main line and headers. Historical remaining and elapsed clock annotations are read when present. Unannotated or unverified clock values remain unavailable.
 - Analysis supports orthodox chess. Threefold repetition and the 50-move rule are shown when a draw claim is available. Automatic draws, checkmate and stalemate end play on the active line. The tactics panel checks immediate draw moves and can verify short draw routes from searched lines. A conditional preview requires the shown replies. Longer forced draws can escape the bounded scan.
 
 - Accuracy method 2.0 weighs competitive decisions more heavily. Forced moves are excluded, and routine moves in decided endgames have limited influence. The move list marks critical decisions and leaves routine moves plain. Game rating is an experimental one-game estimate and requires enough competitive decisions and a recorded opponent rating. The PGN player rating appears separately.
 - The White and Black PGN tags determine player names. Chess.com PGNs can fetch public avatars via its Published-Data API. A missing or unavailable picture uses player initials. BestMove Chess is independently developed.
 - Opening labels follow the active game or branch, including verified transpositions. Book classification still uses the separate starter book. See the [intelligence audit](docs/chess-intelligence.md) and the [v5 writing specification](coach-dialogue/BestMove-Coach-Dialogue-Bible-v5-Specification.md).
+
+## Connected Coach scope
+
+Explain stays accessible during intentional ordinary silence. Coaching can show a verified board fact even when an exact strategic purpose or grade cause is uncertain. The measured audits distinguish available supporting evidence from independently assessed educational quality. The [2.2 roadmap](docs/ROADMAP-2.2.md) carries broader coaching coverage, grading research, comprehensive profiles and discovery, passive Spectate and following, notifications and advanced clock derivation. Existing guest play, public-game import where supported and manual PGN remain available.
 
 ## Licensing
 

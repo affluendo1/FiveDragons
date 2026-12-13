@@ -1,6 +1,6 @@
 # Bible 5.1 Conversational.1 independent review
 
-**Status: proposed. Independent editorial approval is outstanding. Publication is conditionally authorised once all release gates pass.**
+**Status: proposed. The owner designated their separate ChatGPT editorial review agent on 14 December 2026. Its decisions are outstanding. Publication is conditionally authorised under the revised 2.1 scope.**
 
 ## Exact review target
 
@@ -27,6 +27,12 @@ The approval fingerprint covers the proposal, individual row fingerprints, permi
 2. Record approve, hold or reject through independent repository review. Cite the catalogue fingerprint and exact row and use fingerprints, add reviewer identity and date, and retain evidence for each decision. Amend the proposed inventory and regenerate the fingerprint if any proposed IDs or uses are rejected. Retain the archived sources exactly as supplied.
 3. Only after independent approval is recorded, bring the authorised receipt change to `release/policy.json` through normal repository review. The compiler requires the mode `connected-coach`, this proposal's `catalogueFingerprint`, and uniquely matching authorisations containing `id`, `rowFingerprint`, `useFingerprint`, `reviewer`, and `date`. The original v5 release policy and receipts remain available at the 2.0.0 release commit.
 4. Re-run the complete build and approved-artifact checks. Wait for all mandatory gates before merging to main under the existing conditional owner authorisation. The main workflow publishes when main is pushed.
+
+## Reviewer handoff
+
+The downloadable editorial review ZIP contains the byte-identical payload, a row index with the exact text and fingerprints, the full permitted-use associations, compiled profile guards, fixture requirements, replay evidence, the observed browser sample and a blank decision sheet. Start with `START-HERE.md`. The reviewer can approve a row as proposed, request an exact exclusion, or hold it with a reason tied to a profile, fixture, perspective or linked row. Return the decision sheet and written findings to the owner for authentication in the repository review. The blank worksheet is a work aid. Authorisations are recorded only from the attributable, authenticated decision.
+
+The owner has moved universal independently verified meaningful Explain and 95% independently assessed meaningful ordinary coverage on representative game-disjoint datasets to [2.2](ROADMAP-2.2.md). The review still needs to reject serious misleading chess claims, notation leakage, broken branch or voice scope, and mismatches between the ordinary card, Explain and the displayed evidence. Honest uncertainty is part of the 2.1 evidence contract.
 
 ## Narrow editorial follow-up
 

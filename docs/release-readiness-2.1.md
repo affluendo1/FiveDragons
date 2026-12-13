@@ -1,10 +1,42 @@
 # BestMove Chess 2.1 release-readiness ledger
 
-**13 December 2026 · Development branch · Release blocked**
+**14 December 2026 · Revised scope frozen · Editorial review pending**
 
 The checked development starting point was `354d404e5c3aab791eb49e24cd2ec266e61fc5b2`. Main was `5087eb865561c2da293573866842a80b03fe198c` and planning was `994679cd5683fde4e8915c0f55bc36f644baf389`. The Candidate.3 and Candidate.4 archives were added at `3f990e0d26af0a7e7cb2cb47e795ca4dd05981b6`. The 2.0 publication and rollback record remains authoritative for 2.0. [Roadmap](ROADMAP-2.1.md) · [2.0 release record](release-readiness.md)
 
-## Final development and release decision
+## Revised production decision · 14 December 2026
+
+**RELEASE BLOCKED — independent editorial approval pending.** The owner froze the revised Connected Coach scope and authorised merging and deployment after the exact independent review and protected production validation pass. The owner designated their separate ChatGPT editorial review agent. The retrieved repository branches, pull requests and saved-file search yielded no 2.1 approval receipts. The tracked policy still holds the 2.0 approvals. Approved and activated 2.1 templates **0**. No main merge, 2.1 production deployment or 2.1 live-site verification took place.
+
+### Scope and accepted limitations
+
+- 2.1 includes Bible 5.1 Conversational.1 under the approved compiler, connected ordinary and Explain reasoning, four local deterministic personalities, significance-sensitive delivery, protected ordinary silence and explicit Explain, tactical and positional evidence, recorded history and branch tracking, improved search reliability, progressive Spectrum and desktop board stability, experimental moves, annotated historical PGN clocks, compatible saved reviews and cache reuse, and the existing core Analyse, Play, library and PGN workflows.
+- The owner retained the validated 2.0 grading policies and moved broader Great, Catastrophe and Miss calibration and accuracy and performance-estimation research to 2.2. Comprehensive public profiles and player discovery, origin and provider checks, passive Spectate, following and notifications, advanced derived clocks, coaching intelligence and coverage expansion, and additional physical device and accessibility testing also move to 2.2. Existing supported provider imports, guest access, manual PGN, and recorded elapsed and remaining clock values stay within 2.1. [2.2 roadmap](ROADMAP-2.2.md) · [Original 2.1 plan](ROADMAP-2.1.md)
+- Explain must remain accessible for reviewable moves, with accurate evidence, protected voice behaviour, no algebraic notation in ordinary dialogue, and a clear limitation where the exact cause cannot be verified. The prior 95% independently assessed meaningful ordinary target for representative game-disjoint datasets and universal independently verified meaningful Explain are now 2.2 evaluation goals. The 2.1 requirement still excludes known serious factual or misleading authored lines.
+- The audited Explain fact total is **9,996 / 10,020 (99.76%)** across the three datasets below. Ordinary delivery remains **95.3% / 88.5% / 90.6%**. These measure delivered lines and supporting facts. Independent educational effectiveness remains unmeasured. Comparative ply 24 still passes the bishop-recapture regression. At Capablanca–Tartakower plies 96 and 98, the rook stays on the same open file and the available evidence still fails to establish a useful move-specific reason. The honest limitation is retained and the transferable quiet-rook proof problem moves to 2.2.
+
+### Exact editorial handoff and publication steps
+
+| Item | Verified state |
+| --- | --- |
+| Implementation | `6d93c4b984e6e480faa3dfa9434834f8a6cba823` |
+| Reconciled development starting point | `29777d70e4db032a1e89e045f65c3025bba0c061` |
+| Production main and previous approved rollback | `5087eb865561c2da293573866842a80b03fe198c` |
+| Proposal | 799 IDs, 460 ordinary, 311 Explain and 28 experimental, across 47 proof profiles. 1,634 other archive rows remain outside the proposal. |
+| Exact catalogue SHA-256 | `3de8c1cdef37898435bd4657344ff78ec9a24d1096b3a7e74d95069badf5bd04` |
+| Exact review JSON SHA-256 | `3ca33a29b7822e8ee0158fe34f160170a538f0979a72b4fe8a19b9213cacc35f` |
+| Delivered review ZIP SHA-256 | `f0247ef1f1bf3cf83c88ec67bfeceea4a57f9fc8a76bd4a6c6a4be9b5bde8c14`. The ZIP checks all file hashes and covers 809 row-to-profile associations and 180 fixture identifiers. |
+| Independent review | Provide the designated agent with the ZIP. Obtain the attributable approve, exclude or hold decisions and authenticate them through repository review. Record exact row and permitted-use receipts only from that review. |
+| Protected build | The local explicit release build and the Pages-mode guard both rejected the missing 2.1 approval package. The development build remains separate. |
+| Production | After receipt installation, validate and serve the protected artefact, then merge to main, monitor the deployment and review the actual published site. The owner has already authorised publication after the gates pass. [Publication and rollback runbook](release-2.1-publication.md) |
+
+The designated reviewer's decisions are the outstanding approval. Validate the resulting protected artefact before publication. The 2.2 deferrals are settled. [Independent review instructions](bible51-conversational-approval.md)
+
+### Final pre-approval verification
+
+On Node 24 and Linux Chromium 158, the current development source passed **1,040 tests with zero failures or skips**. The development bundle built successfully, and the compiled assets excluded the unapproved exchange marker and preview label and endpoint. All 23 targeted editorial, integration and release-guard tests passed. Six Chromium smoke suites passed on the development bundle, including review and variation navigation, progressive Spectrum, desktop board stability, library restoration, PGN and opening flows. The existing recorded ten-session, 420-ply coaching assessment remains the most recent full authored browser audit because this closure changes documentation only. The approved 2.0.0 build again reopened a saved 2.1 review and exported its annotated PGN byte-for-byte. Approved 2.1 browser and deployment smoke are pending. Physical mobile, Safari and assistive-technology verification belong to the 2.2 scope.
+
+## 13 December development checkpoint and earlier gate decision (historical)
 
 **RELEASE BLOCKED · 13 December 2026.** The owner has authorised the main merge and deployment once the mandatory gates pass. That publication authorisation does not supply independent editorial receipts or settle the proposed scope deferrals. Final implementation [`6d93c4b984e6e480faa3dfa9434834f8a6cba823`](https://github.com/affluendo1/FiveDragons/commit/6d93c4b984e6e480faa3dfa9434834f8a6cba823) is on `development/connected-coach-2.1`. Main remains `5087eb865561c2da293573866842a80b03fe198c`. No production workflow was triggered for 2.1.0.
 
