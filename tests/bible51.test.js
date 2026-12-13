@@ -109,3 +109,46 @@ test('ordinary output rejects notation hidden in markup, entities, events and fa
     assert.deepEqual(out.events, []);
   }
 });
+
+test('required route arguments cannot be omitted even when the template declares matching tokens', () => {
+  for (const patch of [
+    { required_slots: ['attacker_np'], template: '{attacker_np} forks two pieces.' },
+    { required_slots: [], template: 'A fork.' },
+  ]) {
+    const envelope = fixture();
+    Object.assign(envelope.candidates[0], patch);
+    const result = inspect(envelope).rows[0];
+    assert.equal(result.status, 'rejected');
+    assert.ok(result.errors.includes('missing required natural slots for the route'));
+  }
+});
+
+test('fork phrases retain all distinct targets and multiplicity without inventing material gain', () => {
+  const fact = { kind: 'fork', scope: 'geometric', actor: 'b', attacker: { role: 'q', color: 'b' },
+    targets: ['n', 'r', 'b', 'n'].map(role => ({ role, color: 'w' })) };
+  assert.equal(naturalCoachArguments(fact, 'b').targets_np, 'your opponent’s 2 knights, rook and bishop');
+  assert.equal(naturalCoachArguments(fact, 'both').targets_np, 'White’s 2 knights, rook and bishop');
+  assert.equal(naturalCoachArguments({ ...fact, targets: [{ role: 'n', color: 'b' }, ...fact.targets] }, 'b'), null);
+  assert.equal(naturalCoachArguments({ ...fact, targets: [] }, 'b'), null);
+});
+
+test('fixture renderer rebuilds the board fact and rejects forged actor, target and basis', () => {
+  const game = River.fromPGN(readFileSync(new URL('fixtures/connected-coach/comparative.pgn', import.meta.url), 'utf8'));
+  const move = new Chess(game.tiles[27].before).move('d8d4');
+  const fact = coachProposition(move);
+  const row = fixture().candidates[0];
+  assert.ok(renderBible51Fixture(row, fact, 'b'));
+  assert.equal(renderBible51Fixture(row, { ...fact, actor: 'w' }, 'b'), null);
+  assert.equal(renderBible51Fixture(row, { ...fact, targets: [{ role: 'q', color: 'w' }, { role: 'r', color: 'w' }] }, 'b'), null);
+  assert.equal(renderBible51Fixture(row, { ...fact, basis: { ...fact.basis, move: game.tiles[27].lan } }, 'b'), null);
+  assert.equal(renderBible51Fixture(row, { ...fact, basis: undefined }, 'b'), null);
+});
+
+test('ordinary notation gate catches lower-case moves, numbered prose and bidi-obscured moves', () => {
+  for (const token of ['qd4', '1. consider this', 'Q\u202ed4', 'Q\u2066d4']) {
+    assert.equal(containsChessNotation(token), true);
+  }
+  for (const prose of ['The queen can retreat.', 'A pawn can advance.', 'The player has 2 options.']) {
+    assert.equal(containsChessNotation(prose), false);
+  }
+});
