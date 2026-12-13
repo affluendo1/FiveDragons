@@ -1,6 +1,6 @@
 {
   "contract": "bible51-editorial-contract/0.1",
-  "revision": 1,
+  "revision": 2,
   "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
   "routes": [
     {
@@ -23,9 +23,10 @@
         "fork-geometry"
       ],
       "source": [
-        "pavilion/coach-language.js#newThreats"
+        "pavilion/coach-semantics.js#coachProposition",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
       ],
-      "status": "adapter-needed",
+      "status": "supported",
       "positiveFixtures": [
         "fork-ordinary:positive"
       ],
@@ -53,9 +54,10 @@
         "fork-geometry"
       ],
       "source": [
-        "pavilion/coach-language.js#newThreats"
+        "pavilion/coach-semantics.js#coachProposition",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
       ],
-      "status": "adapter-needed",
+      "status": "supported",
       "positiveFixtures": [
         "fork-experimental:positive"
       ],
@@ -82,9 +84,10 @@
         "checkmate-on-board"
       ],
       "source": [
-        "pavilion/coach-language.js#describe"
+        "pavilion/coach-semantics.js#coachProposition",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
       ],
-      "status": "adapter-needed",
+      "status": "supported",
       "positiveFixtures": [
         "mate-ordinary:positive"
       ],
@@ -111,9 +114,10 @@
         "checkmate-on-board"
       ],
       "source": [
-        "pavilion/coach-language.js#describe"
+        "pavilion/coach-semantics.js#coachProposition",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
       ],
-      "status": "adapter-needed",
+      "status": "supported",
       "positiveFixtures": [
         "mate-experimental:positive"
       ],

@@ -214,7 +214,8 @@ const plainCoachPreview = import.meta.env.DEV && typeof location !== 'undefined'
   new URLSearchParams(location.search).get('coach-language') === 'plain';
 
 export function drawMoveGrade(entry, move, preview, dialogue, context) {
-  if (plainCoachPreview && preview !== 'explain') dialogue = conversationalCoach(dialogue, { ...context, move, entry });
+  if (plainCoachPreview && preview !== 'explain') dialogue = conversationalCoach(dialogue, { ...context, move, entry,
+    branch: preview === 'experiment' ? 'experimental' : 'recorded' });
   const panel = id('review-selection');
   const label = move ? reviewGrade(entry) ?? 'Unrated' : null;
   const score = entry?.played?.score;

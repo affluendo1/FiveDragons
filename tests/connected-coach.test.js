@@ -6,9 +6,9 @@ import { conversationalCoach, containsChessNotation } from '../pavilion/coach-la
 
 test('rendered notation detector catches notation, spacing and invisible joins without matching ordinary words', () => {
   for (const text of ['Nxd3+', 'Qh5#', 'e2e4', 'Ng1-f3', '0–0–0', 'exd8=Q+', 'e7e8q',
-    '1.… Nf6 2. e5', '♘f3', 'N\u200bxd3', '♟e7–e8=Q#', 'queen on D4'])
+    '1.… Nf6 2. e5', '♘f3', 'N\u200bxd3', '♟e7–e8=Q#', 'queen on D4', 'Move 14', '♘', '13…'])
     assert.equal(containsChessNotation(text), true, text);
-  for (const text of ['A pawn blocks the file.', 'Checkmate!', 'One move.', 'Nice work!', 'Move 14',
+  for (const text of ['A pawn blocks the file.', 'Checkmate!', 'One move.', 'Nice work!',
     'You’re giving your advanced pawn more protection.', 'Go back and try that again.'])
     assert.equal(containsChessNotation(text), false, text);
 });
