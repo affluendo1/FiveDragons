@@ -3,6 +3,17 @@ import { Chess } from 'chess.js';
 const materialValue = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 const identity = ({ color, square }) => color + ':' + square;
 
+// Compare the complete evidence payload, not just its branch address. Object
+// property order is immaterial; arrays (including prefixes) are ordered.
+function exactEvidence(left, right) {
+  if (left === right) return true;
+  if (!left || !right || typeof left !== 'object' || typeof right !== 'object' ||
+      Array.isArray(left) !== Array.isArray(right)) return false;
+  const keys = Object.keys(left);
+  return keys.length === Object.keys(right).length &&
+    keys.every(key => Object.hasOwn(right, key) && exactEvidence(left[key], right[key]));
+}
+
 // Build a provenance index from a validated starting position and exact
 // moves. Each piece retains its starting square ID through promotion.
 export function createPieceHistory(initialFen, moves, { recordedThrough = moves.length } = {}) {
@@ -80,6 +91,7 @@ export function createPieceHistory(initialFen, moves, { recordedThrough = moves.
     function relationIntervals(attacker, target, fromPly = 0, endPly = through) {
       inScope(fromPly);
       inScope(endPly);
+      if (fromPly > endPly) throw new RangeError('Relation interval runs backwards');
       if (attacker === target) return [];
       const board = walk(fromPly);
       const intervals = [];
@@ -91,13 +103,17 @@ export function createPieceHistory(initialFen, moves, { recordedThrough = moves.
         const active = from && to && new Chess(positions[ply]).attackers(to, board.get(from).color).includes(from);
         if (active) {
           if (!interval) {
-            interval = { fromPly: ply, throughPly: ply, attacker, target, scope: 'geometric' };
+            interval = { fromPly: ply, throughPly: ply, attacker, target, scope: 'geometric',
+              relation: board.get(from).color === board.get(to).color ? 'defence' : 'attack' };
             intervals.push(interval);
           }
           interval.throughPly = ply;
         } else interval = undefined;
       }
-      return intervals;
+      return intervals.map(interval => ({
+        ...interval, historyRoot, branch: prefix.slice(0, interval.throughPly),
+        origin: originAt(interval.throughPly),
+      }));
     }
 
     function captureLink(attacker, target, earlierPly, capturePly) {
@@ -114,8 +130,7 @@ export function createPieceHistory(initialFen, moves, { recordedThrough = moves.
       historyRoot, branch, through, eventAt, relationIntervals, captureLink,
       includes(event) {
         return Number.isInteger(event?.ply) && event.ply > 0 && event.ply <= through &&
-          event.historyRoot?.fen === root && event.historyRoot.version === 1 && event.origin === originAt(event.ply) &&
-          event.branch?.length === event.ply && event.branch.every((move, index) => move === prefix[index]);
+          exactEvidence(eventAt(event.ply), event);
       },
     };
   }
