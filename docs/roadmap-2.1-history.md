@@ -178,3 +178,7 @@ Add future tests beside [intelligence fixtures](../tests/fixtures/intelligence) 
 | Reopen a 2.0 review and inspect late move first | Compare sequential, reverse, shuffled, reload and voice/viewer round trips. Check original PGN, accuracy, graph, cursor, annotations and summary |
 
 Freeze the existing `qe6.pgn` depth-18 results (Catastrophe, Miss, Catastrophe, Best) as a 2.0 baseline. Adjudicate any changes from the stricter Catastrophe policy. [Grading research](roadmap-2.1-engine.md#stricter-catastrophe-eligibility) Preserve `complete.pgn` comparisons including Good for Nd3+, Miss for Rxf5 and Best for Rxg1 at their recorded settings. Do not generalise those grades across depths.
+
+## Future clock provenance
+
+Key recorded clock samples by original game and exact ply. Keep player side separate from orientation, track missing and estimated states, and clip clock access at the experiment prefix. Restoring recorded history restores the matching frozen clock state. [Clock timeline](roadmap-2.1-spectate.md#historical-clock-timeline)

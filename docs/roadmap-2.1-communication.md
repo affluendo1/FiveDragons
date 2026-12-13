@@ -52,3 +52,7 @@ Start with the existing comparative case, the controlled and stress sets, termin
 ## Editorial decision and rollback
 
 Keep immutable Bible submissions, the approved package and its audit trail. Try a focused v5 derivative for wording-specific failures, plus typed vocabulary and the deterministic realiser where placeholders or routing cause systemic failures. A substantial grammar overhaul can change the slot contract even with reused prose. Consider a new version only if the measured contract and migration evaluation show v5 versioning cannot support the required output cleanly. Base commissioning on uncovered natural lessons. Approve the exact changed derivatives, use guards and labelled examples before activating anything. A route rollback within a 2.1 candidate must use a tested clean fallback. Full rollback restores the matching pre-2.1 release as a separate version. [Runtime contract](coach-v5-runtime-contract.md) · [History and Bible inventory](roadmap-2.1-history.md)
+
+## Future clock-aware lessons
+
+A time observation requires a source-bound clock sample or verified elapsed derivation, a relevant time control and a proven chess outcome. Keep timing subordinate to the main teaching point and avoid psychological inference or causal claims about an error. Use the notation-free renderer and existing approval controls. [Clock intelligence](roadmap-2.1-spectate.md#time-management-lessons)

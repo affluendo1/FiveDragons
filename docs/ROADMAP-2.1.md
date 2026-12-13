@@ -10,7 +10,7 @@ The supplied comparison covered 37 plies of GM_Affluendo versus Abdel22367. It r
 
 ## Baseline and scope
 
-Fetched `main` at `5087eb865561c2da293573866842a80b03fe198c` and confirmed the preceding planning revision `a2ae2db412ede771286e98b3305583db9ee68682` before revising. This is a documentation change on `planning/connected-coach-2.1`. The 2.0.0 reference contains 4,058 canonical authored components, 1,500 approved substantive templates, nine approved formatting records and 94 approved routes. The package hash is `74e664c06f0a95bfe3717615f8deefd85d31a75a8beb824751afc19615fcf8c2`. The release report records 974 passing tests, 3,865 opening records and 315 scenario contracts. Preserve deterministic local delivery, four voices, existing review controls, library/PGN compatibility and fingerprinted approval and rollback. [Release record](release-readiness.md) · [Approved policy](../release/policy.json) · [Released benchmark](intelligence-benchmarks.md)
+Fetched `main` at `5087eb865561c2da293573866842a80b03fe198c` and confirmed the preceding planning revision `a2ae2db412ede771286e98b3305583db9ee68682` before revising. The Spectate expansion follows planning commit `59ceb24294b7c7b54ab25169592f584d67dbc4db`. The existing programme moves to `development/connected-coach-2.1` for tested implementation. The 2.0.0 reference contains 4,058 canonical authored components, 1,500 approved substantive templates, nine approved formatting records and 94 approved routes. The package hash is `74e664c06f0a95bfe3717615f8deefd85d31a75a8beb824751afc19615fcf8c2`. The release report records 974 passing tests, 3,865 opening records and 315 scenario contracts. Preserve deterministic local delivery, four voices, existing review controls, library/PGN compatibility and fingerprinted approval and rollback. [Release record](release-readiness.md) · [Approved policy](../release/policy.json) · [Released benchmark](intelligence-benchmarks.md)
 
 | Disposition | Roadmap coverage |
 | --- | --- |
@@ -22,6 +22,10 @@ Fetched `main` at `5087eb865561c2da293573866842a80b03fe198c` and confirmed the p
 | Deferred | Blanket deeper searches, bulk writing, migration of original game data, and the previous future projects. Advanced studies, opening/gambit/endgame academies, training and player analytics, authorised competitive play and conversational AI remain separate |
 
 Previous development reports and inventories remain historical references. The original roadmap remains available at its planning commit. Its detailed contracts, fixture matrix and Bible inventory are carried into the linked design. [Historical evidence design](roadmap-2.1-history.md)
+
+## Spectate and clock intelligence
+
+Plan a delayed/public spectator board, opt-in game following and review preparation after confirmed completion. Where supported only by archives, show completed games when available. Add historical clocks independently, with clear provenance and no invented readings. Plan in-app completion notices first. Push, ongoing participant precomputation and independent spectator analysis require their own provider and feasibility gates. Continue engine, classification, coaching and site quality without waiting for live integrations. [Spectate, following, notifications and clocks](roadmap-2.1-spectate.md)
 
 ## Decision flow
 
@@ -45,6 +49,7 @@ Phase 0 freezes the baseline while three tracks start in parallel. Engine reliab
 | Communication and vocabulary | Inventory rendered legacy, catalogue and dynamic output. Define natural propositions, editorial rubric, tier boundary and validator now | Integration with new tactics and history requires typed proof fields. Independently approve any changed dialogue and use |
 | Review state and quality | Root-return fix from current replay model, mobile reproduction and site-wide issue inventory | Home/Profile navigation uses the proven view lifecycle. Engine changes must pass cancellation cases |
 | Local profile and Home | Official API and browser feasibility, guest flow and shell design, two provider contracts | Use existing validated import and saved-review reuse. Release only after both providers work through supported paths |
+| Spectate and clock intelligence | Provider feasibility, passive feeds, opt-in following, completed imports and historical clocks | Live capability and notices remain separate future work. Clock ingestion can start with lawful recorded data and the timeline contract |
 | Engine, classification and evidence | Reproduce released grades and benchmark, add shared source and proof records | Compare verified scores before recalibration. Rendered language and new UI receive evidence by versioned interfaces |
 
 [Communication specification](roadmap-2.1-communication.md) · [Application quality plan](roadmap-2.1-quality.md) · [Profile and Home design](roadmap-2.1-profiles.md)

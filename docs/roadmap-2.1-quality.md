@@ -49,3 +49,7 @@ Run on 320, 390, 844-landscape and 1366 CSS pixels, real iOS Safari and Android 
 | Performance and reliability | Cold/warm loads, slow devices, cancellation stress, storage reopen/repair, worker memory, large games, long sessions and network isolation |
 
 Extend `scripts/review-library-interface.py`, `importer-interface.py`, `release-interface.py` and worker tests using small deterministic fixtures plus separate live provider smoke tests. Add visual comparisons for hardest layout states and use assertions for state. Gate by reproducibility and severity before release. Scope rollback by independent commits where possible and rehearse restoring a coherent older shell and its assets. Confirm review storage, PGNs and method versions remain readable after either rollout direction.
+
+## Future clock and feed regressions
+
+Restore clocks at the exact recorded anchor with commentary and board state. Include delayed feeds, reconnects, wrong stream generation, duplicate final events, late archival completion and suspended worker resumption. Keep separate guest/manual review tests when all provider flags are off. [Spectate design](roadmap-2.1-spectate.md)
