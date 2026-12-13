@@ -1,0 +1,39 @@
+{
+  "edition": "5.1-editorial-candidate.5-conversational.1",
+  "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
+  "release_baseline": "5087eb865561c2da293573866842a80b03fe198c",
+  "candidate1_validation_commit": "2adc79f1aa770f1d540f7fa2ae95cd2baf3c2f1d",
+  "candidate2_validation_commit": null,
+  "candidate2_capability_reference": "eca965e98af1b0aa9ffffaf5cf263b59cb8aa793",
+  "current_engineering_branch": "development/connected-coach-2.1",
+  "current_engineering_commit": "3f990e0d26af0a7e7cb2cb47e795ca4dd05981b6",
+  "capability_revision": 6,
+  "candidate2_archive_sha256": "1d31c68c6a2802499dae641d35ffbb6b50db23b39b158de13d0770f8ccb99f3c",
+  "candidate1_archive_sha256": "170bdba04acf95b73e43f9bdd9637ae8ddd21d4d154920a780682190ef16bc63",
+  "writer_kit_sha256": "8a49a31ddc81e384b8bbbf5926fd1e4d1fca61e200e701a551f741f9471b2a18",
+  "engineering_git_blobs": {
+    "docs/bible51-capabilities.json": "965fb32682b1bf79e7441e856d74dd26a5f94ea9",
+    "docs/bible51-slots.json": "79a3d2a49ca9fb036b87a0c0a85c657ced0860f5",
+    "docs/bible51-editorial-exchange.schema.json": "3cb18cea0d383680c460eaf2eb143d5a3d189766",
+    "docs/bible51-integration.md": "007f3b9b6dcac1ee760f3d3db8d17b1d5d3f1560",
+    "docs/connected-coach-development.md": "69eeb53be4c8fa4b5a087a1e9688f7a089cee778",
+    "scripts/bible51-candidate.mjs": "8566a5411fdd67db2e41b84f49f46385973d6ed8",
+    "pavilion/coach-semantics.js": "5b7b36e3fa1fd05a9899ecef3defc992d9c4931e",
+    "pavilion/coach-language.js": "da145ddfefdc792b4f427f2f003e77840568c0c8",
+    "pavilion/piece-history.js": "01cdf9d7d78ad450f8526c70eca4cc9324cfba1d",
+    "tests/bible51.test.js": "00b4bc61669410748e6def6e7b64e09e57dac548",
+    "tests/fixtures/connected-coach/comparative.pgn": "3e4da819c7c6d682638f8374872ada6bc6b6b6c4"
+  },
+  "verification": "Predecessor manifest verified; capability revision 6 inherited unchanged. Static and fixed-fixture checks rerun; no actual engineering suite or fresh remote verification.",
+  "candidate3_archive_sha256": "ed3f927bfa097c3709f473aeb71819e08969746394236503784344ce6029c2eb",
+  "canonical_source_sha256": {
+    "v5-scenario-manifest.json": "9bb678ec4c175885e59cdb1834af59c48763698c014320c41579c30a24a7b904",
+    "dialogue-library-v5.json": "0c921c279fac3979ca40fe46ad4a4ce3c1a2d681280c9006ffd5c3a1f9fc87ca"
+  },
+  "candidate4_archive_sha256": "1a159b52dc059f38e4d1d6254f03233795f21e7009cf2a0a7fd028c84cb72782",
+  "initial_engineering_commit": "354d404e5c3aab791eb49e24cd2ec266e61fc5b2",
+  "candidate5_archive_sha256": "5f9e39a0b1afa4ec8978f81f79d3e0a73f9e9c5a4df22e8c65a14aae43383294",
+  "candidate5_exchange_sha256": "7d8b092db1e45b7302fa2abe68ab6be2e5608de5eab45d0d1de46b69e00fce5c",
+  "predecessor_archive_sha256": "07661196e92e8f67d496bee1fdcbe1e44c06394a5d540128847305d7672fabbd",
+  "predecessor_exchange_sha256": "eff625e1ed68ef82f02dd1c376a20dab0e0e378ff61ec683634133f2ed36bbf6"
+}

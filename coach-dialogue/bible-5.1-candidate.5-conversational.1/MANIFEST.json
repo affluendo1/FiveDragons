@@ -1,0 +1,438 @@
+{
+  "package": "BestMove Coach Dialogue Bible 5.1",
+  "edition": "5.1-editorial-candidate.5-conversational.1",
+  "approval": "unapproved",
+  "activation": "disabled",
+  "contract": "bible51-editorial-contract/0.1",
+  "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
+  "released_baseline_commit": "5087eb865561c2da293573866842a80b03fe198c",
+  "current_engineering_commit": "3f990e0d26af0a7e7cb2cb47e795ca4dd05981b6",
+  "capability_revision": 6,
+  "capability_blob": "965fb32682b1bf79e7441e856d74dd26a5f94ea9",
+  "counts": {
+    "canonical": 4058,
+    "previous": 1710,
+    "total": 2433,
+    "new": 723,
+    "exchange": 2433,
+    "pending": 0,
+    "dispositions": {
+      "retained": 1673,
+      "revised": 37
+    },
+    "status": {
+      "compatible": 139,
+      "adapter-needed": 1312,
+      "evidence-needed": 978,
+      "blocked": 4
+    },
+    "surfaces": {
+      "ordinary": 1209,
+      "experimental": 128,
+      "explain-prose": 1028,
+      "summary": 68
+    },
+    "new_surfaces": {
+      "ordinary": 283,
+      "explain-prose": 400,
+      "experimental": 24,
+      "summary": 16
+    },
+    "voices": {
+      "enthusiastic": 611,
+      "analytical": 611,
+      "uninterested": 601,
+      "uninterested-but-interested": 610
+    },
+    "new_voices": {
+      "enthusiastic": 182,
+      "analytical": 182,
+      "uninterested": 177,
+      "uninterested-but-interested": 182
+    },
+    "scenarios": 157,
+    "pools": 425,
+    "single_variant_pools": 310,
+    "old_single_pools_expanded": 26,
+    "canonical_new_review": 281,
+    "canonical_revisited": 99,
+    "canonical_review_dispositions": {
+      "held-reviewed": 273,
+      "consolidated": 107
+    },
+    "canonical_dispositions": {
+      "split": 8,
+      "revised": 414,
+      "consolidated": 207,
+      "blocked": 2470,
+      "held-reviewed": 305,
+      "retire-from-candidate": 653,
+      "retained": 1
+    },
+    "canonical_with_lineage": 630,
+    "ordinary_experimental_matrix_rows": 215,
+    "matrix_with_authored_explain": 198,
+    "manifest_scenarios": 315,
+    "exact_duplicate_drafts_excluded": 5,
+    "punctuation_revision": {
+      "previous_total": 2433,
+      "total": 2433,
+      "added": 0,
+      "removed": 0,
+      "revised": 396,
+      "retained": 2037,
+      "canonical_records_newly_reviewed": 0
+    },
+    "conversational_revision": {
+      "previous_total": 2433,
+      "total": 2433,
+      "added": 0,
+      "removed": 0,
+      "revised": 583,
+      "retained": 1850,
+      "canonical_records_newly_reviewed": 0,
+      "revised_by_voice": {
+        "enthusiastic": 102,
+        "analytical": 375,
+        "uninterested": 59,
+        "uninterested-but-interested": 47
+      },
+      "revised_by_surface": {
+        "ordinary": 173,
+        "experimental": 18,
+        "explain-prose": 377,
+        "summary": 15
+      }
+    }
+  },
+  "validation": {
+    "schema": "passed",
+    "lineage_and_source_preservation": "passed",
+    "static_registry": {
+      "table_eligible": 139,
+      "quarantined": 2294
+    },
+    "static_conflicts": 0,
+    "structural_screen_errors": 0,
+    "synthetic_interpolations": 7299,
+    "synthetic_notation_errors": 0,
+    "missing_argument_set_checks": 5226,
+    "session_reviewed_plies": 108,
+    "session_voice_perspective_pairs": 1296,
+    "session_rendered_lines": 2592,
+    "session_exact_repeats_within_8": 3,
+    "fixed_fixture_control_assertions": [
+      "ply 24 correct bishop/knight roles",
+      "ply 22 wrong-role negative control",
+      "ply 18 not ply 17 guard event",
+      "incomplete interval does not remove queen-taker",
+      "complete interval removes queen-taker",
+      "interval net four points",
+      "queen retreat no immediate capture",
+      "queen was legally capturable before retreat",
+      "quiet pawn move is not recapture",
+      "actual recapture same identity",
+      "stalemate differs from checkmate",
+      "promotion check differs from noncheck"
+    ],
+    "engineering_runtime_executed": false,
+    "independent_approval": false,
+    "limitations": "No chess.js dependency, engine searches, actual inspector or renderer, browser or full runtime suite. Synthetic interpolation is not proof of grammar or chess meaning. Fixed replay supports supplied moves only; no en passant/general generator. Exact repeats measured within each fixture, not across games. No simulated silence.",
+    "edition": "5.1-editorial-candidate.5-conversational.1",
+    "all_candidate_ids_preserved": true,
+    "non_template_fields_identical": true,
+    "placeholder_multisets_identical": true,
+    "protected_files_identical": 19,
+    "new_route_local_normalised_duplicates": 0,
+    "modified_templates": 583,
+    "unchanged_templates": 1850,
+    "new_templates": 0,
+    "removed_templates": 0,
+    "session_before_after_lines": 2592,
+    "session_changed_lines": 648,
+    "session_changed_selections": 0,
+    "exclamation_counts_not_increased_per_template": true,
+    "baseline_repeats_within_8": 3
+  },
+  "source_git_blobs": {
+    "docs/bible51-capabilities.json": "965fb32682b1bf79e7441e856d74dd26a5f94ea9",
+    "docs/bible51-slots.json": "79a3d2a49ca9fb036b87a0c0a85c657ced0860f5",
+    "docs/bible51-editorial-exchange.schema.json": "3cb18cea0d383680c460eaf2eb143d5a3d189766",
+    "docs/bible51-integration.md": "007f3b9b6dcac1ee760f3d3db8d17b1d5d3f1560",
+    "docs/connected-coach-development.md": "69eeb53be4c8fa4b5a087a1e9688f7a089cee778",
+    "scripts/bible51-candidate.mjs": "8566a5411fdd67db2e41b84f49f46385973d6ed8",
+    "pavilion/coach-semantics.js": "5b7b36e3fa1fd05a9899ecef3defc992d9c4931e",
+    "pavilion/coach-language.js": "da145ddfefdc792b4f427f2f003e77840568c0c8",
+    "pavilion/piece-history.js": "01cdf9d7d78ad450f8526c70eca4cc9324cfba1d",
+    "tests/bible51.test.js": "00b4bc61669410748e6def6e7b64e09e57dac548",
+    "tests/fixtures/connected-coach/comparative.pgn": "3e4da819c7c6d682638f8374872ada6bc6b6b6c4"
+  },
+  "candidate4_archive_sha256": "1a159b52dc059f38e4d1d6254f03233795f21e7009cf2a0a7fd028c84cb72782",
+  "exchange_sha256": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "sha256": "923645fc3ab146816d16cbaa99a0ef088e845ec4624f82d888ee462ef5b9c7fb",
+      "bytes": 1653
+    },
+    {
+      "path": "approval-fingerprints.csv",
+      "sha256": "cd12bb630347d856135239486b225107c9caea9fd6e1b3c35a18bfb01dbfe555",
+      "bytes": 672316
+    },
+    {
+      "path": "audit-counts.json",
+      "sha256": "24e3024b30bcb08a74733906f7e2720dc0a849bc8d7dd86cf2d0ffdd8d8b372e",
+      "bytes": 2100
+    },
+    {
+      "path": "before-after-conversational.md",
+      "sha256": "df8e3875f620c1970cf52715997882ee48d7f47a478b52ed9c7073352c54c4ee",
+      "bytes": 13443
+    },
+    {
+      "path": "before-after-punctuation.md",
+      "sha256": "467abc6426973f3a1daaa5506fc7e88f17b39391510b7c3592c54c0aab496602",
+      "bytes": 5327
+    },
+    {
+      "path": "candidate-review-ledger.csv",
+      "sha256": "cbebdb7991e779a5bb80476ce41b48000dd94432f1863ae739c6f2d88da3ed4a",
+      "bytes": 1140920
+    },
+    {
+      "path": "candidate5-canonical-review-history.csv",
+      "sha256": "92b2e41ef4821a2f45e183b8bc76c47627d565024ae358e9a2db6df2f73b2e0a",
+      "bytes": 135180
+    },
+    {
+      "path": "changelog.json",
+      "sha256": "fabca4f459d1936c1a66ee19b06b1c7d8dc821d6eb7daa7c30cfb277da2725ed",
+      "bytes": 1687209
+    },
+    {
+      "path": "classification-objectives.csv",
+      "sha256": "a21aaa4ed3e7a80fa461e05ac2458b43cdc1381c6436019069d2b393e1e1748d",
+      "bytes": 2841
+    },
+    {
+      "path": "comparative-anonymised.pgn",
+      "sha256": "050c96ffb04c59e7ec39c2c1cddeeca60d303090fbad6ca5fa129a931b1314a7",
+      "bytes": 397
+    },
+    {
+      "path": "complete-editorial-catalogue.json",
+      "sha256": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+      "bytes": 2415714
+    },
+    {
+      "path": "contract/EDITORIAL-EXCHANGE.schema.json",
+      "sha256": "3097f0d25964a38de79dfff6db73f59e9a68ea98081132f44625aa8b19efb7c1",
+      "bytes": 4289
+    },
+    {
+      "path": "contract/bible51-capabilities.json",
+      "sha256": "5d4150bbbb90395577c885a4b5ae44eff5e228a01d0d1e3ffa4cc6176ae74d6f",
+      "bytes": 9590
+    },
+    {
+      "path": "contract/slots.json",
+      "sha256": "5bba66e95965391fb13e1880b56171e0c51b764d35e74c2c4ef92c07c3afb283",
+      "bytes": 3772
+    },
+    {
+      "path": "conversational-editorial-review.md",
+      "sha256": "d57673e825f890d5b53e4d537b0248e01cef5c4fd4589de45080d8dd51aaaf12",
+      "bytes": 2271
+    },
+    {
+      "path": "conversational-revision-counts.csv",
+      "sha256": "89740617d44fcb1fc856a9f3e4c6a6a2a4d143ffe8006441b827afa3f6c58f74",
+      "bytes": 912
+    },
+    {
+      "path": "dialogue-bible-v5.1-candidate.md",
+      "sha256": "e705ef872bd1bd11bc2f26b3d5335e6e0d03a81b98f91c21cfa5f992bd8b0a4f",
+      "bytes": 620225
+    },
+    {
+      "path": "dialogue-library-v5.1-candidate.json",
+      "sha256": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+      "bytes": 2415714
+    },
+    {
+      "path": "diversity-audit.csv",
+      "sha256": "ddc8fdd757548cd3d079e2a3374164c882cafcad5fb5a91f5ea5fdb54e875262",
+      "bytes": 55709
+    },
+    {
+      "path": "editorial-architecture.md",
+      "sha256": "515ec6c57e4dedc5d415d94683ed40a0d61f5b817091de9b7fe697933428dcfd",
+      "bytes": 5839
+    },
+    {
+      "path": "editorial-review.md",
+      "sha256": "1aa139450431c605d0d716a7e23e3ddc2971ea74028ebc11cbb3f04ad439732f",
+      "bytes": 4123
+    },
+    {
+      "path": "emotional-delivery-requests.json",
+      "sha256": "8c3bdf854ca595187630a30863fafacf0cf45e84410027299689ff489134d7fa",
+      "bytes": 32062
+    },
+    {
+      "path": "engineering-handoff.md",
+      "sha256": "f7e2adba0c5b6df7465b7a2d82c7f7e017c00536d6b79d54a910afdc88e22364",
+      "bytes": 2701
+    },
+    {
+      "path": "factual-regression-audit.md",
+      "sha256": "4869780e45b056d05ecf888ceea74fc89d8ba16d665ec91df1afc70629f5b698",
+      "bytes": 2094
+    },
+    {
+      "path": "fixed-fixture-replay-report.json",
+      "sha256": "5729002013cc802bb7b748a27d6b865e43549209a07c48238cde35348d22aac3",
+      "bytes": 1572
+    },
+    {
+      "path": "fixture-expectations.json",
+      "sha256": "be18c3c84da21b451618f9de339ef3bda63dba9fa2c1514984b69acb5d6b8d96",
+      "bytes": 475846
+    },
+    {
+      "path": "independent-approval-packet.md",
+      "sha256": "87eaafc37034a46728fb7d66320c11de21cb2ba5bc9545c5f7d565d03427e7cc",
+      "bytes": 2406
+    },
+    {
+      "path": "individual-review-ledger.csv",
+      "sha256": "a08851779963aaa62a5e23acd79376f848bc651e7b5bbdbfdc607481930da184",
+      "bytes": 165529
+    },
+    {
+      "path": "integration-priority.csv",
+      "sha256": "2372a4189ed20f00c0163a80019238a2656f3483f08565a699a4e96a978d7ff4",
+      "bytes": 316806
+    },
+    {
+      "path": "length-report.csv",
+      "sha256": "83c7fbdea7a7fc375617451834df3860d05d3e5ea42273e774449545bc8f8973",
+      "bytes": 690
+    },
+    {
+      "path": "migration-map.json",
+      "sha256": "1278a676a139189336e0d6c8370312c6cac6e43abe77b79d0dcc01cfd4e6704a",
+      "bytes": 985542
+    },
+    {
+      "path": "modified-candidate-ids.csv",
+      "sha256": "ec7ea0da09e81791bf81db0df4e50db0bafbf88244c1fea7edb9ec3eaf00f784",
+      "bytes": 309605
+    },
+    {
+      "path": "new-proof-pools.json",
+      "sha256": "29d6a725c1a892e9423a25d4e1df963d81a1760991bc317e422a43d694e3c79f",
+      "bytes": 63910
+    },
+    {
+      "path": "ordinary-explain-coverage.csv",
+      "sha256": "dd462d62ca0c7cfd61d04027c3082c4bbb570fb7854553b1300a10768a5c7c06",
+      "bytes": 309716
+    },
+    {
+      "path": "ordinary-explain-paired-examples.json",
+      "sha256": "c7571299819c9fa2b8ac9a993c8cc2a2acacb4fba9cbf746b7b10000b94bc367",
+      "bytes": 840358
+    },
+    {
+      "path": "outstanding-canonical-ids.csv",
+      "sha256": "5f0135b6e63ecae1eff7e84a207b178b8496adf2c9269365028253eae50a17e9",
+      "bytes": 676709
+    },
+    {
+      "path": "pending-narrower-routes.json",
+      "sha256": "8a037985918e761a422c01195d44d93a9b1aa93c541f01f0ea99719eed549ebd",
+      "bytes": 134
+    },
+    {
+      "path": "punctuation-editorial-review.md",
+      "sha256": "7a078d74efc48401a7eba58bb455ab9d57033102282cb888c18a55e617135e40",
+      "bytes": 2252
+    },
+    {
+      "path": "punctuation-statistics.csv",
+      "sha256": "f93568d594d1c13f3933c770cd7d2eaacb78db2dbdc70dfd1dcca88e7aea4052",
+      "bytes": 1474
+    },
+    {
+      "path": "punctuation-statistics.json",
+      "sha256": "40ebcc0286683bf34c3dc62a137b90dc582ebf324044d74a7c116ff7d391ed75",
+      "bytes": 10175
+    },
+    {
+      "path": "release-scenario-dispositions.csv",
+      "sha256": "c781f5a80e202f920640530b86082641a8f5153272e5be5427f54ae43cad3471",
+      "bytes": 78946
+    },
+    {
+      "path": "rendered-examples.json",
+      "sha256": "d18a71a806c19dc5ccf4a774df0a9e2b110d940fee93078442b4ed82c016680c",
+      "bytes": 2923267
+    },
+    {
+      "path": "scenario-coverage.csv",
+      "sha256": "c781f5a80e202f920640530b86082641a8f5153272e5be5427f54ae43cad3471",
+      "bytes": 78946
+    },
+    {
+      "path": "semantic-slot-requests.json",
+      "sha256": "55b43db899865206931861e062a9b13f0764eb2007585a6b1f152067edb8e2d4",
+      "bytes": 402361
+    },
+    {
+      "path": "session-before-after.json",
+      "sha256": "326cba52d0b014cc31d19060884bd88ee6cfc5cb59ce0a6bb8931f14324bf0e2",
+      "bytes": 1714247
+    },
+    {
+      "path": "session-demonstrations.json",
+      "sha256": "5ed6d2103d1b4d8e3a44ebf4021d541f882ae97613ad8645c95db1512deb8331",
+      "bytes": 767380
+    },
+    {
+      "path": "session-punctuation-statistics.csv",
+      "sha256": "6bb38344af370faa54990e5235ac64760659b090685a7e48a60fb6a5b9e12c7d",
+      "bytes": 7334
+    },
+    {
+      "path": "source-audit.csv",
+      "sha256": "43293624a10e3ce28e86e7912ff567b69dddc83876a28d3520b8b476e8ccc888",
+      "bytes": 3265191
+    },
+    {
+      "path": "source-snapshot.json",
+      "sha256": "e6730283008d6d2ab87413048515d44f476b0dce6ddfa9849f29405435e0ead2",
+      "bytes": 2889
+    },
+    {
+      "path": "tools/screen_candidates.py",
+      "sha256": "b87169a1ee8b36834e6940bf843ff01d2bc19cca9e4709ab4635f6f1de460f27",
+      "bytes": 4519
+    },
+    {
+      "path": "validation-report.json",
+      "sha256": "ae8377257768f655327005264f4ad2856e8174d1ac6d891af40d8d6a340971ba",
+      "bytes": 2009
+    },
+    {
+      "path": "verify-board-fixtures.mjs",
+      "sha256": "8ef9ff13c3c85dafc392991bdb52b1cffd9539825c0bc8ae28d8c69327deff30",
+      "bytes": 6189
+    }
+  ],
+  "candidate5_archive_sha256": "5f9e39a0b1afa4ec8978f81f79d3e0a73f9e9c5a4df22e8c65a14aae43383294",
+  "candidate5_exchange_sha256": "7d8b092db1e45b7302fa2abe68ab6be2e5608de5eab45d0d1de46b69e00fce5c",
+  "predecessor_archive_sha256": "07661196e92e8f67d496bee1fdcbe1e44c06394a5d540128847305d7672fabbd",
+  "predecessor_exchange_sha256": "eff625e1ed68ef82f02dd1c376a20dab0e0e378ff61ec683634133f2ed36bbf6"
+}

@@ -1,0 +1,71 @@
+{
+  "sessions": [
+    {
+      "name": "Comparative prefix",
+      "plies": 40,
+      "all_voice_view_pairs": 40
+    },
+    {
+      "name": "Beginner recapture and development",
+      "plies": 6,
+      "all_voice_view_pairs": 6
+    },
+    {
+      "name": "Positional opening",
+      "plies": 10,
+      "all_voice_view_pairs": 10
+    },
+    {
+      "name": "Short tactical mate",
+      "plies": 4,
+      "all_voice_view_pairs": 4
+    },
+    {
+      "name": "Endgame passer and promotion",
+      "plies": 3,
+      "all_voice_view_pairs": 3
+    },
+    {
+      "name": "Extended Ruy Lopez prefix",
+      "plies": 17,
+      "all_voice_view_pairs": 17
+    },
+    {
+      "name": "Tactical Italian prefix",
+      "plies": 16,
+      "all_voice_view_pairs": 16
+    },
+    {
+      "name": "Scholar mate complete",
+      "plies": 7,
+      "all_voice_view_pairs": 7
+    },
+    {
+      "name": "Promotion with check",
+      "plies": 1,
+      "all_voice_view_pairs": 1
+    },
+    {
+      "name": "Stalemate fixture",
+      "plies": 1,
+      "all_voice_view_pairs": 1
+    },
+    {
+      "name": "Bare kings fixture",
+      "plies": 1,
+      "all_voice_view_pairs": 1
+    },
+    {
+      "name": "Experimental fork",
+      "plies": 1,
+      "all_voice_view_pairs": 1
+    },
+    {
+      "name": "Experimental recapture",
+      "plies": 1,
+      "all_voice_view_pairs": 1
+    }
+  ],
+  "gaps": [],
+  "limits": "Fixed fixture board replay only; no full chess.js, engine, integrated runtime, en passant or general legal generator. No claim of universal coverage or protected silence testing."
+}

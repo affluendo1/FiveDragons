@@ -1,0 +1,5 @@
+# BestMove Coach Dialogue Bible 5.1 — Editorial Candidate.5
+
+2433 unapproved templates. Start with `editorial-review.md`, `engineering-handoff.md`, `independent-approval-packet.md` and `audit-counts.json`. The complete readable Bible and machine catalogue are additive. `ordinary-explain-coverage.csv` is the mapping, `release-scenario-dispositions.csv` covers all 315 original scenarios, `source-audit.csv` and `migration-map.json` account for all 4,058 records. `candidate5-canonical-review-history.csv` contains 380 individual decisions. `session-demonstrations.json` contains fixed-fixture examples, not runtime output. `validation-report.json` separates static, synthetic and replay checks. Original Candidate.4 and earlier versions are nested in `references/Candidate.4.zip` at the outer archive level.
+
+Release readiness is incomplete: 2,470 unreviewed canonical records, 305 reviewed holds, 158 scenario families without candidate replacements, 310 single-variant pools, 17 broad Explain gaps, no exchange-supported Explain or summary, no actual runtime verification or independent approval. No activation or deployment.
