@@ -3,16 +3,16 @@ import { coachProposition, realiseCoachProposition } from './coach-semantics.js'
 // Coordinate tokens are excluded as well. Word boundaries protect ordinary
 // text such as "a pawn", "checkmate", and normal words containing a digit.
 const square = '[a-hA-H][1-8]';
-const piece = '[KQRBNP♔♕♖♗♘♙♚♛♜♝♞♟]';
+const piece = '[KQRBNPkqrbnp♔♕♖♗♘♙♚♛♜♝♞♟]';
 const move = '(?:[O0o](?:[- ]?[O0o]){1,2}|(?:' + piece + '?)(?:' + square + '|[a-hA-H1-8])?' +
   '(?:[-x:×]?)' + square + '(?:=?[QRBNqrbn])?(?:[+#]{1,2})?)';
 const notation = new RegExp('(?<![\\p{L}\\p{N}_])' + move + '(?![\\p{L}\\p{N}_])', 'u');
 
 export function containsChessNotation(text) {
   if (typeof text !== 'string') return false;
-  const normalised = text.normalize('NFKC').replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/gu, '')
+  const normalised = text.normalize('NFKC').replace(/[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/gu, '')
     .replace(/[\u2010-\u2015\u2212]/gu, '-');
-  return notation.test(normalised) || /[♔-♟]|(?:^|\s)\d+\s*(?:\.{2,3}|…)|\b(?:move|ply)\s+\d+\b/iu.test(normalised);
+  return notation.test(normalised) || /[♔-♟]|(?:^|\s)\d+\s*(?:\.{1,3}|…)(?=\s|$|[A-Za-z♔-♟])|\b(?:move|ply)\s+\d+\b/iu.test(normalised);
 }
 
 const neutral = 'I don’t have a clear explanation for this position yet.';
