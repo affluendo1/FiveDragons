@@ -28,8 +28,10 @@ const metrics = Object.fromEntries(voices.map(voice => [voice, {
   shortenedToUncertainty: 0, replacedByFact: 0, silent: 0, absenceRetained: 0,
   eventsBefore: 0, eventsAfter: 0, eventNotation: 0,
   eligible: 0, delivered: 0, empty: 0, announcement: 0, typed: 0, typedSpecific: 0, lowInformationProxy: 0,
-  exactRepeatWithinEight: 0, nearRepeatWithinEight: 0, explainSameFact: 0, explainChecked: 0,
+  exactRepeatWithinEight: 0, nearRepeatWithinEight: 0, exactRepeatInGame: 0,
+  explainSameFact: 0, explainChecked: 0, typedRootMatch: 0, compactTyped: 0, compactUntyped: 0,
 }]));
+const wordLengths = Object.fromEntries(voices.map(voice => [voice, []]));
 const samples = [];
 const firstRender = [];
 const examples = {};
@@ -54,11 +56,12 @@ for (const name of games) {
     for (const viewer of ['w', 'b', 'both']) {
       const plan = planCoachReview(entries, game.tiles, game.headers, viewer, voice);
       const recent = [];
+      const previouslyUsed = new Set();
       for (const [index, message] of plan.messages.entries()) {
         const move = game.tiles[index], previous = game.tiles[index - 1], entry = entries[index];
         const context = { move, previous, entry, viewer };
         const start = performance.now();
-        const preview = renderer.conversationalCoach(message, context);
+        const preview = renderer.conversationalCoach({ ...message, trace: {} }, context);
         const elapsed = performance.now() - start;
         samples.push(elapsed);
         if (voice === voices[0] && viewer === 'w') firstRender.push(elapsed);
@@ -87,6 +90,11 @@ for (const name of games) {
         if (!preview.text) { count.empty++; continue; }
         count.delivered++;
         const key = normalise(preview.text);
+        const words = preview.text.match(/[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+        wordLengths[voice].push(words);
+        if (words <= 5) count[preview.semantic ? 'compactTyped' : 'compactUntyped']++;
+        if (previouslyUsed.has(key)) count.exactRepeatInGame++;
+        previouslyUsed.add(key);
         if (recent.includes(key)) count.exactRepeatWithinEight++;
         else if (recent.some(other => near(other, key))) count.nearRepeatWithinEight++;
         recent.push(key);
@@ -99,6 +107,9 @@ for (const name of games) {
         }
         const { kind } = preview.semantic;
         count.typed++;
+        const proposition = preview.trace?.naturalProposition;
+        if (proposition?.basis?.before === move.before && proposition.basis.move === move.lan &&
+            proposition.actor === move.color && proposition.branch === 'recorded') count.typedRootMatch++;
         if (!basic.has(kind) || preview.semantic.materialDetail) count.typedSpecific++;
         else count.lowInformationProxy++;
         mechanisms[kind] = (mechanisms[kind] ?? 0) + 1;
@@ -129,6 +140,6 @@ for (const spoken of Object.values(perspectives)) {
 console.log(JSON.stringify({ cohort: holdout ? 'game-disjoint holdout' : 'frozen', games: games.length,
   gameNames: games, ...(holdout && { engine: holdout.id, depth: holdout.depth }), metrics, mechanisms, differences,
   ...(process.argv.includes('--examples') && { examples }), previewRendererMs: renderTimes(samples),
-  firstRenderMs: renderTimes(firstRender),
-  note: 'Normal v4.2 review planning with all three perspectives. Typed specificity, low information, repetition and personality differences are engineering proxies. Editorial quality requires a read-through.' }, null, 2));
+  firstRenderMs: renderTimes(firstRender), wordsPerDeliveredDecision: Object.fromEntries(voices.map(voice => [voice, renderTimes(wordLengths[voice])])),
+  note: 'Normal v4.2 review planning with all three perspectives. Typed specificity, low information, repetition, root matching and personality differences are engineering proxies. Brevity is measured separately from those proxies. Editorial quality requires a read-through.' }, null, 2));
 if (Object.values(metrics).some(row => row.afterNotation || row.eventNotation)) process.exitCode = 1;

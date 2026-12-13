@@ -5,7 +5,7 @@ import { Chess } from 'chess.js';
 import { River } from '../pavilion/hand.js';
 import { coachProposition, naturalCoachArguments } from '../pavilion/coach-semantics.js';
 import { conversationalCoach, containsChessNotation } from '../pavilion/coach-language.js';
-import { inspectBible51Exchange, renderBible51Fixture } from '../scripts/bible51-candidate.mjs';
+import { inspectBible51Exchange, prepareBible51Preview, renderBible51Fixture } from '../scripts/bible51-candidate.mjs';
 
 const capabilities = JSON.parse(readFileSync(new URL('../docs/bible51-capabilities.json', import.meta.url)));
 const fixture = (scenario = 'tactical.fork', surface = 'ordinary') => {
@@ -122,6 +122,46 @@ test('passer-ordinary:positive and passer-ordinary:negative distinguish a passer
   assert.equal(renderBible51Fixture(row, { ...fact, alreadyPassed: false }, 'w'), null);
   const opposed = new Chess('7k/5p2/8/4P3/8/8/8/K7 w - - 0 1').move('e5e6');
   assert.equal(renderBible51Fixture(row, coachProposition(opposed), 'w'), null);
+});
+
+test('the pawn-only central profile uses a new attack by that piece and preserves legacy arguments', () => {
+  const row = { ...fixture('position.central-control').candidates[0], claims: ['pawn-gains-central-attack'],
+    required_slots: ['piece_np'], template: 'New central attack from {piece_np}!',
+    positive_fixtures: ['c2-central-pawn-advance:positive'], negative_fixtures: ['c2-central-pawn-advance:negative'] };
+  const fact = coachProposition(new Chess().move('e2e4'));
+  assert.equal(renderBible51Fixture(row, fact, 'w'), 'New central attack from your pawn!');
+  assert.equal(renderBible51Fixture(row, fact, 'b'), 'New central attack from your opponent’s pawn!');
+  assert.equal(renderBible51Fixture(row, fact, 'both'), 'New central attack from the pawn!');
+  assert.equal(renderBible51Fixture(row, coachProposition(new Chess().move('g1f3')), 'w'), null);
+  assert.equal(renderBible51Fixture(row, coachProposition(new Chess().move('h2h3')), 'w'), null);
+  assert.equal(renderBible51Fixture({ ...row, template: 'Central pawn!', required_slots: [] }, fact, 'w'), null);
+  assert.equal(renderBible51Fixture(row, fact, 'w', { entry: { label: 'Blunder' } }), null);
+});
+
+test('literal reactions use rooted recapture proof with zero substitutions and keep author punctuation', () => {
+  const game = River.fromPGN('1. e4 d5 2. exd5 Qxd5 *');
+  const context = { root: game.root, moves: game.tiles };
+  const [previous, move] = game.tiles.slice(-2);
+  const fact = coachProposition(move, { previous });
+  const row = { ...fixture('delivery.first-move-purpose').candidates[0], template: 'Recaptured.', voice: 'uninterested' };
+  const envelope = { ...fixture(), candidates: [row, { ...row, template: 'And back it goes!', candidate_id: row.candidate_id + '.2' }] };
+  const select = prepareBible51Preview(JSON.stringify(envelope));
+  const first = select(fact, 'b', row.voice, { context });
+  assert.ok(envelope.candidates.some(line => line.template === first.text));
+  assert.deepEqual(select(fact, 'b', row.voice, { context }), first);
+  assert.notEqual(select(fact, 'b', row.voice, { context, recent: [first.text] }).id, first.id);
+  assert.equal(select(fact, 'b', 'analytical', { context }), null);
+  assert.equal(renderBible51Fixture(row, fact, 'both', context), 'Recaptured.');
+  for (const template of ['nice!', 'Back already?', "Well, that's back.", 'Back! Your turn.'])
+    assert.equal(renderBible51Fixture({ ...row, template }, fact, 'both', context), template);
+  assert.equal(renderBible51Fixture(row, fact, 'both'), null);
+  assert.equal(renderBible51Fixture(row, fact, 'both', { ...context, recordedThrough: 3 }), null);
+  assert.equal(renderBible51Fixture(row, fact, 'both', { ...context, moves: [previous, move] }), null);
+  assert.equal(renderBible51Fixture(row, coachProposition(previous, { previous: game.tiles[1] }), 'both', context), null);
+  const experimental = coachProposition(move, { previous, branch: 'experimental' });
+  const experimentRow = { ...fixture('delivery.first-move-purpose', 'experimental').candidates[0], template: 'Recaptured.' };
+  assert.equal(renderBible51Fixture(experimentRow, experimental, 'both', { ...context, recordedThrough: 3 }), 'Recaptured.');
+  assert.equal(renderBible51Fixture(experimentRow, experimental, 'both', context), null);
 });
 
 test('ordinary output rejects notation hidden in markup, entities, events and fallbacks', () => {

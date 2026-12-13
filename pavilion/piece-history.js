@@ -127,8 +127,16 @@ export function createPieceHistory(initialFen, moves, { recordedThrough = moves.
       return last ? { kind: 'persistent-attack-and-capture', relation: last, capture, scope: 'legal' } : null;
     }
 
+    function recaptureAt(ply) {
+      inScope(ply);
+      if (ply < 2) return null;
+      const prior = events[ply - 2], current = events[ply - 1];
+      if (!prior.capture || current.capture?.piece.id !== prior.piece.id) return null;
+      return { kind: 'immediate-recapture', scope: 'legal', previous: eventAt(ply - 1), current: eventAt(ply) };
+    }
+
     return {
-      historyRoot, branch, through, eventAt, relationIntervals, captureLink,
+      historyRoot, branch, through, eventAt, relationIntervals, captureLink, recaptureAt,
       includes(event) {
         return Number.isInteger(event?.ply) && event.ply > 0 && event.ply <= through &&
           exactEvidence(eventAt(event.ply), event);

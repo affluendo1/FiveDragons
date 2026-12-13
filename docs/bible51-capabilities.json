@@ -1,6 +1,6 @@
 {
   "contract": "bible51-editorial-contract/0.1",
-  "revision": 5,
+  "revision": 6,
   "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
   "routes": [
     {
@@ -208,43 +208,144 @@
       "negativeFixtures": [
         "legacy-absence:negative"
       ]
+    },
+    {
+      "scenario": "position.central-control",
+      "surface": "ordinary",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "primary",
+      "scope": "geometric",
+      "required": [
+        "piece_np"
+      ],
+      "optional": [],
+      "claims": [
+        "pawn-gains-central-attack"
+      ],
+      "source": [
+        "scripts/bible51-candidate.mjs#projectFixture"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "c2-central-pawn-advance:positive"
+      ],
+      "negativeFixtures": [
+        "c2-central-pawn-advance:negative"
+      ]
+    },
+    {
+      "scenario": "delivery.first-move-purpose",
+      "surface": "ordinary",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "reaction",
+      "scope": "legal",
+      "required": [],
+      "optional": [],
+      "claims": [
+        "immediate-recapture"
+      ],
+      "source": [
+        "pavilion/piece-history.js#evidenceAt"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "recapture-ordinary:positive"
+      ],
+      "negativeFixtures": [
+        "recapture-ordinary:negative"
+      ]
+    },
+    {
+      "scenario": "delivery.first-move-purpose",
+      "surface": "experimental",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "reaction",
+      "scope": "legal",
+      "required": [],
+      "optional": [],
+      "claims": [
+        "immediate-recapture"
+      ],
+      "source": [
+        "pavilion/piece-history.js#evidenceAt"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "recapture-experimental:positive"
+      ],
+      "negativeFixtures": [
+        "recapture-experimental:negative"
+      ]
     }
   ],
   "previewProofs": [
     {
-      "fixtures": ["comparative-5", "comparative-17"],
+      "fixtures": [
+        "comparative-5",
+        "comparative-17"
+      ],
       "fact": "new-defender",
       "scope": "conditional",
       "proof": "The moved piece adds a guard to a named pawn and can recapture after a legally replayed capture. The prior guard count and central or advanced pawn status are checked separately."
     },
     {
-      "fixtures": ["comparative-27", "comparative-28"],
+      "fixtures": [
+        "comparative-27",
+        "comparative-28"
+      ],
       "fact": "possible-fork or alternative-fork",
       "scope": "conditional, with separate engine-supported preference",
       "proof": "Replay the relevant move at its own root and check two distinct new targets. A same-depth, unrestricted and replayable direct score pair with a sufficient gap is required for the preference claim."
     },
     {
-      "fixtures": ["comparative-34"],
+      "fixtures": [
+        "comparative-34"
+      ],
       "fact": "lost-defence",
       "scope": "geometric with legal capture witness",
       "proof": "Verify the moved piece was the sole guard, no guard remains and the opposing piece has a legal capture. Availability carries no claim that the opponent must take."
     },
     {
-      "fixtures": ["comparative-35", "comparative-36", "comparative-37"],
+      "fixtures": [
+        "comparative-35",
+        "comparative-36",
+        "comparative-37"
+      ],
       "fact": "capture and persistent-queen-attacks",
       "scope": "legal capture with separately geometric pressure",
       "proof": "Identify newly opened and direct attacks by identity, verify surviving pre-existing attacks across the bishop move and keep the first queen capture separate from net material."
     },
     {
-      "fixtures": ["comparative-40"],
+      "fixtures": [
+        "comparative-40"
+      ],
       "fact": "recorded-queen-exchange",
       "scope": "observed-interval, Explain only",
       "proof": "Require four recorded captures through the endpoint and verify the last capture removes the original queen-taker by stable identity. Calculate signed material over that interval and replay its four moves. Reject an incomplete prefix, promotion or experimental continuation."
     }
   ],
-  "previewProofTests": ["tests/connected-coach.test.js", "tests/connected-evidence.test.js", "scripts/connected-review-baseline.py"],
+  "previewProofTests": [
+    "tests/connected-coach.test.js",
+    "tests/connected-evidence.test.js",
+    "scripts/connected-review-baseline.py"
+  ],
   "unlisted": "evidence-needed or adapter-needed, subject to route review",
   "fixtures": "tests/bible51.test.js",
   "activation": "disabled",
-  "revisionNotes": "Revision 4 added isolated central coverage and passed-pawn routes. Revision 5 records the comparative preview proofs separately from exchange routes. Candidate acceptance and activation rules remain as before."
+  "revisionNotes": "Revision 6 adds an exact narrower pawn-attack claim profile and a proof-backed literal recapture reaction. Existing profiles and mandatory arguments remain unchanged. All candidate editions remain inactive."
 }

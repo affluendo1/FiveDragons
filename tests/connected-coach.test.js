@@ -7,6 +7,16 @@ import { conversationalCoach, conversationalExplanation, containsChessNotation }
 import { coachProposition } from '../pavilion/coach-semantics.js';
 import { createPieceHistory } from '../pavilion/piece-history.js';
 
+test('an adverse move can name an exposed piece when legal replay establishes a new capture', () => {
+  const source = { personality: 'analytical', text: 'Bd4?' };
+  const render = fen => conversationalCoach(source, { move: new Chess(fen).move('c3d4'), viewer: 'w', entry: { label: 'Mistake' } });
+  const exposed = render('7k/8/8/4p3/8/2B5/8/7K w - - 0 1');
+  assert.equal(exposed.semantic?.kind, 'exposed-capture');
+  assert.match(exposed.text, /Your opponent could take your bishop.*without an immediate recapture/);
+  assert.equal(render('7k/8/8/4p3/8/2B2N2/8/7K w - - 0 1').semantic, undefined);
+  assert.equal(render('4k3/8/8/4p3/8/2B5/8/4R2K w - - 0 1').semantic, undefined);
+});
+
 test('rendered notation detector catches notation, spacing and invisible joins without matching ordinary words', () => {
   for (const text of ['Nxd3+', 'Qh5#', 'e2e4', 'Ng1-f3', '0–0–0', 'exd8=Q+', 'e7e8q',
     '1.… Nf6 2. e5', '♘f3', 'N\u200bxd3', '♟e7–e8=Q#', 'queen on D4', 'Move 14', '♘', '13…'])

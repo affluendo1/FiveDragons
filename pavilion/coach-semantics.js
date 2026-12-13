@@ -65,6 +65,22 @@ function abandonedDefender(before, after, move) {
   return null;
 }
 
+function newlyExposedPiece(before, after, move) {
+  if (move.captured || move.promotion || after.isCheck() || !['n', 'b', 'r', 'q'].includes(move.piece)) return null;
+  const enemy = other(move.color);
+  if (before.isAttacked(move.from, enemy)) return null;
+  for (const from of after.attackers(move.to, enemy)) {
+    const capture = after.moves({ square: from, verbose: true }).find(reply =>
+      reply.to === move.to && reply.captured === move.piece && !reply.promotion);
+    if (!capture) continue;
+    const result = new Chess(capture.after);
+    const immediateRecapture = result.attackers(capture.to, move.color).some(square =>
+      result.moves({ square, verbose: true }).some(reply => reply.to === capture.to && reply.captured));
+    if (!immediateRecapture) return { target: named(move.piece, move.color), taker: named(capture.piece, enemy), reply: capture.lan };
+  }
+  return null;
+}
+
 function persistentQueenAttacks(before, after, move) {
   if (move.piece !== 'b' || move.captured) return null;
   const enemy = other(move.color);
@@ -261,6 +277,8 @@ function deriveProposition(move, { entry, previous, branch }) {
   if (persistent) return create('persistent-queen-attacks', 'geometric', persistent);
   const matingLine = sampledMate(played, entry);
   if (matingLine) return create('sampled-mate', 'conditional', matingLine);
+  const exposed = isAdverse && newlyExposedPiece(before, after, played);
+  if (exposed) return create('exposed-capture', 'conditional', exposed);
 
   if (played.captured) {
     const prior = replay(previous?.before, previous?.lan)?.played;
