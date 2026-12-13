@@ -1,0 +1,288 @@
+[
+  {
+    "case": "B001",
+    "voice": "enthusiastic",
+    "scenario": "tactical.fork",
+    "evidence_inputs": {
+      "attacker_np": "the queen",
+      "targets_np": "White’s knight and rook"
+    },
+    "A": "Nice fork: the queen attacks White’s knight and rook at the same time!",
+    "B": "Nice fork! the queen attacks White’s knight and rook at the same time.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "One mover has made at least two new attacks on distinct enemy targets. State the attacks and leave the likely exchange out."
+  },
+  {
+    "case": "B002",
+    "voice": "uninterested-but-interested",
+    "scenario": "tactical.fork",
+    "evidence_inputs": {
+      "attacker_np": "the queen",
+      "targets_np": "White’s knight and rook"
+    },
+    "A": "For one piece, the queen is rather busy attacking White’s knight and rook.",
+    "B": "One piece does plenty here. the queen attacks White’s knight and rook.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "One mover has made at least two new attacks on distinct enemy targets. State the attacks and leave the likely exchange out."
+  },
+  {
+    "case": "B003",
+    "voice": "enthusiastic",
+    "scenario": "tactical.fork",
+    "evidence_inputs": {
+      "attacker_np": "the queen",
+      "targets_np": "White’s knight and rook"
+    },
+    "A": "There’s a fork in this line! the queen attacks White’s knight and rook.",
+    "B": "Look at the fork in this line: the queen attacks White’s knight and rook at once!",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "The active branch shows the same geometric fork. Keep this fact local to the board being explored."
+  },
+  {
+    "case": "B004",
+    "voice": "enthusiastic",
+    "scenario": "delivery.quiet-evidence",
+    "evidence_inputs": {
+      "attacker_np": "the knight",
+      "target_np": "the central pawn"
+    },
+    "A": "Notice the extra support in the centre: the knight now guards the central pawn!",
+    "B": "Nice development. The knight gives the central pawn some cover!",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "The replay that develops the knight adds a guard to its own central pawn. A friendly pawn occupying an attacked square is defended in coaching prose."
+  },
+  {
+    "case": "B005",
+    "voice": "uninterested-but-interested",
+    "scenario": "delivery.quiet-evidence",
+    "evidence_inputs": {
+      "attacker_np": "the knight",
+      "target_np": "the central pawn"
+    },
+    "A": "The central pawn has another guard. The knight joins in.",
+    "B": "There is more support for the central pawn now that the knight guards it.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "The replay that develops the knight adds a guard to its own central pawn. A friendly pawn occupying an attacked square is defended in coaching prose."
+  },
+  {
+    "case": "B006",
+    "voice": "analytical",
+    "scenario": "delivery.quiet-evidence",
+    "evidence_inputs": {
+      "target_np": "the advanced pawn"
+    },
+    "A": "The move adds a defender to the advanced pawn, which already had support.",
+    "B": "The pawn reinforces the advanced pawn, which was already defended.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "The pawn move adds a guard to the advanced friendly pawn, which already had another guard before the move."
+  },
+  {
+    "case": "B007",
+    "voice": "uninterested-but-interested",
+    "scenario": "delivery.quiet-evidence",
+    "evidence_inputs": {
+      "target_np": "the advanced pawn"
+    },
+    "A": "The advanced pawn already had company. There’s one more guard now.",
+    "B": "Already defended, the advanced pawn gets another guard.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "The pawn move adds a guard to the advanced friendly pawn, which already had another guard before the move."
+  },
+  {
+    "case": "B008",
+    "voice": "analytical",
+    "scenario": "delivery.first-move-purpose",
+    "evidence_inputs": {},
+    "A": "The knight takes the queen, but the material balance of the exchange depends on the other captures.",
+    "B": "The knight captures the queen. Keep track of the other pieces still under attack.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "Replay actual queen capture by a knight. Do not imply the queen was free or the entire sequence gained a queen."
+  },
+  {
+    "case": "B009",
+    "voice": "analytical",
+    "scenario": "delivery.quiet-evidence",
+    "evidence_inputs": {},
+    "A": "Taking the bishop also opens an attacking line for the knight’s own queen, so both pieces now attack the opposing queen.",
+    "B": "The knight captures the bishop and attacks the queen. Moving the knight also opens the other queen’s attack.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "Confirm the legal bishop capture and two new enemy-queen attacks created by that move, one direct and one uncovered. No final material gain."
+  },
+  {
+    "case": "B010",
+    "voice": "analytical",
+    "scenario": "delivery.quiet-evidence",
+    "evidence_inputs": {},
+    "A": "The bishop now attacks the rook, but neither of the two attacks on its own queen has been removed.",
+    "B": "The bishop creates a new attack on the rook. Both attacks on the bishop’s own queen remain.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "Two queen attackers persist after the bishop move; the moved bishop now attacks the opposing rook. Do not imply either capture is legal unless checked separately."
+  },
+  {
+    "case": "B011",
+    "voice": "analytical",
+    "scenario": "position.development",
+    "evidence_inputs": {},
+    "A": "Moving the pawn clears a diagonal that the bishop couldn’t see along before.",
+    "B": "Moving the pawn opens a diagonal for the bishop, giving it more room along that line.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "Show the pawn move vacating a blocker on a friendly bishop's ray. Do not infer legal bishop moves or claim it was developed already."
+  },
+  {
+    "case": "B012",
+    "voice": "uninterested",
+    "scenario": "position.development",
+    "evidence_inputs": {},
+    "A": "The bishop has an open diagonal now.",
+    "B": "The pawn opens more of the bishop’s diagonal.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "Show the pawn move vacating a blocker on a friendly bishop's ray. Do not infer legal bishop moves or claim it was developed already."
+  },
+  {
+    "case": "B013",
+    "voice": "analytical",
+    "scenario": "delivery.quiet-evidence",
+    "evidence_inputs": {},
+    "A": "Moving the queen left the bishop unprotected, allowing the opposing knight to capture it.",
+    "B": "Moving the queen removes the bishop’s last defender. The opposing knight can legally take it.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "Exact event proves prior queen geometric guard, its disappearance, no friendly geometric guards remaining, and a legal opposing knight capture on the bishop. Do not infer net gain."
+  },
+  {
+    "case": "B014",
+    "voice": "enthusiastic",
+    "scenario": "lifecycle.continued",
+    "evidence_inputs": {},
+    "A": "Count the whole sequence. White gained material, with a rook and a knight both taken along the way.",
+    "B": "Count all four captures: White takes a queen and bishop for a rook and knight, gaining four material points over this interval!",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "Requires exact rooted recorded-only interval from the board before the queen capture to after the rook captures the knight. Include every capture in that window and conventional material accounting. Do not describe move 37 this way."
+  },
+  {
+    "case": "B015",
+    "voice": "analytical",
+    "scenario": "lifecycle.continued",
+    "evidence_inputs": {},
+    "A": "Across these four captures, White took a queen and bishop while Black took a rook and knight. That is a net gain of four points for White over this interval.",
+    "B": "Across the sequence, White took a queen and bishop and Black took a rook and knight. White came out ahead on material in that exchange.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "Requires exact rooted recorded-only interval from the board before the queen capture to after the rook captures the knight. Include every capture in that window and conventional material accounting. Do not describe move 37 this way."
+  },
+  {
+    "case": "B016",
+    "voice": "uninterested",
+    "scenario": "lifecycle.continued",
+    "evidence_inputs": {},
+    "A": "Queen and bishop for rook and knight across the sequence.",
+    "B": "Queen and bishop for rook and knight. Four points gained by White over this interval.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "Requires exact rooted recorded-only interval from the board before the queen capture to after the rook captures the knight. Include every capture in that window and conventional material accounting. Do not describe move 37 this way."
+  },
+  {
+    "case": "B017",
+    "voice": "uninterested-but-interested",
+    "scenario": "lifecycle.continued",
+    "evidence_inputs": {},
+    "A": "The queen capture was only one entry in the ledger. Across all four captures, White gained four material points.",
+    "B": "The queen capture was only the start. After all four captures, White still came out ahead on material.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "Requires exact rooted recorded-only interval from the board before the queen capture to after the rook captures the knight. Include every capture in that window and conventional material accounting. Do not describe move 37 this way."
+  },
+  {
+    "case": "B018",
+    "voice": "uninterested-but-interested",
+    "scenario": "tactical.relative-pin",
+    "evidence_inputs": {
+      "piece_np": "the bishop",
+      "target_np": "the rook"
+    },
+    "A": "The bishop can leave. The rook might object.",
+    "B": "Leaving the line with the bishop would be rather inconvenient for the rook.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "Identify the front piece and the more valuable rear target. Removing the front piece reveals the attack in the same direction. Do not claim outright immobilisation."
+  },
+  {
+    "case": "B019",
+    "voice": "enthusiastic",
+    "scenario": "tactical.skewer",
+    "evidence_inputs": {
+      "target_np": "the rook"
+    },
+    "A": "See the second target? The rook is right behind the piece under attack.",
+    "B": "Look along the attacking line: the rook is behind the more valuable piece under attack!",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "The ray attacks a more valuable front piece with a lower-valued enemy piece immediately behind it. Adapt to actual piece names and do not assume the front piece must move."
+  },
+  {
+    "case": "B020",
+    "voice": "uninterested-but-interested",
+    "scenario": "tactical.skewer",
+    "evidence_inputs": {
+      "target_np": "the rook"
+    },
+    "A": "The more valuable piece gets the attention, with the rook waiting behind it.",
+    "B": "The first piece gets the attention. The rook is next in line.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "The ray attacks a more valuable front piece with a lower-valued enemy piece immediately behind it. Adapt to actual piece names and do not assume the front piece must move."
+  },
+  {
+    "case": "B021",
+    "voice": "uninterested",
+    "scenario": "tactical.discovered-attack",
+    "evidence_inputs": {
+      "target_np": "the rook"
+    },
+    "A": "Newly opened attack on the rook.",
+    "B": "Line opened. The rook is under attack.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "The mover vacates an actual blocker square and exposes a previously blocked attack by a distinct friendly piece against the named enemy target."
+  },
+  {
+    "case": "B022",
+    "voice": "enthusiastic",
+    "scenario": "tactical.discovered-check",
+    "evidence_inputs": {
+      "attacker_np": "the bishop"
+    },
+    "A": "Look behind the piece that moved: the bishop gives the check!",
+    "B": "Look behind the piece that moved. The bishop gives the check!",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "The moved piece leaves the checking ray and a different friendly piece gives check. State the checking piece only if it is identified."
+  },
+  {
+    "case": "B023",
+    "voice": "uninterested-but-interested",
+    "scenario": "tactical.discovered-check",
+    "evidence_inputs": {
+      "attacker_np": "the bishop"
+    },
+    "A": "The piece that moved cleared the way. The bishop supplies the check.",
+    "B": "The moving piece cleared the way for the bishop to give check.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "The moved piece leaves the checking ray and a different friendly piece gives check. State the checking piece only if it is identified."
+  },
+  {
+    "case": "B024",
+    "voice": "uninterested-but-interested",
+    "scenario": "tactical.interposition",
+    "evidence_inputs": {
+      "piece_np": "the bishop"
+    },
+    "A": "The check had a clear path until the bishop got in the way.",
+    "B": "The check had a clear path. The bishop is in it now.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "The moved piece blocks an active line check. Its destination is between the checking slider and checked king. No suggestion the interposer is safe."
+  },
+  {
+    "case": "B025",
+    "voice": "uninterested-but-interested",
+    "scenario": "defence.blockade-passer",
+    "evidence_inputs": {
+      "defender_np": "the rook"
+    },
+    "A": "The passed pawn’s route is occupied. The rook is in the way.",
+    "B": "The passed pawn has a problem on its next square: the rook is in the way.",
+    "assessment": "Score each for naturalness, comprehension, specificity, fidelity to provided proof guard and voice (1–5); no score prefilled.",
+    "proof_guard": "A defending piece actually occupies the square immediately in front of an opposing passed pawn. No promise of a permanent blockade."
+  }
+]

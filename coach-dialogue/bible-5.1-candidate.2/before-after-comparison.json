@@ -1,0 +1,238 @@
+[
+  {
+    "id": "v5.1.tactical.fork.enthusiastic.ordinary.fork-ordinary",
+    "inputs": {
+      "attacker_np": "the queen",
+      "targets_np": "White’s knight and rook"
+    },
+    "before": "Nice fork! the queen attacks White’s knight and rook at the same time.",
+    "after": "Nice fork: the queen attacks White’s knight and rook at the same time!",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.tactical.fork.uninterested-but-interested.ordinary.fork-ordinary",
+    "inputs": {
+      "attacker_np": "the queen",
+      "targets_np": "White’s knight and rook"
+    },
+    "before": "One piece does plenty here. the queen attacks White’s knight and rook.",
+    "after": "For one piece, the queen is rather busy attacking White’s knight and rook.",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.tactical.fork.enthusiastic.experimental.fork-experimental",
+    "inputs": {
+      "attacker_np": "the queen",
+      "targets_np": "White’s knight and rook"
+    },
+    "before": "There’s a fork in this line! the queen attacks White’s knight and rook.",
+    "after": "Look at the fork in this line: the queen attacks White’s knight and rook at once!",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-5",
+    "inputs": {
+      "attacker_np": "the knight",
+      "target_np": "the central pawn"
+    },
+    "before": "Nice development. The knight gives the central pawn some cover!",
+    "after": "Notice the extra support in the centre: the knight now guards the central pawn!",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-5",
+    "inputs": {
+      "attacker_np": "the knight",
+      "target_np": "the central pawn"
+    },
+    "before": "The central pawn has another guard. The knight joins in.",
+    "after": "There is more support for the central pawn now that the knight guards it.",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-17",
+    "inputs": {
+      "target_np": "the advanced pawn"
+    },
+    "before": "The move adds a defender to the advanced pawn, which already had support.",
+    "after": "The pawn reinforces the advanced pawn, which was already defended.",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-17",
+    "inputs": {
+      "target_np": "the advanced pawn"
+    },
+    "before": "The advanced pawn already had company. There’s one more guard now.",
+    "after": "Already defended, the advanced pawn gets another guard.",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.comparative-37",
+    "inputs": {},
+    "before": "The knight captures the queen. Keep track of the other pieces still under attack.",
+    "after": "The knight takes the queen, but the material balance of the exchange depends on the other captures.",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-35",
+    "inputs": {},
+    "before": "The knight captures the bishop and attacks the queen. Moving the knight also opens the other queen’s attack.",
+    "after": "Taking the bishop also opens an attacking line for the knight’s own queen, so both pieces now attack the opposing queen.",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-36",
+    "inputs": {},
+    "before": "The bishop creates a new attack on the rook. Both attacks on the bishop’s own queen remain.",
+    "after": "The bishop now attacks the rook, but neither of the two attacks on its own queen has been removed.",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.position.development.analytical.ordinary.comparative-12",
+    "inputs": {},
+    "before": "Moving the pawn clears a diagonal that the bishop couldn’t see along before.",
+    "after": "Moving the pawn opens a diagonal for the bishop, giving it more room along that line.",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.position.development.uninterested.ordinary.comparative-12",
+    "inputs": {},
+    "before": "The bishop has an open diagonal now.",
+    "after": "The pawn opens more of the bishop’s diagonal.",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-34",
+    "inputs": {},
+    "before": "Moving the queen removes the bishop’s last defender. The opposing knight can legally take it.",
+    "after": "Moving the queen left the bishop unprotected, allowing the opposing knight to capture it.",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.lifecycle.continued.enthusiastic.explain-prose.comparative-40",
+    "inputs": {},
+    "before": "Count the whole sequence. White gained material, with a rook and a knight both taken along the way.",
+    "after": "Count all four captures: White takes a queen and bishop for a rook and knight, gaining four material points over this interval!",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.lifecycle.continued.analytical.explain-prose.comparative-40",
+    "inputs": {},
+    "before": "Across the sequence, White took a queen and bishop and Black took a rook and knight. White came out ahead on material in that exchange.",
+    "after": "Across these four captures, White took a queen and bishop while Black took a rook and knight. That is a net gain of four points for White over this interval.",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.lifecycle.continued.uninterested.explain-prose.comparative-40",
+    "inputs": {},
+    "before": "Queen and bishop for rook and knight across the sequence.",
+    "after": "Queen and bishop for rook and knight. Four points gained by White over this interval.",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.lifecycle.continued.uninterested-but-interested.explain-prose.comparative-40",
+    "inputs": {},
+    "before": "The queen capture was only the start. After all four captures, White still came out ahead on material.",
+    "after": "The queen capture was only one entry in the ledger. Across all four captures, White gained four material points.",
+    "reason": "Sentence-boundary grammar or comparative causal/material specificity; existing guard retained.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.tactical.relative-pin.uninterested-but-interested.ordinary.tactical.relative-pin",
+    "inputs": {
+      "piece_np": "the bishop",
+      "target_np": "the rook"
+    },
+    "before": "The bishop can leave. The rook might object.",
+    "after": "Leaving the line with the bishop would be rather inconvenient for the rook.",
+    "reason": "Natural noun phrases remain sentence-internal; explicit actor and relationship.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.tactical.skewer.enthusiastic.ordinary.tactical.skewer",
+    "inputs": {
+      "target_np": "the rook"
+    },
+    "before": "See the second target? The rook is right behind the piece under attack.",
+    "after": "Look along the attacking line: the rook is behind the more valuable piece under attack!",
+    "reason": "Natural noun phrases remain sentence-internal; explicit actor and relationship.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.tactical.skewer.uninterested-but-interested.ordinary.tactical.skewer",
+    "inputs": {
+      "target_np": "the rook"
+    },
+    "before": "The first piece gets the attention. The rook is next in line.",
+    "after": "The more valuable piece gets the attention, with the rook waiting behind it.",
+    "reason": "Natural noun phrases remain sentence-internal; explicit actor and relationship.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.tactical.discovered-attack.uninterested.ordinary.recorded",
+    "inputs": {
+      "target_np": "the rook"
+    },
+    "before": "Line opened. The rook is under attack.",
+    "after": "Newly opened attack on the rook.",
+    "reason": "Natural noun phrases remain sentence-internal; explicit actor and relationship.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.tactical.discovered-check.enthusiastic.ordinary.tactical.discovered-check",
+    "inputs": {
+      "attacker_np": "the bishop"
+    },
+    "before": "Look behind the piece that moved. The bishop gives the check!",
+    "after": "Look behind the piece that moved: the bishop gives the check!",
+    "reason": "Natural noun phrases remain sentence-internal; explicit actor and relationship.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.tactical.discovered-check.uninterested-but-interested.ordinary.tactical.discovered-check",
+    "inputs": {
+      "attacker_np": "the bishop"
+    },
+    "before": "The piece that moved cleared the way. The bishop supplies the check.",
+    "after": "The moving piece cleared the way for the bishop to give check.",
+    "reason": "Natural noun phrases remain sentence-internal; explicit actor and relationship.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.tactical.interposition.uninterested-but-interested.ordinary.tactical.interposition",
+    "inputs": {
+      "piece_np": "the bishop"
+    },
+    "before": "The check had a clear path. The bishop is in it now.",
+    "after": "The check had a clear path until the bishop got in the way.",
+    "reason": "Natural noun phrases remain sentence-internal; explicit actor and relationship.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  },
+  {
+    "id": "v5.1.defence.blockade-passer.uninterested-but-interested.ordinary.defence.blockade-passer",
+    "inputs": {
+      "defender_np": "the rook"
+    },
+    "before": "The passed pawn’s route is occupied. The rook is in the way.",
+    "after": "The passed pawn has a problem on its next square: the rook is in the way.",
+    "reason": "Natural noun phrases remain sentence-internal; explicit actor and relationship.",
+    "provenance": "identical frozen input; synthetic render of both versions"
+  }
+]

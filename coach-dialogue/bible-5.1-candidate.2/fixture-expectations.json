@@ -1,0 +1,4308 @@
+{
+  "contract": "bible51-editorial-contract/0.1",
+  "fixtures": {
+    "fork-ordinary": {
+      "status": "Historical Candidate.1: passed existing fixture pair and isolated candidate replay; not rerun for Candidate.2",
+      "source": "tests/bible51.test.js",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "fork-ordinary:positive",
+        "expected": "One mover has made at least two new attacks on distinct enemy targets. State the attacks and leave the likely exchange out."
+      },
+      "negative": {
+        "id": "fork-ordinary:negative",
+        "expected": "Reject nonmatching local board, scope, or surface. The selected fact must reconstruct from the exact legal move."
+      }
+    },
+    "fork-experimental": {
+      "status": "Historical Candidate.1: passed existing fixture pair and isolated candidate replay; not rerun for Candidate.2",
+      "source": "tests/bible51.test.js",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "fork-experimental:positive",
+        "expected": "The active branch shows the same geometric fork. Keep this fact local to the board being explored."
+      },
+      "negative": {
+        "id": "fork-experimental:negative",
+        "expected": "Reject nonmatching local board, scope, or surface. The selected fact must reconstruct from the exact legal move."
+      }
+    },
+    "mate-ordinary": {
+      "status": "Historical Candidate.1: passed existing fixture pair and isolated candidate replay; not rerun for Candidate.2",
+      "source": "tests/bible51.test.js",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "mate-ordinary:positive",
+        "expected": "The checked side has zero legal responses on the replayed board. Voices must work when the viewer lost."
+      },
+      "negative": {
+        "id": "mate-ordinary:negative",
+        "expected": "Reject nonmatching local board, scope, or surface. The selected fact must reconstruct from the exact legal move."
+      }
+    },
+    "mate-experimental": {
+      "status": "Historical Candidate.1: passed existing fixture pair and isolated candidate replay; not rerun for Candidate.2",
+      "source": "tests/bible51.test.js",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "mate-experimental:positive",
+        "expected": "Completed mate on the experimental board only. Preserve the recorded result and celebration semantics."
+      },
+      "negative": {
+        "id": "mate-experimental:negative",
+        "expected": "Reject nonmatching local board, scope, or surface. The selected fact must reconstruct from the exact legal move."
+      }
+    },
+    "legacy-tactical.absolute-pin": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#tactical.absolute-pin",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/4n3/8/8/8/8/8/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1e1"
+        ],
+        "before_fen": "4k3/4n3/8/8/8/8/8/R5K1 w - - 0 1",
+        "played_uci": "a1e1",
+        "after_fen": "4k3/4n3/8/8/8/8/8/4R1K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/4n3/8/8/8/8/8/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1b1"
+        ],
+        "before_fen": "4k3/4n3/8/8/8/8/8/R5K1 w - - 0 1",
+        "played_uci": "a1b1",
+        "after_fen": "4k3/4n3/8/8/8/8/8/1R4K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-tactical.relative-pin": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#tactical.relative-pin",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "4q2k/4n3/8/8/8/8/8/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1e1"
+        ],
+        "before_fen": "4q2k/4n3/8/8/8/8/8/R5K1 w - - 0 1",
+        "played_uci": "a1e1",
+        "after_fen": "4q2k/4n3/8/8/8/8/8/4R1K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "4q2k/4n3/8/8/8/8/8/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1b1"
+        ],
+        "before_fen": "4q2k/4n3/8/8/8/8/8/R5K1 w - - 0 1",
+        "played_uci": "a1b1",
+        "after_fen": "4q2k/4n3/8/8/8/8/8/1R4K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-tactical.skewer": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#tactical.skewer",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "4r2k/4q3/8/8/8/8/8/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1e1"
+        ],
+        "before_fen": "4r2k/4q3/8/8/8/8/8/R5K1 w - - 0 1",
+        "played_uci": "a1e1",
+        "after_fen": "4r2k/4q3/8/8/8/8/8/4R1K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "4r2k/4q3/8/8/8/8/8/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1b1"
+        ],
+        "before_fen": "4r2k/4q3/8/8/8/8/8/R5K1 w - - 0 1",
+        "played_uci": "a1b1",
+        "after_fen": "4r2k/4q3/8/8/8/8/8/1R4K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-recorded": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#recorded",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 22,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "c2c4",
+          "e7e5",
+          "e2e4",
+          "b8c6",
+          "d2d3",
+          "g8f6",
+          "b2b3",
+          "f8c5",
+          "h2h3",
+          "d7d5",
+          "g2g3",
+          "d5e4",
+          "d3e4",
+          "f6e4",
+          "d1d8",
+          "c6d8",
+          "a2a4",
+          "e4f2",
+          "h1h2",
+          "e8g8",
+          "g3g4",
+          "f2d3"
+        ],
+        "before_fen": "r1bn1rk1/ppp2ppp/8/2b1p3/P1P3P1/1P5P/5n1R/RNB1KBN1 b Q - 0 11",
+        "played_uci": "f2d3",
+        "after_fen": "r1bn1rk1/ppp2ppp/8/2b1p3/P1P3P1/1P1n3P/7R/RNB1KBN1 w Q - 1 12",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 22,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "c2c4",
+          "e7e5",
+          "e2e4",
+          "b8c6",
+          "d2d3",
+          "g8f6",
+          "b2b3",
+          "f8c5",
+          "h2h3",
+          "d7d5",
+          "g2g3",
+          "d5e4",
+          "d3e4",
+          "f6e4",
+          "d1d8",
+          "c6d8",
+          "a2a4",
+          "e4f2",
+          "h1h2",
+          "e8g8",
+          "g3g4",
+          "f2d3"
+        ],
+        "before_fen": "r1bn1rk1/ppp2ppp/8/2b1p3/P1P3P1/1P5P/5n1R/RNB1KBN1 b Q - 0 11",
+        "played_uci": "f2d3",
+        "after_fen": "r1bn1rk1/ppp2ppp/8/2b1p3/P1P3P1/1P1n3P/7R/RNB1KBN1 w Q - 1 12",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-tactical.discovered-check": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#tactical.discovered-check",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/8/8/8/8/8/4B3/4R1K1 w - - 0 1",
+        "prefix_uci": [
+          "e2d3"
+        ],
+        "before_fen": "4k3/8/8/8/8/8/4B3/4R1K1 w - - 0 1",
+        "played_uci": "e2d3",
+        "after_fen": "4k3/8/8/8/8/3B4/8/4R1K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/8/8/8/8/8/4B3/4R1K1 w - - 0 1",
+        "prefix_uci": [
+          "g1h1"
+        ],
+        "before_fen": "4k3/8/8/8/8/8/4B3/4R1K1 w - - 0 1",
+        "played_uci": "g1h1",
+        "after_fen": "4k3/8/8/8/8/8/4B3/4R2K b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-tactical.double-check": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#tactical.double-check",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/8/8/8/8/8/4B3/4R1K1 w - - 0 1",
+        "prefix_uci": [
+          "e2b5"
+        ],
+        "before_fen": "4k3/8/8/8/8/8/4B3/4R1K1 w - - 0 1",
+        "played_uci": "e2b5",
+        "after_fen": "4k3/8/8/1B6/8/8/8/4R1K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/8/8/8/8/8/4B3/4R1K1 w - - 0 1",
+        "prefix_uci": [
+          "e2d3"
+        ],
+        "before_fen": "4k3/8/8/8/8/8/4B3/4R1K1 w - - 0 1",
+        "played_uci": "e2d3",
+        "after_fen": "4k3/8/8/8/8/3B4/8/4R1K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-tactical.countercheck": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#tactical.countercheck",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "8/8/8/7k/8/8/P3r3/3BK3 w - - 0 1",
+        "prefix_uci": [
+          "d1e2"
+        ],
+        "before_fen": "8/8/8/7k/8/8/P3r3/3BK3 w - - 0 1",
+        "played_uci": "d1e2",
+        "after_fen": "8/8/8/7k/8/8/P3B3/4K3 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "8/8/8/7k/8/8/P3r3/3BK3 w - - 0 1",
+        "prefix_uci": [
+          "e1e2"
+        ],
+        "before_fen": "8/8/8/7k/8/8/P3r3/3BK3 w - - 0 1",
+        "played_uci": "e1e2",
+        "after_fen": "8/8/8/7k/8/8/P3K3/3B4 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-tactical.interposition": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#tactical.interposition",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "k3r3/8/8/8/8/3B4/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "d3e2"
+        ],
+        "before_fen": "k3r3/8/8/8/8/3B4/8/4K3 w - - 0 1",
+        "played_uci": "d3e2",
+        "after_fen": "k3r3/8/8/8/8/8/4B3/4K3 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "k3r3/8/8/8/8/3B4/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "e1f1"
+        ],
+        "before_fen": "k3r3/8/8/8/8/3B4/8/4K3 w - - 0 1",
+        "played_uci": "e1f1",
+        "after_fen": "k3r3/8/8/8/8/3B4/8/5K2 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-tactical.break-pin": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#tactical.break-pin",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "k3r3/8/8/8/8/4N3/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "e1f1"
+        ],
+        "before_fen": "k3r3/8/8/8/8/4N3/8/4K3 w - - 0 1",
+        "played_uci": "e1f1",
+        "after_fen": "k3r3/8/8/8/8/4N3/8/5K2 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "k3r3/8/8/8/8/4N3/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "e1d1"
+        ],
+        "before_fen": "k3r3/8/8/8/8/4N3/8/4K3 w - - 0 1",
+        "played_uci": "e1d1",
+        "after_fen": "k3r3/8/8/8/8/4N3/8/3K4 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-tactical.battery": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#tactical.battery",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/2K5/4R3/R6q w - - 0 1",
+        "prefix_uci": [
+          "e2e1"
+        ],
+        "before_fen": "7k/8/8/8/8/2K5/4R3/R6q w - - 0 1",
+        "played_uci": "e2e1",
+        "after_fen": "7k/8/8/8/8/2K5/8/R3R2q b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/2K5/4R3/R6q w - - 0 1",
+        "prefix_uci": [
+          "e2e3"
+        ],
+        "before_fen": "7k/8/8/8/8/2K5/4R3/R6q w - - 0 1",
+        "played_uci": "e2e3",
+        "after_fen": "7k/8/8/8/8/2K1R3/8/R6q b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-remove-defender": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#remove-defender",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "k7/8/4b3/3q4/8/8/8/3RR1K1 w - - 0 1",
+        "prefix_uci": [
+          "e1e6"
+        ],
+        "before_fen": "k7/8/4b3/3q4/8/8/8/3RR1K1 w - - 0 1",
+        "played_uci": "e1e6",
+        "after_fen": "k7/8/4R3/3q4/8/8/8/3R2K1 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "k7/8/4b3/3q4/8/8/8/3RR1K1 w - - 0 1",
+        "prefix_uci": [
+          "e1e6"
+        ],
+        "before_fen": "k7/8/4b3/3q4/8/8/8/3RR1K1 w - - 0 1",
+        "played_uci": "e1e6",
+        "after_fen": "k7/8/4R3/3q4/8/8/8/3R2K1 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-deflection": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#deflection",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "k7/8/4r3/3nr3/2B5/2n5/8/4R1K1 w - - 0 1",
+        "prefix_uci": [
+          "c4d5"
+        ],
+        "before_fen": "k7/8/4r3/3nr3/2B5/2n5/8/4R1K1 w - - 0 1",
+        "played_uci": "c4d5",
+        "after_fen": "k7/8/4r3/3Br3/8/2n5/8/4R1K1 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "k7/8/4r3/3nr3/2B5/2n5/8/4R1K1 w - - 0 1",
+        "prefix_uci": [
+          "c4d5"
+        ],
+        "before_fen": "k7/8/4r3/3nr3/2B5/2n5/8/4R1K1 w - - 0 1",
+        "played_uci": "c4d5",
+        "after_fen": "k7/8/4r3/3Br3/8/2n5/8/4R1K1 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-tactical.overloading": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#tactical.overloading",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "k7/8/4r3/3nr3/2B5/8/8/4R1K1 w - - 0 1",
+        "prefix_uci": [
+          "c4d5"
+        ],
+        "before_fen": "k7/8/4r3/3nr3/2B5/8/8/4R1K1 w - - 0 1",
+        "played_uci": "c4d5",
+        "after_fen": "k7/8/4r3/3Br3/8/8/8/4R1K1 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "k7/8/4r3/3nr3/2B5/8/8/4R1K1 w - - 0 1",
+        "prefix_uci": [
+          "c4d5"
+        ],
+        "before_fen": "k7/8/4r3/3nr3/2B5/8/8/4R1K1 w - - 0 1",
+        "played_uci": "c4d5",
+        "after_fen": "k7/8/4r3/3Br3/8/8/8/4R1K1 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-interference": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#interference",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "k7/8/8/3q3r/6B1/8/8/K2R4 w - - 0 1",
+        "prefix_uci": [
+          "g4f5"
+        ],
+        "before_fen": "k7/8/8/3q3r/6B1/8/8/K2R4 w - - 0 1",
+        "played_uci": "g4f5",
+        "after_fen": "k7/8/8/3q1B1r/8/8/8/K2R4 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "k7/8/8/3q3r/6B1/8/8/K2R4 w - - 0 1",
+        "prefix_uci": [
+          "g4f5"
+        ],
+        "before_fen": "k7/8/8/3q3r/6B1/8/8/K2R4 w - - 0 1",
+        "played_uci": "g4f5",
+        "after_fen": "k7/8/8/3q1B1r/8/8/8/K2R4 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-square-clearance": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#square-clearance",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/4B2q/K3R3 w - - 0 1",
+        "prefix_uci": [
+          "e2d3"
+        ],
+        "before_fen": "7k/8/8/8/8/8/4B2q/K3R3 w - - 0 1",
+        "played_uci": "e2d3",
+        "after_fen": "7k/8/8/8/8/3B4/7q/K3R3 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/4B2q/K3R3 w - - 0 1",
+        "prefix_uci": [
+          "e2d3"
+        ],
+        "before_fen": "7k/8/8/8/8/8/4B2q/K3R3 w - - 0 1",
+        "played_uci": "e2d3",
+        "after_fen": "7k/8/8/8/8/3B4/7q/K3R3 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-review-decoy": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#review-decoy",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "6r1/6k1/5q2/3Q4/8/5R2/8/6K1 w - - 0 1",
+        "prefix_uci": [
+          "d5g8"
+        ],
+        "before_fen": "6r1/6k1/5q2/3Q4/8/5R2/8/6K1 w - - 0 1",
+        "played_uci": "d5g8",
+        "after_fen": "6Q1/6k1/5q2/8/8/5R2/8/6K1 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "6r1/6k1/5q2/3Q4/8/5R2/8/6K1 w - - 0 1",
+        "prefix_uci": [
+          "d5g8"
+        ],
+        "before_fen": "6r1/6k1/5q2/3Q4/8/5R2/8/6K1 w - - 0 1",
+        "played_uci": "d5g8",
+        "after_fen": "6Q1/6k1/5q2/8/8/5R2/8/6K1 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-x-ray": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#x-ray",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/ppp5/8/8/8/8/4R3/R1r3K1 w - - 0 1",
+        "prefix_uci": [
+          "e2e1"
+        ],
+        "before_fen": "7k/ppp5/8/8/8/8/4R3/R1r3K1 w - - 0 1",
+        "played_uci": "e2e1",
+        "after_fen": "7k/ppp5/8/8/8/8/8/R1r1R1K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/ppp5/8/8/8/8/4R3/R1r3K1 w - - 0 1",
+        "prefix_uci": [
+          "e2e1"
+        ],
+        "before_fen": "7k/ppp5/8/8/8/8/4R3/R1r3K1 w - - 0 1",
+        "played_uci": "e2e1",
+        "after_fen": "7k/ppp5/8/8/8/8/8/R1r1R1K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-zwischencheck": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#zwischencheck",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 2,
+        "prefix_start_fen": "4k3/8/8/3p4/4P3/8/8/3RR1K1 b - - 0 1",
+        "prefix_uci": [
+          "d5e4",
+          "d1d8"
+        ],
+        "before_fen": "4k3/8/8/8/4p3/8/8/3RR1K1 w - - 0 2",
+        "played_uci": "d1d8",
+        "after_fen": "3Rk3/8/8/8/4p3/8/8/4R1K1 b - - 1 2",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 2,
+        "prefix_start_fen": "4k3/8/8/3p4/4P3/8/8/3RR1K1 b - - 0 1",
+        "prefix_uci": [
+          "d5e4",
+          "d1d8"
+        ],
+        "before_fen": "4k3/8/8/8/4p3/8/8/3RR1K1 w - - 0 2",
+        "played_uci": "d1d8",
+        "after_fen": "3Rk3/8/8/8/4p3/8/8/4R1K1 b - - 1 2",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-zwischenzug": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#zwischenzug",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 2,
+        "prefix_start_fen": "6k1/8/8/3p4/q3P3/8/8/R3R1K1 b - - 0 1",
+        "prefix_uci": [
+          "d5e4",
+          "a1a4"
+        ],
+        "before_fen": "6k1/8/8/8/q3p3/8/8/R3R1K1 w - - 0 2",
+        "played_uci": "a1a4",
+        "after_fen": "6k1/8/8/8/R3p3/8/8/4R1K1 b - - 0 2",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 2,
+        "prefix_start_fen": "6k1/8/8/3p4/q3P3/8/8/R3R1K1 b - - 0 1",
+        "prefix_uci": [
+          "d5e4",
+          "a1a4"
+        ],
+        "before_fen": "6k1/8/8/8/q3p3/8/8/R3R1K1 w - - 0 2",
+        "played_uci": "a1a4",
+        "after_fen": "6k1/8/8/8/R3p3/8/8/4R1K1 b - - 0 2",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-payoff": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#payoff",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 24,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "c2c4",
+          "e7e5",
+          "e2e4",
+          "b8c6",
+          "d2d3",
+          "g8f6",
+          "b2b3",
+          "f8c5",
+          "h2h3",
+          "d7d5",
+          "g2g3",
+          "d5e4",
+          "d3e4",
+          "f6e4",
+          "d1d8",
+          "c6d8",
+          "a2a4",
+          "e4f2",
+          "h1h2",
+          "e8g8",
+          "g3g4",
+          "f2d3",
+          "f1d3",
+          "c5g1"
+        ],
+        "before_fen": "r1bn1rk1/ppp2ppp/8/2b1p3/P1P3P1/1P1B3P/7R/RNB1K1N1 b Q - 0 12",
+        "played_uci": "c5g1",
+        "after_fen": "r1bn1rk1/ppp2ppp/8/4p3/P1P3P1/1P1B3P/7R/RNB1K1b1 w Q - 0 13",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 24,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "c2c4",
+          "e7e5",
+          "e2e4",
+          "b8c6",
+          "d2d3",
+          "g8f6",
+          "b2b3",
+          "f8c5",
+          "h2h3",
+          "d7d5",
+          "g2g3",
+          "d5e4",
+          "d3e4",
+          "f6e4",
+          "d1d8",
+          "c6d8",
+          "a2a4",
+          "e4f2",
+          "h1h2",
+          "e8g8",
+          "g3g4",
+          "f2d3",
+          "e1d1",
+          "c5g1"
+        ],
+        "before_fen": "r1bn1rk1/ppp2ppp/8/2b1p3/P1P3P1/1P1n3P/7R/RNBK1BN1 b - - 2 12",
+        "played_uci": "c5g1",
+        "after_fen": "r1bn1rk1/ppp2ppp/8/4p3/P1P3P1/1P1n3P/7R/RNBK1Bb1 w - - 0 13",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-refuted": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#refuted",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/4bq2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/4bq2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/4bq2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Blunder",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/4bq2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/4bq2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/4bq2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Blunder",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-promotion.promotion": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#promotion.promotion",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/P7/8/8/8/8/6p1/3K4 w - - 0 1",
+        "prefix_uci": [
+          "a7a8q"
+        ],
+        "before_fen": "7k/P7/8/8/8/8/6p1/3K4 w - - 0 1",
+        "played_uci": "a7a8q",
+        "after_fen": "Q6k/8/8/8/8/8/6p1/3K4 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/P7/8/8/8/8/6p1/3K4 w - - 0 1",
+        "prefix_uci": [
+          "a7a8n"
+        ],
+        "before_fen": "7k/P7/8/8/8/8/6p1/3K4 w - - 0 1",
+        "played_uci": "a7a8n",
+        "after_fen": "N6k/8/8/8/8/8/6p1/3K4 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-promotion.underpromotion": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#promotion.underpromotion",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/P7/8/8/8/8/6p1/3K4 w - - 0 1",
+        "prefix_uci": [
+          "a7a8n"
+        ],
+        "before_fen": "7k/P7/8/8/8/8/6p1/3K4 w - - 0 1",
+        "played_uci": "a7a8n",
+        "after_fen": "N6k/8/8/8/8/8/6p1/3K4 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/P7/8/8/8/8/6p1/3K4 w - - 0 1",
+        "prefix_uci": [
+          "a7a8q"
+        ],
+        "before_fen": "7k/P7/8/8/8/8/6p1/3K4 w - - 0 1",
+        "played_uci": "a7a8q",
+        "after_fen": "Q6k/8/8/8/8/8/6p1/3K4 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-promotion.en-passant": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#promotion.en-passant",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/3pP3/8/8/8/3K4 w - d6 0 2",
+        "prefix_uci": [
+          "e5d6"
+        ],
+        "before_fen": "7k/8/8/3pP3/8/8/8/3K4 w - d6 0 2",
+        "played_uci": "e5d6",
+        "after_fen": "7k/8/3P4/8/8/8/8/3K4 b - - 0 2",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/3pP3/8/8/8/3K4 w - d6 0 2",
+        "prefix_uci": [
+          "e5e6"
+        ],
+        "before_fen": "7k/8/8/3pP3/8/8/8/3K4 w - d6 0 2",
+        "played_uci": "e5e6",
+        "after_fen": "7k/8/4P3/3p4/8/8/8/3K4 b - - 0 2",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-promotion.passed-pawn": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#promotion.passed-pawn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/4P3/8/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "e5e6"
+        ],
+        "before_fen": "7k/8/8/4P3/8/8/8/K7 w - - 0 1",
+        "played_uci": "e5e6",
+        "after_fen": "7k/8/4P3/8/8/8/8/K7 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/4P3/8/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "a1b1"
+        ],
+        "before_fen": "7k/8/8/4P3/8/8/8/K7 w - - 0 1",
+        "played_uci": "a1b1",
+        "after_fen": "7k/8/8/4P3/8/8/8/1K6 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-promotion.protected-passer": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#promotion.protected-passer",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/3PP3/8/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "e5e6"
+        ],
+        "before_fen": "7k/8/8/3PP3/8/8/8/K7 w - - 0 1",
+        "played_uci": "e5e6",
+        "after_fen": "7k/8/4P3/3P4/8/8/8/K7 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/3PP3/8/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "a1b1"
+        ],
+        "before_fen": "7k/8/8/3PP3/8/8/8/K7 w - - 0 1",
+        "played_uci": "a1b1",
+        "after_fen": "7k/8/8/3PP3/8/8/8/1K6 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-promotion.connected-passers": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#promotion.connected-passers",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/4P3/3P4/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "e5e6"
+        ],
+        "before_fen": "7k/8/8/4P3/3P4/8/8/K7 w - - 0 1",
+        "played_uci": "e5e6",
+        "after_fen": "7k/8/4P3/8/3P4/8/8/K7 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/4P3/3P4/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "a1b1"
+        ],
+        "before_fen": "7k/8/8/4P3/3P4/8/8/K7 w - - 0 1",
+        "played_uci": "a1b1",
+        "after_fen": "7k/8/8/4P3/3P4/8/8/1K6 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-position.central-control": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#position.central-control",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/P7/1K4N1 w - - 0 1",
+        "prefix_uci": [
+          "g1f3"
+        ],
+        "before_fen": "7k/8/8/8/8/8/P7/1K4N1 w - - 0 1",
+        "played_uci": "g1f3",
+        "after_fen": "7k/8/8/8/8/5N2/P7/1K6 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/P7/1K4N1 w - - 0 1",
+        "prefix_uci": [
+          "g1h3"
+        ],
+        "before_fen": "7k/8/8/8/8/8/P7/1K4N1 w - - 0 1",
+        "played_uci": "g1h3",
+        "after_fen": "7k/8/8/8/8/7N/P7/1K6 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-position.pawn-chain": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#position.pawn-chain",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/2PP4/1K6 w - - 0 1",
+        "prefix_uci": [
+          "c2c3"
+        ],
+        "before_fen": "7k/8/8/8/8/8/2PP4/1K6 w - - 0 1",
+        "played_uci": "c2c3",
+        "after_fen": "7k/8/8/8/8/2P5/3P4/1K6 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/2PP4/1K6 w - - 0 1",
+        "prefix_uci": [
+          "c2c4"
+        ],
+        "before_fen": "7k/8/8/8/8/8/2PP4/1K6 w - - 0 1",
+        "played_uci": "c2c4",
+        "after_fen": "7k/8/8/8/2P5/8/3P4/1K6 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-position.doubled-pawns": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#position.doubled-pawns",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/3p4/2P5/3P4/1K6 w - - 0 1",
+        "prefix_uci": [
+          "c3d4"
+        ],
+        "before_fen": "7k/8/8/8/3p4/2P5/3P4/1K6 w - - 0 1",
+        "played_uci": "c3d4",
+        "after_fen": "7k/8/8/8/3P4/8/3P4/1K6 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/3p4/2P5/3P4/1K6 w - - 0 1",
+        "prefix_uci": [
+          "c3c4"
+        ],
+        "before_fen": "7k/8/8/8/3p4/2P5/3P4/1K6 w - - 0 1",
+        "played_uci": "c3c4",
+        "after_fen": "7k/8/8/8/2Pp4/8/3P4/1K6 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-position.isolated-pawn": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#position.isolated-pawn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/2p5/8/8/8/8/2P5/1K6 w - - 0 1",
+        "prefix_uci": [
+          "c2c3"
+        ],
+        "before_fen": "7k/2p5/8/8/8/8/2P5/1K6 w - - 0 1",
+        "played_uci": "c2c3",
+        "after_fen": "7k/2p5/8/8/8/2P5/8/1K6 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/2p5/8/8/8/8/2P5/1K6 w - - 0 1",
+        "prefix_uci": [
+          "b1a1"
+        ],
+        "before_fen": "7k/2p5/8/8/8/8/2P5/1K6 w - - 0 1",
+        "played_uci": "b1a1",
+        "after_fen": "7k/2p5/8/8/8/8/2P5/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-position.open-file": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#position.open-file",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/P7/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1c1"
+        ],
+        "before_fen": "7k/8/8/8/8/8/P7/R5K1 w - - 0 1",
+        "played_uci": "a1c1",
+        "after_fen": "7k/8/8/8/8/8/P7/2R3K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/P7/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "g1f1"
+        ],
+        "before_fen": "7k/8/8/8/8/8/P7/R5K1 w - - 0 1",
+        "played_uci": "g1f1",
+        "after_fen": "7k/8/8/8/8/8/P7/R4K2 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-position.semi-open-file": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#position.semi-open-file",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/2p5/8/8/8/8/P7/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1c1"
+        ],
+        "before_fen": "7k/2p5/8/8/8/8/P7/R5K1 w - - 0 1",
+        "played_uci": "a1c1",
+        "after_fen": "7k/2p5/8/8/8/8/P7/2R3K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/2p5/8/8/8/8/P7/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1b1"
+        ],
+        "before_fen": "7k/2p5/8/8/8/8/P7/R5K1 w - - 0 1",
+        "played_uci": "a1b1",
+        "after_fen": "7k/2p5/8/8/8/8/P7/1R4K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-position.doubled-rooks": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#position.doubled-rooks",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/2R5/8/8/8/8/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1c1"
+        ],
+        "before_fen": "7k/8/2R5/8/8/8/8/R5K1 w - - 0 1",
+        "played_uci": "a1c1",
+        "after_fen": "7k/8/2R5/8/8/8/8/2R3K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/2R5/8/8/8/8/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1b1"
+        ],
+        "before_fen": "7k/8/2R5/8/8/8/8/R5K1 w - - 0 1",
+        "played_uci": "a1b1",
+        "after_fen": "7k/8/2R5/8/8/8/8/1R4K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-position.seventh-rank": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#position.seventh-rank",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/8/R4K2 w - - 0 1",
+        "prefix_uci": [
+          "a1a7"
+        ],
+        "before_fen": "7k/8/8/8/8/8/8/R4K2 w - - 0 1",
+        "played_uci": "a1a7",
+        "after_fen": "7k/R7/8/8/8/8/8/5K2 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/8/R4K2 w - - 0 1",
+        "prefix_uci": [
+          "a1a6"
+        ],
+        "before_fen": "7k/8/8/8/8/8/8/R4K2 w - - 0 1",
+        "played_uci": "a1a6",
+        "after_fen": "7k/8/R7/8/8/8/8/5K2 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-position.hanging-pawns": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#position.hanging-pawns",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/4P3/3P4/8/1K6 w - - 0 1",
+        "prefix_uci": [
+          "d3d4"
+        ],
+        "before_fen": "7k/8/8/8/4P3/3P4/8/1K6 w - - 0 1",
+        "played_uci": "d3d4",
+        "after_fen": "7k/8/8/8/3PP3/8/8/1K6 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/4P3/3P4/8/1K6 w - - 0 1",
+        "prefix_uci": [
+          "b1a1"
+        ],
+        "before_fen": "7k/8/8/8/4P3/3P4/8/1K6 w - - 0 1",
+        "played_uci": "b1a1",
+        "after_fen": "7k/8/8/8/4P3/3P4/8/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-position.outpost": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#position.outpost",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/2P5/2N5/8/1K6 w - - 0 1",
+        "prefix_uci": [
+          "c3d5"
+        ],
+        "before_fen": "7k/8/8/8/2P5/2N5/8/1K6 w - - 0 1",
+        "played_uci": "c3d5",
+        "after_fen": "7k/8/8/3N4/2P5/8/8/1K6 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/2P5/2N5/8/1K6 w - - 0 1",
+        "prefix_uci": [
+          "c3e2"
+        ],
+        "before_fen": "7k/8/8/8/2P5/2N5/8/1K6 w - - 0 1",
+        "played_uci": "c3e2",
+        "after_fen": "7k/8/8/8/2P5/8/4N3/1K6 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-position.king-safety": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#position.king-safety",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "r6k/8/8/8/8/8/3P1P2/4K3 w - - 0 1",
+        "prefix_uci": [
+          "e1f1"
+        ],
+        "before_fen": "r6k/8/8/8/8/8/3P1P2/4K3 w - - 0 1",
+        "played_uci": "e1f1",
+        "after_fen": "r6k/8/8/8/8/8/3P1P2/5K2 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "r6k/8/8/8/8/8/3P1P2/4K3 w - - 0 1",
+        "prefix_uci": [
+          "e1e2"
+        ],
+        "before_fen": "r6k/8/8/8/8/8/3P1P2/4K3 w - - 0 1",
+        "played_uci": "e1e2",
+        "after_fen": "r6k/8/8/8/8/8/3PKP2/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-defence.blockade-passer": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#defence.blockade-passer",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/4p3/R7/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "a4e4"
+        ],
+        "before_fen": "7k/8/8/4p3/R7/8/8/K7 w - - 0 1",
+        "played_uci": "a4e4",
+        "after_fen": "7k/8/8/4p3/4R3/8/8/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/4p3/R7/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "a4d4"
+        ],
+        "before_fen": "7k/8/8/4p3/R7/8/8/K7 w - - 0 1",
+        "played_uci": "a4d4",
+        "after_fen": "7k/8/8/4p3/3R4/8/8/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-endgame.opposition": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#endgame.opposition",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "8/8/8/4k3/8/8/P3K3/8 w - - 0 1",
+        "prefix_uci": [
+          "e2e3"
+        ],
+        "before_fen": "8/8/8/4k3/8/8/P3K3/8 w - - 0 1",
+        "played_uci": "e2e3",
+        "after_fen": "8/8/8/4k3/8/4K3/P7/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "8/8/8/4k3/8/8/P3K3/8 w - - 0 1",
+        "prefix_uci": [
+          "e2d3"
+        ],
+        "before_fen": "8/8/8/4k3/8/8/P3K3/8 w - - 0 1",
+        "played_uci": "e2d3",
+        "after_fen": "8/8/8/4k3/8/3K4/P7/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-endgame.rook-behind-passer": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#endgame.rook-behind-passer",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/2P5/8/8/8/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1c1"
+        ],
+        "before_fen": "7k/8/8/2P5/8/8/8/R5K1 w - - 0 1",
+        "played_uci": "a1c1",
+        "after_fen": "7k/8/8/2P5/8/8/8/2R3K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/2P5/8/8/8/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1b1"
+        ],
+        "before_fen": "7k/8/8/2P5/8/8/8/R5K1 w - - 0 1",
+        "played_uci": "a1b1",
+        "after_fen": "7k/8/8/2P5/8/8/8/1R4K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-defence.stalemate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#defence.stalemate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/5K2/8/8/8/8/6Q1/8 w - - 0 1",
+        "prefix_uci": [
+          "g2g6"
+        ],
+        "before_fen": "7k/5K2/8/8/8/8/6Q1/8 w - - 0 1",
+        "played_uci": "g2g6",
+        "after_fen": "7k/5K2/6Q1/8/8/8/8/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/5K2/8/8/8/8/6Q1/8 w - - 0 1",
+        "prefix_uci": [
+          "g2g3"
+        ],
+        "before_fen": "7k/5K2/8/8/8/8/6Q1/8 w - - 0 1",
+        "played_uci": "g2g3",
+        "after_fen": "7k/5K2/8/8/8/6Q1/8/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-defence.insufficient-material": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#defence.insufficient-material",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/2r5/1K6 w - - 0 1",
+        "prefix_uci": [
+          "b1c2"
+        ],
+        "before_fen": "7k/8/8/8/8/8/2r5/1K6 w - - 0 1",
+        "played_uci": "b1c2",
+        "after_fen": "7k/8/8/8/8/8/2K5/8 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/2r5/1K6 w - - 0 1",
+        "prefix_uci": [
+          "b1a1"
+        ],
+        "before_fen": "7k/8/8/8/8/8/2r5/1K6 w - - 0 1",
+        "played_uci": "b1a1",
+        "after_fen": "7k/8/8/8/8/8/2r5/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-grade.brilliant": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#grade.brilliant",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/5q2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Brilliant",
+        "provisional": false,
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/5q2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Brilliant",
+        "provisional": true,
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-grade.great": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#grade.great",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/5q2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Great",
+        "provisional": false,
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/5q2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Great",
+        "provisional": true,
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-grade.best": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#grade.best",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/5q2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Best",
+        "provisional": false,
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/5q2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Best",
+        "provisional": true,
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-grade.excellent": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#grade.excellent",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/5q2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Excellent",
+        "provisional": false,
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/5q2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Excellent",
+        "provisional": true,
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-grade.good": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#grade.good",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/5q2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Good",
+        "provisional": false,
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/5q2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/5q2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Good",
+        "provisional": true,
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-grade.mistake": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#grade.mistake",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/4bq2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/4bq2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/4bq2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Mistake",
+        "provisional": false,
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/4bq2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/4bq2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/4bq2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Mistake",
+        "provisional": true,
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-grade.blunder": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#grade.blunder",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/4bq2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/4bq2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/4bq2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Blunder",
+        "provisional": false,
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "4k3/4bq2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "prefix_uci": [
+          "c4d6"
+        ],
+        "before_fen": "4k3/4bq2/8/8/2N5/8/8/4K3 w - - 0 1",
+        "played_uci": "c4d6",
+        "after_fen": "4k3/4bq2/3N4/8/8/8/8/4K3 b - - 1 1",
+        "label": "Blunder",
+        "provisional": true,
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-grade.miss": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#grade.miss",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 19,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5a5",
+          "d2d4",
+          "c7c5",
+          "d4c5",
+          "a5c5",
+          "g1f3",
+          "e7e5",
+          "c1e3",
+          "c5e7",
+          "f1b5",
+          "b8c6",
+          "e3g5",
+          "e7e6",
+          "b5c6"
+        ],
+        "before_fen": "r1b1kbnr/pp3ppp/2n1q3/1B2p1B1/8/2N2N2/PPP2PPP/R2QK2R w KQkq - 6 10",
+        "played_uci": "b5c6",
+        "after_fen": "r1b1kbnr/pp3ppp/2B1q3/4p1B1/8/2N2N2/PPP2PPP/R2QK2R b KQkq - 0 10",
+        "label": "Miss",
+        "provisional": false,
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 19,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5a5",
+          "d2d4",
+          "c7c5",
+          "d4c5",
+          "a5c5",
+          "g1f3",
+          "e7e5",
+          "c1e3",
+          "c5e7",
+          "f1b5",
+          "b8c6",
+          "e3g5",
+          "e7e6",
+          "b5c6"
+        ],
+        "before_fen": "r1b1kbnr/pp3ppp/2n1q3/1B2p1B1/8/2N2N2/PPP2PPP/R2QK2R w KQkq - 6 10",
+        "played_uci": "b5c6",
+        "after_fen": "r1b1kbnr/pp3ppp/2B1q3/4p1B1/8/2N2N2/PPP2PPP/R2QK2R b KQkq - 0 10",
+        "label": "Miss",
+        "provisional": false,
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "catastrophe": {
+      "status": "pending classifier study; synthetic gate fixture",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "before_fen": "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
+        "played_uci": "g2g4",
+        "expected": "The recorded move allows an immediate mating reply. Inject a valid final grade only to exercise the editorial gate. Independent adjudication of the intended grade is pending."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 28,
+          "before_fen": "r1bq1rk1/p4ppp/4p3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 b - - 3 14",
+          "played_uci": "d8d6",
+          "after_fen": "r1b2rk1/p4ppp/3qp3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 w - - 4 15"
+        },
+        "expected": "Ordinary adverse decision or absent final label does not trigger reaction."
+      },
+      "guard": "Future only. Require a final independently approved versioned Catastrophe label and separate proof if the card mentions a mating consequence. No new classification implied."
+    },
+    "legacy-variation.stronger": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#variation.stronger",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-variation.near-equivalent": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#variation.near-equivalent",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-variation.find-preferred": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#variation.find-preferred",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-variation.improve-on-blunder": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#variation.improve-on-blunder",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "label": "Mistake",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "label": "Mistake",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-variation.repeat-original-error": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#variation.repeat-original-error",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "label": "Mistake",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "label": "Mistake",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "variation-unknown": {
+      "status": "pending output proof",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 28,
+          "before_fen": "r1bq1rk1/p4ppp/4p3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 b - - 3 14",
+          "played_uci": "d8d6",
+          "after_fen": "r1b2rk1/p4ppp/3qp3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 w - - 4 15"
+        },
+        "branch_uci": [
+          "d8d4"
+        ],
+        "expected": "Same-board legal exploration, but one search reading is absent or incompatible."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 28,
+          "before_fen": "r1bq1rk1/p4ppp/4p3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 b - - 3 14",
+          "played_uci": "d8d6",
+          "after_fen": "r1b2rk1/p4ppp/3qp3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 w - - 4 15"
+        },
+        "branch_uci": [
+          "d8d4"
+        ],
+        "expected": "Comparison may be attempted with distinct branches and both readings comparable."
+      },
+      "guard": "Use only when a comparison was requested but same-root or search comparability fails. Any separately verified chess observation should take priority."
+    },
+    "legacy-delivery.alternative-line": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#delivery.alternative-line",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-delivery.first-move-purpose": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#delivery.first-move-purpose",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/4p3/R3R1K1 w - - 0 1",
+        "prefix_uci": [
+          "e1e2"
+        ],
+        "before_fen": "7k/8/8/8/8/8/4p3/R3R1K1 w - - 0 1",
+        "played_uci": "e1e2",
+        "after_fen": "7k/8/8/8/8/8/4R3/R5K1 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/4p3/R3R1K1 w - - 0 1",
+        "prefix_uci": [
+          "g1h1"
+        ],
+        "before_fen": "7k/8/8/8/8/8/4p3/R3R1K1 w - - 0 1",
+        "played_uci": "g1h1",
+        "after_fen": "7k/8/8/8/8/8/4p3/R3R2K b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-delivery.quiet-evidence": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#delivery.quiet-evidence",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/7n/1K4N1 w - - 0 1",
+        "prefix_uci": [
+          "g1f3"
+        ],
+        "before_fen": "7k/8/8/8/8/8/7n/1K4N1 w - - 0 1",
+        "played_uci": "g1f3",
+        "after_fen": "7k/8/8/8/8/5N2/7n/1K6 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/7n/1K4N1 w - - 0 1",
+        "prefix_uci": [
+          "b1a1"
+        ],
+        "before_fen": "7k/8/8/8/8/8/7n/1K4N1 w - - 0 1",
+        "played_uci": "b1a1",
+        "after_fen": "7k/8/8/8/8/8/7n/K5N1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-narrative.advantage": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#narrative.advantage",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 8,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6"
+        ],
+        "before_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+        "played_uci": "g8f6",
+        "after_fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 8,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6"
+        ],
+        "before_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+        "played_uci": "g8f6",
+        "after_fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-narrative.equaliser": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#narrative.equaliser",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 8,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6"
+        ],
+        "before_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+        "played_uci": "g8f6",
+        "after_fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 8,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6"
+        ],
+        "before_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+        "played_uci": "g8f6",
+        "after_fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-narrative.reversal": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#narrative.reversal",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 8,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6"
+        ],
+        "before_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+        "played_uci": "g8f6",
+        "after_fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 8,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6"
+        ],
+        "before_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+        "played_uci": "g8f6",
+        "after_fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-narrative.reversals": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#narrative.reversals",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 8,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6"
+        ],
+        "before_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+        "played_uci": "g8f6",
+        "after_fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 8,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6"
+        ],
+        "before_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+        "played_uci": "g8f6",
+        "after_fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-narrative.balanced": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#narrative.balanced",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 8,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6"
+        ],
+        "before_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+        "played_uci": "g8f6",
+        "after_fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 8,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6"
+        ],
+        "before_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+        "played_uci": "g8f6",
+        "after_fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-narrative.comeback": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#narrative.comeback",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 8,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6"
+        ],
+        "before_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+        "played_uci": "g8f6",
+        "after_fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 8,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6"
+        ],
+        "before_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+        "played_uci": "g8f6",
+        "after_fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-narrative.failed-conversion": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#narrative.failed-conversion",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 8,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6"
+        ],
+        "before_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+        "played_uci": "g8f6",
+        "after_fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 8,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6"
+        ],
+        "before_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+        "played_uci": "g8f6",
+        "after_fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-narrative.endgame-transition": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#narrative.endgame-transition",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 7,
+        "prefix_start_fen": "3q2k1/8/8/8/8/8/3Q4/R4RK1 w - - 0 1",
+        "prefix_uci": [
+          "a1a2",
+          "g8h7",
+          "d2d8",
+          "h7g6",
+          "d8d6",
+          "g6g5",
+          "f1f2"
+        ],
+        "before_fen": "8/8/3Q4/6k1/8/8/R7/5RK1 w - - 3 4",
+        "played_uci": "f1f2",
+        "after_fen": "8/8/3Q4/6k1/8/8/R4R2/6K1 b - - 4 4",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 7,
+        "prefix_start_fen": "3q2k1/8/8/8/8/8/3Q4/R4RK1 w - - 0 1",
+        "prefix_uci": [
+          "a1a2",
+          "g8h7",
+          "d2d8",
+          "h7g6",
+          "d8d6",
+          "g6g5",
+          "f1f2"
+        ],
+        "before_fen": "8/8/3Q4/6k1/8/8/R7/5RK1 w - - 3 4",
+        "played_uci": "f1f2",
+        "after_fen": "8/8/3Q4/6k1/8/8/R4R2/6K1 b - - 4 4",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-narrative.short-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#narrative.short-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 2,
+        "prefix_start_fen": "7k/8/6KQ/8/8/8/8/8 b - - 0 1",
+        "prefix_uci": [
+          "h8g8",
+          "h6g7"
+        ],
+        "before_fen": "6k1/8/6KQ/8/8/8/8/8 w - - 1 2",
+        "played_uci": "h6g7",
+        "after_fen": "6k1/6Q1/6K1/8/8/8/8/8 b - - 2 2",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 2,
+        "prefix_start_fen": "7k/8/6KQ/8/8/8/8/8 b - - 0 1",
+        "prefix_uci": [
+          "h8g8",
+          "h6g7"
+        ],
+        "before_fen": "6k1/8/6KQ/8/8/8/8/8 w - - 1 2",
+        "played_uci": "h6g7",
+        "after_fen": "6k1/6Q1/6K1/8/8/8/8/8 b - - 2 2",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-opening.identified": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#opening.identified",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/4P3/4K3 w - - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "7k/8/8/8/8/8/4P3/4K3 w - - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "7k/8/8/8/4P3/8/8/4K3 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-opening.variation": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#opening.variation",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 4,
+        "prefix_start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "prefix_uci": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6"
+        ],
+        "before_fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+        "played_uci": "b8c6",
+        "after_fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/8/8/8/8/4P3/4K3 w - - 0 1",
+        "prefix_uci": [
+          "e2e4"
+        ],
+        "before_fen": "7k/8/8/8/8/8/4P3/4K3 w - - 0 1",
+        "played_uci": "e2e4",
+        "after_fen": "7k/8/8/8/4P3/8/8/4K3 b - - 0 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.back-rank-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.back-rank-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1a8"
+        ],
+        "before_fen": "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1",
+        "played_uci": "a1a8",
+        "after_fen": "R5k1/5ppp/8/8/8/8/8/6K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1",
+        "prefix_uci": [
+          "a1a7"
+        ],
+        "before_fen": "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1",
+        "played_uci": "a1a7",
+        "after_fen": "6k1/R4ppp/8/8/8/8/8/6K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.smothered-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.smothered-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1",
+        "prefix_uci": [
+          "e5f7"
+        ],
+        "before_fen": "6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1",
+        "played_uci": "e5f7",
+        "after_fen": "6rk/5Npp/8/8/8/8/8/6K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1",
+        "prefix_uci": [
+          "e5g6"
+        ],
+        "before_fen": "6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1",
+        "played_uci": "e5g6",
+        "after_fen": "6rk/6pp/6N1/8/8/8/8/6K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.ladder-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.ladder-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/R7/8/8/8/8/8/1R4K1 w - - 0 1",
+        "prefix_uci": [
+          "b1b8"
+        ],
+        "before_fen": "7k/R7/8/8/8/8/8/1R4K1 w - - 0 1",
+        "played_uci": "b1b8",
+        "after_fen": "1R5k/R7/8/8/8/8/8/6K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/R7/8/8/8/8/8/1R4K1 w - - 0 1",
+        "prefix_uci": [
+          "b1b5"
+        ],
+        "before_fen": "7k/R7/8/8/8/8/8/1R4K1 w - - 0 1",
+        "played_uci": "b1b5",
+        "after_fen": "7k/R7/8/1R6/8/8/8/6K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.arabian-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.arabian-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1",
+        "prefix_uci": [
+          "a7h7"
+        ],
+        "before_fen": "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1",
+        "played_uci": "a7h7",
+        "after_fen": "7k/7R/5N2/8/8/8/8/6K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1",
+        "prefix_uci": [
+          "a7g7"
+        ],
+        "before_fen": "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1",
+        "played_uci": "a7g7",
+        "after_fen": "7k/6R1/5N2/8/8/8/8/6K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.anastasia-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.anastasia-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "8/8/4N1pk/8/8/8/8/1K3R2 w - - 0 1",
+        "prefix_uci": [
+          "f1h1"
+        ],
+        "before_fen": "8/8/4N1pk/8/8/8/8/1K3R2 w - - 0 1",
+        "played_uci": "f1h1",
+        "after_fen": "8/8/4N1pk/8/8/8/8/1K5R b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "8/8/4N1pk/8/8/8/8/1K3R2 w - - 0 1",
+        "prefix_uci": [
+          "f1f2"
+        ],
+        "before_fen": "8/8/4N1pk/8/8/8/8/1K3R2 w - - 0 1",
+        "played_uci": "f1f2",
+        "after_fen": "8/8/4N1pk/8/8/8/5R2/1K6 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.boden-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.boden-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "2kr4/3p4/3B4/1B6/8/8/8/7K w - - 0 1",
+        "prefix_uci": [
+          "b5a6"
+        ],
+        "before_fen": "2kr4/3p4/3B4/1B6/8/8/8/7K w - - 0 1",
+        "played_uci": "b5a6",
+        "after_fen": "2kr4/3p4/B2B4/8/8/8/8/7K b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "2kr4/3p4/3B4/1B6/8/8/8/7K w - - 0 1",
+        "prefix_uci": [
+          "b5a4"
+        ],
+        "before_fen": "2kr4/3p4/3B4/1B6/8/8/8/7K w - - 0 1",
+        "played_uci": "b5a4",
+        "after_fen": "2kr4/3p4/3B4/8/B7/8/8/7K b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.epaulette-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.epaulette-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "3rkr2/8/3Q4/8/8/8/8/6K1 w - - 0 1",
+        "prefix_uci": [
+          "d6e6"
+        ],
+        "before_fen": "3rkr2/8/3Q4/8/8/8/8/6K1 w - - 0 1",
+        "played_uci": "d6e6",
+        "after_fen": "3rkr2/8/4Q3/8/8/8/8/6K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "3rkr2/8/3Q4/8/8/8/8/6K1 w - - 0 1",
+        "prefix_uci": [
+          "d6c6"
+        ],
+        "before_fen": "3rkr2/8/3Q4/8/8/8/8/6K1 w - - 0 1",
+        "played_uci": "d6c6",
+        "after_fen": "3rkr2/8/2Q5/8/8/8/8/6K1 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.dovetail-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.dovetail-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "8/8/5K2/6Q1/2pk4/3p4/8/8 w - - 0 1",
+        "prefix_uci": [
+          "g5e5"
+        ],
+        "before_fen": "8/8/5K2/6Q1/2pk4/3p4/8/8 w - - 0 1",
+        "played_uci": "g5e5",
+        "after_fen": "8/8/5K2/4Q3/2pk4/3p4/8/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "8/8/5K2/6Q1/2pk4/3p4/8/8 w - - 0 1",
+        "prefix_uci": [
+          "g5g6"
+        ],
+        "before_fen": "8/8/5K2/6Q1/2pk4/3p4/8/8 w - - 0 1",
+        "played_uci": "g5g6",
+        "after_fen": "8/8/5KQ1/8/2pk4/3p4/8/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.greco-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.greco-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/7p/1R5B/8/8/8/6K1/8 w - - 0 1",
+        "prefix_uci": [
+          "b6b8"
+        ],
+        "before_fen": "7k/7p/1R5B/8/8/8/6K1/8 w - - 0 1",
+        "played_uci": "b6b8",
+        "after_fen": "1R5k/7p/7B/8/8/8/6K1/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/7p/1R5B/8/8/8/6K1/8 w - - 0 1",
+        "prefix_uci": [
+          "b6b7"
+        ],
+        "before_fen": "7k/7p/1R5B/8/8/8/6K1/8 w - - 0 1",
+        "played_uci": "b6b7",
+        "after_fen": "7k/1R5p/7B/8/8/8/6K1/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.morphy-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.morphy-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "k7/p7/8/6K1/8/7B/8/1R6 w - - 0 1",
+        "prefix_uci": [
+          "h3g2"
+        ],
+        "before_fen": "k7/p7/8/6K1/8/7B/8/1R6 w - - 0 1",
+        "played_uci": "h3g2",
+        "after_fen": "k7/p7/8/6K1/8/8/6B1/1R6 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "k7/p7/8/6K1/8/7B/8/1R6 w - - 0 1",
+        "prefix_uci": [
+          "h3g4"
+        ],
+        "before_fen": "k7/p7/8/6K1/8/7B/8/1R6 w - - 0 1",
+        "played_uci": "h3g4",
+        "after_fen": "k7/p7/8/6K1/6B1/8/8/1R6 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.hook-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.hook-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/4N2p/5P2/6R1/8/1K6/8/8 w - - 0 1",
+        "prefix_uci": [
+          "g5g8"
+        ],
+        "before_fen": "7k/4N2p/5P2/6R1/8/1K6/8/8 w - - 0 1",
+        "played_uci": "g5g8",
+        "after_fen": "6Rk/4N2p/5P2/8/8/1K6/8/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/4N2p/5P2/6R1/8/1K6/8/8 w - - 0 1",
+        "prefix_uci": [
+          "g5g6"
+        ],
+        "before_fen": "7k/4N2p/5P2/6R1/8/1K6/8/8 w - - 0 1",
+        "played_uci": "g5g6",
+        "after_fen": "7k/4N2p/5PR1/8/8/1K6/8/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.swallows-tail-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.swallows-tail-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "2Q5/8/4r3/1K1k4/4r3/8/8/8 w - - 0 1",
+        "prefix_uci": [
+          "c8c5"
+        ],
+        "before_fen": "2Q5/8/4r3/1K1k4/4r3/8/8/8 w - - 0 1",
+        "played_uci": "c8c5",
+        "after_fen": "8/8/4r3/1KQk4/4r3/8/8/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "2Q5/8/4r3/1K1k4/4r3/8/8/8 w - - 0 1",
+        "prefix_uci": [
+          "c8d8"
+        ],
+        "before_fen": "2Q5/8/4r3/1K1k4/4r3/8/8/8 w - - 0 1",
+        "played_uci": "c8d8",
+        "after_fen": "3Q4/8/4r3/1K1k4/4r3/8/8/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.damiano-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.damiano-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/4Q3/6P1/8/8/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "e7h7"
+        ],
+        "before_fen": "7k/4Q3/6P1/8/8/8/8/K7 w - - 0 1",
+        "played_uci": "e7h7",
+        "after_fen": "7k/7Q/6P1/8/8/8/8/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/4Q3/6P1/8/8/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "e7d7"
+        ],
+        "before_fen": "7k/4Q3/6P1/8/8/8/8/K7 w - - 0 1",
+        "played_uci": "e7d7",
+        "after_fen": "7k/3Q4/6P1/8/8/8/8/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.lolli-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.lolli-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "5rkr/4Q3/5P2/8/8/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "e7g7"
+        ],
+        "before_fen": "5rkr/4Q3/5P2/8/8/8/8/K7 w - - 0 1",
+        "played_uci": "e7g7",
+        "after_fen": "5rkr/6Q1/5P2/8/8/8/8/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "5rkr/4Q3/5P2/8/8/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "e7c7"
+        ],
+        "before_fen": "5rkr/4Q3/5P2/8/8/8/8/K7 w - - 0 1",
+        "played_uci": "e7c7",
+        "after_fen": "5rkr/2Q5/5P2/8/8/8/8/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.suffocation-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.suffocation-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "6rk/6p1/3N4/8/4B3/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "d6f7"
+        ],
+        "before_fen": "6rk/6p1/3N4/8/4B3/8/8/K7 w - - 0 1",
+        "played_uci": "d6f7",
+        "after_fen": "6rk/5Np1/8/8/4B3/8/8/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "6rk/6p1/3N4/8/4B3/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "d6b7"
+        ],
+        "before_fen": "6rk/6p1/3N4/8/4B3/8/8/K7 w - - 0 1",
+        "played_uci": "d6b7",
+        "after_fen": "6rk/1N4p1/8/8/4B3/8/8/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.two-bishop-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.two-bishop-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/5B2/6KB/8/8/8/8/8 w - - 0 1",
+        "prefix_uci": [
+          "h6g7"
+        ],
+        "before_fen": "7k/5B2/6KB/8/8/8/8/8 w - - 0 1",
+        "played_uci": "h6g7",
+        "after_fen": "7k/5BB1/6K1/8/8/8/8/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/5B2/6KB/8/8/8/8/8 w - - 0 1",
+        "prefix_uci": [
+          "h6g5"
+        ],
+        "before_fen": "7k/5B2/6KB/8/8/8/8/8 w - - 0 1",
+        "played_uci": "h6g5",
+        "after_fen": "7k/5B2/6K1/6B1/8/8/8/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.bishop-knight-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.bishop-knight-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/4N3/6KB/8/8/8/8/8 w - - 0 1",
+        "prefix_uci": [
+          "h6g7"
+        ],
+        "before_fen": "7k/4N3/6KB/8/8/8/8/8 w - - 0 1",
+        "played_uci": "h6g7",
+        "after_fen": "7k/4N1B1/6K1/8/8/8/8/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/4N3/6KB/8/8/8/8/8 w - - 0 1",
+        "prefix_uci": [
+          "h6g5"
+        ],
+        "before_fen": "7k/4N3/6KB/8/8/8/8/8 w - - 0 1",
+        "played_uci": "h6g5",
+        "after_fen": "7k/4N3/6K1/6B1/8/8/8/8 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.queen-knight-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.queen-knight-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/5N2/8/4Q3/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "e4h7"
+        ],
+        "before_fen": "7k/8/5N2/8/4Q3/8/8/K7 w - - 0 1",
+        "played_uci": "e4h7",
+        "after_fen": "7k/7Q/5N2/8/8/8/8/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/8/5N2/8/4Q3/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "e4e7"
+        ],
+        "before_fen": "7k/8/5N2/8/4Q3/8/8/K7 w - - 0 1",
+        "played_uci": "e4e7",
+        "after_fen": "7k/4Q3/5N2/8/8/8/8/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.queen-bishop-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.queen-bishop-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "7k/3Q4/8/8/4B3/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "d7h7"
+        ],
+        "before_fen": "7k/3Q4/8/8/4B3/8/8/K7 w - - 0 1",
+        "played_uci": "d7h7",
+        "after_fen": "7k/7Q/8/8/4B3/8/8/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "7k/3Q4/8/8/4B3/8/8/K7 w - - 0 1",
+        "prefix_uci": [
+          "d7d4"
+        ],
+        "before_fen": "7k/3Q4/8/8/4B3/8/8/K7 w - - 0 1",
+        "played_uci": "d7d4",
+        "after_fen": "7k/8/8/8/3QB3/8/8/K7 b - - 1 1",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "legacy-mate.pawn-mate": {
+      "status": "Historical Candidate.1: underlying legacy fixture passed; candidate projection pending; not rerun for Candidate.2",
+      "source": "tests/release-candidate.test.js#mate.pawn-mate",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "placement": 1,
+        "prefix_start_fen": "8/4R2p/5pk1/1p1b4/2p3PP/4B3/2r5/6K1 w - - 0 41",
+        "prefix_uci": [
+          "h4h5"
+        ],
+        "before_fen": "8/4R2p/5pk1/1p1b4/2p3PP/4B3/2r5/6K1 w - - 0 41",
+        "played_uci": "h4h5",
+        "after_fen": "8/4R2p/5pk1/1p1b3P/2p3P1/4B3/2r5/6K1 b - - 0 41",
+        "label": "Good",
+        "expected": "The historical positive route and guard match. Check the narrower prose guard independently before eligible rendering."
+      },
+      "negative": {
+        "placement": 1,
+        "prefix_start_fen": "8/4R2p/5pk1/1p1b4/2p3PP/4B3/2r5/6K1 w - - 0 41",
+        "prefix_uci": [
+          "g4g5"
+        ],
+        "before_fen": "8/4R2p/5pk1/1p1b4/2p3PP/4B3/2r5/6K1 w - - 0 41",
+        "played_uci": "g4g5",
+        "after_fen": "8/4R2p/5pk1/1p1b2P1/2p4P/4B3/2r5/6K1 b - - 0 41",
+        "label": "Good",
+        "expected": "The historical variant is excluded. The authored candidate must also stay suppressed."
+      }
+    },
+    "comparative-5": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 5,
+          "before_fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+          "played_uci": "b1c3",
+          "after_fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3"
+        },
+        "illustration_root_fen": null,
+        "branch_uci": [],
+        "expected": "The knight adds a friendly pawn guard rather than an enemy attack."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 3,
+          "before_fen": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "played_uci": "d2d4",
+          "after_fen": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "The replay that develops the knight adds a guard to its own central pawn. A friendly pawn occupying an attacked square is defended in coaching prose."
+    },
+    "comparative-17": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 17,
+          "before_fen": "r1bqkb1r/pp1n1ppp/4p3/2P5/4N3/5N2/PPP2PPP/R1BQK2R w KQkq - 1 9",
+          "played_uci": "b2b4",
+          "after_fen": "r1bqkb1r/pp1n1ppp/4p3/2P5/1P2N3/5N2/P1P2PPP/R1BQK2R b KQkq - 0 9"
+        },
+        "illustration_root_fen": null,
+        "branch_uci": [],
+        "expected": "White’s b-pawn adds a guard to the advanced pawn already defended by a knight."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 18,
+          "before_fen": "r1bqkb1r/pp1n1ppp/4p3/2P5/1P2N3/5N2/P1P2PPP/R1BQK2R b KQkq - 0 9",
+          "played_uci": "b7b6",
+          "after_fen": "r1bqkb1r/p2n1ppp/1p2p3/2P5/1P2N3/5N2/P1P2PPP/R1BQK2R w KQkq - 0 10"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "The pawn move adds a guard to the advanced friendly pawn, which already had another guard before the move."
+    },
+    "comparative-25": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 25,
+          "before_fen": "r1bqk2r/p4ppp/4p3/2b5/8/P4N2/2P2PPP/R1BQK2R w KQkq - 0 13",
+          "played_uci": "e1g1",
+          "after_fen": "r1bqk2r/p4ppp/4p3/2b5/8/P4N2/2P2PPP/R1BQ1RK1 b kq - 1 13"
+        },
+        "illustration_root_fen": null,
+        "branch_uci": [],
+        "expected": "Recorded kingside castling moves the king and rook toward different parts of the back row. Ply 26 is a second positive for Black."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 24,
+          "before_fen": "r1bqkb1r/p4ppp/4p3/2N5/8/P4N2/2P2PPP/R1BQK2R b KQkq - 0 12",
+          "played_uci": "f8c5",
+          "after_fen": "r1bqk2r/p4ppp/4p3/2b5/8/P4N2/2P2PPP/R1BQK2R w KQkq - 0 13"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "Replay actual castling, moving the king away from the centre and the rook toward the middle on the same rank. Do not imply safety or rook mobility until verified."
+    },
+    "comparative-22": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 22,
+          "before_fen": "r1bqkb1r/p2n1ppp/4p3/2P5/4N3/P4N2/2P2PPP/R1BQK2R b KQkq - 0 11",
+          "played_uci": "d7c5",
+          "after_fen": "r1bqkb1r/p4ppp/4p3/2n5/4N3/P4N2/2P2PPP/R1BQK2R w KQkq - 0 12"
+        },
+        "illustration_root_fen": null,
+        "branch_uci": [],
+        "expected": "Legal knight recapture of pawn at the prior capture square."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 21,
+          "before_fen": "r1bqkb1r/p2n1ppp/4p3/2p5/1P2N3/P4N2/2P2PPP/R1BQK2R w KQkq - 0 11",
+          "played_uci": "b4c5",
+          "after_fen": "r1bqkb1r/p2n1ppp/4p3/2P5/4N3/P4N2/2P2PPP/R1BQK2R b KQkq - 0 11"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "Replay the immediate legal recapture. Correctly identify the capturing knight and pawn taken. No whole-exchange claim."
+    },
+    "comparative-24": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 24,
+          "before_fen": "r1bqkb1r/p4ppp/4p3/2N5/8/P4N2/2P2PPP/R1BQK2R b KQkq - 0 12",
+          "played_uci": "f8c5",
+          "after_fen": "r1bqk2r/p4ppp/4p3/2b5/8/P4N2/2P2PPP/R1BQK2R w KQkq - 0 13"
+        },
+        "illustration_root_fen": null,
+        "branch_uci": [],
+        "expected": "Legal bishop recapture of knight at the prior capture square."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 23,
+          "before_fen": "r1bqkb1r/p4ppp/4p3/2n5/4N3/P4N2/2P2PPP/R1BQK2R w KQkq - 0 12",
+          "played_uci": "e4c5",
+          "after_fen": "r1bqkb1r/p4ppp/4p3/2N5/8/P4N2/2P2PPP/R1BQK2R b KQkq - 0 12"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "Replay the immediate legal recapture. Correctly identify the bishop and knight taken. No net piece gain from this single event."
+    },
+    "comparative-37": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 37,
+          "before_fen": "r2r2k1/p2q1ppp/b7/2N1B3/8/P7/2P2PPP/R2Q1RK1 w - - 1 19",
+          "played_uci": "c5d7",
+          "after_fen": "r2r2k1/p2N1ppp/b7/4B3/8/P7/2P2PPP/R2Q1RK1 b - - 0 19"
+        },
+        "illustration_root_fen": null,
+        "branch_uci": [],
+        "expected": "White knight takes Black queen, gross recorded event only."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 36,
+          "before_fen": "r1br2k1/p2q1ppp/8/2N1B3/8/P7/2P2PPP/R2Q1RK1 b - - 0 18",
+          "played_uci": "c8a6",
+          "after_fen": "r2r2k1/p2q1ppp/b7/2N1B3/8/P7/2P2PPP/R2Q1RK1 w - - 1 19"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "Replay actual queen capture by a knight. Do not imply the queen was free or the entire sequence gained a queen."
+    },
+    "comparative-35": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 35,
+          "before_fen": "r1br2k1/p2q1ppp/8/2b1B3/8/P2N4/2P2PPP/R2Q1RK1 w - - 1 18",
+          "played_uci": "d3c5",
+          "after_fen": "r1br2k1/p2q1ppp/8/2N1B3/8/P7/2P2PPP/R2Q1RK1 b - - 0 18"
+        },
+        "illustration_root_fen": null,
+        "branch_uci": [],
+        "expected": "Bishop capture opens direct knight and uncovered queen attacks on Black’s queen."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 34,
+          "before_fen": "r1br2k1/p4ppp/3q4/2b1B3/8/P2N4/2P2PPP/R2Q1RK1 b - - 0 17",
+          "played_uci": "d6d7",
+          "after_fen": "r1br2k1/p2q1ppp/8/2b1B3/8/P2N4/2P2PPP/R2Q1RK1 w - - 1 18"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "Confirm the legal bishop capture and two new enemy-queen attacks created by that move, one direct and one uncovered. No final material gain."
+    },
+    "comparative-36": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 36,
+          "before_fen": "r1br2k1/p2q1ppp/8/2N1B3/8/P7/2P2PPP/R2Q1RK1 b - - 0 18",
+          "played_uci": "c8a6",
+          "after_fen": "r2r2k1/p2q1ppp/b7/2N1B3/8/P7/2P2PPP/R2Q1RK1 w - - 1 19"
+        },
+        "illustration_root_fen": null,
+        "branch_uci": [],
+        "expected": "Bishop adds rook attack, and both earlier queen attacks persist."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 35,
+          "before_fen": "r1br2k1/p2q1ppp/8/2b1B3/8/P2N4/2P2PPP/R2Q1RK1 w - - 1 18",
+          "played_uci": "d3c5",
+          "after_fen": "r1br2k1/p2q1ppp/8/2N1B3/8/P7/2P2PPP/R2Q1RK1 b - - 0 18"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "Two queen attackers persist after the bishop move; the moved bishop now attacks the opposing rook. Do not imply either capture is legal unless checked separately."
+    },
+    "comparative-8": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 8,
+          "before_fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/3PP3/2NB4/PPP2PPP/R1BQK1NR b KQkq - 3 4",
+          "played_uci": "d5e4",
+          "after_fen": "rnbqkb1r/pp2pppp/2p2n2/8/3Pp3/2NB4/PPP2PPP/R1BQK1NR w KQkq - 0 5"
+        },
+        "illustration_root_fen": null,
+        "branch_uci": [],
+        "expected": "Pawn captures pawn and attacks opposing bishop."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 7,
+          "before_fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4",
+          "played_uci": "f1d3",
+          "after_fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/3PP3/2NB4/PPP2PPP/R1BQK1NR b KQkq - 3 4"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "Replay that the pawn takes a pawn and attacks the opposing bishop as a new board relationship. No legal future capture or net gain claim."
+    },
+    "comparative-12": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 12,
+          "before_fen": "rnbqkb1r/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQK1NR b KQkq - 0 6",
+          "played_uci": "e7e6",
+          "after_fen": "rnbqkb1r/pp3ppp/2p1p3/8/3PN3/8/PPP2PPP/R1BQK1NR w KQkq - 0 7"
+        },
+        "illustration_root_fen": null,
+        "branch_uci": [],
+        "expected": "Pawn clearance opens the friendly bishop’s diagonal."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 11,
+          "before_fen": "rnbqkb1r/pp2pppp/2p5/8/3Pn3/2N5/PPP2PPP/R1BQK1NR w KQkq - 0 6",
+          "played_uci": "c3e4",
+          "after_fen": "rnbqkb1r/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQK1NR b KQkq - 0 6"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "Show the pawn move vacating a blocker on a friendly bishop's ray. Do not infer legal bishop moves or claim it was developed already."
+    },
+    "comparative-14": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 14,
+          "before_fen": "rnbqkb1r/pp3ppp/2p1p3/8/3PN3/5N2/PPP2PPP/R1BQK2R b KQkq - 1 7",
+          "played_uci": "c6c5",
+          "after_fen": "rnbqkb1r/pp3ppp/4p3/2p5/3PN3/5N2/PPP2PPP/R1BQK2R w KQkq - 0 8"
+        },
+        "illustration_root_fen": null,
+        "branch_uci": [],
+        "expected": "Pawn newly attacks the opposing central pawn."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 13,
+          "before_fen": "rnbqkb1r/pp3ppp/2p1p3/8/3PN3/8/PPP2PPP/R1BQK1NR w KQkq - 0 7",
+          "played_uci": "g1f3",
+          "after_fen": "rnbqkb1r/pp3ppp/2p1p3/8/3PN3/5N2/PPP2PPP/R1BQK2R b KQkq - 1 7"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "The pawn advances and newly attacks an opposing central pawn. Do not mention any later observed or hypothetical recovery."
+    },
+    "comparative-29": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 29,
+          "before_fen": "r1b2rk1/p4ppp/3qp3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 w - - 4 15",
+          "played_uci": "e5d3",
+          "after_fen": "r1b2rk1/p4ppp/3qp3/2b5/8/P2N4/2P2PPP/R1BQ1RK1 b - - 5 15"
+        },
+        "illustration_root_fen": null,
+        "branch_uci": [],
+        "expected": "Knight move starts an attack on opposing bishop."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 28,
+          "before_fen": "r1bq1rk1/p4ppp/4p3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 b - - 3 14",
+          "played_uci": "d8d6",
+          "after_fen": "r1b2rk1/p4ppp/3qp3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 w - - 4 15"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "The knight move creates an attack on the opposing bishop. Neither the offensive outcome nor the knight’s overall safety is implied."
+    },
+    "comparative-6": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 6,
+          "before_fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+          "played_uci": "g8f6",
+          "after_fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4"
+        },
+        "illustration_root_fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4",
+        "branch_uci": [
+          "e4e5"
+        ],
+        "expected": "From the recorded board the legal pawn advance attacks the knight."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 4,
+          "before_fen": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+          "played_uci": "d7d5",
+          "after_fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "The proposed reply advances an opposing central pawn and introduces a geometric attack on the just-developed knight. No better-move or best-reply claim."
+    },
+    "comparative-23": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 23,
+          "before_fen": "r1bqkb1r/p4ppp/4p3/2n5/4N3/P4N2/2P2PPP/R1BQK2R w KQkq - 0 12",
+          "played_uci": "e4c5",
+          "after_fen": "r1bqkb1r/p4ppp/4p3/2N5/8/P4N2/2P2PPP/R1BQK2R b KQkq - 0 12"
+        },
+        "illustration_root_fen": "r1bqkb1r/p4ppp/4p3/2n5/4N3/P4N2/2P2PPP/R1BQK2R w KQkq - 0 12",
+        "branch_uci": [
+          "d1d8",
+          "e8d8",
+          "e4c5"
+        ],
+        "expected": "Counterfactual queen exchange followed by a legal knight capture. Recorded choice is the negative for branch chronology."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 23,
+          "before_fen": "r1bqkb1r/p4ppp/4p3/2n5/4N3/P4N2/2P2PPP/R1BQK2R w KQkq - 0 12",
+          "played_uci": "e4c5",
+          "after_fen": "r1bqkb1r/p4ppp/4p3/2N5/8/P4N2/2P2PPP/R1BQK2R b KQkq - 0 12"
+        },
+        "expected": "Reject the recorded move as an illustration of the alternate branch."
+      },
+      "guard": "Demonstrated legal queen-exchange branch followed by a knight capture. The recapture response in the exchange is one legal example, with no strength comparison claimed."
+    },
+    "comparative-27": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 27,
+          "before_fen": "r1bq1rk1/p4ppp/4p3/2b5/8/P4N2/2P2PPP/R1BQ1RK1 w - - 2 14",
+          "played_uci": "f3e5",
+          "after_fen": "r1bq1rk1/p4ppp/4p3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 b - - 3 14"
+        },
+        "illustration_root_fen": "r1bq1rk1/p4ppp/4p3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 b - - 3 14",
+        "branch_uci": [
+          "d8d4"
+        ],
+        "expected": "After the recorded knight move, this legal branch newly attacks a knight and a rook. The recorded queen reply still attacks the knight and lacks the rook attack."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 28,
+          "before_fen": "r1bq1rk1/p4ppp/4p3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 b - - 3 14",
+          "played_uci": "d8d6",
+          "after_fen": "r1b2rk1/p4ppp/3qp3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 w - - 4 15"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "From the board after the recorded knight move, a legal queen reply attacks the knight and rook. This is a branch example, not the actual reply or a material promise."
+    },
+    "comparative-28": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 28,
+          "before_fen": "r1bq1rk1/p4ppp/4p3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 b - - 3 14",
+          "played_uci": "d8d6",
+          "after_fen": "r1b2rk1/p4ppp/3qp3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 w - - 4 15"
+        },
+        "illustration_root_fen": "r1bq1rk1/p4ppp/4p3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 b - - 3 14",
+        "branch_uci": [
+          "d8d4"
+        ],
+        "expected": "From before the recorded queen move, the candidate legally forks knight and rook. Comparative strength is pending and not certified by the replay."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 28,
+          "before_fen": "r1bq1rk1/p4ppp/4p3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 b - - 3 14",
+          "played_uci": "d8d6",
+          "after_fen": "r1b2rk1/p4ppp/3qp3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 w - - 4 15"
+        },
+        "expected": "Reject the recorded move as an illustration of the alternate branch."
+      },
+      "guard": "Require exact rooted same-perspective engine support for a meaningful missed alternative and confirmed legal fork. The source fixtures prove geometry only pending paired comparison."
+    },
+    "comparative-34": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 34,
+          "before_fen": "r1br2k1/p4ppp/3q4/2b1B3/8/P2N4/2P2PPP/R2Q1RK1 b - - 0 17",
+          "played_uci": "d6d7",
+          "after_fen": "r1br2k1/p2q1ppp/8/2b1B3/8/P2N4/2P2PPP/R2Q1RK1 w - - 1 18"
+        },
+        "illustration_root_fen": null,
+        "branch_uci": [],
+        "expected": "Queen was sole geometric defender; its move removes that guard, and a legal knight capture is available."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 33,
+          "before_fen": "r1br2k1/p4ppp/3q4/2b1p3/5B2/P2N4/2P2PPP/R2Q1RK1 w - - 0 17",
+          "played_uci": "f4e5",
+          "after_fen": "r1br2k1/p4ppp/3q4/2b1B3/8/P2N4/2P2PPP/R2Q1RK1 b - - 0 17"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "Exact event proves prior queen geometric guard, its disappearance, no friendly geometric guards remaining, and a legal opposing knight capture on the bishop. Do not infer net gain."
+    },
+    "comparative-40": {
+      "status": "Historical Candidate.1: board-facts-replayed; candidate route pending; not rerun for Candidate.2",
+      "source": "tests/fixtures/connected-coach/comparative.pgn",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "recorded": {
+          "ply": 40,
+          "before_fen": "r2r2k1/p2N1ppp/8/4B3/8/P7/2P2PPP/R4QK1 b - - 0 20",
+          "played_uci": "d8d7",
+          "after_fen": "r5k1/p2r1ppp/8/4B3/8/P7/2P2PPP/R4QK1 w - - 0 21"
+        },
+        "illustration_root_fen": null,
+        "branch_uci": [],
+        "expected": "Recorded four-capture interval from after ply 36 through ply 40, with White material balance changing from +4 to +8. Before closure ply 37 is a negative for interval outcome."
+      },
+      "negative": {
+        "recorded": {
+          "ply": 37,
+          "before_fen": "r2r2k1/p2q1ppp/b7/2N1B3/8/P7/2P2PPP/R2Q1RK1 w - - 1 19",
+          "played_uci": "c5d7",
+          "after_fen": "r2r2k1/p2N1ppp/b7/4B3/8/P7/2P2PPP/R2Q1RK1 b - - 0 19"
+        },
+        "expected": "Suppress the narrow wording on this adjacent or competing recorded event."
+      },
+      "guard": "Requires exact rooted recorded-only interval from the board before the queen capture to after the rook captures the knight. Include every capture in that window and conventional material accounting. Do not describe move 37 this way."
+    },
+    "c2-develop-knight": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-develop-knight:positive",
+        "expected": "A knight leaves its original square for the first time in the opening and gains a geometric attack on at least one previously unattacked central square; no net central-control or safety claim."
+      },
+      "negative": {
+        "id": "c2-develop-knight:negative",
+        "expected": "Knight previously moved, merely returns home, or gains no central attack."
+      }
+    },
+    "c2-bishop-ray-cleared": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-bishop-ray-cleared:positive",
+        "expected": "Actual friendly pawn vacates a blocking square and the same bishop gains at least one empty accessible square along that diagonal; distinguish geometric reach from legal/safe moves."
+      },
+      "negative": {
+        "id": "c2-bishop-ray-cleared:negative",
+        "expected": "Pawn was not blocking that bishop, an intervening piece still blocks the same segment, or the bishop gains no empty square."
+      }
+    },
+    "c2-central-pawn-advance": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-central-pawn-advance:positive",
+        "expected": "Moved pawn newly attacks at least one of the four central squares; no promise of secure occupation, net control or positive grade."
+      },
+      "negative": {
+        "id": "c2-central-pawn-advance:negative",
+        "expected": "No newly attacked central square; attack existed before; adverse primary consequence outranks incidental coverage."
+      }
+    },
+    "c2-reinforce-piece": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-reinforce-piece:positive",
+        "expected": "Stable friendly target was geometrically defended before and remains defended by a surviving prior guard; new distinct mover guard is present afterward; do not imply legal recapture."
+      },
+      "negative": {
+        "id": "c2-reinforce-piece:negative",
+        "expected": "Target previously undefended, only replaced a defender, or new relation is attack on enemy."
+      }
+    },
+    "c2-first-guard": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-first-guard:positive",
+        "expected": "Same friendly target has no geometric guards before and exactly the newly established mover guard after; never guarantee legal recapture."
+      },
+      "negative": {
+        "id": "c2-first-guard:negative",
+        "expected": "Previously defended or target is enemy; stale identity; guard is from a different branch."
+      }
+    },
+    "c2-last-guard-lost": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-last-guard-lost:positive",
+        "expected": "Mover was last geometric guard of same friendly target; moves away; zero guards remain; named opponent attacker has immediate legal capture of that target from exact post-move board. No profitability claim."
+      },
+      "negative": {
+        "id": "c2-last-guard-lost:negative",
+        "expected": "Any guard remains, target is changed, capture is illegal, or attacker on sibling branch."
+      }
+    },
+    "c2-rook-open-entry": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-rook-open-entry:positive",
+        "expected": "Rook moves onto a pawn-free file from another file and newly attacks at least one empty square along it; no safe invasion or strength assertion."
+      },
+      "negative": {
+        "id": "c2-rook-open-entry:negative",
+        "expected": "Rook already on file, either pawn on file, no new empty-square ray or dominant adverse fact."
+      }
+    },
+    "c2-new-legal-king-flight": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-new-legal-king-flight:positive",
+        "expected": "Actual pawn move creates an adjacent king square currently empty and not enemy-attacked; legal king step must be established on a counterfactual same-side-to-move view consistent with check and pins; no guaranteed later mate prevention."
+      },
+      "negative": {
+        "id": "c2-new-legal-king-flight:negative",
+        "expected": "Square still occupied or attacked, king cannot legally move there, or only hypothetical future square."
+      }
+    },
+    "c2-king-covers-pawn": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-king-covers-pawn:positive",
+        "expected": "Exact recorded king step in a verified endgame context adds geometric protection to the same friendly pawn; no promise of advance or promotion."
+      },
+      "negative": {
+        "id": "c2-king-covers-pawn:negative",
+        "expected": "Pawn already guarded by king, wrong owner, opening or unknown phase."
+      }
+    },
+    "c2-prevent-legal-capture": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-prevent-legal-capture:positive",
+        "expected": "Exact counterfactual before move opponent could legally capture stable target; after actual move same tracked attacker cannot legally capture same tracked target, both survive; distinguish prevented capture from prevented threat or all captures."
+      },
+      "negative": {
+        "id": "c2-prevent-legal-capture:negative",
+        "expected": "Attacker removed, target captured, capture still legal, or before comparison cannot be legally constructed."
+      }
+    },
+    "c2-persistent-attack-capture": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-persistent-attack-capture:positive",
+        "expected": "Earlier actual same-ancestry attack interval starts before current ply; same attacker and target track IDs; relation survives through every intervening position until legal capture now; no claim of intent or gain."
+      },
+      "negative": {
+        "id": "c2-persistent-attack-capture:negative",
+        "expected": "Role-only match, interrupted ray, sibling line, a different attacker captures or target escapes."
+      }
+    },
+    "c2-attack-restored": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-attack-restored:positive",
+        "expected": "Same stable tracks on actual ancestry, earlier geometric attack ended, at least one intervening position lacked relation, current move restores it; no claim of capture or purpose."
+      },
+      "negative": {
+        "id": "c2-attack-restored:negative",
+        "expected": "Continuous attack, role-only match, recorded future or sibling branch, target not attacked now."
+      }
+    },
+    "c2-historical-interval": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-historical-interval:positive",
+        "expected": "Both clauses refer to exact same actual ancestry, stable event linkage and closed measured interval with all captures, promotions and standard piece values; no promise of future material or causal sacrifice without extra evidence."
+      },
+      "negative": {
+        "id": "c2-historical-interval:negative",
+        "expected": "Different branches, incomplete captures, omitted promotion, unknown endpoints or isolated capture labelled whole gain."
+      }
+    },
+    "c2-book-confirmed": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-book-confirmed:positive",
+        "expected": "Final Book classification and exact active-prefix match to versioned opening data; only reaction after separate supported lesson; not proof of best play."
+      },
+      "negative": {
+        "id": "c2-book-confirmed:negative",
+        "expected": "Provisional label, transposition not validated, unrelated branch, or book source unavailable."
+      }
+    },
+    "c2-forced-only-legal": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-forced-only-legal:positive",
+        "expected": "Final Forced classification and exactly one legal move before actual move, verified via complete legal enumeration; not all forced labels necessarily mean this."
+      },
+      "negative": {
+        "id": "c2-forced-only-legal:negative",
+        "expected": "Two legal moves, engine-only forced label or incomplete search."
+      }
+    },
+    "c2-inaccuracy-comparison": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-inaccuracy-comparison:positive",
+        "expected": "Final non-provisional Inaccuracy label plus distinct compatible same-root stronger alternative; reaction only after separately supported substantive lesson."
+      },
+      "negative": {
+        "id": "c2-inaccuracy-comparison:negative",
+        "expected": "Provisional or mismatched evaluations, no distinct better alternative, or important adverse evidence missing."
+      }
+    },
+    "c2-conversion-summary": {
+      "status": "proposed; not executed",
+      "source": "Candidate.2 editorial requirement, engineering fixture needed",
+      "viewer_matrix": [
+        "w",
+        "b",
+        "both"
+      ],
+      "positive": {
+        "id": "c2-conversion-summary:positive",
+        "expected": "Sustained meaningful advantage for eventual winner under comparable chronological evaluation, no material reversal during claimed conversion, verified result and adequate coverage; no inference of intent or forced win."
+      },
+      "negative": {
+        "id": "c2-conversion-summary:negative",
+        "expected": "Unknown result, reversal, insufficient comparable coverage, or advantage belongs to eventual loser."
+      }
+    }
+  },
+  "capability_registry": "docs/bible51-capabilities.json revision 3",
+  "comparative_annotated_prefix": [
+    {
+      "ply": 5,
+      "before_fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+      "played_uci": "b1c3",
+      "after_fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3"
+    },
+    {
+      "ply": 6,
+      "before_fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+      "played_uci": "g8f6",
+      "after_fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4"
+    },
+    {
+      "ply": 8,
+      "before_fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/3PP3/2NB4/PPP2PPP/R1BQK1NR b KQkq - 3 4",
+      "played_uci": "d5e4",
+      "after_fen": "rnbqkb1r/pp2pppp/2p2n2/8/3Pp3/2NB4/PPP2PPP/R1BQK1NR w KQkq - 0 5"
+    },
+    {
+      "ply": 12,
+      "before_fen": "rnbqkb1r/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQK1NR b KQkq - 0 6",
+      "played_uci": "e7e6",
+      "after_fen": "rnbqkb1r/pp3ppp/2p1p3/8/3PN3/8/PPP2PPP/R1BQK1NR w KQkq - 0 7"
+    },
+    {
+      "ply": 14,
+      "before_fen": "rnbqkb1r/pp3ppp/2p1p3/8/3PN3/5N2/PPP2PPP/R1BQK2R b KQkq - 1 7",
+      "played_uci": "c6c5",
+      "after_fen": "rnbqkb1r/pp3ppp/4p3/2p5/3PN3/5N2/PPP2PPP/R1BQK2R w KQkq - 0 8"
+    },
+    {
+      "ply": 17,
+      "before_fen": "r1bqkb1r/pp1n1ppp/4p3/2P5/4N3/5N2/PPP2PPP/R1BQK2R w KQkq - 1 9",
+      "played_uci": "b2b4",
+      "after_fen": "r1bqkb1r/pp1n1ppp/4p3/2P5/1P2N3/5N2/P1P2PPP/R1BQK2R b KQkq - 0 9"
+    },
+    {
+      "ply": 22,
+      "before_fen": "r1bqkb1r/p2n1ppp/4p3/2P5/4N3/P4N2/2P2PPP/R1BQK2R b KQkq - 0 11",
+      "played_uci": "d7c5",
+      "after_fen": "r1bqkb1r/p4ppp/4p3/2n5/4N3/P4N2/2P2PPP/R1BQK2R w KQkq - 0 12"
+    },
+    {
+      "ply": 23,
+      "before_fen": "r1bqkb1r/p4ppp/4p3/2n5/4N3/P4N2/2P2PPP/R1BQK2R w KQkq - 0 12",
+      "played_uci": "e4c5",
+      "after_fen": "r1bqkb1r/p4ppp/4p3/2N5/8/P4N2/2P2PPP/R1BQK2R b KQkq - 0 12"
+    },
+    {
+      "ply": 24,
+      "before_fen": "r1bqkb1r/p4ppp/4p3/2N5/8/P4N2/2P2PPP/R1BQK2R b KQkq - 0 12",
+      "played_uci": "f8c5",
+      "after_fen": "r1bqk2r/p4ppp/4p3/2b5/8/P4N2/2P2PPP/R1BQK2R w KQkq - 0 13"
+    },
+    {
+      "ply": 25,
+      "before_fen": "r1bqk2r/p4ppp/4p3/2b5/8/P4N2/2P2PPP/R1BQK2R w KQkq - 0 13",
+      "played_uci": "e1g1",
+      "after_fen": "r1bqk2r/p4ppp/4p3/2b5/8/P4N2/2P2PPP/R1BQ1RK1 b kq - 1 13"
+    },
+    {
+      "ply": 27,
+      "before_fen": "r1bq1rk1/p4ppp/4p3/2b5/8/P4N2/2P2PPP/R1BQ1RK1 w - - 2 14",
+      "played_uci": "f3e5",
+      "after_fen": "r1bq1rk1/p4ppp/4p3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 b - - 3 14"
+    },
+    {
+      "ply": 28,
+      "before_fen": "r1bq1rk1/p4ppp/4p3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 b - - 3 14",
+      "played_uci": "d8d6",
+      "after_fen": "r1b2rk1/p4ppp/3qp3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 w - - 4 15"
+    },
+    {
+      "ply": 29,
+      "before_fen": "r1b2rk1/p4ppp/3qp3/2b1N3/8/P7/2P2PPP/R1BQ1RK1 w - - 4 15",
+      "played_uci": "e5d3",
+      "after_fen": "r1b2rk1/p4ppp/3qp3/2b5/8/P2N4/2P2PPP/R1BQ1RK1 b - - 5 15"
+    },
+    {
+      "ply": 34,
+      "before_fen": "r1br2k1/p4ppp/3q4/2b1B3/8/P2N4/2P2PPP/R2Q1RK1 b - - 0 17",
+      "played_uci": "d6d7",
+      "after_fen": "r1br2k1/p2q1ppp/8/2b1B3/8/P2N4/2P2PPP/R2Q1RK1 w - - 1 18"
+    },
+    {
+      "ply": 35,
+      "before_fen": "r1br2k1/p2q1ppp/8/2b1B3/8/P2N4/2P2PPP/R2Q1RK1 w - - 1 18",
+      "played_uci": "d3c5",
+      "after_fen": "r1br2k1/p2q1ppp/8/2N1B3/8/P7/2P2PPP/R2Q1RK1 b - - 0 18"
+    },
+    {
+      "ply": 36,
+      "before_fen": "r1br2k1/p2q1ppp/8/2N1B3/8/P7/2P2PPP/R2Q1RK1 b - - 0 18",
+      "played_uci": "c8a6",
+      "after_fen": "r2r2k1/p2q1ppp/b7/2N1B3/8/P7/2P2PPP/R2Q1RK1 w - - 1 19"
+    },
+    {
+      "ply": 37,
+      "before_fen": "r2r2k1/p2q1ppp/b7/2N1B3/8/P7/2P2PPP/R2Q1RK1 w - - 1 19",
+      "played_uci": "c5d7",
+      "after_fen": "r2r2k1/p2N1ppp/b7/4B3/8/P7/2P2PPP/R2Q1RK1 b - - 0 19"
+    },
+    {
+      "ply": 40,
+      "before_fen": "r2r2k1/p2N1ppp/8/4B3/8/P7/2P2PPP/R4QK1 b - - 0 20",
+      "played_uci": "d8d7",
+      "after_fen": "r5k1/p2r1ppp/8/4B3/8/P7/2P2PPP/R4QK1 w - - 0 21"
+    }
+  ],
+  "validation_provenance": "Candidate.1 fixture replay results inherited; Candidate.2 additions are positive/negative expectations only. Current engineering replay blocked."
+}

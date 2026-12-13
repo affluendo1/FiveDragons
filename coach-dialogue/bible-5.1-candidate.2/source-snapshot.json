@@ -1,0 +1,22 @@
+{
+  "edition": "5.1-editorial-candidate.2",
+  "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
+  "release_baseline": "5087eb865561c2da293573866842a80b03fe198c",
+  "candidate1_validation_commit": "2adc79f1aa770f1d540f7fa2ae95cd2baf3c2f1d",
+  "current_engineering_branch": "development/connected-coach-2.1",
+  "current_engineering_commit": "eca965e98af1b0aa9ffffaf5cf263b59cb8aa793",
+  "capability_revision": 3,
+  "candidate1_archive_sha256": "170bdba04acf95b73e43f9bdd9637ae8ddd21d4d154920a780682190ef16bc63",
+  "engineering_git_blobs": {
+    "docs/bible51-capabilities.json": "f928ce9c3974eaf129f4ec8fb3a5a7ab2cbd8405",
+    "docs/bible51-integration.md": "4f3afc502eca86ca32f2f32964ee51e37344b4ca",
+    "docs/bible51-slots.json": "79a3d2a49ca9fb036b87a0c0a85c657ced0860f5",
+    "docs/bible51-editorial-exchange.schema.json": "3cb18cea0d383680c460eaf2eb143d5a3d189766",
+    "docs/connected-coach-development.md": "ab6aff7b96a2cecaad32f630ac96bf27ed5f3f9c",
+    "pavilion/coach-semantics.js": "1882f4733bd0aa14cd0e2f4cdfe685827e007b32",
+    "pavilion/piece-history.js": "d1fa8ef3e3da4f75ac7694d3866ca1f8ec76e105",
+    "scripts/bible51-candidate.mjs": "db97e8bfaa9ed823b23e9605b28938c4f427e700",
+    "tests/bible51.test.js": "73c1c763e84ec9b44f7a742343ac67f8a5d17a9a"
+  },
+  "verification": "Current branch head and Git blob identifiers retrieved from GitHub; capability table exact byte reconstruction independently verified against blob SHA. No new engineering replay or runtime output."
+}

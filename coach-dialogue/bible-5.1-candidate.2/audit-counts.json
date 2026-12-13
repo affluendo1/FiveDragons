@@ -1,0 +1,52 @@
+{
+  "canonical": 4058,
+  "historical_approved": 1509,
+  "historical_routes": 94,
+  "candidate1_templates": 464,
+  "candidate2_templates": 712,
+  "added": 248,
+  "revised_existing": 25,
+  "candidate_scenarios": 105,
+  "pool_count": 133,
+  "new_pools": 17,
+  "statuses": {
+    "compatible": 44,
+    "adapter-needed": 596,
+    "evidence-needed": 68,
+    "blocked": 4
+  },
+  "surfaces": {
+    "ordinary": 564,
+    "experimental": 40,
+    "explain-prose": 68,
+    "summary": 40
+  },
+  "voices": {
+    "enthusiastic": 178,
+    "analytical": 178,
+    "uninterested": 178,
+    "uninterested-but-interested": 178
+  },
+  "semantic_requests": 129,
+  "individual_reviews_this_assignment": 127,
+  "review_dispositions": {
+    "revise": 47,
+    "consolidate": 7,
+    "hold": 57,
+    "retire": 16
+  },
+  "remaining_unreviewed_from_3087": 2960,
+  "reviewed_but_held": 57,
+  "source_dispositions": {
+    "split": 8,
+    "revised": 414,
+    "consolidated": 7,
+    "blocked": 2960,
+    "held-reviewed": 57,
+    "retire-from-candidate": 611,
+    "retained": 1
+  },
+  "canonical_with_lineage": 430,
+  "coverage_cells": 3804,
+  "observed_remaining_unreviewed": 423
+}

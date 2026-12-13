@@ -1,0 +1,20 @@
+{
+  "structural_errors": [],
+  "quarantine_warnings": 668,
+  "json_schema": "pass",
+  "candidate_rows": 712,
+  "table_matched": 44,
+  "route_errors": [],
+  "synthetic_interpolations": 2376,
+  "notation_failures": [],
+  "grammar_flags": [],
+  "overlong_flags": [],
+  "missing_argument_rejections": 298,
+  "multiplicity_probes": 36,
+  "negative_notation_probes": 10,
+  "near_duplicate_flags": 0,
+  "comparison_pairs": 25,
+  "independent_human_assessment": "not conducted",
+  "new_legal_replay": "not executed: dependency unavailable",
+  "new_runtime_rendering": "not executed"
+}

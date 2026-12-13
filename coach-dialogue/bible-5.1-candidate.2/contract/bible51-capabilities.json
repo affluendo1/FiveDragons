@@ -1,0 +1,157 @@
+{
+  "contract": "bible51-editorial-contract/0.1",
+  "revision": 3,
+  "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
+  "routes": [
+    {
+      "scenario": "tactical.fork",
+      "surface": "ordinary",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "primary",
+      "scope": "geometric",
+      "required": [
+        "attacker_np",
+        "targets_np"
+      ],
+      "optional": [],
+      "claims": [
+        "fork-geometry"
+      ],
+      "source": [
+        "pavilion/coach-semantics.js#coachProposition",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "fork-ordinary:positive"
+      ],
+      "negativeFixtures": [
+        "fork-ordinary:negative"
+      ]
+    },
+    {
+      "scenario": "tactical.fork",
+      "surface": "experimental",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "primary",
+      "scope": "geometric",
+      "required": [
+        "attacker_np",
+        "targets_np"
+      ],
+      "optional": [],
+      "claims": [
+        "fork-geometry"
+      ],
+      "source": [
+        "pavilion/coach-semantics.js#coachProposition",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "fork-experimental:positive"
+      ],
+      "negativeFixtures": [
+        "fork-experimental:negative"
+      ]
+    },
+    {
+      "scenario": "mate.checkmate",
+      "surface": "ordinary",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "primary",
+      "scope": "verified",
+      "required": [
+        "current_event_clause"
+      ],
+      "optional": [],
+      "claims": [
+        "checkmate-on-board"
+      ],
+      "source": [
+        "pavilion/coach-semantics.js#coachProposition",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "mate-ordinary:positive"
+      ],
+      "negativeFixtures": [
+        "mate-ordinary:negative"
+      ]
+    },
+    {
+      "scenario": "mate.checkmate",
+      "surface": "experimental",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "primary",
+      "scope": "verified",
+      "required": [
+        "current_event_clause"
+      ],
+      "optional": [],
+      "claims": [
+        "checkmate-on-board"
+      ],
+      "source": [
+        "pavilion/coach-semantics.js#coachProposition",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "mate-experimental:positive"
+      ],
+      "negativeFixtures": [
+        "mate-experimental:negative"
+      ]
+    },
+    {
+      "scenario": "delivery.coaching-absence",
+      "surface": "ordinary-announcement",
+      "voices": [
+        "uninterested"
+      ],
+      "slot": "primary",
+      "scope": "unresolved",
+      "required": [],
+      "optional": [],
+      "claims": [
+        "coach-state"
+      ],
+      "source": [
+        "pavilion/coach-dialogue.js#planCoachReview"
+      ],
+      "status": "blocked",
+      "positiveFixtures": [
+        "legacy-absence:positive"
+      ],
+      "negativeFixtures": [
+        "legacy-absence:negative"
+      ]
+    }
+  ],
+  "unlisted": "evidence-needed or adapter-needed, subject to route review",
+  "fixtures": "tests/bible51.test.js",
+  "activation": "disabled",
+  "revisionNotes": "No schema or route changes. Required slot completeness, local fixture replay and phrase/notation hardening; integration regressions pending full checkout."
+}
