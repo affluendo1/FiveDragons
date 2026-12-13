@@ -4,7 +4,69 @@
 
 The checked development starting point was `354d404e5c3aab791eb49e24cd2ec266e61fc5b2`. Main was `5087eb865561c2da293573866842a80b03fe198c` and planning was `994679cd5683fde4e8915c0f55bc36f644baf389`. The Candidate.3 and Candidate.4 archives were added at `3f990e0d26af0a7e7cb2cb47e795ca4dd05981b6`. The 2.0 publication and rollback record remains authoritative for 2.0. [Roadmap](ROADMAP-2.1.md) · [2.0 release record](release-readiness.md)
 
-## Conversational.1 release-candidate closure
+## Final development and release decision
+
+**RELEASE BLOCKED · 13 December 2026.** The owner has authorised the main merge and deployment once the mandatory gates pass. That publication authorisation does not supply independent editorial receipts or settle the proposed scope deferrals. Final implementation [`6d93c4b984e6e480faa3dfa9434834f8a6cba823`](https://github.com/affluendo1/FiveDragons/commit/6d93c4b984e6e480faa3dfa9434834f8a6cba823) is on `development/connected-coach-2.1`. Main remains `5087eb865561c2da293573866842a80b03fe198c`. No production workflow was triggered for 2.1.0.
+
+### Fixed and verified
+
+- Corrected the comparative ply 24 fallback. The current bishop is the recapturing piece. The preceding knight is named only as a prior capture. Explain identifies what the bishop's capture answers and checks whether White can take back immediately. The four-capture material account stays scoped to its separate recorded endpoint. Regression tests cover all four voices, all three perspectives, and recorded and experimental use through both authored and fallback rendering. An unrelated predecessor cannot establish a recapture.
+- Added replay-backed facts for rook access, bishop development and cover, king steps and pawn cover, and a legal flank-pawn advance. Every previously unresolved frozen or disjoint position now has a supported fact. Explain separates those facts from unverified grade causes and can give the specific legal queen capture, mating reply, or kinds of reply to check. The selected local explanations keep the board on the played position.
+- Preserved Conversational.1 wording, archive and exchange hash `6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836`, matrix `dd462d62ca0c7cfd61d04027c3082c4bbb570fb7854553b1300a10768a5c7c06`, protected absence schedule, capability revision 8 and all 47 authored proof profiles. The 799 proposed rows remain 460 ordinary, 311 Explain and 28 experimental. **Approved and activated in production: zero.**
+
+| Measure | Frozen | Original disjoint | Additional historical games |
+| --- | ---: | ---: | ---: |
+| Ordinary delivered / eligible, upper bound on meaningful coverage | 5,183 / 5,436 (95.3%) | 2,315 / 2,616 (88.5%) | 1,664 / 1,836 (90.6%) |
+| Typed or authored ordinary | 4,580 | 2,033 | 1,431 |
+| Uncertainty fallbacks | 253 | 301 | 172 |
+| Explain with a supported fact | 5,520 / 5,520 | 2,664 / 2,664 | 1,812 / 1,836 (98.7%) |
+| Explain grade cause explicitly unverified | 372 | 324 | 72 |
+| Exact repeats where both cards used fallback | 1,786 | 1,102 | 596 |
+| Detected notation leaks / authored link mismatches | 0 / 0 | 0 / 0 | 0 / 0 |
+| Plain / authored ordinary exclamation marks | 95 / 2 | 35 / 0 | 21 / 0 |
+
+The unverified-cause count now includes typed observations whose classification cause is unverified. It is not comparable directly to the earlier count that only flagged the generic Explain fallback. Supported facts, absence preservation, authorship, repeated wording and grade-cause coverage are separate. Independent educational-quality, factual-claim and voice review are still required. The Node per-card p95 was 1.57 ms frozen, 2.62 ms on the original disjoint set and 1.88 ms on the additional set under the sampled local workload. This does not establish the performance gate across environments.
+
+Two fresh game scores were drawn from [PGN Mentor's New York 1924 event](https://www.pgnmentor.com/events/NewYork1924.pgn) and [Rubinstein archive](https://www.pgnmentor.com/players/Rubinstein.zip). Their 153 plies are game-disjoint from the established cohorts. Stockfish 18 Lite depth 14 replayed the exact roots and every prefix. Score file SHA-256 `8992366a9a344a4874afbc74d705dc7edfa4b7f21b75c5b79594da3faf1b289d`. Three earlier development gaps in this set were used to test general development proofs; this set is an additional engineering check rather than an untouched independent evaluation. The remaining 24 Explain turns reduce to Capablanca–Tartakower plies **96** and **98**. Black's rook slides along the same open file while White's passed pawns remain active. The current proof finds no new capture, pawn support, containment, or verified alternative mechanism worth explaining. Those are unresolved, even though the UI can display an honest limitation.
+
+### Approval and protected build
+
+- Proposed catalogue fingerprint `3de8c1cdef37898435bd4657344ff78ec9a24d1096b3a7e74d95069badf5bd04`. Generated independent review JSON SHA-256 `3ca33a29b7822e8ee0158fe34f160170a538f0979a72b4fe8a19b9213cacc35f`. The fingerprint changed because the implementation it binds changed. No editorial source row was rewritten. The prior proposal stays historical.
+- The reviewer must approve each selected row and permitted use under this exact fingerprint, or record specific exclusions and regenerate the proposal. [Review instructions](bible51-conversational-approval.md). Release policy still uses the original 2.0 receipts and correctly rejects the 2.1.0 protected build. No approved 2.1.0 artefact or production website verification exists.
+- Fresh exact-source suite passed **1,040 tests, zero failures or skips**. The 2.1.0 development bundle built with `npm run build`. Its compiled assets exclude the unapproved exchange fingerprint, the preview endpoint and the preview label. The separate protected command `node scripts/release-build.mjs release` rejected unapproved input. Intelligence benchmarks passed on the first closure implementation. Independent Full Stockfish comparisons repeated 18 references, 460 frozen and 222 disjoint grading positions. No thresholds changed for Great, Catastrophe, Brilliant, Miss or Forced.
+
+### Browser and rollback evidence
+
+Ten Game Review sessions exercised 420 plies in local Chromium 158. The comparative game ran in Quick, Balanced and Deep with all four personalities and neutral, White and Black viewers, once with authored candidates enabled and once with only fallback delivery. Two Quick reviews exercised the additional Rotlewi–Rubinstein game. Explain was present at all 420 plies. Ply 24 checks verified the bishop on the displayed board and checked that fallback Explain adds the legal recapture detail. The runs preserved Uninterested's six-turn silence, experimental ancestry, return to the saved anchor, and report restoration without new search. [Actual text and rooted evidence](release/bible51-closure-runtime-samples.json)
+
+The comparative fallback now says “Black recaptures White’s knight with the bishop.” Explain identifies the knight that made the previous capture and tells the player there is no immediate recapture. The weaker rook cases both say “The rook changes position. There is no clear tactical or positional consequence in the available evidence.” Those lines count as unresolved, even though visible in the app.
+
+Chromium application regressions, including the preview-gated Profile checks on the development server, covered Analyse, progressive Spectrum, Lines, opening information, review and branch navigation, Play, library, PGN import/export, settings, restored reviews, guest Home and mocked Profile. Desktop board coordinates stayed fixed at 1,366×768, 1,024×600 and 900×550. Spectrum showed three scored moves before all twenty while Lines was still refining. Mobile checks at 390 and 320 CSS pixels were emulated. No physical device, Safari, or assistive-technology pass is claimed.
+
+The previously approved 2.0.0 artefact reopened a review saved by the final development build and exported its annotated PGN byte-for-byte. Restore the 2.0.0 approved source and policy at `5087eb865561c2da293573866842a80b03fe198c`, build with `npm ci && npm run build:release`, and use the established Pages recovery procedure if an authorised production rollback is ever required. Its rapid Spectrum disclosure limitation is recorded below. An approved 2.1.0 artefact is still needed for a full production-to-production rollback rehearsal.
+
+### Remaining mandatory decisions
+
+1. Raise the original disjoint and additional game delivery above the 95% meaningful-ordinary gate and demonstrate actual meaningful coverage with independent readers, or obtain explicit authorisation for a revised ordinary target. Both current delivery upper bounds are below the existing target. Resolve the two additional Explain positions, remaining unverified adverse causes and thin or duplicated fallback explanations without disguising them as covered.
+2. Obtain actual independent editorial decisions with exact wording and use fingerprints. Only then update the policy, build and smoke-test the approved 2.1.0 artefact, and run the already-authorised publication workflow.
+3. Resolve the proposed release scope. Retain validated 2.0 grading behaviour and defer unverified provider profiles, live Spectate, game following, completion notices and provider-derived elapsed reconstruction unless those specific features are approved for deferral or fully verified. The core guest path, manual PGN and recorded PGN clocks remain in scope. Physical iOS/Android, Safari and assistive-technology testing remain unverified.
+
+### Reproduction
+
+```sh
+npm test
+npm run build
+node scripts/release-build.mjs release
+node scripts/bible51-release.mjs > /tmp/bestmove-2.1-independent-review.json
+node scripts/phase62-search.mjs --closure-holdout /tmp/bestmove-closure-scores.json
+node scripts/connected-editorial-audit.mjs
+node scripts/connected-editorial-audit.mjs /tmp/bestmove-holdout.json
+node scripts/connected-editorial-audit.mjs /tmp/bestmove-closure-scores.json
+node scripts/connected-reference.mjs > /tmp/bestmove-reference.json
+node scripts/connected-calibration.mjs /tmp/bestmove-reference.json --holdout /tmp/bestmove-holdout.json
+```
+
+## Original Conversational.1 release-candidate validation (historical)
 
 **HOLD · 13 December 2026.** The development branch contains the frozen Conversational.1 baseline and the approval-bound 2.1.0 compiler. The 2.1.0 production build remains gated. The previous Candidate.4 checklist and data below remain historical milestones.
 
