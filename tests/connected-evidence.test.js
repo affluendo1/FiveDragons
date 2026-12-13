@@ -141,3 +141,31 @@ test('an interrupted attack does not qualify as continuous even if restored befo
   assert.equal(view.captureLink('w:a1', 'b:a4', 0, 5), null);
   assert.ok(view.captureLink('w:a1', 'b:a4', 3, 5));
 });
+
+test('historical event membership rejects a forged payload even at the correct branch address', () => {
+  const history = createPieceHistory(comparative.root, comparative.tiles);
+  const view = history.evidenceAt(37);
+  const event = view.eventAt(37);
+  assert.ok(view.includes(structuredClone(event)));
+  assert.equal(view.includes({ ...event, capture: { ...event.capture, piece: { ...event.capture.piece, role: 'p' } } }), false);
+  assert.equal(view.includes({ ...event, netGain: 9 }), false);
+  assert.equal(view.includes({ ...event, scope: 'verified' }), false);
+  assert.equal(view.includes({ ...event, branch: event.branch.slice(1) }), false);
+});
+
+test('geometric defence and attack intervals carry their own exact prefix and reject backwards ranges', () => {
+  const history = createPieceHistory('7k/8/8/8/b7/8/P7/R6K w - - 0 1', []);
+  const view = history.evidenceAt(0);
+  const [defence] = view.relationIntervals('w:a1', 'w:a2');
+  assert.equal(defence.relation, 'defence');
+  assert.equal(defence.scope, 'geometric');
+  assert.deepEqual(defence.branch, []);
+  assert.equal(defence.historyRoot.fen, history.root);
+  assert.deepEqual(view.relationIntervals('w:a1', 'b:a4'), []);
+  const trade = createPieceHistory(comparative.root, comparative.tiles).evidenceAt(37);
+  const event = trade.eventAt(37);
+  const link = trade.captureLink(event.piece.id, event.capture.piece.id, 35, 37);
+  assert.equal(link.relation.relation, 'attack');
+  assert.equal(link.relation.branch.length, 36);
+  assert.throws(() => trade.relationIntervals(event.piece.id, event.capture.piece.id, 36, 35), /backwards/);
+});
