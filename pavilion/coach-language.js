@@ -28,7 +28,7 @@ const gradeCauseKinds = new Set(['checkmate', 'stalemate', 'dead-material', 'all
   'missed-material', 'escape-contrast', 'exposed-capture', 'alternative-fork', 'alternative-pin', 'mate-distance',
   'lost-defence', 'possible-fork', 'queen-capture-reply']);
 const onBoardKinds = new Set(['recapture', 'queen-capture-reply', 'check', 'opens-king-steps', 'king-keeps-pawn-cover', 'flank-passer-can-advance',
-  'rook-backs-pawn', 'frees-bishop-development', 'covers-attacked-piece']);
+  'rook-backs-pawn', 'frees-bishop-development', 'covers-attacked-piece', 'develops-with-cover', 'makes-room-for-rook']);
 const adverseLabels = new Set(['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe']);
 const routine = /^(?:grade-only-.*|board-quiet(?:-.*)?|board-grade-factual|position-literal|quiet-evidence)$/;
 const isPriority = fact => priority.has(fact?.kind) ||

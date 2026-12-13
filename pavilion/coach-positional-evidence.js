@@ -208,6 +208,16 @@ export function positionalWitness(before, after, move, { tacticalOnly = false } 
       if (canDevelop) return witness('frees-bishop-development', { bishop: identity(freed) }, 'legal');
     }
   }
+  if (developing && move.piece === 'b') {
+    const target = pieces.find(piece => piece.color === color && 'nbrq'.includes(piece.type) &&
+      piece.square !== to && added(piece.square));
+    if (target) return witness('develops-with-cover', { target: identity(target) });
+  }
+  if (move.piece === 'q' && !move.captured && from[1] === backRank) {
+    const rook = after.attackers(from, color).find(square => after.get(square)?.type === 'r' &&
+      square[1] === backRank && turnAs(after, color).moves({ square, verbose: true }).some(step => step.to === from));
+    if (rook) return witness('makes-room-for-rook', { rook }, 'legal');
+  }
   const guard = pieces.find(piece => piece.color === color && piece.square !== to && 'nbrq'.includes(piece.type) &&
     added(piece.square) && after.isAttacked(piece.square, enemy));
   if (guard) return witness('covers-attacked-piece', { target: identity(guard) });

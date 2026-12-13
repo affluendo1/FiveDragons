@@ -231,3 +231,13 @@ test('Explain names the legal attacker and immediate outcome beyond the ordinary
   assert.notEqual(ordinary.text, explanation.text);
   assert.doesNotMatch(explanation.text, /reason for the grade/);
 });
+
+test('quiet development identifies fresh cover and rejects an immobile rook', () => {
+  const bishop = new Chess('4k3/8/8/8/8/2N5/8/2B1K3 w - - 0 1').move('c1b2');
+  assert.equal(coachProposition(bishop).kind, 'develops-with-cover');
+  assert.equal(coachProposition(bishop).target.role, 'n');
+  const free = new Chess('5k2/8/8/8/8/3PPP2/8/R2Q3K w - - 0 1').move('d1e2');
+  const blocked = new Chess('5k2/8/8/8/8/3PPP2/8/RN1Q3K w - - 0 1').move('d1e2');
+  assert.equal(coachProposition(free).kind, 'makes-room-for-rook');
+  assert.notEqual(coachProposition(blocked)?.kind, 'makes-room-for-rook');
+});

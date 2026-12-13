@@ -549,6 +549,9 @@ export function realiseCoachProposition(proposition, viewer, voice) {
       own('p') + ' along the same file.';
     case 'frees-bishop-development': return capitalise(reference(mover)) + ' clears a square ' +
       own('b') + ' can move to.';
+    case 'develops-with-cover': return capitalise(reference(mover)) + ' comes off the back rank and now covers ' +
+      own(target.role) + '.';
+    case 'makes-room-for-rook': return capitalise(reference(mover)) + ' leaves a square the rook can now reach along the back rank.';
     case 'covers-attacked-piece': return capitalise(reference(mover)) + ' now covers ' +
       own(target.role) + ', which is under attack.';
     case 'rook-pawn-rank': return capitalise(reference(mover)) + ' reaches the opposing pawn rank and attacks ' +
