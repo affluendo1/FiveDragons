@@ -55,5 +55,5 @@ test('candidate prioritises a quiet fork over a queen trade and agrees with the 
   assert.match(conversationalCoach(source, { move, entry }).text, /Black could have used the queen.*knight and rook/);
   const capture = game.tiles[34];
   assert.equal(conversationalCoach(source, { move: capture }).text,
-    'White captures the bishop and puts Black’s queen under pressure.');
+    'White captures the bishop and creates two new attacks on Black’s queen.');
 });
