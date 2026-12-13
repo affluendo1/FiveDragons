@@ -15,11 +15,14 @@ parser.add_argument("--probes", default="27,28,34,35,36,37")
 parser.add_argument("--restore", action="store_true", help="Time a saved review reopening after reload")
 parser.add_argument("--warm-raw", action="store_true", help="Regrade warm raw records in this disposable browser context")
 parser.add_argument("--plain", action="store_true")
+parser.add_argument("--explain", action="store_true", help="Verify rendered Explain and step controls on the comparative fixture")
 parser.add_argument("--released", action="store_true", help="Collect output from the uninstrumented approved baseline")
 parser.add_argument("--output", type=Path, required=True)
 args = parser.parse_args()
 if args.warm_raw and (args.released or not args.restore):
     parser.error("--warm-raw requires an instrumented review and --restore")
+if args.explain and (not args.plain or args.fixture.name != "comparative.pgn"):
+    parser.error("--explain requires --plain and the comparative fixture")
 
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=args.chromium, args=["--no-sandbox"])
@@ -59,6 +62,27 @@ with sync_playwright() as playwright:
             )
             assert clean, prose
         results.append({"ply": ply, "heading": heading, "text": prose, "coach": inspector})
+    if args.explain:
+        at('[data-ply="35"]').filter(visible=True).first.click()
+        selection = at("#review-selection")
+        original = selection.locator(".grade-reason").inner_text()
+        at('[data-action="review-explain"]').click()
+        expect(selection.locator(".grade-reason")).to_contain_text("opens a line from the queen")
+        evidence = selection.locator(".review-explain-evidence")
+        expect(evidence.locator("button").first).to_have_text("18. Nxc5")
+        assert evidence.locator("h4").inner_text() in ("Played line", "Possible continuation")
+        expect(evidence.locator('[data-explain-step="1"]')).to_have_attribute("aria-current", "step")
+        if evidence.locator("button").count() > 1:
+            evidence.locator("button").last.click()
+            expect(evidence.locator("button").last).to_have_attribute("aria-current", "step")
+            expect(evidence.locator("button").last).to_be_focused()
+            evidence.locator("button").first.click()
+            expect(selection.locator(".grade-reason")).to_contain_text("opens a line from the queen")
+        assert page.evaluate("""async text => !(await import('/pavilion/coach-language.js')).containsChessNotation(text)""",
+                             selection.locator(".grade-reason").inner_text())
+        at('[data-action="review-next"]').click()
+        expect(evidence).to_have_count(0)
+        expect(selection.locator(".grade-reason")).to_have_text(original)
     memory = page.evaluate("performance.memory?.usedJSHeapSize ?? null")
     saved = None
     if args.restore:

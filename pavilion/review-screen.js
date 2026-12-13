@@ -1,5 +1,5 @@
 import { inspectCoach } from './coach-inspector.js';
-import { conversationalCoach } from './coach-language.js';
+import { conversationalCoach, conversationalExplanation, safeProse } from './coach-language.js';
 import { currentOpenings } from './openings.js';
 import { reviewNarrative } from './review-narrative.js';
 import { displayFortune } from './fortune.js';
@@ -133,7 +133,10 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
     caption.append(node('strong', '', momentName(entry, tiles[entry.index - 1])), node('small', '', label));
     const arrow = node('span', 'review-moment-arrow');
     arrow.innerHTML = seal('right');
-    const coach = coachHighlight(entry, tiles[index - 1], entry === swing, viewer, personality);
+    const move = tiles[index - 1];
+    let coach = coachHighlight(entry, move, entry === swing, viewer, personality);
+    if (coach && plainCoachPreview && !safeProse(coach))
+      coach = conversationalCoach({ text: coach, personality }, { move, entry, viewer, previous: tiles[index - 2] }).text;
     if (coach) choice.title = coach;
     choice.append(gradeBadge(reviewGrade(entry)), caption, arrow);
     choice.dataset.reviewIndex = entry.index;
@@ -144,10 +147,11 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
   overviewText.append(overview);
   const summaryNote = coachSummary(report.entries, headers, tiles, personality);
   const coachParagraph = id('review-coach-summary');
-  coachParagraph.textContent = summaryNote?.text ?? '';
+  const summaryText = summaryNote?.text ?? '';
+  coachParagraph.textContent = plainCoachPreview && !safeProse(summaryText) ? '' : summaryText;
   coachParagraph.dataset.coachScenario = summaryNote?.scenario ?? summaryNote?.id ?? '';
   coachParagraph.dataset.coachVariant = summaryNote?.id ?? '';
-  coachParagraph.hidden = !summaryNote;
+  coachParagraph.hidden = !coachParagraph.textContent;
   if (summaryNote?.trace) inspectCoach(coachParagraph, summaryNote.trace);
   id('review-result').replaceChildren(overviewText);
   const highlights = node('section', 'review-highlights');
@@ -210,20 +214,24 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
   summary.replaceChildren(highlights, ...(timeline.childNodes.length ? [timeline] : []), breakdown, metrics, phases);
 }
 
-const plainCoachPreview = import.meta.env.DEV && typeof location !== 'undefined' &&
+export const plainCoachPreview = import.meta.env.DEV && typeof location !== 'undefined' &&
   new URLSearchParams(location.search).get('coach-language') === 'plain';
 
 export function drawMoveGrade(entry, move, preview, dialogue, context) {
-  if (plainCoachPreview && preview !== 'explain') dialogue = conversationalCoach(dialogue, { ...context, move, entry,
+  const explanation = plainCoachPreview && context?.explanation;
+  if (explanation) dialogue = conversationalExplanation(dialogue, explanation, { ...context, entry });
+  else if (plainCoachPreview) dialogue = conversationalCoach(dialogue, { ...context, move, entry,
     branch: preview === 'experiment' ? 'experimental' : 'recorded' });
   const panel = id('review-selection');
   const label = move ? reviewGrade(entry) ?? 'Unrated' : null;
   const score = entry?.played?.score;
   const shown = move;
   const reason = dialogue?.text;
-  const key = JSON.stringify([preview,label, move?.before, shown?.san, score, reason, dialogue?.personality, dialogue?.events, dialogue?.absence, dialogue?.trace?.episode, dialogue?.trace?.viewer]);
+  const key = JSON.stringify([preview,label, move?.before, shown?.san, score, reason, dialogue?.personality, dialogue?.events, dialogue?.absence, dialogue?.trace?.episode, dialogue?.trace?.viewer,
+    explanation && [explanation.source, explanation.step, explanation.moves.map(tile => tile.lan)]]);
   if (panel.dataset.key === key) return;
   panel.dataset.key = key;
+  const focusedStep = panel.contains(document.activeElement) && document.activeElement.dataset.explainStep;
   panel.replaceChildren();
   const coach = node('div', 'review-coach');
   const message = node('div', 'review-callout');
@@ -250,6 +258,7 @@ export function drawMoveGrade(entry, move, preview, dialogue, context) {
     text.dataset.coachPersonality = dialogue.personality;
     message.append(text);
   }
+  if (explanation) message.append(explanationLine(explanation));
   coach.append(message);
   panel.append(coach);
   inspectCoach(panel, dialogue?.trace);
@@ -258,6 +267,26 @@ export function drawMoveGrade(entry, move, preview, dialogue, context) {
     event.dataset.coachScenario = item.scenario;
     panel.append(event);
   }
+  if (focusedStep) panel.querySelector('[data-explain-step="' + focusedStep + '"]')?.focus({ preventScroll: true });
+}
+
+function explanationLine({ moves, source, step, seek }) {
+  const evidence = node('section', 'review-explain-evidence');
+  const label = { recorded: 'Played line', illustration: 'Possible continuation', alternative: 'Alternative line' }[source];
+  const title = node('h4', '', label);
+  const line = node('div', 'review-explain-moves');
+  for (const [index, move] of moves.entries()) {
+    const numbered = move.color === 'w' || index === 0;
+    const number = move.before.split(' ')[5] + (move.color === 'w' ? '.' : '…');
+    const action = node('button', 'button mono', numbered ? number + ' ' + move.san : move.san);
+    action.type = 'button';
+    action.dataset.explainStep = index + 1;
+    if (index + 1 === step) action.setAttribute('aria-current', 'step');
+    action.addEventListener('click', () => seek(index + 1));
+    line.append(action);
+  }
+  evidence.append(title, line);
+  return evidence;
 }
 
 let reviewPlot;

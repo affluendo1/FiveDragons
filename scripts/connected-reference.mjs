@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { Chess } from 'chess.js';
+import { hash32 } from '../pavilion/coach-timeline.js';
 import { readJade } from '../pavilion/jade.js';
 
 const engine = 'node_modules/stockfish/src/stockfish-18-single.js';
@@ -65,14 +66,17 @@ try {
   const rows = [];
   for (const ply of [27, 28, 34, 35, 36, 37]) {
     const move = moves[ply - 1];
-    const position = 'position fen ' + moves[0].before + ' moves ' + moves.slice(0, ply - 1).map(tile => tile.lan).join(' ');
+    const root = moves[0].before;
+    const path = moves.slice(0, ply - 1).map(tile => tile.lan).join(' ');
+    const prefix = hash32(path).toString(16);
+    const position = 'position fen ' + root + ' moves ' + path;
     for (const limit of ['depth 18', 'nodes 500000', 'nodes 1500000']) {
       const unrestricted = await search(position, limit, 3);
       const preferred = unrestricted.lines[0].pv[0];
       const compared = unrestricted.lines.some(row => row.pv[0] === move.lan) ? unrestricted
         : await search(position, limit, 2, [preferred, move.lan]);
       // The restricted comparison reports its achieved depth separately.
-      rows.push({ ply, move: move.san, perspective: move.color, fen: move.before, limit, unrestricted, compared });
+      rows.push({ ply, move: move.san, perspective: move.color, fen: move.before, root, prefix, limit, unrestricted, compared });
     }
   }
   console.log(JSON.stringify({ engineId, hashes, threads: 1, hashMB: 32, rows }, null, 2));

@@ -29,6 +29,7 @@ def stats(values):
 for (fixture, mode), runs in sorted(groups.items()):
     depths, searches, cp_differences = [], [], []
     sources, grades, verification = Counter(), Counter(), Counter()
+    cp_by_source = defaultdict(list)
     best_agree, best_samples, compared_positions = 0, 0, []
     for run in runs:
         raw = [row for row in run["trace"] if row["kind"] == "search"]
@@ -39,14 +40,17 @@ for (fixture, mode), runs in sorted(groups.items()):
             if row["kind"] != "decision":
                 continue
             decision = row["decision"]
-            sources[decision.get("comparison", {}).get("playedSource", "unknown")] += 1
+            played_source = decision.get("comparison", {}).get("playedSource", "unknown")
+            sources[played_source] += 1
             grades[decision["label"]] += 1
             ply = decision["index"]
             probe = reference.get(ply) if fixture == "comparative" else None
             if not probe or decision["perspective"] != "mover" or decision["color"] != probe["perspective"]:
                 continue
             root = next((item for item in raw if item["ply"] == ply - 1), None)
-            if root is None or root["position"] != probe["fen"]:
+            if (root is None or root["position"] != probe["fen"] or
+                    not probe.get("root") or root.get("root") != probe["root"] or
+                    not probe.get("prefix") or root.get("prefix") != probe["prefix"]):
                 continue
             played = decision.get("played")
             preferred = decision.get("best")
@@ -54,7 +58,9 @@ for (fixture, mode), runs in sorted(groups.items()):
                           if played and line["pv"][0] == played["pv"][0]), None)
             if exact and not any(line.get("bound") or line["score"].get("bound") or line["score"]["type"] != "cp"
                                  for line in (exact, played)):
-                cp_differences.append(abs(exact["score"]["value"] - played["score"]["value"]))
+                difference = abs(exact["score"]["value"] - played["score"]["value"])
+                cp_differences.append(difference)
+                cp_by_source[played_source].append(difference)
                 compared_positions.append(ply)
             if preferred:
                 best_samples += 1
@@ -70,5 +76,6 @@ for (fixture, mode), runs in sorted(groups.items()):
                       "jsHeapBytes": stats([run["jsHeapBytes"] for run in runs if run["jsHeapBytes"] is not None]),
                       "playedSources": sources, "grades": grades, "verificationReasons": verification,
                       "depth18PlayedAbsDifferenceCP": stats(cp_differences),
+                      "depth18PlayedAbsDifferenceCPBySource": {source: stats(values) for source, values in cp_by_source.items()},
                       "depth18ComparedPositions": compared_positions,
                       "depth18BestAgreement": {"agreed": best_agree, "compared": best_samples}}))

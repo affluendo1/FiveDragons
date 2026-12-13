@@ -22,7 +22,7 @@ export function createReviewDiagnostics(limit = 512) {
 export function reviewSearchDetails({ id, review, fen, position, count, depth, time, roots, lane, engine, hash, threads }) {
   return {
     kind: 'search', id, review, ply: position.gameIndex,
-    position: fen, prefix: hash32(position.tiles.join(' ')).toString(16),
+    position: fen, root: position.root, prefix: hash32(position.tiles.join(' ')).toString(16),
     perspective: 'root-side-to-move', engine, lane, hash, threads,
     requested: { depth, time, count, scope: roots ? 'restricted' : 'unrestricted', roots },
   };

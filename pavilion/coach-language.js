@@ -1,4 +1,4 @@
-import { coachProposition, realiseCoachProposition } from './coach-semantics.js';
+import { coachProposition, explainQueenPressure, realiseCoachProposition } from './coach-semantics.js';
 
 // Coordinate tokens are excluded as well. Word boundaries protect ordinary
 // text such as "a pawn", "checkmate", and normal words containing a digit.
@@ -16,7 +16,7 @@ export function containsChessNotation(text) {
 }
 
 const neutral = 'I don’t have a clear explanation for this position yet.';
-const safeProse = text => !containsChessNotation(text) && !/[<>]|&(?:#|[a-z]+;)/iu.test(text);
+export const safeProse = text => !containsChessNotation(text) && !/[<>]|&(?:#|[a-z]+;)/iu.test(text);
 
 export function conversationalCoach(dialogue, { move, entry, previous, viewer = 'both', branch } = {}) {
   if (!dialogue) return dialogue;
@@ -35,5 +35,27 @@ export function conversationalCoach(dialogue, { move, entry, previous, viewer = 
     ...(dialogue.trace && { trace: { ...dialogue.trace, rendered: text,
       ...(replaced && { languageFallback: unsafe ? 'unsafe ordinary prose' : 'prioritised chess proposition' }),
       ...(proposition && { naturalProposition: proposition }) } }),
+  };
+}
+
+export function conversationalExplanation(dialogue, { source, moves, step }, { viewer, entry, previous }) {
+  const move = moves[step - 1];
+  const anchor = step === 1 && source !== 'alternative';
+  const proposition = move && !dialogue.silent && !dialogue.absence && coachProposition(move, {
+    entry: anchor ? entry : undefined, previous: step > 1 ? moves[step - 2] : previous,
+    branch: anchor || source === 'recorded' ? 'recorded' : 'illustrated',
+  });
+  const legacy = anchor && safeProse(dialogue.text) ? dialogue.text : null;
+  const deeper = explainQueenPressure(proposition, viewer);
+  const observation = proposition && realiseCoachProposition(proposition, viewer, dialogue.personality);
+  const spoken = deeper || legacy || observation || '';
+  const scoped = !anchor && source !== 'recorded' && /^(You|Your|Moving|The|White|Black)\b/.test(spoken);
+  const candidate = scoped ? 'In this line, ' + spoken.replace(/^(You|Your|Moving|The)\b/,
+    subject => subject.toLowerCase()) : spoken;
+  const text = !dialogue.silent && safeProse(candidate) ? candidate : '';
+  return {
+    ...dialogue, text,
+    events: anchor ? dialogue.events?.filter(event => safeProse(event.text)) : undefined,
+    ...(dialogue.trace && { trace: { ...dialogue.trace, rendered: text, naturalProposition: proposition || null } }),
   };
 }

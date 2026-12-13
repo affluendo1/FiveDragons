@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { River } from '../pavilion/hand.js';
-import { conversationalCoach, containsChessNotation } from '../pavilion/coach-language.js';
+import { conversationalCoach, conversationalExplanation, containsChessNotation } from '../pavilion/coach-language.js';
 
 test('rendered notation detector catches notation, spacing and invisible joins without matching ordinary words', () => {
   for (const text of ['Nxd3+', 'Qh5#', 'e2e4', 'Ng1-f3', '0–0–0', 'exd8=Q+', 'e7e8q',
@@ -56,4 +56,23 @@ test('candidate prioritises a quiet fork over a queen trade and agrees with the 
   const capture = game.tiles[34];
   assert.equal(conversationalCoach(source, { move: capture }).text,
     'White captures the bishop and creates two new attacks on Black’s queen.');
+});
+
+test('Explain grounds conversational detail in the displayed move and keeps line notation separate', () => {
+  const game = River.fromPGN(readFileSync('tests/fixtures/connected-coach/comparative.pgn', 'utf8'));
+  const moves = game.tiles.slice(34, 37);
+  const dialogue = { personality: 'analytical', text: 'Nxc5 opens the line to d7.', events: [
+    { text: 'A recorded event.' }, { text: 'Nxd7 was next.' },
+  ] };
+  const context = { viewer: 'w', previous: game.tiles[33] };
+  const current = conversationalExplanation(dialogue, { source: 'recorded', moves, step: 1 }, context);
+  assert.equal(current.text, 'Moving your knight opens a line from your queen to your opponent’s queen. Your knight also attacks that queen.');
+  assert.deepEqual(current.events, [{ text: 'A recorded event.' }]);
+  const root = conversationalExplanation(dialogue, { source: 'alternative', moves, step: 0 }, context);
+  assert.equal(root.text, '');
+  assert.equal(root.events, undefined);
+  const later = conversationalExplanation(dialogue, { source: 'illustration', moves, step: 3 }, context);
+  assert.equal(later.text, 'In this line, you captured the queen.');
+  assert.equal(later.events, undefined);
+  assert.equal(containsChessNotation(later.text), false);
 });

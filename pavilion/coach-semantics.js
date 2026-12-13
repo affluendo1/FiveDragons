@@ -212,3 +212,14 @@ export function realiseCoachProposition(proposition, viewer, voice) {
     default: return null;
   }
 }
+
+export function explainQueenPressure(proposition, viewer) {
+  const { actor, queenPressure } = proposition ?? {};
+  if (queenPressure?.scope !== 'geometric' || queenPressure.attackers.length !== 2) return null;
+  const direct = queenPressure.attackers.find(piece => piece.relation === 'direct');
+  const discovered = queenPressure.attackers.find(piece => piece.relation === 'discovered');
+  if (!direct || !discovered || direct.role === discovered.role) return null;
+  const queen = noun(queenPressure.target, viewer, actor);
+  return 'Moving ' + noun(direct, viewer, actor) + ' opens a line from ' + noun(discovered, viewer, actor) +
+    ' to ' + queen + '. ' + capitalise(noun(direct, viewer, actor)) + ' also attacks that queen.';
+}

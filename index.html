@@ -102,8 +102,10 @@
           </div>
         </div>
         <div id="analysis-bottom"></div>
-        <div id="board-caption" class="board-caption" hidden></div>
-        <button id="board-alert" class="board-alert" type="button" data-action="tactical-alert" aria-live="polite" hidden></button>
+        <div class="board-feedback">
+          <div id="board-caption" class="board-caption" hidden></div>
+          <button id="board-alert" class="board-alert" type="button" data-action="tactical-alert" aria-live="polite" hidden></button>
+        </div>
         <div id="review-mobile-replay" hidden>
           <div id="review-tape-slot"></div>
           <div id="review-mobile-transport"></div>
@@ -285,9 +287,11 @@
       <section class="board-area play-board" aria-label="Chess game">
         <button id="play-opening" class="text-button board-opening" type="button" data-action="openings" hidden></button>
         <div id="play-top"></div>
-        <div class="table-frame">
-          <div id="play-table" class="table" role="group" aria-label="Game chessboard"></div>
-          <svg id="play-arrows" class="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+        <div class="play-board-stage">
+          <div class="table-frame">
+            <div id="play-table" class="table" role="group" aria-label="Game chessboard"></div>
+            <svg id="play-arrows" class="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+          </div>
         </div>
         <div id="play-bottom"></div>
         <p id="match-state" class="match-state" role="status"></p>

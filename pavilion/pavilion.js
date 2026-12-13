@@ -1,8 +1,7 @@
 const scrollKey = 'bestmove-chess.preferences.v1';
 
 export const winds = {
-  auto: { depth: 20, time: 2300, previewDepth: 11, previewTime: 250, quickSpectrumDepth: 5,
-    quickSpectrumTime: 160, spectrumDepth: 10, spectrumTime: 2300, tacticTime: 850 },
+  auto: { depth: 20, time: 2300, previewTime: 160, spectrumDepth: 10, spectrumTime: 2300, tacticTime: 850 },
   fast: { depth: 15, time: 1200, spectrumDepth: 8, spectrumTime: 1450, tacticTime: 500 },
   balanced: { depth: 19, time: 3600, spectrumDepth: 10, spectrumTime: 2600, tacticTime: 950 },
   deep: { depth: 24, time: 13000, spectrumDepth: 12, spectrumTime: 5600, tacticTime: 2300 },

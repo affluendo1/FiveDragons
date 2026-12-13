@@ -34,7 +34,7 @@ import { tacticalEpisodes, inspectLine } from './chess-evidence.js';
 import { positionEditor } from './position-editor.js';
 import { reviewArrows } from './ledger.js';
 import { historyGrade, reviewGrade, reviewTrail } from './review-trail.js';
-import { drawMoveGrade, drawVariationNotice, drawReviewChart, drawReviewOverview, gradeBadge } from './review-screen.js';
+import { drawMoveGrade, drawVariationNotice, drawReviewChart, drawReviewOverview, gradeBadge, plainCoachPreview } from './review-screen.js';
 import { explainReview, lineForReview } from './coach-explain.js';
 import { branchCoach, planCoachReview } from './coach-dialogue.js';
 
@@ -134,8 +134,6 @@ const hallWide = matchMedia('(min-width: 1180px)');
 let hover;
 let reviewVisited = false;
 let rootFen;
-let alertedPosition;
-let alertReturn;
 let spectrumExpanded = false;
 let view = {};
 let promotion;
@@ -184,9 +182,10 @@ byId('game-review').addEventListener('fan-change', () => {
   if (reviewMobile.matches) window.scrollTo(0, 0);
 });
 byId('position-dock').addEventListener('fan-change', event => {
-  if (event.detail !== 1 && mode === 'position' && view.spectrumDeep && view.spectrum?.working) {
+  if (mode !== 'position') return;
+  if (event.detail !== 1 && view.spectrumDeep && view.spectrum?.working) {
     fourWinds.start(river(), pavilion, handStatus(river().hand).ended);
-  }
+  } else drawAnalysis();
 });
 const lantern = new Lantern({
   table: byId('mini-table'), arrows: byId('mini-arrows'), caption: byId('preview-caption'), notation: byId('preview-notation'),
@@ -701,6 +700,8 @@ function drawAnalysis() {
     spectrumExpanded = false;
     tacticPreview = null;
     clearTimeout(tacticTimer);
+    byId('tactics-card').classList.remove('has-findings');
+    byId('tactic-indicator').textContent = '';
   } else {
     // The native toggle event is deferred. A fresh engine frame can replace
     // the details element before that event fires, so read its live state.
@@ -730,18 +731,9 @@ function drawAnalysis() {
     (found.side !== bottom && found.title.startsWith(' have') ? found.title.replace(' have', ' has') : found.title) } : found;
   const notice = byId('board-alert');
   notice.hidden = !alert;
-  notice.textContent = alert?.title ?? '';
+  const alertTitle = alert?.title ?? '';
+  if (notice.textContent !== alertTitle) notice.textContent = alertTitle;
   notice.dataset.tone = alert?.tone ?? '';
-  if (alert?.urgent && alertedPosition !== fen) {
-    alertedPosition = fen;
-    if (positionFan.index !== 2) {
-      alertReturn = positionFan.index;
-      positionFan.select(2, false);
-    }
-  } else if (!alert?.urgent && alertReturn !== undefined && (strongest || end.ended || !pavilion.tactics || view.error)) {
-    if (positionFan.index === 2) positionFan.select(alertReturn, false);
-    alertReturn = undefined;
-  }
   if (positionFan.index === 2) {
     paintSection(tacticsStack, JSON.stringify([fen, river().tiles[river().index - 1]?.lan, view.tactics, view.offers, view.draws, view.plans, view.features, alert, lines.map(line => [line.depth, line.score, line.pv]), pavilion.tactics, pavilion.flipped, pavilion.pieces]),
       container => drawTactics(container, fen, alert));
@@ -784,8 +776,12 @@ function drawSpectrum(container, fen) {
   container.append(actionButton(scan?.working && view.spectrumDeep ? 'Cancel deep scan' : 'Refine Spectrum',
     scan?.working && view.spectrumDeep ? 'spectrum-cancel' : 'spectrum-refine'));
   const coverage = scan?.entries ? scan.count + ' of ' + view.legalCount + ' legal moves · Depth ' + scan.depth : '';
-  if (coverage) container.append(create('p', 'section-note spectrum-coverage',
-    coverage + ' · Separate from the Lines search'));
+  if (coverage) {
+    const stage = scan.source === 'lines' ? 'Preview from Lines' :
+      scan.working ? 'Refining' : scan.depth < 4 ? 'Shallow scan' : '';
+    container.append(create('p', 'section-note spectrum-coverage', coverage + (stage ? ' · ' + stage : '')));
+  } else container.append(create('p', 'section-note spectrum-coverage',
+    view.error ? 'Spectrum unavailable' : 'Checking legal moves…'));
   const threat = view.lines?.[0]?.score;
   if (threat?.type === 'mate' && threat.value !== 0) {
     const jump = actionButton('See the mating line', 'tactical-alert', 'text-button');
@@ -832,7 +828,8 @@ function drawSpectrum(container, fen) {
       const slot = create('div', 'spectrum-slot');
       slot.dataset.tone = tone;
       slot.append(create('span', 'band-title', heading), create('span', 'spectrum-dash', '—'));
-      if (scan?.entries && scan.count === view.legalCount && index === 4) slot.append(create('small', '', 'None found'));
+      if (scan?.source === 'spectrum' && !scan.working && scan.depth >= 4 && index === 4)
+        slot.append(create('small', '', 'None found'));
       grid.append(slot);
       continue;
     }
@@ -881,7 +878,7 @@ function drawSpectrum(container, fen) {
     spectrumExpanded = expanded.open;
     showMoves();
   });
-  const summary = create('summary', '', 'Compare all ' + scan.field.length + ' scored moves');
+  const summary = create('summary', '', 'Compare ' + (scan.count === view.legalCount ? 'all ' : 'the ') + scan.field.length + ' scored moves');
   summary.dataset.focusCode = 'ranked-moves';
   summary.addEventListener('click', event => {
     // Keep the user choice even if a worker redraw replaces this details
@@ -908,38 +905,38 @@ function drawName(kind) {
 function tacticalAlert(hand, best, end) {
   if (view.draws?.current) {
     const kind = view.draws.current;
-    if (end.title === 'Fivefold repetition') return { title: 'Draw by fivefold repetition', tone: 'average', urgent: true,
+    if (end.title === 'Fivefold repetition') return { title: 'Draw by fivefold repetition', tone: 'average',
       text: 'The same position occurred five times in the recorded line, ending the game.' };
     return { title: kind === 'repetition' ? 'Draw by repetition available' : 'Stalemate',
-      tone: 'average', urgent: true, text: kind === 'repetition'
+      tone: 'average', text: kind === 'repetition'
         ? 'This same position has occurred at least three times. The recorded move history supports a draw claim.'
         : 'The side to move has no legal move and is outside check.' };
   }
-  if (end.ended) return hand.isCheckmate() ? { title: end.note + ' by checkmate', tone: 'best', urgent: true,
+  if (end.ended) return hand.isCheckmate() ? { title: end.note + ' by checkmate', tone: 'best',
     text: 'The king has no legal escape, block or capture.' } : null;
   const route = view.draws?.routes.find(entry => entry.forced);
   if (best?.score.type === 'mate' && best.depth >= 4 && (best.score.value > 0 || !route)) {
     const winner = best.score.value > 0 ? hand.turn() : opposite(hand.turn());
-    return { title: ' can force mate', side: winner, tone: best.score.value > 0 ? 'best' : 'blunder', urgent: true,
+    return { title: ' can force mate', side: winner, tone: best.score.value > 0 ? 'best' : 'blunder',
       text: 'Stockfish sees mate in ' + Math.abs(best.score.value) + ' at depth ' + best.depth + '. Follow the checks and replies in the line.',
       pv: best.pv };
   }
   const leading = best && fortuneValue(best.score) >= 130;
   if (route) return { title: leading ? 'Watch for ' + drawName(route.kind) : 'Draw available by ' + drawName(route.kind),
-    tone: leading ? 'bad' : 'average', urgent: !leading && (Boolean(best) || route.kind === 'repetition'),
+    tone: leading ? 'bad' : 'average',
     text: route.pv.length === 1 ? 'This legal move reaches the draw immediately.' :
       'All legal replies in this checked continuation allow a draw. Follow the line to see the defence.', pv: route.pv };
   const offer = view.offers?.reply;
   if (offer?.kind === 'Blunder' || offer?.kind === 'Sacrifice') return {
     title: offer.kind === 'Blunder' ? ' blundered a ' + offer.piece : ' offered a dangerous sacrifice',
     side: offer.move.color, tone: offer.kind === 'Blunder' ? 'good' : 'brilliant',
-    urgent: true, text: offer.text, pv: offer.pv, rootReply: true,
+    text: offer.text, pv: offer.pv,
   };
   const candidate = view.offers?.ideas[0];
   if (candidate) return { title: ' may have a sacrifice', side: hand.turn(),
-    tone: 'brilliant', urgent: true, text: candidate.text, pv: candidate.pv };
+    tone: 'brilliant', text: candidate.text, pv: candidate.pv };
   const gain = materialWind(hand.fen(), best);
-  if (gain) return { title: ' can win material', side: hand.turn(), tone: 'good', urgent: true,
+  if (gain) return { title: ' can win material', side: hand.turn(), tone: 'good',
     text: [gain.purpose, gain.capture.san + ' is the key capture. The shown exchanges gain ' + gain.material +
       ' points of material.'].filter(Boolean).join(' '), pv: gain.pv };
   return null;
@@ -1001,7 +998,9 @@ function openTactic(fen, episode, tone, focus = true) {
   const preview = byId('tactic-preview');
   if (focus) {
     preview.focus({ preventScroll: true });
-    preview.scrollIntoView({ block: 'nearest' });
+    const pane = preview.closest('.details');
+    if (reviewMobile.matches) preview.scrollIntoView({ block: 'nearest' });
+    else if (pane) pane.scrollTop += preview.getBoundingClientRect().top - pane.getBoundingClientRect().top;
   }
 }
 
@@ -1292,9 +1291,12 @@ function showReviewLine(branch, refreshOnly = false, step) {
   const data = explain ? explainReview(report.entries, game.tiles, game.headers, index - 1,
     byId('review-side').value, pavilion.coachPersonality) : lineForReview(game.tiles[index-1], entry);
   if (!data?.moves.length) return leaveReviewLine();
+  const previousStep = plainCoachPreview && refreshOnly && presentation?.index === index && reviewBranch === branch
+    ? reviewStep : undefined;
   const frame = presentation = { ...data, index, owner: reviewGame };
   reviewBranch = branch;
-  reviewStep = Math.min(step ?? (explain && data.source !== 'alternative' ? 1 : 0), data.moves.length);
+  const startAfterMove = explain && (data.source !== 'alternative' || plainCoachPreview && !motionAllowed());
+  reviewStep = Math.min(step ?? previousStep ?? (startAfterMove ? 1 : 0), data.moves.length);
   board.selected = null;
   if (!motionAllowed() && step == null && !explain) reviewStep = data.moves.length;
   drawBoard();
@@ -1400,7 +1402,15 @@ function drawReview() {
     const plan = detail ? null : planCoachReview(report.entries, current.tiles, current.headers, viewer, pavilion.coachPersonality);
     const dialogue = detail?.dialogue ?? (move ? plan.messages[current.index - 1] : { events: plan.openingEvents });
     drawMoveGrade(inspected, move, reviewBranch, dialogue,
-      { viewer, previous: current.tiles[current.index - 2] });
+      { viewer, previous: current.tiles[current.index - 2], ...(plainCoachPreview && detail && {
+        explanation: { source: detail.source, moves: detail.moves, step: reviewStep, seek: step => {
+          if (presentation !== detail) return;
+          stopReplay();
+          reviewStep = step;
+          drawBoard();
+          drawReview();
+        } },
+      }) });
   }
   drawReviewChart(report, summary ? current.tiles.length : inspected?.index ?? current.index, index => {
     stopReplay();

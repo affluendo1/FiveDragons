@@ -66,6 +66,7 @@ test('diagnostics are bounded snapshots with explicit root/scope and no player d
   assert.equal(saved.length, 2);
   assert.equal(saved[0].requested.scope, 'restricted');
   assert.equal(saved[0].position, 'fen');
+  assert.equal(saved[0].root, 'start');
   assert.equal(saved[0].perspective, 'root-side-to-move');
   assert.doesNotMatch(JSON.stringify(saved), /Private|e2e4|headers/);
   saved[0].position = 'elsewhere';
