@@ -94,7 +94,7 @@ test('relevance wins over incidental notation-free commentary and voices may omi
   const game = River.fromPGN(readFileSync(new URL('fixtures/connected-coach/comparative.pgn', import.meta.url), 'utf8'));
   const move = game.tiles[34];
   const render = (personality, context = {}) => conversationalCoach({ personality, text: 'Central control.', ...context }, { move, viewer: 'w' }).text;
-  assert.equal(render('analytical'), 'You captured the bishop and put your opponent’s queen under pressure.');
+  assert.equal(render('analytical'), 'You captured the bishop and created two new attacks on your opponent’s queen.');
   assert.equal(render('uninterested'), 'You captured the bishop.');
   assert.equal(render('uninterested', { silent: true }), '');
   assert.equal(render('uninterested', { absence: 'return' }), 'Central control.');
@@ -151,4 +151,21 @@ test('ordinary notation gate catches lower-case moves, numbered prose and bidi-o
   for (const prose of ['The queen can retreat.', 'A pawn can advance.', 'The player has 2 options.']) {
     assert.equal(containsChessNotation(prose), false);
   }
+});
+
+test('comparative bishop capture keeps the two new geometric queen attacks separate from payoff', () => {
+  const game = River.fromPGN(readFileSync(new URL('fixtures/connected-coach/comparative.pgn', import.meta.url), 'utf8'));
+  const move = game.tiles[34];
+  const fact = coachProposition(move);
+  assert.equal(fact.kind, 'capture');
+  assert.equal(fact.captured.role, 'b');
+  assert.equal(fact.queenPressure.scope, 'geometric');
+  assert.equal(fact.queenPressure.target.square, 'd7');
+  assert.deepEqual(fact.queenPressure.attackers.map(({ square, relation }) => [square, relation]).sort(),
+    [['c5', 'direct'], ['d1', 'discovered']]);
+  assert.equal(Object.hasOwn(fact.queenPressure, 'netGain'), false);
+  const prose = ['enthusiastic', 'analytical', 'uninterested', 'uninterested-but-interested'].map(personality =>
+    conversationalCoach({ personality, text: 'Central control.' }, { move, viewer: 'w' }).text);
+  assert.equal(new Set(prose).size, 4);
+  assert.ok(prose.every(text => !containsChessNotation(text)));
 });
