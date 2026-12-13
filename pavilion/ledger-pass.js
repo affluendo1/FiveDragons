@@ -99,21 +99,43 @@ export function rateLedger(meta, options, reply, verified = false, unrestricted 
     exceptional, matched:matched&&!played?.legalProof, exact };
 }
 
-export function ledgerPriority(entry) {
-  if (entry.exact) return 0;
-  if(entry.verifyDanger || entry.immediateMate || entry.best?.score.type==='mate' && entry.best.score.value===1)return 15;
-  if(entry.verifyGain)return 8;
-  if(entry.verifyChoice)return 4;
-  if (entry.label === 'Book') return 0;
-  if (entry.sacrificeCandidate) return 9;
-  if (entry.label === 'Unrated') return 12;
-  if (entry.decided) return 0;
-  if (entry.best?.score.type === 'mate' || entry.played?.score.type === 'mate') return 10;
+// The scheduler version invalidates derived in-session/engine-cache reports,
+// while compatible saved snapshots remain available until explicitly reanalysed.
+export const verificationMethod = '2-unmatched-comparison';
+
+export function verificationPriority(entry) {
+  if (entry.exact) return { priority: 0, reason: 'exact' };
+  if (entry.verifyDanger || entry.immediateMate || entry.best?.score.type === 'mate' && entry.best.score.value === 1)
+    return { priority: 15, reason: 'mate-danger' };
+  if (entry.verifyGain) return { priority: 8, reason: 'conversion-loss' };
+  if (entry.verifyChoice) return { priority: 4, reason: 'exceptional-choice' };
+  if (entry.label === 'Book') return { priority: 0, reason: 'book' };
+  if (entry.sacrificeCandidate) return { priority: 9, reason: 'investment' };
+  if (entry.label === 'Unrated') return { priority: 12, reason: 'insufficient-comparison' };
+  if (entry.decided) return { priority: 0, reason: 'decided' };
+  if (entry.best?.score.type === 'mate' || entry.played?.score.type === 'mate')
+    return { priority: 10, reason: 'mate-score' };
+
   const severity = { Blunder: 7, Miss: 7, Mistake: 5, Inaccuracy: 3, Great: 3 }[entry.label] ?? 0;
-  const gap = (entry.played && entry.best) ? fortuneValue(entry.played.score) - fortuneValue(entry.best.score) : 0;
-  return severity + (!entry.matched && gap >= 45 ? 4 : 0);
+  if (!entry.matched && reliable(entry.best, 0) && reliable(entry.played, 0) &&
+      entry.best.score.type === 'cp' && entry.played.score.type === 'cp') {
+    const gap = fortuneValue(entry.best.score) - fortuneValue(entry.played.score);
+    if (gap >= 45) return { priority: severity + 4, reason: 'unmatched-loss', gap };
+    if (gap <= -45) return { priority: severity + 4, reason: 'inconsistent-scores', gap };
+  }
+  return { priority: severity, reason: severity ? 'grade-severity' : 'routine' };
 }
 
+export function ledgerPriority(entry) {
+  return verificationPriority(entry).priority;
+}
+
+export function verificationCandidates(entries, share) {
+  return entries.map((entry, index) => ({ index, ...verificationPriority(entry) }))
+    .filter(entry => entry.priority > 0)
+    .sort((a, b) => b.priority - a.priority || a.index - b.index)
+    .slice(0, Math.max(4, Math.ceil(entries.length * share)));
+}
 
 export function confirmMatingRuns(entries) {
   const changes = new Map();

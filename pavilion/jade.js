@@ -66,7 +66,7 @@ export class Jade {
     this.searching?.finish(error);
   }
 
-  async search({ position, count, depth, time, hash, signal, roots, progress, threads = 1 }) {
+  async search({ position, count, depth, time, hash, signal, roots, progress, inspect, threads = 1 }) {
     await this.ready;
     if (this.failed) throw this.failed;
     if (signal.aborted) throw stopError();
@@ -87,6 +87,8 @@ export class Jade {
       let deadline;
       let watchdog;
       let stopping = false;
+      let bestMove;
+      const measured = inspect && { started: performance.now(), boundLines: { lower: 0, upper: 0 } };
       const stop = () => {
         if (stopping) return;
         stopping = true;
@@ -97,10 +99,15 @@ export class Jade {
       this.searching = {
         read: line => {
           if (line.startsWith('bestmove ')) {
+            if (measured) bestMove = line.split(' ')[1];
             this.searching.finish();
             return;
           }
           if (signal.aborted) return;
+          if (measured && line.startsWith('info ')) {
+            if (/\blowerbound\b/.test(line)) measured.boundLines.lower++;
+            if (/\bupperbound\b/.test(line)) measured.boundLines.upper++;
+          }
           const entry = readJade(line);
           if (!entry) return;
 
@@ -121,6 +128,11 @@ export class Jade {
           clearTimeout(watchdog);
           signal.removeEventListener('abort', stop);
           this.searching = null;
+          if (measured) inspect({
+            id: this.engineName, elapsedMs: performance.now() - measured.started,
+            boundLines: measured.boundLines, coherent: coherent.length === count,
+            bestMove, stop: signal.aborted ? 'cancelled' : error ? 'error' : stopping ? 'deadline' : 'bestmove',
+          });
           if (error || signal.aborted) reject(error ?? stopError());
           else resolve(coherent.length ? coherent : latest);
         },

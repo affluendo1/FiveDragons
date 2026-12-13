@@ -4,7 +4,7 @@ import { Jade } from './jade.js';
 import { fiveDragons, fortuneLoss, fortuneValue, heavenlyHand, readField } from './fortune.js';
 import { handStatus, tileCode } from './hand.js';
 import { accuracyMethod, handPhase, ratingMethod } from './ledger.js';
-import { ledgerBudget, ledgerPriority, rateLedger, ledgerMethod } from './ledger-pass.js';
+import { ledgerBudget, verificationCandidates, verificationMethod, rateLedger, ledgerMethod } from './ledger-pass.js';
 import { visibleLines, windBudget } from './pavilion.js';
 import { drawDoors, drawWind, windPlans } from './open-wall.js';
 import { offerRoots, offeredTile, judgeOffer } from './tile-offers.js';
@@ -12,6 +12,8 @@ import { positionFeatures } from './position-evidence.js';
 import { FlowerBook } from './flower-book.js';
 import { finalReview, entryTactics } from './review-results.js';
 import { readReview, saveReview } from './review-cache.js';
+import { createPieceHistory } from './piece-history.js';
+import { reviewDiagnostics, reviewSearchDetails, reviewDecisionDetails, scoreDetails } from './review-diagnostics.js';
 import { fullJadeRequested, jadeThreads } from './jade-review.js';
 
 const jadeUrl = import.meta.env.BASE_URL + 'jade/stockfish-18-lite-single.js';
@@ -348,6 +350,9 @@ export class FourWinds {
     const { signal } = controller;
     const { full, next, blocked, engineUrl, engineVersion, threads, hash, depth, budget } = reviewConfig(pavilion);
     const settings = reviewSettingsKey(pavilion);
+    const trace = reviewDiagnostics;
+    const review = trace?.next();
+    const started = trace && performance.now();
     const reviewed = [];
     const tiles = [...river.tiles];
     const headers = { ...river.headers };
@@ -360,6 +365,8 @@ export class FourWinds {
     const report = (state, error, result, cached = false) => {
       if (signal.aborted || (!state && percent === lastProgress)) return;
       lastProgress = percent;
+      if (trace && state) trace.record({ kind: 'review', review, state, cached, engine,
+        elapsedMs: performance.now() - started, plies: tiles.length, verifyTotal, verified });
       publish({ ...result, entries: result?.entries ?? [], total: tiles.length, state: state ?? phase,
         percent, done: Boolean(state), error, engine, phase, verifyTotal, verified, cached, method: ledgerMethod, reviewSettings: settings });
     };
@@ -367,7 +374,7 @@ export class FourWinds {
     if (!tiles.length) { report('idle'); return; }
     const moves = tiles.map(tileCode);
     const rawKey = JSON.stringify([engineUrl, engineVersion, threads, hash, river.root, moves]);
-    const modelKey = JSON.stringify([ledgerMethod, accuracyMethod, ratingMethod, depth, budget, ratingContext]);
+    const modelKey = JSON.stringify([ledgerMethod, accuracyMethod, ratingMethod, depth, budget, ratingContext, verificationMethod]);
     const key = rawKey + modelKey;
     const cached = this.reviewCache.get(key);
     if (cached && !target && !force) {
@@ -406,7 +413,15 @@ export class FourWinds {
       const search = async (position, count, maxDepth, time, roots, lane = 0) => {
         if (signal.aborted) throw new DOMException('Review closed', 'AbortError');
         const searchKey = JSON.stringify([position.gameIndex, count, maxDepth, time, roots]);
-        if (!target && raw.has(searchKey)) return raw.get(searchKey);
+        const details = trace && reviewSearchDetails({ id: trace.next(), review,
+          fen: tiles[position.gameIndex]?.before ?? tiles.at(-1)?.after,
+          position, count, depth: maxDepth, time, roots, lane,
+          engine: { asset: engineUrl.split('/').at(-1), version: engineVersion }, hash, threads });
+        if (!target && raw.has(searchKey)) {
+          const options = raw.get(searchKey);
+          if (trace) trace.record({ ...details, source: 'raw-cache', lines: options.map(scoreDetails) });
+          return options;
+        }
         const alternate = lane || full || next;
         const workerKey = engineUrl + ':' + lane;
         let worker = alternate ? this.reviewWorkers.get(workerKey) : this.jade;
@@ -417,10 +432,16 @@ export class FourWinds {
             else this.jade = worker;
           }
           try {
-            const options = await worker.search({ position, count, depth: maxDepth, time, signal, hash, roots, threads });
+            let measured;
+            const options = await worker.search({ position, count, depth: maxDepth, time, signal, hash, roots, threads,
+              inspect: trace ? sample => { measured = sample; } : undefined });
+            if (trace) trace.record({ ...details, attempt: attempt + 1, source: 'worker', measured,
+              lines: options.map(scoreDetails) });
             if (options.length && !signal.aborted) raw.set(searchKey, options);
             return options;
           } catch (error) {
+            if (trace) trace.record({ ...details, attempt: attempt + 1,
+              source: 'worker', state: signal.aborted ? 'cancelled' : 'failed' });
             if (signal.aborted || attempt || !worker.failed) throw error;
           }
         }
@@ -452,8 +473,10 @@ export class FourWinds {
           let reply = nextLine;
           const batch = [];
           for (let cursor = limit - 1; cursor >= pending; cursor--) {
-            batch.unshift(rateLedger(metadata[cursor], lines[cursor], reply));
-            reply = lines[cursor]?.[0] ?? batch[0].played;
+            const entry = rateLedger(metadata[cursor], lines[cursor], reply);
+            if (trace) trace.record({ kind: 'quick-decision', review, decision: reviewDecisionDetails(entry) });
+            batch.unshift(entry);
+            reply = lines[cursor]?.[0] ?? entry.played;
           }
           reviewed.push(...batch);
           pending = limit;
@@ -479,10 +502,9 @@ export class FourWinds {
             ? (await search(positionAt(tiles.length), 1, budget.quickDepth, budget.quickTime))[0] : undefined;
           emit(tiles.length, rootContinuation);
         }
-        const candidates = target ? [{ index: target - 1 }] : reviewed.map((entry, index) => ({ index, priority: ledgerPriority(entry) }))
-          .filter(entry => entry.priority > 0)
-          .sort((a, b) => b.priority - a.priority || a.index - b.index)
-          .slice(0, Math.max(4, Math.ceil(tiles.length * budget.share)));
+        const candidates = target ? [{ index: target - 1, reason: 'manual' }] : verificationCandidates(reviewed, budget.share);
+        if (trace) for (const candidate of candidates) trace.record({ kind: 'verification', review,
+          policy: verificationMethod, ...candidate, decision: reviewDecisionDetails(reviewed[candidate.index]) });
         phase = 'verify';
         percent = 60;
         verifyTotal = candidates.length;
@@ -545,6 +567,13 @@ export class FourWinds {
           throw new Error('The review could not account for every move.');
         }
         const result = finalReview(reviewed, headers, tiles);
+        if (trace) {
+          let history;
+          try { history = createPieceHistory(river.root, tiles); }
+          catch { /* A diagnostic failure must not interrupt review publication. */ }
+          for (const entry of result.entries) trace.record({ kind: 'decision', review,
+            decision: reviewDecisionDetails(entry), pieceEvent: history?.moveAt(entry.index) });
+        }
         keep(this.reviewCache, key, { result, engine }, 12);
         void saveReview(rawKey, { raw: [...raw], modelKey, result, engine });
         percent = 100;
