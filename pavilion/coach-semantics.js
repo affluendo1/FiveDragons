@@ -113,18 +113,27 @@ function capitalise(phrase) {
 }
 
 function targets(proposition, viewer) {
-  const [first, second] = [...new Map(proposition.targets.map(piece => [piece.role, piece])).values()];
-  return noun(first, viewer, proposition.actor) + ' and ' + roles[second.role];
+  const counts = new Map();
+  for (const piece of proposition.targets) counts.set(piece.role, (counts.get(piece.role) ?? 0) + 1);
+  const phrases = [...counts].map(([role, count]) => count === 1 ? roles[role] : count + ' ' + roles[role] + 's');
+  const list = phrases.length === 2 ? phrases.join(' and ') : phrases.slice(0, -1).join(', ') + ' and ' + phrases.at(-1);
+  return ownership(proposition.targets[0].color, viewer, proposition.actor) + ' ' + list;
 }
 
 // The editorial exchange may use these fields only on their declared route.
 // Technical provenance stays on the proposition, outside the phrase arguments.
 export function naturalCoachArguments(proposition, viewer) {
-  if (proposition?.kind === 'fork' && proposition.scope === 'geometric') return {
+  if (proposition?.kind === 'fork' && proposition.scope === 'geometric' &&
+      ['w', 'b'].includes(proposition.actor) && ['w', 'b', 'both'].includes(viewer) &&
+      proposition.attacker?.color === proposition.actor && Object.hasOwn(roles, proposition.attacker.role) &&
+      Array.isArray(proposition.targets) && proposition.targets.every(piece =>
+        piece?.color === other(proposition.actor) && 'nbrq'.includes(piece.role) && typeof piece.role === 'string' && piece.role.length === 1) &&
+      new Set(proposition.targets.map(piece => piece.role)).size >= 2) return {
     attacker_np: noun(proposition.attacker, viewer, proposition.actor),
     targets_np: targets(proposition, viewer),
   };
-  if (proposition?.kind === 'checkmate' && proposition.scope === 'verified') return {
+  if (proposition?.kind === 'checkmate' && proposition.scope === 'verified' &&
+      ['w', 'b'].includes(proposition.actor) && ['w', 'b', 'both'].includes(viewer)) return {
     current_event_clause: subject(proposition.actor, viewer) +
       (viewer === proposition.actor ? ' delivered checkmate' : ' delivers checkmate'),
   };
@@ -138,7 +147,10 @@ export function realiseCoachProposition(proposition, viewer, voice) {
   const own = role => noun(named(role, actor), viewer, actor);
   const their = role => noun(named(role, other(actor)), viewer, actor);
   switch (kind) {
-    case 'checkmate': return naturalCoachArguments(proposition, viewer).current_event_clause + '.';
+    case 'checkmate': {
+      const args = naturalCoachArguments(proposition, viewer);
+      return args ? args.current_event_clause + '.' : null;
+    }
     case 'allows-mate': return (voice === 'enthusiastic' && you ? 'Oops! ' : '') +
       say('left ', 'leaves ') + own('k') + ' open to immediate checkmate.';
     case 'lost-defence': return say('left ', 'leaves ') + noun(proposition.target, viewer, actor) + ' undefended.';
@@ -150,7 +162,9 @@ export function realiseCoachProposition(proposition, viewer, voice) {
         noun(proposition.attacker, viewer, color) + ' to attack ' + targets(proposition, viewer) + ' at once.';
     }
     case 'fork': {
-      const { attacker_np, targets_np } = naturalCoachArguments(proposition, viewer);
+      const args = naturalCoachArguments(proposition, viewer);
+      if (!args) return null;
+      const { attacker_np, targets_np } = args;
       const lead = { enthusiastic: 'Nice fork! ', 'uninterested-but-interested': 'Two problems at once. ' }[voice] ?? '';
       return lead + capitalise(attacker_np) + ' attacks ' + targets_np + '.';
     }
