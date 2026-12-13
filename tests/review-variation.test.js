@@ -93,3 +93,48 @@ test('interactive comparisons require matched, exact scores at the same search d
   assert.equal(variationComparison(option('d4', 25, 15), option('e4', 20, 15)).relation, 'near-equivalent');
   assert.equal(variationComparison(option('d4', 80, 15), option('e4', 20, 14)), null);
 });
+
+test('backwards navigation discards only the active temporary continuation at the anchor', async () => {
+  const main = River.fromPGN('1. e4 e5 2. Nf3 Nc6');
+  main.seek(3);
+  const pgn = main.pgn(), fen = main.hand.fen();
+  const anchor = { index: 3, kind: 'explain', step: 1, pane: 0 };
+  const session = new ReviewVariations();
+  const branch = session.draft(main, anchor, { rootIndex: 2, demo: ['f1c4'], origin: 'engine' });
+  play(session, 'Nc6');
+  play(session, 'Nf3');
+  assert.equal(session.navigate('previous').item, branch);
+  play(session, 'd3');
+  const alternative = session.active;
+  let finish, signal, updates = 0;
+  const pending = session.analyse((_game, active) => {
+    signal = active;
+    return new Promise(resolve => { finish = resolve; });
+  }, () => updates++);
+  assert.equal(session.navigate('previous').item, alternative);
+  assert.deepEqual(session.navigate('previous'), { anchor });
+  assert.equal(session.active, null);
+  assert.ok(signal.aborted);
+  assert.equal(session.seek(alternative.id, 5), false);
+  assert.equal(session.navigate('previous'), null);
+
+  finish({ label: 'Best' });
+  await pending;
+  assert.equal(updates, 1);
+  assert.equal(main.index, 3);
+  assert.equal(main.hand.fen(), fen);
+  assert.equal(main.pgn(), pgn);
+  assert.equal(session.seek(branch.id, 5), true);
+});
+
+test('First and explicit seek at the branch root return the recorded anchor', () => {
+  for (const action of ['first', 'seek']) {
+    const main = River.fromPGN('1. e4 e5');
+    main.seek(1);
+    const session = new ReviewVariations();
+    session.draft(main, { index: 1, pane: 0 }, { rootIndex: 1, origin: 'continuation' });
+    play(session, 'c5');
+    assert.deepEqual(session.navigate(action, 1), { anchor: { index: 1, pane: 0 } });
+    assert.deepEqual(session.items, []);
+  }
+});

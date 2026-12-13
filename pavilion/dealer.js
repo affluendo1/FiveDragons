@@ -343,7 +343,10 @@ function beginVariation() {
 }
 
 function resumeVariation(redraw = true) {
-  const anchor = variations.leave();
+  restoreVariationAnchor(variations.leave(), redraw);
+}
+
+function restoreVariationAnchor(anchor, redraw = true) {
   if (!anchor || !reviewGame) return;
   reviewGame.game.seek(anchor.index);
   if (redraw && anchor.kind) {
@@ -377,9 +380,12 @@ function analyseVariation() {
 
 function visitVariation(id, cursor) {
   if (!reviewReady() || !variations.seek(id, cursor)) return;
+  showActiveVariation();
+}
+
+function showActiveVariation() {
   stopReplay();
-  const item = variations.active;
-  reviewGame.game.seek(item.anchor.index);
+  reviewGame.game.seek(variations.active.anchor.index);
   clearPresentation();
   reviewFan.select(0, false);
   analyseVariation();
@@ -1573,12 +1579,14 @@ function setMode(next, loadReview = true) {
   hover = null;
   lantern.pause();
   displayReviewWorkspace();
+  // Compact Review moves shared elements into board slots outside the Review
+  // panel. Detach them before another mode can render over the shared board.
+  if (next !== 'review') syncReviewLayout();
   for (const button of document.querySelectorAll('[data-mode]')) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   }
   if (mode === 'play') {
     stampReviewTile();
-    syncReviewLayout();
     fourWinds.controller?.abort();
     sparring.show(pavilion);
   } else {
@@ -1667,9 +1675,9 @@ function seek(action, ply) {
   if (mode === 'review' && !reviewReady()) return;
   const trial = mode === 'review' && reviewFan.index === 0 ? variations.active : null;
   if (trial) {
-    const game = trial.game;
-    const point = { first: trial.start, previous: game.index - 1, next: game.index + 1, last: game.tiles.length }[action];
-    if (point !== undefined) visitVariation(trial.id, point);
+    const navigation = variations.navigate(action, Number(ply));
+    if (navigation?.anchor) restoreVariationAnchor(navigation.anchor);
+    else if (navigation?.item) showActiveVariation();
     return;
   }
   const current = river();

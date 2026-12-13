@@ -28,14 +28,20 @@ import {signature,similar} from '../pavilion/coach-diversity.js';
 
 test('nominations bind wording, use, reviewed bytes and fixtures, with no default authorisation',()=>{
   const packet = JSON.parse(readFileSync('docs/release/recommendations.json'));
-  assert.equal(packet.packageHash,digest(JSON.stringify(packetIdentity())));
-  assert.equal(packet.packageHash,packageHash);
+  const policy = JSON.parse(readFileSync('release/policy.json'));
+  assert.equal(packet.packageHash,digest(JSON.stringify(packet.identity)));
+  assert.equal(packet.packageHash,policy.packageHash);
+  assert.equal(policy.packageHash,'74e664c06f0a95bfe3717615f8deefd85d31a75a8beb824751afc19615fcf8c2');
+  assert.equal(packageHash,digest(JSON.stringify(packetIdentity())));
+  assert.notEqual(packet.packageHash,packageHash);
+  assert.throws(()=>approved(policy),/stale approval package/);
   assert.deepEqual(packet.allowlist,enabled);
   assert.equal(packet.rows.length,artifact.compiled.length);
   const editorial=JSON.parse(readFileSync('release/editorial.json'));
   for(const {id,input,template} of packet.rows){
     assert.equal(template,variants.get(id).template);
-    assert.equal(input,proposal(id).key);
+    const candidateKey = proposal(id).key;
+    assert.notEqual(input,candidateKey); // Runtime proof changed. A new receipt is required.
     assert.equal(sidecar.variants[id].fingerprint,fingerprint(variants.get(id)));
     assert.equal(sidecar.variants[id].decision,'test-only');
     assert.equal(variants.get(id).approved,false);

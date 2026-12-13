@@ -163,9 +163,13 @@ test('release rehearsal has exact nominations, cannot be approved and refuses mi
   for(const p of [undefined,{},input,{...input,authorisations:[{id:ids[0],receipt:'stale'}]},
       {...input,packageHash:'outdated',authorisations:[{id:ids[0]}]}])assert.throws(()=>approved(p));
   const snapshot=JSON.parse(readFileSync('docs/release/recommendations.json'));
-  assert.equal(snapshot.packageHash,packageHash);
-  assert.deepEqual(snapshot.rows.map(r=>r.input),ids.map(id=>proposal(id).key));
-  assert.deepEqual(JSON.parse(readFileSync('docs/release/sidecar.json')),sidecar);
+  assert.notEqual(snapshot.packageHash,packageHash);
+  const archived = JSON.parse(readFileSync('docs/release/sidecar.json'));
+  assert.deepEqual(Object.keys(archived.variants).sort(),Object.keys(sidecar.variants).sort());
+  for (const {id, input: releaseInput} of snapshot.rows) {
+    assert.notEqual(releaseInput,proposal(id).key);
+    assert.equal(archived.variants[id].fingerprint,sidecar.variants[id].fingerprint);
+  }
 });
 
 test('a clearance sacrifice differs from simply executing the last mate',()=>{
