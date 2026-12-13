@@ -1,0 +1,133 @@
+{
+  "package": "BestMove Coach Dialogue Bible 5.1 — The Art of Explanation",
+  "edition": "5.1-editorial-candidate.3",
+  "approval": "unapproved",
+  "activation": "disabled",
+  "contract": "bible51-editorial-contract/0.1",
+  "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
+  "released_baseline_commit": "5087eb865561c2da293573866842a80b03fe198c",
+  "development_validation_commit": null,
+  "current_engineering_commit": "ac2103f633cb91909cf9bfe68ced255f563d6ed5",
+  "capability_revision": 5,
+  "capability_blob": "2c0165fdd26484aeeebb6202e58b0f07a2f587f8",
+  "counts": {
+    "canonical": 4058,
+    "candidate2": 712,
+    "total": 778,
+    "exchange": 770,
+    "pending": 8,
+    "dispositions": {
+      "rewritten": 696,
+      "retained": 16
+    },
+    "new": 66,
+    "scenarios": 105,
+    "pools": 133,
+    "single_variant_pools": 88,
+    "status": {
+      "compatible": 66,
+      "adapter-needed": 628,
+      "evidence-needed": 80,
+      "blocked": 4
+    },
+    "exchange_status": {
+      "compatible": 66,
+      "adapter-needed": 620,
+      "evidence-needed": 80,
+      "blocked": 4
+    },
+    "surfaces": {
+      "ordinary": 626,
+      "experimental": 44,
+      "explain-prose": 68,
+      "summary": 40
+    },
+    "voices": {
+      "enthusiastic": 195,
+      "analytical": 195,
+      "uninterested": 194,
+      "uninterested-but-interested": 194
+    },
+    "canonical_new_review": 64,
+    "canonical_review_dispositions": {
+      "consolidate": 43,
+      "hold": 21
+    },
+    "canonical_with_lineage": 473,
+    "canonical_dispositions": {
+      "split": 8,
+      "revised": 414,
+      "consolidated": 50,
+      "blocked": 2896,
+      "held-reviewed": 78,
+      "retire-from-candidate": 611,
+      "retained": 1
+    }
+  },
+  "validation": {
+    "structural_errors": [],
+    "lineage_errors": [],
+    "route_errors": [],
+    "schema": "pass",
+    "synthetic_interpolations": 2640,
+    "notation_failures": [],
+    "grammar_flags": [],
+    "over_25_word_ordinary_flags": [],
+    "missing_argument_rejections": 441,
+    "multiplicity_probes": 108,
+    "negative_notation_probes": 10,
+    "near_duplicate_flags": 0,
+    "frozen_comparison_pairs": 712,
+    "legal_replay": "not executed: chess.js unavailable; network DNS inaccessible",
+    "runtime_rendering": "not executed",
+    "human_assessment": "not conducted",
+    "activation": "disabled"
+  },
+  "source_git_blobs": {
+    "coach-dialogue/phase5/dialogue-library-v5.json": "00523d4cce34327ee4457598c6eb348e3c4afbc3",
+    "coach-dialogue/phase5/dialogue-bible-v5.md": "7329741223757a2e434a46cde09a3f868d6abd8b",
+    "coach-dialogue/v5-scenario-manifest.json": "5e61962e0e9e572a1c952eee2e6216586a8f79a7",
+    "release/policy.json": "16fa06bee29339b6b891971ba7db3779aab92918"
+  },
+  "candidate2_archive_sha256": "1d31c68c6a2802499dae641d35ffbb6b50db23b39b158de13d0770f8ccb99f3c",
+  "candidate1_archive_sha256": "170bdba04acf95b73e43f9bdd9637ae8ddd21d4d154920a780682190ef16bc63",
+  "writer_kit_sha256": "8a49a31ddc81e384b8bbbf5926fd1e4d1fca61e200e701a551f741f9471b2a18",
+  "artifacts": {
+    "README.md": "bbbb47786cab711e219dfb317b8f9a79451ffb65c136104f56b4f0e6d1fc5fee",
+    "archived-render-audit.csv": "0b2ecf087ecef07113728399b42ef79a7955bfe4ce0d1b99ea27bb50797976c8",
+    "audit-counts.json": "5542e61e106956a9d6c963a742af739e1cf771d5366b456268874e2cc54943db",
+    "before-after-comparison.json": "d3ee806e59e61ad24bc0673ac8f0330602d31b7c54a31a27f096f76f67643e78",
+    "blinded-answer-key.json": "2a9477d536b57bdf2d4de1e57d6e53d33af050e5d5253efb32ad8d81ed4f5701",
+    "blinded-editorial-packet.json": "06f0df7be2a54afa19c4cfb8d342d00630d9bb9761e4d65b06f547677fb8a49a",
+    "changelog.json": "f4f53691a6c2c3ea365c3e4f1111e002ff682e05d6d063a1b9d4d47d98d13058",
+    "comparative-anonymised.pgn": "050c96ffb04c59e7ec39c2c1cddeeca60d303090fbad6ca5fa129a931b1314a7",
+    "complete-editorial-catalogue.json": "7f9292185a42d05e98a2a0ed3ff6820f6938b5541da73cbed2b6e3f81e9c11b3",
+    "contract/EDITORIAL-EXCHANGE.schema.json": "3097f0d25964a38de79dfff6db73f59e9a68ea98081132f44625aa8b19efb7c1",
+    "contract/bible51-capabilities.json": "0991b719944527df0eb319e78e5e46cd610929812792b567c5599bca9a517f79",
+    "contract/slots.json": "5bba66e95965391fb13e1880b56171e0c51b764d35e74c2c4ef92c07c3afb283",
+    "coverage.csv": "fb097d7059e61756bfcbce5794bb05d3ca28788a3bfb27cf72f1f6baf7a734d6",
+    "dialogue-bible-v5.1-candidate.md": "773b1e0130ee6728966cc6e27d09ae5e14a29145e28bb6e39359e9a58627e21f",
+    "dialogue-library-v5.1-candidate.json": "c93d7ccd1393b2ed705bfc7309de6714d6fd19d43a3e8db85b2999f3cd7a532d",
+    "diversity-audit.csv": "f173fdbcce25e5c494e06dc8f4ed68c744c098d04d1206839d71908fc7ced538",
+    "editorial-review.md": "cd45d0eb5ed5c69a443a031f182c687c3b8ef29087929874050b6988ecade663",
+    "fixture-expectations.json": "501139b8515c66b9261b129dfac4f4e1fbf533f8651a35ead97f8ca6277e009b",
+    "historical-candidate1-rendered-examples.json": "1d8d5d030b1d7b2e2ade7f36dff3e15bd6a6122115cc8d3e1cec88c2dda21daf",
+    "historical-candidate2-individual-review-ledger.csv": "108d15d4e6e6fa89c2b799c2fa6e4070c211d182c2931c79f2628c3da59a4986",
+    "individual-review-ledger.csv": "8892097829531d0057cdff9a16c2fb3c3b0d536f672266871926d29d9a435778",
+    "legacy-fallback-inventory.csv": "998175529f4ffb7c1b39473ce3da4d46396d05625e1dd9aec8eea0c305d9aff0",
+    "length-report.csv": "2f97cff222869174d54a0dabbb38ef629afc9f6596c5af362eb10995c85794cf",
+    "migration-map.json": "0e142a5a54365587420c483005218701067bac99c84e9d03ea2d1f9a8fcf6760",
+    "outstanding-canonical-ids.csv": "567faa622e01bf094b0b6aa1e96c935d5d7c25cf874a2fda93f0d7159b41079f",
+    "pending-narrower-routes.json": "e227b40aca7d64755e8c846c0341f3797c15ec07c0ffc7a7d0c8e8d86a163ea5",
+    "personality-review.md": "2a24e64d828492447cd2e3391475521f46cd01f2a03750cd87e83954fb10261a",
+    "rendered-examples.json": "b25fe43c1081611b850561ca4ffc44312c3a275b7bb6ff4c4364121596d62cf0",
+    "repetition-review-flags.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "semantic-slot-requests.json": "63eb6125eaec3c5c1b044bc3c5325579259079d7c66e12c62555a7d90355c3a9",
+    "source-audit.csv": "4c51957af0fef774a16e6e518cb6fb7785e7fa3a7919cd01f716183335b94c77",
+    "source-snapshot.json": "ebf52acd462d27d9e071d9cbd263b50f35f024476a021c15b7aa3837138d1a7f",
+    "tools/screen_candidates.py": "b87169a1ee8b36834e6940bf843ff01d2bc19cca9e4709ab4635f6f1de460f27",
+    "validation-report.json": "53cb7b22e8adb2d47acd4bac741d3a9b6a4a096391ef6ae80b114c5168078398",
+    "verify-board-fixtures.mjs": "8ef9ff13c3c85dafc392991bdb52b1cffd9539825c0bc8ae28d8c69327deff30",
+    "verify-render.mjs": "ac7f0e5f3b07daca59963a21f015d7a81505cab6453dacff27715d524f889543"
+  }
+}

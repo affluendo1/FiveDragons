@@ -1,0 +1,192 @@
+[
+  {
+    "case": "B001",
+    "candidate_id": "v5.1.tactical.fork.enthusiastic.ordinary.fork-ordinary.c2-02",
+    "candidate4": "B"
+  },
+  {
+    "case": "B002",
+    "candidate_id": "v5.1.tactical.fork.uninterested.ordinary.fork-ordinary.c2-01",
+    "candidate4": "B"
+  },
+  {
+    "case": "B003",
+    "candidate_id": "v5.1.tactical.fork.uninterested.ordinary.fork-ordinary.c2-04",
+    "candidate4": "A"
+  },
+  {
+    "case": "B004",
+    "candidate_id": "v5.1.tactical.fork.uninterested-but-interested.ordinary.fork-ordinary",
+    "candidate4": "B"
+  },
+  {
+    "case": "B005",
+    "candidate_id": "v5.1.tactical.fork.uninterested-but-interested.ordinary.fork-ordinary.c2-03",
+    "candidate4": "B"
+  },
+  {
+    "case": "B006",
+    "candidate_id": "v5.1.tactical.fork.uninterested-but-interested.experimental.fork-experimental.c2-01",
+    "candidate4": "B"
+  },
+  {
+    "case": "B007",
+    "candidate_id": "v5.1.mate.checkmate.enthusiastic.ordinary.mate-ordinary",
+    "candidate4": "B"
+  },
+  {
+    "case": "B008",
+    "candidate_id": "v5.1.tactical.discovered-attack.uninterested.ordinary.recorded",
+    "candidate4": "B"
+  },
+  {
+    "case": "B009",
+    "candidate_id": "v5.1.tactical.discovered-attack.uninterested-but-interested.ordinary.recorded",
+    "candidate4": "A"
+  },
+  {
+    "case": "B010",
+    "candidate_id": "v5.1.tactical.overloading.enthusiastic.explain-prose.tactical.overloading",
+    "candidate4": "A"
+  },
+  {
+    "case": "B011",
+    "candidate_id": "v5.1.promotion.connected-passers.enthusiastic.ordinary.promotion.connected-passers",
+    "candidate4": "A"
+  },
+  {
+    "case": "B012",
+    "candidate_id": "v5.1.position.doubled-pawns.enthusiastic.ordinary.position.doubled-pawns.c2-02",
+    "candidate4": "B"
+  },
+  {
+    "case": "B013",
+    "candidate_id": "v5.1.position.king-safety.uninterested-but-interested.ordinary.position.king-safety",
+    "candidate4": "B"
+  },
+  {
+    "case": "B014",
+    "candidate_id": "v5.1.defence.blockade-passer.analytical.ordinary.defence.blockade-passer.c2-01",
+    "candidate4": "A"
+  },
+  {
+    "case": "B015",
+    "candidate_id": "v5.1.grade.brilliant.enthusiastic.ordinary.grade.brilliant",
+    "candidate4": "B"
+  },
+  {
+    "case": "B016",
+    "candidate_id": "v5.1.grade.brilliant.enthusiastic.ordinary.grade.brilliant.c3-02",
+    "candidate4": "A"
+  },
+  {
+    "case": "B017",
+    "candidate_id": "v5.1.mate.swallows-tail-mate.uninterested-but-interested.ordinary.mate.swallows-tail-mate",
+    "candidate4": "A"
+  },
+  {
+    "case": "B018",
+    "candidate_id": "v5.1.mate.two-bishop-mate.analytical.ordinary.mate.two-bishop-mate",
+    "candidate4": "A"
+  },
+  {
+    "case": "B019",
+    "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-5",
+    "candidate4": "B"
+  },
+  {
+    "case": "B020",
+    "candidate_id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-5",
+    "candidate4": "A"
+  },
+  {
+    "case": "B021",
+    "candidate_id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.comparative-24",
+    "candidate4": "B"
+  },
+  {
+    "case": "B022",
+    "candidate_id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.comparative-24.c2-01",
+    "candidate4": "B"
+  },
+  {
+    "case": "B023",
+    "candidate_id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.comparative-24.c3-05",
+    "candidate4": "B"
+  },
+  {
+    "case": "B024",
+    "candidate_id": "v5.1.delivery.first-move-purpose.analytical.ordinary.comparative-24",
+    "candidate4": "A"
+  },
+  {
+    "case": "B025",
+    "candidate_id": "v5.1.delivery.first-move-purpose.analytical.ordinary.comparative-24.c2-01",
+    "candidate4": "B"
+  },
+  {
+    "case": "B026",
+    "candidate_id": "v5.1.delivery.first-move-purpose.analytical.ordinary.comparative-24.c3-05",
+    "candidate4": "B"
+  },
+  {
+    "case": "B027",
+    "candidate_id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.comparative-24",
+    "candidate4": "B"
+  },
+  {
+    "case": "B028",
+    "candidate_id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.comparative-24.c3-05",
+    "candidate4": "A"
+  },
+  {
+    "case": "B029",
+    "candidate_id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.comparative-24",
+    "candidate4": "B"
+  },
+  {
+    "case": "B030",
+    "candidate_id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.comparative-24.c2-01",
+    "candidate4": "A"
+  },
+  {
+    "case": "B031",
+    "candidate_id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.comparative-24.c3-05",
+    "candidate4": "B"
+  },
+  {
+    "case": "B032",
+    "candidate_id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-35",
+    "candidate4": "A"
+  },
+  {
+    "case": "B033",
+    "candidate_id": "v5.1.delivery.quiet-evidence.uninterested.ordinary.comparative-35.c2-01",
+    "candidate4": "A"
+  },
+  {
+    "case": "B034",
+    "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-36.c2-01",
+    "candidate4": "B"
+  },
+  {
+    "case": "B035",
+    "candidate_id": "v5.1.position.development.enthusiastic.ordinary.develop-knight.c2-02",
+    "candidate4": "A"
+  },
+  {
+    "case": "B036",
+    "candidate_id": "v5.1.position.development.enthusiastic.ordinary.bishop-ray-cleared.c2-03",
+    "candidate4": "A"
+  },
+  {
+    "case": "B037",
+    "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.reinforce-piece.c2-01",
+    "candidate4": "B"
+  },
+  {
+    "case": "B038",
+    "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.last-guard-lost.c2-01",
+    "candidate4": "B"
+  }
+]

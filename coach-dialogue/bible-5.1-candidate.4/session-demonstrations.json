@@ -1,0 +1,2783 @@
+[
+  {
+    "name": "Comparative prefix (intermediate/tactical)",
+    "provenance": "Independent fixed-fixture board replay plus editorial candidate selection; not runtime output or engine classification.",
+    "moves": [
+      {
+        "ply": 1,
+        "san": "e4",
+        "proof": "Noncapturing pawn advance newly attacks a central square.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn now attacks a new central square!"
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.enthusiastic.explain-prose.c4-pair-126",
+              "text": "White’s pawn now attacks a new central square! Pawns can influence the middle from nearby squares because they attack diagonally forward."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn gains an attack on a central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.analytical.explain-prose.c4-pair-126",
+              "text": "Moving White’s pawn adds a geometric attack on one of the central squares. That is a new source of influence, not proof of secure control of the centre."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn covers a new central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested.explain-prose.c4-pair-126",
+              "text": "White’s pawn gains a central attack. Pawns attack diagonally forward."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn has found something new to attack in the middle."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.explain-prose.c4-pair-126",
+              "text": "White’s pawn has picked up a new central square to attack. That doesn't mean the whole centre belongs to it."
+            }
+          }
+        }
+      },
+      {
+        "ply": 2,
+        "san": "c6",
+        "proof": "Noncapturing pawn advance newly attacks a central square.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn now attacks a new central square!"
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.enthusiastic.explain-prose.c4-pair-126",
+              "text": "Black’s pawn now attacks a new central square! Pawns can influence the middle from nearby squares because they attack diagonally forward."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn gains an attack on a central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.analytical.explain-prose.c4-pair-126",
+              "text": "Moving Black’s pawn adds a geometric attack on one of the central squares. That is a new source of influence, not proof of secure control of the centre."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn covers a new central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested.explain-prose.c4-pair-126",
+              "text": "Black’s pawn gains a central attack. Pawns attack diagonally forward."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn has found something new to attack in the middle."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.explain-prose.c4-pair-126",
+              "text": "Black’s pawn has picked up a new central square to attack. That doesn't mean the whole centre belongs to it."
+            }
+          }
+        }
+      },
+      {
+        "ply": 3,
+        "san": "d4",
+        "proof": "Noncapturing pawn advance newly attacks a central square.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-02",
+              "text": "Look at White’s pawn reaching into the centre."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.enthusiastic.explain-prose.c4-pair-126",
+              "text": "White’s pawn now attacks a new central square! Pawns can influence the middle from nearby squares because they attack diagonally forward."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-02",
+              "text": "Moving White’s pawn adds a new central attack."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.analytical.explain-prose.c4-pair-126",
+              "text": "Moving White’s pawn adds a geometric attack on one of the central squares. That is a new source of influence, not proof of secure control of the centre."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-02",
+              "text": "New central attack from White’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested.explain-prose.c4-pair-126",
+              "text": "White’s pawn gains a central attack. Pawns attack diagonally forward."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-02",
+              "text": "White’s pawn is doing a bit more in the centre now."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.explain-prose.c4-pair-126",
+              "text": "White’s pawn has picked up a new central square to attack. That doesn't mean the whole centre belongs to it."
+            }
+          }
+        }
+      },
+      {
+        "ply": 4,
+        "san": "d5",
+        "proof": "Noncapturing pawn advance newly attacks a central square.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-02",
+              "text": "Look at Black’s pawn reaching into the centre."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.enthusiastic.explain-prose.c4-pair-126",
+              "text": "Black’s pawn now attacks a new central square! Pawns can influence the middle from nearby squares because they attack diagonally forward."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-02",
+              "text": "Moving Black’s pawn adds a new central attack."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.analytical.explain-prose.c4-pair-126",
+              "text": "Moving Black’s pawn adds a geometric attack on one of the central squares. That is a new source of influence, not proof of secure control of the centre."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-02",
+              "text": "New central attack from Black’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested.explain-prose.c4-pair-126",
+              "text": "Black’s pawn gains a central attack. Pawns attack diagonally forward."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-02",
+              "text": "Black’s pawn is doing a bit more in the centre now."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.explain-prose.c4-pair-126",
+              "text": "Black’s pawn has picked up a new central square to attack. That doesn't mean the whole centre belongs to it."
+            }
+          }
+        }
+      },
+      {
+        "ply": 5,
+        "san": "Nc3",
+        "proof": "Knight adds a geometric guard to central pawn.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-5",
+              "text": "Support in the centre! White’s knight now guards White’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-pair-106",
+              "text": "White’s knight comes out and guards White’s pawn in the centre! If that pawn comes under attack, check whether this new guard can legally take back."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-5",
+              "text": "White’s knight now guards White’s pawn in the centre."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-pair-106",
+              "text": "White’s knight adds a geometric guard to White’s pawn. That gives the central pawn another source of support, although a legal recapture must be checked separately."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.ordinary.comparative-5",
+              "text": "White’s knight guards White’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-pair-106",
+              "text": "White’s knight guards White’s pawn. Check legal recaptures if the pawn is attacked."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-5",
+              "text": "White’s knight is now guarding White’s pawn in the centre."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-pair-106",
+              "text": "White’s knight has a job in the centre now: guarding White’s pawn. Whether it can take back depends on the reply."
+            }
+          }
+        }
+      },
+      {
+        "ply": 6,
+        "san": "Nf6",
+        "proof": "Legal central pawn advance would attack the knight; conditional reply only.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.tactical-connection.enthusiastic.ordinary.comparative-6",
+              "text": "Watch out for a pawn push attacking the knight!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.tactical-connection.enthusiastic.explain-prose.c4-pair-118",
+              "text": "Look at the central pawn push in the illustrated reply! It can attack the knight from its new square, giving the other side a way to challenge it."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.tactical-connection.analytical.ordinary.comparative-6",
+              "text": "The opposing central pawn can advance and attack the knight."
+            },
+            "explain": {
+              "id": "v5.1.delivery.tactical-connection.analytical.explain-prose.c4-pair-118",
+              "text": "The opposing central pawn has a legal advance that creates a geometric attack on the knight. This is one available reply, not a claim that it is best."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.tactical-connection.uninterested.ordinary.comparative-6",
+              "text": "A pawn push can attack the knight."
+            },
+            "explain": {
+              "id": "v5.1.delivery.tactical-connection.uninterested.explain-prose.c4-pair-118",
+              "text": "A legal pawn push can attack the knight. That is one possible reply."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.tactical-connection.uninterested-but-interested.ordinary.comparative-6",
+              "text": "The central pawn could push up and attack the knight."
+            },
+            "explain": {
+              "id": "v5.1.delivery.tactical-connection.uninterested-but-interested.explain-prose.c4-pair-118",
+              "text": "The knight may have a pawn to deal with: this legal push attacks it. It isn't necessarily the reply the opponent will choose."
+            }
+          }
+        }
+      },
+      {
+        "ply": 7,
+        "san": "Bd3",
+        "proof": "Unresolved in this editorial demonstration; do not invent explanation.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": null,
+            "explain": null
+          },
+          "analytical": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested-but-interested": {
+            "ordinary": null,
+            "explain": null
+          }
+        }
+      },
+      {
+        "ply": 8,
+        "san": "dxe4",
+        "proof": "Pawn capture creates new attack on opposing bishop.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-8",
+              "text": "Pawn takes pawn and attacks the bishop!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-pair-114",
+              "text": "The pawn takes another pawn and now attacks the bishop! Pawns attack diagonally from their new square, which is how the new threat appears."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-8",
+              "text": "After taking the pawn, the pawn now attacks the bishop."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-pair-114",
+              "text": "The pawn capture changes the pawn's square and creates a new diagonal attack on the opposing bishop. Whether the pawn can later capture the bishop depends on the reply."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.ordinary.comparative-8",
+              "text": "Pawn takes. Bishop attacked."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-pair-114",
+              "text": "The pawn takes a pawn and now attacks the bishop diagonally. Check the reply."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-8",
+              "text": "The bishop has a new problem after that pawn capture."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-pair-114",
+              "text": "That pawn didn't just take something. From its new square it also attacks the bishop."
+            }
+          }
+        }
+      },
+      {
+        "ply": 9,
+        "san": "Bxe4",
+        "proof": "Same stable piece made preceding capture and is removed now.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-recapture",
+              "text": "Recaptured!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-recapture",
+              "text": "The piece that made the previous capture is now taken in return. This is an immediate recapture; check the other captures before judging the trade."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-recapture",
+              "text": "The piece that just captured is taken back."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-recapture",
+              "text": "The current capture removes the piece that made the preceding capture. This is a recapture, not proof that the exchange was even."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-recapture",
+              "text": "Recaptured."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-recapture",
+              "text": "The piece that just captured is taken back. Count the whole trade separately."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-recapture",
+              "text": "And back it goes."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-recapture",
+              "text": "That piece didn't stay on the board for long. It made the last capture and has now been captured itself."
+            }
+          }
+        }
+      },
+      {
+        "ply": 10,
+        "san": "Nxe4",
+        "proof": "Same stable piece made preceding capture and is removed now.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-recapture-2",
+              "text": "Taken straight back!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-recapture",
+              "text": "The piece that made the previous capture is now taken in return. This is an immediate recapture; check the other captures before judging the trade."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-recapture-2",
+              "text": "The capture is answered with a recapture."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-recapture",
+              "text": "The current capture removes the piece that made the preceding capture. This is a recapture, not proof that the exchange was even."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-recapture-2",
+              "text": "Taken back."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-recapture",
+              "text": "The piece that just captured is taken back. Count the whole trade separately."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-recapture-2",
+              "text": "And that piece comes straight off the board."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-recapture",
+              "text": "That piece didn't stay on the board for long. It made the last capture and has now been captured itself."
+            }
+          }
+        }
+      },
+      {
+        "ply": 11,
+        "san": "Nxe4",
+        "proof": "Same stable piece made preceding capture and is removed now.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-recapture-3",
+              "text": "A recapture in reply!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-recapture",
+              "text": "The piece that made the previous capture is now taken in return. This is an immediate recapture; check the other captures before judging the trade."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-recapture-3",
+              "text": "The preceding capture is immediately answered."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-recapture",
+              "text": "The current capture removes the piece that made the preceding capture. This is a recapture, not proof that the exchange was even."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-recapture-3",
+              "text": "Capture answered."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-recapture",
+              "text": "The piece that just captured is taken back. Count the whole trade separately."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-recapture-3",
+              "text": "That capture didn't go unanswered."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-recapture",
+              "text": "That piece didn't stay on the board for long. It made the last capture and has now been captured itself."
+            }
+          }
+        }
+      },
+      {
+        "ply": 12,
+        "san": "e6",
+        "proof": "Pawn clears bishop diagonal; new ray reaches farther.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.development.enthusiastic.ordinary.comparative-12",
+              "text": "The bishop has more room now!"
+            },
+            "explain": {
+              "id": "v5.1.position.development.enthusiastic.explain-prose.c4-pair-115",
+              "text": "The pawn moved out of the bishop's way! The bishop can now reach farther along that diagonal, though legal moves still depend on the rest of the board."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.development.analytical.ordinary.comparative-12",
+              "text": "The pawn move opens the bishop's diagonal."
+            },
+            "explain": {
+              "id": "v5.1.position.development.analytical.explain-prose.c4-pair-115",
+              "text": "The pawn vacates a square that blocked the friendly bishop's diagonal. This opens the ray; it does not mean the bishop itself has developed or that every square is safe."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.development.uninterested.ordinary.comparative-12",
+              "text": "Bishop diagonal opened."
+            },
+            "explain": {
+              "id": "v5.1.position.development.uninterested.explain-prose.c4-pair-115",
+              "text": "The pawn clears the bishop's diagonal. Check which moves are legal from there."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.development.uninterested-but-interested.ordinary.comparative-12",
+              "text": "The pawn's out of the bishop's way now."
+            },
+            "explain": {
+              "id": "v5.1.position.development.uninterested-but-interested.explain-prose.c4-pair-115",
+              "text": "The bishop hasn't moved, but its pawn has stopped blocking the diagonal. That's the useful change."
+            }
+          }
+        }
+      },
+      {
+        "ply": 13,
+        "san": "Nf3",
+        "proof": "Original knight develops and gains central attack.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.development.enthusiastic.ordinary.develop-knight.c2-01",
+              "text": "White’s knight comes out with a new attack in the centre!"
+            },
+            "explain": {
+              "id": "v5.1.position.development.enthusiastic.explain-prose.c4-pair-124",
+              "text": "White’s knight leaves its starting square and attacks a new central square! Developing a piece this way can help it influence play beyond the back rank."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.development.analytical.ordinary.develop-knight.c2-01",
+              "text": "White’s knight develops and attacks a new central square."
+            },
+            "explain": {
+              "id": "v5.1.position.development.analytical.explain-prose.c4-pair-124",
+              "text": "White’s knight develops from its original square and gains a geometric attack on a central square. This establishes a new route of influence, not overall central control or safety."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.development.uninterested.ordinary.develop-knight.c2-01",
+              "text": "White’s knight develops."
+            },
+            "explain": {
+              "id": "v5.1.position.development.uninterested.explain-prose.c4-pair-124",
+              "text": "White’s knight develops and gains a central attack. Check its new options."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.development.uninterested-but-interested.ordinary.develop-knight.c2-01",
+              "text": "White’s knight has left home and found something to attack in the centre."
+            },
+            "explain": {
+              "id": "v5.1.position.development.uninterested-but-interested.explain-prose.c4-pair-124",
+              "text": "White’s knight has left home and picked up a central attack. More useful than just counting how many pieces have moved."
+            }
+          }
+        }
+      },
+      {
+        "ply": 14,
+        "san": "c5",
+        "proof": "Pawn advances and attacks opposing central pawn.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-14",
+              "text": "The pawn's challenging the centre!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-pair-116",
+              "text": "The pawn now attacks an opposing central pawn! That's a way to challenge the centre without needing to occupy the same square."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-14",
+              "text": "The pawn now attacks the opposing central pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-pair-116",
+              "text": "The pawn advance creates a new diagonal attack on an opposing central pawn. The other side may respond in different ways; the attack does not establish a future capture."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.ordinary.comparative-14",
+              "text": "Central pawn attacked."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-pair-116",
+              "text": "The pawn advances and attacks the central pawn. The reply determines what happens next."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-14",
+              "text": "That pawn has found another pawn to attack in the centre."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-pair-116",
+              "text": "The pawn has something to do in the centre now: it attacks the opposing pawn. Nothing has been won yet."
+            }
+          }
+        }
+      },
+      {
+        "ply": 15,
+        "san": "dxc5",
+        "proof": "Actual legal non-recapture; no material gain claim. Editorial fallback; salience not engine-verified.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-limited-capture",
+              "text": "White’s pawn takes Black’s pawn!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-limited-capture",
+              "text": "White’s pawn takes Black’s pawn off the board. Check what can take back before deciding how much material this move really gains."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-limited-capture",
+              "text": "White’s pawn captures Black’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-limited-capture",
+              "text": "White’s pawn captures Black’s pawn. The captured piece is removed; the net result depends on whether there are further captures in the exchange."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-limited-capture",
+              "text": "White’s pawn takes Black’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-limited-capture",
+              "text": "White’s pawn takes Black’s pawn. Check for a reply before counting the gain."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-limited-capture",
+              "text": "Well, White’s pawn takes Black’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-limited-capture",
+              "text": "White’s pawn takes Black’s pawn. One capture is easy to count; the whole exchange may be a different story."
+            }
+          }
+        }
+      },
+      {
+        "ply": 16,
+        "san": "Nd7",
+        "proof": "Original knight develops and gains central attack.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.development.enthusiastic.ordinary.develop-knight.c2-01",
+              "text": "Black’s knight comes out with a new attack in the centre!"
+            },
+            "explain": {
+              "id": "v5.1.position.development.enthusiastic.explain-prose.c4-pair-124",
+              "text": "Black’s knight leaves its starting square and attacks a new central square! Developing a piece this way can help it influence play beyond the back rank."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.development.analytical.ordinary.develop-knight.c2-01",
+              "text": "Black’s knight develops and attacks a new central square."
+            },
+            "explain": {
+              "id": "v5.1.position.development.analytical.explain-prose.c4-pair-124",
+              "text": "Black’s knight develops from its original square and gains a geometric attack on a central square. This establishes a new route of influence, not overall central control or safety."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.development.uninterested.ordinary.develop-knight.c2-01",
+              "text": "Black’s knight develops."
+            },
+            "explain": {
+              "id": "v5.1.position.development.uninterested.explain-prose.c4-pair-124",
+              "text": "Black’s knight develops and gains a central attack. Check its new options."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.development.uninterested-but-interested.ordinary.develop-knight.c2-01",
+              "text": "Black’s knight has left home and found something to attack in the centre."
+            },
+            "explain": {
+              "id": "v5.1.position.development.uninterested-but-interested.explain-prose.c4-pair-124",
+              "text": "Black’s knight has left home and picked up a central attack. More useful than just counting how many pieces have moved."
+            }
+          }
+        }
+      },
+      {
+        "ply": 17,
+        "san": "b4",
+        "proof": "Pawn adds a guard; earlier guard remains.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-17",
+              "text": "Extra support for White’s advanced pawn!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-pair-107",
+              "text": "White’s advanced pawn already had a guard, and now another pawn helps defend it! Check which of the guards can actually take back if needed."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-17",
+              "text": "White’s advanced pawn now has another pawn defending it."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-pair-107",
+              "text": "The pawn move adds a new geometric guard to White’s advanced pawn, which was already defended. Extra support is different from rescuing an undefended pawn."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.ordinary.comparative-17",
+              "text": "More pawn support for White’s advanced pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-pair-107",
+              "text": "White’s advanced pawn had a guard already. The move adds another pawn's support."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-17",
+              "text": "White’s advanced pawn has some extra backup now."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-pair-107",
+              "text": "White’s advanced pawn wasn't alone before. It now has another pawn guarding it, which is the change to notice."
+            }
+          }
+        }
+      },
+      {
+        "ply": 18,
+        "san": "b6",
+        "proof": "Unresolved in this editorial demonstration; do not invent explanation.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": null,
+            "explain": null
+          },
+          "analytical": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested-but-interested": {
+            "ordinary": null,
+            "explain": null
+          }
+        }
+      },
+      {
+        "ply": 19,
+        "san": "a3",
+        "proof": "Unresolved in this editorial demonstration; do not invent explanation.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": null,
+            "explain": null
+          },
+          "analytical": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested-but-interested": {
+            "ordinary": null,
+            "explain": null
+          }
+        }
+      },
+      {
+        "ply": 20,
+        "san": "bxc5",
+        "proof": "Actual legal non-recapture; no material gain claim. Editorial fallback; salience not engine-verified.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-limited-capture",
+              "text": "Black’s pawn takes White’s pawn!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-limited-capture",
+              "text": "Black’s pawn takes White’s pawn off the board. Check what can take back before deciding how much material this move really gains."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-limited-capture",
+              "text": "Black’s pawn captures White’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-limited-capture",
+              "text": "Black’s pawn captures White’s pawn. The captured piece is removed; the net result depends on whether there are further captures in the exchange."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-limited-capture",
+              "text": "Black’s pawn takes White’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-limited-capture",
+              "text": "Black’s pawn takes White’s pawn. Check for a reply before counting the gain."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-limited-capture",
+              "text": "Well, Black’s pawn takes White’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-limited-capture",
+              "text": "Black’s pawn takes White’s pawn. One capture is easy to count; the whole exchange may be a different story."
+            }
+          }
+        }
+      },
+      {
+        "ply": 21,
+        "san": "bxc5",
+        "proof": "Same stable piece made preceding capture and is removed now.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-recapture",
+              "text": "Recaptured!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-recapture",
+              "text": "The piece that made the previous capture is now taken in return. This is an immediate recapture; check the other captures before judging the trade."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-recapture",
+              "text": "The piece that just captured is taken back."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-recapture",
+              "text": "The current capture removes the piece that made the preceding capture. This is a recapture, not proof that the exchange was even."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-recapture",
+              "text": "Recaptured."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-recapture",
+              "text": "The piece that just captured is taken back. Count the whole trade separately."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-recapture",
+              "text": "And back it goes."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-recapture",
+              "text": "That piece didn't stay on the board for long. It made the last capture and has now been captured itself."
+            }
+          }
+        }
+      },
+      {
+        "ply": 22,
+        "san": "Nxc5",
+        "proof": "Knight captures the pawn that just captured.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.comparative-22",
+              "text": "Taken back!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-pair-109",
+              "text": "The knight takes back the pawn on the same square as the previous capture! That's a recapture; count the whole exchange separately."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.comparative-22",
+              "text": "The knight recaptures the pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-pair-109",
+              "text": "The knight captures the pawn that made the preceding capture. This is an immediate recapture, not enough on its own to establish the net material result."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.comparative-22.c2-01",
+              "text": "Knight recaptures."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-pair-109",
+              "text": "The knight takes the pawn that just captured. Count earlier captures separately."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.comparative-22",
+              "text": "And back comes the knight to recapture."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-pair-109",
+              "text": "Back comes the knight to take the pawn that just captured. The whole exchange needs its own count."
+            }
+          }
+        }
+      },
+      {
+        "ply": 23,
+        "san": "Nxc5",
+        "proof": "Same stable piece made preceding capture and is removed now.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-recapture-2",
+              "text": "Taken straight back!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-recapture",
+              "text": "The piece that made the previous capture is now taken in return. This is an immediate recapture; check the other captures before judging the trade."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-recapture-2",
+              "text": "The capture is answered with a recapture."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-recapture",
+              "text": "The current capture removes the piece that made the preceding capture. This is a recapture, not proof that the exchange was even."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-recapture-2",
+              "text": "Taken back."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-recapture",
+              "text": "The piece that just captured is taken back. Count the whole trade separately."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-recapture-2",
+              "text": "And that piece comes straight off the board."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-recapture",
+              "text": "That piece didn't stay on the board for long. It made the last capture and has now been captured itself."
+            }
+          }
+        }
+      },
+      {
+        "ply": 24,
+        "san": "Bxc5",
+        "proof": "Bishop captures the knight that just captured.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.comparative-24",
+              "text": "Bishop recaptures the knight!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-pair-110",
+              "text": "The bishop takes back the knight that just captured! That's the recapture, but the material result depends on the whole sequence."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.comparative-24",
+              "text": "The bishop takes the knight back on the same square."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-pair-110",
+              "text": "The bishop captures the knight that made the preceding capture, on the same square. That is an immediate recapture; it does not by itself establish a net material gain."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.comparative-24",
+              "text": "Knight taken back."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-pair-110",
+              "text": "The bishop takes the knight that just captured. Count the rest of the exchange separately."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.comparative-24",
+              "text": "The bishop takes it back. Straightforward."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-pair-110",
+              "text": "The knight doesn't stay on that square for long. The bishop takes it back; check the earlier captures before counting the trade."
+            }
+          }
+        }
+      },
+      {
+        "ply": 25,
+        "san": "O-O",
+        "proof": "Verified castling rights, empty path, king not in or through check.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.comparative-25",
+              "text": "Castled!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-pair-108",
+              "text": "Castling moves the king away from the centre and the rook towards it in one move! Check the new shelter and the rook's lines to see what that achieves here."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.comparative-25",
+              "text": "Castling moves the king away from the centre and the rook toward it."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-pair-108",
+              "text": "The king and rook move together when castling. The king leaves the centre and the rook moves inward; whether the king is safer or the rook more active depends on the resulting board."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.comparative-25",
+              "text": "Castled."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-pair-108",
+              "text": "Castling moves the king outward and the rook inward. Check their new lines and shelter."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.comparative-25",
+              "text": "King out of the middle, rook in. Fair enough."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-pair-108",
+              "text": "Two pieces move at once. The king leaves the centre and the rook moves towards it; that doesn't settle how safe either is."
+            }
+          }
+        }
+      },
+      {
+        "ply": 26,
+        "san": "O-O",
+        "proof": "Verified castling rights, empty path, king not in or through check.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.comparative-25.c2-01",
+              "text": "King tucked away from the centre, rook closer to it!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-pair-108",
+              "text": "Castling moves the king away from the centre and the rook towards it in one move! Check the new shelter and the rook's lines to see what that achieves here."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.comparative-25.c2-01",
+              "text": "Both the king and rook move when castling."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-pair-108",
+              "text": "The king and rook move together when castling. The king leaves the centre and the rook moves inward; whether the king is safer or the rook more active depends on the resulting board."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.comparative-25.c2-01",
+              "text": "King out, rook in."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-pair-108",
+              "text": "Castling moves the king outward and the rook inward. Check their new lines and shelter."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.comparative-25.c2-01",
+              "text": "Castled. Two pieces in one move."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-pair-108",
+              "text": "Two pieces move at once. The king leaves the centre and the rook moves towards it; that doesn't settle how safe either is."
+            }
+          }
+        }
+      },
+      {
+        "ply": 27,
+        "san": "Ne5",
+        "proof": "Legal alternative queen fork after actual knight move; not actual reply.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.tactical-connection.enthusiastic.ordinary.comparative-27",
+              "text": "Watch the queen! It can fork the knight and rook!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.tactical-connection.enthusiastic.explain-prose.c4-pair-120",
+              "text": "There's a quiet queen move worth looking at! In that legal reply, the queen attacks the knight and rook at once. Check how both threats could be answered."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.tactical-connection.analytical.ordinary.comparative-27",
+              "text": "A legal queen move can attack the knight and rook at once."
+            },
+            "explain": {
+              "id": "v5.1.delivery.tactical-connection.analytical.explain-prose.c4-pair-120",
+              "text": "The queen has a legal reply that creates a geometric fork of the knight and rook. This is an available variation, not the recorded move or a proved gain."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.tactical-connection.uninterested.ordinary.comparative-27",
+              "text": "Queen fork available."
+            },
+            "explain": {
+              "id": "v5.1.delivery.tactical-connection.uninterested.explain-prose.c4-pair-120",
+              "text": "A legal queen reply forks the knight and rook. Check the responses before counting material."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.tactical-connection.uninterested-but-interested.ordinary.comparative-27",
+              "text": "There's a queen move that gives the knight and rook a problem."
+            },
+            "explain": {
+              "id": "v5.1.delivery.tactical-connection.uninterested-but-interested.explain-prose.c4-pair-120",
+              "text": "The queen doesn't need to give check to make a fork. This legal reply attacks the knight and rook together."
+            }
+          }
+        }
+      },
+      {
+        "ply": 28,
+        "san": "Qd6",
+        "proof": "Unresolved in this editorial demonstration; do not invent explanation.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": null,
+            "explain": null
+          },
+          "analytical": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested-but-interested": {
+            "ordinary": null,
+            "explain": null
+          }
+        }
+      },
+      {
+        "ply": 29,
+        "san": "Nd3",
+        "proof": "Knight now attacks opposing bishop.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-29",
+              "text": "Knight attacks bishop!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-pair-117",
+              "text": "The knight's new square puts the opposing bishop under attack! Knights jump to their targets, so look at the possible replies to that new attack."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-29",
+              "text": "The knight now attacks the opposing bishop."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-pair-117",
+              "text": "The knight move creates a new attack on the opposing bishop. This is a change in the board relationship, not proof that the knight is safe or will capture the bishop."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.ordinary.comparative-29",
+              "text": "Bishop attacked."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-pair-117",
+              "text": "The knight now attacks the bishop. Check how the other side can respond."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-29",
+              "text": "The bishop has a new attacker. It's the knight."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-pair-117",
+              "text": "The bishop has a new attacker, the knight. Whether that attack pays off depends on what happens next."
+            }
+          }
+        }
+      },
+      {
+        "ply": 30,
+        "san": "Rd8",
+        "proof": "Independent local legal quiet destination count 2 to 3; same-side hypothetical view, no engine comparison.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c4-limited-mobility",
+              "text": "More options for Black’s rook!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-limited-mobility",
+              "text": "Black’s rook can legally reach more empty squares from its new position. That's useful flexibility, but check whether those moves would be safe."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.c4-limited-mobility",
+              "text": "Black’s rook has more legal moves now."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-limited-mobility",
+              "text": "The move increases the number of legal noncapture destinations for Black’s rook. This is a concrete mobility change, not a claim that every new option is good."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.ordinary.c4-limited-mobility",
+              "text": "More moves for Black’s rook."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-limited-mobility",
+              "text": "Black’s rook has more legal quiet moves than before. Check which are useful."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c4-limited-mobility",
+              "text": "Black’s rook has a few more options now."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-limited-mobility",
+              "text": "Black’s rook has more places it can actually move to now. Whether those places are worth visiting is another question."
+            }
+          }
+        }
+      },
+      {
+        "ply": 31,
+        "san": "Bf4",
+        "proof": "Independent local legal quiet destination count 6 to 7; same-side hypothetical view, no engine comparison.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c4-limited-mobility",
+              "text": "More options for White’s bishop!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-limited-mobility",
+              "text": "White’s bishop can legally reach more empty squares from its new position. That's useful flexibility, but check whether those moves would be safe."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.c4-limited-mobility",
+              "text": "White’s bishop has more legal moves now."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-limited-mobility",
+              "text": "The move increases the number of legal noncapture destinations for White’s bishop. This is a concrete mobility change, not a claim that every new option is good."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.ordinary.c4-limited-mobility",
+              "text": "More moves for White’s bishop."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-limited-mobility",
+              "text": "White’s bishop has more legal quiet moves than before. Check which are useful."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c4-limited-mobility",
+              "text": "White’s bishop has a few more options now."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-limited-mobility",
+              "text": "White’s bishop has more places it can actually move to now. Whether those places are worth visiting is another question."
+            }
+          }
+        }
+      },
+      {
+        "ply": 32,
+        "san": "e5",
+        "proof": "Noncapturing pawn advance newly attacks a central square.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn now attacks a new central square!"
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.enthusiastic.explain-prose.c4-pair-126",
+              "text": "Black’s pawn now attacks a new central square! Pawns can influence the middle from nearby squares because they attack diagonally forward."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn gains an attack on a central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.analytical.explain-prose.c4-pair-126",
+              "text": "Moving Black’s pawn adds a geometric attack on one of the central squares. That is a new source of influence, not proof of secure control of the centre."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn covers a new central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested.explain-prose.c4-pair-126",
+              "text": "Black’s pawn gains a central attack. Pawns attack diagonally forward."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn has found something new to attack in the middle."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.explain-prose.c4-pair-126",
+              "text": "Black’s pawn has picked up a new central square to attack. That doesn't mean the whole centre belongs to it."
+            }
+          }
+        }
+      },
+      {
+        "ply": 33,
+        "san": "Bxe5",
+        "proof": "Actual legal non-recapture; no material gain claim. Editorial fallback; salience not engine-verified.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-limited-capture",
+              "text": "White’s bishop takes Black’s pawn!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-limited-capture",
+              "text": "White’s bishop takes Black’s pawn off the board. Check what can take back before deciding how much material this move really gains."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-limited-capture",
+              "text": "White’s bishop captures Black’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-limited-capture",
+              "text": "White’s bishop captures Black’s pawn. The captured piece is removed; the net result depends on whether there are further captures in the exchange."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-limited-capture",
+              "text": "White’s bishop takes Black’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-limited-capture",
+              "text": "White’s bishop takes Black’s pawn. Check for a reply before counting the gain."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-limited-capture",
+              "text": "Well, White’s bishop takes Black’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-limited-capture",
+              "text": "White’s bishop takes Black’s pawn. One capture is easy to count; the whole exchange may be a different story."
+            }
+          }
+        }
+      },
+      {
+        "ply": 34,
+        "san": "Qd7",
+        "proof": "Queen was sole guard; legal opposing knight capture.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-34",
+              "text": "Oops! The queen’s move leaves the bishop unprotected!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-pair-122",
+              "text": "The queen was the bishop's only guard! Moving it away leaves the bishop undefended, and the opposing knight has a legal capture available."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-34",
+              "text": "Moving the queen leaves the bishop undefended and open to a knight capture."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-pair-122",
+              "text": "The queen's move removes the bishop's last geometric defender. The opposing knight can legally capture the bishop on the resulting board; no net gain is established yet."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.ordinary.comparative-34",
+              "text": "Bishop's undefended."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-pair-122",
+              "text": "The queen was the last guard. Now the knight can legally take the bishop."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-34",
+              "text": "The queen moved away. Now the bishop’s undefended."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-pair-122",
+              "text": "The queen had a job before it moved: guarding the bishop. With no guard left, the opposing knight can take it."
+            }
+          }
+        }
+      },
+      {
+        "ply": 35,
+        "san": "Nxc5",
+        "proof": "Knight takes bishop and creates two new queen attacks.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-35",
+              "text": "Bishop taken, AND two attacks on the queen!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-pair-112",
+              "text": "The knight takes the bishop and attacks the queen from its new square! Moving the knight also opens a line for its own queen, so the opposing queen has two new attackers."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-35",
+              "text": "Taking the bishop creates a knight attack and opens a second attack on the queen."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-pair-112",
+              "text": "The knight's bishop capture creates a direct attack on the opposing queen. Vacating the knight's old square also uncovers a second attack by its own queen. Neither attack alone proves a material win."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.ordinary.comparative-35",
+              "text": "Bishop taken. Queen attacked twice."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-pair-112",
+              "text": "The knight takes the bishop and attacks the queen. Its old square opens the other queen's attack too."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-35",
+              "text": "Okay, there's more than a bishop capture here. Two pieces attack the queen."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-pair-112",
+              "text": "The bishop capture isn't the whole move. The knight attacks the queen and gets its own queen involved by clearing the line."
+            }
+          }
+        }
+      },
+      {
+        "ply": 36,
+        "san": "Ba6",
+        "proof": "Both attacks persist; bishop newly attacks rook.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-36",
+              "text": "The queen's still attacked twice, and now the bishop attacks the rook!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-pair-113",
+              "text": "Both queen attacks are still there! The bishop has moved to attack the rook, adding a new threat without removing either of the existing queen attacks."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.comparative-36",
+              "text": "The bishop attacks the rook, but both attacks on the queen remain."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-pair-113",
+              "text": "The bishop move leaves the two earlier attacks on its queen intact and creates a new attack on the opposing rook. The legal captures and their net payoff are separate questions."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.ordinary.comparative-36",
+              "text": "Queen still attacked twice. Rook attacked too."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-pair-113",
+              "text": "The bishop attacks the rook, but both earlier queen attacks remain. Check which captures are legal."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.comparative-36",
+              "text": "The queen's still got two attackers. Now the rook's involved too."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-pair-113",
+              "text": "The bishop has found the rook, but its queen still has both attackers to worry about. No need to count material before the captures."
+            }
+          }
+        }
+      },
+      {
+        "ply": 37,
+        "san": "Nxd7",
+        "proof": "Knight captures queen; no net material claim.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.comparative-37",
+              "text": "The queen goes to the knight!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-pair-111",
+              "text": "The knight has captured the queen! That's a major capture, but watch the other pieces before counting how much material the whole sequence gains."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.comparative-37",
+              "text": "The knight captures the queen."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-pair-111",
+              "text": "The knight legally takes the queen on the recorded board. That removes a nine-point piece, but the net material change over an exchange includes all other captures in its interval."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.comparative-37",
+              "text": "Queen taken."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-pair-111",
+              "text": "The knight takes the queen. Other captures may change the net material result."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.comparative-37",
+              "text": "Well, there goes the queen."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-pair-111",
+              "text": "There goes the queen to the knight. Don't count the whole exchange as a queen gained just yet."
+            }
+          }
+        }
+      },
+      {
+        "ply": 38,
+        "san": "Bxf1",
+        "proof": "Actual legal non-recapture; no material gain claim. Editorial fallback; salience not engine-verified.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-limited-capture",
+              "text": "Black’s bishop takes White’s rook!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-limited-capture",
+              "text": "Black’s bishop takes White’s rook off the board. Check what can take back before deciding how much material this move really gains."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-limited-capture",
+              "text": "Black’s bishop captures White’s rook."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-limited-capture",
+              "text": "Black’s bishop captures White’s rook. The captured piece is removed; the net result depends on whether there are further captures in the exchange."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-limited-capture",
+              "text": "Black’s bishop takes White’s rook."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-limited-capture",
+              "text": "Black’s bishop takes White’s rook. Check for a reply before counting the gain."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-limited-capture",
+              "text": "Well, Black’s bishop takes White’s rook."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-limited-capture",
+              "text": "Black’s bishop takes White’s rook. One capture is easy to count; the whole exchange may be a different story."
+            }
+          }
+        }
+      },
+      {
+        "ply": 39,
+        "san": "Qxf1",
+        "proof": "Same stable piece made preceding capture and is removed now.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-recapture",
+              "text": "Recaptured!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-recapture",
+              "text": "The piece that made the previous capture is now taken in return. This is an immediate recapture; check the other captures before judging the trade."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-recapture",
+              "text": "The piece that just captured is taken back."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-recapture",
+              "text": "The current capture removes the piece that made the preceding capture. This is a recapture, not proof that the exchange was even."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-recapture",
+              "text": "Recaptured."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-recapture",
+              "text": "The piece that just captured is taken back. Count the whole trade separately."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-recapture",
+              "text": "And back it goes."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-recapture",
+              "text": "That piece didn't stay on the board for long. It made the last capture and has now been captured itself."
+            }
+          }
+        }
+      },
+      {
+        "ply": 40,
+        "san": "Rxd7",
+        "proof": "Actual legal non-recapture; no material gain claim. Editorial fallback; salience not engine-verified.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-limited-capture",
+              "text": "Black’s rook takes White’s knight!"
+            },
+            "explain": {
+              "id": "v5.1.lifecycle.continued.enthusiastic.explain-prose.comparative-40",
+              "text": "Count all four captures! White gains four material points over that stretch."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-limited-capture",
+              "text": "Black’s rook captures White’s knight."
+            },
+            "explain": {
+              "id": "v5.1.lifecycle.continued.analytical.explain-prose.comparative-40",
+              "text": "Across the four captures, White takes a queen and bishop and loses a rook and knight. That's a four-point gain."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-limited-capture",
+              "text": "Black’s rook takes White’s knight."
+            },
+            "explain": {
+              "id": "v5.1.lifecycle.continued.uninterested.explain-prose.comparative-40",
+              "text": "Four-point gain for White across those captures."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-limited-capture",
+              "text": "Well, Black’s rook takes White’s knight."
+            },
+            "explain": {
+              "id": "v5.1.lifecycle.continued.uninterested-but-interested.explain-prose.comparative-40",
+              "text": "Count all four captures. White gains four material points over that stretch."
+            }
+          }
+        }
+      }
+    ],
+    "repeat_within_8": {
+      "enthusiastic": 0,
+      "analytical": 0,
+      "uninterested": 0,
+      "uninterested-but-interested": 0
+    }
+  },
+  {
+    "name": "Beginner recapture and development",
+    "provenance": "Independent fixed-fixture board replay plus editorial candidate selection; not runtime output or engine classification.",
+    "moves": [
+      {
+        "ply": 1,
+        "san": "e4",
+        "proof": "Noncapturing pawn advance newly attacks a central square.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn now attacks a new central square!"
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.enthusiastic.explain-prose.c4-pair-126",
+              "text": "White’s pawn now attacks a new central square! Pawns can influence the middle from nearby squares because they attack diagonally forward."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn gains an attack on a central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.analytical.explain-prose.c4-pair-126",
+              "text": "Moving White’s pawn adds a geometric attack on one of the central squares. That is a new source of influence, not proof of secure control of the centre."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn covers a new central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested.explain-prose.c4-pair-126",
+              "text": "White’s pawn gains a central attack. Pawns attack diagonally forward."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn has found something new to attack in the middle."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.explain-prose.c4-pair-126",
+              "text": "White’s pawn has picked up a new central square to attack. That doesn't mean the whole centre belongs to it."
+            }
+          }
+        }
+      },
+      {
+        "ply": 2,
+        "san": "d5",
+        "proof": "Noncapturing pawn advance newly attacks a central square.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn now attacks a new central square!"
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.enthusiastic.explain-prose.c4-pair-126",
+              "text": "Black’s pawn now attacks a new central square! Pawns can influence the middle from nearby squares because they attack diagonally forward."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn gains an attack on a central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.analytical.explain-prose.c4-pair-126",
+              "text": "Moving Black’s pawn adds a geometric attack on one of the central squares. That is a new source of influence, not proof of secure control of the centre."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn covers a new central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested.explain-prose.c4-pair-126",
+              "text": "Black’s pawn gains a central attack. Pawns attack diagonally forward."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn has found something new to attack in the middle."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.explain-prose.c4-pair-126",
+              "text": "Black’s pawn has picked up a new central square to attack. That doesn't mean the whole centre belongs to it."
+            }
+          }
+        }
+      },
+      {
+        "ply": 3,
+        "san": "exd5",
+        "proof": "Actual legal non-recapture; no material gain claim. Editorial fallback; salience not engine-verified.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-limited-capture",
+              "text": "White’s pawn takes Black’s pawn!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-limited-capture",
+              "text": "White’s pawn takes Black’s pawn off the board. Check what can take back before deciding how much material this move really gains."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-limited-capture",
+              "text": "White’s pawn captures Black’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-limited-capture",
+              "text": "White’s pawn captures Black’s pawn. The captured piece is removed; the net result depends on whether there are further captures in the exchange."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-limited-capture",
+              "text": "White’s pawn takes Black’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-limited-capture",
+              "text": "White’s pawn takes Black’s pawn. Check for a reply before counting the gain."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-limited-capture",
+              "text": "Well, White’s pawn takes Black’s pawn."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-limited-capture",
+              "text": "White’s pawn takes Black’s pawn. One capture is easy to count; the whole exchange may be a different story."
+            }
+          }
+        }
+      },
+      {
+        "ply": 4,
+        "san": "Qxd5",
+        "proof": "Same stable piece made preceding capture and is removed now.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-recapture",
+              "text": "Recaptured!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-recapture",
+              "text": "The piece that made the previous capture is now taken in return. This is an immediate recapture; check the other captures before judging the trade."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-recapture",
+              "text": "The piece that just captured is taken back."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-recapture",
+              "text": "The current capture removes the piece that made the preceding capture. This is a recapture, not proof that the exchange was even."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-recapture",
+              "text": "Recaptured."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-recapture",
+              "text": "The piece that just captured is taken back. Count the whole trade separately."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-recapture",
+              "text": "And back it goes."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-recapture",
+              "text": "That piece didn't stay on the board for long. It made the last capture and has now been captured itself."
+            }
+          }
+        }
+      },
+      {
+        "ply": 5,
+        "san": "Nc3",
+        "proof": "Original knight develops and gains central attack.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.development.enthusiastic.ordinary.develop-knight.c2-01",
+              "text": "White’s knight comes out with a new attack in the centre!"
+            },
+            "explain": {
+              "id": "v5.1.position.development.enthusiastic.explain-prose.c4-pair-124",
+              "text": "White’s knight leaves its starting square and attacks a new central square! Developing a piece this way can help it influence play beyond the back rank."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.development.analytical.ordinary.develop-knight.c2-01",
+              "text": "White’s knight develops and attacks a new central square."
+            },
+            "explain": {
+              "id": "v5.1.position.development.analytical.explain-prose.c4-pair-124",
+              "text": "White’s knight develops from its original square and gains a geometric attack on a central square. This establishes a new route of influence, not overall central control or safety."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.development.uninterested.ordinary.develop-knight.c2-01",
+              "text": "White’s knight develops."
+            },
+            "explain": {
+              "id": "v5.1.position.development.uninterested.explain-prose.c4-pair-124",
+              "text": "White’s knight develops and gains a central attack. Check its new options."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.development.uninterested-but-interested.ordinary.develop-knight.c2-01",
+              "text": "White’s knight has left home and found something to attack in the centre."
+            },
+            "explain": {
+              "id": "v5.1.position.development.uninterested-but-interested.explain-prose.c4-pair-124",
+              "text": "White’s knight has left home and picked up a central attack. More useful than just counting how many pieces have moved."
+            }
+          }
+        }
+      },
+      {
+        "ply": 6,
+        "san": "Qd8",
+        "proof": "Unresolved in this editorial demonstration; do not invent explanation.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": null,
+            "explain": null
+          },
+          "analytical": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested-but-interested": {
+            "ordinary": null,
+            "explain": null
+          }
+        }
+      }
+    ],
+    "repeat_within_8": {
+      "enthusiastic": 0,
+      "analytical": 0,
+      "uninterested": 0,
+      "uninterested-but-interested": 0
+    }
+  },
+  {
+    "name": "Positional opening",
+    "provenance": "Independent fixed-fixture board replay plus editorial candidate selection; not runtime output or engine classification.",
+    "moves": [
+      {
+        "ply": 1,
+        "san": "e4",
+        "proof": "Noncapturing pawn advance newly attacks a central square.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn now attacks a new central square!"
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.enthusiastic.explain-prose.c4-pair-126",
+              "text": "White’s pawn now attacks a new central square! Pawns can influence the middle from nearby squares because they attack diagonally forward."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn gains an attack on a central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.analytical.explain-prose.c4-pair-126",
+              "text": "Moving White’s pawn adds a geometric attack on one of the central squares. That is a new source of influence, not proof of secure control of the centre."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn covers a new central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested.explain-prose.c4-pair-126",
+              "text": "White’s pawn gains a central attack. Pawns attack diagonally forward."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn has found something new to attack in the middle."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.explain-prose.c4-pair-126",
+              "text": "White’s pawn has picked up a new central square to attack. That doesn't mean the whole centre belongs to it."
+            }
+          }
+        }
+      },
+      {
+        "ply": 2,
+        "san": "e5",
+        "proof": "Noncapturing pawn advance newly attacks a central square.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn now attacks a new central square!"
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.enthusiastic.explain-prose.c4-pair-126",
+              "text": "Black’s pawn now attacks a new central square! Pawns can influence the middle from nearby squares because they attack diagonally forward."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn gains an attack on a central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.analytical.explain-prose.c4-pair-126",
+              "text": "Moving Black’s pawn adds a geometric attack on one of the central squares. That is a new source of influence, not proof of secure control of the centre."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn covers a new central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested.explain-prose.c4-pair-126",
+              "text": "Black’s pawn gains a central attack. Pawns attack diagonally forward."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn has found something new to attack in the middle."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.explain-prose.c4-pair-126",
+              "text": "Black’s pawn has picked up a new central square to attack. That doesn't mean the whole centre belongs to it."
+            }
+          }
+        }
+      },
+      {
+        "ply": 3,
+        "san": "Nf3",
+        "proof": "Original knight develops and gains central attack.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.development.enthusiastic.ordinary.develop-knight.c2-01",
+              "text": "White’s knight comes out with a new attack in the centre!"
+            },
+            "explain": {
+              "id": "v5.1.position.development.enthusiastic.explain-prose.c4-pair-124",
+              "text": "White’s knight leaves its starting square and attacks a new central square! Developing a piece this way can help it influence play beyond the back rank."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.development.analytical.ordinary.develop-knight.c2-01",
+              "text": "White’s knight develops and attacks a new central square."
+            },
+            "explain": {
+              "id": "v5.1.position.development.analytical.explain-prose.c4-pair-124",
+              "text": "White’s knight develops from its original square and gains a geometric attack on a central square. This establishes a new route of influence, not overall central control or safety."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.development.uninterested.ordinary.develop-knight.c2-01",
+              "text": "White’s knight develops."
+            },
+            "explain": {
+              "id": "v5.1.position.development.uninterested.explain-prose.c4-pair-124",
+              "text": "White’s knight develops and gains a central attack. Check its new options."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.development.uninterested-but-interested.ordinary.develop-knight.c2-01",
+              "text": "White’s knight has left home and found something to attack in the centre."
+            },
+            "explain": {
+              "id": "v5.1.position.development.uninterested-but-interested.explain-prose.c4-pair-124",
+              "text": "White’s knight has left home and picked up a central attack. More useful than just counting how many pieces have moved."
+            }
+          }
+        }
+      },
+      {
+        "ply": 4,
+        "san": "Nc6",
+        "proof": "Original knight develops and gains central attack.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.development.enthusiastic.ordinary.develop-knight.c2-01",
+              "text": "Black’s knight comes out with a new attack in the centre!"
+            },
+            "explain": {
+              "id": "v5.1.position.development.enthusiastic.explain-prose.c4-pair-124",
+              "text": "Black’s knight leaves its starting square and attacks a new central square! Developing a piece this way can help it influence play beyond the back rank."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.development.analytical.ordinary.develop-knight.c2-01",
+              "text": "Black’s knight develops and attacks a new central square."
+            },
+            "explain": {
+              "id": "v5.1.position.development.analytical.explain-prose.c4-pair-124",
+              "text": "Black’s knight develops from its original square and gains a geometric attack on a central square. This establishes a new route of influence, not overall central control or safety."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.development.uninterested.ordinary.develop-knight.c2-01",
+              "text": "Black’s knight develops."
+            },
+            "explain": {
+              "id": "v5.1.position.development.uninterested.explain-prose.c4-pair-124",
+              "text": "Black’s knight develops and gains a central attack. Check its new options."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.development.uninterested-but-interested.ordinary.develop-knight.c2-01",
+              "text": "Black’s knight has left home and found something to attack in the centre."
+            },
+            "explain": {
+              "id": "v5.1.position.development.uninterested-but-interested.explain-prose.c4-pair-124",
+              "text": "Black’s knight has left home and picked up a central attack. More useful than just counting how many pieces have moved."
+            }
+          }
+        }
+      },
+      {
+        "ply": 5,
+        "san": "Bb5",
+        "proof": "Independent local legal quiet destination count 5 to 6; same-side hypothetical view, no engine comparison.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c4-limited-mobility",
+              "text": "More options for White’s bishop!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-limited-mobility",
+              "text": "White’s bishop can legally reach more empty squares from its new position. That's useful flexibility, but check whether those moves would be safe."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.ordinary.c4-limited-mobility",
+              "text": "White’s bishop has more legal moves now."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-limited-mobility",
+              "text": "The move increases the number of legal noncapture destinations for White’s bishop. This is a concrete mobility change, not a claim that every new option is good."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.ordinary.c4-limited-mobility",
+              "text": "More moves for White’s bishop."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-limited-mobility",
+              "text": "White’s bishop has more legal quiet moves than before. Check which are useful."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c4-limited-mobility",
+              "text": "White’s bishop has a few more options now."
+            },
+            "explain": {
+              "id": "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-limited-mobility",
+              "text": "White’s bishop has more places it can actually move to now. Whether those places are worth visiting is another question."
+            }
+          }
+        }
+      },
+      {
+        "ply": 6,
+        "san": "a6",
+        "proof": "Unresolved in this editorial demonstration; do not invent explanation.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": null,
+            "explain": null
+          },
+          "analytical": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested-but-interested": {
+            "ordinary": null,
+            "explain": null
+          }
+        }
+      },
+      {
+        "ply": 7,
+        "san": "Ba4",
+        "proof": "Unresolved in this editorial demonstration; do not invent explanation.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": null,
+            "explain": null
+          },
+          "analytical": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested-but-interested": {
+            "ordinary": null,
+            "explain": null
+          }
+        }
+      },
+      {
+        "ply": 8,
+        "san": "Nf6",
+        "proof": "Original knight develops and gains central attack.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.development.enthusiastic.ordinary.develop-knight.c2-02",
+              "text": "Black’s knight comes out and attacks a new central square!"
+            },
+            "explain": {
+              "id": "v5.1.position.development.enthusiastic.explain-prose.c4-pair-124",
+              "text": "Black’s knight leaves its starting square and attacks a new central square! Developing a piece this way can help it influence play beyond the back rank."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.development.analytical.ordinary.develop-knight.c2-02",
+              "text": "Bringing out Black’s knight adds a central attack."
+            },
+            "explain": {
+              "id": "v5.1.position.development.analytical.explain-prose.c4-pair-124",
+              "text": "Black’s knight develops from its original square and gains a geometric attack on a central square. This establishes a new route of influence, not overall central control or safety."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.development.uninterested.ordinary.develop-knight.c2-02",
+              "text": "Black’s knight now covers more of the centre."
+            },
+            "explain": {
+              "id": "v5.1.position.development.uninterested.explain-prose.c4-pair-124",
+              "text": "Black’s knight develops and gains a central attack. Check its new options."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.development.uninterested-but-interested.ordinary.develop-knight.c2-02",
+              "text": "At least Black’s knight has something new to do in the middle now."
+            },
+            "explain": {
+              "id": "v5.1.position.development.uninterested-but-interested.explain-prose.c4-pair-124",
+              "text": "Black’s knight has left home and picked up a central attack. More useful than just counting how many pieces have moved."
+            }
+          }
+        }
+      },
+      {
+        "ply": 9,
+        "san": "O-O",
+        "proof": "Verified castling rights, empty path, king not in or through check.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.comparative-25",
+              "text": "Castled!"
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-pair-108",
+              "text": "Castling moves the king away from the centre and the rook towards it in one move! Check the new shelter and the rook's lines to see what that achieves here."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.ordinary.comparative-25",
+              "text": "Castling moves the king away from the centre and the rook toward it."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-pair-108",
+              "text": "The king and rook move together when castling. The king leaves the centre and the rook moves inward; whether the king is safer or the rook more active depends on the resulting board."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.ordinary.comparative-25",
+              "text": "Castled."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-pair-108",
+              "text": "Castling moves the king outward and the rook inward. Check their new lines and shelter."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.comparative-25",
+              "text": "King out of the middle, rook in. Fair enough."
+            },
+            "explain": {
+              "id": "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-pair-108",
+              "text": "Two pieces move at once. The king leaves the centre and the rook moves towards it; that doesn't settle how safe either is."
+            }
+          }
+        }
+      },
+      {
+        "ply": 10,
+        "san": "Be7",
+        "proof": "Unresolved in this editorial demonstration; do not invent explanation.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": null,
+            "explain": null
+          },
+          "analytical": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested-but-interested": {
+            "ordinary": null,
+            "explain": null
+          }
+        }
+      }
+    ],
+    "repeat_within_8": {
+      "enthusiastic": 0,
+      "analytical": 0,
+      "uninterested": 0,
+      "uninterested-but-interested": 0
+    }
+  },
+  {
+    "name": "Short tactical mate",
+    "provenance": "Independent fixed-fixture board replay plus editorial candidate selection; not runtime output or engine classification.",
+    "moves": [
+      {
+        "ply": 1,
+        "san": "f3",
+        "proof": "Noncapturing pawn advance newly attacks a central square.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn now attacks a new central square!"
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.enthusiastic.explain-prose.c4-pair-126",
+              "text": "White’s pawn now attacks a new central square! Pawns can influence the middle from nearby squares because they attack diagonally forward."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn gains an attack on a central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.analytical.explain-prose.c4-pair-126",
+              "text": "Moving White’s pawn adds a geometric attack on one of the central squares. That is a new source of influence, not proof of secure control of the centre."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn covers a new central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested.explain-prose.c4-pair-126",
+              "text": "White’s pawn gains a central attack. Pawns attack diagonally forward."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-01",
+              "text": "White’s pawn has found something new to attack in the middle."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.explain-prose.c4-pair-126",
+              "text": "White’s pawn has picked up a new central square to attack. That doesn't mean the whole centre belongs to it."
+            }
+          }
+        }
+      },
+      {
+        "ply": 2,
+        "san": "e5",
+        "proof": "Noncapturing pawn advance newly attacks a central square.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn now attacks a new central square!"
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.enthusiastic.explain-prose.c4-pair-126",
+              "text": "Black’s pawn now attacks a new central square! Pawns can influence the middle from nearby squares because they attack diagonally forward."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn gains an attack on a central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.analytical.explain-prose.c4-pair-126",
+              "text": "Moving Black’s pawn adds a geometric attack on one of the central squares. That is a new source of influence, not proof of secure control of the centre."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn covers a new central square."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested.explain-prose.c4-pair-126",
+              "text": "Black’s pawn gains a central attack. Pawns attack diagonally forward."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-01",
+              "text": "Black’s pawn has found something new to attack in the middle."
+            },
+            "explain": {
+              "id": "v5.1.position.central-control.uninterested-but-interested.explain-prose.c4-pair-126",
+              "text": "Black’s pawn has picked up a new central square to attack. That doesn't mean the whole centre belongs to it."
+            }
+          }
+        }
+      },
+      {
+        "ply": 3,
+        "san": "g4",
+        "proof": "Unresolved in this editorial demonstration; do not invent explanation.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": null,
+            "explain": null
+          },
+          "analytical": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested-but-interested": {
+            "ordinary": null,
+            "explain": null
+          }
+        }
+      },
+      {
+        "ply": 4,
+        "san": "Qh4#",
+        "proof": "Independent replay: checked side has no legal non-castling reply; castling cannot answer check.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.mate.checkmate.enthusiastic.ordinary.mate-ordinary",
+              "text": "Black delivers checkmate! No reply left!"
+            },
+            "explain": {
+              "id": "v5.1.mate.checkmate.enthusiastic.explain-prose.c4-pair-002",
+              "text": "Black delivers checkmate! There is no legal way to move the king out of check, block the check or take the checking piece."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.mate.checkmate.analytical.ordinary.mate-ordinary",
+              "text": "Black delivers checkmate. No legal reply remains."
+            },
+            "explain": {
+              "id": "v5.1.mate.checkmate.analytical.explain-prose.c4-pair-002",
+              "text": "Black delivers checkmate. Checkmate means the checked side has no legal move that removes the check, so the game is over on this board."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.mate.checkmate.uninterested.ordinary.mate-ordinary",
+              "text": "Black delivers checkmate."
+            },
+            "explain": {
+              "id": "v5.1.mate.checkmate.uninterested.explain-prose.c4-pair-002",
+              "text": "Black delivers checkmate. No legal reply gets the king out of check."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.mate.checkmate.uninterested-but-interested.ordinary.mate-ordinary",
+              "text": "Black delivers checkmate. No way out this time."
+            },
+            "explain": {
+              "id": "v5.1.mate.checkmate.uninterested-but-interested.explain-prose.c4-pair-002",
+              "text": "Black delivers checkmate. Moving, blocking or taking the checker won't get the king out of check. That's the end."
+            }
+          }
+        }
+      }
+    ],
+    "repeat_within_8": {
+      "enthusiastic": 0,
+      "analytical": 0,
+      "uninterested": 0,
+      "uninterested-but-interested": 0
+    }
+  },
+  {
+    "name": "Endgame passer and promotion",
+    "provenance": "Independent fixed-fixture board replay plus editorial candidate selection; not runtime output or engine classification.",
+    "moves": [
+      {
+        "ply": 1,
+        "san": "e7",
+        "proof": "No opposing pawn ahead on same or adjacent files.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.promotion.passed-pawn.enthusiastic.ordinary.promotion.passed-pawn",
+              "text": "White’s pawn is a passed pawn!"
+            },
+            "explain": {
+              "id": "v5.1.promotion.passed-pawn.enthusiastic.explain-prose.c4-pair-035",
+              "text": "White’s pawn is a passed pawn. A passed pawn has no enemy pawn ahead on its own file or either neighbouring file. Other pieces can still stop it."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.promotion.passed-pawn.analytical.ordinary.promotion.passed-pawn",
+              "text": "White’s pawn is a passed pawn. Pieces can still stop it."
+            },
+            "explain": {
+              "id": "v5.1.promotion.passed-pawn.analytical.explain-prose.c4-pair-035",
+              "text": "White’s pawn is a passed pawn. There is no opposing pawn ahead on the same or adjacent files; pieces may still block or capture it."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.promotion.passed-pawn.uninterested.ordinary.promotion.passed-pawn",
+              "text": "White’s pawn is a passed pawn."
+            },
+            "explain": {
+              "id": "v5.1.promotion.passed-pawn.uninterested.explain-prose.c4-pair-035",
+              "text": "White’s pawn is a passed pawn. No opposing pawn ahead on its file or either adjacent file. Pieces can still stop it."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.promotion.passed-pawn.uninterested-but-interested.ordinary.promotion.passed-pawn",
+              "text": "White’s pawn is a passed pawn. Keep an eye on that one."
+            },
+            "explain": {
+              "id": "v5.1.promotion.passed-pawn.uninterested-but-interested.explain-prose.c4-pair-035",
+              "text": "White’s pawn is a passed pawn. The enemy pawns ahead aren't in its way, but the other pieces haven't disappeared."
+            }
+          }
+        }
+      },
+      {
+        "ply": 2,
+        "san": "Kg7",
+        "proof": "Unresolved in this editorial demonstration; do not invent explanation.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": null,
+            "explain": null
+          },
+          "analytical": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested": {
+            "ordinary": null,
+            "explain": null
+          },
+          "uninterested-but-interested": {
+            "ordinary": null,
+            "explain": null
+          }
+        }
+      },
+      {
+        "ply": 3,
+        "san": "e8=Q",
+        "proof": "Legal promotion on last rank.",
+        "voices": {
+          "enthusiastic": {
+            "ordinary": {
+              "id": "v5.1.promotion.promotion.enthusiastic.ordinary.promotion.promotion",
+              "text": "Promotion!"
+            },
+            "explain": {
+              "id": "v5.1.promotion.promotion.enthusiastic.explain-prose.c4-pair-031",
+              "text": "The pawn reached the far end of the board! It must turn into a queen, rook, bishop or knight as part of that move."
+            }
+          },
+          "analytical": {
+            "ordinary": {
+              "id": "v5.1.promotion.promotion.analytical.ordinary.promotion.promotion",
+              "text": "The pawn reaches the last rank and promotes."
+            },
+            "explain": {
+              "id": "v5.1.promotion.promotion.analytical.explain-prose.c4-pair-031",
+              "text": "A pawn that reaches the last rank promotes immediately to a queen, rook, bishop or knight of its own colour. The choice matters to the resulting position."
+            }
+          },
+          "uninterested": {
+            "ordinary": {
+              "id": "v5.1.promotion.promotion.uninterested.ordinary.promotion.promotion",
+              "text": "Promoted."
+            },
+            "explain": {
+              "id": "v5.1.promotion.promotion.uninterested.explain-prose.c4-pair-031",
+              "text": "The pawn reached the last rank and had to promote to one of four pieces."
+            }
+          },
+          "uninterested-but-interested": {
+            "ordinary": {
+              "id": "v5.1.promotion.promotion.uninterested-but-interested.ordinary.promotion.promotion",
+              "text": "Well, that pawn made it all the way."
+            },
+            "explain": {
+              "id": "v5.1.promotion.promotion.uninterested-but-interested.explain-prose.c4-pair-031",
+              "text": "A pawn can't stay a pawn on the last rank. It becomes a queen, rook, bishop or knight."
+            }
+          }
+        }
+      }
+    ],
+    "repeat_within_8": {
+      "enthusiastic": 0,
+      "analytical": 0,
+      "uninterested": 0,
+      "uninterested-but-interested": 0
+    }
+  }
+]

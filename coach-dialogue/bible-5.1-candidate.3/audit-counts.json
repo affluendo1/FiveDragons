@@ -1,0 +1,54 @@
+{
+  "canonical": 4058,
+  "candidate2": 712,
+  "total": 778,
+  "exchange": 770,
+  "pending": 8,
+  "dispositions": {
+    "rewritten": 696,
+    "retained": 16
+  },
+  "new": 66,
+  "scenarios": 105,
+  "pools": 133,
+  "single_variant_pools": 88,
+  "status": {
+    "compatible": 66,
+    "adapter-needed": 628,
+    "evidence-needed": 80,
+    "blocked": 4
+  },
+  "exchange_status": {
+    "compatible": 66,
+    "adapter-needed": 620,
+    "evidence-needed": 80,
+    "blocked": 4
+  },
+  "surfaces": {
+    "ordinary": 626,
+    "experimental": 44,
+    "explain-prose": 68,
+    "summary": 40
+  },
+  "voices": {
+    "enthusiastic": 195,
+    "analytical": 195,
+    "uninterested": 194,
+    "uninterested-but-interested": 194
+  },
+  "canonical_new_review": 64,
+  "canonical_review_dispositions": {
+    "consolidate": 43,
+    "hold": 21
+  },
+  "canonical_with_lineage": 473,
+  "canonical_dispositions": {
+    "split": 8,
+    "revised": 414,
+    "consolidated": 50,
+    "blocked": 2896,
+    "held-reviewed": 78,
+    "retire-from-candidate": 611,
+    "retained": 1
+  }
+}

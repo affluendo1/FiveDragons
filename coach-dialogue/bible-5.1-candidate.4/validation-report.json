@@ -1,0 +1,104 @@
+{
+  "schema": "pass",
+  "structural_errors": [],
+  "lineage_errors": [],
+  "route_profile_errors": [],
+  "synthetic_interpolations": 5661,
+  "notation_failures": [],
+  "grammar_flags": [],
+  "missing_argument_rejections": 1283,
+  "multiplicity_probes": 168,
+  "negative_notation_probes": 10,
+  "near_duplicate_flags": 0,
+  "exact_duplicate_flags": 0,
+  "frozen_comparisons": 778,
+  "legal_replay": "not executed in chess.js; no local dependency",
+  "runtime_rendering": "not executed",
+  "human_assessment": "not conducted",
+  "activation": "disabled",
+  "independent_fixed_fixture_replay": {
+    "replayed_plies": 63,
+    "comparative_plies": 40,
+    "comparative_assertions": [
+      "ply 24 bishop takes knight; same stable recaptured piece",
+      "ply 22 knight takes pawn",
+      "ply 17 b4 adds existing pawn guard; ply 18 b6",
+      "ply 5 adds central pawn guard",
+      "ply 6 legal pawn push attacking knight",
+      "ply 8 pawn capture attacks bishop",
+      "ply 12 opens bishop diagonal",
+      "ply 14 central pawn attack",
+      "ply 23 legal queen exchange before knight capture",
+      "ply 29 knight attacks bishop",
+      "legal quiet queen fork alternative",
+      "ply 34 last bishop guard lost; legal knight capture",
+      "ply 35 bishop capture with two new queen attacks",
+      "ply 36 persistent queen attacks and rook attack",
+      "plies 37–40 capture sequence Q,R,B,N; original queen-taker removed; net +4 White"
+    ],
+    "sessions": [
+      {
+        "name": "Comparative prefix (intermediate/tactical)",
+        "moves": 40,
+        "with_ordinary": 36,
+        "with_explain": 36,
+        "repeat_within_8": {
+          "enthusiastic": 0,
+          "analytical": 0,
+          "uninterested": 0,
+          "uninterested-but-interested": 0
+        }
+      },
+      {
+        "name": "Beginner recapture and development",
+        "moves": 6,
+        "with_ordinary": 5,
+        "with_explain": 5,
+        "repeat_within_8": {
+          "enthusiastic": 0,
+          "analytical": 0,
+          "uninterested": 0,
+          "uninterested-but-interested": 0
+        }
+      },
+      {
+        "name": "Positional opening",
+        "moves": 10,
+        "with_ordinary": 7,
+        "with_explain": 7,
+        "repeat_within_8": {
+          "enthusiastic": 0,
+          "analytical": 0,
+          "uninterested": 0,
+          "uninterested-but-interested": 0
+        }
+      },
+      {
+        "name": "Short tactical mate",
+        "moves": 4,
+        "with_ordinary": 3,
+        "with_explain": 3,
+        "repeat_within_8": {
+          "enthusiastic": 0,
+          "analytical": 0,
+          "uninterested": 0,
+          "uninterested-but-interested": 0
+        }
+      },
+      {
+        "name": "Endgame passer and promotion",
+        "moves": 3,
+        "with_ordinary": 2,
+        "with_explain": 2,
+        "repeat_within_8": {
+          "enthusiastic": 0,
+          "analytical": 0,
+          "uninterested": 0,
+          "uninterested-but-interested": 0
+        }
+      }
+    ],
+    "limits": "Independent fixed-fixture replay only. No chess.js, engine search, runtime rendering, universal move generator, en passant or external editorial approval. No later comparative result inferred."
+  },
+  "engine_inspector": "Independent static profile mirror executed; actual Node inspector not executed (chess.js unavailable)."
+}

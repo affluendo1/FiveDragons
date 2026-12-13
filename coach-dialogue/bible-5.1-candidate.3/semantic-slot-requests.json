@@ -1,0 +1,2196 @@
+{
+  "contract": "bible51-editorial-contract/0.1",
+  "capability_revision": 5,
+  "requests": [
+    {
+      "scenario": "tactical.absolute-pin",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-tactical.absolute-pin:positive",
+        "legacy-tactical.absolute-pin:negative"
+      ],
+      "natural_slots": {
+        "piece_np": {
+          "grammar": "Complete natural noun phrase without coordinates.",
+          "evidence": "exact referenced piece"
+        }
+      },
+      "proof": "The pinned defender is between its king and the verified slider. Leaving that line would expose its king. Movement along the line may still be legal."
+    },
+    {
+      "scenario": "tactical.relative-pin",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-tactical.relative-pin:positive",
+        "legacy-tactical.relative-pin:negative"
+      ],
+      "natural_slots": {
+        "piece_np": {
+          "grammar": "Complete natural noun phrase without coordinates.",
+          "evidence": "exact referenced piece"
+        },
+        "target_np": {
+          "grammar": "Complete natural noun phrase, e.g. your queen, the bishop.",
+          "evidence": "verified target identity"
+        }
+      },
+      "proof": "Identify the front piece and the more valuable rear target. Removing the front piece reveals the attack in the same direction. Do not claim outright immobilisation."
+    },
+    {
+      "scenario": "tactical.skewer",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-tactical.skewer:positive",
+        "legacy-tactical.skewer:negative"
+      ],
+      "natural_slots": {
+        "attacker_np": {
+          "grammar": "Complete natural noun phrase with determiner, e.g. Your knight; no square or SAN.",
+          "evidence": "piece identity, role and ownership"
+        },
+        "target_np": {
+          "grammar": "Complete natural noun phrase, e.g. your queen, the bishop.",
+          "evidence": "verified target identity"
+        }
+      },
+      "proof": "The ray attacks a more valuable front piece with a lower-valued enemy piece immediately behind it. Adapt to actual piece names and do not assume the front piece must move."
+    },
+    {
+      "scenario": "tactical.discovered-attack",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-recorded:positive",
+        "legacy-recorded:negative"
+      ],
+      "natural_slots": {
+        "attacker_np": {
+          "grammar": "Complete natural noun phrase with determiner, e.g. Your knight; no square or SAN.",
+          "evidence": "piece identity, role and ownership"
+        },
+        "target_np": {
+          "grammar": "Complete natural noun phrase, e.g. your queen, the bishop.",
+          "evidence": "verified target identity"
+        }
+      },
+      "proof": "The mover vacates an actual blocker square and exposes a previously blocked attack by a distinct friendly piece against the named enemy target."
+    },
+    {
+      "scenario": "tactical.discovered-check",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-tactical.discovered-check:positive",
+        "legacy-tactical.discovered-check:negative"
+      ],
+      "natural_slots": {
+        "attacker_np": {
+          "grammar": "Complete natural noun phrase with determiner, e.g. Your knight; no square or SAN.",
+          "evidence": "piece identity, role and ownership"
+        }
+      },
+      "proof": "The moved piece leaves the checking ray and a different friendly piece gives check. State the checking piece only if it is identified."
+    },
+    {
+      "scenario": "tactical.double-check",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-tactical.double-check:positive",
+        "legacy-tactical.double-check:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Two different pieces give simultaneous legal check, limiting legal responses to king moves, including a king capture if available."
+    },
+    {
+      "scenario": "tactical.countercheck",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-tactical.countercheck:positive",
+        "legacy-tactical.countercheck:negative"
+      ],
+      "natural_slots": {},
+      "proof": "The mover was in check, legally answers it, and gives check to the other side by the same move."
+    },
+    {
+      "scenario": "tactical.interposition",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-tactical.interposition:positive",
+        "legacy-tactical.interposition:negative"
+      ],
+      "natural_slots": {
+        "piece_np": {
+          "grammar": "Complete natural noun phrase without coordinates.",
+          "evidence": "exact referenced piece"
+        }
+      },
+      "proof": "The moved piece blocks an active line check. Its destination is between the checking slider and checked king. No suggestion the interposer is safe."
+    },
+    {
+      "scenario": "tactical.break-pin",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-tactical.break-pin:positive",
+        "legacy-tactical.break-pin:negative"
+      ],
+      "natural_slots": {
+        "piece_np": {
+          "grammar": "Complete natural noun phrase without coordinates.",
+          "evidence": "exact referenced piece"
+        }
+      },
+      "proof": "The formerly pinned piece remains on the board and could now legally leave the original line without exposing its own king. Verify the change on the exact board."
+    },
+    {
+      "scenario": "tactical.battery",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-tactical.battery:positive",
+        "legacy-tactical.battery:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Two compatible friendly sliders line up along a shared usable ray. No assertion that a particular capture or doubling of attack is legal."
+    },
+    {
+      "scenario": "tactical.remove-defender",
+      "slot": "primary",
+      "surface": "explain-prose",
+      "scope": "conditional",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-remove-defender:positive",
+        "legacy-remove-defender:negative"
+      ],
+      "natural_slots": {
+        "conditional_reply_clause": {
+          "grammar": "Complete clause describing a legal hypothetical reply; no leading if and no terminal punctuation.",
+          "evidence": "exact same rooted conditional branch"
+        },
+        "defender_np": {
+          "grammar": "Complete natural noun phrase, e.g. your bishop.",
+          "evidence": "verified defensive duty"
+        }
+      },
+      "proof": "Name the defender removed on the recorded board and the subordinate legal chance in the illustrated branch. State it via typed board phrases or a bounded conditional clause. It may still be defended elsewhere."
+    },
+    {
+      "scenario": "tactical.deflection",
+      "slot": "primary",
+      "surface": "explain-prose",
+      "scope": "conditional",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-deflection:positive",
+        "legacy-deflection:negative"
+      ],
+      "natural_slots": {
+        "conditional_payoff_clause": {
+          "grammar": "Complete clause with modal force as required; no terminal punctuation.",
+          "evidence": "same conditional branch and verified bounded consequence"
+        }
+      },
+      "proof": "An illustrated legal reply moves a piece away from a verified defensive duty. Verify the named consequence on that same branch."
+    },
+    {
+      "scenario": "tactical.overloading",
+      "slot": "primary",
+      "surface": "explain-prose",
+      "scope": "conditional",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-tactical.overloading:positive",
+        "legacy-tactical.overloading:negative"
+      ],
+      "natural_slots": {},
+      "proof": "The same piece has two defensive duties and the replay shows a choice where performing one leaves the other unmet. Do not universalize."
+    },
+    {
+      "scenario": "tactical.interference",
+      "slot": "primary",
+      "surface": "explain-prose",
+      "scope": "conditional",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-interference:positive",
+        "legacy-interference:negative"
+      ],
+      "natural_slots": {},
+      "proof": "In the demonstrated branch an intervening piece blocks a defensive ray and the supported next move exploits the named change. No general claim of helplessness."
+    },
+    {
+      "scenario": "tactical.square-clearance",
+      "slot": "primary",
+      "surface": "explain-prose",
+      "scope": "conditional",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-square-clearance:positive",
+        "legacy-square-clearance:negative"
+      ],
+      "natural_slots": {},
+      "proof": "The first move vacates a square that a friendly piece uses later in the same legal line. The intervening reply is only illustrative."
+    },
+    {
+      "scenario": "tactical.decoy",
+      "slot": "primary",
+      "surface": "explain-prose",
+      "scope": "conditional",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-review-decoy:positive",
+        "legacy-review-decoy:negative"
+      ],
+      "natural_slots": {
+        "conditional_payoff_clause": {
+          "grammar": "Complete clause with modal force as required; no terminal punctuation.",
+          "evidence": "same conditional branch and verified bounded consequence"
+        }
+      },
+      "proof": "The demonstrated capture or response pulls a piece away from its verified role. The branch must establish what becomes possible; do not imply it has to take."
+    },
+    {
+      "scenario": "tactical.x-ray",
+      "slot": "primary",
+      "surface": "explain-prose",
+      "scope": "conditional",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-x-ray:positive",
+        "legacy-x-ray:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Prove the initial ray is blocked and opens in the particular illustrated branch. Distinguish an x-ray from an attack on the piece behind before any blocker moves."
+    },
+    {
+      "scenario": "tactical.zwischencheck",
+      "slot": "primary",
+      "surface": "explain-prose",
+      "scope": "conditional",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-zwischencheck:positive",
+        "legacy-zwischencheck:negative"
+      ],
+      "natural_slots": {},
+      "proof": "In the demonstrated branch a legal check is played before the expected recapture, which subsequently occurs. No claim the best reply or a gain is forced."
+    },
+    {
+      "scenario": "tactical.zwischenzug",
+      "slot": "primary",
+      "surface": "explain-prose",
+      "scope": "conditional",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-zwischenzug:positive",
+        "legacy-zwischenzug:negative"
+      ],
+      "natural_slots": {},
+      "proof": "The demonstrated in-between move precedes a legal return to the earlier exchange. Keep outcome and priority claims limited to the illustrated branch."
+    },
+    {
+      "scenario": "tactical.temporary-sacrifice",
+      "slot": "continuation",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "evidence-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-recorded:positive",
+        "legacy-recorded:negative"
+      ],
+      "natural_slots": {
+        "actual_payoff_clause": {
+          "grammar": "Complete past-tense clause, no terminal punctuation.",
+          "evidence": "recorded outcome or proven transaction closure"
+        }
+      },
+      "proof": "Require an accepted offer and demonstrated recovery on the recorded prefix, with transaction closure if prose states a net accounting result. Do not infer intent."
+    },
+    {
+      "scenario": "lifecycle.continued",
+      "slot": "consequence",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "evidence-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-payoff:positive",
+        "legacy-payoff:negative"
+      ],
+      "natural_slots": {
+        "actual_payoff_clause": {
+          "grammar": "Complete past-tense clause, no terminal punctuation.",
+          "evidence": "recorded outcome or proven transaction closure"
+        }
+      },
+      "proof": "Link the exact recorded earlier event to this recovery by shared piece tracks and transaction roles. Decline unrelated later captures and sibling variations."
+    },
+    {
+      "scenario": "lifecycle.refuted",
+      "slot": "consequence",
+      "surface": "explain-prose",
+      "scope": "conditional",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-refuted:positive",
+        "legacy-refuted:negative"
+      ],
+      "natural_slots": {
+        "conditional_reply_clause": {
+          "grammar": "Complete clause describing a legal hypothetical reply; no leading if and no terminal punctuation.",
+          "evidence": "exact same rooted conditional branch"
+        }
+      },
+      "proof": "Demonstrate a legal immediate capture of the threatening piece on this branch. Do not say the attack is refuted globally unless search supports it."
+    },
+    {
+      "scenario": "promotion.promotion",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-promotion.promotion:positive",
+        "legacy-promotion.promotion:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual legal promotion. Prepared for any chosen role, including a capture on the promotion square. No claim the promotion won the game."
+    },
+    {
+      "scenario": "promotion.underpromotion",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-promotion.underpromotion:positive",
+        "legacy-promotion.underpromotion:negative"
+      ],
+      "natural_slots": {
+        "piece_np": {
+          "grammar": "Complete natural noun phrase without coordinates.",
+          "evidence": "exact referenced piece"
+        }
+      },
+      "proof": "Actual legal promotion to rook, bishop or knight. Do not claim the choice necessary or superior without separate evidence."
+    },
+    {
+      "scenario": "promotion.en-passant",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-promotion.en-passant:positive",
+        "legacy-promotion.en-passant:negative"
+      ],
+      "natural_slots": {},
+      "proof": "The selected legal capture is en passant, confirmed by flags and replay. The removed pawn is adjacent to the capturer before the move and was the latest double-push."
+    },
+    {
+      "scenario": "promotion.passed-pawn",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-promotion.passed-pawn:positive",
+        "legacy-promotion.passed-pawn:negative"
+      ],
+      "natural_slots": {
+        "verified_observation_clause": {
+          "grammar": "Complete sentence-ready clause with explicit subject and finite verb, no terminal punctuation.",
+          "evidence": "route-specific observed board fact"
+        }
+      },
+      "proof": "The pawn has no opposing pawn ahead on its own or either adjacent file. Other defending pieces may still stop it.",
+      "candidate3_note": "Broad route now published and table-matched; runtime validation still required."
+    },
+    {
+      "scenario": "promotion.protected-passer",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-promotion.protected-passer:positive",
+        "legacy-promotion.protected-passer:negative"
+      ],
+      "natural_slots": {
+        "piece_np": {
+          "grammar": "Complete natural noun phrase without coordinates.",
+          "evidence": "exact referenced piece"
+        }
+      },
+      "proof": "Exact passer geometry and friendly pawn guard on the current board. Do not imply a legal recapture by a pinned pawn."
+    },
+    {
+      "scenario": "promotion.connected-passers",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-promotion.connected-passers:positive",
+        "legacy-promotion.connected-passers:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Two friendly pawns are each passed and occupy adjacent files. Avoid claiming they currently defend each other or can both legally advance."
+    },
+    {
+      "scenario": "position.central-control",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-position.central-control:positive",
+        "legacy-position.central-control:negative"
+      ],
+      "natural_slots": {
+        "verified_observation_clause": {
+          "grammar": "Complete sentence-ready clause with explicit subject and finite verb, no terminal punctuation.",
+          "evidence": "route-specific observed board fact"
+        }
+      },
+      "proof": "The move changes verified central control. Phrase explains influence or protection and does not recast a friendly occupant as an enemy target.",
+      "candidate3_note": "Broad route now published and table-matched; runtime validation still required."
+    },
+    {
+      "scenario": "position.pawn-chain",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-position.pawn-chain:positive",
+        "legacy-position.pawn-chain:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Friendly pawns form a real diagonal chain. Say guard rather than guarantee a legal recapture."
+    },
+    {
+      "scenario": "position.doubled-pawns",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-position.doubled-pawns:positive",
+        "legacy-position.doubled-pawns:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Two same-colour pawns occupy a file. Do not claim inherent weakness or that neighbouring pawns cannot help."
+    },
+    {
+      "scenario": "position.isolated-pawn",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-position.isolated-pawn:positive",
+        "legacy-position.isolated-pawn:negative"
+      ],
+      "natural_slots": {
+        "piece_np": {
+          "grammar": "Complete natural noun phrase without coordinates.",
+          "evidence": "exact referenced piece"
+        }
+      },
+      "proof": "No friendly pawn anywhere on either adjacent file. Other pieces may defend it."
+    },
+    {
+      "scenario": "position.open-file",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-position.open-file:positive",
+        "legacy-position.open-file:negative"
+      ],
+      "natural_slots": {},
+      "proof": "No pawn of either colour stands on the relevant file. State what is established about the route and leave potential legal moves conditional."
+    },
+    {
+      "scenario": "position.semi-open-file",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-position.semi-open-file:positive",
+        "legacy-position.semi-open-file:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Only opposing pawns are present on the relevant mover-relative file. Typed observation must identify the relevant side where necessary. No unobstructed route promise."
+    },
+    {
+      "scenario": "position.doubled-rooks",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-position.doubled-rooks:positive",
+        "legacy-position.doubled-rooks:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Two friendly rooks share the same usable file, and the rear rook geometrically supports the front. No promised invasion."
+    },
+    {
+      "scenario": "position.seventh-rank",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-position.seventh-rank:positive",
+        "legacy-position.seventh-rank:negative"
+      ],
+      "natural_slots": {},
+      "proof": "The rook is verified on the penultimate rank relative to its colour. No attack on any particular pawn without proof."
+    },
+    {
+      "scenario": "position.hanging-pawns",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-position.hanging-pawns:positive",
+        "legacy-position.hanging-pawns:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Two adjacent friendly pawns lack support from outside neighbouring files. Avoid assuming legal captures or imminent weakness."
+    },
+    {
+      "scenario": "position.outpost",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-position.outpost:positive",
+        "legacy-position.outpost:negative"
+      ],
+      "natural_slots": {
+        "piece_np": {
+          "grammar": "Complete natural noun phrase without coordinates.",
+          "evidence": "exact referenced piece"
+        }
+      },
+      "proof": "The exact piece occupies a pawn-supported square that cannot be challenged by a forward enemy pawn from a neighbouring file. Other pieces may trade it off."
+    },
+    {
+      "scenario": "position.king-safety",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-position.king-safety:positive",
+        "legacy-position.king-safety:negative"
+      ],
+      "natural_slots": {
+        "verified_observation_clause": {
+          "grammar": "Complete sentence-ready clause with explicit subject and finite verb, no terminal punctuation.",
+          "evidence": "route-specific observed board fact"
+        }
+      },
+      "proof": "Project a tested specific change in pawn cover, exposed ray, or king shelter. Never claim that the king is now safe, or that an attack will follow."
+    },
+    {
+      "scenario": "defence.blockade-passer",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-defence.blockade-passer:positive",
+        "legacy-defence.blockade-passer:negative"
+      ],
+      "natural_slots": {
+        "defender_np": {
+          "grammar": "Complete natural noun phrase, e.g. your bishop.",
+          "evidence": "verified defensive duty"
+        }
+      },
+      "proof": "A defending piece actually occupies the square immediately in front of an opposing passed pawn. No promise of a permanent blockade."
+    },
+    {
+      "scenario": "endgame.opposition",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-endgame.opposition:positive",
+        "legacy-endgame.opposition:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Use this wording only for direct opposition: kings face each other on a file or rank with exactly one square between them. No claim of zugzwang or victory without more evidence."
+    },
+    {
+      "scenario": "endgame.rook-behind-passer",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-endgame.rook-behind-passer:positive",
+        "legacy-endgame.rook-behind-passer:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Rook is behind the passer relative to the pawn’s advance and shares a clear line to it. Candidate covers own and enemy passer without equating attacker and defender."
+    },
+    {
+      "scenario": "defence.stalemate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-defence.stalemate:positive",
+        "legacy-defence.stalemate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "After the legal move the side to play has no legal move and is not in check. Allow the lens to be either player."
+    },
+    {
+      "scenario": "defence.insufficient-material",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-defence.insufficient-material:positive",
+        "legacy-defence.insufficient-material:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Final board meets the verified no-mating-possibility predicate. Keep resignations, time and other draw causes separate."
+    },
+    {
+      "scenario": "grade.brilliant",
+      "slot": "reaction",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-grade.brilliant:positive",
+        "legacy-grade.brilliant:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Requires the final non-provisional Brilliant label. Offer only a short reaction after the evidence, with no claims about the tactic, sacrifice or uniqueness."
+    },
+    {
+      "scenario": "grade.great",
+      "slot": "reaction",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-grade.great:positive",
+        "legacy-grade.great:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Requires the final non-provisional Great label under the active classifier. No implication of uniqueness, defensive necessity or proof of a tactic."
+    },
+    {
+      "scenario": "grade.best",
+      "slot": "reaction",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-grade.best:positive",
+        "legacy-grade.best:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Requires the final non-provisional Best label. Do not describe the engine result as mathematical proof or suggest other moves were bad."
+    },
+    {
+      "scenario": "grade.excellent",
+      "slot": "reaction",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-grade.excellent:positive",
+        "legacy-grade.excellent:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Requires the final non-provisional Excellent label. No quantified comparison or tactical cause."
+    },
+    {
+      "scenario": "grade.good",
+      "slot": "reaction",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-grade.good:positive",
+        "legacy-grade.good:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Requires the final non-provisional Good label. No asserted plan, weakness or lost opportunity."
+    },
+    {
+      "scenario": "grade.mistake",
+      "slot": "reaction",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-grade.mistake:positive",
+        "legacy-grade.mistake:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Requires a final non-provisional Mistake label. Place after a separately supported lesson. Do not assert a particular cause."
+    },
+    {
+      "scenario": "grade.blunder",
+      "slot": "reaction",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-grade.blunder:positive",
+        "legacy-grade.blunder:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Requires a final non-provisional Blunder label. Do not assume a won game was thrown away or that the move lost a specific piece."
+    },
+    {
+      "scenario": "grade.miss",
+      "slot": "reaction",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-grade.miss:positive",
+        "legacy-grade.miss:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Requires the final non-provisional Miss label and exact distinct better opportunity for coaching composition. Does not imply what the opportunity won."
+    },
+    {
+      "scenario": "grade.catastrophe",
+      "slot": "reaction",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "blocked",
+      "priority": "P0",
+      "fixture_ids": [
+        "catastrophe:positive",
+        "catastrophe:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Future only. Require a final independently approved versioned Catastrophe label and separate proof if the card mentions a mating consequence. No new classification implied."
+    },
+    {
+      "scenario": "variation.stronger",
+      "slot": "comparison",
+      "surface": "experimental",
+      "scope": "engine-supported",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-variation.stronger:positive",
+        "legacy-variation.stronger:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Compare distinct moves from exactly the same root and perspective with comparable search inputs and a meaningful improvement. Do not claim uniqueness or proof."
+    },
+    {
+      "scenario": "variation.near-equivalent",
+      "slot": "comparison",
+      "surface": "experimental",
+      "scope": "engine-supported",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-variation.near-equivalent:positive",
+        "legacy-variation.near-equivalent:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Same-root comparison is inside the supported near-equivalence band. Do not imply moves lead to the same positions or share risks."
+    },
+    {
+      "scenario": "variation.find-preferred",
+      "slot": "comparison",
+      "surface": "experimental",
+      "scope": "engine-supported",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-variation.find-preferred:positive",
+        "legacy-variation.find-preferred:negative"
+      ],
+      "natural_slots": {},
+      "proof": "The experimental move matches the current analysis’s preferred move at the exact shared root. No absolute claim of uniqueness."
+    },
+    {
+      "scenario": "variation.improve-on-blunder",
+      "slot": "comparison",
+      "surface": "experimental",
+      "scope": "engine-supported",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-variation.improve-on-blunder:positive",
+        "legacy-variation.improve-on-blunder:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Require a final verified adverse stored classification and a comparable improving branch. Do not infer the game is saved."
+    },
+    {
+      "scenario": "variation.repeat-original-error",
+      "slot": "comparison",
+      "surface": "experimental",
+      "scope": "engine-supported",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-variation.repeat-original-error:positive",
+        "legacy-variation.repeat-original-error:negative"
+      ],
+      "natural_slots": {},
+      "proof": "The same verified missed resource or error is present in branch and original. Similar loss alone cannot support same-cause wording."
+    },
+    {
+      "scenario": "variation.insufficient-evidence",
+      "slot": "comparison",
+      "surface": "experimental",
+      "scope": "unresolved",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "variation-unknown:positive",
+        "variation-unknown:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Use only when a comparison was requested but same-root or search comparability fails. Any separately verified chess observation should take priority."
+    },
+    {
+      "scenario": "delivery.alternative-line",
+      "slot": "comparison",
+      "surface": "explain-prose",
+      "scope": "engine-supported",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-delivery.alternative-line:positive",
+        "legacy-delivery.alternative-line:negative"
+      ],
+      "natural_slots": {
+        "alternative_action_clause": {
+          "grammar": "Natural conditional clause describing the supported alternative, including could where necessary.",
+          "evidence": "compatible distinct same-root engine comparison"
+        }
+      },
+      "proof": "The alternative is a distinct compatible same-root searched choice. Its modal clause must be meaningful in context, and any outcome tie requires separate proof."
+    },
+    {
+      "scenario": "delivery.first-move-purpose",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-delivery.first-move-purpose:positive",
+        "legacy-delivery.first-move-purpose:negative"
+      ],
+      "natural_slots": {
+        "verified_observation_clause": {
+          "grammar": "Complete sentence-ready clause with explicit subject and finite verb, no terminal punctuation.",
+          "evidence": "route-specific observed board fact"
+        }
+      },
+      "proof": "State a concrete verified legal effect of the move. Describe an observed consequence rather than player intent. Exchange requires both actual captures or an explicit branch qualifier."
+    },
+    {
+      "scenario": "delivery.quiet-evidence",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-delivery.quiet-evidence:positive",
+        "legacy-delivery.quiet-evidence:negative"
+      ],
+      "natural_slots": {
+        "verified_observation_clause": {
+          "grammar": "Complete sentence-ready clause with explicit subject and finite verb, no terminal punctuation.",
+          "evidence": "route-specific observed board fact"
+        }
+      },
+      "proof": "Select a relevant exact board change such as piece guard, bishop ray or meaningful mobility. No filler in lieu of a supported observation."
+    },
+    {
+      "scenario": "delivery.tactical-connection",
+      "slot": "primary",
+      "surface": "explain-prose",
+      "scope": "conditional",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-zwischencheck:positive",
+        "legacy-zwischencheck:negative"
+      ],
+      "natural_slots": {
+        "conditional_payoff_clause": {
+          "grammar": "Complete clause with modal force as required; no terminal punctuation.",
+          "evidence": "same conditional branch and verified bounded consequence"
+        },
+        "conditional_reply_clause": {
+          "grammar": "Complete clause describing a legal hypothetical reply; no leading if and no terminal punctuation.",
+          "evidence": "exact same rooted conditional branch"
+        }
+      },
+      "proof": "One specific illustrated branch with legal causally connected action and consequence. A bare engine PV does not prove an unavoidable reply. Project exactly the supported relation."
+    },
+    {
+      "scenario": "narrative.advantage",
+      "slot": "turning-point",
+      "surface": "summary",
+      "scope": "engine-supported",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-narrative.advantage:positive",
+        "legacy-narrative.advantage:negative"
+      ],
+      "natural_slots": {
+        "current_event_clause": {
+          "grammar": "Complete natural clause about actual current event.",
+          "evidence": "legal replay and episode linkage if used with prior event"
+        }
+      },
+      "proof": "Require comparable chronological evaluations that confirm acquisition of an advantage. Actor direction belongs inside the named stage clause. Do not imply final victory."
+    },
+    {
+      "scenario": "narrative.equaliser",
+      "slot": "turning-point",
+      "surface": "summary",
+      "scope": "engine-supported",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-narrative.equaliser:positive",
+        "legacy-narrative.equaliser:negative"
+      ],
+      "natural_slots": {
+        "current_event_clause": {
+          "grammar": "Complete natural clause about actual current event.",
+          "evidence": "legal replay and episode linkage if used with prior event"
+        }
+      },
+      "proof": "Comparable assessments show the formerly worse side moving into the equal band. Keep outcome, causation and timeframe separate."
+    },
+    {
+      "scenario": "narrative.reversal",
+      "slot": "turning-point",
+      "surface": "summary",
+      "scope": "engine-supported",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-narrative.reversal:positive",
+        "legacy-narrative.reversal:negative"
+      ],
+      "natural_slots": {
+        "current_event_clause": {
+          "grammar": "Complete natural clause about actual current event.",
+          "evidence": "legal replay and episode linkage if used with prior event"
+        }
+      },
+      "proof": "Matched consecutive evidence shows a significant change in which side is favoured. The clause specifies direction without leading chronology."
+    },
+    {
+      "scenario": "narrative.reversals",
+      "slot": "character",
+      "surface": "summary",
+      "scope": "engine-supported",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-narrative.reversals:positive",
+        "legacy-narrative.reversals:negative"
+      ],
+      "natural_slots": {},
+      "proof": "At least two materially meaningful changes of lead in the recorded chronology. Do not identify pivotal SAN or imply anyone won."
+    },
+    {
+      "scenario": "narrative.balanced",
+      "slot": "character",
+      "surface": "summary",
+      "scope": "engine-supported",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-narrative.balanced:positive",
+        "legacy-narrative.balanced:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Adequate comparable search coverage supports sustained balance. No assertion of an unplayed draw or perfect moves."
+    },
+    {
+      "scenario": "narrative.comeback",
+      "slot": "character",
+      "surface": "summary",
+      "scope": "engine-supported",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-narrative.comeback:positive",
+        "legacy-narrative.comeback:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Earlier verified disadvantage, later significant reversal, and a verified result consistent with the comeback. Do not infer the player’s emotional state."
+    },
+    {
+      "scenario": "narrative.failed-conversion",
+      "slot": "character",
+      "surface": "summary",
+      "scope": "engine-supported",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-narrative.failed-conversion:positive",
+        "legacy-narrative.failed-conversion:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Verified sustained meaningful lead and recorded final draw or verified loss for the leader. Do not equate an engine advantage with forced win."
+    },
+    {
+      "scenario": "narrative.endgame-transition",
+      "slot": "character",
+      "surface": "summary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-narrative.endgame-transition:positive",
+        "legacy-narrative.endgame-transition:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Require a concrete verified material transition with exact chronology. State that the board simplified, without inferring exchange intent."
+    },
+    {
+      "scenario": "narrative.short-mate",
+      "slot": "closing",
+      "surface": "summary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-narrative.short-mate:positive",
+        "legacy-narrative.short-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "The recorded game ends in verified on-board checkmate with a verified short length. Earlier missed mating forecasts are a different claim."
+    },
+    {
+      "scenario": "opening.identified",
+      "slot": "opening",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-opening.identified:positive",
+        "legacy-opening.identified:negative"
+      ],
+      "natural_slots": {
+        "verified_observation_clause": {
+          "grammar": "Complete sentence-ready clause with explicit subject and finite verb, no terminal punctuation.",
+          "evidence": "route-specific observed board fact"
+        }
+      },
+      "proof": "Opening identification must be confirmed by known history or supported transposition. Project a concrete independently verified board feature for prose. Keep the name in the opening label."
+    },
+    {
+      "scenario": "opening.variation",
+      "slot": "opening",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "legacy-opening.variation:positive",
+        "legacy-opening.variation:negative"
+      ],
+      "natural_slots": {
+        "verified_observation_clause": {
+          "grammar": "Complete sentence-ready clause with explicit subject and finite verb, no terminal punctuation.",
+          "evidence": "route-specific observed board fact"
+        }
+      },
+      "proof": "Confirmed more specific opening branch, separate label. Coaching clause requires additionally verified position geometry and may not imply that the observed feature is exclusive to this branch."
+    },
+    {
+      "scenario": "mate.back-rank-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.back-rank-mate:positive",
+        "legacy-mate.back-rank-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "A rook or queen gives actual line mate along the king’s back rank, with the king’s own pieces blocking escape forward."
+    },
+    {
+      "scenario": "mate.smothered-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.smothered-mate:positive",
+        "legacy-mate.smothered-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual knight mate with the king’s own pieces occupying the adjacent squares. Exclude loose knight mates with external assistance on open flights."
+    },
+    {
+      "scenario": "mate.ladder-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.ladder-mate:positive",
+        "legacy-mate.ladder-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "An actual checkmate with two heavy pieces on parallel lines, one checking along an edge and the other controlling the inward route."
+    },
+    {
+      "scenario": "mate.arabian-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.arabian-mate:positive",
+        "legacy-mate.arabian-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual corner mate. The knight protects the adjacent checking rook and guards the other escape."
+    },
+    {
+      "scenario": "mate.anastasia-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.anastasia-mate:positive",
+        "legacy-mate.anastasia-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual edge mate with rook check, knight guarding both diagonals and a friendly blocker straight in front of the checked king."
+    },
+    {
+      "scenario": "mate.boden-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.boden-mate:positive",
+        "legacy-mate.boden-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual mating cage with opposite-coloured bishops, one checking and one covering an otherwise open exit, with at least two friendly blockers."
+    },
+    {
+      "scenario": "mate.epaulette-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.epaulette-mate:positive",
+        "legacy-mate.epaulette-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual queen check along an orthogonal line, with a friendly piece on each of the king’s two perpendicular neighbouring squares."
+    },
+    {
+      "scenario": "mate.dovetail-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.dovetail-mate:positive",
+        "legacy-mate.dovetail-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "A protected queen mates from the adjacent diagonal, with friendly blockers on the two orthogonal retreats away from the queen."
+    },
+    {
+      "scenario": "mate.greco-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.greco-mate:positive",
+        "legacy-mate.greco-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual corner mate. A rook gives line check along the edge; a bishop guards the open diagonal escape; a friendly piece blocks the other exit."
+    },
+    {
+      "scenario": "mate.morphy-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.morphy-mate:positive",
+        "legacy-mate.morphy-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual corner mate. The bishop gives diagonal check, a rook covers one orthogonal escape and a friendly piece occupies the other."
+    },
+    {
+      "scenario": "mate.hook-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.hook-mate:positive",
+        "legacy-mate.hook-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual rook mate with a knight guarding the adjacent rook, a pawn guarding the knight and a friendly pawn blocking a flight square."
+    },
+    {
+      "scenario": "mate.swallows-tail-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.swallows-tail-mate:positive",
+        "legacy-mate.swallows-tail-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "A guarded queen gives mate from an adjacent orthogonal square and friendly blockers occupy both diagonal retreats away from it."
+    },
+    {
+      "scenario": "mate.damiano-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.damiano-mate:positive",
+        "legacy-mate.damiano-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual queen mate from the adjacent rank against a corner king. A friendly pawn directly guards the queen’s square."
+    },
+    {
+      "scenario": "mate.lolli-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.lolli-mate:positive",
+        "legacy-mate.lolli-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual queen mate from the rank in front of the edge king, with an advanced pawn directly guarding the queen and multiple friendly blockers."
+    },
+    {
+      "scenario": "mate.suffocation-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.suffocation-mate:positive",
+        "legacy-mate.suffocation-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual knight mate and a bishop controlling otherwise open flight squares, with the king’s own pieces occupying the other exits."
+    },
+    {
+      "scenario": "mate.two-bishop-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.two-bishop-mate:positive",
+        "legacy-mate.two-bishop-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual two-bishop endgame mate. One bishop gives diagonal check and the second controls open flight geometry with their king helping control the remaining exits."
+    },
+    {
+      "scenario": "mate.bishop-knight-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.bishop-knight-mate:positive",
+        "legacy-mate.bishop-knight-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual bishop-and-knight endgame mate with verified assistance from the other minor piece and its king. Do not hard-code the checker."
+    },
+    {
+      "scenario": "mate.queen-knight-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.queen-knight-mate:positive",
+        "legacy-mate.queen-knight-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual queen mate. The knight guards an escape or protects the queen. Specific distinction requires a narrower typed projection."
+    },
+    {
+      "scenario": "mate.queen-bishop-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.queen-bishop-mate:positive",
+        "legacy-mate.queen-bishop-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual queen mate. The bishop guards an escape or protects the queen. Specific distinction requires a narrower typed projection."
+    },
+    {
+      "scenario": "mate.pawn-mate",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "legacy-mate.pawn-mate:positive",
+        "legacy-mate.pawn-mate:negative"
+      ],
+      "natural_slots": {},
+      "proof": "An actual unpromoted pawn gives the final check with no legal response. No suggestion it mates unaided."
+    },
+    {
+      "scenario": "delivery.quiet-evidence",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-5:positive",
+        "comparative-5:negative"
+      ],
+      "natural_slots": {
+        "attacker_np": {
+          "grammar": "Complete natural noun phrase with determiner, e.g. Your knight; no square or SAN.",
+          "evidence": "piece identity, role and ownership"
+        },
+        "target_np": {
+          "grammar": "Complete natural noun phrase, e.g. your queen, the bishop.",
+          "evidence": "verified target identity"
+        }
+      },
+      "proof": "The replay that develops the knight adds a guard to its own central pawn. A friendly pawn occupying an attacked square is defended in coaching prose."
+    },
+    {
+      "scenario": "delivery.quiet-evidence",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-17:positive",
+        "comparative-17:negative"
+      ],
+      "natural_slots": {
+        "target_np": {
+          "grammar": "Complete natural noun phrase, e.g. your queen, the bishop.",
+          "evidence": "verified target identity"
+        }
+      },
+      "proof": "The pawn move adds a guard to the advanced friendly pawn, which already had another guard before the move."
+    },
+    {
+      "scenario": "delivery.first-move-purpose",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-25:positive",
+        "comparative-25:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Replay actual castling, moving the king away from the centre and the rook toward the middle on the same rank. Do not imply safety or rook mobility until verified."
+    },
+    {
+      "scenario": "delivery.first-move-purpose",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-22:positive",
+        "comparative-22:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Replay the immediate legal recapture. Correctly identify the capturing knight and pawn taken. No whole-exchange claim."
+    },
+    {
+      "scenario": "delivery.first-move-purpose",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-24:positive",
+        "comparative-24:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Replay the immediate legal recapture. Correctly identify the bishop and knight taken. No net piece gain from this single event."
+    },
+    {
+      "scenario": "delivery.first-move-purpose",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-37:positive",
+        "comparative-37:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Replay actual queen capture by a knight. Do not imply the queen was free or the entire sequence gained a queen."
+    },
+    {
+      "scenario": "delivery.quiet-evidence",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-35:positive",
+        "comparative-35:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Confirm the legal bishop capture and two new enemy-queen attacks created by that move, one direct and one uncovered. No final material gain."
+    },
+    {
+      "scenario": "delivery.quiet-evidence",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-36:positive",
+        "comparative-36:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Two queen attackers persist after the bishop move; the moved bishop now attacks the opposing rook. Do not imply either capture is legal unless checked separately."
+    },
+    {
+      "scenario": "delivery.quiet-evidence",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-8:positive",
+        "comparative-8:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Replay that the pawn takes a pawn and attacks the opposing bishop as a new board relationship. No legal future capture or net gain claim."
+    },
+    {
+      "scenario": "position.development",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-12:positive",
+        "comparative-12:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Show the pawn move vacating a blocker on a friendly bishop's ray. Do not infer legal bishop moves or claim it was developed already."
+    },
+    {
+      "scenario": "delivery.quiet-evidence",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-14:positive",
+        "comparative-14:negative"
+      ],
+      "natural_slots": {},
+      "proof": "The pawn advances and newly attacks an opposing central pawn. Do not mention any later observed or hypothetical recovery."
+    },
+    {
+      "scenario": "delivery.quiet-evidence",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-29:positive",
+        "comparative-29:negative"
+      ],
+      "natural_slots": {},
+      "proof": "The knight move creates an attack on the opposing bishop. Neither the offensive outcome nor the knight’s overall safety is implied."
+    },
+    {
+      "scenario": "delivery.tactical-connection",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "conditional",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-6:positive",
+        "comparative-6:negative"
+      ],
+      "natural_slots": {},
+      "proof": "The proposed reply advances an opposing central pawn and introduces a geometric attack on the just-developed knight. No better-move or best-reply claim."
+    },
+    {
+      "scenario": "delivery.alternative-line",
+      "slot": "comparison",
+      "surface": "explain-prose",
+      "scope": "conditional",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-23:positive",
+        "comparative-23:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Demonstrated legal queen-exchange branch followed by a knight capture. The recapture response in the exchange is one legal example, with no strength comparison claimed."
+    },
+    {
+      "scenario": "delivery.tactical-connection",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "conditional",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-27:positive",
+        "comparative-27:negative"
+      ],
+      "natural_slots": {},
+      "proof": "From the board after the recorded knight move, a legal queen reply attacks the knight and rook. This is a branch example, not the actual reply or a material promise."
+    },
+    {
+      "scenario": "delivery.alternative-line",
+      "slot": "comparison",
+      "surface": "explain-prose",
+      "scope": "engine-supported",
+      "status": "evidence-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-28:positive",
+        "comparative-28:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Require exact rooted same-perspective engine support for a meaningful missed alternative and confirmed legal fork. The source fixtures prove geometry only pending paired comparison."
+    },
+    {
+      "scenario": "delivery.quiet-evidence",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-34:positive",
+        "comparative-34:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Exact event proves prior queen geometric guard, its disappearance, no friendly geometric guards remaining, and a legal opposing knight capture on the bishop. Do not infer net gain."
+    },
+    {
+      "scenario": "lifecycle.continued",
+      "slot": "consequence",
+      "surface": "explain-prose",
+      "scope": "verified",
+      "status": "evidence-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "comparative-40:positive",
+        "comparative-40:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Requires exact rooted recorded-only interval from the board before the queen capture to after the rook captures the knight. Include every capture in that window and conventional material accounting. Do not describe move 37 this way."
+    },
+    {
+      "scenario": "position.development",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-develop-knight:positive",
+        "c2-develop-knight:negative"
+      ],
+      "natural_slots": {
+        "piece_np": {
+          "grammar": "Complete natural noun phrase without coordinates.",
+          "evidence": "exact referenced piece"
+        }
+      },
+      "proof": "A knight leaves its original square for the first time in the opening and gains a geometric attack on at least one previously unattacked central square; no net central-control or safety claim.",
+      "negative": "Knight previously moved, merely returns home, or gains no central attack."
+    },
+    {
+      "scenario": "position.development",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-bishop-ray-cleared:positive",
+        "c2-bishop-ray-cleared:negative"
+      ],
+      "natural_slots": {
+        "piece_np": {
+          "grammar": "Complete natural noun phrase without coordinates.",
+          "evidence": "exact referenced piece"
+        }
+      },
+      "proof": "Actual friendly pawn vacates a blocking square and the same bishop gains at least one empty accessible square along that diagonal; distinguish geometric reach from legal/safe moves.",
+      "negative": "Pawn was not blocking that bishop, an intervening piece still blocks the same segment, or the bishop gains no empty square."
+    },
+    {
+      "scenario": "position.central-control",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-central-pawn-advance:positive",
+        "c2-central-pawn-advance:negative"
+      ],
+      "natural_slots": {
+        "piece_np": {
+          "grammar": "Complete natural noun phrase without coordinates.",
+          "evidence": "exact referenced piece"
+        }
+      },
+      "proof": "Moved pawn newly attacks at least one of the four central squares; no promise of secure occupation, net control or positive grade.",
+      "negative": "No newly attacked central square; attack existed before; adverse primary consequence outranks incidental coverage.",
+      "candidate3_note": "Narrow pawn newly attacks central square; distinct from the broader supported occupation-or-coverage route. Eight candidates kept outside exchange until exact route key can distinguish claim subtype."
+    },
+    {
+      "scenario": "delivery.quiet-evidence",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-reinforce-piece:positive",
+        "c2-reinforce-piece:negative"
+      ],
+      "natural_slots": {
+        "attacker_np": {
+          "grammar": "Complete natural noun phrase with determiner, e.g. Your knight; no square or SAN.",
+          "evidence": "piece identity, role and ownership"
+        },
+        "target_np": {
+          "grammar": "Complete natural noun phrase, e.g. your queen, the bishop.",
+          "evidence": "verified target identity"
+        }
+      },
+      "proof": "Stable friendly target was geometrically defended before and remains defended by a surviving prior guard; new distinct mover guard is present afterward; do not imply legal recapture.",
+      "negative": "Target previously undefended, only replaced a defender, or new relation is attack on enemy."
+    },
+    {
+      "scenario": "delivery.quiet-evidence",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-first-guard:positive",
+        "c2-first-guard:negative"
+      ],
+      "natural_slots": {
+        "attacker_np": {
+          "grammar": "Complete natural noun phrase with determiner, e.g. Your knight; no square or SAN.",
+          "evidence": "piece identity, role and ownership"
+        },
+        "target_np": {
+          "grammar": "Complete natural noun phrase, e.g. your queen, the bishop.",
+          "evidence": "verified target identity"
+        }
+      },
+      "proof": "Same friendly target has no geometric guards before and exactly the newly established mover guard after; never guarantee legal recapture.",
+      "negative": "Previously defended or target is enemy; stale identity; guard is from a different branch."
+    },
+    {
+      "scenario": "delivery.quiet-evidence",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-last-guard-lost:positive",
+        "c2-last-guard-lost:negative"
+      ],
+      "natural_slots": {
+        "defender_np": {
+          "grammar": "Complete natural noun phrase, e.g. your bishop.",
+          "evidence": "verified defensive duty"
+        },
+        "target_np": {
+          "grammar": "Complete natural noun phrase, e.g. your queen, the bishop.",
+          "evidence": "verified target identity"
+        },
+        "attacker_np": {
+          "grammar": "Complete natural noun phrase with determiner, e.g. Your knight; no square or SAN.",
+          "evidence": "piece identity, role and ownership"
+        }
+      },
+      "proof": "Mover was last geometric guard of same friendly target; moves away; zero guards remain; named opponent attacker has immediate legal capture of that target from exact post-move board. No profitability claim.",
+      "negative": "Any guard remains, target is changed, capture is illegal, or attacker on sibling branch."
+    },
+    {
+      "scenario": "position.open-file",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-rook-open-entry:positive",
+        "c2-rook-open-entry:negative"
+      ],
+      "natural_slots": {
+        "piece_np": {
+          "grammar": "Complete natural noun phrase without coordinates.",
+          "evidence": "exact referenced piece"
+        }
+      },
+      "proof": "Rook moves onto a pawn-free file from another file and newly attacks at least one empty square along it; no safe invasion or strength assertion.",
+      "negative": "Rook already on file, either pawn on file, no new empty-square ray or dominant adverse fact."
+    },
+    {
+      "scenario": "defence.luft",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "evidence-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-new-legal-king-flight:positive",
+        "c2-new-legal-king-flight:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Actual pawn move creates an adjacent king square currently empty and not enemy-attacked; legal king step must be established on a counterfactual same-side-to-move view consistent with check and pins; no guaranteed later mate prevention.",
+      "negative": "Square still occupied or attacked, king cannot legally move there, or only hypothetical future square."
+    },
+    {
+      "scenario": "endgame.king-support",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "geometric",
+      "status": "adapter-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-king-covers-pawn:positive",
+        "c2-king-covers-pawn:negative"
+      ],
+      "natural_slots": {
+        "target_np": {
+          "grammar": "Complete natural noun phrase, e.g. your queen, the bishop.",
+          "evidence": "verified target identity"
+        }
+      },
+      "proof": "Exact recorded king step in a verified endgame context adds geometric protection to the same friendly pawn; no promise of advance or promotion.",
+      "negative": "Pawn already guarded by king, wrong owner, opening or unknown phase."
+    },
+    {
+      "scenario": "defence.quiet-prophylaxis",
+      "slot": "primary",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "evidence-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-prevent-legal-capture:positive",
+        "c2-prevent-legal-capture:negative"
+      ],
+      "natural_slots": {
+        "target_np": {
+          "grammar": "Complete natural noun phrase, e.g. your queen, the bishop.",
+          "evidence": "verified target identity"
+        },
+        "attacker_np": {
+          "grammar": "Complete natural noun phrase with determiner, e.g. Your knight; no square or SAN.",
+          "evidence": "piece identity, role and ownership"
+        }
+      },
+      "proof": "Exact counterfactual before move opponent could legally capture stable target; after actual move same tracked attacker cannot legally capture same tracked target, both survive; distinguish prevented capture from prevented threat or all captures.",
+      "negative": "Attacker removed, target captured, capture still legal, or before comparison cannot be legally constructed."
+    },
+    {
+      "scenario": "lifecycle.executed",
+      "slot": "consequence",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "evidence-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-persistent-attack-capture:positive",
+        "c2-persistent-attack-capture:negative"
+      ],
+      "natural_slots": {
+        "attacker_np": {
+          "grammar": "Complete natural noun phrase with determiner, e.g. Your knight; no square or SAN.",
+          "evidence": "piece identity, role and ownership"
+        },
+        "target_np": {
+          "grammar": "Complete natural noun phrase, e.g. your queen, the bishop.",
+          "evidence": "verified target identity"
+        }
+      },
+      "proof": "Earlier actual same-ancestry attack interval starts before current ply; same attacker and target track IDs; relation survives through every intervening position until legal capture now; no claim of intent or gain.",
+      "negative": "Role-only match, interrupted ray, sibling line, a different attacker captures or target escapes."
+    },
+    {
+      "scenario": "lifecycle.continued",
+      "slot": "consequence",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "evidence-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-attack-restored:positive",
+        "c2-attack-restored:negative"
+      ],
+      "natural_slots": {
+        "attacker_np": {
+          "grammar": "Complete natural noun phrase with determiner, e.g. Your knight; no square or SAN.",
+          "evidence": "piece identity, role and ownership"
+        },
+        "target_np": {
+          "grammar": "Complete natural noun phrase, e.g. your queen, the bishop.",
+          "evidence": "verified target identity"
+        }
+      },
+      "proof": "Same stable tracks on actual ancestry, earlier geometric attack ended, at least one intervening position lacked relation, current move restores it; no claim of capture or purpose.",
+      "negative": "Continuous attack, role-only match, recorded future or sibling branch, target not attacked now."
+    },
+    {
+      "scenario": "lifecycle.continued",
+      "slot": "consequence",
+      "surface": "explain-prose",
+      "scope": "verified",
+      "status": "evidence-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "c2-historical-interval:positive",
+        "c2-historical-interval:negative"
+      ],
+      "natural_slots": {
+        "prior_event_clause": {
+          "grammar": "Complete past-tense clause referring to the same recorded or experimental prefix.",
+          "evidence": "exact historical event, relation interval and ancestry"
+        },
+        "actual_payoff_clause": {
+          "grammar": "Complete past-tense clause, no terminal punctuation.",
+          "evidence": "recorded outcome or proven transaction closure"
+        }
+      },
+      "proof": "Both clauses refer to exact same actual ancestry, stable event linkage and closed measured interval with all captures, promotions and standard piece values; no promise of future material or causal sacrifice without extra evidence.",
+      "negative": "Different branches, incomplete captures, omitted promotion, unknown endpoints or isolated capture labelled whole gain."
+    },
+    {
+      "scenario": "grade.book",
+      "slot": "reaction",
+      "surface": "ordinary",
+      "scope": "verified",
+      "status": "evidence-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-book-confirmed:positive",
+        "c2-book-confirmed:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Final Book classification and exact active-prefix match to versioned opening data; only reaction after separate supported lesson; not proof of best play.",
+      "negative": "Provisional label, transposition not validated, unrelated branch, or book source unavailable."
+    },
+    {
+      "scenario": "grade.forced",
+      "slot": "reaction",
+      "surface": "ordinary",
+      "scope": "legal",
+      "status": "evidence-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-forced-only-legal:positive",
+        "c2-forced-only-legal:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Final Forced classification and exactly one legal move before actual move, verified via complete legal enumeration; not all forced labels necessarily mean this.",
+      "negative": "Two legal moves, engine-only forced label or incomplete search."
+    },
+    {
+      "scenario": "grade.inaccuracy",
+      "slot": "reaction",
+      "surface": "ordinary",
+      "scope": "engine-supported",
+      "status": "evidence-needed",
+      "priority": "P0",
+      "fixture_ids": [
+        "c2-inaccuracy-comparison:positive",
+        "c2-inaccuracy-comparison:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Final non-provisional Inaccuracy label plus distinct compatible same-root stronger alternative; reaction only after separately supported substantive lesson.",
+      "negative": "Provisional or mismatched evaluations, no distinct better alternative, or important adverse evidence missing."
+    },
+    {
+      "scenario": "narrative.conversion",
+      "slot": "character",
+      "surface": "summary",
+      "scope": "verified",
+      "status": "evidence-needed",
+      "priority": "P1",
+      "fixture_ids": [
+        "c2-conversion-summary:positive",
+        "c2-conversion-summary:negative"
+      ],
+      "natural_slots": {},
+      "proof": "Sustained meaningful advantage for eventual winner under comparable chronological evaluation, no material reversal during claimed conversion, verified result and adequate coverage; no inference of intent or forced win.",
+      "negative": "Unknown result, reversal, insufficient comparable coverage, or advantage belongs to eventual loser."
+    }
+  ],
+  "future_interface": [
+    {
+      "priority": "P2",
+      "concept": "stable historical callbacks",
+      "status": "evidence-needed",
+      "slots": [
+        "prior_piece_np",
+        "prior_event_clause",
+        "current_event_clause",
+        "actual_payoff_clause"
+      ],
+      "scope": "verified",
+      "surfaces": [
+        "ordinary",
+        "explain-prose"
+      ],
+      "positive": "Replay unrelated moves between the earlier capture and completed recovery. The same branch and piece identity must persist.",
+      "negative": "Promoted and same-role replacement identities, sibling variation or recorded future; no callback."
+    },
+    {
+      "priority": "P3",
+      "concept": "clock context",
+      "status": "blocked",
+      "slots": [
+        "clock_context_clause"
+      ],
+      "scope": "verified",
+      "surfaces": [
+        "ordinary",
+        "explain-prose"
+      ],
+      "positive": "Exact recorded remaining clock, known control and meaningful comparison. Raw elapsed time stays distinct.",
+      "negative": "No comment for absent, future, conflicting or elapsed-only clock data, and no inference of psychology."
+    },
+    {
+      "priority": "P0",
+      "concept": "uncertainty and lifecycle fallback",
+      "status": "blocked",
+      "scope": "unresolved",
+      "surfaces": [
+        "ordinary",
+        "ordinary-announcement"
+      ],
+      "positive": "Unsupported explanation after checking for useful board facts. Preserve a shorter, restrained voice-specific fallback.",
+      "negative": "Uninterested silence, verified terminal interruption, or a valid factual proposition. Preserve the existing state machine."
+    }
+  ],
+  "candidate3_additional_requests": [
+    {
+      "priority": "P0",
+      "id": "central-pawn-narrow",
+      "scope": "geometric",
+      "proof": "Distinct route key/subtype for moved pawn newly attacking a central square; neither occupancy alone nor previously covered square qualifies.",
+      "positive": "Pawn move adds central attack",
+      "negative": "Pawn merely occupies centre; attack already present; wrong pawn",
+      "candidate_ids": [
+        "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-01",
+        "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-02",
+        "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-01",
+        "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-02",
+        "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-01",
+        "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-02",
+        "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-01",
+        "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-02"
+      ]
+    },
+    {
+      "priority": "P0",
+      "id": "connected-continuation",
+      "proof": "Verified attack episode with stable piece IDs; distinguish new, persistent, interrupted, restored, executed; no history from sibling or recorded future.",
+      "positive": "Exact same-ancestry attack persists before capture",
+      "negative": "Same role but different piece; branch divergence; missing interval"
+    },
+    {
+      "priority": "P0",
+      "id": "voice-reaction-salience",
+      "proof": "Viewer/mover and final grade available; do not celebrate a bad move for incidental positive geometry; allow negative and neutral reactions independently of slot facts.",
+      "positive": "Opponent tactical error and player opportunity with verified guard",
+      "negative": "Adverse move with incidental centre attack; provisional classification"
+    },
+    {
+      "priority": "P1",
+      "id": "secondary-discovered-attack",
+      "proof": "Natural attacker and complete target list; separate secondary ray from primary event and ensure composition does not repeat.",
+      "positive": "A distinct newly uncovered ray after direct event",
+      "negative": "Duplicate primary claim or lost target multiplicity"
+    }
+  ]
+}

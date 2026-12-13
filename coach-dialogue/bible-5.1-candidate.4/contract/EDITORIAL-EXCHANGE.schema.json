@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bible 5.1 proposed editorial exchange (not a runtime bank)",
+  "type": "object",
+  "required": [
+    "contract",
+    "source_commit",
+    "candidates"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": "bible51-editorial-contract/0.1"
+    },
+    "source_commit": {
+      "const": "09e671dfe59726ebea116654f0cb115fbbe142d7"
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "source_ids",
+          "scenario",
+          "voice",
+          "slot",
+          "surface",
+          "template",
+          "required_slots",
+          "scope",
+          "claims",
+          "positive_fixtures",
+          "negative_fixtures",
+          "status",
+          "approved",
+          "notes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "pattern": "^v5\\.1\\.[a-z0-9._-]+$"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "scenario": {
+            "type": "string",
+            "pattern": "^[a-z]+\\.[a-z-]+$"
+          },
+          "voice": {
+            "enum": [
+              "enthusiastic",
+              "analytical",
+              "uninterested",
+              "uninterested-but-interested"
+            ]
+          },
+          "slot": {
+            "enum": [
+              "primary",
+              "secondary",
+              "opening",
+              "continuation",
+              "consequence",
+              "comparison",
+              "reaction",
+              "character",
+              "turning-point",
+              "transition",
+              "closing"
+            ]
+          },
+          "surface": {
+            "enum": [
+              "ordinary",
+              "experimental",
+              "ordinary-announcement",
+              "explain-prose",
+              "summary"
+            ]
+          },
+          "template": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_slots": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "actor_subject",
+                "attacker_np",
+                "target_np",
+                "targets_np",
+                "defender_np",
+                "captured_np",
+                "piece_np",
+                "prior_piece_np",
+                "verified_observation_clause",
+                "conditional_reply_clause",
+                "conditional_payoff_clause",
+                "actual_payoff_clause",
+                "alternative_action_clause",
+                "prior_event_clause",
+                "current_event_clause",
+                "clock_context_clause",
+                "result_clause",
+                "finish_clause"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "scope": {
+            "enum": [
+              "geometric",
+              "legal",
+              "conditional",
+              "engine-supported",
+              "bounded",
+              "verified",
+              "unresolved"
+            ]
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "positive_fixtures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "negative_fixtures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "status": {
+            "enum": [
+              "compatible",
+              "adapter-needed",
+              "evidence-needed",
+              "blocked"
+            ]
+          },
+          "approved": {
+            "const": false
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
