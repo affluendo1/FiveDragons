@@ -98,7 +98,7 @@ For each predicate emit onset, maintenance without repeated commentary, challeng
 | Legal replay or checked reply | Specific legal option from that root | Claim that a response is forced from a single line |
 | Conditional or engine-supported line | “If” consequence or strongest measured alternative, with search provenance | Recorded history or exhaustive proof |
 | Bounded exhaustive result | Quantified result for the checked scope and horizon | Unbounded inevitability |
-| Recorded step | Exact actor, numbered SAN and actual effect | Intent or inevitability |
+| Recorded step | Exact actor and actual effect. Numbered SAN belongs in labelled technical evidence | Intent or inevitability |
 | Historical link | Same participant, uninterrupted relation or demonstrated dependency according to witnesses | Causation from chronology, similar notation or score movement |
 | Missing, contradictory or unresolved | Narrower verified fact or omit | Guessing missing placeholders |
 
@@ -106,16 +106,18 @@ Keep proof dimensions separate. A recorded fork can be geometrically verified wh
 
 ### Projection and grammar
 
-Extend the [runtime contract](coach-v5-runtime-contract.md) with a proposed internal history reference carrying `sourceEventId, priorPly, currentPly, subjectIds, relation, proofRefs, outcomePly?`. Resolve each reference against the view before projecting declared fields. Preserve `priorMove` formatting for numbered review moves versus branch SAN. Keep `payoffMove` legal SAN, `payoff` prose and `payoffSquare` the proven destination. Bind `defender` only for the witnessed role. Actor, beneficiary and viewer remain distinct. Never render internal status codes.
+Extend the [runtime contract](coach-v5-runtime-contract.md) with a proposed internal history reference carrying `sourceEventId, priorPly, currentPly, subjectIds, relation, proofRefs, outcomePly?`. Resolve each reference against the view before projecting declared fields. Keep `priorMove`, legal `payoffMove` and `payoffSquare` as internal or technical fields. Ordinary prose uses verified semantic roles and prior-event phrases. Legacy `payoff` prose requires re-realisation or validation before it can enter the ordinary card. Bind `defender` only for the witnessed role. Actor, beneficiary and viewer remain distinct. Never render internal status codes.
 
 Treat persistence, interruption followed by recurrence, and enabling a later move as different predicates. A dependency needs a before/after change, preserved intervening conditions and a demonstrated use. Require a separate approved route or explicit contract amendment for any newly permitted scope. Omit templates needing unavailable optional tokens. Deduplicate by episode, proposition, subject and time, then apply existing lexical checks. Keep a complete single explanation on failed composition.
 
 | Voice | Ordinary components / characters | Explain components / characters | Historical emphasis |
 | --- | --- | --- | --- |
-| Enthusiastic | 3 / 285 | 4 / 445 | Reward a well-timed connection |
+| Enthusiastic | 3 / 285 | 4 / 445 | Reward a well-timed connection when it simplifies the lesson |
 | Analytical | 4 / 345 | 5 / 510 | Identify mechanism and exact limitation |
 | Uninterested | 2 / 155 | 3 / 235 | One useful consequence, often no callback |
 | Uninterested but Interested | 3 / 250 | 4 / 390 | Dry reaction to an actual development |
+
+These character/component counts are existing upper bounds. Aim for one or two natural ordinary sentences with zero notation for all voices. Detailed Explain separates technical evidence from prose. [Coaching communication](roadmap-2.1-communication.md)
 
 Preserve the seeded departure, six-ply absence, terminal interruption and return. An explicit Explain request must not consume the schedule. Protect legacy special events, speaker perspective and rare draw logic.
 
@@ -134,7 +136,7 @@ Join the [canonical variants](../coach-dialogue/phase5/dialogue-library-v5.json)
 | Consequence slot | 333 | 52 | 32 | 188 |
 | Transition slot | 174 | 0 | 24 | 102 |
 
-Families overlap the slot breakdown. Remaining differences include other audit dispositions. Start with **84** disjoint slot candidates (28 + 32 + 24). The transitions split evenly across advantage, equaliser and reversal. Across the other two slots, 26 lifecycle candidates include eight allowed, eight prevented, four missed and three each continued and refuted. Review the tactical remainder for the precise mechanism, especially defender removal and temporary investment. A reasonable planning estimate is **a few dozen** potentially usable additions if roughly a quarter to half pass. This is a staffing assumption, with no minimum. Re-estimate after rendered review.
+Families overlap the slot breakdown. Remaining differences include other audit dispositions. The prior plan identified **84** disjoint slot candidates (28 + 32 + 24). The transitions split evenly across advantage, equaliser and reversal. Across the other two slots, 26 lifecycle candidates include eight allowed, eight prevented, four missed and three each continued and refuted. Review the tactical remainder for the precise mechanism, especially defender removal and temporary investment. Prioritise existing routes and proof projection in the rendered communication audit. Revisit these potential additions only where the surfaced lesson needs new wording.
 
 ### Contract decisions
 
@@ -145,12 +147,12 @@ Families overlap the slot breakdown. Remaining differences include other audit d
 
 ## Consumer views and restoration
 
-Keep **Show line | Explain | Next**, Return during demonstrations and Resume for experiments. No extra top-level control. Prototype historical playback within the existing Explain path only after text is useful alone.
+Keep **Show line | Explain | Next**, Return during demonstrations and Resume for experiments as an explicit action. Backward navigation reaching an unsaved branch root auto-resumes the recorded review. Home and Profile are separate shell views. [Application quality](roadmap-2.1-quality.md) Prototype historical playback within the existing Explain path only after text is useful alone.
 
 | Consumer | Evidence view and expected behaviour |
 | --- | --- |
-| Ordinary | Current decision with one earned reference. Mark any documented later outcome explicitly as retrospective |
-| Explain | Earlier numbered position, current change and optional actual conclusion. For long gaps show labelled snapshots with move numbers, never animate an illegal jump |
+| Ordinary | Current decision in one or two natural sentences with zero algebraic notation. Include an earned reference only if it clarifies the lesson. Mark documented later outcomes as retrospective |
+| Explain | Earlier position, current change and optional actual conclusion. Put technical move text in separately labelled evidence. For long gaps show labelled snapshots and avoid animating an illegal jump |
 | Show line | Separate engine path from its true root. Label a legal-only preview separately from a searched line |
 | Experiments | Shared prefix and current hypothetical suffix only. Support either colour, retry from an earlier ply via navigation and preserve loading/cancellation |
 | Summary | Completed original report, ordered significant links and documented result only |
@@ -175,4 +177,4 @@ Add future tests beside [intelligence fixtures](../tests/fixtures/intelligence) 
 | Fork before the actual payoff, play both sides, reopen sibling, cancel mid-search | Same final FEN via different paths, future interval end visible in prefix, stale verdict after Resume |
 | Reopen a 2.0 review and inspect late move first | Compare sequential, reverse, shuffled, reload and voice/viewer round trips. Check original PGN, accuracy, graph, cursor, annotations and summary |
 
-Freeze `qe6.pgn` at its documented depth-18 sequence of Catastrophe, Miss, Catastrophe, Best. Preserve `complete.pgn` comparisons including Good for Nd3+, Miss for Rxf5 and Best for Rxg1 at their recorded settings. Do not generalise those grades across depths.
+Freeze the existing `qe6.pgn` depth-18 results (Catastrophe, Miss, Catastrophe, Best) as a 2.0 baseline. Adjudicate any changes from the stricter Catastrophe policy. [Grading research](roadmap-2.1-engine.md#stricter-catastrophe-eligibility) Preserve `complete.pgn` comparisons including Good for Nd3+, Miss for Rxf5 and Best for Rxg1 at their recorded settings. Do not generalise those grades across depths.

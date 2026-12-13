@@ -1,6 +1,6 @@
 # BestMove chess intelligence roadmap
 
-[BestMove Chess 2.1 — The Connected Coach](docs/ROADMAP-2.1.md) covers evaluation reliability, classification calibration, tactical explanations and connected coaching following the comparative review of 2.0.0. The earlier development record follows below.
+[BestMove Chess 2.1 — The Connected Coach](docs/ROADMAP-2.1.md) prioritises notation-free conversational coaching, evaluation and grade calibration, review reliability, and Home with local and cross-platform public profiles. The earlier development record follows below.
 
 The openings, tactics, analytics and coaching work now share one development cycle. The previous planning-only roadmap is preserved on `docs/openings-and-tactics-roadmap`. The development branch is `development/chess-intelligence`. The final v5 writing submission is pinned in `coach-dialogue/phase5` for development.
 

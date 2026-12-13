@@ -107,3 +107,8 @@ These samples demonstrate sensitivity within a single pinned engine. They do not
 | 17…Qd7 vs …Qc6 or other verified defence | Identify the lost bishop defence and the exact duties retained by the suggested move | If the alternative leaves a different stronger tactic, stop at a supported narrower contrast |
 
 File this game as a diagnostic regression with holdout games separately frozen. Do not use its labels or prose preference counts as a tuning target. Record unknowns and collect the authentic PGN and full 2.0 trace during Phase 0. [Engine and grade research](roadmap-2.1-engine.md)
+
+
+## Great benchmark follow-up
+
+Retrieved the frozen [three-classifier audit](release/classifications.json) and counted 460 decisions from 14 games. It contains 29 Greats in v1.12.0, 31 in Phase 6.1 and two in the Phase 6.2 candidate. The per-ply changes show 27 of the original 29 became Best. This verifies the reported count on the same controlled inputs. It does not establish that each former award was deserved or estimate future game distributions. Independently annotate the downgraded decisions, both retained Greats and similar Best controls. Review the reported low-rated comparison separately because its searches and positions differ. Keep the 37-ply style comparison diagnostic and blind-test actual rendered ordinary and Explain output separately. [Classification research](roadmap-2.1-engine.md#broader-great-eligibility)
