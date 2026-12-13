@@ -22,13 +22,32 @@ function attacked(before, after, move) {
     !before.attackers(piece.square, move.color).includes(move.from));
 }
 
+// Exact post-move queen geometry, with the mover's identity carried from
+// its old square. This proves attacks, not profitable or forced captures.
+function newQueenPressure(before, after, move) {
+  const candidates = after.board().flat().filter(piece => piece?.color === other(move.color) && piece.type === 'q')
+    .map(target => {
+      const prior = before.get(target.square);
+      if (prior?.color !== target.color || prior.type !== 'q') return null;
+      const previous = new Set(before.attackers(target.square, move.color)
+        .map(square => square === move.from ? move.to : square));
+      const attackers = after.attackers(target.square, move.color)
+        .filter(square => !previous.has(square))
+        .map(square => ({ square, role: after.get(square).type, color: move.color,
+          relation: square === move.to ? 'direct' : 'discovered' }));
+      return { scope: 'geometric', target: { square: target.square, role: 'q', color: target.color }, attackers };
+    }).filter(pressure => pressure?.attackers.length);
+  // Without a uniquely identified target the square-free phrase is ambiguous.
+  return candidates.length === 1 ? candidates[0] : null;
+}
+
 function fork(before, continuation) {
   if (!continuation || continuation.played.captured) return null;
   const { board, played } = continuation;
   const hits = attacked(before, board, played);
   // A square-free description must distinguish the targets without guessing.
   if (new Set(hits.map(piece => piece.type)).size < 2) return null;
-  return { attacker: named(played.piece, played.color), targets: hits.map(piece => named(piece.type, piece.color)) };
+  return { attacker: named(played.promotion ?? played.piece, played.color), targets: hits.map(piece => named(piece.type, piece.color)) };
 }
 
 function fact(kind, scope, actor, branch, basis, fields = {}) {
@@ -83,9 +102,11 @@ export function coachProposition(move, { entry, previous, branch = 'recorded' } 
   if (played.captured) {
     const prior = replay(previous?.before, previous?.lan)?.played;
     const recapture = prior?.captured && prior.after === played.before && prior.to === played.to && prior.color === opponent;
+    const queenPressure = newQueenPressure(before, after, played);
     return create(recapture ? 'recapture' : 'capture', 'legal', {
       captured: named(played.captured, opponent),
-      queenAttacked: attacked(before, after, played).some(piece => piece.type === 'q'),
+      queenAttacked: Boolean(queenPressure) || attacked(before, after, played).some(piece => piece.type === 'q'),
+      ...(queenPressure && { queenPressure }),
     });
   }
   const actualFork = fork(before, actual);
@@ -141,7 +162,7 @@ export function naturalCoachArguments(proposition, viewer) {
 }
 
 export function realiseCoachProposition(proposition, viewer, voice) {
-  const { kind, actor, captured, queenAttacked, piece } = proposition;
+  const { kind, actor, captured, queenAttacked, queenPressure, piece } = proposition;
   const person = subject(actor, viewer), you = actor === viewer;
   const say = (second, third) => person + ' ' + (you ? second : third);
   const own = role => noun(named(role, actor), viewer, actor);
@@ -173,9 +194,18 @@ export function realiseCoachProposition(proposition, viewer, voice) {
     case 'capture':
     case 'recapture': {
       const recapture = kind === 'recapture';
-      return say(recapture ? 'recaptured ' : 'captured ', recapture ? 'recaptures ' : 'captures ') +
-        'the ' + roles[captured.role] + (queenAttacked && voice !== 'uninterested'
-          ? (you ? ' and put ' : ' and puts ') + their('q') + ' under pressure.' : '.');
+      const capture = say(recapture ? 'recaptured ' : 'captured ', recapture ? 'recaptures ' : 'captures ') +
+        'the ' + roles[captured.role];
+      if (voice === 'uninterested') return capture + '.';
+      const count = queenPressure?.scope === 'geometric' ? queenPressure.attackers.length : 0;
+      if (count >= 2) {
+        const attacks = (count === 2 ? 'two' : 'several') + ' new attacks on ' + their('q');
+        if (voice === 'uninterested-but-interested') return capture + '. ' + capitalise(attacks) + ', too.';
+        return (voice === 'enthusiastic' ? 'Nice! ' : '') + capture +
+          (you ? ' and created ' : ' and creates ') + attacks + '.';
+      }
+      return capture + (queenAttacked
+        ? (you ? ' and put ' : ' and puts ') + their('q') + ' under pressure.' : '.');
     }
     case 'castle': return say('castled and brought ', 'castles and brings ') + own('r') + ' closer to the centre.';
     case 'check': return say('gave check.', 'gives check.');
