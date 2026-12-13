@@ -42,7 +42,7 @@ const rows=ids.map(id=>{
   return {id,scenario:v.scenario,voice:v.voice,slot:v.slot,consumer:g.consumer,context:g.context??'any supported',
     template:v.template,render:render.render,partners:render.parts.filter(p=>p!==id).join(' '),
     scope:g.scope,tense:g.tense,claims:g.claims.join(' '),requires:g.requires?.join(' '),excludes:g.excludes?.join(' '),
-    evidence:records.find(r=>r.id===id).evidence,positive:g.fixtures[0],negative:g.fixtures[1],
+    evidence:assessment.use ? assessment.reason : records.find(r=>r.id===id).evidence,positive:g.fixtures[0],negative:g.fixtures[1],
     earlier:before.get(id)??'new',AI:assessment.decision,reason:assessment.reason,
     original:old.template,priorRevision:edit?.revised,priorReason:edit?.reason,originalFingerprint:fingerprint(old),
     stagedFingerprint:g.fingerprint,proposedFingerprint:guard.fingerprint,input:key};

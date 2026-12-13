@@ -649,6 +649,10 @@ function drawAnalysis() {
     spectrumExpanded = false;
     tacticPreview = null;
     clearTimeout(tacticTimer);
+  } else {
+    // The native toggle event is deferred. A fresh engine frame can replace
+    // the details element before that event fires, so read its live state.
+    spectrumExpanded = spectrumStack.querySelector('.spectrum-ranked')?.open ?? spectrumExpanded;
   }
   const side = hand.turn() === 'w' ? 1 : -1;
   const lines = view.lines ?? [];
@@ -825,7 +829,9 @@ function drawSpectrum(container, fen) {
     spectrumExpanded = expanded.open;
     showMoves();
   });
-  expanded.append(create('summary', '', 'Compare all ' + scan.field.length + ' scored moves'));
+  const summary = create('summary', '', 'Compare all ' + scan.field.length + ' scored moves');
+  summary.dataset.focusCode = 'ranked-moves';
+  expanded.append(summary);
   showMoves();
   container.append(expanded);
 }

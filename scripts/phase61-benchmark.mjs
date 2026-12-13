@@ -61,6 +61,13 @@ const stress=[generate('short',18,2,'capture'),generate('quiet',88,14,'quiet'),
   generate('trades',80,1,'capture'),generate('acceptable',110,60,'mixed'),
   generate('mistakes',84,3,'errors'),generate('late',160,45,'mixed'),
   generate('rook ending',148,15,'quiet','1r4k1/5pp1/8/8/8/8/5PP1/1R4K1 w - - 0 1')];
+// Separate observed workload choices from isolated proof-fixture renders.
+const reach={};
+function countUse(id,session,kind){
+  if(!release)return;
+  const counts=(reach[id]??={})[session]??={eligible:0,selected:0};
+  counts[kind]++;
+}
 const cohortIDs={},times={},metrics={},examples={},samples={},summaryIDs=new Set(),observed=new Set(),uses={};
 function time(name,fn){
   const start=performance.now(),r=fn();
@@ -77,7 +84,10 @@ function session(set,mode,voice,length) {
   const seen=[],keys=new Set(),starts=new Set(),forms=new Set(),facts=new Set(),jokes=new Set(),texts=new Set();
   const base=set+'/'+mode;
   const groups=[base,base+'/'+voice,base+'/'+(length<60?'short':length<=120?'typical':'long')].map(group);
-  const observe=d=>{for(const x of d?.eligible??[]) for(const g of groups)g.eligible.add(x.id)};
+  const observe=d=>{for(const x of d?.eligible??[]){
+    countUse(x.id,base,'eligible');
+    for(const g of groups)g.eligible.add(x.id);
+  }};
   function read(m,original) {
     if(!m||m.silent)return;
     const s=signature(m.text),parts=m.components??[],selected=ids(m);
@@ -113,7 +123,7 @@ function session(set,mode,voice,length) {
       if(flags.reusedID||flags.exact) inc(g.causes,m.reuse||parts.find(c=>c.reuse)?.reuse||
         (source==='local'?'fixed board wording':source==='v5'?'same rendered text or constrained choice':'specialised or fixed fallback'));
     }
-    for(const id of selected)inc(uses,id);
+    for(const id of selected){inc(uses,id);countUse(id,base,'selected');}
     if(pattern) forms.add(pattern);
     if(humorous)jokes.add(s.shape);
     for(const id of all) keys.add(id);
@@ -135,6 +145,7 @@ for(const [set,list] of [['controlled',controlled],['stress',stress]])for(const 
     if(ids(summary).length)data.served++;
     for(const id of ids(summary)){
       summaryIDs.add(id);
+      countUse(id,set+'/summary','selected');
       (cohortIDs[set]??=new Set()).add(id);
     }
     sample([name,v,'summary'].join('/'),summary);
@@ -206,7 +217,7 @@ function retained(){
   const delta=process.memoryUsage().heapUsed-start;
   return {bytes:delta,plies:plan.messages.length,exposedGC:!!global.gc};
 }
-const report={packageHash,summaries,mode:staged.mode,compileMs,retained:retained(),cohorts:Object.fromEntries(Object.entries(cohortIDs).map(([k,v])=>[k,[...v].sort()])),stage:artifact.compiled.length,routes:production?policy.allowlist.length:enabled.length,metrics,times,summaryIDs:[...summaryIDs].sort(),
+const report={packageHash,...(release&&{reach}),summaries,mode:staged.mode,compileMs,retained:retained(),cohorts:Object.fromEntries(Object.entries(cohortIDs).map(([k,v])=>[k,[...v].sort()])),stage:artifact.compiled.length,routes:production?policy.allowlist.length:enabled.length,metrics,times,summaryIDs:[...summaryIDs].sort(),
   allObserved:[...new Set([...summaryIDs,...observed])].sort(),uses};
 for(const k of ['default/ordinary','controlled/ordinary','controlled/explain','stress/ordinary','stress/explain','branches/experiment']){
  const g=metrics[k];console.log(k,g.calls,g.served,g.multi,g.unique,g.exact,g.template,g.reusedID,g.intro,g.last8);

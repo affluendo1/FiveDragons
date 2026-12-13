@@ -1,32 +1,32 @@
 {
   "totals": {
-    "proposed": 1125,
+    "proposed": 1509,
     "needs bridge": 1398,
-    "needs use and fixture review": 837,
-    "editorial hold": 33,
-    "needs prose review": 37,
+    "needs use and fixture review": 481,
+    "editorial hold": 24,
+    "needs prose review": 18,
     "preserve v4.2": 595,
     "defer consumer": 33
   },
   "groups": {
     "reserve outside initial scope": {
       "recommend": 392,
-      "revise": 134,
-      "hold": 22
+      "revise": 139,
+      "hold": 17
     },
     "new": {
-      "revise": 8,
-      "recommend": 23
+      "revise": 315,
+      "recommend": 91
     },
     "recommend": {
       "recommend": 262,
-      "revise": 44,
-      "hold": 5
+      "revise": 46,
+      "hold": 3
     },
     "hold for wider composition review": {
-      "revise": 61,
+      "revise": 63,
       "recommend": 114,
-      "hold": 5
+      "hold": 3
     },
     "hold for vocabulary and qualifications": {
       "revise": 21,
@@ -111,8 +111,8 @@
     ],
     [
       "v5.tactical.fork.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.tactical.fork.analytical.003",
@@ -151,8 +151,8 @@
     ],
     [
       "v5.tactical.fork.analytical.010",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Explain replays a specific reply and a capture of one of the original targets by the same attacker."
     ],
     [
       "v5.tactical.fork.analytical.p4-001",
@@ -161,8 +161,8 @@
     ],
     [
       "v5.tactical.fork.analytical.p4-002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.tactical.fork.analytical.p4-003",
@@ -206,8 +206,8 @@
     ],
     [
       "v5.tactical.fork.uninterested.008",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Explain replays a specific reply and a capture of one of the original targets by the same attacker."
     ],
     [
       "v5.tactical.fork.uninterested.009",
@@ -266,13 +266,13 @@
     ],
     [
       "v5.tactical.fork.uninterested-but-interested.008",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Explain replays a specific reply and a capture of one of the original targets by the same attacker."
     ],
     [
       "v5.tactical.fork.uninterested-but-interested.009",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Explain replays a specific reply and a capture of one of the original targets by the same attacker."
     ],
     [
       "v5.tactical.fork.uninterested-but-interested.p4-001",
@@ -286,8 +286,8 @@
     ],
     [
       "v5.tactical.fork.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Explain replays a specific reply and a capture of one of the original targets by the same attacker."
     ],
     [
       "v5.tactical.royal-fork.enthusiastic.001",
@@ -771,8 +771,8 @@
     ],
     [
       "v5.tactical.relative-pin.enthusiastic.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.tactical.relative-pin.enthusiastic.003",
@@ -856,8 +856,8 @@
     ],
     [
       "v5.tactical.relative-pin.uninterested-but-interested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.tactical.relative-pin.uninterested-but-interested.003",
@@ -871,8 +871,8 @@
     ],
     [
       "v5.tactical.relative-pin.uninterested-but-interested.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.tactical.relative-pin.uninterested-but-interested.006",
@@ -1016,13 +1016,13 @@
     ],
     [
       "v5.tactical.discovered-attack.enthusiastic.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The recorded offer reveals a new attack by the same stationary piece that completes the recovery."
     ],
     [
       "v5.tactical.discovered-attack.enthusiastic.006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The recorded offer reveals a new attack by the same stationary piece that completes the recovery."
     ],
     [
       "v5.tactical.discovered-attack.enthusiastic.007",
@@ -1041,8 +1041,8 @@
     ],
     [
       "v5.tactical.discovered-attack.enthusiastic.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The recorded offer reveals a new attack by the same stationary piece that completes the recovery."
     ],
     [
       "v5.tactical.discovered-attack.enthusiastic.p4-002",
@@ -1071,8 +1071,8 @@
     ],
     [
       "v5.tactical.discovered-attack.analytical.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The recorded offer reveals a new attack by the same stationary piece that completes the recovery."
     ],
     [
       "v5.tactical.discovered-attack.analytical.005",
@@ -1166,8 +1166,8 @@
     ],
     [
       "v5.tactical.discovered-attack.uninterested-but-interested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The recorded offer reveals a new attack by the same stationary piece that completes the recovery."
     ],
     [
       "v5.tactical.discovered-attack.uninterested-but-interested.003",
@@ -1366,8 +1366,8 @@
     ],
     [
       "v5.tactical.double-check.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Verified legal countercheck, double check or queen promotion. No engine conclusion."
     ],
     [
       "v5.tactical.double-check.analytical.003",
@@ -1451,13 +1451,13 @@
     ],
     [
       "v5.tactical.remove-defender.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The first capture removes a guard of the later capture square. Only this reply and follow-up are illustrated."
     ],
     [
       "v5.tactical.remove-defender.enthusiastic.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The first capture removes a guard of the later capture square. Only this reply and follow-up are illustrated."
     ],
     [
       "v5.tactical.remove-defender.enthusiastic.003",
@@ -1466,8 +1466,8 @@
     ],
     [
       "v5.tactical.remove-defender.enthusiastic.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The first capture removes a guard of the later capture square. Only this reply and follow-up are illustrated."
     ],
     [
       "v5.tactical.remove-defender.enthusiastic.005",
@@ -1491,8 +1491,8 @@
     ],
     [
       "v5.tactical.remove-defender.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The first capture removes a guard of the later capture square. Only this reply and follow-up are illustrated."
     ],
     [
       "v5.tactical.remove-defender.analytical.002",
@@ -1501,13 +1501,13 @@
     ],
     [
       "v5.tactical.remove-defender.analytical.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The first capture removes a guard of the later capture square. Only this reply and follow-up are illustrated."
     ],
     [
       "v5.tactical.remove-defender.analytical.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The first capture removes a guard of the later capture square. Only this reply and follow-up are illustrated."
     ],
     [
       "v5.tactical.remove-defender.analytical.005",
@@ -1526,13 +1526,13 @@
     ],
     [
       "v5.tactical.remove-defender.analytical.p4-002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The first capture removes a guard of the later capture square. Only this reply and follow-up are illustrated."
     ],
     [
       "v5.tactical.remove-defender.uninterested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The first capture removes a guard of the later capture square. Only this reply and follow-up are illustrated."
     ],
     [
       "v5.tactical.remove-defender.uninterested.002",
@@ -1541,8 +1541,8 @@
     ],
     [
       "v5.tactical.remove-defender.uninterested.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The first capture removes a guard of the later capture square. Only this reply and follow-up are illustrated."
     ],
     [
       "v5.tactical.remove-defender.uninterested.004",
@@ -1571,18 +1571,18 @@
     ],
     [
       "v5.tactical.remove-defender.uninterested-but-interested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The first capture removes a guard of the later capture square. Only this reply and follow-up are illustrated."
     ],
     [
       "v5.tactical.remove-defender.uninterested-but-interested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The first capture removes a guard of the later capture square. Only this reply and follow-up are illustrated."
     ],
     [
       "v5.tactical.remove-defender.uninterested-but-interested.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The first capture removes a guard of the later capture square. Only this reply and follow-up are illustrated."
     ],
     [
       "v5.tactical.remove-defender.uninterested-but-interested.004",
@@ -1606,8 +1606,8 @@
     ],
     [
       "v5.tactical.remove-defender.uninterested-but-interested.p4-002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The first capture removes a guard of the later capture square. Only this reply and follow-up are illustrated."
     ],
     [
       "v5.tactical.pinned-defender.enthusiastic.001",
@@ -1776,13 +1776,13 @@
     ],
     [
       "v5.tactical.zwischencheck.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "An immediate legal recapture is delayed by a check. The illustrated answer leaves the later recapture legal."
     ],
     [
       "v5.tactical.zwischencheck.enthusiastic.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "An immediate legal recapture is delayed by a check. The illustrated answer leaves the later recapture legal."
     ],
     [
       "v5.tactical.zwischencheck.enthusiastic.003",
@@ -1806,8 +1806,8 @@
     ],
     [
       "v5.tactical.zwischencheck.enthusiastic.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "An immediate legal recapture is delayed by a check. The illustrated answer leaves the later recapture legal."
     ],
     [
       "v5.tactical.zwischencheck.enthusiastic.p4-002",
@@ -1816,13 +1816,13 @@
     ],
     [
       "v5.tactical.zwischencheck.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "An immediate legal recapture is delayed by a check. The illustrated answer leaves the later recapture legal."
     ],
     [
       "v5.tactical.zwischencheck.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "An immediate legal recapture is delayed by a check. The illustrated answer leaves the later recapture legal."
     ],
     [
       "v5.tactical.zwischencheck.analytical.003",
@@ -1831,13 +1831,13 @@
     ],
     [
       "v5.tactical.zwischencheck.analytical.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "An immediate legal recapture is delayed by a check. The illustrated answer leaves the later recapture legal."
     ],
     [
       "v5.tactical.zwischencheck.analytical.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "An immediate legal recapture is delayed by a check. The illustrated answer leaves the later recapture legal."
     ],
     [
       "v5.tactical.zwischencheck.analytical.006",
@@ -1856,13 +1856,13 @@
     ],
     [
       "v5.tactical.zwischencheck.uninterested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "An immediate legal recapture is delayed by a check. The illustrated answer leaves the later recapture legal."
     ],
     [
       "v5.tactical.zwischencheck.uninterested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "An immediate legal recapture is delayed by a check. The illustrated answer leaves the later recapture legal."
     ],
     [
       "v5.tactical.zwischencheck.uninterested.003",
@@ -1871,8 +1871,8 @@
     ],
     [
       "v5.tactical.zwischencheck.uninterested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "An immediate legal recapture is delayed by a check. The illustrated answer leaves the later recapture legal."
     ],
     [
       "v5.tactical.zwischencheck.uninterested.005",
@@ -1886,8 +1886,8 @@
     ],
     [
       "v5.tactical.zwischencheck.uninterested-but-interested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "An immediate legal recapture is delayed by a check. The illustrated answer leaves the later recapture legal."
     ],
     [
       "v5.tactical.zwischencheck.uninterested-but-interested.002",
@@ -1896,8 +1896,8 @@
     ],
     [
       "v5.tactical.zwischencheck.uninterested-but-interested.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "An immediate legal recapture is delayed by a check. The illustrated answer leaves the later recapture legal."
     ],
     [
       "v5.tactical.zwischencheck.uninterested-but-interested.004",
@@ -1906,8 +1906,8 @@
     ],
     [
       "v5.tactical.zwischencheck.uninterested-but-interested.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "An immediate legal recapture is delayed by a check. The illustrated answer leaves the later recapture legal."
     ],
     [
       "v5.tactical.zwischencheck.uninterested-but-interested.006",
@@ -1916,8 +1916,8 @@
     ],
     [
       "v5.tactical.zwischencheck.uninterested-but-interested.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "An immediate legal recapture is delayed by a check. The illustrated answer leaves the later recapture legal."
     ],
     [
       "v5.tactical.zwischencheck.uninterested-but-interested.p4-002",
@@ -1926,8 +1926,8 @@
     ],
     [
       "v5.tactical.temporary-sacrifice.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Recorded acceptance and recapture through the same newly opened ray. Never project this past tense onto a preview."
     ],
     [
       "v5.tactical.temporary-sacrifice.enthusiastic.002",
@@ -1941,8 +1941,8 @@
     ],
     [
       "v5.tactical.temporary-sacrifice.enthusiastic.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Recorded acceptance and recapture through the same newly opened ray. Never project this past tense onto a preview."
     ],
     [
       "v5.tactical.temporary-sacrifice.enthusiastic.005",
@@ -1961,8 +1961,8 @@
     ],
     [
       "v5.tactical.temporary-sacrifice.enthusiastic.008",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Recorded acceptance and recapture through the same newly opened ray. Never project this past tense onto a preview."
     ],
     [
       "v5.tactical.temporary-sacrifice.enthusiastic.p4-001",
@@ -1971,18 +1971,18 @@
     ],
     [
       "v5.tactical.temporary-sacrifice.enthusiastic.p4-002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Recorded acceptance and recapture through the same newly opened ray. Never project this past tense onto a preview."
     ],
     [
       "v5.tactical.temporary-sacrifice.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Recorded acceptance and recapture through the same newly opened ray. Never project this past tense onto a preview."
     ],
     [
       "v5.tactical.temporary-sacrifice.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Recorded acceptance and recapture through the same newly opened ray. Never project this past tense onto a preview."
     ],
     [
       "v5.tactical.temporary-sacrifice.analytical.003",
@@ -1991,8 +1991,8 @@
     ],
     [
       "v5.tactical.temporary-sacrifice.analytical.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Recorded acceptance and recapture through the same newly opened ray. Never project this past tense onto a preview."
     ],
     [
       "v5.tactical.temporary-sacrifice.analytical.005",
@@ -2011,8 +2011,8 @@
     ],
     [
       "v5.tactical.temporary-sacrifice.analytical.008",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Recorded acceptance and recapture through the same newly opened ray. Never project this past tense onto a preview."
     ],
     [
       "v5.tactical.temporary-sacrifice.analytical.p4-001",
@@ -2026,8 +2026,8 @@
     ],
     [
       "v5.tactical.temporary-sacrifice.uninterested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Recorded acceptance and recapture through the same newly opened ray. Never project this past tense onto a preview."
     ],
     [
       "v5.tactical.temporary-sacrifice.uninterested.002",
@@ -2066,13 +2066,13 @@
     ],
     [
       "v5.tactical.temporary-sacrifice.uninterested.p4-002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Recorded acceptance and recapture through the same newly opened ray. Never project this past tense onto a preview."
     ],
     [
       "v5.tactical.temporary-sacrifice.uninterested-but-interested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Recorded acceptance and recapture through the same newly opened ray. Never project this past tense onto a preview."
     ],
     [
       "v5.tactical.temporary-sacrifice.uninterested-but-interested.002",
@@ -2081,8 +2081,8 @@
     ],
     [
       "v5.tactical.temporary-sacrifice.uninterested-but-interested.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Recorded acceptance and recapture through the same newly opened ray. Never project this past tense onto a preview."
     ],
     [
       "v5.tactical.temporary-sacrifice.uninterested-but-interested.004",
@@ -2111,8 +2111,8 @@
     ],
     [
       "v5.tactical.temporary-sacrifice.uninterested-but-interested.p4-002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Recorded acceptance and recapture through the same newly opened ray. Never project this past tense onto a preview."
     ],
     [
       "v5.tactical.material-offer.enthusiastic.001",
@@ -2351,13 +2351,13 @@
     ],
     [
       "v5.tactical.overloading.enthusiastic.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The same defender covers two duties. After the illustrated recapture the second target can be taken."
     ],
     [
       "v5.tactical.overloading.enthusiastic.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The same defender covers two duties. After the illustrated recapture the second target can be taken."
     ],
     [
       "v5.tactical.overloading.enthusiastic.004",
@@ -2381,8 +2381,8 @@
     ],
     [
       "v5.tactical.overloading.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The same defender covers two duties. After the illustrated recapture the second target can be taken."
     ],
     [
       "v5.tactical.overloading.analytical.002",
@@ -2401,8 +2401,8 @@
     ],
     [
       "v5.tactical.overloading.analytical.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The same defender covers two duties. After the illustrated recapture the second target can be taken."
     ],
     [
       "v5.tactical.overloading.analytical.006",
@@ -2421,8 +2421,8 @@
     ],
     [
       "v5.tactical.overloading.uninterested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The same defender covers two duties. After the illustrated recapture the second target can be taken."
     ],
     [
       "v5.tactical.overloading.uninterested.003",
@@ -2436,8 +2436,8 @@
     ],
     [
       "v5.tactical.overloading.uninterested.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The same defender covers two duties. After the illustrated recapture the second target can be taken."
     ],
     [
       "v5.tactical.overloading.uninterested.006",
@@ -2461,8 +2461,8 @@
     ],
     [
       "v5.tactical.overloading.uninterested-but-interested.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The same defender covers two duties. After the illustrated recapture the second target can be taken."
     ],
     [
       "v5.tactical.overloading.uninterested-but-interested.004",
@@ -2471,13 +2471,13 @@
     ],
     [
       "v5.tactical.overloading.uninterested-but-interested.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The same defender covers two duties. After the illustrated recapture the second target can be taken."
     ],
     [
       "v5.tactical.overloading.uninterested-but-interested.006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The same defender covers two duties. After the illustrated recapture the second target can be taken."
     ],
     [
       "v5.tactical.overloading.uninterested-but-interested.007",
@@ -2496,13 +2496,13 @@
     ],
     [
       "v5.tactical.deflection.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The illustrated reply moves a defender off its previous duty. The next capture is legal, without a forced material claim."
     ],
     [
       "v5.tactical.deflection.enthusiastic.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The illustrated reply moves a defender off its previous duty. The next capture is legal, without a forced material claim."
     ],
     [
       "v5.tactical.deflection.enthusiastic.003",
@@ -2521,8 +2521,8 @@
     ],
     [
       "v5.tactical.deflection.enthusiastic.006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The illustrated reply moves a defender off its previous duty. The next capture is legal, without a forced material claim."
     ],
     [
       "v5.tactical.deflection.enthusiastic.007",
@@ -2531,8 +2531,8 @@
     ],
     [
       "v5.tactical.deflection.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The illustrated reply moves a defender off its previous duty. The next capture is legal, without a forced material claim."
     ],
     [
       "v5.tactical.deflection.analytical.002",
@@ -2541,13 +2541,13 @@
     ],
     [
       "v5.tactical.deflection.analytical.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The illustrated reply moves a defender off its previous duty. The next capture is legal, without a forced material claim."
     ],
     [
       "v5.tactical.deflection.analytical.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The illustrated reply moves a defender off its previous duty. The next capture is legal, without a forced material claim."
     ],
     [
       "v5.tactical.deflection.analytical.005",
@@ -2561,8 +2561,8 @@
     ],
     [
       "v5.tactical.deflection.uninterested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The illustrated reply moves a defender off its previous duty. The next capture is legal, without a forced material claim."
     ],
     [
       "v5.tactical.deflection.uninterested.002",
@@ -2571,8 +2571,8 @@
     ],
     [
       "v5.tactical.deflection.uninterested.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The illustrated reply moves a defender off its previous duty. The next capture is legal, without a forced material claim."
     ],
     [
       "v5.tactical.deflection.uninterested.004",
@@ -2591,13 +2591,13 @@
     ],
     [
       "v5.tactical.deflection.uninterested-but-interested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The illustrated reply moves a defender off its previous duty. The next capture is legal, without a forced material claim."
     ],
     [
       "v5.tactical.deflection.uninterested-but-interested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The illustrated reply moves a defender off its previous duty. The next capture is legal, without a forced material claim."
     ],
     [
       "v5.tactical.deflection.uninterested-but-interested.003",
@@ -2606,8 +2606,8 @@
     ],
     [
       "v5.tactical.deflection.uninterested-but-interested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The illustrated reply moves a defender off its previous duty. The next capture is legal, without a forced material claim."
     ],
     [
       "v5.tactical.deflection.uninterested-but-interested.005",
@@ -2616,8 +2616,8 @@
     ],
     [
       "v5.tactical.deflection.uninterested-but-interested.006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The illustrated reply moves a defender off its previous duty. The next capture is legal, without a forced material claim."
     ],
     [
       "v5.tactical.deflection.uninterested-but-interested.007",
@@ -2626,8 +2626,8 @@
     ],
     [
       "v5.tactical.interference.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A legal move blocks a slider defending the named target through the sample reply. The capture is conditional."
     ],
     [
       "v5.tactical.interference.enthusiastic.002",
@@ -2646,8 +2646,8 @@
     ],
     [
       "v5.tactical.interference.enthusiastic.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A legal move blocks a slider defending the named target through the sample reply. The capture is conditional."
     ],
     [
       "v5.tactical.interference.enthusiastic.006",
@@ -2656,8 +2656,8 @@
     ],
     [
       "v5.tactical.interference.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A legal move blocks a slider defending the named target through the sample reply. The capture is conditional."
     ],
     [
       "v5.tactical.interference.analytical.002",
@@ -2666,8 +2666,8 @@
     ],
     [
       "v5.tactical.interference.analytical.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A legal move blocks a slider defending the named target through the sample reply. The capture is conditional."
     ],
     [
       "v5.tactical.interference.analytical.004",
@@ -2686,13 +2686,13 @@
     ],
     [
       "v5.tactical.interference.uninterested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A legal move blocks a slider defending the named target through the sample reply. The capture is conditional."
     ],
     [
       "v5.tactical.interference.uninterested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A legal move blocks a slider defending the named target through the sample reply. The capture is conditional."
     ],
     [
       "v5.tactical.interference.uninterested.003",
@@ -2716,18 +2716,18 @@
     ],
     [
       "v5.tactical.interference.uninterested-but-interested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A legal move blocks a slider defending the named target through the sample reply. The capture is conditional."
     ],
     [
       "v5.tactical.interference.uninterested-but-interested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A legal move blocks a slider defending the named target through the sample reply. The capture is conditional."
     ],
     [
       "v5.tactical.interference.uninterested-but-interested.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A legal move blocks a slider defending the named target through the sample reply. The capture is conditional."
     ],
     [
       "v5.tactical.interference.uninterested-but-interested.004",
@@ -2741,8 +2741,8 @@
     ],
     [
       "v5.tactical.interference.uninterested-but-interested.006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A legal move blocks a slider defending the named target through the sample reply. The capture is conditional."
     ],
     [
       "v5.tactical.interference.uninterested-but-interested.007",
@@ -2751,13 +2751,13 @@
     ],
     [
       "v5.tactical.square-clearance.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different friendly piece moves to the vacated square after a quiet reply. This is an illustration only."
     ],
     [
       "v5.tactical.square-clearance.enthusiastic.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different friendly piece moves to the vacated square after a quiet reply. This is an illustration only."
     ],
     [
       "v5.tactical.square-clearance.enthusiastic.003",
@@ -2771,8 +2771,8 @@
     ],
     [
       "v5.tactical.square-clearance.enthusiastic.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different friendly piece moves to the vacated square after a quiet reply. This is an illustration only."
     ],
     [
       "v5.tactical.square-clearance.enthusiastic.006",
@@ -2781,8 +2781,8 @@
     ],
     [
       "v5.tactical.square-clearance.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different friendly piece moves to the vacated square after a quiet reply. This is an illustration only."
     ],
     [
       "v5.tactical.square-clearance.analytical.002",
@@ -2796,8 +2796,8 @@
     ],
     [
       "v5.tactical.square-clearance.analytical.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different friendly piece moves to the vacated square after a quiet reply. This is an illustration only."
     ],
     [
       "v5.tactical.square-clearance.analytical.005",
@@ -2811,13 +2811,13 @@
     ],
     [
       "v5.tactical.square-clearance.uninterested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different friendly piece moves to the vacated square after a quiet reply. This is an illustration only."
     ],
     [
       "v5.tactical.square-clearance.uninterested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different friendly piece moves to the vacated square after a quiet reply. This is an illustration only."
     ],
     [
       "v5.tactical.square-clearance.uninterested.003",
@@ -2841,18 +2841,18 @@
     ],
     [
       "v5.tactical.square-clearance.uninterested-but-interested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different friendly piece moves to the vacated square after a quiet reply. This is an illustration only."
     ],
     [
       "v5.tactical.square-clearance.uninterested-but-interested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different friendly piece moves to the vacated square after a quiet reply. This is an illustration only."
     ],
     [
       "v5.tactical.square-clearance.uninterested-but-interested.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different friendly piece moves to the vacated square after a quiet reply. This is an illustration only."
     ],
     [
       "v5.tactical.square-clearance.uninterested-but-interested.004",
@@ -2921,8 +2921,8 @@
     ],
     [
       "v5.tactical.battery.analytical.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.tactical.battery.analytical.006",
@@ -3101,8 +3101,8 @@
     ],
     [
       "v5.tactical.x-ray.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The blocking piece captures and clears the rear slider’s path to recapture on the same square."
     ],
     [
       "v5.tactical.x-ray.enthusiastic.002",
@@ -3111,8 +3111,8 @@
     ],
     [
       "v5.tactical.x-ray.enthusiastic.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The blocking piece captures and clears the rear slider’s path to recapture on the same square."
     ],
     [
       "v5.tactical.x-ray.enthusiastic.004",
@@ -3121,8 +3121,8 @@
     ],
     [
       "v5.tactical.x-ray.enthusiastic.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The blocking piece captures and clears the rear slider’s path to recapture on the same square."
     ],
     [
       "v5.tactical.x-ray.enthusiastic.006",
@@ -3136,8 +3136,8 @@
     ],
     [
       "v5.tactical.x-ray.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The blocking piece captures and clears the rear slider’s path to recapture on the same square."
     ],
     [
       "v5.tactical.x-ray.analytical.003",
@@ -3146,13 +3146,13 @@
     ],
     [
       "v5.tactical.x-ray.analytical.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The blocking piece captures and clears the rear slider’s path to recapture on the same square."
     ],
     [
       "v5.tactical.x-ray.analytical.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The blocking piece captures and clears the rear slider’s path to recapture on the same square."
     ],
     [
       "v5.tactical.x-ray.analytical.006",
@@ -3161,13 +3161,13 @@
     ],
     [
       "v5.tactical.x-ray.uninterested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The blocking piece captures and clears the rear slider’s path to recapture on the same square."
     ],
     [
       "v5.tactical.x-ray.uninterested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The blocking piece captures and clears the rear slider’s path to recapture on the same square."
     ],
     [
       "v5.tactical.x-ray.uninterested.003",
@@ -3191,8 +3191,8 @@
     ],
     [
       "v5.tactical.x-ray.uninterested-but-interested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The blocking piece captures and clears the rear slider’s path to recapture on the same square."
     ],
     [
       "v5.tactical.x-ray.uninterested-but-interested.002",
@@ -3201,8 +3201,8 @@
     ],
     [
       "v5.tactical.x-ray.uninterested-but-interested.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The blocking piece captures and clears the rear slider’s path to recapture on the same square."
     ],
     [
       "v5.tactical.x-ray.uninterested-but-interested.004",
@@ -3211,8 +3211,8 @@
     ],
     [
       "v5.tactical.x-ray.uninterested-but-interested.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The blocking piece captures and clears the rear slider’s path to recapture on the same square."
     ],
     [
       "v5.tactical.x-ray.uninterested-but-interested.006",
@@ -3346,8 +3346,8 @@
     ],
     [
       "v5.tactical.zwischenzug.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different capture precedes the legal recapture. No uniqueness or forced reply is inferred."
     ],
     [
       "v5.tactical.zwischenzug.enthusiastic.002",
@@ -3356,8 +3356,8 @@
     ],
     [
       "v5.tactical.zwischenzug.enthusiastic.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different capture precedes the legal recapture. No uniqueness or forced reply is inferred."
     ],
     [
       "v5.tactical.zwischenzug.enthusiastic.004",
@@ -3366,8 +3366,8 @@
     ],
     [
       "v5.tactical.zwischenzug.enthusiastic.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different capture precedes the legal recapture. No uniqueness or forced reply is inferred."
     ],
     [
       "v5.tactical.zwischenzug.enthusiastic.006",
@@ -3381,8 +3381,8 @@
     ],
     [
       "v5.tactical.zwischenzug.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different capture precedes the legal recapture. No uniqueness or forced reply is inferred."
     ],
     [
       "v5.tactical.zwischenzug.analytical.002",
@@ -3391,13 +3391,13 @@
     ],
     [
       "v5.tactical.zwischenzug.analytical.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different capture precedes the legal recapture. No uniqueness or forced reply is inferred."
     ],
     [
       "v5.tactical.zwischenzug.analytical.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different capture precedes the legal recapture. No uniqueness or forced reply is inferred."
     ],
     [
       "v5.tactical.zwischenzug.analytical.005",
@@ -3411,8 +3411,8 @@
     ],
     [
       "v5.tactical.zwischenzug.uninterested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different capture precedes the legal recapture. No uniqueness or forced reply is inferred."
     ],
     [
       "v5.tactical.zwischenzug.uninterested.002",
@@ -3421,8 +3421,8 @@
     ],
     [
       "v5.tactical.zwischenzug.uninterested.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different capture precedes the legal recapture. No uniqueness or forced reply is inferred."
     ],
     [
       "v5.tactical.zwischenzug.uninterested.004",
@@ -3446,8 +3446,8 @@
     ],
     [
       "v5.tactical.zwischenzug.uninterested-but-interested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different capture precedes the legal recapture. No uniqueness or forced reply is inferred."
     ],
     [
       "v5.tactical.zwischenzug.uninterested-but-interested.003",
@@ -3456,8 +3456,8 @@
     ],
     [
       "v5.tactical.zwischenzug.uninterested-but-interested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different capture precedes the legal recapture. No uniqueness or forced reply is inferred."
     ],
     [
       "v5.tactical.zwischenzug.uninterested-but-interested.005",
@@ -3466,8 +3466,8 @@
     ],
     [
       "v5.tactical.zwischenzug.uninterested-but-interested.006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A different capture precedes the legal recapture. No uniqueness or forced reply is inferred."
     ],
     [
       "v5.tactical.zwischenzug.uninterested-but-interested.007",
@@ -3496,8 +3496,8 @@
     ],
     [
       "v5.tactical.countercheck.enthusiastic.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Verified legal countercheck, double check or queen promotion. No engine conclusion."
     ],
     [
       "v5.tactical.countercheck.enthusiastic.006",
@@ -3791,8 +3791,8 @@
     ],
     [
       "v5.tactical.break-pin.enthusiastic.p4-002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A pin to the king has been broken. No claim of a safe destination."
     ],
     [
       "v5.tactical.break-pin.enthusiastic.p4-003",
@@ -3891,8 +3891,8 @@
     ],
     [
       "v5.tactical.interposition.enthusiastic.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact line check blocked by a legal interposition."
     ],
     [
       "v5.tactical.interposition.enthusiastic.p4-002",
@@ -3916,8 +3916,8 @@
     ],
     [
       "v5.tactical.interposition.analytical.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact line check blocked by a legal interposition."
     ],
     [
       "v5.tactical.interposition.analytical.p4-002",
@@ -3941,8 +3941,8 @@
     ],
     [
       "v5.tactical.interposition.uninterested.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact line check blocked by a legal interposition."
     ],
     [
       "v5.tactical.interposition.uninterested.p4-002",
@@ -3966,8 +3966,8 @@
     ],
     [
       "v5.tactical.interposition.uninterested-but-interested.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact line check blocked by a legal interposition."
     ],
     [
       "v5.tactical.interposition.uninterested-but-interested.p4-002",
@@ -3991,13 +3991,13 @@
     ],
     [
       "v5.tactical.interposition.uninterested-but-interested.p4-006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact line check blocked by a legal interposition."
     ],
     [
       "v5.tactical.decoy.enthusiastic.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The checking move invites a king capture that leaves a previously guarded target. Acceptance stays conditional."
     ],
     [
       "v5.tactical.decoy.enthusiastic.p4-002",
@@ -4006,8 +4006,8 @@
     ],
     [
       "v5.tactical.decoy.enthusiastic.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The checking move invites a king capture that leaves a previously guarded target. Acceptance stays conditional."
     ],
     [
       "v5.tactical.decoy.enthusiastic.p4-004",
@@ -4021,13 +4021,13 @@
     ],
     [
       "v5.tactical.decoy.enthusiastic.p4-006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The checking move invites a king capture that leaves a previously guarded target. Acceptance stays conditional."
     ],
     [
       "v5.tactical.decoy.analytical.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The checking move invites a king capture that leaves a previously guarded target. Acceptance stays conditional."
     ],
     [
       "v5.tactical.decoy.analytical.p4-002",
@@ -4036,13 +4036,13 @@
     ],
     [
       "v5.tactical.decoy.analytical.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The checking move invites a king capture that leaves a previously guarded target. Acceptance stays conditional."
     ],
     [
       "v5.tactical.decoy.analytical.p4-004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The checking move invites a king capture that leaves a previously guarded target. Acceptance stays conditional."
     ],
     [
       "v5.tactical.decoy.analytical.p4-005",
@@ -4056,8 +4056,8 @@
     ],
     [
       "v5.tactical.decoy.uninterested.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The checking move invites a king capture that leaves a previously guarded target. Acceptance stays conditional."
     ],
     [
       "v5.tactical.decoy.uninterested.p4-002",
@@ -4091,13 +4091,13 @@
     ],
     [
       "v5.tactical.decoy.uninterested-but-interested.p4-002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The checking move invites a king capture that leaves a previously guarded target. Acceptance stays conditional."
     ],
     [
       "v5.tactical.decoy.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The checking move invites a king capture that leaves a previously guarded target. Acceptance stays conditional."
     ],
     [
       "v5.tactical.decoy.uninterested-but-interested.p4-004",
@@ -4111,8 +4111,8 @@
     ],
     [
       "v5.tactical.decoy.uninterested-but-interested.p4-006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The checking move invites a king capture that leaves a previously guarded target. Acceptance stays conditional."
     ],
     [
       "v5.mate.checkmate.enthusiastic.001",
@@ -4126,8 +4126,8 @@
     ],
     [
       "v5.mate.checkmate.enthusiastic.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.checkmate.enthusiastic.004",
@@ -4151,8 +4151,8 @@
     ],
     [
       "v5.mate.checkmate.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.checkmate.analytical.003",
@@ -4201,8 +4201,8 @@
     ],
     [
       "v5.mate.checkmate.uninterested-but-interested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.back-rank-mate.enthusiastic.001",
@@ -4231,8 +4231,8 @@
     ],
     [
       "v5.mate.back-rank-mate.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.back-rank-mate.analytical.003",
@@ -4771,8 +4771,8 @@
     ],
     [
       "v5.mate.ladder-mate.enthusiastic.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.ladder-mate.enthusiastic.004",
@@ -4791,8 +4791,8 @@
     ],
     [
       "v5.mate.ladder-mate.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.ladder-mate.analytical.003",
@@ -4861,8 +4861,8 @@
     ],
     [
       "v5.mate.arabian-mate.enthusiastic.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.arabian-mate.enthusiastic.004",
@@ -5126,8 +5126,8 @@
     ],
     [
       "v5.mate.epaulette-mate.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.epaulette-mate.analytical.003",
@@ -5511,8 +5511,8 @@
     ],
     [
       "v5.mate.greco-mate.enthusiastic.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.greco-mate.enthusiastic.p4-004",
@@ -5531,8 +5531,8 @@
     ],
     [
       "v5.mate.greco-mate.analytical.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.greco-mate.analytical.p4-004",
@@ -5551,8 +5551,8 @@
     ],
     [
       "v5.mate.greco-mate.uninterested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.greco-mate.uninterested.p4-004",
@@ -5571,8 +5571,8 @@
     ],
     [
       "v5.mate.greco-mate.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.greco-mate.uninterested-but-interested.p4-004",
@@ -5591,8 +5591,8 @@
     ],
     [
       "v5.mate.morphy-mate.enthusiastic.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.morphy-mate.enthusiastic.p4-004",
@@ -5601,8 +5601,8 @@
     ],
     [
       "v5.mate.morphy-mate.enthusiastic.p4-005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.morphy-mate.analytical.p4-001",
@@ -5616,8 +5616,8 @@
     ],
     [
       "v5.mate.morphy-mate.analytical.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.morphy-mate.analytical.p4-004",
@@ -5636,8 +5636,8 @@
     ],
     [
       "v5.mate.morphy-mate.uninterested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.morphy-mate.uninterested.p4-004",
@@ -5656,8 +5656,8 @@
     ],
     [
       "v5.mate.morphy-mate.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.morphy-mate.uninterested-but-interested.p4-004",
@@ -5676,8 +5676,8 @@
     ],
     [
       "v5.mate.swallows-tail-mate.enthusiastic.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.swallows-tail-mate.enthusiastic.p4-004",
@@ -5696,8 +5696,8 @@
     ],
     [
       "v5.mate.swallows-tail-mate.analytical.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.swallows-tail-mate.analytical.p4-004",
@@ -5716,8 +5716,8 @@
     ],
     [
       "v5.mate.swallows-tail-mate.uninterested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.swallows-tail-mate.uninterested.p4-004",
@@ -5736,8 +5736,8 @@
     ],
     [
       "v5.mate.swallows-tail-mate.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.swallows-tail-mate.uninterested-but-interested.p4-004",
@@ -5756,8 +5756,8 @@
     ],
     [
       "v5.mate.hook-mate.enthusiastic.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.hook-mate.enthusiastic.p4-004",
@@ -5776,8 +5776,8 @@
     ],
     [
       "v5.mate.hook-mate.analytical.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.hook-mate.analytical.p4-004",
@@ -5796,8 +5796,8 @@
     ],
     [
       "v5.mate.hook-mate.uninterested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.hook-mate.uninterested.p4-004",
@@ -5816,8 +5816,8 @@
     ],
     [
       "v5.mate.hook-mate.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.hook-mate.uninterested-but-interested.p4-004",
@@ -5841,8 +5841,8 @@
     ],
     [
       "v5.mate.damiano-mate.enthusiastic.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.damiano-mate.enthusiastic.p4-004",
@@ -5861,8 +5861,8 @@
     ],
     [
       "v5.mate.damiano-mate.analytical.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.damiano-mate.analytical.p4-004",
@@ -5881,8 +5881,8 @@
     ],
     [
       "v5.mate.damiano-mate.uninterested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.damiano-mate.uninterested.p4-004",
@@ -5901,8 +5901,8 @@
     ],
     [
       "v5.mate.damiano-mate.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.damiano-mate.uninterested-but-interested.p4-004",
@@ -5921,8 +5921,8 @@
     ],
     [
       "v5.mate.lolli-mate.enthusiastic.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.lolli-mate.enthusiastic.p4-004",
@@ -5941,8 +5941,8 @@
     ],
     [
       "v5.mate.lolli-mate.analytical.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.lolli-mate.analytical.p4-004",
@@ -5981,8 +5981,8 @@
     ],
     [
       "v5.mate.lolli-mate.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.lolli-mate.uninterested-but-interested.p4-004",
@@ -6001,8 +6001,8 @@
     ],
     [
       "v5.mate.suffocation-mate.enthusiastic.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.suffocation-mate.enthusiastic.p4-004",
@@ -6021,8 +6021,8 @@
     ],
     [
       "v5.mate.suffocation-mate.analytical.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.suffocation-mate.analytical.p4-004",
@@ -6041,8 +6041,8 @@
     ],
     [
       "v5.mate.suffocation-mate.uninterested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.suffocation-mate.uninterested.p4-004",
@@ -6061,8 +6061,8 @@
     ],
     [
       "v5.mate.suffocation-mate.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.suffocation-mate.uninterested-but-interested.p4-004",
@@ -6081,8 +6081,8 @@
     ],
     [
       "v5.mate.two-bishop-mate.enthusiastic.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.two-bishop-mate.enthusiastic.p4-004",
@@ -6121,8 +6121,8 @@
     ],
     [
       "v5.mate.two-bishop-mate.uninterested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.two-bishop-mate.uninterested.p4-004",
@@ -6141,8 +6141,8 @@
     ],
     [
       "v5.mate.two-bishop-mate.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.two-bishop-mate.uninterested-but-interested.p4-004",
@@ -6161,8 +6161,8 @@
     ],
     [
       "v5.mate.bishop-knight-mate.enthusiastic.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.bishop-knight-mate.enthusiastic.p4-004",
@@ -6201,8 +6201,8 @@
     ],
     [
       "v5.mate.bishop-knight-mate.uninterested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.bishop-knight-mate.uninterested.p4-004",
@@ -6221,8 +6221,8 @@
     ],
     [
       "v5.mate.bishop-knight-mate.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.bishop-knight-mate.uninterested-but-interested.p4-004",
@@ -6241,8 +6241,8 @@
     ],
     [
       "v5.mate.queen-knight-mate.enthusiastic.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.queen-knight-mate.enthusiastic.p4-004",
@@ -6261,8 +6261,8 @@
     ],
     [
       "v5.mate.queen-knight-mate.analytical.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.queen-knight-mate.analytical.p4-004",
@@ -6301,8 +6301,8 @@
     ],
     [
       "v5.mate.queen-knight-mate.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.queen-knight-mate.uninterested-but-interested.p4-004",
@@ -6321,8 +6321,8 @@
     ],
     [
       "v5.mate.queen-bishop-mate.enthusiastic.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.queen-bishop-mate.enthusiastic.p4-004",
@@ -6341,8 +6341,8 @@
     ],
     [
       "v5.mate.queen-bishop-mate.analytical.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.queen-bishop-mate.analytical.p4-004",
@@ -6381,8 +6381,8 @@
     ],
     [
       "v5.mate.queen-bishop-mate.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.queen-bishop-mate.uninterested-but-interested.p4-004",
@@ -6401,8 +6401,8 @@
     ],
     [
       "v5.mate.pawn-mate.enthusiastic.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.pawn-mate.enthusiastic.p4-004",
@@ -6426,8 +6426,8 @@
     ],
     [
       "v5.mate.pawn-mate.analytical.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.pawn-mate.analytical.p4-004",
@@ -6446,8 +6446,8 @@
     ],
     [
       "v5.mate.pawn-mate.uninterested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.pawn-mate.uninterested.p4-004",
@@ -6466,8 +6466,8 @@
     ],
     [
       "v5.mate.pawn-mate.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only a completed mate with the exact checking geometry. No claim about an earlier forced win."
     ],
     [
       "v5.mate.pawn-mate.uninterested-but-interested.p4-004",
@@ -6966,8 +6966,8 @@
     ],
     [
       "v5.promotion.promotion.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Verified legal countercheck, double check or queen promotion. No engine conclusion."
     ],
     [
       "v5.promotion.promotion.analytical.002",
@@ -7011,8 +7011,8 @@
     ],
     [
       "v5.promotion.promotion.uninterested-but-interested.003",
-      "editorial hold",
-      "Career-change joke already covered by the shorter line in the same pool. Full travel history may be missing."
+      "proposed",
+      "Verified legal countercheck, double check or queen promotion. No engine conclusion."
     ],
     [
       "v5.promotion.promotion.uninterested-but-interested.004",
@@ -7421,8 +7421,8 @@
     ],
     [
       "v5.promotion.passed-pawn.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.promotion.passed-pawn.enthusiastic.002",
@@ -7446,8 +7446,8 @@
     ],
     [
       "v5.promotion.passed-pawn.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.promotion.passed-pawn.analytical.003",
@@ -7486,8 +7486,8 @@
     ],
     [
       "v5.promotion.passed-pawn.uninterested-but-interested.002",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.promotion.passed-pawn.uninterested-but-interested.003",
@@ -7611,8 +7611,8 @@
     ],
     [
       "v5.promotion.connected-passers.analytical.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.promotion.connected-passers.analytical.004",
@@ -7631,8 +7631,8 @@
     ],
     [
       "v5.promotion.connected-passers.uninterested.003",
-      "editorial hold",
-      "Near duplicate of the short connected passer label and treats SAN as a square."
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.promotion.connected-passers.uninterested.004",
@@ -7836,8 +7836,8 @@
     ],
     [
       "v5.defence.stalemate.enthusiastic.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Board-confirmed terminal rule, with no claim about the earlier evaluation."
     ],
     [
       "v5.defence.stalemate.analytical.001",
@@ -7856,8 +7856,8 @@
     ],
     [
       "v5.defence.stalemate.analytical.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Board-confirmed terminal rule, with no claim about the earlier evaluation."
     ],
     [
       "v5.defence.stalemate.uninterested.001",
@@ -7876,8 +7876,8 @@
     ],
     [
       "v5.defence.stalemate.uninterested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Board-confirmed terminal rule, with no claim about the earlier evaluation."
     ],
     [
       "v5.defence.stalemate.uninterested-but-interested.001",
@@ -7896,8 +7896,8 @@
     ],
     [
       "v5.defence.stalemate.uninterested-but-interested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Board-confirmed terminal rule, with no claim about the earlier evaluation."
     ],
     [
       "v5.defence.insufficient-material.enthusiastic.001",
@@ -7916,8 +7916,8 @@
     ],
     [
       "v5.defence.insufficient-material.enthusiastic.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Board-confirmed terminal rule, with no claim about the earlier evaluation."
     ],
     [
       "v5.defence.insufficient-material.analytical.001",
@@ -7936,8 +7936,8 @@
     ],
     [
       "v5.defence.insufficient-material.analytical.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Board-confirmed terminal rule, with no claim about the earlier evaluation."
     ],
     [
       "v5.defence.insufficient-material.uninterested.001",
@@ -7956,8 +7956,8 @@
     ],
     [
       "v5.defence.insufficient-material.uninterested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Board-confirmed terminal rule, with no claim about the earlier evaluation."
     ],
     [
       "v5.defence.insufficient-material.uninterested-but-interested.001",
@@ -7976,8 +7976,8 @@
     ],
     [
       "v5.defence.insufficient-material.uninterested-but-interested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Board-confirmed terminal rule, with no claim about the earlier evaluation."
     ],
     [
       "v5.defence.defensive-prevention.enthusiastic.001",
@@ -8106,8 +8106,8 @@
     ],
     [
       "v5.defence.blockade-passer.uninterested.003",
-      "editorial hold",
-      "Nearly identical to the terse blockade label and treats SAN as a square."
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.defence.blockade-passer.uninterested.004",
@@ -8126,8 +8126,8 @@
     ],
     [
       "v5.defence.blockade-passer.uninterested-but-interested.003",
-      "editorial hold",
-      "Same roadblock joke as another line in this pool, with less natural phrasing."
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.defence.blockade-passer.uninterested-but-interested.004",
@@ -8631,8 +8631,8 @@
     ],
     [
       "v5.position.isolated-pawn.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.isolated-pawn.analytical.002",
@@ -8646,13 +8646,13 @@
     ],
     [
       "v5.position.isolated-pawn.analytical.004",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.isolated-pawn.analytical.005",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.isolated-pawn.uninterested.001",
@@ -8661,8 +8661,8 @@
     ],
     [
       "v5.position.isolated-pawn.uninterested.002",
-      "editorial hold",
-      "The last sentence repeats the entire observation without even naming isolation."
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.isolated-pawn.uninterested.003",
@@ -8726,8 +8726,8 @@
     ],
     [
       "v5.position.doubled-pawns.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.doubled-pawns.analytical.002",
@@ -8756,8 +8756,8 @@
     ],
     [
       "v5.position.doubled-pawns.uninterested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.doubled-pawns.uninterested.003",
@@ -8936,8 +8936,8 @@
     ],
     [
       "v5.position.pawn-chain.analytical.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.pawn-chain.analytical.005",
@@ -9151,8 +9151,8 @@
     ],
     [
       "v5.position.central-control.uninterested.002",
-      "editorial hold",
-      "Differs from Check the reply only in number, without adding a new question."
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.central-control.uninterested.003",
@@ -9171,8 +9171,8 @@
     ],
     [
       "v5.position.central-control.uninterested-but-interested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.central-control.uninterested-but-interested.002",
@@ -9201,8 +9201,8 @@
     ],
     [
       "v5.position.open-file.enthusiastic.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.open-file.enthusiastic.003",
@@ -9221,8 +9221,8 @@
     ],
     [
       "v5.position.open-file.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.open-file.analytical.002",
@@ -9241,8 +9241,8 @@
     ],
     [
       "v5.position.open-file.analytical.005",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.open-file.uninterested.001",
@@ -9251,8 +9251,8 @@
     ],
     [
       "v5.position.open-file.uninterested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.open-file.uninterested.003",
@@ -9341,8 +9341,8 @@
     ],
     [
       "v5.position.semi-open-file.analytical.005",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.semi-open-file.uninterested.001",
@@ -9411,18 +9411,18 @@
     ],
     [
       "v5.position.seventh-rank.enthusiastic.004",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.seventh-rank.enthusiastic.005",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.seventh-rank.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.seventh-rank.analytical.002",
@@ -9516,8 +9516,8 @@
     ],
     [
       "v5.position.doubled-rooks.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.doubled-rooks.analytical.002",
@@ -9526,8 +9526,8 @@
     ],
     [
       "v5.position.doubled-rooks.analytical.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.doubled-rooks.analytical.004",
@@ -9536,8 +9536,8 @@
     ],
     [
       "v5.position.doubled-rooks.analytical.005",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.doubled-rooks.uninterested.001",
@@ -9546,8 +9546,8 @@
     ],
     [
       "v5.position.doubled-rooks.uninterested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.doubled-rooks.uninterested.003",
@@ -9601,8 +9601,8 @@
     ],
     [
       "v5.position.hanging-pawns.enthusiastic.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.hanging-pawns.enthusiastic.004",
@@ -9621,8 +9621,8 @@
     ],
     [
       "v5.position.hanging-pawns.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.hanging-pawns.analytical.003",
@@ -9666,8 +9666,8 @@
     ],
     [
       "v5.position.hanging-pawns.uninterested-but-interested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.hanging-pawns.uninterested-but-interested.002",
@@ -9686,8 +9686,8 @@
     ],
     [
       "v5.position.hanging-pawns.uninterested-but-interested.005",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.outpost.enthusiastic.001",
@@ -9701,8 +9701,8 @@
     ],
     [
       "v5.position.outpost.enthusiastic.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.outpost.enthusiastic.004",
@@ -9721,8 +9721,8 @@
     ],
     [
       "v5.position.outpost.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.outpost.analytical.003",
@@ -9731,8 +9731,8 @@
     ],
     [
       "v5.position.outpost.analytical.004",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.outpost.analytical.005",
@@ -9926,23 +9926,23 @@
     ],
     [
       "v5.position.king-safety.analytical.001",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.king-safety.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.king-safety.analytical.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.king-safety.analytical.004",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.king-safety.analytical.005",
@@ -9961,8 +9961,8 @@
     ],
     [
       "v5.position.king-safety.uninterested.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.king-safety.uninterested.004",
@@ -9996,8 +9996,8 @@
     ],
     [
       "v5.position.king-safety.uninterested-but-interested.005",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.position.development.enthusiastic.001",
@@ -10296,8 +10296,8 @@
     ],
     [
       "v5.endgame.opposition.enthusiastic.002",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.endgame.opposition.enthusiastic.003",
@@ -10456,8 +10456,8 @@
     ],
     [
       "v5.endgame.rook-behind-passer.enthusiastic.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.endgame.rook-behind-passer.enthusiastic.003",
@@ -10471,8 +10471,8 @@
     ],
     [
       "v5.endgame.rook-behind-passer.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.endgame.rook-behind-passer.analytical.002",
@@ -10511,8 +10511,8 @@
     ],
     [
       "v5.endgame.rook-behind-passer.uninterested-but-interested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Changed board relationship or pawn formation only. Questions invite inspection without predicting a safe move or an advantage."
     ],
     [
       "v5.endgame.rook-behind-passer.uninterested-but-interested.002",
@@ -11701,8 +11701,8 @@
     ],
     [
       "v5.lifecycle.continued.enthusiastic.p4-006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Replay from the named prior move must match the current recovery ply and target."
     ],
     [
       "v5.lifecycle.continued.enthusiastic.p4-007",
@@ -11711,13 +11711,13 @@
     ],
     [
       "v5.lifecycle.continued.enthusiastic.p4-008",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Replay from the named prior move must match the current recovery ply and target."
     ],
     [
       "v5.lifecycle.continued.enthusiastic.p4-009",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The current capture is the replayed recovery from the named prior move, on the same recorded branch."
     ],
     [
       "v5.lifecycle.continued.analytical.p4-001",
@@ -11731,13 +11731,13 @@
     ],
     [
       "v5.lifecycle.continued.analytical.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Replay from the named prior move must match the current recovery ply and target."
     ],
     [
       "v5.lifecycle.continued.analytical.p4-004",
-      "needs prose review",
-      "claim review, pending approval, no sidecar, technical vocabulary, no paired proof for this ID"
+      "proposed",
+      "Replay from the named prior move must match the current recovery ply and target."
     ],
     [
       "v5.lifecycle.continued.analytical.p4-005",
@@ -11746,8 +11746,8 @@
     ],
     [
       "v5.lifecycle.continued.analytical.p4-006",
-      "needs prose review",
-      "pending approval, no sidecar, technical vocabulary, no paired proof for this ID"
+      "proposed",
+      "Replay from the named prior move must match the current recovery ply and target."
     ],
     [
       "v5.lifecycle.continued.analytical.p4-007",
@@ -11761,8 +11761,8 @@
     ],
     [
       "v5.lifecycle.continued.analytical.p4-009",
-      "needs prose review",
-      "pending approval, no sidecar, technical vocabulary, no paired proof for this ID"
+      "proposed",
+      "The current capture is the replayed recovery from the named prior move, on the same recorded branch."
     ],
     [
       "v5.lifecycle.continued.uninterested.p4-001",
@@ -11776,8 +11776,8 @@
     ],
     [
       "v5.lifecycle.continued.uninterested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Replay from the named prior move must match the current recovery ply and target."
     ],
     [
       "v5.lifecycle.continued.uninterested.p4-004",
@@ -11791,8 +11791,8 @@
     ],
     [
       "v5.lifecycle.continued.uninterested.p4-006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Replay from the named prior move must match the current recovery ply and target."
     ],
     [
       "v5.lifecycle.continued.uninterested.p4-007",
@@ -11806,8 +11806,8 @@
     ],
     [
       "v5.lifecycle.continued.uninterested.p4-009",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The current capture is the replayed recovery from the named prior move, on the same recorded branch."
     ],
     [
       "v5.lifecycle.continued.uninterested.p4-010",
@@ -11826,8 +11826,8 @@
     ],
     [
       "v5.lifecycle.continued.uninterested-but-interested.p4-003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Replay from the named prior move must match the current recovery ply and target."
     ],
     [
       "v5.lifecycle.continued.uninterested-but-interested.p4-004",
@@ -11841,8 +11841,8 @@
     ],
     [
       "v5.lifecycle.continued.uninterested-but-interested.p4-006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Replay from the named prior move must match the current recovery ply and target."
     ],
     [
       "v5.lifecycle.continued.uninterested-but-interested.p4-007",
@@ -11851,13 +11851,13 @@
     ],
     [
       "v5.lifecycle.continued.uninterested-but-interested.p4-008",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Replay from the named prior move must match the current recovery ply and target."
     ],
     [
       "v5.lifecycle.continued.uninterested-but-interested.p4-009",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The current capture is the replayed recovery from the named prior move, on the same recorded branch."
     ],
     [
       "v5.lifecycle.refuted.enthusiastic.p4-001",
@@ -11866,8 +11866,8 @@
     ],
     [
       "v5.lifecycle.refuted.enthusiastic.p4-002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The measured reply captures the attacker. Only the immediate threat is answered."
     ],
     [
       "v5.lifecycle.refuted.enthusiastic.p4-003",
@@ -11886,8 +11886,8 @@
     ],
     [
       "v5.lifecycle.refuted.enthusiastic.p4-006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The measured reply captures the attacker. Only the immediate threat is answered."
     ],
     [
       "v5.lifecycle.refuted.enthusiastic.p4-007",
@@ -11896,8 +11896,8 @@
     ],
     [
       "v5.lifecycle.refuted.enthusiastic.p4-008",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The measured reply captures the attacker. Only the immediate threat is answered."
     ],
     [
       "v5.lifecycle.refuted.analytical.p4-001",
@@ -11906,8 +11906,8 @@
     ],
     [
       "v5.lifecycle.refuted.analytical.p4-002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The measured reply captures the attacker. Only the immediate threat is answered."
     ],
     [
       "v5.lifecycle.refuted.analytical.p4-003",
@@ -11926,8 +11926,8 @@
     ],
     [
       "v5.lifecycle.refuted.analytical.p4-006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The measured reply captures the attacker. Only the immediate threat is answered."
     ],
     [
       "v5.lifecycle.refuted.analytical.p4-007",
@@ -11936,8 +11936,8 @@
     ],
     [
       "v5.lifecycle.refuted.analytical.p4-008",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The measured reply captures the attacker. Only the immediate threat is answered."
     ],
     [
       "v5.lifecycle.refuted.uninterested.p4-001",
@@ -11966,8 +11966,8 @@
     ],
     [
       "v5.lifecycle.refuted.uninterested.p4-006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The measured reply captures the attacker. Only the immediate threat is answered."
     ],
     [
       "v5.lifecycle.refuted.uninterested.p4-007",
@@ -11991,8 +11991,8 @@
     ],
     [
       "v5.lifecycle.refuted.uninterested-but-interested.p4-002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The measured reply captures the attacker. Only the immediate threat is answered."
     ],
     [
       "v5.lifecycle.refuted.uninterested-but-interested.p4-003",
@@ -12011,8 +12011,8 @@
     ],
     [
       "v5.lifecycle.refuted.uninterested-but-interested.p4-006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The measured reply captures the attacker. Only the immediate threat is answered."
     ],
     [
       "v5.lifecycle.refuted.uninterested-but-interested.p4-007",
@@ -12021,8 +12021,8 @@
     ],
     [
       "v5.lifecycle.refuted.uninterested-but-interested.p4-008",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "The measured reply captures the attacker. Only the immediate threat is answered."
     ],
     [
       "v5.grade.brilliant.enthusiastic.001",
@@ -12061,8 +12061,8 @@
     ],
     [
       "v5.grade.brilliant.enthusiastic.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Reaction only after a final grade and a short compatible chess fact. No cause attributed to the grade."
     ],
     [
       "v5.grade.brilliant.analytical.001",
@@ -12071,8 +12071,8 @@
     ],
     [
       "v5.grade.brilliant.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Reaction only after a short, proved board observation and a final grade. No inferred tactical outcome."
     ],
     [
       "v5.grade.brilliant.analytical.003",
@@ -12086,8 +12086,8 @@
     ],
     [
       "v5.grade.brilliant.analytical.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Reaction only after a final grade and a short compatible chess fact. No cause attributed to the grade."
     ],
     [
       "v5.grade.brilliant.analytical.006",
@@ -12426,8 +12426,8 @@
     ],
     [
       "v5.grade.great.uninterested-but-interested.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Reaction only after a final grade and a short compatible chess fact. No cause attributed to the grade."
     ],
     [
       "v5.grade.best.enthusiastic.001",
@@ -12441,8 +12441,8 @@
     ],
     [
       "v5.grade.best.enthusiastic.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Reaction only after a final grade and a short compatible chess fact. No cause attributed to the grade."
     ],
     [
       "v5.grade.best.enthusiastic.004",
@@ -12551,8 +12551,8 @@
     ],
     [
       "v5.grade.best.uninterested.008",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Reaction only after a final grade and a short compatible chess fact. No cause attributed to the grade."
     ],
     [
       "v5.grade.best.uninterested.009",
@@ -12731,8 +12731,8 @@
     ],
     [
       "v5.grade.excellent.enthusiastic.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Reaction only after a final grade and a short compatible chess fact. No cause attributed to the grade."
     ],
     [
       "v5.grade.excellent.analytical.001",
@@ -12896,8 +12896,8 @@
     ],
     [
       "v5.grade.good.enthusiastic.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Reaction only after a final grade and a short compatible chess fact. No cause attributed to the grade."
     ],
     [
       "v5.grade.good.enthusiastic.006",
@@ -12906,8 +12906,8 @@
     ],
     [
       "v5.grade.good.enthusiastic.007",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Reaction only after a short, proved board observation and a final grade. No inferred tactical outcome."
     ],
     [
       "v5.grade.good.enthusiastic.008",
@@ -12996,8 +12996,8 @@
     ],
     [
       "v5.grade.good.uninterested.006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Reaction only after a final grade and a short compatible chess fact. No cause attributed to the grade."
     ],
     [
       "v5.grade.good.uninterested.007",
@@ -13071,8 +13071,8 @@
     ],
     [
       "v5.grade.good.uninterested-but-interested.009",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Reaction only after a final grade and a short compatible chess fact. No cause attributed to the grade."
     ],
     [
       "v5.grade.good.uninterested-but-interested.010",
@@ -13666,18 +13666,18 @@
     ],
     [
       "v5.grade.mistake.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.enthusiastic.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.enthusiastic.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.enthusiastic.004",
@@ -13691,8 +13691,8 @@
     ],
     [
       "v5.grade.mistake.enthusiastic.006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.enthusiastic.007",
@@ -13701,8 +13701,8 @@
     ],
     [
       "v5.grade.mistake.enthusiastic.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.analytical.001",
@@ -13721,8 +13721,8 @@
     ],
     [
       "v5.grade.mistake.analytical.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.analytical.005",
@@ -13736,8 +13736,8 @@
     ],
     [
       "v5.grade.mistake.analytical.007",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.analytical.p4-001",
@@ -13746,8 +13746,8 @@
     ],
     [
       "v5.grade.mistake.uninterested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.uninterested.002",
@@ -13761,8 +13761,8 @@
     ],
     [
       "v5.grade.mistake.uninterested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.uninterested.005",
@@ -13771,8 +13771,8 @@
     ],
     [
       "v5.grade.mistake.uninterested.006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.uninterested.007",
@@ -13801,18 +13801,18 @@
     ],
     [
       "v5.grade.mistake.uninterested-but-interested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.uninterested-but-interested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.uninterested-but-interested.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.uninterested-but-interested.004",
@@ -13826,13 +13826,13 @@
     ],
     [
       "v5.grade.mistake.uninterested-but-interested.006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.uninterested-but-interested.007",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.uninterested-but-interested.008",
@@ -13841,8 +13841,8 @@
     ],
     [
       "v5.grade.mistake.uninterested-but-interested.009",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.uninterested-but-interested.010",
@@ -13851,8 +13851,8 @@
     ],
     [
       "v5.grade.mistake.uninterested-but-interested.011",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.mistake.uninterested-but-interested.012",
@@ -13861,8 +13861,8 @@
     ],
     [
       "v5.grade.mistake.uninterested-but-interested.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.miss.enthusiastic.001",
@@ -13871,18 +13871,18 @@
     ],
     [
       "v5.grade.miss.enthusiastic.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after decisionProof validates the original missed opportunity and the full local comparison remains visible."
     ],
     [
       "v5.grade.miss.enthusiastic.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after decisionProof validates the original missed opportunity and the full local comparison remains visible."
     ],
     [
       "v5.grade.miss.enthusiastic.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after decisionProof validates the original missed opportunity and the full local comparison remains visible."
     ],
     [
       "v5.grade.miss.enthusiastic.005",
@@ -13896,8 +13896,8 @@
     ],
     [
       "v5.grade.miss.enthusiastic.007",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after decisionProof validates the original missed opportunity and the full local comparison remains visible."
     ],
     [
       "v5.grade.miss.enthusiastic.p4-001",
@@ -13911,13 +13911,13 @@
     ],
     [
       "v5.grade.miss.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after decisionProof validates the original missed opportunity and the full local comparison remains visible."
     ],
     [
       "v5.grade.miss.analytical.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after decisionProof validates the original missed opportunity and the full local comparison remains visible."
     ],
     [
       "v5.grade.miss.analytical.004",
@@ -13946,8 +13946,8 @@
     ],
     [
       "v5.grade.miss.uninterested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after decisionProof validates the original missed opportunity and the full local comparison remains visible."
     ],
     [
       "v5.grade.miss.uninterested.002",
@@ -13981,8 +13981,8 @@
     ],
     [
       "v5.grade.miss.uninterested.008",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after decisionProof validates the original missed opportunity and the full local comparison remains visible."
     ],
     [
       "v5.grade.miss.uninterested.009",
@@ -13996,13 +13996,13 @@
     ],
     [
       "v5.grade.miss.uninterested-but-interested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after decisionProof validates the original missed opportunity and the full local comparison remains visible."
     ],
     [
       "v5.grade.miss.uninterested-but-interested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after decisionProof validates the original missed opportunity and the full local comparison remains visible."
     ],
     [
       "v5.grade.miss.uninterested-but-interested.003",
@@ -14011,8 +14011,8 @@
     ],
     [
       "v5.grade.miss.uninterested-but-interested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after decisionProof validates the original missed opportunity and the full local comparison remains visible."
     ],
     [
       "v5.grade.miss.uninterested-but-interested.005",
@@ -14021,8 +14021,8 @@
     ],
     [
       "v5.grade.miss.uninterested-but-interested.006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after decisionProof validates the original missed opportunity and the full local comparison remains visible."
     ],
     [
       "v5.grade.miss.uninterested-but-interested.007",
@@ -14046,8 +14046,8 @@
     ],
     [
       "v5.grade.miss.uninterested-but-interested.011",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after decisionProof validates the original missed opportunity and the full local comparison remains visible."
     ],
     [
       "v5.grade.miss.uninterested-but-interested.012",
@@ -14056,13 +14056,13 @@
     ],
     [
       "v5.grade.miss.uninterested-but-interested.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after decisionProof validates the original missed opportunity and the full local comparison remains visible."
     ],
     [
       "v5.grade.blunder.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.enthusiastic.002",
@@ -14076,8 +14076,8 @@
     ],
     [
       "v5.grade.blunder.enthusiastic.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.enthusiastic.005",
@@ -14086,13 +14086,13 @@
     ],
     [
       "v5.grade.blunder.enthusiastic.006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.enthusiastic.007",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.enthusiastic.p4-001",
@@ -14111,8 +14111,8 @@
     ],
     [
       "v5.grade.blunder.analytical.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.analytical.004",
@@ -14121,8 +14121,8 @@
     ],
     [
       "v5.grade.blunder.analytical.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.analytical.006",
@@ -14141,8 +14141,8 @@
     ],
     [
       "v5.grade.blunder.uninterested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.uninterested.002",
@@ -14171,13 +14171,13 @@
     ],
     [
       "v5.grade.blunder.uninterested.007",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.uninterested.008",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.uninterested.009",
@@ -14186,8 +14186,8 @@
     ],
     [
       "v5.grade.blunder.uninterested.010",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.uninterested.p4-001",
@@ -14201,8 +14201,8 @@
     ],
     [
       "v5.grade.blunder.uninterested-but-interested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.uninterested-but-interested.003",
@@ -14211,8 +14211,8 @@
     ],
     [
       "v5.grade.blunder.uninterested-but-interested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.uninterested-but-interested.005",
@@ -14221,13 +14221,13 @@
     ],
     [
       "v5.grade.blunder.uninterested-but-interested.006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.uninterested-but-interested.007",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.uninterested-but-interested.008",
@@ -14246,8 +14246,8 @@
     ],
     [
       "v5.grade.blunder.uninterested-but-interested.011",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.uninterested-but-interested.012",
@@ -14256,8 +14256,8 @@
     ],
     [
       "v5.grade.blunder.uninterested-but-interested.013",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.blunder.uninterested-but-interested.014",
@@ -14271,8 +14271,8 @@
     ],
     [
       "v5.grade.blunder.uninterested-but-interested.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Only after a final adverse label and a short same-branch defensive refutation or abandoned defence. Never lead."
     ],
     [
       "v5.grade.catastrophe.enthusiastic.001",
@@ -14616,8 +14616,8 @@
     ],
     [
       "v5.opening.identified.analytical.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Current catalogue match with real history. No theory or move-quality claim."
     ],
     [
       "v5.opening.identified.analytical.p4-001",
@@ -14636,8 +14636,8 @@
     ],
     [
       "v5.opening.identified.uninterested.003",
-      "editorial hold",
-      "Familiar line largely repeats Familiar territory in this voice and slot."
+      "proposed",
+      "Current catalogue match with real history. No theory or move-quality claim."
     ],
     [
       "v5.opening.identified.uninterested.004",
@@ -14711,8 +14711,8 @@
     ],
     [
       "v5.opening.variation.enthusiastic.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Current catalogue match with real history. No theory or move-quality claim."
     ],
     [
       "v5.opening.variation.analytical.001",
@@ -14741,8 +14741,8 @@
     ],
     [
       "v5.opening.variation.analytical.p4-001",
-      "editorial hold",
-      "The refinement claim is unproved and the voice already has multiple neutral matches."
+      "proposed",
+      "Current catalogue match with real history. No theory or move-quality claim."
     ],
     [
       "v5.opening.variation.uninterested.001",
@@ -14766,8 +14766,8 @@
     ],
     [
       "v5.opening.variation.uninterested.p4-001",
-      "editorial hold",
-      "Adds little beyond the other short identifications and implies an unproved hierarchy."
+      "proposed",
+      "Current catalogue match with real history. No theory or move-quality claim."
     ],
     [
       "v5.opening.variation.uninterested-but-interested.001",
@@ -15116,8 +15116,8 @@
     ],
     [
       "v5.narrative.reversals.enthusiastic.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.reversals.enthusiastic.005",
@@ -15126,8 +15126,8 @@
     ],
     [
       "v5.narrative.reversals.enthusiastic.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.reversals.enthusiastic.p4-002",
@@ -15151,8 +15151,8 @@
     ],
     [
       "v5.narrative.reversals.analytical.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.reversals.analytical.005",
@@ -15186,8 +15186,8 @@
     ],
     [
       "v5.narrative.reversals.uninterested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.reversals.uninterested.p4-001",
@@ -15236,8 +15236,8 @@
     ],
     [
       "v5.narrative.balanced.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.balanced.enthusiastic.002",
@@ -15276,8 +15276,8 @@
     ],
     [
       "v5.narrative.balanced.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.balanced.analytical.003",
@@ -15311,8 +15311,8 @@
     ],
     [
       "v5.narrative.balanced.uninterested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.balanced.uninterested.003",
@@ -15346,8 +15346,8 @@
     ],
     [
       "v5.narrative.balanced.uninterested-but-interested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.balanced.uninterested-but-interested.003",
@@ -15516,13 +15516,13 @@
     ],
     [
       "v5.narrative.short-mate.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Short legal game ending in checkmate with consistent recorded result. No standard-start assumption."
     ],
     [
       "v5.narrative.short-mate.enthusiastic.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Short legal game ending in checkmate with consistent recorded result. No standard-start assumption."
     ],
     [
       "v5.narrative.short-mate.enthusiastic.003",
@@ -15551,8 +15551,8 @@
     ],
     [
       "v5.narrative.short-mate.analytical.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Short legal game ending in checkmate with consistent recorded result. No standard-start assumption."
     ],
     [
       "v5.narrative.short-mate.analytical.003",
@@ -15576,8 +15576,8 @@
     ],
     [
       "v5.narrative.short-mate.uninterested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Short legal game ending in checkmate with consistent recorded result. No standard-start assumption."
     ],
     [
       "v5.narrative.short-mate.uninterested.002",
@@ -15606,13 +15606,13 @@
     ],
     [
       "v5.narrative.short-mate.uninterested-but-interested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Short legal game ending in checkmate with consistent recorded result. No standard-start assumption."
     ],
     [
       "v5.narrative.short-mate.uninterested-but-interested.002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Short legal game ending in checkmate with consistent recorded result. No standard-start assumption."
     ],
     [
       "v5.narrative.short-mate.uninterested-but-interested.003",
@@ -15621,8 +15621,8 @@
     ],
     [
       "v5.narrative.short-mate.uninterested-but-interested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Short legal game ending in checkmate with consistent recorded result. No standard-start assumption."
     ],
     [
       "v5.narrative.short-mate.uninterested-but-interested.005",
@@ -15756,8 +15756,8 @@
     ],
     [
       "v5.narrative.comeback.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.comeback.enthusiastic.002",
@@ -15791,8 +15791,8 @@
     ],
     [
       "v5.narrative.comeback.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.comeback.analytical.002",
@@ -15891,8 +15891,8 @@
     ],
     [
       "v5.narrative.failed-conversion.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.failed-conversion.enthusiastic.002",
@@ -15906,8 +15906,8 @@
     ],
     [
       "v5.narrative.failed-conversion.enthusiastic.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.failed-conversion.enthusiastic.005",
@@ -15926,8 +15926,8 @@
     ],
     [
       "v5.narrative.failed-conversion.analytical.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.failed-conversion.analytical.002",
@@ -15976,8 +15976,8 @@
     ],
     [
       "v5.narrative.failed-conversion.uninterested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.failed-conversion.uninterested.005",
@@ -15996,8 +15996,8 @@
     ],
     [
       "v5.narrative.failed-conversion.uninterested-but-interested.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "A confirmed original-game trajectory and its recorded outcome, without conjecture about termination."
     ],
     [
       "v5.narrative.failed-conversion.uninterested-but-interested.002",
@@ -17906,8 +17906,8 @@
     ],
     [
       "v5.delivery.first-move-purpose.enthusiastic.001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Explain supplies the replayed capture, recapture or castling effect as a full sentence."
     ],
     [
       "v5.delivery.first-move-purpose.enthusiastic.002",
@@ -17941,8 +17941,8 @@
     ],
     [
       "v5.delivery.first-move-purpose.analytical.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Explain supplies the replayed capture, recapture or castling effect as a full sentence."
     ],
     [
       "v5.delivery.first-move-purpose.analytical.004",
@@ -17971,8 +17971,8 @@
     ],
     [
       "v5.delivery.first-move-purpose.uninterested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Explain supplies the replayed capture, recapture or castling effect as a full sentence."
     ],
     [
       "v5.delivery.first-move-purpose.uninterested-but-interested.001",
@@ -17991,13 +17991,13 @@
     ],
     [
       "v5.delivery.first-move-purpose.uninterested-but-interested.004",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Explain supplies the replayed capture, recapture or castling effect as a full sentence."
     ],
     [
       "v5.delivery.first-move-purpose.uninterested-but-interested.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Explain supplies the replayed capture, recapture or castling effect as a full sentence."
     ],
     [
       "v5.delivery.tactical-connection.enthusiastic.001",
@@ -18126,23 +18126,23 @@
     ],
     [
       "v5.delivery.tactical-connection.analytical.p4-006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Engine preview only. The opened line and conditional recovery must share a verified target."
     ],
     [
       "v5.delivery.tactical-connection.analytical.p4-007",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Experimental line only. Specific recovery on the same branch, without predicting acceptance."
     ],
     [
       "v5.delivery.tactical-connection.analytical.p4-008",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Engine preview only. The opened line and conditional recovery must share a verified target."
     ],
     [
       "v5.delivery.tactical-connection.analytical.p4-009",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Experimental line only. Specific recovery on the same branch, without predicting acceptance."
     ],
     [
       "v5.delivery.tactical-connection.uninterested.001",
@@ -18196,8 +18196,8 @@
     ],
     [
       "v5.delivery.tactical-connection.uninterested.p4-006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Engine preview only. The opened line and conditional recovery must share a verified target."
     ],
     [
       "v5.delivery.tactical-connection.uninterested.p4-007",
@@ -18211,8 +18211,8 @@
     ],
     [
       "v5.delivery.tactical-connection.uninterested.p4-009",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Experimental line only. Specific recovery on the same branch, without predicting acceptance."
     ],
     [
       "v5.delivery.tactical-connection.uninterested-but-interested.001",
@@ -18286,8 +18286,8 @@
     ],
     [
       "v5.delivery.tactical-connection.uninterested-but-interested.p4-010",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Engine preview only. The opened line and conditional recovery must share a verified target."
     ],
     [
       "v5.delivery.alternative-line.enthusiastic.001",
@@ -18316,8 +18316,8 @@
     ],
     [
       "v5.delivery.alternative-line.enthusiastic.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Explain compares a legal alternative with matched full-root scores or a validated recapture contrast."
     ],
     [
       "v5.delivery.alternative-line.enthusiastic.p4-002",
@@ -18336,8 +18336,8 @@
     ],
     [
       "v5.delivery.alternative-line.analytical.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Explain compares a legal alternative with matched full-root scores or a validated recapture contrast."
     ],
     [
       "v5.delivery.alternative-line.analytical.004",
@@ -18351,8 +18351,8 @@
     ],
     [
       "v5.delivery.alternative-line.analytical.p4-001",
-      "needs prose review",
-      "pending approval, no sidecar, technical vocabulary, no paired proof for this ID"
+      "proposed",
+      "Explain compares a legal alternative with matched full-root scores or a validated recapture contrast."
     ],
     [
       "v5.delivery.alternative-line.analytical.p4-002",
@@ -19361,8 +19361,8 @@
     ],
     [
       "v5.variation.stronger.analytical.006",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact same-root experimental comparison, with the relation or adverse context selected by the comparison adapter. No guaranteed outcome."
     ],
     [
       "v5.variation.stronger.analytical.p4-001",
@@ -19371,8 +19371,8 @@
     ],
     [
       "v5.variation.stronger.analytical.p4-002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact same-root experimental comparison, with the relation or adverse context selected by the comparison adapter. No guaranteed outcome."
     ],
     [
       "v5.variation.stronger.uninterested.001",
@@ -19446,13 +19446,13 @@
     ],
     [
       "v5.variation.stronger.uninterested-but-interested.p4-001",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact same-root experimental comparison, with the relation or adverse context selected by the comparison adapter. No guaranteed outcome."
     ],
     [
       "v5.variation.stronger.uninterested-but-interested.p4-002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact same-root experimental comparison, with the relation or adverse context selected by the comparison adapter. No guaranteed outcome."
     ],
     [
       "v5.variation.near-equivalent.enthusiastic.001",
@@ -19476,8 +19476,8 @@
     ],
     [
       "v5.variation.near-equivalent.enthusiastic.005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact same-root experimental comparison, with the relation or adverse context selected by the comparison adapter. No guaranteed outcome."
     ],
     [
       "v5.variation.near-equivalent.enthusiastic.006",
@@ -19506,8 +19506,8 @@
     ],
     [
       "v5.variation.near-equivalent.analytical.003",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact same-root experimental comparison, with the relation or adverse context selected by the comparison adapter. No guaranteed outcome."
     ],
     [
       "v5.variation.near-equivalent.analytical.004",
@@ -19531,8 +19531,8 @@
     ],
     [
       "v5.variation.near-equivalent.analytical.p4-002",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact same-root experimental comparison, with the relation or adverse context selected by the comparison adapter. No guaranteed outcome."
     ],
     [
       "v5.variation.near-equivalent.uninterested.001",
@@ -19951,8 +19951,8 @@
     ],
     [
       "v5.variation.find-preferred.analytical.p4-005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact same-root experimental comparison, with the relation or adverse context selected by the comparison adapter. No guaranteed outcome."
     ],
     [
       "v5.variation.find-preferred.analytical.p4-006",
@@ -20026,8 +20026,8 @@
     ],
     [
       "v5.variation.find-preferred.uninterested-but-interested.p4-005",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact same-root experimental comparison, with the relation or adverse context selected by the comparison adapter. No guaranteed outcome."
     ],
     [
       "v5.variation.find-preferred.uninterested-but-interested.p4-006",
@@ -20071,8 +20071,8 @@
     ],
     [
       "v5.variation.repeat-original-error.enthusiastic.p4-007",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact same-root experimental comparison, with the relation or adverse context selected by the comparison adapter. No guaranteed outcome."
     ],
     [
       "v5.variation.repeat-original-error.analytical.p4-001",
@@ -20106,8 +20106,8 @@
     ],
     [
       "v5.variation.repeat-original-error.analytical.p4-007",
-      "needs prose review",
-      "pending approval, no sidecar, technical vocabulary, no paired proof for this ID"
+      "proposed",
+      "Exact same-root experimental comparison, with the relation or adverse context selected by the comparison adapter. No guaranteed outcome."
     ],
     [
       "v5.variation.repeat-original-error.uninterested.p4-001",
@@ -20141,8 +20141,8 @@
     ],
     [
       "v5.variation.repeat-original-error.uninterested.p4-007",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact same-root experimental comparison, with the relation or adverse context selected by the comparison adapter. No guaranteed outcome."
     ],
     [
       "v5.variation.repeat-original-error.uninterested-but-interested.p4-001",
@@ -20251,8 +20251,8 @@
     ],
     [
       "v5.variation.improve-on-blunder.analytical.p4-007",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact same-root experimental comparison, with the relation or adverse context selected by the comparison adapter. No guaranteed outcome."
     ],
     [
       "v5.variation.improve-on-blunder.analytical.p4-008",
@@ -20291,8 +20291,8 @@
     ],
     [
       "v5.variation.improve-on-blunder.uninterested.p4-007",
-      "needs use and fixture review",
-      "pending approval, no sidecar, no paired proof for this ID"
+      "proposed",
+      "Exact same-root experimental comparison, with the relation or adverse context selected by the comparison adapter. No guaranteed outcome."
     ],
     [
       "v5.variation.improve-on-blunder.uninterested-but-interested.p4-001",

@@ -410,3 +410,53 @@ The same frozen 18-game workload, legal stress positions and 380 exploratory dec
 The controlled workload naturally selected 179 unique v5 components. The synthetic stress and branch workloads observed 138 and 56 respectively, with overlap. Across all three there were 259 distinct components and 52 unobserved nominations. No nominated summary component was naturally selected in these runs. The five summary nominations have targeted tests only. In the controlled lanes 32 eligible ordinary and six eligible Explain IDs were unused. Three were unused for branches. Forced isolated examples do not count as natural selections.
 
 Test preparation took 52.31 ms. An exposed-GC sample retained about 1.66 MB across the 160-ply plan and Explain caches. On this host median/p95 in milliseconds were 4.63/38.66 for whole plans, 0.217/1.251 for Explain, 0.536/1.064 for experimental dialogue and 0.121/4.14 for a late revisit. Cold late Explain including earlier history cost 61.51/166.88. The 750 cached navigation reads measure array access only. Browser review restore took 114–140 ms. A 65-item library rendered seven recent cards in 101–135 ms and 18 cards in 56–85 ms. First branch analysis took 887–932 ms and cached access 34–54 ms. These are local Chromium samples. Mobile widths emulate layout, with no claim about phone CPU or memory.
+
+## 2.0 final editorial rehearsal
+
+Compare the [saved workload](release/benchmark.json) with the same file at 332e29f. Package `74e664c06f0a95bfe3717615f8deefd85d31a75a8beb824751afc19615fcf8c2` covers 1,509 proposed IDs (1,500 distinct templates plus nine formatting records) on 94 routes. Both inventories are unapproved. The 18 controlled games retain their earlier scores. The seven legal stress games and experimental decisions use synthetic scores. Counts exclude isolated renders, silent messages and navigation repeats. Reading left to right, paired values show 1,125 → 1,509 IDs. The planner uses four voices and three perspectives for the main move workload.
+
+| Workload | Calls | v5 messages | Other messages | Multi-part v5 | Distinct v5 | Eligible unused | Exact repeats |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Ordinary | 7281 | 3861 → 3891 | 3420 → 3390 | 631 → 634 | 422 → 473 | 96 → 144 | 98 → 98 |
+| Explain | 7380 | 4104 → 4215 | 3276 → 3165 | 1220 → 1285 | 347 → 421 | 32 → 61 | 105 → 104 |
+| Experiments | 380 | 262 → 272 | 118 → 108 | 0 → 0 | 67 → 76 | 6 → 8 | 8 → 3 |
+| Stress ordinary | 8166 | 3441 → 3474 | 4725 → 4692 | 763 → 785 | 348 → 382 | 45 → 58 | 167 → 170 |
+| Stress Explain | 8256 | 3884 → 3990 | 4372 → 4266 | 1156 → 1235 | 302 → 340 | 43 → 54 | 136 → 107 |
+
+| Workload | Reused ID | Masked wording | Near match | Intro | Slot / claim pattern | Joke | Same observation | Ordinary overlap |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Ordinary | 2326 → 2185 | 2261 → 2130 | 898 → 855 | 1250 → 1179 | 183 → 184 | 32 → 32 | 6 → 9 | 0 → 0 |
+| Explain | 1655 → 1553 | 2304 → 2191 | 1588 → 1498 | 1437 → 1366 | 579 → 615 | 0 → 1 | 78 → 84 | 492 → 467 |
+| Experiments | 275 → 264 | 202 → 193 | 45 → 42 | 176 → 168 | 0 → 0 | 1 → 1 | 0 → 0 | 0 → 0 |
+| Stress ordinary | 2991 → 2857 | 3003 → 2869 | 1051 → 942 | 1772 → 1744 | 303 → 316 | 7 → 14 | 42 → 48 | 0 → 0 |
+| Stress Explain | 2186 → 2142 | 3734 → 3592 | 2637 → 2537 | 1890 → 1885 | 699 → 738 | 1 → 1 | 302 → 327 | 347 → 330 |
+
+Reused ID includes legacy selections. Near matches exclude identical normalised shapes. Intro and humour flags use phrase heuristics. Repeated observations share actor, route and observation text. Overlap means matching text or a shared component between ordinary and Explain. See [counter definitions](../scripts/phase61-benchmark.mjs) for scope. Exact repeats on the ordinary stress run increased by three. All three came from legacy selections (151 → 154), with local wording at 16 and composed v5 at zero in both runs. Different choices alter the subsequent ledger. Stress Explain reused more structures even as exact repeats declined. Preserving anchored explanations and confidence limits takes priority over eliminating repeats at all costs.
+
+The union across workloads rose from 618 to 728 distinct IDs (721 substantive, seven formatters). Of the 384 additions, 120 appeared through normal selection across the combined workloads. Of 781 unobserved nominations, 85 appeared in eligibility traces without selection. The remaining 696 have no recorded eligibility in this sample. Summary selection logged eight v5 results in 72 controlled calls and zero in 28 stress calls. Summary traces only count selected IDs. These gaps matter especially for conditional lines, endings and previews. Controlled Explain picked 21 continuations and 16 consequences, previously 21 and nine. Controlled ordinary picked three consequences and nine closings. A fixture demonstrates a possible use, never its expected frequency.
+
+| Voice | Nominated | Selected across workloads | Controlled ordinary v5 / calls | Explain v5 / calls | Experiment v5 / calls |
+|---|---:|---:|---:|---:|---:|
+| enthusiastic | 392 | 184 | 990 / 1845 | 1071 / 1845 | 66 / 95 |
+| analytical | 347 | 167 | 990 / 1845 | 1059 / 1845 | 70 / 95 |
+| uninterested | 339 | 172 | 921 / 1746 | 1002 / 1845 | 66 / 95 |
+| uninterested-but-interested | 431 | 205 | 990 / 1845 | 1083 / 1845 | 70 / 95 |
+
+### Costs and limits
+
+Linux x64, Node 24.24.0. Three independent 24-ply fast reviews using Stockfish 18 Lite took 3,079, 3,525 and 3,564 ms with 31 searches each. The median was 3,525 ms, versus 3,285 in three separate default runs. Timing ends before coaching. Replaying cached engine work took 0.43–0.51 ms. Planning added zero searches. Run-to-run noise and concurrent test jobs preclude a speed claim. The table uses one exposed-GC benchmark process. Branch wording uses precomputed scores.
+
+| Measurement | Samples | Median ms | p95 ms |
+|---|---:|---:|---:|
+| plan | 300 | 5.3720 | 40.1904 |
+| explain | 15636 | 0.2366 | 1.4198 |
+| lateRevisit | 300 | 0.1291 | 4.0884 |
+| coldLate | 25 | 67.6913 | 197.6015 |
+| randomNavigation | 750 | 0.0004 | 0.0011 |
+| experiment | 380 | 0.5921 | 1.2042 |
+
+Compilation took 74.86 ms. The 160-ply cache retained an estimated 2,064,872 bytes in one GC sample. Cached random navigation times measure array reads. Opening lookup averaged 0.0177 ms cold. The Nd3+ probe measured 6.70/7.43 ms median/p95. The 300-line diagnostic p95 was 3.94 ms. The independent legacy corpus selected 335 of 469 eligible compiled variants and flagged zero suspicious renders.
+
+Main JS sizes in bytes using the artifact verifier's gzip settings were 849,845 / 214,049 for default, 1,375,488 / 263,987 for rehearsal and 1,242,113 / 252,845 for the historical 1,127 test installation. The candidate adds 49,938 compressed bytes to default. Vite flags the large chunk. Workers and 937,867 bytes of opening data load separately.
+
+In one Chromium run per viewport at 1366, 390 and 320 CSS pixels, boards mounted in 215/151/149 ms. Initial JS heap was 9.3–9.5 MB. Saved reviews restored in 107/101/105 ms, first branch verdicts took 969/922/912 ms and cached returns 47/34/33 ms. With 65 indexed reviews, recent cards took 92/119/79 ms and the first 18 took 98/62/80 ms. The six-ply sample used 548 index bytes and 5,808–6,032 payload bytes as serialised JSON. Layout emulation does not measure mobile hardware. Measure the protected artifact again after approval.

@@ -55,7 +55,8 @@ function incompatible(plan, claim, v, ledger) {
   if (claim.source !== claimSource(plan, claim.route) || !Number.isFinite(claim.step) || claim.step < 0 ||
       claim.root !== plan.root || claim.branch !== plan.branch || claim.episode !== plan.episode ||
       claim.viewer !== plan.viewer || claim.actor !== plan.actor || claim.beneficiary !== plan.beneficiary || claim.ply !== plan.ply ||
-      claim.mechanism !== plan.mechanism || claim.lifecycle !== plan.lifecycle || claim.tense !== plan.tense ||
+      claim.mechanism !== plan.mechanism || claim.lifecycle !== plan.lifecycle || (claim.tense !== plan.tense && !(plan.react && claim.route==='grade.'+plan.grade.toLowerCase() &&
+        claim.scope==='verified' && claim.tense==='actual' && claim.source===plan.origin)) ||
       g.consumer !== plan.consumer || g.tense !== claim.tense) return 'incompatible route';
   if (plan.consumer === 'summary' && !g.claims.includes(({ 'turning-point': claim.route === 'narrative.tactical-episode' ? 'episode' : 'turn',
     transition: 'transition', character: 'character', closing: 'finish' })[v.slot])) return 'incompatible narrative slot';
@@ -101,7 +102,11 @@ function compose(plan, pools, active, ledger, version, cross, diverse) {
       const slot = v.slot;
       const recent = ledger.slice(-8).some(previous => previous.components?.some(item => item.id === v.id));
       const cost=diverse ? seen.cost(v.id,text)+other.cost(v.id,text) : 0;
-      const rank = (claim.route.startsWith('delivery.') ? 0 : 10000) +
+      // A complete illustration of this same conditional episode is a peer
+      // of its dedicated tactic. Do not permanently bury the older wording.
+      const sameLine = diverse && claim.route==='delivery.tactical-connection' &&
+        claim.scope==='conditional' && ['interference','x-ray','zwischencheck'].includes(plan.mechanism);
+      const rank = (claim.route.startsWith('delivery.') && !sameLine ? 0 : 10000) +
         hash(diverse ? [v.id,seed,plan.context].join('/') : seed + v.id) - (recent ? 2 : 0) - cost;
       eligible.push({ id: v.id, route: claim.route, slot, voice: v.voice });
       const spent=seen.ids.has(v.id)||other.ids.has(v.id);
@@ -118,12 +123,24 @@ function compose(plan, pools, active, ledger, version, cross, diverse) {
   }
   const [budget, length] = (plan.context==='explain' ? explainLimits : limits)[plan.voice];
   const selected = [], atoms = new Set(), forbidden = new Set(), used = new Set();
-  let step = -1, text = '';
+  let step = -1, text = plan.anchor?.text ?? '';
   // A complete experimental comparison may stand on its own. Don't
   // exhaust every primary before considering the other equivalent slot.
   const interchangeable=diverse && plan.consumer==='experiment' && !plan.event &&
     !options.some(x=>x.slot==='primary'&&!x.claim.route.startsWith('variation.'));
-  const priority=item=>interchangeable && item.claim.route.startsWith('variation.') ? 0 : order.indexOf(item.slot);
+  function priority({claim,slot,v}) {
+    if (interchangeable && claim.route.startsWith('variation.')) return 0;
+    if (diverse && !summary) {
+      // A self-contained ending is an alternative to another statement
+      // of the same terminal fact. A recovery still needs its ray first.
+      if (claim.scope==='verified' && (claim.atoms.includes('mate') || claim.atoms.includes('draw'))) return 0;
+      if (plan.event && claim.route.startsWith('tactical.') && v.tokens.includes('payoff')) {
+        if (v.guard.requires?.includes('ray')) return order.indexOf(plan.context==='explain' ? slot : 'continuation');
+        if (claim.scope==='conditional' && !v.guard.requires?.length) return 0;
+      }
+    }
+    return order.indexOf(slot);
+  }
   const sorted = options.sort((a, b) => (summary ? a.claim.step - b.claim.step :
     priority(a) - priority(b)) || b.rank - a.rank || a.v.id.localeCompare(b.v.id));
   const sortedLead=sorted[0];
@@ -136,14 +153,15 @@ function compose(plan, pools, active, ledger, version, cross, diverse) {
   }
   for (const { v, claim, text: part, slot, fact } of sorted) {
     const g = v.guard;
-    const reason = diverse && slot==='reaction' && (selected.length>1 || plan.event || text.length>125) ? 'preserve concise lead' :
+    const reason = diverse && slot==='reaction' && (selected.length>1 || text.length>125 ||
+        plan.event && !plan.anchor && !['capture-attacker','abandoned-defence'].some(id=>atoms.has(id))) ? 'preserve concise lead' :
       selected.some(item => item.id === v.id) && selected.at(-1)?.slot !== 'transition' ? 'repetition' :
       plan.prefix && (plan.prefix.length+1+part.length>length || plan.prefix.includes(claim.fields.best)) ? 'comparison already covered or too long' :
       claim.step < step ? 'chronology' :
       g.claims.some(id => atoms.has(id) && !(summary && id === 'turn' && step < claim.step) || forbidden.has(id)) || g.excludes?.some(id => atoms.has(id)) ? 'redundant or exclusive claim' :
       g.requires?.some(id => !atoms.has(id)) ? 'missing prerequisite' :
       used.has(slot) && !(summary && slot === 'turning-point' && claim.step !== step) ? 'slot occupied' :
-      !selected.length && (['reaction','secondary','transition'].includes(slot) ||
+      !selected.length && !plan.anchor && (['reaction','secondary','transition'].includes(slot) ||
         slot === 'comparison' && plan.event || /^(?:also|then|and |in that line)/i.test(part)) ? 'missing primary' :
       selected.length >= (summary ? 5 : budget) || text.length + part.length + 1 > (summary ? 550 :
         slot === 'opening' ? length + claim.fields.openingName.length : length) ? 'length' : null;
@@ -173,5 +191,6 @@ function compose(plan, pools, active, ledger, version, cross, diverse) {
   return { eligible, rejected, fallback: incomplete ? 'incomplete explanation' : !first ? 'no eligible component' : undefined,
     message: !incomplete && first ? { id: first.id, scenario: first.route, components: selected,
       text, personality: plan.voice, shape: first.id, canonical: text.toLowerCase(), families: [],
-      tacticalKey: plan.delivery?.key } : null };
+      tacticalKey: plan.delivery?.key, ...(plan.anchor && {anchor:plan.anchor.id,
+        codes:plan.anchor.codes,tacticalKey:plan.anchor.tacticalKey}) } : null };
 }

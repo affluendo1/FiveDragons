@@ -62,6 +62,31 @@ with sync_playwright() as pw:
         find = page.get_by_role('button',name='Find games')
         expect(refresh).to_be_hidden()
         capture('notation')
+        notation=page.locator('#review-import-pgn textarea')
+        submit=page.get_by_role('button',name='Preview PGN')
+        notation.fill('1. e4 e5 2. Qh9 *')
+        submit.click()
+        expect(status).not_to_be_empty()
+        expect(preview).to_be_empty()
+        notation.fill('[Variant "Atomic"]\n'+pgn)
+        submit.click()
+        expect(status).to_contain_text('unsupported')
+        notation.fill('1. d4 d5 *')
+        submit.click()
+        expect(status).to_contain_text('unfinished')
+        notation.fill('\n\n'.join([pgn]*101))
+        submit.click()
+        expect(status).to_contain_text('100 games')
+        notation.fill('\n\n'.join(pgn.replace('Ada','Paste'+str(i)) for i in range(22)))
+        submit.click()
+        page.get_by_role('button',name='Show more games').click()
+        rows.last.click()
+        expect(preview).to_contain_text('Paste21')
+        upload=page.locator('#review-import-pgn [type=file]')
+        upload.set_input_files(dict(name='large.pgn',mimeType='text/plain',buffer=b' '*4000001))
+        expect(status).to_contain_text('4 MB')
+        upload.set_input_files(dict(name='game.pgn',mimeType='text/plain',buffer=pgn.encode()))
+        expect(preview).to_contain_text('Ada')
         chess = page.locator('[data-import-source=chesscom]')
         chess.focus()
         page.keyboard.press('Enter')
@@ -80,6 +105,27 @@ with sync_playwright() as pw:
         expect(rows.first).to_contain_text('300+3')
         rows.first.click()
         expect(preview).to_contain_text('Alina')
+        # An old result cannot take ownership of the in-flight refresh.
+        state = 'wait'
+        with page.expect_request('https://api.chess.com/**'):
+            refresh.click()
+        expect(page.locator('#review-import-results')).to_have_attribute('inert','')
+        rows.last.evaluate('b=>b.click()')
+        expect(preview).to_contain_text('Alina')
+        expect(refresh).to_be_disabled()
+        username.fill('another-user')
+        expect(rows).to_have_count(0)
+        expect(preview).to_be_empty()
+        expect(find).to_be_enabled()
+        for r in pending:
+            r.fulfill(json=dict(games=[game(3)]))
+        pending.clear()
+        username.fill('Alina')
+        state='initial'
+        find.click()
+        expect(rows).to_have_count(20)
+        rows.first.click()
+        expect(preview).to_contain_text('Alina')
         state = 'updated'
         refresh.click()
         expect(rows).to_have_count(4)
@@ -87,7 +133,7 @@ with sync_playwright() as pw:
         expect(username).to_have_value('Alina')
         expect(month).to_have_value('2026-12')
         expect(preview).to_contain_text('Alina')
-        assert len(requests)==2 and len(set(requests))==1
+        assert len(requests)==4 and len(set(requests))==1
         capture('games')
         for state, phrase in [('limited','rate limiting'),('offline','reach')]:
             refresh.click()
@@ -104,7 +150,7 @@ with sync_playwright() as pw:
             refresh.click()
         expect(refresh).to_be_disabled()
         refresh.evaluate('b=>b.click()')
-        assert len(requests)==6
+        assert len(requests)==8
         page.locator('[data-import-source=lichess]').click()
         for r in pending:
             r.fulfill(json=dict(games=[game(3)]))
@@ -116,6 +162,17 @@ with sync_playwright() as pw:
         expect(refresh).to_be_enabled()
         expect(preview).to_contain_text('Ada')
         capture('link')
+        # A username request must keep its own selection across refresh.
+        page.locator('#review-import-lichess [name=url]').fill('')
+        page.locator('#review-import-lichess [name=username]').fill('Tester')
+        with page.expect_request('**/api/games/user/Tester?*'):
+            find.click()
+        expect(preview).to_contain_text('Ada')
+        with page.expect_request('**/api/games/user/Tester?*'):
+            refresh.click()
+        expect(refresh).to_be_enabled()
+        expect(preview).to_contain_text('Ada')
+        expect(page.locator('#review-import-lichess [name=username]')).to_have_value('Tester')
         chess.click()
         with page.expect_request('https://api.chess.com/**'):
             find.click()
@@ -143,7 +200,44 @@ with sync_playwright() as pw:
         find.click()
         expect(rows.nth(1)).to_contain_text('Saved')
         rows.nth(1).click()
-        page.get_by_role('button',name='Open saved review').click()
+        existing = page.get_by_role('button',name='Open saved review')
+        expect(existing).to_be_visible()
+        # Pause a real IndexedDB transaction notification until refresh fails.
+        # A newer selection must detach the previous lookup independently.
+        page.evaluate("""() => {
+          const original=IDBDatabase.prototype.transaction;
+          window.postpone=() => {
+            window.releaseLookup=null;
+            IDBDatabase.prototype.transaction=function(...args) {
+              const tx=original.apply(this,args);
+              if(args[0]==='library-index' && args[1]==='readonly'){
+                IDBDatabase.prototype.transaction=original;
+                Object.defineProperty(tx,'oncomplete',{set(fn){
+                  tx.addEventListener('complete',()=>{window.releaseLookup=fn});
+                }});
+              }
+              return tx;
+            };
+          };
+        }""")
+        for replace in [True,False]:
+            page.evaluate('postpone()')
+            rows.nth(1).click()
+            page.wait_for_function('typeof window.releaseLookup==="function"')
+            expect(existing).to_have_count(0)
+            if replace:
+                rows.nth(2).click()
+                expect(preview).to_contain_text('Player2')
+            else:
+                state='offline'
+                refresh.click()
+                expect(status).to_contain_text('previous results')
+            page.evaluate('releaseLookup()')
+            if replace:
+                expect(existing).to_have_count(0)
+            else:
+                expect(existing).to_be_visible()
+        existing.click()
         expect(page.locator('.grade-table')).to_be_visible()
         assert not errors, errors
         print(width,'import and refresh passed',flush=True)

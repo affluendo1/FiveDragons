@@ -1,16 +1,38 @@
-# BestMove 2.0 release readiness
+# BestMove 2.0.0 release readiness
 
-**Hold publication.** Development and a test-only rehearsal are ready for review. Independent editorial decisions and the owner's explicit release authorisation are outstanding. The workflow can create a public Pages deployment, stable release and Git tag on a successful main build. Do not merge, dispatch it or create a release during rehearsal.
+**Hold for independent editorial approval and the owner’s decision on Lichess username imports.** The owner authorised deployment conditional on the release gates. The [policy](../release/policy.json) remains pending. Zero Bible v5 IDs are independently authorised, compiled for approved production or live. The rehearsal is isolated. Main and its previous production target remain separate from this candidate.
 
 ## Approval package
 
-- The pinned [Phase 5 source](../coach-dialogue/phase5/dialogue-library-v5.json) has 4,058 components across 178 authored scenarios. Canonical SHA-256 is `0c921c279fac3979ca40fe46ad4a4ce3c1a2d681280c9006ffd5c3a1f9fc87ca`. Its approval flags remain false. There are 315 contracts and 105 runtime projections.
-- [Technical assessment](phase6.2/review.json) covers all 1,127 staged IDs across 83 routes and includes all 61 existing revisions, exact renders, composition partners, voice, guard, proof scope and approval prerequisites. Staging evidence is independent of approval. [Sidecar](phase6.2/sidecar.json) and [legacy grade audit](phase6.2/legacy-grades.json) show the restrictions. No editor is attributed to this automated work.
-- [Review packet](phase6.2/recommendations.json) contains 311 individually nominated IDs across 35 routes, including 37 revisions. There are 233 review/Explain, 67 experiment, six preview and five summary IDs. These are proposed uses. Zero are independently approved, compiled for approved mode or activated. Example compositions retain only nominated partners. The fixture and proof digest are part of each proposed use. The [examples](phase6.2/examples.json) separately show ordinary selection.
-- Package SHA-256 is `1bfc73e48028f0a5dfe3332d227ecc5f22f4fb1323a93d016eb3fa74f34dda00`. It binds canonical, manifest, proof, derivative, sidecar and sorted proposal keys. Each proposal input is `approvalKey(variant,guard)` for the exact proposed approved derivative. Keys are public checksums. Human identity and authority must be verified independently through repository review. A checksum alone is never a decision.
-- An independent reviewer should consider each ID's rendered text, voice, perspective, fixture pair, explanatory content and partners. Omit declined and pending IDs. Where a guard requires a partner, review the intended combination and verify it still renders with only the approved partners present. Inspect all four voices, edge cases and summary substitutions. The proposed allowlist is the maximum permitted set. Withholding an entire route is supported.
+Package SHA-256 `74e664c06f0a95bfe3717615f8deefd85d31a75a8beb824751afc19615fcf8c2`
 
-For the authorised change only, replace the pending [policy](../release/policy.json) in a reviewed commit with a JSON object. Its fields are `mode` equal to `approved`, exact `packageHash`, `allowlist` of distinct approved scenarios, and `authorisations` containing one record per approved ID. Each record requires `id`, the exact reviewed `receipt` matching that row's input, the real `reviewer`, and the actual `date` in YYYY-MM-DD format. Exclude personal contact details. Do not copy the review packet as authorisations. Missing, duplicate, stale, unknown or out-of-scope grants fail. Every enabled route requires an approved ID. Any changes affecting a digest require regenerated checks and fresh review. No sample positive receipts are committed. A successful positive production build awaits genuine receipts.
+Read the [decision guide](release/README.md), [review sheet](release/review.csv), [inventory and fingerprints](release/recommendations.json), [proof restrictions](release/sidecar.json), [selection examples](release/examples.json) and [benchmark results](intelligence-benchmarks.md#20-final-editorial-rehearsal). The 1,125-ID package at 332e29f and its 80277680… checksum are superseded.
+
+| Stage | Count | Interpretation |
+|---|---:|---|
+| Immutable authoring submission | 4,058 | Original flags unchanged |
+| Guarded rehearsal and recommendation | 1,509 | 94 scenarios, including 11 additional routes |
+| Distinct written templates | 1,500 | Excludes nine inherited renderers containing only fields and punctuation |
+| Selected in the combined workload | 728 | 721 written and seven formatters, excluding isolated fixture forcing |
+| Approved production | 0 | No approved v5 routes, no 2.0 deployment |
+
+The overlay preserves the previous 1,125, including 275 revisions, and adds 384 uses. Of those, 356 came from 837 awaiting use and fixture review, nine from 33 prior editorial holds and 19 from 37 prose holds. The [audit](release/audit.json) leaves 481 needing more use and fixture assessment, 1,398 needing evidence or routing, 24 editorial holds, 18 prose holds, 595 specialised legacy cases and 33 deferred consumers. Review the unresolved 2,549 separately. This assessment supplies no human endorsement.
+
+The 1,509 proposed uses include 918 recommendations without a new release edit and 591 revised wordings. The 61 earlier Phase 6.1 edits are tracked in the CSV and can overlap. There are 1,288 review/Explain, 106 experiment, 97 summary and 18 preview uses. Additions include 160 primary, 60 reaction, 53 closing, 42 consequence, 25 continuation, 17 comparison, 15 character, seven secondary and five opening components.
+
+### What changed
+
+- Only the frozen prior overlay may reuse earlier sibling associations. New uses bind source and final fingerprints, scope, tense, actor context, consumer, slot, claims and paired evidence tests. The [renderer](../scripts/release-render.mjs) constrains competing templates to exercise each use through the planner, verifies the output, and checks that the paired negative fails to select it. This tests an available path. The full-pool workload measures frequent and rare selection separately.
+- Removal of a defender, deflection, interference, decoy, x-ray, intermediate moves and clearance can name the follow-up on the illustrated reply. Square clearance distinguishes a piece using an empty square from a capture. Related delivery and tactical candidates compete on the same supported line. Explain retains the sequence leading to a recorded recovery. The Uninterested absence schedule, saved review identities, engine version and grading thresholds are unchanged.
+- An adverse reaction can follow the documented cause of a Mistake or Blunder. It cannot change the hypothetical reply into an actual capture. Miss reactions keep the underlying local comparison. An Inaccuracy cannot meet the required serious-loss threshold here. Fifteen candidate reactions were left out. The original specialist commentary remains available.
+- A delayed saved-game lookup now belongs to the mounted preview. A failed refresh preserves that preview and labels the previous results. Detached choices cannot take over an active request. Closing an older dialog cannot clear a newly opened one. Refresh uses no-store retrieval. The importer keeps the existing three sources.
+- A same-position redraw could discard an expanded Spectrum list before the browser delivered its toggle event. Reproducing a piece-style redraw in the same event task left zero ranked rows. Spectrum now reads the live open state before replacing the list, retains keyboard focus and still resets for a new position.
+
+### Independent decision and production checks
+
+Authenticate the reviewer, date, exact package and scope. The decision file must contain reviewer, date, packageHash, decision and allowlist. Use approve-exact-package with the inventory’s complete ordered allowlist, or approve-listed-ids with the authorised IDs and route subset. Run `node scripts/record-release-review.mjs decision.json new-policy.json` only for the genuine decision, in a clean checkout. Review the output and commit the validated policy. The tool transcribes authorisation. It has no default reviewer or decision. Changes affecting package identity require a new review.
+
+Run `node --expose-gc scripts/phase61-benchmark.mjs /tmp/approved.json --approved` and compare IDs, routes, selection and repetition with the benchmarked rehearsal. A subset requires new partner and fallback checks, a revised count in the notes and owner acceptance where the agreed target is missed. Change the pending changelog sentence to the exact production count before publication. A full-package approval covers all 1,509 uses including the nine formatting records.
 
 ## Build and rollback
 
@@ -18,53 +40,71 @@ The [workflow](../.github/workflows/four-winds.yml) still installs with Node 24,
 
 1. Fetch main and development, confirm ancestry and a clean tree. Reconcile any newer commits. The previous production target is `ebc85135ca02fd0c2a33d052095681d2e368452f`. The development candidate is based directly on its history. Keep a recoverable reference to the previously deployed tree.
 2. Run the checks below on the exact revision with approvals. Rebuild using `npm run build:release`, then `node scripts/phase62-artifacts.mjs --release`. Repeat with `GITHUB_ACTIONS=true GITHUB_REF=refs/heads/main npm run build` in an isolated checkout. Confirm identical IDs, assets, relative paths and browser behaviour. An exit failure invalidates any old dist directory. Never promote files from test-results.
-3. Confirm the version in package metadata, both visible labels and the changelog heading. Read the exact changelog excerpt extracted by the workflow. Get explicit owner approval for the candidate, verified policy, merge and deployment. Only then merge the reviewed development revision through the normal main-branch process. Check the main tree, Actions build, Pages deployment and generated stable release/tag. No separate manual release is needed if the workflow succeeds.
+3. Confirm the version in package metadata, both visible labels and the changelog heading. Read the exact changelog excerpt extracted by the workflow. Confirm that the owner’s conditional publication requirements are met. Check the upstream heads again and stop if the tree has changed. Only then merge the reviewed development revision through the normal main-branch process. Check the main tree, Actions build, Pages deployment and generated stable release/tag. No separate manual release is needed if the workflow succeeds.
 4. On the live project path verify version, uncached and returning visits, board and fonts, openings, worker negotiation, legal search, Game Review, a saved prior analysis, Explain, experiments, both providers and mobile layout. Confirm the installed subset in local diagnostics. Verify no PGN or inspector traces leave the browser through coaching. Do not paste an unpublished game into provider tests.
 5. For an authorised coaching rollback set the tracked policy to `{"mode":"legacy"}` in a reviewed change, rebuild with the same release command, assert zero v5 IDs and repeat saved-game, variation and return checks. This preserves the classification corrections and storage. For a full site rollback use a reviewed revert to the previous production tree and normal Pages workflow. Preserve history, PGNs, IndexedDB and raw engine cache. An older app can require reanalysis of newer grades. Do not force-push, delete tags, or clear user data.
 
 ## Executed checks
 
-Linux x64, Node 24.24.0, npm 11.21.3, Python Playwright and local Chromium. The host's system Chromium was unusable, so the tests used the Chromium executable extracted from the externally installed Playwright-compatible binary package. This dependency is outside the app and lockfile. The original Phase 6.1 checkout passed 695 tests. The candidate passed **715/715** with no skips. The revised regression expectations explicitly cover removal of automatic Great, insufficient speculation and score-only Miss. Earlier failures during development included those obsolete expectations, a changed fixture digest, a truncated investment transaction and unexpanded legacy variation planning. All were repaired and rerun.
-
-The following commands exited 0. Run from the repository root with full Git history for historical comparisons. The comparisons with earlier revisions use isolated archives and the installed dependencies.
+13 December 2026. Linux x64, Node 24.24.0, npm 11.21.3, Python Playwright and Chromium 158.0.8127.0. Chromium ran from an external test installation outside the lockfile. The following commands passed. Regenerating a benchmark will change host timing data.
 
 ```sh
-npm ci --prefer-offline --no-audit
+npm ci --no-audit --no-fund
 npm run coach:build
 npm run coach:v5:check -- "$PWD/coach-dialogue/phase5/dialogue-library-v5.json"
+node scripts/phase62-editorial.mjs
+node scripts/phase62-report.mjs
+node --expose-gc scripts/phase61-benchmark.mjs docs/release/benchmark.json --release
 npm test
+npm run coach:bench
+BESTMOVE_PLIES=24 node scripts/ledger-benchmark.mjs . /tmp/ledger3.json standard fast
+npm run intelligence:bench -- /tmp/ledger3.json
+for i in 1 2 3; do
+  BESTMOVE_COACH=release BESTMOVE_PLIES=24 node scripts/ledger-benchmark.mjs . "/tmp/last$i.json" standard fast
+done
 npm run build
 npm run build:rehearsal
 npm run coach:preview:build
 node scripts/phase62-artifacts.mjs
-node scripts/phase62-editorial.mjs
-node scripts/phase62-report.mjs
-node --expose-gc scripts/phase61-benchmark.mjs docs/phase6.2/benchmark.json --release
-BESTMOVE_PLIES=24 node scripts/ledger-benchmark.mjs . /tmp/review.json standard fast
-npm run intelligence:bench -- /tmp/review.json
-npm run coach:bench
 ```
 
-`npm test` includes opening import, v4.2 catalogue validation, manifest and route checks. Build scripts generate the existing public workbook. `node scripts/phase62-search.mjs`, `--corpus` and `--extra` also exited 0. They overwrite checked-in fixture outputs and should be run in a disposable checkout when regenerating evidence. Fixed searches clear the engine hash per decision and use matched MultiPV roots. [The classifier report](chess-intelligence-phase6.2.md) and [performance report](intelligence-benchmarks.md) detail limits. Use `BESTMOVE_PGN=tests/fixtures/phase62/complete.pgn` or `qe6.pgn` instead of the ply limit for full timed runs. Alternate the baseline and candidate target arguments in fresh processes.
+**974 tests passed, zero failed or skipped.** The suite includes opening validation (3,865 replayed, zero rejected), contract checks, 126 paired fixture groups, editorial fingerprints, unsupported approvals and review migration. The separate 1,127-ID historical build is for comparison. Bundle verification checks exact inventories, relative assets, version, opening and worker files and exclusions for authoring and proof material. Vite still warns about the main chunk size.
 
-**Negative gate tests passed.** With the committed pending policy both `npm run build:release` and the main Actions environment's ordinary build exited 1 for a missing or stale package. A separate checkout with explicit legacy rollback built successfully under the main environment and passed the release artifact check, matching the default bundle. The 311-ID rehearsal and 1,127-ID technical build were test-only. No positive production activation was attempted.
+**The protected builds failed closed as expected.** In an isolated checkout both `npm run build:release` and `GITHUB_ACTIONS=true GITHUB_REF=refs/heads/main npm run build` exited 1 with “Missing or stale approval package”. The same isolated checkout with explicit legacy rollback passed the simulated main build and `node scripts/phase62-artifacts.mjs --release` with zero v5 IDs. The working branch remains pending.
+
+### Classification regression
+
+The [frozen comparisons](release/classifications.json) retain 9…Qe6 Catastrophe, 10.Bxc6+ Miss, 10…bxc6 Catastrophe and 11.Qd8# Best. The Nd3+ comparison remains Good, with a knight offer and bishop recovery on the accepted line. Rxf5 remains Miss, Rxg1 Best, and Rxg7+, Rxc4 and Rxc1+ Blunders. These are frozen searches including the depth-18 comparisons. The tests replayed the saved evidence. Search depth, time and alternative coverage can change live grades. Catastrophe still tests the voluntary move newly allowing mate in one even when the opponent misses it.
 
 ### Browser verification
 
-Serve `test-results/rehearsal` on loopback, for example with `python -m http.server --bind 127.0.0.1 -d test-results/rehearsal 8863`. Set `CHROME` to the Chromium executable. The following checks exited 0. The full-bank rollback and worker scripts serve their own directories.
+Serve the rehearsal with `python -m http.server 8863 --bind 127.0.0.1 -d test-results/rehearsal`. CHROME below is the local browser executable. The worker and historical rollback suites start their own servers.
 
 ```sh
-URL=http://127.0.0.1:8863/
-python scripts/intelligence-interface.py --url "$URL" --chromium "$CHROME"
-python scripts/phase6-interface.py --url "$URL" --chromium "$CHROME" --inspect --candidate
-python scripts/tactical-coaching-interface.py --url "$URL" --chromium "$CHROME" --inspect --candidate
-python scripts/review-library-interface.py --url "$URL" --chromium "$CHROME" --inspect --candidate
-python scripts/phase62-interface.py --url "$URL" --chromium "$CHROME"
+url=http://127.0.0.1:8863/
+for suite in importer-interface intelligence-interface release-interface phase62-interface; do
+  python "scripts/$suite.py" --chromium "$CHROME" --url "$url"
+done
+for suite in review-library-interface phase6-interface tactical-coaching-interface; do
+  python "scripts/$suite.py" --chromium "$CHROME" --url "$url" --inspect --candidate
+done
 python scripts/phase5-interface.py --chromium "$CHROME"
 python scripts/phase62-workers.py --chromium "$CHROME"
 ```
 
-- At 1366, 390 and 320 CSS pixels the existing suites exercised analysis, opening lookup, tactical preview and playback, PGN paste and file input, history navigation, summary, keyboard Explain, Show line, Return, both-colour trials, cache, cancellation, Resume, saved cursor, pagination, quota failure, deduplication, inspector, reduced motion and layout. The obsolete retry and preview row stayed absent. The Phase 6 suite also passed against default dist with `--inspect` alone. The Phase 5 script switched full candidate and default on one origin with saved data intact. Corrupt records are covered by automated storage tests.
-- The new desktop test verified PGN drop and graph navigation to the missed mate, both complete games, all voices and three perspectives, board flipping, both themes and seven palette choices. It tried Bxc6+ and Qd8# from one anchor, restored commentary, and migrated a deliberately old-stamped snapshot with a stale Good grade to Catastrophe in 102–121 ms including navigation. It verified identical saved ID and PGN. This simulates a previous stamp on a real IndexedDB record. During harness development a wrong tab selector timed out and a raw coordinate click during panel movement selected the wrong ply. The final test waits for the chart to settle and clicks at the plotted Miss coordinate. It passed.
-- The nested `/FiveDragons/` smoke test loaded the actual review workers for 18 Lite/Balanced, 19 Lite/Deep and 19 Full/Fast and completed a short game on each. No physical phone, cross-browser matrix or published-host verification was available.
-- A separate `--live` run used both real provider forms. Chromium reported it could not reach Chess.com or Lichess. The Chess.com archive request separately encountered a challenge. A successful Lichess profile request does not verify game import. Mocked import tests passed. Repeat both live imports on an unrestricted network before sign-off.
+Checks used 1366, 390 and 320 CSS pixels for the responsive workflows. The long classification and settings suite runs at 1366. Viewport checks do not establish phone performance. The suites exercise keyboard input, local two-player moves, analysis and ranked previews, opening lookup and rollback, tactical playback, scorecard, graph seeking, theme and palette changes, review projection, all four voices, Show line, Explain, Return, Resume, branch isolation, a saved cursor, migration, storage failure and retry. The 65-entry library exercise covers incremental pages, filtering and deletion. Drop, exact PGN download, reanalysis and deduplication run through the browser. All three review engines started and completed a short game under /FiveDragons/. The default legacy build also passed the Explain workflow.
+
+Provider fixtures exercise retrieval, refreshed responses, retained selection, delayed IndexedDB results, stale requests, changed inputs, closing and reopening, rate limits, unsupported variants, malformed and unfinished games, file and game limits. Numeric and UUID matching use deterministic archive fixtures. No guarantee of a match exists when a public archive omits its UUID.
+
+### Live provider results and limitation
+
+```sh
+python scripts/provider-live.py --chromium "$CHROME" --url "$url"
+python scripts/provider-live.py --chromium "$CHROME" --url "$url" --proxy "$HTTPS_PROXY" --test-proxy-ca
+```
+
+Ordinary direct Chromium requests failed with ERR_EMPTY_RESPONSE. Using the configured proxy alone gave ERR_CERT_AUTHORITY_INVALID. An isolated public-data browser using the test proxy CA option received real responses. No provider credentials or mocked network handlers were used in this run. The option is confined to the browser test. It does not change the website.
+
+- Lichess public ID yyznGmXs returned HTTP 200 twice. Chess.com player hikaru returned the archive list and latest month twice. Both workflows completed retrieval, refresh, review, save and reopen after reload. A separate run adding `--only chesscom --month 2024-01` also passed on the earlier rehearsal with the same importer.
+- Lichess username export returned HTTP 404 for DrNykterstein and ZensAlviani with ordinary Chromium. The combined live suite therefore exited nonzero. A separate diagnostic adding `--only lichess --identified-client` returned 200 twice and completed the workflow. This explicitly identifies the diagnostic client. The application cannot rely on an ordinary browser sending that identity. See [Lichess API issue 667](https://github.com/lichess-org/api/issues/667). Public game links, IDs and PGN remain available. No browser spoofing or intermediary service was added to the application.
+- **Release decision required.** Resolve or explicitly accept the Lichess username limitation before publishing. The proxy observations are local. Production browser checks, post-merge Actions, Pages, tag and release verification remain outstanding.

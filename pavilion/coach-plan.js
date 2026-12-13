@@ -119,7 +119,10 @@ function projectTactic(plan, move, event) {
     plan.rejected.push({ reason: 'stale reply or payoff' }); return;
   }
   const recovery = event.links?.some(link => link.relation === 'recovers-material');
-  const prose = recovery && payoff && payoffSquare && targetMove?.captured ? payoff + (status === 'verified' ? ' recovered the offered material' :
+  const clearance = mechanism === 'square-clearance' && payoffIndex === 2 &&
+    targetMove?.to === move.from && !targetMove.captured;
+  const prose = clearance ? payoff + ' can use the vacated square on ' + move.from :
+    recovery && payoff && payoffSquare && targetMove?.captured ? payoff + (status === 'verified' ? ' recovered the offered material' :
     ' can recover the offered material in this line') : payoff && payoffSquare && targetMove?.captured ?
     payoff + (status === 'verified' ? ' took' : ' can take') + ' the ' +
       ({ p:'pawn', n:'knight', b:'bishop', r:'rook', q:'queen' })[targetMove.captured] + ' on ' + payoffSquare : undefined;
@@ -298,7 +301,7 @@ export function planMove({ moves, index, entry, grade, voice, viewer = 'both', r
       'geometric', { observation: feature.text }, [feature.id]);
   }
   if (!terminal && !opening && !entry?.provisional && routes['grade.' + grade.toLowerCase()])
-    addClaim(plan, 'grade.' + grade.toLowerCase(), 'verified', {}, ['reaction'], 20);
+    addClaim(plan, 'grade.' + grade.toLowerCase(), 'verified', {}, ['reaction'], 20, { tense:'actual' });
   if (!terminal && consumer === 'experiment' && comparisonForMove(comparison, move)) {
     const route = 'variation.' + (comparison.context ?? comparison.relation);
     if (routes[route]) addClaim(plan, route, 'engine-supported', comparison, ['comparison'], 18,

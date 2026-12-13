@@ -114,8 +114,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Here’s the chance! Qd8# was mate in one. Bxc6+ allows Bd7.",
-        "id": "local/mate",
+        "text": "Here’s the chance! Qd8# was mate in one. Bxc6+ allows Bd7. Try finding that chance again from the board alone!",
+        "id": "v5.grade.miss.enthusiastic.002",
         "explain": "Qd8# would have ended the game. Bxc6+ gives Black a way out of immediate mate with Bd7.",
         "demonstration": [
           "Bxc6+",
@@ -243,8 +243,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Here’s the chance! Qd8# was mate in one. Bxc6+ allows Bd7.",
-        "id": "local/mate",
+        "text": "Here’s the chance! Qd8# was mate in one. Bxc6+ allows Bd7. Go back and look for the clue that points to that opportunity.",
+        "id": "v5.grade.miss.enthusiastic.003",
         "explain": "Qd8# would have ended the game. Bxc6+ gives Black a way out of immediate mate with Bd7.",
         "demonstration": [
           "Bxc6+",
@@ -372,8 +372,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Here’s the chance! Qd8# was mate in one. Bxc6+ allows Bd7.",
-        "id": "local/mate",
+        "text": "Here’s the chance! Qd8# was mate in one. Bxc6+ allows Bd7. Go back and look for the clue that points to that opportunity.",
+        "id": "v5.grade.miss.enthusiastic.003",
         "explain": "Qd8# would have ended the game. Bxc6+ gives Black a way out of immediate mate with Bd7.",
         "demonstration": [
           "Bxc6+",
@@ -501,8 +501,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Qd8# was mate in one. Bxc6+ allows Bd7.",
-        "id": "local/mate",
+        "text": "Qd8# was mate in one. Bxc6+ allows Bd7. Work backwards from the outcome that was available.",
+        "id": "v5.grade.miss.analytical.003",
         "explain": "Qd8# would have ended the game. Bxc6+ gives Black a way out of immediate mate with Bd7.",
         "demonstration": [
           "Bxc6+",
@@ -630,8 +630,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Qd8# was mate in one. Bxc6+ allows Bd7.",
-        "id": "local/mate",
+        "text": "Qd8# was mate in one. Bxc6+ allows Bd7. Work backwards from the outcome that was available.",
+        "id": "v5.grade.miss.analytical.003",
         "explain": "Qd8# would have ended the game. Bxc6+ gives Black a way out of immediate mate with Bd7.",
         "demonstration": [
           "Bxc6+",
@@ -759,8 +759,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Qd8# was mate in one. Bxc6+ allows Bd7.",
-        "id": "local/mate",
+        "text": "Qd8# was mate in one. Bxc6+ allows Bd7. Compare the two choices from the position before the move.",
+        "id": "v5.grade.miss.analytical.002",
         "explain": "Qd8# would have ended the game. Bxc6+ gives Black a way out of immediate mate with Bd7.",
         "demonstration": [
           "Bxc6+",
@@ -888,8 +888,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Qd8# was mate in one. Bxc6+ allows Bd7.",
-        "id": "local/mate",
+        "text": "Qd8# was mate in one. Bxc6+ allows Bd7. Missed it.",
+        "id": "v5.grade.miss.uninterested.001",
         "explain": "Qd8# would have ended the game. Bxc6+ gives Black a way out of immediate mate with Bd7.",
         "demonstration": [
           "Bxc6+",
@@ -1018,8 +1018,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Qd8# was mate in one. Bxc6+ allows Bd7.",
-        "id": "local/mate",
+        "text": "Qd8# was mate in one. Bxc6+ allows Bd7. Missed it.",
+        "id": "v5.grade.miss.uninterested.001",
         "explain": "Qd8# would have ended the game. Bxc6+ gives Black a way out of immediate mate with Bd7.",
         "demonstration": [
           "Bxc6+",
@@ -1148,8 +1148,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Qd8# was mate in one. Bxc6+ allows Bd7.",
-        "id": "local/mate",
+        "text": "Qd8# was mate in one. Bxc6+ allows Bd7. Missed it.",
+        "id": "v5.grade.miss.uninterested.001",
         "explain": "Qd8# would have ended the game. Bxc6+ gives Black a way out of immediate mate with Bd7.",
         "demonstration": [
           "Bxc6+",
@@ -1278,8 +1278,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "One small detail. Qd8# was mate in one. Bxc6+ allows Bd7.",
-        "id": "local/mate",
+        "text": "One small detail. Qd8# was mate in one. Bxc6+ allows Bd7. The interesting move may be the one that never appeared on the board.",
+        "id": "v5.grade.miss.uninterested-but-interested.p4-001",
         "explain": "Qd8# would have ended the game. Bxc6+ gives Black a way out of immediate mate with Bd7.",
         "demonstration": [
           "Bxc6+",
@@ -1343,9 +1343,9 @@
       },
       "candidate": {
         "grade": "Best",
-        "text": "Qd8#. The queen and bishop have concluded their joint venture.",
-        "id": "v5.mate.queen-bishop-mate.uninterested-but-interested.p4-001",
-        "explain": "The last check is from the queen on d8 with Qd8#; this was not a solo performance. Look at the pieces on d8 and g5. The queen gives check while the bishop covers an escape square.",
+        "text": "The bishop might be quieter than the queen, but the board after Qd8# explains why it matters.",
+        "id": "v5.mate.queen-bishop-mate.uninterested-but-interested.p4-003",
+        "explain": "Qd8#. The queen and bishop have concluded their joint venture. Look at the pieces on d8 and g5. The queen gives check while the bishop covers an escape square.",
         "demonstration": [
           "Qd8#"
         ],
@@ -1408,8 +1408,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "One small detail. Qd8# was mate in one. Bxc6+ allows Bd7.",
-        "id": "local/mate",
+        "text": "One small detail. Qd8# was mate in one. Bxc6+ allows Bd7. That was the moment! It has now become a very frustrating moment to watch.",
+        "id": "v5.grade.miss.uninterested-but-interested.011",
         "explain": "Qd8# would have ended the game. Bxc6+ gives Black a way out of immediate mate with Bd7.",
         "demonstration": [
           "Bxc6+",
@@ -1538,8 +1538,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "One small detail. Qd8# was mate in one. Bxc6+ allows Bd7.",
-        "id": "local/mate",
+        "text": "One small detail. Qd8# was mate in one. Bxc6+ allows Bd7. I was beginning to get interested in that possibility.",
+        "id": "v5.grade.miss.uninterested-but-interested.006",
         "explain": "Qd8# would have ended the game. Bxc6+ gives Black a way out of immediate mate with Bd7.",
         "demonstration": [
           "Bxc6+",
@@ -1603,9 +1603,9 @@
       },
       "candidate": {
         "grade": "Best",
-        "text": "Qd8#. The queen and bishop have concluded their joint venture.",
-        "id": "v5.mate.queen-bishop-mate.uninterested-but-interested.p4-001",
-        "explain": "The last check is from the queen on d8 with Qd8#; this was not a solo performance. Look at the pieces on d8 and g5. The queen gives check while the bishop covers an escape square.",
+        "text": "The bishop might be quieter than the queen, but the board after Qd8# explains why it matters.",
+        "id": "v5.mate.queen-bishop-mate.uninterested-but-interested.p4-003",
+        "explain": "Qd8#. The queen and bishop have concluded their joint venture. Look at the pieces on d8 and g5. The queen gives check while the bishop covers an escape square.",
         "demonstration": [
           "Qd8#"
         ],
@@ -1636,9 +1636,9 @@
       },
       "candidate": {
         "grade": "Good",
-        "text": "The moving piece isn’t the whole story. The bishop on c5 now attacks the knight on g1. Watch how the offer played out. After Nd3+ and Bxd3, Bxg1 recovered the offered material.",
-        "id": "v5.tactical.discovered-attack.enthusiastic.007",
-        "explain": "Here's what Nd3+ changes on the board: The knight on d3 checks the king on e1. There’s a second idea here. The bishop on c5 now has a clear line to the knight on g1. See how the offer worked out! After Nd3+ met Bxd3, Bxg1 recovered the offered material.",
+        "text": "Look beyond the moving piece: the bishop on c5 now attacks the knight on g1. After Nd3+, the opponent accepted with Bxd3. On a different square, Bxg1 recovered the offered material.",
+        "id": "v5.tactical.discovered-attack.enthusiastic.002",
+        "explain": "Here's what Nd3+ changes on the board: The knight on d3 checks the king on e1. There’s a second idea here. The bishop on c5 now has a clear line to the knight on g1. Follow the offer through to the end! After Nd3+ and the reply Bxd3, Bxg1 recovered the offered material.",
         "demonstration": [
           "Nd3+",
           "Bxd3",
@@ -1703,7 +1703,7 @@
         "grade": "Best",
         "text": "Here is the payoff from the earlier idea at 11… Nd3+: Bxg1. The offered material was recovered.",
         "id": "v5.lifecycle.continued.enthusiastic.p4-004",
-        "explain": "Here is the payoff from the earlier idea at 11… Nd3+: Bxg1. The offered material was recovered. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
+        "explain": "Start the count back at 11… Nd3+. By Bxg1, the offered material was recovered. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
         "demonstration": [
           "Bxg1"
         ],
@@ -1734,8 +1734,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Here’s the chance! Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible.",
-        "id": "local/material",
+        "text": "Here’s the chance! Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. Cover the line and see if you can find it again.",
+        "id": "v5.grade.miss.enthusiastic.004",
         "explain": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. In this line Bxa1 takes the rook and leaves a material gain.",
         "demonstration": [
           "Bd4",
@@ -1908,7 +1908,7 @@
         "grade": "Best",
         "text": "White picks up the rook with Nxc4.",
         "id": "rook-won-actual.e.05",
-        "explain": "Look closely at Nxc4. The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Look for a way to build on that.",
+        "explain": "Here’s what to watch for with Nxc4. The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Look for a way to build on that.",
         "demonstration": [
           "Nxc4"
         ],
@@ -2004,7 +2004,7 @@
         "grade": "Best",
         "text": "Kxh4 takes the rook. Neither side has enough material left to checkmate.",
         "id": "local/insufficient",
-        "explain": "Kxh4 leaves a dead position: neither side can achieve mate by any legal sequence. That's a draw.",
+        "explain": "With Kxh4, the remaining material cannot produce checkmate at all, so play is over.",
         "demonstration": [
           "Kxh4"
         ],
@@ -2035,9 +2035,9 @@
       },
       "candidate": {
         "grade": "Good",
-        "text": "Look beyond the moving piece: the bishop on c5 now attacks the knight on g1. Watch how the offer played out. After Nd3+ and Bxd3, Bxg1 recovered the offered material.",
-        "id": "v5.tactical.discovered-attack.enthusiastic.002",
-        "explain": "Here's what Nd3+ changes on the board: The knight on d3 checks the king on e1. There’s a second idea here. The bishop on c5 now has a clear line to the knight on g1. See how the offer worked out! After Nd3+ met Bxd3, Bxg1 recovered the offered material.",
+        "text": "The move clears the way for the bishop on c5 to attack the knight on g1. Nice use of an opened line! Watch how the offer played out. After Nd3+ and Bxd3, Bxg1 recovered the offered material.",
+        "id": "v5.tactical.discovered-attack.enthusiastic.001",
+        "explain": "Here's what Nd3+ changes on the board: The knight on d3 checks the king on e1. There’s a second idea here. The bishop on c5 now has a clear line to the knight on g1. Follow the offer through to the end! After Nd3+ and the reply Bxd3, Bxg1 recovered the offered material.",
         "demonstration": [
           "Nd3+",
           "Bxd3",
@@ -2100,9 +2100,9 @@
       },
       "candidate": {
         "grade": "Best",
-        "text": "Here is the payoff from the earlier idea at 11… Nd3+: Bxg1. The offered material was recovered.",
-        "id": "v5.lifecycle.continued.enthusiastic.p4-004",
-        "explain": "Here is the payoff from the earlier idea at 11… Nd3+: Bxg1. The offered material was recovered. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
+        "text": "Start the count back at 11… Nd3+. By Bxg1, the offered material was recovered.",
+        "id": "v5.lifecycle.continued.enthusiastic.p4-008",
+        "explain": "Remember 11… Nd3+? With Bxg1, the offered material was recovered. Follow the open line to g1. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
         "demonstration": [
           "Bxg1"
         ],
@@ -2133,8 +2133,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Here’s the chance! Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible.",
-        "id": "local/material",
+        "text": "Here’s the chance! Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. Try finding that chance again from the board alone!",
+        "id": "v5.grade.miss.enthusiastic.002",
         "explain": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. In this line Bxa1 takes the rook and leaves a material gain.",
         "demonstration": [
           "Bd4",
@@ -2307,7 +2307,7 @@
         "grade": "Best",
         "text": "There goes your rook on c4.",
         "id": "rook-won-actual.e.03",
-        "explain": "What changed after Nxc4? The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Look for a way to build on that.",
+        "explain": "Here’s what to watch for with Nxc4. The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Look for a way to build on that.",
         "demonstration": [
           "Nxc4"
         ],
@@ -2403,7 +2403,7 @@
         "grade": "Best",
         "text": "Kxh4 takes the rook. Neither side has enough material left to checkmate.",
         "id": "local/insufficient",
-        "explain": "With Kxh4, the remaining material cannot produce checkmate at all, so play is over.",
+        "explain": "Kxh4 leaves a dead position: neither side can achieve mate by any legal sequence. That's a draw.",
         "demonstration": [
           "Kxh4"
         ],
@@ -2434,9 +2434,9 @@
       },
       "candidate": {
         "grade": "Good",
-        "text": "The move clears the way for the bishop on c5 to attack the knight on g1. Nice use of an opened line! Watch how the offer played out. After Nd3+ and Bxd3, Bxg1 recovered the offered material.",
-        "id": "v5.tactical.discovered-attack.enthusiastic.001",
-        "explain": "Here's what Nd3+ changes on the board: The knight on d3 checks the king on e1. There’s a second idea here. The bishop on c5 now has a clear line to the knight on g1. See how the offer worked out! After Nd3+ met Bxd3, Bxg1 recovered the offered material.",
+        "text": "The real action is behind the move: the bishop on c5 has a newly opened attack on the knight on g1. Follow the offer through to the end! After Nd3+ and the reply Bxd3, Bxg1 recovered the offered material.",
+        "id": "v5.tactical.discovered-attack.enthusiastic.003",
+        "explain": "Here's what Nd3+ changes on the board: The knight on d3 checks the king on e1. There’s a second idea here. The bishop on c5 now has a clear line to the knight on g1. Watch how the offer played out. After Nd3+ and Bxd3, Bxg1 recovered the offered material.",
         "demonstration": [
           "Nd3+",
           "Bxd3",
@@ -2499,9 +2499,9 @@
       },
       "candidate": {
         "grade": "Best",
-        "text": "Here is the payoff from the earlier idea at 11… Nd3+: Bxg1. The offered material was recovered.",
-        "id": "v5.lifecycle.continued.enthusiastic.p4-004",
-        "explain": "Here is the payoff from the earlier idea at 11… Nd3+: Bxg1. The offered material was recovered. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
+        "text": "Remember 11… Nd3+? With Bxg1, the offered material was recovered. Follow the open line to g1.",
+        "id": "v5.lifecycle.continued.enthusiastic.p4-006",
+        "explain": "Replay 11… Nd3+ and follow the open line to Bxg1. That’s how the material came back! In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
         "demonstration": [
           "Bxg1"
         ],
@@ -2532,8 +2532,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Here’s the chance! Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible.",
-        "id": "local/material",
+        "text": "Here’s the chance! Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. Go back and look for the clue that points to that opportunity.",
+        "id": "v5.grade.miss.enthusiastic.003",
         "explain": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. In this line Bxa1 takes the rook and leaves a material gain.",
         "demonstration": [
           "Bd4",
@@ -2802,7 +2802,7 @@
         "grade": "Best",
         "text": "Kxh4 takes the rook. Neither side has enough material left to checkmate.",
         "id": "local/insufficient",
-        "explain": "Kxh4 leaves a dead position: neither side can achieve mate by any legal sequence. That's a draw.",
+        "explain": "After Kxh4, there’s too little material left for either side to mate. Draw!",
         "demonstration": [
           "Kxh4"
         ],
@@ -2833,9 +2833,9 @@
       },
       "candidate": {
         "grade": "Good",
-        "text": "The bishop on c5 stayed put, but now attacks the knight on g1. After Nd3+, the reply was Bxd3. Later, Bxg1 recovered the offered material.",
-        "id": "v5.tactical.discovered-attack.analytical.005",
-        "explain": "Here is what Nd3+ changes: The knight on d3 checks the king on e1. A separate attack has been uncovered: the bishop on c5 now attacks the knight on g1. After Nd3+, the reply was Bxd3. Later, Bxg1 recovered the offered material.",
+        "text": "The opened line allows the bishop on c5 to attack the knight on g1. The material count changed twice. The reply to Nd3+ was Bxd3, then Bxg1 recovered the offered material.",
+        "id": "v5.tactical.discovered-attack.analytical.001",
+        "explain": "Here is what Nd3+ changes: The knight on d3 checks the king on e1. A separate attack has been uncovered: the bishop on c5 now attacks the knight on g1. The capture Bxd3 accepted the offer made by Nd3+. Later, Bxg1 recovered the offered material.",
         "demonstration": [
           "Nd3+",
           "Bxd3",
@@ -2898,9 +2898,9 @@
       },
       "candidate": {
         "grade": "Best",
-        "text": "Bxg1 recovers the material offered with 11… Nd3+ along the line opened by that move.",
-        "id": "tactical-connection/analytical/0",
-        "explain": "Bxg1 recovers the material offered with 11… Nd3+ along the line opened by that move. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
+        "text": "Bxg1 completes the recovery on g1 that began with 11… Nd3+.",
+        "id": "v5.lifecycle.continued.analytical.p4-006",
+        "explain": "The same line connects 11… Nd3+ with the recovery at Bxg1. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
         "demonstration": [
           "Bxg1"
         ],
@@ -2931,8 +2931,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible.",
-        "id": "local/material",
+        "text": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. Work backwards from the outcome that was available.",
+        "id": "v5.grade.miss.analytical.003",
         "explain": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. In this line Bxa1 takes the rook and leaves a material gain.",
         "demonstration": [
           "Bd4",
@@ -3105,7 +3105,7 @@
         "grade": "Best",
         "text": "Nxc4 captures a rook on c4 without adequate compensation for Black.",
         "id": "rook-won-actual.a.01",
-        "explain": "Nxc4 — The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Check where the other side also has a say in the centre.",
+        "explain": "Look at the immediate change after Nxc4. The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Check where the other side also has a say in the centre.",
         "demonstration": [
           "Nxc4"
         ],
@@ -3232,9 +3232,9 @@
       },
       "candidate": {
         "grade": "Good",
-        "text": "The move exposes a line from the bishop on c5 to the knight on g1, without by itself proving a material gain. After Nd3+, the reply was Bxd3. Later, Bxg1 recovered the offered material.",
+        "text": "The move exposes a line from the bishop on c5 to the knight on g1, without by itself proving a material gain. The offer with Nd3+ proved temporary. After Bxd3, Bxg1 recovered the offered material.",
         "id": "v5.tactical.discovered-attack.analytical.003",
-        "explain": "Here is what Nd3+ changes: The knight on d3 checks the king on e1. A separate attack has been uncovered: the bishop on c5 now attacks the knight on g1. After Nd3+, the reply was Bxd3. Later, Bxg1 recovered the offered material.",
+        "explain": "Here is what Nd3+ changes: The knight on d3 checks the king on e1. A separate attack has been uncovered: the bishop on c5 now attacks the knight on g1. The capture Bxd3 accepted the offer made by Nd3+. Later, Bxg1 recovered the offered material.",
         "demonstration": [
           "Nd3+",
           "Bxd3",
@@ -3297,9 +3297,9 @@
       },
       "candidate": {
         "grade": "Best",
-        "text": "Bxg1 recovers the material offered with 11… Nd3+ along the line opened by that move.",
-        "id": "tactical-connection/analytical/0",
-        "explain": "Bxg1 recovers the material offered with 11… Nd3+ along the line opened by that move. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
+        "text": "Bxg1 completes the recovery on g1 that began with 11… Nd3+.",
+        "id": "v5.lifecycle.continued.analytical.p4-006",
+        "explain": "The offer on 11… Nd3+ connects directly to Bxg1. On g1, the offered material was recovered. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
         "demonstration": [
           "Bxg1"
         ],
@@ -3330,8 +3330,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible.",
-        "id": "local/material",
+        "text": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. Work backwards from the outcome that was available.",
+        "id": "v5.grade.miss.analytical.003",
         "explain": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. In this line Bxa1 takes the rook and leaves a material gain.",
         "demonstration": [
           "Bd4",
@@ -3504,7 +3504,7 @@
         "grade": "Best",
         "text": "Nxc4 captures a rook on c4 without adequate compensation for Black.",
         "id": "rook-won-actual.a.01",
-        "explain": "Nxc4 — The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Check where the other side also has a say in the centre.",
+        "explain": "Look at the immediate change after Nxc4. The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Check where the other side also has a say in the centre.",
         "demonstration": [
           "Nxc4"
         ],
@@ -3600,7 +3600,7 @@
         "grade": "Best",
         "text": "Kxh4 takes the rook. Neither side has enough material left to checkmate.",
         "id": "local/insufficient",
-        "explain": "After Kxh4, neither side has enough material to give mate. The game is drawn.",
+        "explain": "Kxh4 ends the game in a draw by insufficient material.",
         "demonstration": [
           "Kxh4"
         ],
@@ -3631,9 +3631,9 @@
       },
       "candidate": {
         "grade": "Good",
-        "text": "The move clears a path from the bishop on c5 to the knight on g1. After Nd3+, the reply was Bxd3. Later, Bxg1 recovered the offered material.",
-        "id": "v5.tactical.discovered-attack.analytical.006",
-        "explain": "Here is what Nd3+ changes: The knight on d3 checks the king on e1. The same move frees the bishop on c5 to attack the knight on g1. After Nd3+, the reply was Bxd3. Later, Bxg1 recovered the offered material.",
+        "text": "By moving out of the way, one piece lets the bishop on c5 attack the knight on g1. The game went Nd3+ Bxd3. In that sequence, Bxg1 recovered the offered material.",
+        "id": "v5.tactical.discovered-attack.analytical.004",
+        "explain": "Here is what Nd3+ changes: The knight on d3 checks the king on e1. A separate attack has been uncovered: the bishop on c5 now attacks the knight on g1. The offer with Nd3+ proved temporary. After Bxd3, Bxg1 recovered the offered material.",
         "demonstration": [
           "Nd3+",
           "Bxd3",
@@ -3696,9 +3696,9 @@
       },
       "candidate": {
         "grade": "Best",
-        "text": "Bxg1 recovers the material offered with 11… Nd3+ along the line opened by that move.",
-        "id": "tactical-connection/analytical/0",
-        "explain": "Bxg1 recovers the material offered with 11… Nd3+ along the line opened by that move. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
+        "text": "The line opened by 11… Nd3+ matters now. With Bxg1, the offered material was recovered.",
+        "id": "v5.lifecycle.continued.analytical.p4-003",
+        "explain": "The same line connects 11… Nd3+ with the recovery at Bxg1. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
         "demonstration": [
           "Bxg1"
         ],
@@ -3729,8 +3729,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible.",
-        "id": "local/material",
+        "text": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. Compare the two choices from the position before the move.",
+        "id": "v5.grade.miss.analytical.002",
         "explain": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. In this line Bxa1 takes the rook and leaves a material gain.",
         "demonstration": [
           "Bd4",
@@ -3903,7 +3903,7 @@
         "grade": "Best",
         "text": "Nxc4 captures a rook on c4 without adequate compensation for Black.",
         "id": "rook-won-actual.a.01",
-        "explain": "Nxc4 — The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Check where the other side also has a say in the centre.",
+        "explain": "Look at the immediate change after Nxc4. The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Check where the other side also has a say in the centre.",
         "demonstration": [
           "Nxc4"
         ],
@@ -4030,8 +4030,8 @@
       },
       "candidate": {
         "grade": "Good",
-        "text": "New line: the bishop on c5 to the knight on g1. After Nd3+ and Bxd3, Bxg1 recovered the offered material.",
-        "id": "v5.tactical.discovered-attack.uninterested.004",
+        "text": "Line opened for the bishop on c5 against the knight on g1. Temporary offer with Nd3+. After Bxd3: Bxg1 recovered the offered material.",
+        "id": "v5.tactical.discovered-attack.uninterested.003",
         "explain": "Nd3+: The knight on d3 checks the king on e1. Also uncovered: the bishop on c5 against the knight on g1. The game went Nd3+ Bxd3. Later, Bxg1 recovered the offered material.",
         "demonstration": [
           "Nd3+",
@@ -4095,9 +4095,9 @@
       },
       "candidate": {
         "grade": "Best",
-        "text": "From 11… Nd3+ to Bxg1, the offered material was recovered.",
-        "id": "v5.lifecycle.continued.uninterested.p4-004",
-        "explain": "From 11… Nd3+ to Bxg1, the offered material was recovered. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
+        "text": "Bxg1 on g1. Material back from 11… Nd3+.",
+        "id": "v5.lifecycle.continued.uninterested.p4-006",
+        "explain": "11… Nd3+ to Bxg1. Material recovered. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
         "demonstration": [
           "Bxg1"
         ],
@@ -4128,8 +4128,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible.",
-        "id": "local/material",
+        "text": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. Missed it.",
+        "id": "v5.grade.miss.uninterested.001",
         "explain": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. In this line Bxa1 takes the rook and leaves a material gain.",
         "demonstration": [
           "Bd4",
@@ -4398,7 +4398,7 @@
         "grade": "Best",
         "text": "Kxh4 takes the rook. Neither side has enough material left to checkmate.",
         "id": "local/insufficient",
-        "explain": "Too little left for mate. Kxh4 draws.",
+        "explain": "Insufficient material after Kxh4.",
         "demonstration": [
           "Kxh4"
         ],
@@ -4429,9 +4429,9 @@
       },
       "candidate": {
         "grade": "Good",
-        "text": "Line opened: the bishop on c5 attacks the knight on g1. The game went Nd3+ Bxd3. Later, Bxg1 recovered the offered material.",
-        "id": "v5.tactical.discovered-attack.uninterested.006",
-        "explain": "Nd3+: The knight on d3 checks the king on e1. Also, the bishop on c5 attacks the knight on g1 along the opened line. Temporary offer with Nd3+. After Bxd3: Bxg1 recovered the offered material.",
+        "text": "New line: the bishop on c5 to the knight on g1. After Nd3+ and Bxd3, Bxg1 recovered the offered material.",
+        "id": "v5.tactical.discovered-attack.uninterested.004",
+        "explain": "Nd3+: The knight on d3 checks the king on e1. Also, the bishop on c5 attacks the knight on g1 along the opened line. Nd3+, then Bxd3. Finally Bxg1 recovered the offered material.",
         "demonstration": [
           "Nd3+",
           "Bxd3",
@@ -4494,8 +4494,8 @@
       },
       "candidate": {
         "grade": "Best",
-        "text": "From 11… Nd3+ to Bxg1, the offered material was recovered.",
-        "id": "v5.lifecycle.continued.uninterested.p4-004",
+        "text": "Bxg1 on g1. Material back from 11… Nd3+.",
+        "id": "v5.lifecycle.continued.uninterested.p4-006",
         "explain": "From 11… Nd3+ to Bxg1, the offered material was recovered. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
         "demonstration": [
           "Bxg1"
@@ -4527,8 +4527,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible.",
-        "id": "local/material",
+        "text": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. Ah well.",
+        "id": "v5.grade.miss.uninterested.008",
         "explain": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. In this line Bxa1 takes the rook and leaves a material gain.",
         "demonstration": [
           "Bd4",
@@ -4828,9 +4828,9 @@
       },
       "candidate": {
         "grade": "Good",
-        "text": "Line opened for the bishop on c5 against the knight on g1. After Nd3+ and Bxd3, Bxg1 recovered the offered material.",
-        "id": "v5.tactical.discovered-attack.uninterested.003",
-        "explain": "Nd3+: The knight on d3 checks the king on e1. Also, the bishop on c5 attacks the knight on g1 along the opened line. The game went Nd3+ Bxd3. Later, Bxg1 recovered the offered material.",
+        "text": "New line: the bishop on c5 to the knight on g1. The game went Nd3+ Bxd3. Later, Bxg1 recovered the offered material.",
+        "id": "v5.tactical.discovered-attack.uninterested.004",
+        "explain": "Nd3+: The knight on d3 checks the king on e1. Also uncovered: the bishop on c5 against the knight on g1. Temporary offer with Nd3+. After Bxd3: Bxg1 recovered the offered material.",
         "demonstration": [
           "Nd3+",
           "Bxd3",
@@ -4895,7 +4895,7 @@
         "grade": "Best",
         "text": "From 11… Nd3+ to Bxg1, the offered material was recovered.",
         "id": "v5.lifecycle.continued.uninterested.p4-004",
-        "explain": "From 11… Nd3+ to Bxg1, the offered material was recovered. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
+        "explain": "11… Nd3+ to Bxg1. Material recovered. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
         "demonstration": [
           "Bxg1"
         ],
@@ -4926,8 +4926,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible.",
-        "id": "local/material",
+        "text": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. Missed it.",
+        "id": "v5.grade.miss.uninterested.001",
         "explain": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. In this line Bxa1 takes the rook and leaves a material gain.",
         "demonstration": [
           "Bd4",
@@ -5227,9 +5227,9 @@
       },
       "candidate": {
         "grade": "Good",
-        "text": "The stationary piece has acquired some business: the bishop on c5 attacks the knight on g1. Before writing off the material, look at the game. After Nd3+ and Bxd3, Bxg1 recovered the offered material.",
-        "id": "v5.tactical.discovered-attack.uninterested-but-interested.p4-001",
-        "explain": "What has Nd3+ actually contributed? The knight on d3 checks the king on e1. The check has company. The bishop on c5 now attacks the knight on g1. There was a second half to Nd3+. In came Bxd3, and later Bxg1 recovered the offered material.",
+        "text": "The bishop on c5 has been given a view of the knight on g1. So much for a quiet move. The material offer in Nd3+ comes with a footnote: after Bxd3, Bxg1 recovered the offered material.",
+        "id": "v5.tactical.discovered-attack.uninterested-but-interested.003",
+        "explain": "What has Nd3+ actually contributed? The knight on d3 checks the king on e1. The check has company. The bishop on c5 now attacks the knight on g1. Nd3+ was a loan. After Bxd3, Bxg1 recovered the offered material.",
         "demonstration": [
           "Nd3+",
           "Bxd3",
@@ -5292,9 +5292,9 @@
       },
       "candidate": {
         "grade": "Best",
-        "text": "There is the later instalment of 11… Nd3+, with Bxg1: the offered material was recovered.",
-        "id": "v5.lifecycle.continued.uninterested-but-interested.p4-004",
-        "explain": "There is the later instalment of 11… Nd3+, with Bxg1: the offered material was recovered. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
+        "text": "The business begun with 11… Nd3+ is settled by Bxg1 on g1. Material back.",
+        "id": "v5.lifecycle.continued.uninterested-but-interested.p4-006",
+        "explain": "That’s the other half of the transaction from 11… Nd3+. With Bxg1, the offered material was recovered. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
         "demonstration": [
           "Bxg1"
         ],
@@ -5325,8 +5325,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "One small detail. Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible.",
-        "id": "local/material",
+        "text": "One small detail. Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. Opportunity arrived. Opportunity departed. We were apparently not receiving visitors.",
+        "id": "v5.grade.miss.uninterested-but-interested.002",
         "explain": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. In this line Bxa1 takes the rook and leaves a material gain.",
         "demonstration": [
           "Bd4",
@@ -5499,7 +5499,7 @@
         "grade": "Best",
         "text": "A rook has been picked up on rather favourable terms. An excellent bit of board business.",
         "id": "rook-won-actual.42.ubi.010",
-        "explain": "Nxc4 has my attention. The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Owning a square in theory and visiting it are different matters.",
+        "explain": "So what did Nxc4 actually change? The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Owning a square in theory and visiting it are different matters.",
         "demonstration": [
           "Nxc4"
         ],
@@ -5595,7 +5595,7 @@
         "grade": "Best",
         "text": "Kxh4 takes the rook. Neither side has enough material left to checkmate.",
         "id": "local/insufficient",
-        "explain": "Kxh4 has left the board without the ingredients for any legal mate. Draw.",
+        "explain": "After Kxh4, nobody has the material to give mate. That settles the score.",
         "demonstration": [
           "Kxh4"
         ],
@@ -5626,9 +5626,9 @@
       },
       "candidate": {
         "grade": "Good",
-        "text": "I’d be watching the line from the bishop on c5 to the knight on g1. There was a second half to Nd3+. In came Bxd3, and later Bxg1 recovered the offered material.",
-        "id": "v5.tactical.discovered-attack.uninterested-but-interested.005",
-        "explain": "What has Nd3+ actually contributed? The knight on d3 checks the king on e1. The check has company. The bishop on c5 now attacks the knight on g1. Before writing off the material, look at the game. After Nd3+ and Bxd3, Bxg1 recovered the offered material.",
+        "text": "The bishop on c5 has been given a view of the knight on g1. So much for a quiet move. The material offer in Nd3+ comes with a footnote: after Bxd3, Bxg1 recovered the offered material.",
+        "id": "v5.tactical.discovered-attack.uninterested-but-interested.003",
+        "explain": "What has Nd3+ actually contributed? The knight on d3 checks the king on e1. The check has company. The bishop on c5 now attacks the knight on g1. Nd3+ was a loan. After Bxd3, Bxg1 recovered the offered material.",
         "demonstration": [
           "Nd3+",
           "Bxd3",
@@ -5691,8 +5691,8 @@
       },
       "candidate": {
         "grade": "Best",
-        "text": "There is the later instalment of 11… Nd3+, with Bxg1: the offered material was recovered.",
-        "id": "v5.lifecycle.continued.uninterested-but-interested.p4-004",
+        "text": "That’s the other half of the transaction from 11… Nd3+. With Bxg1, the offered material was recovered.",
+        "id": "v5.lifecycle.continued.uninterested-but-interested.p4-008",
         "explain": "There is the later instalment of 11… Nd3+, with Bxg1: the offered material was recovered. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
         "demonstration": [
           "Bxg1"
@@ -5724,8 +5724,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "One small detail. Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible.",
-        "id": "local/material",
+        "text": "One small detail. Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. That was the moment! It has now become a very frustrating moment to watch.",
+        "id": "v5.grade.miss.uninterested-but-interested.011",
         "explain": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. In this line Bxa1 takes the rook and leaves a material gain.",
         "demonstration": [
           "Bd4",
@@ -5898,7 +5898,7 @@
         "grade": "Best",
         "text": "There goes a rook. A fairly substantial transaction, and a very good one for the capturing side.",
         "id": "rook-won-actual.42.ubi.011",
-        "explain": "So what changed with Nxc4? The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Owning a square in theory and visiting it are different matters.",
+        "explain": "So what did Nxc4 actually change? The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Owning a square in theory and visiting it are different matters.",
         "demonstration": [
           "Nxc4"
         ],
@@ -5994,7 +5994,7 @@
         "grade": "Best",
         "text": "Kxh4 takes the rook. Neither side has enough material left to checkmate.",
         "id": "local/insufficient",
-        "explain": "Kxh4 has left the board without the ingredients for any legal mate. Draw.",
+        "explain": "The pieces remaining after Kxh4 cannot produce checkmate. Nothing left to settle.",
         "demonstration": [
           "Kxh4"
         ],
@@ -6025,9 +6025,9 @@
       },
       "candidate": {
         "grade": "Good",
-        "text": "The bishop on c5 has been given a view of the knight on g1. So much for a quiet move. Before writing off the material, look at the game. After Nd3+ and Bxd3, Bxg1 recovered the offered material.",
-        "id": "v5.tactical.discovered-attack.uninterested-but-interested.003",
-        "explain": "What has Nd3+ actually contributed? The knight on d3 checks the king on e1. The check has company. The bishop on c5 now attacks the knight on g1. There was a second half to Nd3+. In came Bxd3, and later Bxg1 recovered the offered material.",
+        "text": "The piece that moved has left the bishop on c5 to deal with the knight on g1. Much more interesting. The books stayed open after Nd3+. The next entry was Bxd3, then Bxg1 recovered the offered material.",
+        "id": "v5.tactical.discovered-attack.uninterested-but-interested.006",
+        "explain": "What has Nd3+ actually contributed? The knight on d3 checks the king on e1. And there is the extra complication: the bishop on c5 can now attack the knight on g1. Nd3+ was a loan. After Bxd3, Bxg1 recovered the offered material.",
         "demonstration": [
           "Nd3+",
           "Bxd3",
@@ -6090,8 +6090,8 @@
       },
       "candidate": {
         "grade": "Best",
-        "text": "There is the later instalment of 11… Nd3+, with Bxg1: the offered material was recovered.",
-        "id": "v5.lifecycle.continued.uninterested-but-interested.p4-004",
+        "text": "Remember 11… Nd3+? Bxg1 closes the account. Material recovered.",
+        "id": "v5.lifecycle.continued.uninterested-but-interested.p4-009",
         "explain": "There is the later instalment of 11… Nd3+, with Bxg1: the offered material was recovered. In the game, 12. Bxd3 took the knight before 12… Bxg1 took the knight on g1.",
         "demonstration": [
           "Bxg1"
@@ -6123,8 +6123,8 @@
       },
       "candidate": {
         "grade": "Miss",
-        "text": "One small detail. Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible.",
-        "id": "local/material",
+        "text": "One small detail. Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. That was the moment! It has now become a very frustrating moment to watch.",
+        "id": "v5.grade.miss.uninterested-but-interested.011",
         "explain": "Bd4 escapes attack and hits the rook on a1. After Rxf5, Rxg1 is possible. In this line Bxa1 takes the rook and leaves a material gain.",
         "demonstration": [
           "Bd4",
@@ -6297,7 +6297,7 @@
         "grade": "Best",
         "text": "A rook has been picked up on rather favourable terms. An excellent bit of board business.",
         "id": "rook-won-actual.42.ubi.010",
-        "explain": "Nxc4 has my attention. The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Owning a square in theory and visiting it are different matters.",
+        "explain": "I’ll spare you the speech about Nxc4. The knight takes back on c4, removing the rook that just captured there. The knight on c4 now attacks e5. Owning a square in theory and visiting it are different matters.",
         "demonstration": [
           "Nxc4"
         ],
@@ -6393,7 +6393,7 @@
         "grade": "Best",
         "text": "Kxh4 takes the rook. Neither side has enough material left to checkmate.",
         "id": "local/insufficient",
-        "explain": "The pieces remaining after Kxh4 cannot produce checkmate. Nothing left to settle.",
+        "explain": "Kxh4 has left the board without the ingredients for any legal mate. Draw.",
         "demonstration": [
           "Kxh4"
         ],

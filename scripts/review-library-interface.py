@@ -173,6 +173,10 @@ with sync_playwright() as p:
         page.locator('#library-all').click()
         expect(page.locator('.library-card-open')).to_have_count(18)
         many = (time.perf_counter()-now)*1000
+        for count in (36, 54, 65):
+            page.locator("#library-more").click()
+            expect(page.locator(".library-card-open")).to_have_count(count)
+        expect(page.locator("#library-more")).to_be_hidden()
         page.locator('#library-filters input[name=query]').fill('Fixture 57')
         expect(page.locator('.library-card-open')).to_have_count(1)
         expect(page.locator('.library-card-open')).to_contain_text('Fixture 57')

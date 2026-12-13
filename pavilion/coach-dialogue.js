@@ -213,9 +213,21 @@ function buildPlan(moves, facts, viewer, voice, timeline, observe, resolver) {
       (!boundaryReason && !opening && !gift && recordedMessage(fact.entry,moves,index,voice));
     const reason=candidate && (plan.root?plan.validated:
       planMove({moves,index,entry:fact.entry,grade,voice,viewer,terminal,expanded:true}).validated) && candidate;
-    const decision = !reason && !boundaryReason && resolver?.resolve(plan, ledger);
+    // A reaction refers only to the recorded decision. Preserve the chess
+    // explanation and never infer a missed tactic from a label alone.
+    const finalGrade = resolver?.diverse && plan.validated && !boundaryReason && !terminal &&
+      !gift && !opening && !fact.entry?.provisional && fact.entry?.label === grade;
+    const missed = finalGrade && grade === 'Miss' && reason?.scenario.startsWith('decision-');
+    if (missed) {
+      plan.anchor = reason;
+      plan.claims = plan.claims.filter(c=>c.route==='grade.miss');
+      plan.requiredAtoms = ['reaction'];
+    }
+    if (missed || finalGrade && ['Mistake','Blunder'].includes(grade) && ['capture-attacker','abandoned-defence'].includes(plan.mechanism))
+      plan.react = true;
+    const decision = (!reason || missed) && !boundaryReason && resolver?.resolve(plan, ledger);
     if (decision) observe?.({ scenario: 'v5', eligible: [], decision });
-    let line = reason || decision?.message || (tactic && best(from(tactic)));
+    let line = decision?.message || reason || (tactic && best(from(tactic)));
     if (line && tactic) line.tacticalKey = tactic.key;
     // A verified recapture or real new defence is more instructive than
     // another grade reaction. Preserve specialist events and opening calls.

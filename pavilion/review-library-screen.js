@@ -190,7 +190,9 @@ export function reviewImporter({ style, load, open }) {
       preview.append(card, start);
       try {
         const saved = await findSavedReview(filled.game, filled.source);
-        if (saved && version === generation && dialog.open) {
+        // An in-place refresh can fail while IndexedDB is still reading.
+        // The mounted preview, not the provider generation, owns this result.
+        if (saved && card.parentNode === preview && dialog.open) {
           const existing = button('Open saved review', async () => {
             try { await open(saved.id, false); dialog.close(); }
             catch (error) { status.textContent = error.message; }
@@ -221,6 +223,7 @@ export function reviewImporter({ style, load, open }) {
       for (const candidate of games.slice(offset, offset + count)) {
         const number = ++offset;
         const row = button('', () => {
+          if (results.inert || !row.isConnected) return;
           for (const other of results.querySelectorAll('.import-game'))
             other.setAttribute('aria-pressed', String(other === row));
           inspect(candidate, ++generation);
@@ -279,7 +282,11 @@ export function reviewImporter({ style, load, open }) {
         showResults(games, version);
       }
     } catch (error) {
-      if (version === generation) status.textContent = signal.aborted ? 'The request timed out. Try again or paste a PGN.' : error.message;
+      if (version === generation) {
+        const message = signal.aborted ? 'The request timed out. Try again or paste a PGN.' : error.message;
+        status.textContent = message + (repeat && (results.childElementCount || preview.childElementCount)
+          ? ' Showing previous results.' : '');
+      }
     } finally {
       if (version === generation) loading(false);
     }
@@ -314,6 +321,6 @@ export function reviewImporter({ style, load, open }) {
     const source = event.target.closest('[data-import-source]')?.dataset.importSource;
     if (source && active.id !== 'review-import-' + source) show(source);
   });
-  dialog.addEventListener('close', clear);
+  dialog.addEventListener('close', () => { if (!dialog.open) clear(); });
   return { show() { for (const form of forms) form.reset(); dialog.showModal(); show('pgn'); } };
 }
