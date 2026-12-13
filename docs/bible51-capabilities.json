@@ -1,6 +1,6 @@
 {
   "contract": "bible51-editorial-contract/0.1",
-  "revision": 6,
+  "revision": 7,
   "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
   "routes": [
     {
@@ -347,5 +347,293 @@
   "unlisted": "evidence-needed or adapter-needed, subject to route review",
   "fixtures": "tests/bible51.test.js",
   "activation": "disabled",
-  "revisionNotes": "Revision 6 adds an exact narrower pawn-attack claim profile and a proof-backed literal recapture reaction. Existing profiles and mandatory arguments remain unchanged. All candidate editions remain inactive."
+  "revisionNotes": "Revision 7 adds a fingerprint-bound development Game Review preview with separate proof adapters. Candidate statuses and production eligibility stay bound to the original exchange and approval gates.",
+  "developmentPreview": {
+    "contract": "bible51-game-review-preview/1",
+    "exchangeSha256": "a1b162eeab6798a8a3e875e7af165387228db6e66d47c50f3a66524716c04146",
+    "matrixSha256": "e6db74e701709b57c0f91128c5d356d5e89c682625cad5caa53a17421fec7a74",
+    "positiveNegativeFixtures": "tests/bible51-integrated.test.js",
+    "profiles": [
+      {
+        "group": "0",
+        "projection": "fork",
+        "ordinaryFixtures": [
+          "fork-ordinary:positive",
+          "fork-ordinary:negative"
+        ]
+      },
+      {
+        "group": "1",
+        "projection": "fork",
+        "ordinaryFixtures": [
+          "fork-experimental:positive",
+          "fork-experimental:negative"
+        ]
+      },
+      {
+        "group": "2",
+        "projection": "checkmate",
+        "ordinaryFixtures": [
+          "mate-ordinary:positive",
+          "mate-ordinary:negative"
+        ]
+      },
+      {
+        "group": "3",
+        "projection": "checkmate",
+        "ordinaryFixtures": [
+          "mate-experimental:positive",
+          "mate-experimental:negative"
+        ]
+      },
+      {
+        "group": "4",
+        "projection": "absolute-pin",
+        "ordinaryFixtures": [
+          "legacy-tactical.absolute-pin:positive",
+          "legacy-tactical.absolute-pin:negative"
+        ]
+      },
+      {
+        "group": "5",
+        "projection": "relative-pin",
+        "ordinaryFixtures": [
+          "legacy-tactical.relative-pin:positive",
+          "legacy-tactical.relative-pin:negative"
+        ]
+      },
+      {
+        "group": "7",
+        "projection": "skewer",
+        "ordinaryFixtures": [
+          "legacy-tactical.skewer:positive",
+          "legacy-tactical.skewer:negative"
+        ]
+      },
+      {
+        "group": "8",
+        "projection": "discovered-attack",
+        "ordinaryFixtures": [
+          "legacy-recorded:positive",
+          "legacy-recorded:negative"
+        ]
+      },
+      {
+        "group": "9",
+        "projection": "discovered-attack",
+        "ordinaryFixtures": [
+          "legacy-recorded:positive",
+          "legacy-recorded:negative"
+        ]
+      },
+      {
+        "group": "10",
+        "projection": "discovered-check",
+        "ordinaryFixtures": [
+          "legacy-tactical.discovered-check:positive",
+          "legacy-tactical.discovered-check:negative"
+        ]
+      },
+      {
+        "group": "13",
+        "projection": "interposition",
+        "ordinaryFixtures": [
+          "legacy-tactical.interposition:positive",
+          "legacy-tactical.interposition:negative"
+        ]
+      },
+      {
+        "group": "14",
+        "projection": "interposition",
+        "ordinaryFixtures": [
+          "legacy-tactical.interposition:positive",
+          "legacy-tactical.interposition:negative"
+        ]
+      },
+      {
+        "group": "35",
+        "projection": "passed-pawn",
+        "ordinaryFixtures": [
+          "passer-ordinary:positive",
+          "passer-ordinary:negative"
+        ]
+      },
+      {
+        "group": "38",
+        "projection": "central-control",
+        "ordinaryFixtures": [
+          "centre-ordinary:positive",
+          "centre-ordinary:negative"
+        ]
+      },
+      {
+        "group": "42",
+        "projection": "open-file",
+        "ordinaryFixtures": [
+          "legacy-position.open-file:positive",
+          "legacy-position.open-file:negative"
+        ]
+      },
+      {
+        "group": "43",
+        "projection": "semi-open-file",
+        "ordinaryFixtures": [
+          "legacy-position.semi-open-file:positive",
+          "legacy-position.semi-open-file:negative"
+        ]
+      },
+      {
+        "group": "50",
+        "projection": "block-passer",
+        "ordinaryFixtures": [
+          "legacy-defence.blockade-passer:positive",
+          "legacy-defence.blockade-passer:negative"
+        ]
+      },
+      {
+        "group": "51",
+        "projection": "opposition",
+        "ordinaryFixtures": [
+          "legacy-endgame.opposition:positive",
+          "legacy-endgame.opposition:negative"
+        ]
+      },
+      {
+        "group": "53",
+        "projection": "stalemate",
+        "ordinaryFixtures": [
+          "legacy-defence.stalemate:positive",
+          "legacy-defence.stalemate:negative"
+        ]
+      },
+      {
+        "group": "54",
+        "projection": "dead-material",
+        "ordinaryFixtures": [
+          "legacy-defence.insufficient-material:positive",
+          "legacy-defence.insufficient-material:negative"
+        ]
+      },
+      {
+        "group": "108",
+        "projection": "castle",
+        "ordinaryFixtures": [
+          "comparative-25:positive",
+          "comparative-25:negative"
+        ]
+      },
+      {
+        "group": "109",
+        "projection": "knight-recapture-pawn",
+        "ordinaryFixtures": [
+          "comparative-22:positive",
+          "comparative-22:negative"
+        ]
+      },
+      {
+        "group": "110",
+        "projection": "bishop-recapture-knight",
+        "ordinaryFixtures": [
+          "comparative-24:positive",
+          "comparative-24:negative"
+        ]
+      },
+      {
+        "group": "111",
+        "projection": "knight-captures-queen",
+        "ordinaryFixtures": [
+          "comparative-37:positive",
+          "comparative-37:negative"
+        ]
+      },
+      {
+        "group": "112",
+        "projection": "capture-double-queen",
+        "ordinaryFixtures": [
+          "comparative-35:positive",
+          "comparative-35:negative"
+        ]
+      },
+      {
+        "group": "113",
+        "projection": "continued-queen-pressure",
+        "ordinaryFixtures": [
+          "comparative-36:positive",
+          "comparative-36:negative"
+        ]
+      },
+      {
+        "group": "115",
+        "projection": "opens-bishop",
+        "ordinaryFixtures": [
+          "comparative-12:positive",
+          "comparative-12:negative"
+        ]
+      },
+      {
+        "group": "122",
+        "projection": "queen-abandons-bishop",
+        "ordinaryFixtures": [
+          "comparative-34:positive",
+          "comparative-34:negative"
+        ]
+      },
+      {
+        "group": "124",
+        "projection": "knight-development",
+        "ordinaryFixtures": [
+          "c2-develop-knight:positive",
+          "c2-develop-knight:negative"
+        ]
+      },
+      {
+        "group": "125",
+        "projection": "bishop-access",
+        "ordinaryFixtures": [
+          "c2-bishop-ray-cleared:positive",
+          "c2-bishop-ray-cleared:negative"
+        ]
+      },
+      {
+        "group": "126",
+        "projection": "central-pawn-advance",
+        "ordinaryFixtures": [
+          "c2-central-pawn-advance:positive",
+          "c2-central-pawn-advance:negative"
+        ]
+      },
+      {
+        "group": "129",
+        "projection": "abandoned-defender",
+        "ordinaryFixtures": [
+          "c2-last-guard-lost:positive",
+          "c2-last-guard-lost:negative"
+        ]
+      },
+      {
+        "group": "130",
+        "projection": "rook-open-entry",
+        "ordinaryFixtures": [
+          "c2-rook-open-entry:positive",
+          "c2-rook-open-entry:negative"
+        ]
+      },
+      {
+        "group": "recapture",
+        "projection": "recapture",
+        "ordinaryFixtures": [
+          "recapture-ordinary:positive",
+          "recapture-ordinary:negative"
+        ]
+      },
+      {
+        "group": "new-v5.1.delivery.first-move-purpose.enthusiastic.experimental.c4-recapture-2",
+        "projection": "recapture",
+        "ordinaryFixtures": [
+          "recapture-experimental:positive",
+          "recapture-experimental:negative"
+        ]
+      }
+    ]
+  }
 }

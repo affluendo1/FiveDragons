@@ -330,6 +330,8 @@ function noun(piece, viewer, actor) {
   return ownership(piece.color, viewer, actor) + ' ' + roles[piece.role];
 }
 
+export const coachPiecePhrase = noun;
+
 function capitalise(phrase) {
   return phrase[0].toUpperCase() + phrase.slice(1);
 }

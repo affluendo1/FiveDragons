@@ -34,7 +34,7 @@ import { tacticalEpisodes, inspectLine } from './chess-evidence.js';
 import { positionEditor } from './position-editor.js';
 import { reviewArrows } from './ledger.js';
 import { historyGrade, reviewGrade, reviewTrail } from './review-trail.js';
-import { drawMoveGrade, drawVariationNotice, drawReviewChart, drawReviewOverview, gradeBadge, plainCoachPreview } from './review-screen.js';
+import { drawMoveGrade, drawVariationNotice, drawReviewChart, drawReviewOverview, gradeBadge, editorialCoachPreview, plainCoachPreview } from './review-screen.js';
 import { explainReview, lineForReview } from './coach-explain.js';
 import { branchCoach, planCoachReview } from './coach-dialogue.js';
 import { createPieceHistory } from './piece-history.js';
@@ -128,6 +128,36 @@ const reviewReady = () => report.state === 'complete' && !reviewReveal;
 const motionAllowed = () => pavilion.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let reviewBranch;
 let presentation; // Owned by a single review and original ply. Never seek the recorded River.
+let trialExplanation;
+let editorialBank;
+const editorialLenses = new WeakMap();
+if (import.meta.env.DEV && editorialCoachPreview) {
+  Promise.all([import('./coach-editorial.js'), fetch(new URL('./__bestmove-editorial-preview', document.baseURI))])
+    .then(async ([{ createEditorialSession }, response]) => {
+      if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return;
+      const packet = await response.json();
+      if (packet.contract !== 'bible51-game-review-preview/1' || packet.activation !== 'development-only') return;
+      editorialBank = { packet, createEditorialSession };
+      if (mode === 'review' && reviewGame) drawReview();
+    }).catch(() => {});
+}
+
+function editorialLens(game, plan, viewer, trial) {
+  if (!editorialBank) return null;
+  const key = trial ?? plan;
+  const voice = pavilion.coachPersonality;
+  const cached = editorialLenses.get(key);
+  if (cached?.moves === game.tiles && cached.viewer === viewer && cached.voice === voice && cached.entry === (trial ? variations.entry : report.entries))
+    return cached.session;
+  const entries = trial ? game.tiles.map((_, i) => trial.entries[i - trial.start]?.entry) : report.entries;
+  const messages = trial ? game.tiles.map((_, i) => i < trial.start ? null : { personality: voice }) : plan.messages;
+  try {
+    const session = editorialBank.createEditorialSession(editorialBank.packet,
+      { root: game.root, moves: game.tiles, entries, messages, viewer, voice, recordedThrough: trial?.rootIndex ?? game.tiles.length });
+    editorialLenses.set(key, { moves: game.tiles, viewer, voice, entry: trial ? variations.entry : report.entries, session });
+    return session;
+  } catch { return null; }
+}
 let reviewStep = 0;
 let replayTimer;
 const reviewMobile = matchMedia('(max-width: 735px)');
@@ -1247,10 +1277,12 @@ function paintReviewTrail() {
   byId('review-trail').toggleAttribute('data-variation', Boolean(trial));
   const explain = document.querySelector('[data-action=review-explain]');
   const line = document.querySelector('[data-action=review-line]');
-  explain.hidden = line.hidden = Boolean(trial);
-  explain.disabled = !current;
+  const trialCanExplain = plainCoachPreview && trial && trial.game.index > trial.start;
+  explain.hidden = Boolean(trial && !trialCanExplain);
+  line.hidden = Boolean(trial);
+  explain.disabled = trial ? !trialCanExplain : !current;
   line.disabled = !current || !entry?.played?.pv?.length || entry.played.pv[0] !== river().tiles[current-1].lan;
-  explain.setAttribute('aria-pressed', String(reviewBranch === 'explain'));
+  explain.setAttribute('aria-pressed', String(trial ? trialExplanation?.trial === trial && trialExplanation.index === trial.game.index : reviewBranch === 'explain'));
   line.setAttribute('aria-pressed', String(reviewBranch === 'played'));
   byId('review-autoplay').disabled = Boolean(trial) || !report.entries.length;
 }
@@ -1293,12 +1325,24 @@ function playReview() {
 
 function showReviewLine(branch, refreshOnly = false, step) {
   stopReplay();
+  const trial = variations.active;
+  if (trial && plainCoachPreview && branch === 'explain' && trial.game.index > trial.start) {
+    trialExplanation = trialExplanation?.trial === trial && trialExplanation.index === trial.game.index ? null :
+      { trial, index: trial.game.index };
+    drawReview();
+    return;
+  }
   if (!refreshOnly && branch === reviewBranch) return leaveReviewLine();
   const game = river(), index = game.index, entry = report.entries[index - 1];
   if (!index || variations.active || !reviewReady()) return;
   const explain = branch === 'explain';
-  const data = explain ? explainReview(report.entries, game.tiles, game.headers, index - 1,
-    byId('review-side').value, pavilion.coachPersonality) : lineForReview(game.tiles[index-1], entry);
+  const viewer = byId('review-side').value;
+  const plan = explain && editorialBank && planCoachReview(report.entries, game.tiles, game.headers, viewer, pavilion.coachPersonality);
+  const editorial = plan && editorialLens(game, plan, viewer)?.explain(index - 1);
+  let data = explain ? explainReview(report.entries, game.tiles, game.headers, index - 1,
+    viewer, pavilion.coachPersonality) : lineForReview(game.tiles[index-1], entry);
+  if (!data?.moves.length && explain && plainCoachPreview)
+    data = { source: 'recorded', moves: [game.tiles[index - 1]], arrows: [], dialogue: { personality: pavilion.coachPersonality } };
   if (!data?.moves.length) return leaveReviewLine();
   const previousStep = plainCoachPreview && refreshOnly && presentation?.index === index && reviewBranch === branch
     ? reviewStep : undefined;
@@ -1307,11 +1351,13 @@ function showReviewLine(branch, refreshOnly = false, step) {
   const recordedExchange = latestCaptures && latestCaptures[0].captured === 'q' &&
     latestCaptures.every(move => move.captured && !move.promotion) &&
     createPieceHistory(game.root, game.tiles.slice(0, index)).recordedQueenExchangeAt(index);
-  const frame = presentation = { ...data, index, owner: reviewGame, ...(recordedExchange && {
+  const frame = presentation = { ...data, index, owner: reviewGame, ...(editorial && !recordedExchange && {
+    editorial, source: 'recorded', moves: [game.tiles[index - 1]], arrows: editorial.arrows,
+  }), ...(recordedExchange && {
     recordedExchange, moves: latestCaptures, arrows: [],
   }) };
   reviewBranch = branch;
-  const startAfterMove = explain && (data.source !== 'alternative' || plainCoachPreview && !motionAllowed());
+  const startAfterMove = explain && (frame.source !== 'alternative' || plainCoachPreview && !motionAllowed());
   reviewStep = Math.min(step ?? previousStep ?? (recordedExchange ? frame.moves.length : startAfterMove ? 1 : 0),
     frame.moves.length);
   board.selected = null;
@@ -1407,10 +1453,16 @@ function drawReview() {
     const state = variations.entry;
     const branchMove = trial.game.index > trial.start ? trial.game.tiles[trial.game.index - 1] : null;
     const branchEntry = state?.entry;
-    if (state?.state === 'ready') {
+    const explicit = plainCoachPreview && trialExplanation?.trial === trial && trialExplanation.index === trial.game.index;
+    const lens = editorialLens(trial.game, null, viewer, trial);
+    if (explicit) {
+      drawMoveGrade(branchEntry, branchMove, 'experiment-explain', { personality: pavilion.coachPersonality, trace: {} },
+        { viewer, previous: trial.game.tiles[trial.game.index - 2], explicit: true, branch: 'experimental',
+          editorial: lens?.explain(trial.game.index - 1), explanation: { source: 'experimental', moves: [branchMove], step: 1, seek() {} } });
+    } else if (state?.state === 'ready') {
       drawMoveGrade(branchEntry, branchMove, 'experiment',
         branchCoach(trial, pavilion.coachPersonality, referenceForVariation, undefined, viewer),
-        { viewer, previous: trial.game.tiles[trial.game.index - 2] });
+        { viewer, previous: trial.game.tiles[trial.game.index - 2], editorial: lens?.at(trial.game.index - 1) });
     } else drawVariationNotice(state?.state, branchMove, trial.origin);
     drawReviewArrows(state?.state === 'ready' ? reviewArrows(branchEntry, branchMove, false) : []);
     stampReviewTile(state?.state === 'ready' ? branchEntry : null, branchMove);
@@ -1419,7 +1471,9 @@ function drawReview() {
     const plan = detail ? null : planCoachReview(report.entries, current.tiles, current.headers, viewer, pavilion.coachPersonality);
     const dialogue = detail?.dialogue ?? (move ? plan.messages[current.index - 1] : { events: plan.openingEvents });
     drawMoveGrade(inspected, move, reviewBranch, dialogue,
-      { viewer, previous: current.tiles[current.index - 2], ...(plainCoachPreview && detail && {
+      { viewer, previous: current.tiles[current.index - 2], explicit: Boolean(detail),
+        editorial: detail ? detail.editorial : move && editorialLens(current, plan, viewer)?.at(current.index - 1),
+        ...(plainCoachPreview && detail && {
         explanation: { source: detail.source, moves: detail.moves, step: reviewStep,
           recordedExchange: detail.recordedExchange, seek: step => {
           if (presentation !== detail) return;
