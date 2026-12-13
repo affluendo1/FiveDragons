@@ -1,5 +1,7 @@
 # BestMove chess intelligence roadmap
 
+[BestMove Chess 2.1 — The Connected Coach](docs/ROADMAP-2.1.md) is the proposed development plan based on the released 2.0.0 tree. The earlier development record follows below.
+
 The openings, tactics, analytics and coaching work now share one development cycle. The previous planning-only roadmap is preserved on `docs/openings-and-tactics-roadmap`. The development branch is `development/chess-intelligence`. The final v5 writing submission is pinned in `coach-dialogue/phase5` for development.
 
 ## Development cycle
