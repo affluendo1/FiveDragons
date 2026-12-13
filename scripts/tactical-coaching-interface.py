@@ -8,7 +8,9 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--url", default="http://127.0.0.1:8852/")
 parser.add_argument("--chromium")
 parser.add_argument("--inspect", action="store_true")
-parser.add_argument('--candidate',action='store_true')
+target = parser.add_mutually_exclusive_group()
+target.add_argument('--candidate', action='store_true')
+target.add_argument('--approved', action='store_true')
 options = parser.parse_args()
 pgn = (Path(__file__).resolve().parents[1] / 'tests/fixtures/intelligence/nd3.pgn').read_text()
 voices = ['enthusiastic', 'analytical', 'uninterested', 'uninterested-but-interested']
@@ -49,8 +51,8 @@ with sync_playwright() as p:
                 expect(inspector.locator('pre')).to_contain_text('discovered-recovery')
                 trace = json.loads(inspector.locator('pre').inner_text())
                 assert trace['voice'] == voice and trace['actor'] == 'b'
-                if options.candidate:
-                    assert trace['catalogue']['mode'] == 'test-only'
+                if options.candidate or options.approved:
+                    assert trace['catalogue']['mode'] == ('approved' if options.approved else 'test-only')
                     assert trace['catalogue']['source'].startswith('0c921c279fac')
                     assert [v['claims'] for v in trace['chosen']] == [['ray'],['acceptance','recovery']]
                     assert all(v['id'].startswith('v5.') for v in trace['chosen'])

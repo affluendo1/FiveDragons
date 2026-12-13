@@ -1,6 +1,6 @@
 # BestMove Chess
 
-BestMove Chess is a free chess workbench for local games, position exploration and post-game review. This branch prepares **2.0.0** for release. The [editorial packet](docs/release/README.md) contains 1,500 distinct written Bible v5 templates and nine additional formatters on 94 routes. Independent approval remains pending. See [release readiness](docs/release-readiness.md).
+BestMove Chess is a free chess workbench for local games, position exploration and post-game review. **2.0.0** uses 1,509 approved Bible v5 components on 94 routes in the production build. The [editorial packet](docs/release/README.md) covers 1,500 distinct written templates and nine additional formatters. See [release verification](docs/release-readiness.md).
 
 [Open BestMove Chess](https://affluendo1.github.io/FiveDragons/) · [Release notes](CHANGELOG.md) · [Technical notes](.pavilion/architecture.md) · [Review model](.pavilion/review-model-1.9.md) · [1.9 benchmark](.pavilion/review-benchmark-1.9.md)
 
@@ -15,7 +15,7 @@ npm test
 npm run build
 ```
 
-Use `npm run preview` to serve the production build. Production is a static GitHub Pages site published by [.github/workflows/four-winds.yml](.github/workflows/four-winds.yml). The repository's Pages source is GitHub Actions. On `main`, the build now stops unless the reviewed release policy selects an authorised subset or explicit legacy rollback. See the [deployment checklist](docs/release-readiness.md). A successful stable version also publishes release notes and a Git tag. The site uses relative asset paths so that it can run under a project subdirectory.
+Use `npm run preview` to serve the last build. Local development defaults to legacy coaching. Run `npm run build:release` followed by `node scripts/phase62-artifacts.mjs --release` to build and check the approved catalogue. Production is a static GitHub Pages site published by [.github/workflows/four-winds.yml](.github/workflows/four-winds.yml). The repository's Pages source is GitHub Actions. On `main`, the build now stops unless the reviewed release policy selects an authorised subset or explicit legacy rollback. See the [deployment checklist](docs/release-readiness.md). A successful stable version also publishes release notes and a Git tag. The site uses relative asset paths so that it can run under a project subdirectory.
 
 ## Use the workbench
 

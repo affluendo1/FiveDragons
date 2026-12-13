@@ -413,7 +413,7 @@ Test preparation took 52.31 ms. An exposed-GC sample retained about 1.66 MB acro
 
 ## 2.0 final editorial rehearsal
 
-Compare the [saved workload](release/benchmark.json) with the same file at 332e29f. Package `74e664c06f0a95bfe3717615f8deefd85d31a75a8beb824751afc19615fcf8c2` covers 1,509 proposed IDs (1,500 distinct templates plus nine formatting records) on 94 routes. Both inventories are unapproved. The 18 controlled games retain their earlier scores. The seven legal stress games and experimental decisions use synthetic scores. Counts exclude isolated renders, silent messages and navigation repeats. Reading left to right, paired values show 1,125 → 1,509 IDs. The planner uses four voices and three perspectives for the main move workload.
+Compare the [saved workload](release/benchmark.json) with the same file at 332e29f. Package `74e664c06f0a95bfe3717615f8deefd85d31a75a8beb824751afc19615fcf8c2` covers 1,509 proposed IDs (1,500 distinct templates plus nine formatting records) on 94 routes. These measurements used the test-only rehearsal before approval. The 18 controlled games retain their earlier scores. The seven legal stress games and experimental decisions use synthetic scores. Counts exclude isolated renders, silent messages and navigation repeats. Reading left to right, paired values show 1,125 → 1,509 IDs. The planner uses four voices and three perspectives for the main move workload.
 
 | Workload | Calls | v5 messages | Other messages | Multi-part v5 | Distinct v5 | Eligible unused | Exact repeats |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -459,4 +459,10 @@ Compilation took 74.86 ms. The 160-ply cache retained an estimated 2,064,872 byt
 
 Main JS sizes in bytes using the artifact verifier's gzip settings were 849,845 / 214,049 for default, 1,375,488 / 263,987 for rehearsal and 1,242,113 / 252,845 for the historical 1,127 test installation. The candidate adds 49,938 compressed bytes to default. Vite flags the large chunk. Workers and 937,867 bytes of opening data load separately.
 
-In one Chromium run per viewport at 1366, 390 and 320 CSS pixels, boards mounted in 215/151/149 ms. Initial JS heap was 9.3–9.5 MB. Saved reviews restored in 107/101/105 ms, first branch verdicts took 969/922/912 ms and cached returns 47/34/33 ms. With 65 indexed reviews, recent cards took 92/119/79 ms and the first 18 took 98/62/80 ms. The six-ply sample used 548 index bytes and 5,808–6,032 payload bytes as serialised JSON. Layout emulation does not measure mobile hardware. Measure the protected artifact again after approval.
+In one Chromium run per viewport at 1366, 390 and 320 CSS pixels, boards mounted in 215/151/149 ms. Initial JS heap was 9.3–9.5 MB. Saved reviews restored in 107/101/105 ms, first branch verdicts took 969/922/912 ms and cached returns 47/34/33 ms. With 65 indexed reviews, recent cards took 92/119/79 ms and the first 18 took 98/62/80 ms. The six-ply sample used 548 index bytes and 5,808–6,032 payload bytes as serialised JSON. Layout emulation does not measure mobile hardware. The following section covers the approved build.
+
+## 2.0 approved production build
+
+The production compiler accepted the exact 1,509 IDs and 94 routes reviewed on 13 December 2026. The ordered IDs, template bytes and resolver seed matched the reviewed rehearsal. Running `node --expose-gc scripts/phase61-benchmark.mjs /tmp/approved.json --approved` reproduced the [reviewed benchmark](release/benchmark.json) for every field except execution mode, elapsed times and retained heap. All 728 observed IDs and their usage counts matched. The same holds for compositions, fallback counts, summary selection and repeated language.
+
+The approved main JS file was 1,373,997 bytes (263,979 gzip). Startup compilation in the Node benchmark took 89.58 ms. Planning took 4.81 ms median and 34.73 ms p95 over 300 samples. Explain took 0.21/1.14 ms over 15,636 samples and branch wording took 0.44/0.90 ms over 380 samples. The 160-ply retained heap estimate was 2,061,224 bytes. Timing and memory are local samples. The UI uses a precompiled catalogue.

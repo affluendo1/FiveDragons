@@ -1,4 +1,4 @@
-"""Serve rehearsal below /FiveDragons/ and exercise all three review engines."""
+"""Serve a build below /FiveDragons/ and exercise all three review engines."""
 import argparse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -8,9 +8,10 @@ from playwright.sync_api import sync_playwright, expect
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--chromium')
+parser.add_argument('--build', type=Path, default=Path('test-results/rehearsal'))
 options=parser.parse_args()
 with TemporaryDirectory() as docroot, sync_playwright() as pw:
-    (Path(docroot)/'FiveDragons').symlink_to(Path('test-results/rehearsal').resolve(),target_is_directory=True)
+    (Path(docroot)/'FiveDragons').symlink_to(options.build.resolve(strict=True),target_is_directory=True)
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self,*args):
             super().__init__(*args,directory=docroot)

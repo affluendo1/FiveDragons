@@ -8,7 +8,9 @@ parser.add_argument('--url', default='http://127.0.0.1:8852/')
 parser.add_argument('--chromium')
 parser.add_argument('--screenshots')
 parser.add_argument('--inspect', action='store_true')
-parser.add_argument('--candidate', action='store_true')
+target = parser.add_mutually_exclusive_group()
+target.add_argument('--candidate', action='store_true')
+target.add_argument('--approved', action='store_true')
 options = parser.parse_args()
 base = options.url + ('?coach-debug=1' if options.inspect else '')
 
@@ -21,9 +23,11 @@ def inspect_coach(page, consumer, ply):
     summary.focus()
     page.keyboard.press('Enter')
     pre = panel.locator('pre')
-    expect(pre).to_contain_text('test-only' if options.candidate else 'v4.2 default')
+    expected = 'approved' if options.approved else 'test-only' if options.candidate else None
+    expect(pre).to_contain_text(expected or 'v4.2 default')
     import json
     trace = json.loads(pre.inner_text())
+    assert trace.get('catalogue', {}).get('mode') == expected
     assert trace['consumer'] == consumer and trace['ply'] == ply
     assert trace['text'] == page.locator('#review-selection .grade-reason').inner_text()
     assert 'Ada' not in pre.inner_text() and 'Turing' not in pre.inner_text()

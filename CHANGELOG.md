@@ -9,7 +9,7 @@
 - Preview and choose a game from a multi-game PGN or a public Chess.com or Lichess import. Refresh keeps your inputs, keeps a game selected when available and labels older results if the request fails. Use a direct Lichess game link or PGN when username search fails.
 - Try alternatives for either colour directly on the board. Resume takes you back to your game with its original scores. Show line and Explain share simpler playback and return controls.
 - Ask for more detail about a move, its consequences, or a positional change. Whole-game summaries connect turning points with recorded replies and respect the documented result.
-- Four local coaching personalities keep their individual voices. The coach combines compatible facts into an explanation and tracks repeated wording separately in games and experiments. The 2.0 candidate proposes 1,500 distinct written Bible v5 templates and nine formatting records alongside specialised v4.2 commentary. Activation awaits independent review.
+- Four local coaching personalities keep their individual voices. The coach combines compatible facts into an explanation and tracks repeated wording separately in games and experiments. BestMove 2.0 uses 1,509 approved Bible v5 components across 94 scenarios, including 1,500 distinct written templates and nine formatting records. Specialised v4.2 commentary remains available.
 - Keep the ranked moves in Spectrum open as the engine updates its analysis.
 - Reuse cached engine work, keep temporary experiments separate from saved history and restore earlier commentary on navigation. All explanations run locally.
 

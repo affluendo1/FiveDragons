@@ -9,7 +9,9 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--url", default="http://127.0.0.1:8852/")
 parser.add_argument("--chromium")
 parser.add_argument("--inspect", action="store_true")
-parser.add_argument('--candidate',action='store_true')
+target = parser.add_mutually_exclusive_group()
+target.add_argument('--candidate', action='store_true')
+target.add_argument('--approved', action='store_true')
 options = parser.parse_args()
 pgn = (Path(__file__).resolve().parents[1] / 'tests/fixtures/intelligence/nd3.pgn').read_text()
 voices = ['enthusiastic', 'analytical', 'uninterested', 'uninterested-but-interested']
@@ -80,8 +82,9 @@ with sync_playwright() as p:
             expect(page.locator("#review-selection .coach-inspector pre")).to_contain_text("demonstration")
             trace = json.loads(page.locator('#review-selection .coach-inspector pre').text_content())
             assert trace['context']=='explain' and trace['demonstration']['source']=='recorded',trace
-            assert bool(trace.get('catalogue')) == options.candidate
-            if options.candidate:
+            assert bool(trace.get('catalogue')) == (options.candidate or options.approved)
+            if options.candidate or options.approved:
+                assert trace['catalogue']['mode'] == ('approved' if options.approved else 'test-only')
                 assert trace['demonstration']['arrows']==['c5g1']
                 assert [c['slot'] for c in trace['chosen']]==['primary','secondary','continuation'],trace
         primary.click()

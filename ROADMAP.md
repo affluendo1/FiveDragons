@@ -53,6 +53,6 @@ The [integration audit](docs/chess-intelligence-phase5.md) covers the 4,058-comp
 
 ## BestMove 2.0 release checks
 
-[Phase 6.2](docs/chess-intelligence-phase6.2.md) established immediate mating errors, concrete missed chances, exceptional decisions and saved-analysis migration. The [final review packet](docs/release/README.md) supersedes the earlier 311 and 1,125 nominations. The rehearsal covers 1,500 distinct written templates plus nine formatters on 94 routes. The importer keeps the saved-review action available after a failed refresh.
+[Phase 6.2](docs/chess-intelligence-phase6.2.md) established immediate mating errors, concrete missed chances, exceptional decisions and saved-analysis migration. The [final review packet](docs/release/README.md) supersedes the earlier 311 and 1,125 nominations. The production catalogue includes 1,500 distinct written templates plus nine formatters on 94 routes. The importer keeps the saved-review action available after a failed refresh.
 
-Follow [release readiness](docs/release-readiness.md). Obtain an independent decision on the exact wording and approved routes, resolve the Lichess username limitation, validate the resulting inventory and recheck the protected build. Publication is conditional on those gates. Confirm Pages, the tag and the live application after deployment.
+The owner approved the complete package and accepted the Lichess username restriction on 13 December 2026. Follow the [build, deployment and rollback checks](docs/release-readiness.md). Public game links and PGN remain available when username lookup fails.

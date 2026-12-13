@@ -1,6 +1,6 @@
 # BestMove 2.0.0 release readiness
 
-**Hold for independent editorial approval and the owner’s decision on Lichess username imports.** The owner authorised deployment conditional on the release gates. The [policy](../release/policy.json) remains pending. Zero Bible v5 IDs are independently authorised, compiled for approved production or live. The rehearsal is isolated. Main and its previous production target remain separate from this candidate.
+**Editorial approval recorded on 13 December 2026.** The owner, affluendo1, approved this exact package and explicitly accepted the documented Lichess username limitation. The [production policy](../release/policy.json) contains the 1,509 per-use authorisations. The original authoring bank and the technical rehearsal are preserved separately.
 
 ## Approval package
 
@@ -14,11 +14,11 @@ Read the [decision guide](release/README.md), [review sheet](release/review.csv)
 | Guarded rehearsal and recommendation | 1,509 | 94 scenarios, including 11 additional routes |
 | Distinct written templates | 1,500 | Excludes nine inherited renderers containing only fields and punctuation |
 | Selected in the combined workload | 728 | 721 written and seven formatters, excluding isolated fixture forcing |
-| Approved production | 0 | No approved v5 routes, no 2.0 deployment |
+| Approved production build | 1,509 | All 94 reviewed routes enabled |
 
-The overlay preserves the previous 1,125, including 275 revisions, and adds 384 uses. Of those, 356 came from 837 awaiting use and fixture review, nine from 33 prior editorial holds and 19 from 37 prose holds. The [audit](release/audit.json) leaves 481 needing more use and fixture assessment, 1,398 needing evidence or routing, 24 editorial holds, 18 prose holds, 595 specialised legacy cases and 33 deferred consumers. Review the unresolved 2,549 separately. This assessment supplies no human endorsement.
+The overlay preserves the previous 1,125, including 275 revisions, and adds 384 uses. Of those, 356 came from 837 awaiting use and fixture review, nine from 33 prior editorial holds and 19 from 37 prose holds. The [audit](release/audit.json) leaves 481 needing more use and fixture assessment, 1,398 needing evidence or routing, 24 editorial holds, 18 prose holds, 595 specialised legacy cases and 33 deferred consumers. Review the unresolved 2,549 separately. The technical assessment remains separate from the owner’s decision.
 
-The 1,509 proposed uses include 918 recommendations without a new release edit and 591 revised wordings. The 61 earlier Phase 6.1 edits are tracked in the CSV and can overlap. There are 1,288 review/Explain, 106 experiment, 97 summary and 18 preview uses. Additions include 160 primary, 60 reaction, 53 closing, 42 consequence, 25 continuation, 17 comparison, 15 character, seven secondary and five opening components.
+The 1,509 approved uses include 918 recommendations without a new release edit and 591 revised wordings. The 61 earlier Phase 6.1 edits are tracked in the CSV and can overlap. There are 1,288 review/Explain, 106 experiment, 97 summary and 18 preview uses. Additions include 160 primary, 60 reaction, 53 closing, 42 consequence, 25 continuation, 17 comparison, 15 character, seven secondary and five opening components.
 
 ### What changed
 
@@ -30,9 +30,11 @@ The 1,509 proposed uses include 918 recommendations without a new release edit a
 
 ### Independent decision and production checks
 
-Authenticate the reviewer, date, exact package and scope. The decision file must contain reviewer, date, packageHash, decision and allowlist. Use approve-exact-package with the inventory’s complete ordered allowlist, or approve-listed-ids with the authorised IDs and route subset. Run `node scripts/record-release-review.mjs decision.json new-policy.json` only for the genuine decision, in a clean checkout. Review the output and commit the validated policy. The tool transcribes authorisation. It has no default reviewer or decision. Changes affecting package identity require a new review.
+The owner selected `approve-exact-package` for the full ordered allowlist in recommendations.json. The transcription script and production compiler validated the approval keys. The exact approved IDs, templates, selection seed, benchmark selections, component frequencies and repetition counters matched the reviewed rehearsal. See [approved build measurements](intelligence-benchmarks.md#20-approved-production-build).
 
-Run `node --expose-gc scripts/phase61-benchmark.mjs /tmp/approved.json --approved` and compare IDs, routes, selection and repetition with the benchmarked rehearsal. A subset requires new partner and fallback checks, a revised count in the notes and owner acceptance where the agreed target is missed. Change the pending changelog sentence to the exact production count before publication. A full-package approval covers all 1,509 uses including the nine formatting records.
+For a future decision, authenticate the reviewer, date, exact package and scope. The decision file must contain reviewer, date, packageHash, decision and allowlist. Use approve-exact-package with the inventory’s complete ordered allowlist, or approve-listed-ids with the authorised IDs and route subset. Run `node scripts/record-release-review.mjs decision.json new-policy.json` only for the genuine decision, in a clean checkout. Review the output and commit the validated policy. The tool transcribes authorisation. It has no default reviewer or decision. Changes affecting package identity require a new review.
+
+Run `node --expose-gc scripts/phase61-benchmark.mjs /tmp/approved.json --approved` and compare IDs, routes, selection and repetition with the benchmarked rehearsal. A subset requires new partner and fallback checks, a revised count in the notes and owner acceptance where the agreed target is missed. Verify the production count in the changelog before publication. A full-package approval covers all 1,509 uses including the nine formatting records.
 
 ## Build and rollback
 
@@ -70,7 +72,7 @@ node scripts/phase62-artifacts.mjs
 
 **974 tests passed, zero failed or skipped.** The suite includes opening validation (3,865 replayed, zero rejected), contract checks, 126 paired fixture groups, editorial fingerprints, unsupported approvals and review migration. The separate 1,127-ID historical build is for comparison. Bundle verification checks exact inventories, relative assets, version, opening and worker files and exclusions for authoring and proof material. Vite still warns about the main chunk size.
 
-**The protected builds failed closed as expected.** In an isolated checkout both `npm run build:release` and `GITHUB_ACTIONS=true GITHUB_REF=refs/heads/main npm run build` exited 1 with “Missing or stale approval package”. The same isolated checkout with explicit legacy rollback passed the simulated main build and `node scripts/phase62-artifacts.mjs --release` with zero v5 IDs. The working branch remains pending.
+**Before approval, the protected builds failed closed as expected.** In an isolated checkout both `npm run build:release` and `GITHUB_ACTIONS=true GITHUB_REF=refs/heads/main npm run build` exited 1 with “Missing or stale approval package”. The same isolated checkout with explicit legacy rollback passed the simulated main build and `node scripts/phase62-artifacts.mjs --release` with zero v5 IDs. After approval, the protected build passed and the artifact verifier found all 1,509 approved IDs. The bundle excludes review receipts and raw authoring records.
 
 ### Classification regression
 
@@ -78,18 +80,18 @@ The [frozen comparisons](release/classifications.json) retain 9…Qe6 Catastroph
 
 ### Browser verification
 
-Serve the rehearsal with `python -m http.server 8863 --bind 127.0.0.1 -d test-results/rehearsal`. CHROME below is the local browser executable. The worker and historical rollback suites start their own servers.
+For production checks, serve dist under /FiveDragons/ on loopback port 8863. For the isolated rehearsal, serve test-results/rehearsal under the same path and use --candidate in place of --approved. CHROME below is the local browser executable. The worker and historical rollback suites start their own servers.
 
 ```sh
-url=http://127.0.0.1:8863/
+url=http://127.0.0.1:8863/FiveDragons/
 for suite in importer-interface intelligence-interface release-interface phase62-interface; do
   python "scripts/$suite.py" --chromium "$CHROME" --url "$url"
 done
 for suite in review-library-interface phase6-interface tactical-coaching-interface; do
-  python "scripts/$suite.py" --chromium "$CHROME" --url "$url" --inspect --candidate
+  python "scripts/$suite.py" --chromium "$CHROME" --url "$url" --inspect --approved
 done
 python scripts/phase5-interface.py --chromium "$CHROME"
-python scripts/phase62-workers.py --chromium "$CHROME"
+python scripts/phase62-workers.py --chromium "$CHROME" --build dist
 ```
 
 Checks used 1366, 390 and 320 CSS pixels for the responsive workflows. The long classification and settings suite runs at 1366. Viewport checks do not establish phone performance. The suites exercise keyboard input, local two-player moves, analysis and ranked previews, opening lookup and rollback, tactical playback, scorecard, graph seeking, theme and palette changes, review projection, all four voices, Show line, Explain, Return, Resume, branch isolation, a saved cursor, migration, storage failure and retry. The 65-entry library exercise covers incremental pages, filtering and deletion. Drop, exact PGN download, reanalysis and deduplication run through the browser. All three review engines started and completed a short game under /FiveDragons/. The default legacy build also passed the Explain workflow.
@@ -107,4 +109,4 @@ Ordinary direct Chromium requests failed with ERR_EMPTY_RESPONSE. Using the conf
 
 - Lichess public ID yyznGmXs returned HTTP 200 twice. Chess.com player hikaru returned the archive list and latest month twice. Both workflows completed retrieval, refresh, review, save and reopen after reload. A separate run adding `--only chesscom --month 2024-01` also passed on the earlier rehearsal with the same importer.
 - Lichess username export returned HTTP 404 for DrNykterstein and ZensAlviani with ordinary Chromium. The combined live suite therefore exited nonzero. A separate diagnostic adding `--only lichess --identified-client` returned 200 twice and completed the workflow. This explicitly identifies the diagnostic client. The application cannot rely on an ordinary browser sending that identity. See [Lichess API issue 667](https://github.com/lichess-org/api/issues/667). Public game links, IDs and PGN remain available. No browser spoofing or intermediary service was added to the application.
-- **Release decision required.** Resolve or explicitly accept the Lichess username limitation before publishing. The proxy observations are local. Production browser checks, post-merge Actions, Pages, tag and release verification remain outstanding.
+- **Accepted limitation.** The owner accepted this limitation for 2.0 on 13 December 2026. The isolated proxy tests do not guarantee that an arbitrary browser can retrieve a username. Use a public game ID, link or PGN as the fallback.
