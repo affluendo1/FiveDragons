@@ -99,7 +99,7 @@ function fork(before, continuation) {
   const hits = attacked(before, board, played);
   // A square-free description must distinguish the targets without guessing.
   if (new Set(hits.map(piece => piece.type)).size < 2) return null;
-  return { attacker: named(played.promotion ?? played.piece, played.color), targets: hits.map(piece => named(piece.type, piece.color)) };
+  return { attacker: named(played.promotion ?? played.piece, played.color), targets: hits.map(piece => ({ ...named(piece.type, piece.color), square: piece.square })) };
 }
 
 function fact(kind, scope, actor, branch, basis, fields = {}) {
@@ -413,7 +413,7 @@ export function realiseCoachProposition(proposition, viewer, voice) {
       const length = Math.abs(proposition.actual), alternative = Math.abs(proposition.best);
       return winner + (winning && you || !winning && viewer === other(actor) ? ' have' : ' has') +
         ' a mating line in ' + length + (length === 1 ? ' move' : ' moves') + ' here, according to the engine. ' +
-        'The alternative ' + (faster ? 'shortens' : 'lengthens') + ' that line to ' + alternative + '.';
+        'The alternative ' + (faster ? 'shortens' : 'lengthens') + ' that line to ' + alternative + (alternative === 1 ? ' move.' : ' moves.');
     }
     case 'sampled-mate': {
       if (proposition.action === 'mate') return 'In the engine’s line, ' + reference(piece) + ' delivers checkmate.';
@@ -551,6 +551,10 @@ export function realiseCoachProposition(proposition, viewer, voice) {
     case 'opposition': return dry ? 'Neither king can step straight ahead. Just one square separates them.'
       : 'The kings now face each other with one square between them.' +
       (short ? '' : ' Neither king can step straight toward the other.');
+    case 'king-toward-passer-path': return capitalise(reference(mover)) + ' gets closer to where ' +
+      reference(target) + ' would advance.' + (short ? '' : ' That puts the king nearer the pawn’s path to promotion.');
+    case 'cuts-king-steps': return capitalise(reference(mover)) + ' takes away ' +
+      (proposition.squares.length === 1 ? 'one square ' : 'some squares ') + their('k') + ' could step to.';
     case 'king-near-passer': return say('brought ', 'brings ') + own('k') + ' next to ' +
       (target.color === actor ? 'a friendly passed pawn.' : 'an opposing passed pawn.');
     case 'blocks-passer': return capitalise(reference(mover)) + ' blocks the straight advance of ' +

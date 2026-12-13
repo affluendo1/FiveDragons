@@ -1,3 +1,4 @@
+import { installedEditorialBank } from './coach-editorial-installation.js';
 import { loadOpenings, showOpening } from './openings.js';
 import '@fontsource/cormorant-garamond/latin-600.css';
 import '@fontsource-variable/inter/wght.css';
@@ -129,7 +130,7 @@ const motionAllowed = () => pavilion.motion && !matchMedia('(prefers-reduced-mot
 let reviewBranch;
 let presentation; // Owned by a single review and original ply. Never seek the recorded River.
 let trialExplanation;
-let editorialBank;
+let editorialBank = installedEditorialBank;
 const editorialLenses = new WeakMap();
 if (import.meta.env.DEV && editorialCoachPreview) {
   Promise.all([import('./coach-editorial.js'), fetch(new URL('./__bestmove-editorial-preview', document.baseURI))])

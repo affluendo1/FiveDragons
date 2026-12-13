@@ -125,6 +125,27 @@ export function positionalWitness(before, after, move, { tacticalOnly = false } 
     straightAhead(pawn) === from && isPassed(after, pawn));
   if (unblocked && !after.get(from)) return witness('clears-passer', { target: identity(unblocked) });
 
+  if (pieces.length <= 8 && move.piece === 'k' && !move.captured && !after.isCheck()) {
+    const target = pieces.find(pawn => pawn.color === enemy && isPassed(after, pawn) &&
+      /^[a-h][1-8]$/u.test(straightAhead(pawn)) &&
+      distance(to, straightAhead(pawn)) < distance(from, straightAhead(pawn)) &&
+      distance(to, straightAhead(pawn)) <= 2);
+    if (target) return witness('king-toward-passer-path', { target: identity(target) });
+  }
+
+  // Enumerate the other king's steps on both exact boards. Use the earlier
+  // board only as a hypothetical turn and make no claim about the game line.
+  if (pieces.length <= 10 && !move.captured && !after.isCheck() && 'krq'.includes(move.piece)) {
+    const rival = after.findPiece({ type: 'k', color: enemy })[0];
+    if (!before.isAttacked(rival, color)) {
+      const former = turnAs(before, enemy).moves({ square: rival, verbose: true });
+      const current = after.moves({ square: rival, verbose: true });
+      const lost = former.filter(step => !step.captured && added(step.to) &&
+        !current.some(reply => reply.lan === step.lan));
+      if (lost.length) return witness('cuts-king-steps', { squares: lost.map(step => step.to) }, 'legal');
+    }
+  }
+
   if (move.piece === 'r') {
     const rookFeatures = positionFeatures(after).filter(feature =>
       feature.color === color && feature.squares[0] === to);

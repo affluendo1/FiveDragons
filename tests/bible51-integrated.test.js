@@ -13,9 +13,9 @@ import { buildBible51ReviewPreview } from '../scripts/bible51-review-preview.mjs
 const packet = buildBible51ReviewPreview();
 const comparative = River.fromPGN(readFileSync('tests/fixtures/connected-coach/comparative.pgn', 'utf8'));
 const standard = new Chess().fen();
-const frameFor = (fen, code, { previous, entry, recapture } = {}) => {
+const frameFor = (fen, code, { previous, entry, recapture, firstMove = true } = {}) => {
   const after = new Chess(fen), move = after.move(code), before = new Chess(fen);
-  return { before, after, move, fact: coachProposition(move, { previous, entry }), recapture,
+  return { before, after, move, fact: coachProposition(move, { previous, entry }), recapture, firstMove,
     allowedQuiet: !['Mistake', 'Blunder', 'Miss'].includes(entry?.label), findings: () => inspectMove(move, before, after) };
 };
 const at = (ply, options) => {
@@ -57,6 +57,17 @@ const frames = {
   'queen-abandons-bishop': () => at(34),
   'abandoned-defender': () => at(34),
   'recapture': () => at(22),
+  'forced-king': () => frameFor('7r/8/8/8/8/5k2/8/7K w - - 0 1', 'h1g1'),
+  'double-check': () => frameFor('k7/8/B7/8/8/8/8/R6K w - - 0 1', 'a6b7'),
+  'double-check-mate': () => frameFor('kn6/8/BK6/8/8/8/8/R7 w - - 0 1', 'a6b7'),
+  'promotion-check': () => frameFor('7k/4P3/8/8/8/8/8/K7 w - - 0 1', 'e7e8q'),
+  'connected-rooks': () => frameFor('7k/7p/8/8/8/8/4R3/R6K w - - 0 1', 'e2e1'),
+  'develops-and-defends-pawn': () => at(5),
+  'extra-pawn-guard': () => at(17),
+  'bishop-development': () => frameFor('7k/8/8/4P3/8/8/8/2B4K w - - 0 1', 'c1f4'),
+  'king-support': () => frameFor('7k/8/8/8/4P3/8/3K4/8 w - - 0 1', 'd2d3'),
+  'king-approaches-passer': () => frameFor('8/7k/8/4p3/8/8/2K5/8 w - - 0 1', 'c2d3'),
+  'new-pawn-guard': () => frameFor('7k/8/8/4P3/8/3P4/8/7K w - - 0 1', 'd3d4'),
 };
 
 test('every registered preview proof has a legal positive and a wrong-position rejection in each view', () => {
@@ -72,6 +83,7 @@ test('every registered preview proof has a legal positive and a wrong-position r
   assert.equal(editorialArguments('absolute-pin', frames['relative-pin'](), 'both'), null);
   assert.equal(editorialArguments('discovered-check', frames['discovered-attack'](), 'both'), null);
   assert.equal(editorialArguments('recapture', { ...at(22), recapture: null }, 'both'), null);
+  assert.equal(editorialArguments('bishop-development', { ...frames['bishop-development'](), firstMove: false }, 'both'), null);
 });
 
 function session(game, voice, viewer, opts = {}) {
@@ -84,7 +96,13 @@ test('authored ordinary and Explain share exact evidence across lenses, seeks an
     for (const viewer of ['both', 'w', 'b']) {
       const first = session(comparative, voice, viewer);
       const explanation = first.explain(34), ordinary = first.at(34);
-      assert.ok(explanation && ordinary, voice + '/' + viewer);
+      assert.ok(explanation, voice + '/' + viewer);
+      if (voice === 'enthusiastic' && viewer === 'b') {
+        assert.equal(ordinary, null, 'Do not celebrate a threat to the viewer');
+        assert.equal(explanation.ordinaryId, null);
+        continue;
+      }
+      assert.ok(ordinary, voice + '/' + viewer);
       assert.equal(explanation.ordinaryId, ordinary.id);
       assert.equal(explanation.evidenceId, ordinary.evidenceId);
       assert.notEqual(explanation.text, ordinary.text);

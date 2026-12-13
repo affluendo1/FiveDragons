@@ -1,6 +1,7 @@
 import { Chess } from 'chess.js';
 import { coachProposition, naturalCoachArguments, coachPiecePhrase } from './coach-semantics.js';
 import { inspectMove } from './chess-evidence.js';
+import { isPassed } from './coach-board.js';
 import { centralSquares } from './coach-positional-evidence.js';
 import { createPieceHistory } from './piece-history.js';
 import { hash } from './coach-wording.js';
@@ -9,6 +10,8 @@ import { safeProse } from './coach-language.js';
 const adverse = new Set(['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe']);
 const outcomes = new Set(['checkmate', 'stalemate', 'dead-material']);
 const tokens = /\{([a-z_]+)\}/gu;
+const bishopHomes = { w: ['c1', 'f1'], b: ['c8', 'f8'] };
+const distance = (a, b) => Math.max(Math.abs(a.charCodeAt(0) - b.charCodeAt(0)), Math.abs(a[1] - b[1]));
 const centralKnightHomes = { w: ['b1', 'g1'], b: ['b8', 'g8'] };
 const norm = text => text.toLocaleLowerCase('en').match(/[\p{L}\p{N}’']+/gu)?.join(' ') ?? '';
 
@@ -32,7 +35,7 @@ function interpolate(row, args) {
 // An authored profile asks for an independently checked natural argument set.
 // The frame contains only the replayed position and the exact recorded or trial prefix.
 export function editorialArguments(profile, frame, viewer) {
-  const { move, before, after, fact, recapture, findings, allowedQuiet } = frame;
+  const { move, before, after, fact, recapture, findings, allowedQuiet, firstMove } = frame;
   const role = move.piece, own = move.color, kind = fact?.kind;
   const phrase = piece => coachPiecePhrase({ role: piece.role ?? piece.type, color: piece.color }, viewer, own);
   const piece = () => phrase({ role, color: own });
@@ -51,7 +54,44 @@ export function editorialArguments(profile, frame, viewer) {
     return false;
   };
 
+  const enemy = after.turn();
+  const friendlyPawn = filter => after.findPiece({ type: 'p', color: own }).find(square => square !== move.to && gained(square) && filter(square));
+  const pawnArgument = square => ({ target_np: phrase({ role: 'p', color: own, square }) });
+  const checkers = () => after.attackers(after.findPiece({ type: 'k', color: enemy })[0], own);
+  const quiet = allowedQuiet && !move.captured && !after.isCheck();
+
   switch (profile) {
+    case 'double-check': return after.isCheck() && !after.isCheckmate() && checkers().length === 2 ? {} : null;
+    case 'double-check-mate': return kind === 'checkmate' && checkers().length === 2 ? {} : null;
+    case 'promotion-check': return move.promotion && after.isCheck() && !after.isCheckmate() &&
+      checkers().includes(move.to) ? { piece_np: phrase({ role: move.promotion, color: own }) } : null;
+    case 'forced-king': return role === 'k' && before.isCheck() && before.moves().length === 1 ? {} : null;
+    case 'connected-rooks': return !move.captured && kind === 'connected-rooks' ? {} : null;
+    case 'develops-and-defends-pawn':
+    case 'bishop-development': {
+      const homes = role === 'b' ? bishopHomes[own] : role === 'n' ? centralKnightHomes[own] : [];
+      if (!quiet || !firstMove || !homes.includes(move.from) || move.from[1] === move.to[1] ||
+          profile === 'bishop-development' && role !== 'b') return null;
+      const target = friendlyPawn(square => profile === 'bishop-development' || centralSquares.includes(square));
+      return target ? { ...pawnArgument(target), attacker_np: piece(), piece_np: piece() } : null;
+    }
+    case 'extra-pawn-guard':
+    case 'new-pawn-guard': {
+      if (!quiet || role !== 'p' || move.promotion) return null;
+      const target = friendlyPawn(square => profile === 'new-pawn-guard' || before.isAttacked(square, own));
+      return target ? { ...pawnArgument(target), attacker_np: piece() } : null;
+    }
+    case 'king-support':
+    case 'king-approaches-passer': {
+      if (!quiet || role !== 'k' || before.isCheck() || after.board().flat().filter(Boolean).length > 7) return null;
+      if (profile === 'king-support') {
+        const target = friendlyPawn(() => true);
+        return target ? pawnArgument(target) : null;
+      }
+      const target = after.findPiece({ type: 'p', color: enemy }).find(square =>
+        distance(move.to, square) < distance(move.from, square) && isPassed(after, { type: 'p', color: enemy, square }));
+      return target ? { target_np: phrase({ role: 'p', color: enemy }) } : null;
+    }
     case 'fork': case 'checkmate': case 'passed-pawn': case 'central-control': return checkFact(profile);
     case 'stalemate': case 'dead-material': return kind === profile ? {} : null;
     case 'recapture': return kind === 'recapture' && recapture ? {} : null;
@@ -64,7 +104,7 @@ export function editorialArguments(profile, frame, viewer) {
     case 'opposition': return kind === 'opposition' ? {} : null;
     case 'central-pawn-advance': return allowedQuiet && role === 'p' && !move.captured && !move.promotion &&
       centralSquares.some(gained) ? { piece_np: piece() } : null;
-    case 'knight-development': return allowedQuiet && role === 'n' && !move.captured && centralKnightHomes[own].includes(move.from) &&
+    case 'knight-development': return allowedQuiet && firstMove && role === 'n' && !move.captured && centralKnightHomes[own].includes(move.from) &&
       centralSquares.some(gained) ? { piece_np: piece() } : null;
     case 'open-file': case 'semi-open-file': case 'rook-open-entry': {
       if (kind !== 'rook-file' || fact.open !== (profile !== 'semi-open-file')) return null;
@@ -107,19 +147,29 @@ export function editorialArguments(profile, frame, viewer) {
   }
 }
 
-const quietKinds = new Set(['central-control', 'opens-bishop', 'adds-pawn-guard', 'pawn-chain', 'piece-mobility', 'clears-castling']);
+const quietKinds = new Set(['central-control', 'opens-bishop', 'adds-pawn-guard', 'pawn-chain', 'piece-mobility', 'clears-castling', 'king-near-passer', 'connected-rooks', 'bishop-development']);
 const mistakeProofs = new Set(['queen-abandons-bishop', 'abandoned-defender', 'continued-queen-pressure']);
-const priority = ['checkmate', 'stalemate', 'dead-material', 'queen-abandons-bishop', 'abandoned-defender',
-  'capture-double-queen', 'continued-queen-pressure', 'interposition', 'discovered-check', 'fork', 'absolute-pin',
+const priority = ['double-check-mate', 'checkmate', 'stalemate', 'dead-material', 'queen-abandons-bishop', 'abandoned-defender',
+  'capture-double-queen', 'continued-queen-pressure', 'forced-king', 'interposition', 'double-check', 'promotion-check', 'discovered-check', 'fork', 'absolute-pin',
   'skewer', 'relative-pin', 'discovered-attack', 'castle', 'knight-captures-queen', 'knight-recapture-pawn',
   'bishop-recapture-knight', 'recapture', 'block-passer', 'passed-pawn', 'opposition', 'rook-open-entry', 'open-file',
-  'semi-open-file', 'knight-development', 'central-pawn-advance', 'bishop-access', 'opens-bishop', 'central-control'];
+  'semi-open-file', 'connected-rooks', 'king-support', 'king-approaches-passer', 'develops-and-defends-pawn',
+  'bishop-development', 'extra-pawn-guard', 'new-pawn-guard', 'knight-development', 'central-pawn-advance', 'bishop-access', 'opens-bishop', 'central-control'];
 
 export function createEditorialSession(packet, { root, moves, entries, messages, viewer, voice, recordedThrough = moves.length }) {
   const history = createPieceHistory(root, moves, { recordedThrough });
   const pool = packet.groups.filter(group => group.ordinary.some(row => row.voice === voice))
     .sort((left, right) => priority.indexOf(left.projection) - priority.indexOf(right.projection));
   const ordinary = [], delivered = [], details = new Map();
+  const moved = new Set();
+  const development = moves.map((_, index) => {
+    const event = history.moveAt(index + 1);
+    const first = !moved.has(event.piece.id);
+    moved.add(event.piece.id);
+    if (event.rook) moved.add(event.rook.piece.id);
+    return first;
+  });
+  const strong = new Set(['checkmate', 'double-check-mate', 'double-check', 'discovered-check', 'promotion-check', 'stalemate', 'capture-double-queen']);
 
   function options(index, explicit, fixed) {
     const move = moves[index], entry = entries[index], message = messages[index];
@@ -134,32 +184,50 @@ export function createEditorialSession(packet, { root, moves, entries, messages,
     const recapture = fact?.kind === 'recapture' && history.evidenceAt(index + 1).recaptureAt(index + 1);
     const allowedQuiet = !isAdverse && (!fact || quietKinds.has(fact.kind));
     let motif;
-    const frame = { move, before, after, fact, recapture, allowedQuiet,
+    const frame = { move, before, after, fact, recapture, allowedQuiet, firstMove: development[index],
       findings: () => motif ??= inspectMove(move, before, after) };
     for (const group of pool) {
       if (fixed && group.group !== fixed.group || group.branch !== branch ||
-          outcomes.has(fact?.kind) && group.projection !== fact.kind ||
+          group.classification && entry?.label !== group.classification ||
+          outcomes.has(fact?.kind) && group.projection !== fact.kind &&
+            !(fact.kind === 'checkmate' && group.projection === 'double-check-mate') ||
           isAdverse && !mistakeProofs.has(group.projection) && !outcomes.has(fact?.kind)) continue;
       const rows = (explicit ? group.explain : group.ordinary).filter(row => row.voice === voice);
       if (!rows.length || !explicit && !group.explain.some(row => row.voice === voice)) continue;
       const args = editorialArguments(group.projection, frame, viewer);
       if (!args) continue;
-      const lines = rows.map(row => ({ row, text: interpolate(row, args) })).filter(item => item.text && item.text !== fixed?.text &&
+      const seriousDefenceLoss = ['Miss', 'Blunder'].includes(entry?.label) &&
+        ['queen-abandons-bishop', 'abandoned-defender'].includes(group.projection) &&
+        ['q', 'r', 'b', 'n'].includes(fact?.target?.role);
+      const salience = (strong.has(group.projection) || seriousDefenceLoss) &&
+        (viewer === 'both' || viewer === move.color);
+      const recentStrong = ordinary.slice(Math.max(branch === 'recorded' ? 0 : recordedThrough, index - 4), index)
+        .some(previous => previous?.text.includes('!'));
+      const usable = (row, text) => text && (!text.includes('!') || !explicit && salience &&
+          (!recentStrong || outcomes.has(fact?.kind))) && (!fixed || row.scope === fixed.scope && norm(text) !== norm(fixed.text));
+      const distinctDetails = explicit ? [] : group.explain.filter(row => row.voice === voice)
+        .map(row => ({ scope: row.scope, text: interpolate(row, args) }))
+        .filter(detail => detail.text && !detail.text.includes('!'));
+      const lines = rows.map(row => ({ row, text: interpolate(row, args) })).filter(item => usable(item.row, item.text) &&
+        (explicit || distinctDetails.some(detail => detail.scope === item.row.scope && norm(detail.text) !== norm(item.text))) &&
         (entry?.label !== 'Unrated' && entry || !/\b(?:nice|great|excellent|brilliant|best|good)\b/iu.test(item.text)));
       if (!lines.length) continue;
       const arrows = [{ code: move.lan, tone: 'best', label: 'P', role: 'Played', san: move.san }];
       if (group.projection === 'fork') {
-        for (const target of after.board().flat().filter(piece => piece && piece.color !== move.color &&
-            fact.targets.some(target => target.role === piece.type) && after.attackers(piece.square, move.color).includes(move.to) &&
-            !before.attackers(piece.square, move.color).includes(move.from))) {
-          arrows.push({ code: move.to + target.square, tone: 'best', label: 'A', role: 'Attacks', san: target.square });
-        }
+        for (const target of fact.targets) arrows.push({
+          code: move.to + target.square, tone: 'best', label: 'A', role: 'Attacks', san: target.square,
+        });
+      } else if (group.projection.startsWith('double-check')) {
+        const king = after.findPiece({ type: 'k', color: after.turn() })[0];
+        for (const from of after.attackers(king, move.color)) arrows.push({
+          code: from + king, tone: 'best', label: 'A', role: 'Checks', san: king });
       } else if (group.projection === 'capture-double-queen') {
         for (const attacker of fact.queenPressure.attackers) arrows.push({ code: attacker.square + fact.queenPressure.target.square,
           tone: 'best', label: 'A', role: 'Attacks', san: fact.queenPressure.target.square });
       }
       return lines.map(({ row, text }) => ({ text, id: row.candidate_id, scenario: row.scenario, arrows,
         group: group.group, projection: group.projection, fingerprint: packet.fingerprint, claims: row.claims,
+        rowFingerprint: row.rowFingerprint, catalogueFingerprint: packet.catalogueFingerprint, activation: packet.activation,
         scope: row.scope, viewer, branch, ply: index + 1,
         evidenceId: [packet.fingerprint, group.group, history.root, ...moves.slice(0, index + 1).map(m => m.lan)].join(' '),
         ordinaryId: fixed?.id ?? null }));

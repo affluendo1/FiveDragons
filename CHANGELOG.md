@@ -1,5 +1,13 @@
 # Release notes
 
+## The Connected Coach · 2.1.0
+
+- The coach connects short comments and deeper explanations to the same chess evidence. Ask for Explain during the Uninterested coach’s quiet turns.
+- Spectrum shows an early set of moves and refines it as more engine results arrive. Desktop analysis keeps the board fixed as panels open and change.
+- Game Review tracks recorded moves and experimental branches separately. Opening a saved review can reuse its completed search work.
+- Historical clocks retain annotated remaining and elapsed time, preserve the precision of the source PGN, and recognise staged time controls.
+- All four coaching personalities run locally and keep their own style.
+
 ## 2.0.0
 
 - Recognise opening names, variations and transpositions from 3,865 source lines. A recognised opening can still contain a mistake.

@@ -11,9 +11,11 @@ parser.add_argument("--url", default="http://127.0.0.1:8873/")
 parser.add_argument("--chromium", required=True)
 parser.add_argument("--output", type=Path, required=True)
 parser.add_argument("--mode", choices=("fast", "balanced", "deep"))
+parser.add_argument("--fixture", type=Path, default=Path("tests/fixtures/connected-coach/comparative.pgn"))
+parser.add_argument("--plies", type=int, default=40)
 args = parser.parse_args()
 
-fixture = Path("tests/fixtures/connected-coach/comparative.pgn").read_text()
+fixture = args.fixture.read_text()
 configurations = [
     ("fast", "analytical", "both"),
     ("balanced", "enthusiastic", "w"),
@@ -44,7 +46,7 @@ with sync_playwright() as pw:
         expect(at(".grade-table")).to_be_visible(timeout=90000)
         engine_ms = round((perf_counter() - start) * 1000)
         trace = page.evaluate("window.bestMoveReviewDiagnostics()")
-        assert len([item for item in trace if item["kind"] == "decision"]) == 40
+        assert len([item for item in trace if item["kind"] == "decision"]) == args.plies
         at("[data-action=review-start]").filter(visible=True).first.click()
         at("#review-side").select_option(viewer, force=True)
         reason = at("#review-selection .grade-reason")
@@ -56,9 +58,10 @@ with sync_playwright() as pw:
                 return None
             return reason.evaluate("""p => ({text:p.textContent, id:p.dataset.coachVariant,
                 fingerprint:p.dataset.coachFingerprint ?? null, ordinaryId:p.dataset.ordinaryVariant ?? null,
-                projection:p.dataset.coachProjection ?? null, personality:p.dataset.coachPersonality})""")
+                projection:p.dataset.coachProjection ?? null, rowFingerprint:p.dataset.coachRowFingerprint ?? null,
+                evidence:p.dataset.coachEvidence ?? null, personality:p.dataset.coachPersonality})""")
 
-        for ply in range(1, 41):
+        for ply in range(1, args.plies + 1):
             at(f'[data-ply="{ply}"]').filter(visible=True).first.click()
             ordinary = snapshot()
             expect(explain).to_be_enabled()
@@ -69,6 +72,8 @@ with sync_playwright() as pw:
             if ordinary and ordinary["fingerprint"] and detail and detail["fingerprint"]:
                 assert ordinary["id"] == detail["ordinaryId"], (ply, ordinary, detail)
                 assert ordinary["projection"] == detail["projection"]
+                assert ordinary["evidence"] == detail["evidence"]
+                assert len(ordinary["rowFingerprint"]) == len(detail["rowFingerprint"]) == 64
             for result in (ordinary, detail):
                 if result:
                     assert result["personality"] == voice
@@ -80,9 +85,9 @@ with sync_playwright() as pw:
 
         assert any(row["ordinary"] and row["ordinary"]["fingerprint"] for row in rows), rows[:3]
         assert any(row["explain"] and row["explain"]["fingerprint"] for row in rows)
-        if voice == "uninterested":
+        if voice == "uninterested" and args.plies == 40:
             assert any(not row["ordinary"] and row["explain"] for row in rows), "Silent ordinary turns never explained"
-        if voice == "analytical":
+        if voice == "analytical" and args.plies == 40:
             at('[data-ply="1"]').filter(visible=True).first.click()
             anchor = snapshot()
             for square in ("c7", "c5"):
@@ -104,7 +109,7 @@ with sync_playwright() as pw:
         restore_ms = round((perf_counter() - start) * 1000)
         assert not any(row["kind"] == "search" for row in page.evaluate("window.bestMoveReviewDiagnostics()"))
         assert not errors, errors
-        sessions.append({"mode": mode, "voice": voice, "viewer": viewer, "reviewMs": engine_ms, "restoreMs": restore_ms,
+        sessions.append({"fixture": args.fixture.name, "mode": mode, "voice": voice, "viewer": viewer, "reviewMs": engine_ms, "restoreMs": restore_ms,
                          "searches": sum(item["kind"] == "search" for item in trace), "rows": rows})
         args.output.write_text(json.dumps(sessions, indent=2) + "\n")
         print(mode, voice, viewer, engine_ms, "ms", flush=True)

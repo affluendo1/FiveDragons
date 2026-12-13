@@ -1,3 +1,4 @@
+import { installedEditorialBank } from './coach-editorial-installation.js';
 import { inspectCoach } from './coach-inspector.js';
 import { conversationalCoach, conversationalExplanation, safeProse } from './coach-language.js';
 import { currentOpenings } from './openings.js';
@@ -217,14 +218,14 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
 const coachLanguage = import.meta.env.DEV && typeof location !== 'undefined' &&
   new URLSearchParams(location.search).get('coach-language');
 export const editorialCoachPreview = coachLanguage === 'bible51';
-export const plainCoachPreview = coachLanguage === 'plain' || editorialCoachPreview;
+export const plainCoachPreview = Boolean(installedEditorialBank) || coachLanguage === 'plain' || editorialCoachPreview;
 
 export function drawMoveGrade(entry, move, preview, dialogue, context) {
   const explanation = plainCoachPreview && context?.explanation;
   if (explanation) dialogue = conversationalExplanation(dialogue, explanation, { ...context, entry });
   else if (plainCoachPreview) dialogue = conversationalCoach(dialogue, { ...context, move, entry,
     branch: preview === 'experiment' ? 'experimental' : 'recorded' });
-  const editorial = editorialCoachPreview && context?.editorial;
+  const editorial = plainCoachPreview && context?.editorial;
   if (editorial && safeProse(editorial.text)) {
     const { text, id, scenario, ...proof } = editorial;
     dialogue = { ...dialogue, text, id, scenario, trace: { ...dialogue?.trace, rendered: text,
@@ -259,7 +260,8 @@ export function drawMoveGrade(entry, move, preview, dialogue, context) {
     title.append(number);
   }
   message.append(title);
-  if (editorial) message.append(node('small', 'review-editorial-status', 'Unapproved editorial preview'));
+  if (import.meta.env.DEV && editorial?.activation === 'development-only')
+    message.append(node('small', 'review-editorial-status', 'Unapproved editorial preview'));
   if (reason) {
     const text = node('p', 'grade-reason', reason);
     text.dataset.coachScenario = dialogue.scenario;
@@ -268,6 +270,9 @@ export function drawMoveGrade(entry, move, preview, dialogue, context) {
     if (editorial) {
       text.dataset.coachFingerprint = editorial.fingerprint;
       text.dataset.coachProjection = editorial.projection;
+      text.dataset.coachEvidence = editorial.evidenceId;
+      text.dataset.coachRowFingerprint = editorial.rowFingerprint;
+      if (editorial.catalogueFingerprint) text.dataset.coachCatalogue = editorial.catalogueFingerprint;
       if (editorial.ordinaryId) text.dataset.ordinaryVariant = editorial.ordinaryId;
     }
     message.append(text);
