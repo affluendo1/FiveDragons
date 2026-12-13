@@ -6,9 +6,9 @@ import { planCoachReview } from '../pavilion/coach-dialogue.js';
 import { conversationalCoach, conversationalExplanation, safeProse, neutralCoaching } from '../pavilion/coach-language.js';
 import { createEditorialSession } from '../pavilion/coach-editorial.js';
 import { names, review } from './phase62-games.mjs';
-import { buildBible51ReviewPreview } from './bible51-review-preview.mjs';
+import { proposeEditorialRelease } from './bible51-release.mjs';
 
-const packet = buildBible51ReviewPreview();
+const { packet, catalogueFingerprint } = proposeEditorialRelease();
 const holdout = process.argv[2] && JSON.parse(readFileSync(process.argv[2], 'utf8'));
 const games = holdout ? [...new Set(holdout.rows.map(row => row.name))] : names;
 if (holdout && games.some(name => names.includes(name))) throw Error('The holdout shares a frozen game');
@@ -111,7 +111,7 @@ const experimental = voices.flatMap(voice => ['both', 'w', 'b'].map(viewer => {
   return { voice, viewer, ordinary: session.at(3), explain: session.explain(3) };
 }));
 times.sort((a, b) => a - b);
-console.log(JSON.stringify({ fingerprint: packet.fingerprint, games, count, byVoice, byProjection,
+console.log(JSON.stringify({ catalogueFingerprint, fingerprint: packet.fingerprint, games, count, byVoice, byProjection,
   ordinaryIDs: [...ordinaryIDs], explainIDs: [...explainIDs], unresolved: [...unresolved.values()], experimental,
   renderMs: { median: times[Math.floor(times.length / 2)], p95: times[Math.floor(times.length * .95)] } }, null, 2));
 if (count.notation || count.authoredPairMismatches || experimental.some(sample => !sample.ordinary || !sample.explain)) process.exitCode = 1;

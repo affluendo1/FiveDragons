@@ -1,3 +1,7 @@
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { buildBible51ReviewPreview, fingerprint } from '../scripts/bible51-review-preview.mjs';
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { approveEditorialRelease, proposeEditorialRelease } from '../scripts/bible51-release.mjs';
@@ -30,4 +34,47 @@ test('the production compiler checks distinct row receipts and exact permitted u
   assert.equal(firstRow.template, packet.groups[0].ordinary[0].template);
   assert.equal(firstRow.positive_fixtures, undefined);
   assert.ok(!compiled.groups.some(group => group.branch === 'summary'));
+});
+
+const decision = JSON.parse(gunzipSync(readFileSync(new URL(
+  '../release/connected-coach-2.1/REVIEWED-REDUCTION.json.gz', import.meta.url))));
+
+test('the reviewed release only removes the eight rejected rows and their reciprocal links', () => {
+  const source = buildBible51ReviewPreview();
+  const excluded = new Set(decision.excludedIds);
+  assert.equal(excluded.size, 8);
+  assert.equal(packet.groups.length, 48);
+  assert.equal(packet.activation, 'development-only');
+  assert.equal(identity.rows.length, 872);
+  assert.equal(proposal.review.flatMap(item => item.uses).length, 882);
+  assert.equal(proposal.review.filter(item => item.row.scenario === 'defend-the-priest').length, 79);
+  const changed = decision.retainedRows.filter(row =>
+    row.originalUseFingerprint !== row.reviewedReducedUseFingerprint).map(row => row.id);
+  assert.equal(changed.length, 8);
+  assert.deepEqual(changed.sort(), [...decision.changedRetainedUseFingerprints].sort());
+  assert.deepEqual(packet.groups, source.groups.map(group => ({
+    ...group, ordinary: group.ordinary.filter(row => !excluded.has(row.candidate_id)),
+    explain: group.explain.filter(row => !excluded.has(row.candidate_id)),
+  })));
+  for (const { row, uses } of proposal.review) {
+    const reviewed = decision.retainedRows.find(item => item.id === row.candidate_id);
+    assert.deepEqual(uses, reviewed.uses);
+    assert.equal(fingerprint(uses), reviewed.reviewedReducedUseFingerprint);
+    for (const use of uses) {
+      if (row.scenario === 'defend-the-priest') assert.equal(use.explain, 'independent-played-position');
+      else assert.ok(use.links.length);
+      assert.ok(use.links.every(id => !excluded.has(id)));
+    }
+  }
+});
+
+test('neither the prior 880-row identity nor a single stale association can activate the reduction', () => {
+  assert.throws(() => approveEditorialRelease({ ...policy,
+    catalogueFingerprint: decision.originalCatalogueFingerprint }, proposal), /stale/);
+  for (const id of decision.changedRetainedUseFingerprints) {
+    const previous = decision.retainedRows.find(row => row.id === id).originalUseFingerprint;
+    const stale = authorisations.map(row => row.id === id ? { ...row, useFingerprint: previous } : row);
+    assert.throws(() => approveEditorialRelease({ ...policy, authorisations: stale }, proposal),
+      /Invalid Connected Coach authorisation/);
+  }
 });
