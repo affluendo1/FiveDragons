@@ -39,7 +39,15 @@ async function publicJson(url, signal, request) {
     credentials: 'omit', referrerPolicy: 'no-referrer', headers: { Accept: 'application/json' },
     signal: AbortSignal.any([signal, AbortSignal.timeout(8000)].filter(Boolean)),
   });
-  if (response.status === 429) throw Object.assign(new Error('This platform is rate limiting requests. Try again later.'), { rateLimited: true });
+  if (response.status === 429) {
+    const retry = response.headers.get('Retry-After');
+    const now = Date.now();
+    const specified = /^\d+$/.test(retry ?? '') ? now + Number(retry) * 1000 : Date.parse(retry);
+    throw Object.assign(new Error('This platform is rate limiting requests. Try again later.'), {
+      rateLimited: true,
+      retryAt: Number.isFinite(specified) ? Math.max(now + 1000, specified) : now + 60000,
+    });
+  }
   if (!response.ok) throw new Error('The public profile is unavailable. Check the username or try again later.');
   const data = await response.json();
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('The provider returned an invalid profile.');
@@ -55,12 +63,14 @@ export async function resolvePublicProfile(key, signal, request = fetch) {
     throw new Error('The public profile could not be confirmed.');
   let stats = provider === 'lichess' ? profile.perfs : null;
   let ratingsAvailable = true;
+  let retryAt;
   if (provider === 'chesscom') {
     try {
       stats = await publicJson(base + encodeURIComponent(username) + '/stats', signal, request);
     } catch (error) {
-      if (signal?.aborted || error.rateLimited) throw error;
+      if (signal?.aborted) throw error;
       ratingsAvailable = false;
+      retryAt = error.retryAt;
     }
   }
   const ratings = supported.flatMap(format => {
@@ -69,7 +79,7 @@ export async function resolvePublicProfile(key, signal, request = fetch) {
   });
   return { ...canonical, label: profile.username, platform: platforms[provider],
     url: (provider === 'chesscom' ? 'https://www.chess.com/member/' : 'https://lichess.org/@/') +
-      encodeURIComponent(profile.username), avatar: safePortrait(profile.avatar), ratings, ratingsAvailable };
+      encodeURIComponent(profile.username), avatar: safePortrait(profile.avatar), ratings, ratingsAvailable, ...(retryAt && { retryAt }) };
 }
 
 export async function publicProfileGames(key, signal, request = fetch) {

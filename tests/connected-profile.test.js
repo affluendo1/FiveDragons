@@ -50,3 +50,15 @@ test('profile recent games go through the existing legal completed game importer
   assert.equal(result.length, 1);
   assert.equal(result[0].source.id, 'abcd1234');
 });
+
+test('a ratings-only rate limit retains the confirmed public profile and its retry time', async () => {
+  const before = Date.now();
+  const profile = await resolvePublicProfile({ provider: 'chesscom', username: 'testuser' }, undefined,
+    async url => url.endsWith('/stats')
+      ? new Response('{}', { status: 429, headers: { 'Retry-After': '120' } })
+      : json({ username: 'TestUser' }));
+  assert.equal(profile.label, 'TestUser');
+  assert.deepEqual(profile.ratings, []);
+  assert.equal(profile.ratingsAvailable, false);
+  assert.ok(profile.retryAt >= before + 120000);
+});

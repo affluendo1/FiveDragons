@@ -84,21 +84,30 @@ export function mountProfileHome(panel, name, { openGame, openSaved }) {
   }
 
   async function lookup(key) {
+    if (blocked.get(key.provider) > Date.now()) {
+      if (seen?.provider !== key.provider || seen?.username !== key.username.toLowerCase()) {
+        request?.abort();
+        clearResult();
+      }
+      status.textContent = 'This platform is rate limiting requests. Try again later.';
+      return;
+    }
     request?.abort();
     clearResult();
     const controller = new AbortController();
     request = controller;
     const { signal } = controller;
-    if (blocked.get(key.provider) > Date.now()) {
-      status.textContent = 'This platform is rate limiting requests. Try again later.';
-      return;
-    }
     status.textContent = 'Loading public profile…';
     try {
       const data = await resolvePublicProfile(key, signal);
       if (!active || signal.aborted) return;
       seen = data;
       showPublic(data, signal);
+      if (data.retryAt) {
+        blocked.set(key.provider, data.retryAt);
+        status.textContent = 'Ratings and recent games are paused because this platform is rate limiting requests.';
+        return;
+      }
       status.textContent = 'Loading recent completed games…';
       const games = await publicProfileGames(data, signal);
       if (!active || signal.aborted) return;
@@ -113,7 +122,7 @@ export function mountProfileHome(panel, name, { openGame, openSaved }) {
       }
     } catch (error) {
       if (!active || signal.aborted) return;
-      if (/rate limit/i.test(error.message)) blocked.set(key.provider, Date.now() + 60000);
+      if (error.rateLimited || /rate limit/i.test(error.message)) blocked.set(key.provider, error.retryAt ?? Date.now() + 60000);
       status.textContent = (seen ? 'Recent games are unavailable. ' : '') + error.message;
     }
   }
