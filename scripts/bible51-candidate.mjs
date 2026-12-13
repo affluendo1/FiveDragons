@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto';
+import { Chess } from 'chess.js';
 import { readFileSync, statSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { containsChessNotation } from '../pavilion/coach-language.js';
-import { naturalCoachArguments } from '../pavilion/coach-semantics.js';
+import { coachProposition, naturalCoachArguments } from '../pavilion/coach-semantics.js';
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const schema = read('../docs/bible51-editorial-exchange.schema.json');
@@ -65,6 +66,8 @@ function assess(row, seen) {
   const pending = [];
   if (route?.status !== 'supported') pending.push('no supported projection for exact route and scope');
   if (route?.status === 'supported') {
+    if (!route.required.every(slot => row.required_slots.includes(slot)))
+      errors.push('missing required natural slots for the route');
     if (!row.required_slots.every(slot => route.required.includes(slot) || route.optional.includes(slot)))
       errors.push('unsupported natural slots for the route');
     if (!matchingSet(row.claims, route.claims)) errors.push('declared claims do not match the route');
@@ -97,7 +100,21 @@ export function renderBible51Fixture(row, proposition, viewer) {
   const scenario = { fork: 'tactical.fork', checkmate: 'mate.checkmate' }[proposition?.kind];
   if (!['recorded', 'experimental'].includes(proposition?.branch) || row.scenario !== scenario || row.scope !== proposition.scope ||
       row.surface !== (proposition.branch === 'recorded' ? 'ordinary' : 'experimental')) return null;
-  const args = naturalCoachArguments(proposition, viewer);
+  // Rebuild the supported board fact. The submitted object is not itself proof.
+  // These two routes need only the exact local legal move, not a historical episode.
+  const basis = proposition.basis;
+  if (typeof basis?.before !== 'string' || typeof basis?.move !== 'string') return null;
+  let replayed;
+  try {
+    const board = new Chess(basis.before);
+    const played = board.move(basis.move);
+    replayed = coachProposition(played, { branch: proposition.branch });
+  } catch { return null; }
+  if (!replayed || replayed.kind !== proposition.kind || replayed.scope !== proposition.scope ||
+      replayed.actor !== proposition.actor) return null;
+  const args = naturalCoachArguments(replayed, viewer);
+  const claimed = naturalCoachArguments(proposition, viewer);
+  if (!args || !claimed || Object.keys(args).some(slot => args[slot] !== claimed[slot])) return null;
   if (!row.required_slots.every(slot => typeof args?.[slot] === 'string' && args[slot].trim())) return null;
   const rendered = row.template.replace(tokenSyntax, (_, slot) => args[slot]);
   return containsChessNotation(rendered) || /[<>]|&(?:#|[a-z]+;)/iu.test(rendered) ? null
