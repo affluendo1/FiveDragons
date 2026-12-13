@@ -1,6 +1,6 @@
 {
   "contract": "bible51-editorial-contract/0.1",
-  "revision": 2,
+  "revision": 3,
   "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
   "routes": [
     {
@@ -152,5 +152,6 @@
   ],
   "unlisted": "evidence-needed or adapter-needed, subject to route review",
   "fixtures": "tests/bible51.test.js",
-  "activation": "disabled"
+  "activation": "disabled",
+  "revisionNotes": "No schema or route changes. Required slot completeness, local fixture replay and phrase/notation hardening; integration regressions pending full checkout."
 }
