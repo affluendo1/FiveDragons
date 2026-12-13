@@ -34,11 +34,17 @@ export function saveLocalIdentity(storage, state) {
   return valid;
 }
 
-async function publicJson(url, signal, request) {
-  const response = await request(url, {
-    credentials: 'omit', referrerPolicy: 'no-referrer', headers: { Accept: 'application/json' },
-    signal: AbortSignal.any([signal, AbortSignal.timeout(8000)].filter(Boolean)),
-  });
+async function publicJson(url, platform, signal, request) {
+  let response;
+  try {
+    response = await request(url, {
+      credentials: 'omit', referrerPolicy: 'no-referrer', headers: { Accept: 'application/json' },
+      signal: AbortSignal.any([signal, AbortSignal.timeout(8000)].filter(Boolean)),
+    });
+  } catch (error) {
+    if (signal?.aborted || !(error instanceof TypeError || error?.name === 'TimeoutError')) throw error;
+    throw new Error('Couldn’t reach ' + platform + ' for public profile data. Try again later.', { cause: error });
+  }
   if (response.status === 429) {
     const retry = response.headers.get('Retry-After');
     const now = Date.now();
@@ -56,8 +62,9 @@ async function publicJson(url, signal, request) {
 
 export async function resolvePublicProfile(key, signal, request = fetch) {
   const { provider, username } = publicHandle(key.provider, key.username);
+  const platform = platforms[provider];
   const base = provider === 'chesscom' ? 'https://api.chess.com/pub/player/' : 'https://lichess.org/api/user/';
-  const profile = await publicJson(base + encodeURIComponent(username), signal, request);
+  const profile = await publicJson(base + encodeURIComponent(username), platform, signal, request);
   const canonical = publicHandle(provider, profile.username);
   if (canonical.username !== username || profile.disabled || /^closed(?:$|:)/.test(profile.status ?? ''))
     throw new Error('The public profile could not be confirmed.');
@@ -66,7 +73,7 @@ export async function resolvePublicProfile(key, signal, request = fetch) {
   let retryAt;
   if (provider === 'chesscom') {
     try {
-      stats = await publicJson(base + encodeURIComponent(username) + '/stats', signal, request);
+      stats = await publicJson(base + encodeURIComponent(username) + '/stats', platform, signal, request);
     } catch (error) {
       if (signal?.aborted) throw error;
       ratingsAvailable = false;
@@ -77,7 +84,7 @@ export async function resolvePublicProfile(key, signal, request = fetch) {
     const rating = provider === 'chesscom' ? stats?.['chess_' + format]?.last?.rating : stats?.[format]?.rating;
     return Number.isFinite(rating) && rating > 0 ? [{ format, rating }] : [];
   });
-  return { ...canonical, label: profile.username, platform: platforms[provider],
+  return { ...canonical, label: profile.username, platform,
     url: (provider === 'chesscom' ? 'https://www.chess.com/member/' : 'https://lichess.org/@/') +
       encodeURIComponent(profile.username), avatar: safePortrait(profile.avatar), ratings, ratingsAvailable, ...(retryAt && { retryAt }) };
 }

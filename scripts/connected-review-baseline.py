@@ -8,7 +8,7 @@ from playwright.sync_api import expect, sync_playwright
 parser = argparse.ArgumentParser()
 parser.add_argument("--url", default="http://127.0.0.1:8863/")
 parser.add_argument("--chromium")
-parser.add_argument("--mode", choices=("fast", "auto", "balanced", "deep"), default="fast")
+parser.add_argument("--mode", choices=("fast", "balanced", "deep"), default="fast")
 parser.add_argument("--fixture", type=Path, default=Path("tests/fixtures/connected-coach/comparative.pgn"))
 parser.add_argument("--plies", type=int, default=40)
 parser.add_argument("--probes", default="27,28,34,35,36,37")
@@ -31,6 +31,7 @@ with sync_playwright() as playwright:
     page.add_init_script("localStorage.setItem('bestmove-chess.preferences.v1'," + json.dumps(json.dumps(prefs)) + ")")
     page.goto(args.url + "?review-debug=1&coach-debug=1" + ("&coach-language=plain" if args.plain else ""))
     at = page.locator
+    expect(at('[data-setting="reviewMode"]')).to_have_value(args.mode)
     at("[data-mode=review]").filter(visible=True).first.click()
     at("[data-action=review-new]").click()
     at("[data-import-source=pgn]").click()

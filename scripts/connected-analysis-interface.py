@@ -41,7 +41,8 @@ with sync_playwright() as playwright:
             const match = coverage?.match(/(\d+) of (\d+) legal moves.*Depth (\d+)/);
             if (!match) return;
             const [, count, legal, depth] = match.map(Number);
-            const frame = {count, legal, depth, ms: Math.round(performance.now())};
+            const linesStatus = document.getElementById('engine-state').dataset.state;
+            const frame = {count, legal, depth, linesStatus, ms: Math.round(performance.now())};
             const last = window.spectrumFrames.at(-1);
             if (!last || depth !== last.depth || count !== last.count) window.spectrumFrames.push(frame);
         };
@@ -53,9 +54,10 @@ with sync_playwright() as playwright:
     frames = page.evaluate("spectrumFrames")
     print("Deep Spectrum", json.dumps(frames))
     if not args.observe_only:
+        complete = next(frame for frame in frames if frame["count"] == frame["legal"])
         assert frames[0]["count"] < frames[0]["legal"], frames
-        assert frames[0]["ms"] < next(frame["ms"] for frame in frames if frame["count"] == frame["legal"])
-        assert frames[-1]["depth"] > frames[0]["depth"] or frames[-1]["depth"] >= 4, frames
+        assert frames[0]["ms"] < complete["ms"], frames
+        assert complete["linesStatus"] == "Refining", frames
     page.close()
 
     for width, height in ((1366, 768), (1024, 600), (900, 550)):

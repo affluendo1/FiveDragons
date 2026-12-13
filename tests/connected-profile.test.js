@@ -62,3 +62,15 @@ test('a ratings-only rate limit retains the confirmed public profile and its ret
   assert.equal(profile.ratingsAvailable, false);
   assert.ok(profile.retryAt >= before + 120000);
 });
+
+test('profile transport failures identify the provider and preserve cancellation', async () => {
+  const key = { provider: 'lichess', username: 'testuser' };
+  for (const error of [new TypeError('Failed to fetch'), new DOMException('deadline', 'TimeoutError')]) {
+    await assert.rejects(resolvePublicProfile(key, undefined, async () => { throw error; }),
+      failure => /Couldn’t reach Lichess/.test(failure.message) && failure.cause === error);
+  }
+  const controller = new AbortController();
+  controller.abort();
+  await assert.rejects(resolvePublicProfile(key, controller.signal, async (url, { signal }) => signal.throwIfAborted()),
+    { name: 'AbortError' });
+});

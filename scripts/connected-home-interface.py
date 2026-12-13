@@ -87,6 +87,12 @@ with sync_playwright() as pw:
         expect(at("#profile-status")).to_contain_text("rate limiting")
         expect(at("#profile-result")).to_contain_text("Example · Chess.com")
         assert len(throttled) == 2, throttled
-        print(f"{width}px rate-limit fallback and guest, mocked profiles, review import, Analyse and persisted identity passed", flush=True)
+        page.route("https://lichess.org/api/user/**", lambda route: route.abort("failed"))
+        at('#profile-form select[name="provider"]').select_option("lichess")
+        page.get_by_role("button", name="Find public profile").click()
+        expect(at("#profile-status")).to_contain_text("Couldn’t reach Lichess")
+        expect(at("#profile-recent-games li")).to_have_count(0)
+        expect(at("#bestmove-home h2")).to_have_text("Welcome, Local Player")
+        print(f"{width}px provider fallback and guest, mocked profiles, review import, Analyse and persisted identity passed", flush=True)
         page.close()
     browser.close()
