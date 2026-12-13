@@ -37,6 +37,7 @@ import { reviewArrows } from './ledger.js';
 import { historyGrade, reviewGrade, reviewTrail } from './review-trail.js';
 import { drawMoveGrade, drawVariationNotice, drawReviewChart, drawReviewOverview, gradeBadge, editorialCoachPreview, plainCoachPreview } from './review-screen.js';
 import { explainReview, lineForReview } from './coach-explain.js';
+import { explainOnPlayedBoard } from './coach-language.js';
 import { branchCoach, planCoachReview } from './coach-dialogue.js';
 import { createPieceHistory } from './piece-history.js';
 
@@ -1353,8 +1354,12 @@ function showReviewLine(branch, refreshOnly = false, step) {
   const recordedExchange = latestCaptures && latestCaptures[0].captured === 'q' &&
     latestCaptures.every(move => move.captured && !move.promotion) &&
     createPieceHistory(game.root, game.tiles.slice(0, index)).recordedQueenExchangeAt(index);
-  const frame = presentation = { ...data, index, owner: reviewGame, ...(editorial && !recordedExchange && {
-    editorial, source: 'recorded', moves: [game.tiles[index - 1]], arrows: editorial.arrows,
+  const move = game.tiles[index - 1];
+  const usePlayedBoard = !recordedExchange && (editorial || explain && plainCoachPreview &&
+    explainOnPlayedBoard(move, entry, game.tiles[index - 2]));
+  const frame = presentation = { ...data, index, owner: reviewGame, ...(usePlayedBoard && {
+    editorial, source: 'recorded', moves: [move],
+    arrows: editorial?.arrows ?? [{ code: move.lan, tone: 'best', label: 'P', role: 'Played', san: move.san }],
   }), ...(recordedExchange && {
     recordedExchange, moves: latestCaptures, arrows: [],
   }) };

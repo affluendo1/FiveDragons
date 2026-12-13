@@ -1,3 +1,4 @@
+import { captureSquare } from './coach-board.js';
 import { Chess } from 'chess.js';
 import { decisionProof, escapeContrast, legalLine, reliable } from './decision-proof.js';
 import { positionalWitness } from './coach-positional-evidence.js';
@@ -148,7 +149,7 @@ function comparisonWitness(move, entry, reply) {
   const alternative = replay(move.before, entry.best.pv[0]);
   if (!alternative) return null;
   if (alternative.board.isCheckmate()) return { kind: 'missed-immediate-mate', scope: 'legal', alternative: alternative.played.lan };
-  if (entry.label === 'Miss' && entry.opportunity === 'material') {
+  if (adverse.has(entry.label) && entry.playedSource === 'root-search') {
     const { transaction } = decisionProof(move, entry.best, entry.played);
     if (transaction) return {
       kind: 'missed-material', scope: 'conditional', target: named(transaction.target, other(move.color)),
@@ -282,15 +283,14 @@ function deriveProposition(move, { entry, previous, branch }) {
 
   if (played.captured) {
     const prior = replay(previous?.before, previous?.lan)?.played;
-    const recapture = prior?.captured && prior.after === played.before && prior.to === played.to && prior.color === opponent;
+    const recapture = prior?.captured && prior.after === played.before && prior.to === captureSquare(played) && prior.color === opponent;
     const queenPressure = newQueenPressure(before, after, played);
     const mover = named(played.piece, actor);
     const newTarget = attacked(before, after, played).find(piece => tileWorth[piece.type] > tileWorth[mover.role]);
     return create(recapture ? 'recapture' : 'capture', 'legal', {
       captured: named(played.captured, opponent), mover, check: after.isCheck(),
       ...(newTarget && { target: named(newTarget.type, opponent) }),
-      ...(recapture && 'nbrq'.includes(prior.captured) && 'nbrq'.includes(played.captured) &&
-        { exchanged: named(prior.captured, actor) }),
+      ...(recapture && { priorCapture: named(prior.captured, actor) }),
       queenAttacked: Boolean(queenPressure) || attacked(before, after, played).some(piece => piece.type === 'q'),
       ...(queenPressure && { queenPressure }),
     });
@@ -468,20 +468,19 @@ export function realiseCoachProposition(proposition, viewer, voice) {
     case 'recapture': {
       const recapture = kind === 'recapture';
       const capture = say(recapture ? 'recaptured ' : 'captured ', recapture ? 'recaptures ' : 'captures ') +
-        'the ' + roles[captured.role];
+        (recapture && captured.role !== 'p' ? reference(captured) + ' with ' + own(mover.role) :
+          'the ' + roles[captured.role]);
       if (voice === 'uninterested') return capture + '.';
       const count = queenPressure?.scope === 'geometric' ? queenPressure.attackers.length : 0;
       if (count >= 2) {
         const attacks = (count === 2 ? 'two' : 'several') + ' new attacks on ' + their('q');
         if (voice === 'uninterested-but-interested') return capture + '. ' + capitalise(attacks) + ', too.';
-        return (voice === 'enthusiastic' ? 'Nice! ' : '') + capture +
+        return (voice === 'enthusiastic' && (viewer === actor || viewer === 'both') ? 'Nice! ' : '') + capture +
           (you ? ' and created ' : ' and creates ') + attacks + '.';
       }
       if (queenAttacked) return capture + (you ? ' and put ' : ' and puts ') + their('q') + ' under pressure.';
       if (target) return capture + ' and now ' + (you ? 'attack ' : 'attacks ') + reference(target) + ' with ' + own(mover.role) + '.';
       if (proposition.check) return capture + (you ? ' and gave check.' : ' and gives check.');
-      if (proposition.exchanged) return say('traded ', 'trades ') + reference(proposition.exchanged) +
-        ' for ' + reference(captured) + '.';
       return capture + '.';
     }
     case 'only-move': return proposition.inCheck ? 'This was the only legal way out of check.' : 'This was the only legal move.';
@@ -546,6 +545,12 @@ export function realiseCoachProposition(proposition, viewer, voice) {
     case 'rook-file': return say('put ', 'puts ') + own(mover.role) + ' on ' +
       (proposition.open ? 'an open file.' : 'a file with no friendly pawns.') +
       (target && !short ? ' It has a clear line to ' + reference(target) + '.' : '');
+    case 'rook-backs-pawn': return capitalise(reference(mover)) + ' now backs up ' +
+      own('p') + ' along the same file.';
+    case 'frees-bishop-development': return capitalise(reference(mover)) + ' clears a square ' +
+      own('b') + ' can move to.';
+    case 'covers-attacked-piece': return capitalise(reference(mover)) + ' now covers ' +
+      own(target.role) + ', which is under attack.';
     case 'rook-pawn-rank': return capitalise(reference(mover)) + ' reaches the opposing pawn rank and attacks ' +
       (proposition.targets.length === 1 ? 'a pawn from the side.' : 'several pawns from the side.');
     case 'opposition': return dry ? 'Neither king can step straight ahead. Just one square separates them.'
@@ -555,6 +560,11 @@ export function realiseCoachProposition(proposition, viewer, voice) {
       reference(target) + ' would advance.' + (short ? '' : ' That puts the king nearer the pawn’s path to promotion.');
     case 'cuts-king-steps': return capitalise(reference(mover)) + ' takes away ' +
       (proposition.squares.length === 1 ? 'one square ' : 'some squares ') + their('k') + ' could step to.';
+    case 'opens-king-steps': return capitalise(reference(mover)) + ' moves away, giving ' +
+      their('k') + (proposition.squares.length === 1 ? ' another square to step to.' : ' more room to move.');
+    case 'flank-passer-can-advance': return capitalise(reference(mover)) + ' steps back. ' +
+      capitalise(reference(target)) + ' can still advance without being taken immediately.';
+    case 'king-keeps-pawn-cover': return capitalise(reference(mover)) + ' moves but keeps covering ' + own('p') + '.';
     case 'king-near-passer': return say('brought ', 'brings ') + own('k') + ' next to ' +
       (target.color === actor ? 'a friendly passed pawn.' : 'an opposing passed pawn.');
     case 'blocks-passer': return capitalise(reference(mover)) + ' blocks the straight advance of ' +

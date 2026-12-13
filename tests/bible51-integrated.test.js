@@ -140,3 +140,41 @@ test('exact ancestry scopes experimental recaptures and rejects different game r
   assert.equal(trial.explain(3)?.ordinaryId, trial.at(3)?.id);
   assert.throws(() => session({ ...game, root: comparative.tiles[4].before }, 'analytical', 'both'), /diverges/);
 });
+
+test('ply 24 keeps the current bishop, predecessor and experimental scope in both authoring paths', () => {
+  const move = comparative.tiles[23], previous = comparative.tiles[22];
+  assert.equal(move.piece, 'b');
+  assert.equal(move.captured, 'n');
+  assert.equal(previous.captured, 'n');
+  for (const voice of ['analytical', 'enthusiastic', 'uninterested', 'uninterested-but-interested'])
+    for (const viewer of ['both', 'w', 'b'])
+      for (const branch of ['recorded', 'experimental']) {
+        const line = session(comparative, voice, viewer, { recordedThrough: branch === 'recorded' ? 24 : 23 });
+        const ordinary = line.at(23), explain = line.explain(23);
+        assert.ok(ordinary && explain);
+        assert.equal(ordinary.branch, branch);
+        assert.equal(explain.ordinaryId, ordinary.id);
+        assert.equal(explain.evidenceId, ordinary.evidenceId);
+        assert.equal(explain.arrows[0].code, move.lan);
+        if (branch === 'recorded') {
+          assert.match(explain.text, /\bbishop takes\b/i);
+          assert.match(explain.text, /\bknight\b/i);
+        }
+        else assert.match(explain.text, /(?:piece that (?:just|made)|capture gets answered)/i);
+
+        const dialogue = { personality: voice, text: move.san, scenario: 'board-quiet', trace: {} };
+        const context = { move, previous, viewer, branch };
+        const fallback = conversationalCoach(dialogue, context);
+        assert.match(fallback.text, /recaptur.*knight with .*bishop/i);
+        assert.equal(fallback.trace.naturalProposition.branch, branch);
+        const detail = conversationalExplanation(dialogue, { source: branch, moves: [move], step: 1 },
+          { ...context, explicit: true });
+        assert.match(detail.text, /bishop takes .*knight, which just captured .*knight/i);
+        assert.match(detail.text, /no immediate recapture/);
+        assert.notEqual(detail.text, fallback.text);
+        assert.ok(safeProse(detail.text) && safeProse(fallback.text));
+        const detached = conversationalExplanation(dialogue, { source: branch, moves: [move], step: 1 },
+          { ...context, previous: comparative.tiles[21], explicit: true });
+        assert.doesNotMatch(detached.text, /just captured/);
+      }
+});

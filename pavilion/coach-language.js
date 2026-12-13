@@ -1,4 +1,5 @@
 import { Chess } from 'chess.js';
+import { recaptures } from './coach-board.js';
 import { coachPiecePhrase, coachProposition, explainQueenPressure, realiseCoachProposition } from './coach-semantics.js';
 
 const exchangeRoles = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
@@ -23,9 +24,16 @@ export const safeProse = text => !containsChessNotation(text) && !/[<>]|&(?:#|[a
 const priority = new Set(['checkmate', 'allows-mate', 'lost-defence', 'fork', 'missed-immediate-mate', 'escape-contrast',
   'missed-material', 'exposed-capture', 'block-check', 'takes-checker', 'only-move', 'countercheck', 'pin-to-king',
   'discovered-pressure', 'possible-fork', 'alternative-fork', 'persistent-queen-attacks']);
+const gradeCauseKinds = new Set(['checkmate', 'stalemate', 'dead-material', 'allows-mate', 'missed-immediate-mate',
+  'missed-material', 'escape-contrast', 'exposed-capture', 'alternative-fork', 'alternative-pin', 'mate-distance',
+  'lost-defence', 'possible-fork', 'queen-capture-reply']);
+const onBoardKinds = new Set(['recapture', 'queen-capture-reply', 'check', 'opens-king-steps', 'king-keeps-pawn-cover', 'flank-passer-can-advance',
+  'rook-backs-pawn', 'frees-bishop-development', 'covers-attacked-piece']);
+const adverseLabels = new Set(['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe']);
 const routine = /^(?:grade-only-.*|board-quiet(?:-.*)?|board-grade-factual|position-literal|quiet-evidence)$/;
 const isPriority = fact => priority.has(fact?.kind) ||
-  fact?.kind === 'capture' && (fact.captured.role === 'q' || fact.queenAttacked);
+  fact?.kind === 'capture' && (fact.captured.role === 'q' || fact.queenAttacked) ||
+  fact?.kind === 'recapture' && fact.captured.role !== 'p';
 
 function naturalRecordEnding(ending) {
   if (ending?.id === 'last-move-incomplete') return 'The supplied game record ends here.';
@@ -59,7 +67,7 @@ export function conversationalCoach(dialogue, { move, entry, previous, viewer = 
   const ending = changed && !protectedDelivery && naturalRecordEnding(dialogue.recordEnding);
   if (ending && !events?.some(event => event.text === ending))
     events = [...events ?? [], { scenario: dialogue.recordEnding.id, text: ending }];
-  const materialDetail = Boolean(proposition?.target || proposition?.queenAttacked || proposition?.exchanged || proposition?.check ||
+  const materialDetail = Boolean(proposition?.target || proposition?.queenAttacked || proposition?.priorCapture || proposition?.check ||
     proposition?.replies === 1 || proposition?.checker);
   return {
     ...dialogue, text, events,
@@ -82,6 +90,41 @@ function observedExchangeText(exchange, voice) {
     '. ' + result + ' over that sequence.';
 }
 
+function recaptureReply(move) {
+  return recaptures(move).length ? 'The other side can take back immediately.' :
+    'The other side has no immediate recapture.';
+}
+
+function explainRecapture(proposition, move, viewer) {
+  if (proposition?.kind !== 'recapture' || !proposition.priorCapture) return null;
+  const earlier = coachPiecePhrase(proposition.priorCapture, viewer, proposition.actor);
+  const taker = coachPiecePhrase(proposition.captured, viewer, proposition.actor);
+  const mover = coachPiecePhrase(proposition.mover, viewer, proposition.actor);
+  return mover[0].toUpperCase() + mover.slice(1) + ' takes ' + taker + ', which just captured ' + earlier + '. ' + recaptureReply(move);
+}
+
+function explainReply(proposition, move, viewer) {
+  if (!['queen-capture-reply', 'check', 'allows-mate'].includes(proposition?.kind)) return null;
+  const board = new Chess(move.after), side = board.turn();
+  if (proposition.reply) {
+    let reply;
+    try { reply = board.move(proposition.reply); } catch { return null; }
+    const attacker = coachPiecePhrase({ role: reply.piece, color: side }, viewer, move.color);
+    const piece = attacker[0].toUpperCase() + attacker.slice(1);
+    if (proposition.kind === 'queen-capture-reply' && reply.captured === 'q')
+      return piece + ' can take the queen in one move. ' + recaptureReply(reply);
+    if (proposition.kind === 'allows-mate' && board.isCheckmate())
+      return piece + ' can give checkmate immediately. That check leaves no legal reply.';
+    return null;
+  }
+  if (proposition.kind !== 'check' || !board.isCheck()) return null;
+  const escapes = new Set(board.moves({ verbose: true }).map(reply =>
+    reply.piece === 'k' ? 'a king move' : reply.captured ? 'a capture' : 'a block'));
+  if (!escapes.size) return null;
+  if (escapes.size === 1) return 'Only ' + [...escapes][0] + ' can answer this check.';
+  return 'The check can be answered by ' + new Intl.ListFormat('en', { type: 'disjunction' }).format(escapes) + '.';
+}
+
 export function explainObservedMove(move, viewer = 'both') {
   if (!move) return null;
   const before = new Chess(move.before);
@@ -95,10 +138,7 @@ export function explainObservedMove(move, viewer = 'both') {
   const oldCoverage = start.board().flat().filter(Boolean);
   if (played.captured) {
     const captured = coachPiecePhrase({ role: played.captured, color: opponent }, viewer, own);
-    const replies = before.attackers(played.to, opponent).flatMap(from => before.moves({ square: from, verbose: true }));
-    return { kind: 'legal-capture', text: lead + ' removes ' + captured + '. ' +
-      (replies.some(reply => reply.captured && reply.to === played.to) ? 'A legal recapture is available on the resulting board.' :
-        'There is no immediate legal recapture on that square.') };
+    return { kind: 'legal-capture', text: lead + ' removes ' + captured + '. ' + recaptureReply(played) };
   }
   if (start.isCheck()) return { kind: 'legal-escape', text: 'This move gets the king out of check.' };
   if (before.isCheck()) return { kind: 'legal-check', text: 'This move gives check, so the reply must deal with the threat to the king.' };
@@ -152,29 +192,44 @@ export function conversationalExplanation(dialogue, { source, moves, step, recor
   const anchor = exchange ? step === moves.length : step === 1 && source !== 'alternative';
   const proposition = move && canSpeak && coachProposition(move, {
     entry: anchor ? entry : undefined, previous: step > 1 ? moves[step - 2] : previous,
-    branch: branch ?? (anchor || source === 'recorded' ? 'recorded' : 'illustrated'),
+    branch: branch ?? (source === 'recorded' ? 'recorded' : source === 'experimental' ? 'experimental' : 'illustrated'),
   });
   const legacy = anchor && safeProse(dialogue.text) ? dialogue.text : null;
+  const recapture = explicit && explainRecapture(proposition, move, viewer);
   const deeper = explainQueenPressure(proposition, viewer);
+  const reply = explicit && explainReply(proposition, move, viewer);
   const realised = proposition && realiseCoachProposition(proposition, viewer, dialogue.personality);
   const observation = realised && safeProse(realised) ? realised : null;
   const history = anchor && exchange && canSpeak &&
     observedExchangeText(exchange, dialogue.personality);
-  const verified = explicit && !observation && canSpeak ? explainObservedMove(move, viewer) : null;
-  const missingGradeReason = Boolean(verified?.text && ['Inaccuracy', 'Mistake', 'Miss', 'Blunder', 'Catastrophe'].includes(entry?.label));
-  const concrete = verified?.kind !== 'unresolved' && verified?.text ? verified.text + (missingGradeReason ?
-    ' The available evidence does not explain the grade.' : '') : null;
-  const spoken = history || deeper || (isPriority(proposition) || explicit ? observation : null) ||
-    concrete || legacy || observation || verified?.text || '';
-  const scoped = !anchor && source !== 'recorded' && /^(You|Your|Moving|The|White|Black)\b/.test(spoken);
-  const candidate = scoped ? 'In this line, ' + spoken.replace(/^(You|Your|Moving|The)\b/,
-    subject => subject.toLowerCase()) : spoken;
+  const extra = explicit && proposition?.kind === 'flank-passer-can-advance' ?
+    'No opposing pawn is ahead of it on its file or either neighbouring file.' : null;
+  const verified = explicit && canSpeak && (!observation || proposition?.kind === 'capture' && !proposition.target &&
+    !proposition.queenAttacked && !proposition.check) ? explainObservedMove(move, viewer) : null;
+  const missingGradeReason = Boolean(explicit && anchor && adverseLabels.has(entry?.label) &&
+    !history && !gradeCauseKinds.has(proposition?.kind));
+  const originalFact = verified?.kind !== 'unresolved' && verified?.text;
+  const spoken = history || deeper || recapture || reply || originalFact ||
+    (observation && extra ? observation + ' ' + extra : null) ||
+    (isPriority(proposition) || explicit ? observation : null) || legacy || observation || verified?.text || '';
+  const explained = spoken && missingGradeReason && verified?.kind !== 'unresolved' ?
+    spoken + ' This shows what the move does. The reason for the grade is still unclear.' : spoken;
+  const scoped = !anchor && source !== 'recorded' && /^(You|Your|Moving|The|White|Black)\b/.test(explained);
+  const candidate = scoped ? 'In this line, ' + explained.replace(/^(You|Your|Moving|The)\b/,
+    subject => subject.toLowerCase()) : explained;
   const text = canSpeak && safeProse(candidate) ? candidate : '';
   return {
     ...dialogue, text,
     events: anchor && !dialogue.silent && !dialogue.absence ? dialogue.events?.filter(event => safeProse(event.text)) : undefined,
     ...(dialogue.trace && { trace: { ...dialogue.trace, rendered: text, naturalProposition: proposition || null,
       explanationLimitation: missingGradeReason ? 'grade-cause-unverified' : null,
-      explanationProof: history ? 'recorded-queen-exchange' : observation ? proposition.kind : verified?.kind ?? null } }),
+      explanationProof: history ? 'recorded-queen-exchange' : recapture ? 'immediate-recapture' :
+        originalFact ? verified.kind : observation ? proposition.kind : verified?.kind ?? null } }),
   };
+}
+
+// Local fallback proofs describe the actual move. Keep the visible board on
+// that position and leave engine alternatives available through Show line.
+export function explainOnPlayedBoard(move, entry, previous) {
+  return onBoardKinds.has(coachProposition(move, { entry, previous })?.kind);
 }

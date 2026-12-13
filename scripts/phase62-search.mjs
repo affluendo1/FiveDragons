@@ -7,7 +7,8 @@ import {Chess} from 'chess.js';
 import {River} from '../pavilion/hand.js';
 import {coherentJadeRound, readJade} from '../pavilion/jade.js';
 const releaseSet = process.argv.includes('--rc-holdout');
-const holdout=process.argv.indexOf(releaseSet ? '--rc-holdout' : '--language-holdout');
+const finalSet = process.argv.includes('--closure-holdout');
+const holdout=process.argv.indexOf(finalSet ? '--closure-holdout' : releaseSet ? '--rc-holdout' : '--language-holdout');
 const extra=process.argv.includes('--extra'),corpus=process.argv.includes('--corpus')||extra||holdout>=0,depth=extra?15:corpus?14:18;
 const file=holdout>=0?process.argv[holdout+1]:'tests/fixtures/phase62/'+(extra?'extended':corpus?'corpus':'stockfish')+'.json';
 if(!file || holdout>=0 && (file.startsWith('-') || resolve(file).startsWith(resolve('tests/fixtures/phase62')+sep)))
@@ -15,7 +16,8 @@ if(!file || holdout>=0 && (file.startsWith('-') || resolve(file).startsWith(reso
 const games=JSON.parse(readFileSync('tests/fixtures/phase5/live-scores.json')).map(g=>['phase5/games/'+g.name]);
 games.push(['phase62/qe6'],['phase62/complete']);
 if(extra)games.splice(0,games.length,['analysis-cases/opera'],['analysis-benchmark']);
-if(releaseSet)games.splice(0,games.length,['connected-coach/comparative'],['analysis-cases/fools-mate']);
+if(finalSet)games.splice(0,games.length,['release21/capablanca-tartakower'],['release21/rotlewi-rubinstein']);
+else if(releaseSet)games.splice(0,games.length,['connected-coach/comparative'],['analysis-cases/fools-mate']);
 else if(holdout>=0)games.splice(0,games.length,...[
   'analysis-stress', 'analysis-cases/claimed-repetition', 'analysis-cases/converted-mate',
   'analysis-cases/missed-short-mate',
@@ -50,7 +52,7 @@ try {
       const field=await search(Math.min(3,legal.length));
       const compared=field.some(l=>l.pv[0]===move.lan)?null:await search(2,[field[0].pv[0],move.lan]);
       console.log(name,ply,move.san,legal.length,[...field,...compared??[]].map(l=>[l.pv[0],l.score.type,l.score.value]));
-      rows.push({name,ply,...(!corpus&&{prefix,legal}),...(releaseSet && { root: game.root, prefix, fen: move.before }),field,compared});
+      rows.push({name,ply,...(!corpus&&{prefix,legal}),...((releaseSet || finalSet) && { root: game.root, prefix, fen: move.before }),field,compared});
       writeFileSync(file,JSON.stringify({id,depth,rows},null,corpus?0:2)+'\n');
     }
   }

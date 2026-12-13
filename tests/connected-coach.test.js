@@ -204,3 +204,30 @@ test('Explain accounts for all four observed captures only at the endpoint of th
   assert.doesNotMatch(render(1, 'recorded', [moves[3]]), /gained 4 points/);
   assert.equal(containsChessNotation(render(4)), false);
 });
+
+test('a quiet king retreat can show a viable flank passer without interpreting the grade', () => {
+  const hand = new Chess('8/8/7k/5p2/P2Pp3/R3P2K/1B6/6N1 b - - 5 83');
+  const move = hand.move('h6h7'), entry = { label: 'Best' };
+  const dialogue = { personality: 'analytical', text: move.san, trace: {} };
+  assert.equal(coachProposition(move, { entry }).kind, 'flank-passer-can-advance');
+  const detail = conversationalExplanation(dialogue, { source: 'recorded', moves: [move], step: 1 },
+    { viewer: 'both', entry, explicit: true });
+  assert.match(detail.text, /can still advance without being taken immediately/);
+  assert.match(detail.text, /neighbouring file/);
+  const blocked = new Chess('8/8/p6k/5p2/P2Pp3/R3P2K/1B6/6N1 b - - 5 83').move('h6h7');
+  assert.notEqual(coachProposition(blocked, { entry })?.kind, 'flank-passer-can-advance');
+  assert.equal(coachProposition(move, { entry: { label: 'Mistake' } }), null);
+});
+
+test('Explain names the legal attacker and immediate outcome beyond the ordinary warning', () => {
+  const mate = River.fromPGN('1. f3 e5 2. g4 Qh4# 0-1').tiles;
+  const move = mate[2], previous = mate[1];
+  const dialogue = { personality: 'analytical', text: move.san, trace: {} };
+  const entry = { immediateMate: mate[3].lan, played: { pv: [move.lan] }, label: 'Catastrophe' };
+  const context = { move, previous, viewer: 'w', entry, explicit: true };
+  const ordinary = conversationalCoach(dialogue, context);
+  const explanation = conversationalExplanation(dialogue, { source: 'recorded', moves: [move], step: 1 }, context);
+  assert.match(explanation.text, /queen can give checkmate immediately/);
+  assert.notEqual(ordinary.text, explanation.text);
+  assert.doesNotMatch(explanation.text, /reason for the grade/);
+});

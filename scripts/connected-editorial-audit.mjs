@@ -15,7 +15,7 @@ if (holdout && games.some(name => names.includes(name))) throw Error('The holdou
 const voices = ['enthusiastic', 'analytical', 'uninterested', 'uninterested-but-interested'];
 const count = { decisions: 0, protected: 0, eligible: 0, spoken: 0, uncertainty: 0, authored: 0, authoredExplain: 0,
   typedOrAuthored: 0, explainAvailable: 0, explainUnresolved: 0, explainDuringSilence: 0,
-  explainGradeCauseMissing: 0, authoredPairMismatches: 0, authoredExactRepeats: 0, authoredNearRepeats: 0,
+  explainGradeCauseMissing: 0, authoredPairMismatches: 0, repeatedFallbackPairs: 0, authoredExactRepeats: 0, authoredNearRepeats: 0,
   ordinaryExclamations: 0, authoredExclamations: 0, explainExclamations: 0, notation: 0 };
 const unresolved = new Map(), ordinaryIDs = new Set(), explainIDs = new Set(), times = [];
 const byVoice = {}, byProjection = {};
@@ -52,7 +52,8 @@ for (const name of games) {
       }
       if (message.silent || message.absence) {
         count.protected++;
-        if (detail.text && detail.trace?.explanationProof !== 'unresolved' && message.silent) count.explainDuringSilence++;
+        if (!ordinary && !explanation && text && text === detail.text) count.repeatedFallbackPairs++;
+      if (detail.text && detail.trace?.explanationProof !== 'unresolved' && message.silent) count.explainDuringSilence++;
         if (ordinary) throw Error('Authored speech entered a protected turn');
       } else {
         count.eligible++;
@@ -78,6 +79,7 @@ for (const name of games) {
       if (detail.trace?.explanationLimitation === 'grade-cause-unverified') count.explainGradeCauseMissing++;
       if (ordinary && (!explanation || explanation.evidenceId !== ordinary.evidenceId ||
           explanation.ordinaryId !== ordinary.id || explanation.text === ordinary.text)) count.authoredPairMismatches++;
+      if (!ordinary && !explanation && text && text === detail.text) count.repeatedFallbackPairs++;
       if (detail.text && detail.trace?.explanationProof !== 'unresolved') { count.explainAvailable++; voiceCount.explained++; }
       else {
         count.explainUnresolved++;

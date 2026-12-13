@@ -1,5 +1,5 @@
 import { Chess } from 'chess.js';
-import { isPassed, turnAs } from './coach-board.js';
+import { isPassed, recaptures, turnAs } from './coach-board.js';
 import { inspectMove } from './chess-evidence.js';
 import { positionFeatures } from './position-evidence.js';
 import { tileWorth } from './seats-bar.js';
@@ -143,6 +143,25 @@ export function positionalWitness(before, after, move, { tacticalOnly = false } 
       const lost = former.filter(step => !step.captured && added(step.to) &&
         !current.some(reply => reply.lan === step.lan));
       if (lost.length) return witness('cuts-king-steps', { squares: lost.map(step => step.to) }, 'legal');
+      const opened = current.filter(step => !step.captured && !former.some(reply => reply.lan === step.lan));
+      const exposedSteps = opened.filter(step => covered(step.to) || before.attackers(step.to, color).some(square =>
+        square !== from && !after.attackers(step.to, color).includes(square)));
+      if (exposedSteps.length)
+        return witness('opens-king-steps', { squares: exposedSteps.map(step => step.to) }, 'legal');
+    }
+  }
+
+  if (move.piece === 'k') {
+    const maintained = pieces.find(piece => piece.color === color && piece.type === 'p' &&
+      covers(piece.square) && covered(piece.square));
+    if (maintained) return witness('king-keeps-pawn-cover', { target: identity(maintained) });
+    if (pieces.length <= 10 && !after.isCheck() && (from[1] - to[1]) * (color === 'w' ? 1 : -1) > 0) {
+      // A flank passer can actually push in the resulting position, and the
+      // opponent has no immediate legal capture of the pawn after that push.
+      const target = pieces.find(pawn => pawn.color === enemy && /^[ah]/u.test(pawn.square) &&
+        isPassed(after, pawn) && after.moves({ square: pawn.square, verbose: true }).some(reply =>
+          reply.to === straightAhead(pawn) && !reply.promotion && !recaptures(reply).length));
+      if (target) return witness('flank-passer-can-advance', { target: identity(target) }, 'conditional');
     }
   }
 
@@ -160,6 +179,9 @@ export function positionalWitness(before, after, move, { tacticalOnly = false } 
     const partner = pieces.find(piece => piece.type === 'r' && piece.color === color && piece.square !== to &&
       added(piece.square));
     if (partner) return witness('connected-rooks', { partner: identity(partner) });
+    const guarded = pieces.find(piece => piece.type === 'p' && piece.color === color && piece.square[0] === to[0] &&
+      (isPassed(after, piece) || after.isAttacked(piece.square, enemy)) && added(piece.square));
+    if (guarded) return witness('rook-backs-pawn', { target: identity(guarded) });
   }
 
   const target = opponents.find(piece => piece.type !== 'p') ??
@@ -181,8 +203,14 @@ export function positionalWitness(before, after, move, { tacticalOnly = false } 
         after.attackers(piece.square, color).includes(freed.square) &&
         !before.attackers(piece.square, color).includes(freed.square));
       if (beyond) return witness('opens-bishop', { bishop: identity(freed), target: identity(beyond) });
+      const canDevelop = from[1] === (color === 'w' ? '2' : '7') && freed.square[1] === backRank &&
+        turnAs(after, color).moves({ square: freed.square, verbose: true }).some(next => next.to === from);
+      if (canDevelop) return witness('frees-bishop-development', { bishop: identity(freed) }, 'legal');
     }
   }
+  const guard = pieces.find(piece => piece.color === color && piece.square !== to && 'nbrq'.includes(piece.type) &&
+    added(piece.square) && after.isAttacked(piece.square, enemy));
+  if (guard) return witness('covers-attacked-piece', { target: identity(guard) });
   const central = centralSquares.filter(added);
   if (central.length) return witness('central-control', { squares: central, developing, occupies: false });
   if ('nbrq'.includes(move.piece)) {

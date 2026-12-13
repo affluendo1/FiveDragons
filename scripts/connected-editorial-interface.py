@@ -13,6 +13,7 @@ parser.add_argument("--output", type=Path, required=True)
 parser.add_argument("--mode", choices=("fast", "balanced", "deep"))
 parser.add_argument("--fixture", type=Path, default=Path("tests/fixtures/connected-coach/comparative.pgn"))
 parser.add_argument("--plies", type=int, default=40)
+parser.add_argument("--plain", action="store_true", help="Test the ordinary and Explain fallbacks without authored candidates")
 args = parser.parse_args()
 
 fixture = args.fixture.read_text()
@@ -34,7 +35,7 @@ with sync_playwright() as pw:
         page.on("pageerror", lambda error: errors.append(str(error)))
         prefs = json.dumps({"reviewMode": mode, "mode": mode, "motion": False, "coachPersonality": voice})
         page.add_init_script("localStorage.setItem('bestmove-chess.preferences.v1'," + json.dumps(prefs) + ")")
-        page.goto(args.url + "?coach-language=bible51&review-debug=1&coach-debug=1")
+        page.goto(args.url + "?coach-language=" + ("plain" if args.plain else "bible51") + "&review-debug=1&coach-debug=1")
         at = page.locator
         at("[data-mode=review]").filter(visible=True).first.click()
         at("[data-action=review-new]").click()
@@ -69,6 +70,12 @@ with sync_playwright() as pw:
             expect(explain).to_have_attribute("aria-pressed", "true")
             expect(at(".review-explain-evidence")).to_be_visible()
             detail = snapshot()
+            if ply == 24 and args.fixture.name == "comparative.pgn":
+                assert ordinary and detail
+                expect(at('#table [data-square="c5"]')).to_have_attribute("aria-label", "c5, black bishop")
+                if args.plain or not detail["fingerprint"]:
+                    assert "bishop" in detail["text"].lower() and "knight" in detail["text"].lower(), detail
+                    assert detail["text"] != ordinary["text"]
             if ordinary and ordinary["fingerprint"] and detail and detail["fingerprint"]:
                 assert ordinary["id"] == detail["ordinaryId"], (ply, ordinary, detail)
                 assert ordinary["projection"] == detail["projection"]
@@ -83,8 +90,11 @@ with sync_playwright() as pw:
             expect(explain).to_have_attribute("aria-pressed", "false")
             assert snapshot() == ordinary
 
-        assert any(row["ordinary"] and row["ordinary"]["fingerprint"] for row in rows), rows[:3]
-        assert any(row["explain"] and row["explain"]["fingerprint"] for row in rows)
+        if args.plain:
+            assert all(not card["fingerprint"] for row in rows for card in (row["ordinary"], row["explain"]) if card)
+        else:
+            assert any(row["ordinary"] and row["ordinary"]["fingerprint"] for row in rows), rows[:3]
+            assert any(row["explain"] and row["explain"]["fingerprint"] for row in rows)
         if voice == "uninterested" and args.plies == 40:
             assert any(not row["ordinary"] and row["explain"] for row in rows), "Silent ordinary turns never explained"
         if voice == "analytical" and args.plies == 40:
