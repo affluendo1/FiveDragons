@@ -40,11 +40,16 @@ export function scoreDetails(line) {
 export function reviewDecisionDetails(entry) {
   if (!entry) return null;
   const { index, color, label, phase, depth, matched, constrained, provisional, exact, decided, verifyDanger, verifyGain, verifyChoice, sacrificeCandidate,
-    loss, pointLoss, materialLoss, opportunity, resource, investment, immediateMate, mateRun } = entry;
+    loss, pointLoss, materialLoss, opportunity, resource, investment, immediateMate, mateRun, playedSource } = entry;
   return {
     index, color, label, phase, depth, matched, constrained, provisional, exact, decided, verifyDanger, verifyGain, verifyChoice, sacrificeCandidate,
     loss, pointLoss, materialLoss, opportunity, resource, investment, immediateMate, mateRun,
-    perspective: 'mover', best: scoreDetails(entry.best), played: scoreDetails(entry.played),
+    perspective: 'mover', comparison: {
+      playedSource: playedSource ?? 'unknown',
+      depthDifference: Number.isInteger(entry.best?.depth) && Number.isInteger(entry.played?.depth)
+        ? entry.best.depth - entry.played.depth : null,
+      rootScope: constrained === true ? 'restricted' : constrained === false ? 'unrestricted' : 'unknown',
+    }, best: scoreDetails(entry.best), played: scoreDetails(entry.played),
     tactical: entry.tactical?.slice(0, 6).map(event => ({
       mechanism: event.mechanism, status: event.status, lifecycle: event.lifecycle,
       beneficiary: event.beneficiary, move: event.move, payoff: event.payoff,

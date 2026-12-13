@@ -96,7 +96,9 @@ export function rateLedger(meta, options, reply, verified = false, unrestricted 
     sacrificeCandidate: Boolean(proof || naturalOffer), weight, decided,
     alternativeCount: options?.length ?? 0, constrained: !unrestricted,
     separation, ...(label === 'Great' && { runnerUp: options[1] }),
-    exceptional, matched:matched&&!played?.legalProof, exact };
+    exceptional, matched:matched&&!played?.legalProof, exact,
+    playedSource: terminal ? 'terminal-board' : played?.legalProof ? 'legal-mate-reply'
+      : direct ? 'root-search' : played ? 'reconstructed-child' : 'unavailable' };
 }
 
 // The scheduler version invalidates derived in-session/engine-cache reports,

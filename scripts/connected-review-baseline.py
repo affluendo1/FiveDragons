@@ -8,22 +8,30 @@ from playwright.sync_api import expect, sync_playwright
 parser = argparse.ArgumentParser()
 parser.add_argument("--url", default="http://127.0.0.1:8863/")
 parser.add_argument("--chromium")
+parser.add_argument("--mode", choices=("fast", "auto", "balanced", "deep"), default="fast")
+parser.add_argument("--fixture", type=Path, default=Path("tests/fixtures/connected-coach/comparative.pgn"))
+parser.add_argument("--plies", type=int, default=40)
+parser.add_argument("--probes", default="27,28,34,35,36,37")
+parser.add_argument("--restore", action="store_true", help="Time a saved review reopening after reload")
+parser.add_argument("--warm-raw", action="store_true", help="Regrade warm raw records in this disposable browser context")
 parser.add_argument("--plain", action="store_true")
 parser.add_argument("--released", action="store_true", help="Collect output from the uninstrumented approved baseline")
 parser.add_argument("--output", type=Path, required=True)
 args = parser.parse_args()
+if args.warm_raw and (args.released or not args.restore):
+    parser.error("--warm-raw requires an instrumented review and --restore")
 
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=args.chromium, args=["--no-sandbox"])
     page = browser.new_page(viewport={"width": 1366, "height": 900}, reduced_motion="reduce")
-    page.add_init_script("""localStorage.setItem('bestmove-chess.preferences.v1',
-        JSON.stringify({reviewMode:'fast', mode:'fast', motion:false, coachPersonality:'analytical'}))""")
+    prefs = {"reviewMode": args.mode, "mode": args.mode, "motion": False, "coachPersonality": "analytical"}
+    page.add_init_script("localStorage.setItem('bestmove-chess.preferences.v1'," + json.dumps(json.dumps(prefs)) + ")")
     page.goto(args.url + "?review-debug=1&coach-debug=1" + ("&coach-language=plain" if args.plain else ""))
     at = page.locator
     at("[data-mode=review]").filter(visible=True).first.click()
     at("[data-action=review-new]").click()
     at("[data-import-source=pgn]").click()
-    at("#review-import-pgn textarea").fill(Path("tests/fixtures/connected-coach/comparative.pgn").read_text())
+    at("#review-import-pgn textarea").fill(args.fixture.read_text())
     page.get_by_role("button", name="Preview PGN").click()
     started = perf_counter()
     page.get_by_role("button", name="Start Game Review").click()
@@ -31,11 +39,11 @@ with sync_playwright() as playwright:
     elapsed = (perf_counter() - started) * 1000
     trace = [] if args.released else page.evaluate("window.bestMoveReviewDiagnostics()")
     if not args.released:
-        assert len([row for row in trace if row["kind"] == "decision"]) == 40
+        assert len([row for row in trace if row["kind"] == "decision"]) == args.plies
         assert any(row["kind"] == "search" and row["source"] == "worker" and row["lines"] for row in trace)
     at("[data-action=review-start]").filter(visible=True).first.click()
     results = []
-    for ply in (27, 28, 34, 35, 36, 37):
+    for ply in map(int, args.probes.split(",")):
         at(f'[data-ply="{ply}"]').filter(visible=True).first.click()
         heading = at("#review-selection .grade-heading").inner_text()
         prose = at("#review-selection .grade-reason").inner_text()
@@ -51,5 +59,61 @@ with sync_playwright() as playwright:
             )
             assert clean, prose
         results.append({"ply": ply, "heading": heading, "text": prose, "coach": inspector})
-    args.output.write_text(json.dumps({"wallMs": elapsed, "trace": trace, "rendered": results}, indent=2) + "\n")
+    memory = page.evaluate("performance.memory?.usedJSHeapSize ?? null")
+    saved = None
+    if args.restore:
+        at("#review-library-back").click()
+        expect(at(".library-card-open")).to_have_count(1)
+        page.reload()
+        at("[data-mode=review]").filter(visible=True).first.click()
+        started = perf_counter()
+        at(".library-card-open").click()
+        expect(at(".grade-table")).to_be_visible(timeout=10000)
+        saved = {"wallMs": (perf_counter() - started) * 1000,
+                 "searches": 0 if args.released else sum(row["kind"] == "search" for row in page.evaluate("window.bestMoveReviewDiagnostics()"))}
+        assert saved["searches"] == 0
+    raw = None
+    if args.warm_raw:
+        # Keep the raw searches and create a derived-version miss in this test context.
+        changed = page.evaluate("""() => new Promise((resolve, reject) => {
+            const request = indexedDB.open('bestmove-review', 2);
+            request.onerror = () => reject(request.error);
+            request.onsuccess = () => {
+                const db = request.result;
+                const tx = db.transaction(['games', 'library-index', 'library-payload'], 'readwrite');
+                tx.objectStore('library-index').clear();
+                tx.objectStore('library-payload').clear();
+                const cursor = tx.objectStore('games').openCursor();
+                let count = 0;
+                cursor.onsuccess = () => {
+                    const item = cursor.result;
+                    if (!item) return;
+                    if (item.value.raw?.length) {
+                        item.update({...item.value, modelKey: 'benchmark-invalidated-derived-result'});
+                        count++;
+                    }
+                    item.continue();
+                };
+                tx.oncomplete = () => { db.close(); resolve(count); };
+                tx.onerror = () => { db.close(); reject(tx.error); };
+            };
+        })""")
+        assert changed == 1
+        page.reload()
+        at("[data-mode=review]").filter(visible=True).first.click()
+        at("[data-action=review-new]").click()
+        at("[data-import-source=pgn]").click()
+        at("#review-import-pgn textarea").fill(args.fixture.read_text())
+        page.get_by_role("button", name="Preview PGN").click()
+        started = perf_counter()
+        page.get_by_role("button", name="Start Game Review").click()
+        expect(at(".grade-table")).to_be_visible(timeout=90000)
+        duration = (perf_counter() - started) * 1000
+        cached = page.evaluate("window.bestMoveReviewDiagnostics()")
+        raw = {"wallMs": duration, "cacheHits": sum(row.get("source") == "raw-cache" for row in cached),
+               "workerSearches": sum(row.get("source") == "worker" for row in cached)}
+        assert raw["cacheHits"] > 0
+    args.output.write_text(json.dumps({"mode": args.mode, "fixture": str(args.fixture), "wallMs": elapsed,
+                                      "jsHeapBytes": memory, "savedRestore": saved, "warmRaw": raw, "trace": trace,
+                                      "rendered": results}, indent=2) + "\n")
     browser.close()

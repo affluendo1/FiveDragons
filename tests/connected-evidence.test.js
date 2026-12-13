@@ -91,3 +91,53 @@ test('recorded material interval distinguishes gross queen capture from the net 
   assert.deepEqual(trade.steps.map(step => step.netWhite), [9, 4, 7, 4]);
   assert.throws(() => history.materialBetween(40, 36), RangeError);
 });
+
+test('review comparison diagnoses reconstructed scores separately from same-root and terminal proofs', async () => {
+  const { reviewDecisionDetails } = await import('../pavilion/review-diagnostics.js');
+  const [move] = comparative.tiles;
+  const meta = { move, index: 1, legalMoves: 20 };
+  const root = { depth: 14, score: { type: 'cp', value: 25 }, pv: ['d2d4'] };
+  const child = { depth: 11, score: { type: 'cp', value: -20, wdl: [200, 700, 100] }, pv: ['c7c6'] };
+  const quick = rateLedger(meta, [root], child);
+  assert.deepEqual(quick.played.score, { type: 'cp', value: 20, wdl: [100, 700, 200] });
+  assert.deepEqual(reviewDecisionDetails(quick).comparison,
+    { playedSource: 'reconstructed-child', depthDifference: 2, rootScope: 'unrestricted' });
+  const direct = rateLedger(meta, [root, { ...root, pv: [move.lan] }], child, true, false);
+  assert.deepEqual(reviewDecisionDetails(direct).comparison,
+    { playedSource: 'root-search', depthDifference: 0, rootScope: 'restricted' });
+  const game = River.fromPGN('1. f3 e5 2. g4 Qh4# 0-1');
+  const mate = rateLedger({ move: game.tiles[3], legalMoves: 30, terminal: 'mate' });
+  assert.equal(reviewDecisionDetails(mate).comparison.playedSource, 'terminal-board');
+  assert.equal(mate.label, 'Best');
+});
+
+test('an exact historical attack can link to a later capture without implying a material windfall', () => {
+  const history = createPieceHistory(comparative.root, comparative.tiles);
+  const view = history.evidenceAt(37);
+  const event = view.eventAt(37);
+  assert.equal(event.capture.piece.role, 'q');
+  const link = view.captureLink(event.piece.id, event.capture.piece.id, 35, 37);
+  assert.equal(link.kind, 'persistent-attack-and-capture');
+  assert.deepEqual([link.relation.fromPly, link.relation.throughPly], [35, 36]);
+  assert.equal(link.relation.scope, 'geometric');
+  assert.equal(link.scope, 'legal');
+  assert.equal(Object.hasOwn(link, 'netGain'), false);
+  assert.equal(history.evidenceAt(36).includes(event), false);
+  assert.throws(() => history.evidenceAt(36).eventAt(37), /beyond/);
+  const alternate = history.fork(34, ['e5g7']).evidenceAt(35);
+  assert.equal(alternate.includes(view.eventAt(34)), true);
+  assert.equal(alternate.includes(view.eventAt(35)), false);
+  assert.equal(view.includes(alternate.eventAt(35)), false);
+  assert.equal(alternate.eventAt(35).origin, 'experimental');
+  assert.equal(alternate.eventAt(34).origin, 'recorded');
+  const repeated = history.fork(34, [comparative.tiles[34].lan]).evidenceAt(35);
+  assert.equal(repeated.includes(view.eventAt(35)), false);
+});
+
+test('an interrupted attack does not qualify as continuous even if restored before capture', () => {
+  const root = '7k/8/8/8/b7/8/8/R6K w - - 0 1';
+  const history = createPieceHistory(root, ['Rb1', 'Kh7', 'Ra1', 'Kh8', 'Rxa4']);
+  const view = history.evidenceAt(5);
+  assert.equal(view.captureLink('w:a1', 'b:a4', 0, 5), null);
+  assert.ok(view.captureLink('w:a1', 'b:a4', 3, 5));
+});

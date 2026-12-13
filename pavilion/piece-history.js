@@ -5,7 +5,9 @@ const identity = ({ color, square }) => color + ':' + square;
 
 // Build a provenance index from a validated starting position and exact
 // moves. Each piece retains its starting square ID through promotion.
-export function createPieceHistory(initialFen, moves) {
+export function createPieceHistory(initialFen, moves, { recordedThrough = moves.length } = {}) {
+  if (!Number.isInteger(recordedThrough) || recordedThrough < 0 || recordedThrough > moves.length)
+    throw new RangeError('Invalid recorded prefix length');
   const board = new Chess(initialFen);
   const root = board.fen();
   const live = new Map(board.board().flat().filter(Boolean).map(piece => [piece.square,
@@ -13,6 +15,7 @@ export function createPieceHistory(initialFen, moves) {
   const initial = [...live].map(([square, piece]) => ({ square, ...piece }));
   const events = [];
   const prefix = [];
+  const positions = [root];
 
   function apply(target, event) {
     if (event.capture) target.delete(event.capture.square);
@@ -48,6 +51,7 @@ export function createPieceHistory(initialFen, moves) {
       piece: { ...piece, role: move.promotion ?? piece.role }, previousRole: piece.role,
       ...(capture && { capture }), ...(rook && { rook }) };
     apply(live, event);
+    positions.push(move.after);
     prefix.push(move.lan);
     events.push(event);
   }
@@ -55,8 +59,70 @@ export function createPieceHistory(initialFen, moves) {
   function validate(ply) {
     if (!Number.isInteger(ply) || ply < 0 || ply > events.length) throw new RangeError('Invalid history ply');
   }
+  function evidenceAt(through) {
+    validate(through);
+    const historyRoot = Object.freeze({ version: 1, fen: root });
+    const branch = Object.freeze(prefix.slice(0, through));
+    const inScope = ply => {
+      validate(ply);
+      if (ply > through) throw new RangeError('Ply is beyond the evidence view');
+    };
+    const originAt = ply => ply <= recordedThrough ? 'recorded' : 'experimental';
+    const eventAt = ply => {
+      inScope(ply);
+      const event = events[ply - 1];
+      return event && structuredClone({
+        ...event, id: ply + ':' + prefix[ply - 1], kind: event.capture ? 'capture' : 'move',
+        scope: 'legal', origin: originAt(ply), historyRoot, branch: prefix.slice(0, ply),
+      });
+    };
+
+    function relationIntervals(attacker, target, fromPly = 0, endPly = through) {
+      inScope(fromPly);
+      inScope(endPly);
+      if (attacker === target) return [];
+      const board = walk(fromPly);
+      const intervals = [];
+      let interval;
+      for (let ply = fromPly; ply <= endPly; ply++) {
+        if (ply > fromPly) apply(board, events[ply - 1]);
+        const from = [...board].find(([, piece]) => piece.id === attacker)?.[0];
+        const to = [...board].find(([, piece]) => piece.id === target)?.[0];
+        const active = from && to && new Chess(positions[ply]).attackers(to, board.get(from).color).includes(from);
+        if (active) {
+          if (!interval) {
+            interval = { fromPly: ply, throughPly: ply, attacker, target, scope: 'geometric' };
+            intervals.push(interval);
+          }
+          interval.throughPly = ply;
+        } else interval = undefined;
+      }
+      return intervals;
+    }
+
+    function captureLink(attacker, target, earlierPly, capturePly) {
+      inScope(earlierPly);
+      inScope(capturePly);
+      const capture = eventAt(capturePly);
+      if (earlierPly >= capturePly || capture?.piece.id !== attacker || capture.capture?.piece.id !== target) return null;
+      const last = relationIntervals(attacker, target, earlierPly, capturePly)
+        .find(interval => interval.fromPly === earlierPly && interval.throughPly === capturePly - 1);
+      return last ? { kind: 'persistent-attack-and-capture', relation: last, capture, scope: 'legal' } : null;
+    }
+
+    return {
+      historyRoot, branch, through, eventAt, relationIntervals, captureLink,
+      includes(event) {
+        return Number.isInteger(event?.ply) && event.ply > 0 && event.ply <= through &&
+          event.historyRoot?.fen === root && event.historyRoot.version === 1 && event.origin === originAt(event.ply) &&
+          event.branch?.length === event.ply && event.branch.every((move, index) => move === prefix[index]);
+      },
+    };
+  }
+
   return {
     root,
+    evidenceAt,
     plies: events.length,
     view(ply) {
       validate(ply);
@@ -90,7 +156,8 @@ export function createPieceHistory(initialFen, moves) {
     },
     fork(ply, continuation) {
       validate(ply);
-      return createPieceHistory(root, [...prefix.slice(0, ply), ...continuation]);
+      return createPieceHistory(root, [...prefix.slice(0, ply), ...continuation],
+        { recordedThrough: Math.min(recordedThrough, ply) });
     },
   };
 }
