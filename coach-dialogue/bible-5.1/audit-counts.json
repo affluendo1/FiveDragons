@@ -1,0 +1,72 @@
+{
+  "canonical": 4058,
+  "historically_approved": 1509,
+  "historical_routes": 94,
+  "source_scenarios_with_authored_rows": 178,
+  "manifest_scenarios": 315,
+  "archived_public_notation": 105,
+  "archived_renders": 576,
+  "authored_candidates": 464,
+  "candidate_scenarios": 97,
+  "pool_count": 116,
+  "screen_warnings": 448,
+  "scenarios_with_released_rows_covered": 94,
+  "pending_source_ids": 3087,
+  "dispositions": {
+    "split": 8,
+    "blocked": 3087,
+    "revised": 367,
+    "retire-from-candidate": 595,
+    "retained": 1
+  },
+  "coverage_cells": 3804,
+  "statuses": {
+    "compatible": 16,
+    "adapter-needed": 428,
+    "evidence-needed": 16,
+    "blocked": 4
+  },
+  "surfaces": {
+    "ordinary": 336,
+    "experimental": 32,
+    "explain-prose": 60,
+    "summary": 36
+  },
+  "comparative_board_tests": [
+    "5: knight adds a guard to the friendly central pawn",
+    "6: legal white pawn advance attacks the knight",
+    "8: pawn capture adds an attack on the opposing bishop",
+    "12: pawn move clears a bishop diagonal",
+    "14: pawn advance attacks the opposing central pawn",
+    "17: support is added to an already guarded pawn",
+    "22: knight takes back a pawn",
+    "23: legal queen exchange before knight capture",
+    "24: bishop recaptures knight",
+    "25–26: castling and rook displacement for both sides",
+    "27–28: the quiet queen fork is legal, branch-only, and has two targets",
+    "29: knight attacks the bishop",
+    "34: bishop loses its last geometric guard and can be legally captured",
+    "35: bishop taken and direct plus uncovered queen attacks",
+    "36: queen attacks persist and the bishop adds a rook attack",
+    "37: knight captures queen",
+    "37–40: recorded four-capture exchange gains four material points, before any future action"
+  ],
+  "engine_adapter": {
+    "eligible-for-editorial-review": 16,
+    "quarantined": 448,
+    "positive_renders": 120,
+    "negative_assertions": 912,
+    "distinct_four_voice_groups": 30,
+    "new_activations": 0
+  },
+  "synthetic_interpolations": 448,
+  "legacy_inventory": {
+    "ordinary/fallback pool": 1661,
+    "canonical legacy": 3457,
+    "summary": 648
+  },
+  "legacy_inventory_literal_flags": 0,
+  "candidate_exact_duplicate_templates": 4,
+  "released_rows_traced_to_a_candidate": 376,
+  "observed_rows_traced_to_a_candidate": 178
+}

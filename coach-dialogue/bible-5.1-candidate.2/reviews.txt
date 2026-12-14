@@ -1,0 +1,136 @@
+# scenario | voice | variant suffix | disposition | target pool/version (or -) | individual reason
+@tactical.fork
+E|002|revise|fork-ordinary/1|Single-move pressure is accurate; name both roles without technical notation and bring the attacker into focus.
+E|003|revise|fork-ordinary/4|Double duty is educational, but both excludes three distinct targets; shift to a common source.
+E|004|consolidate|fork-ordinary/5|Two appointments is a joke that miscounts larger forks; the new line celebrates several attacks instead.
+E|005|revise|fork-ordinary/2|Keep the question about answering the fork without asserting that a countercheck or exchange is actually available.
+E|006|revise|fork-ordinary/1|Keep the single-piece insight, avoid assuming which target the viewer finds valuable.
+E|007|revise|fork-ordinary/4|Replace the presumption that a piece must be saved with a board-specific shared attack.
+E|009|hold|-|Conditional reply and payoff belong in Explain; a specific reply requires rooted legal replay and its own proof.
+E|010|hold|-|Payoff is conditional on a reply, not a geometric result; await a bounded consequence projection.
+E|p4-002|revise|fork-ordinary/2|Useful question about capturing attacker; no claim that it is legally possible.
+A|002|revise|fork-ordinary/1|Concurrent is mechanical; one piece and the common targets communicate the same idea.
+A|003|revise|fork-ordinary/3|Preserve the distinction between threat and gain, avoiding either for three targets.
+A|004|consolidate|fork-ordinary/1|Definition repeats 002 in a different order; retain the teaching idea, not the redundant phrasing.
+A|005|revise|fork-ordinary/5|Checking defences is useful; turn it into an explicit instruction to calculate target safety.
+A|006|revise|fork-ordinary/3|Relative piece values alone do not determine payoff; focus on actual available replies.
+A|007|revise|fork-ordinary/4|Keep the simultaneous-defence lesson; do not imply one threat necessarily remains.
+A|009|hold|-|Requires a proven same-root conditional payoff, not merely two observed attacks.
+A|p4-002|revise|fork-ordinary/2|Retain the possibility of capturing the attacker as a question, not as an available move assertion.
+A|p4-003|hold|-|The line establishes only its own consequence; typed bounded payoff still needed.
+U|002|revise|fork-ordinary/1|Brief but two is too restrictive; name a fork rather than count targets.
+U|003|revise|fork-ordinary/4|In sight is vague; use direct attack language.
+U|004|revise|fork-ordinary/5|Preserve short advice to examine replies, with actual targets.
+U|005|revise|fork-ordinary/4|Both fails repeated-role and three-target cases; use plural attack formulation.
+U|006|consolidate|fork-ordinary/1|Fork on targets adds no insight beyond 002; keep one concise version.
+U|009|hold|-|Short conditional fragment still needs verified reply and payoff, with punctuation supplied by contract.
+U|p4-002|revise|fork-ordinary/2|Preserve dry capture question without implying legal availability.
+U|p4-003|hold|-|Reply and payoff require exact branch; cannot collapse into a geometric consequence.
+I|002|revise|fork-ordinary/1|Making trouble is vague; retain the humour of several problems with direct attacks.
+I|003|consolidate|fork-ordinary/1|Multiple complaints works but duplicates the same joke; use a single shared-source version.
+I|004|revise|fork-ordinary/3|Keep caution about material without making a free-material promise.
+I|005|revise|fork-ordinary/3|Resignation metaphor distracts; explicitly distinguish attacks from gain.
+I|006|revise|fork-ordinary/4|Scheduling metaphor is distinctive if actual attacker and targets are named.
+I|008|hold|-|Requires a particular legal reply and scoped payoff; do not narrate as actual game.
+I|009|hold|-|Interesting consequence cannot be supplied by geometry; keep under conditional proof.
+I|p4-002|revise|fork-ordinary/2|Survival is too strong as requirement; ask if attacker can be captured.
+I|p4-003|hold|-|Measurable effect must specify actual evaluated interval or conditional outcome.
+@position.isolated-pawn
+E|002|revise|isolated-pawn/2|Retain nonfatal structural framing; name pawn instead of a loose observation clause.
+E|003|hold|-|Blockade teaching useful but requires a specific controllable front square to make it more than generic advice.
+E|004|revise|isolated-pawn/1|Keep piece support lesson and explicit absence of friendly neighbouring pawns.
+E|005|hold|-|Secondary component needs concrete safe advance or protection evidence to avoid generic question.
+A|002|revise|isolated-pawn/2|Keep distinction between isolation and practical weakness; express in direct piece language.
+A|003|hold|-|Advancement and blockade require more evidence than file isolation if they are to be specific.
+A|004|revise|isolated-pawn/1|Preserve pawn-support limitation without asserting support is currently necessary.
+A|005|hold|-|Secondary advice duplicates a general caveat; await actual mobility and attack context.
+U|002|revise|isolated-pawn/1|Short factual line improved by naming the exact pawn rather than raw observation.
+U|003|retire|-|Potential target without an identified attacker is generic and offers less than the isolation explanation.
+U|004|hold|-|Useful caution but secondary slot needs its own evidence/composition path; primary equivalent already exists.
+I|002|revise|isolated-pawn/2|Retain dry independence metaphor while stating that other pieces can defend it.
+I|003|hold|-|Specific blockade not established by isolation; await an actual blockading piece for humour.
+I|004|revise|isolated-pawn/1|Preserve distinction between pawn and piece support, name the pawn.
+I|005|hold|-|Secondary joke is safe but repeats primary caution without an independently useful second fact.
+@position.doubled-pawns
+E|002|revise|doubled-pawns/2|Do not assume useful extra coverage; retain caution that whole position matters.
+E|003|revise|doubled-pawns/2|Avoid a generic question about mobility; explain the known structural limitation.
+E|004|revise|doubled-pawns/1|Diagonal defence is the core lesson; remove dependence on observation string.
+E|005|hold|-|Extra open lines are not implied by doubled pawns; need before-after file and control evidence.
+A|002|revise|doubled-pawns/1|Accurate mutual defence limitation, express as natural positional lesson.
+A|003|revise|doubled-pawns/2|Preserve conditional structural assessment; avoid implying files were newly opened.
+A|004|consolidate|doubled-pawns/1|Same factual claim as 002 without educational addition.
+A|005|hold|-|Secondary mobility/control assessment needs concrete relevant squares before it adds value.
+U|002|revise|doubled-pawns/1|Keep brevity but add why alignment matters.
+U|003|retire|-|Generic request to check mobility omits the structural lesson; better covered by primary pool.
+U|005|hold|-|Standalone secondary caveat lacks a board fact; preserve only for later compositional review.
+I|002|revise|doubled-pawns/1|Crowded-file joke improves when paired with explicit lack of mutual support.
+I|003|revise|doubled-pawns/2|Retain uncertainty about practical cost without claiming mobility.
+I|004|revise|doubled-pawns/1|Queue joke carries the precise support lesson; no need for raw observation.
+I|005|hold|-|Secondary vague invitation needs evidence of useful activity, not merely appearance.
+@position.central-control
+E|002|hold|-|Connecting wings is a general principle, not necessarily a consequence of this observed move; need specific mobility.
+E|003|hold|-|Good distinction but broad observation slot needs separate occupation and attack routes.
+E|004|hold|-|Potential choice gain must be tied to actual new central access; new pawn and knight pools are narrower, not equivalent.
+E|005|hold|-|Secondary safe-use advice needs verified legal candidate square.
+A|002|hold|-|Preserve caution about safety; do not place into a pool that may contain occupation instead of attack.
+A|003|hold|-|Between-wing mobility is a separate positional claim, not proved by central coverage alone.
+A|004|hold|-|This distinction motivates splitting the legacy observation into occupancy and geometric attack contracts.
+A|005|hold|-|Secondary safe-entry issue requires legal and tactical verification; cannot infer from geometry.
+U|002|retire|-|Note the centre squares adds no lesson after observation; use specific natural propositions instead.
+U|003|hold|-|Brief control-versus-occupation distinction is worthwhile but only in attack-specific projection.
+U|004|retire|-|Central influence repeats the observation without clarifying anything.
+U|005|hold|-|Control is not access is useful only when composed with exact control fact; secondary route not yet supported.
+I|002|hold|-|Tactic quip assumes a usable square; require attack and legal access as separate propositions.
+I|003|retire|-|Middle getting attention is generic filler after a central observation.
+I|004|retire|-|Sensible place implies praise without grade or comparison; replace with more specific quiet lessons.
+I|005|hold|-|Ownership metaphor risks conflating geometric attack with possession; needs explicit narrow route.
+@position.open-file
+E|002|revise|open-file/1|Retain rook/queen opportunity while qualifying other pieces may obstruct access.
+E|003|revise|open-file/2|Keep safe-penetration distinction, without claiming control of this file.
+E|004|revise|open-file/1|Pawn-free route is useful; avoid unqualified rook reach.
+E|005|hold|-|Secondary safe entry requires concrete candidate entry square and tactical support.
+A|002|revise|open-file/1|Preserve other-piece obstruction and replace vertical lines jargon with familiar language.
+A|003|revise|open-file/2|Retain distinction between openness and entry control in plain wording.
+A|004|consolidate|open-file/1|Heavy pieces is less accessible; same opportunity lesson as 002.
+A|005|hold|-|Secondary component duplicates 003 without a concrete entry square; pending composition review.
+U|002|revise|open-file/1|Add concise question about whether rook can use pawn-free file.
+U|003|revise|open-file/2|Retain entry caveat but mention file rather than an undefined observation.
+U|005|hold|-|Secondary entry matters is too thin without actual entry feature.
+I|002|revise|open-file/2|Keep transport metaphor with exact distinction between pawns and other obstruction.
+I|003|revise|open-file/1|Lane is worth checking but needs to explain pawn-free condition.
+I|004|consolidate|open-file/1|Corridor metaphor useful; avoid suggesting rooks already have safe access.
+I|005|hold|-|Secondary destination joke needs a specific destination or would repeat primary explanation.
+@position.king-safety
+E|002|hold|-|Exposed areas are not implied by every king-cover observation; need exposed-ray evidence.
+E|003|hold|-|Question about threats is useful, but exact cover change must come from typed clause.
+E|004|hold|-|Comparing open lines and defenders requires both facts; broad observation may supply neither.
+E|005|hold|-|Secondary checking-move comparison requires legal checking moves and immediate threat context.
+A|002|hold|-|Legal checks and attacking access are distinct; need narrow route rather than generic observation.
+A|003|hold|-|Useful scope distinction but technical phrasing; await an actual structural exposure proposition.
+A|004|hold|-|Joint assessment of shelter and access requires two supported facts, not one observation.
+A|005|hold|-|Secondary mate caution appropriate only in relevant threat context; no general claim of mate.
+U|002|hold|-|King cover label repeats observation; use exact clause once typed source is available.
+U|003|retire|-|Unprompted mate disclaimer is distracting when there is no mate-related evidence.
+U|004|retire|-|Generic instruction adds no insight beyond the observed cover detail.
+U|005|hold|-|Secondary caveat may matter near a back rank pattern, but not for all shelter changes.
+I|002|hold|-|Enemy access qualifier is useful for exposed king specifically, not every shelter change.
+I|003|hold|-|Roof metaphor requires precise new hole in pawn cover; broad observation could be improvement.
+I|004|retire|-|Eviction joke is not a useful explanation of the board change and risks overstating danger.
+I|005|hold|-|Secondary imperfect-roof caveat only fits worsening shelter and a separate mate question.
+@delivery.quiet-evidence
+E|005|hold|-|Generic payoff introduction cannot guarantee a meaningful quiet-board effect; split into guarded observed facts.
+A|005|retire|-|Position-specific consequence header is mechanical; direct proposition is better when available.
+I|005|retire|-|One detail worth mentioning is filler without a typed fact and does not distinguish the personality.
+@delivery.first-move-purpose
+E|002|retire|-|Talking about notation is meta-commentary rather than teaching; use actual effect directly.
+E|003|hold|-|Feature-to-study wrapper has value only if payoff is an independently verified present board fact.
+E|004|hold|-|Payoff can be conditional or actual; need separate projection before reuse.
+A|001|hold|-|Useful direct goal but raw move/payoff slots can leak notation and hypothetical outcome.
+A|004|hold|-|Importance must be backed by relevance selection rather than generic wrapper.
+U|001|hold|-|Raw move colon payoff is a compact technical label, not natural prose; typed effect needed.
+U|003|retire|-|Note after move adds no meaning and leaks move notation; concise proposition preferred.
+U|004|hold|-|After move can misstate hypothetical payoff as actual; require actual event clause.
+I|002|retire|-|Discusses notation rather than chess and is longer than the lesson.
+I|003|hold|-|Question about contribution could be useful if the response is concrete; await scoped clause.
+I|004|retire|-|Useful detail header has no distinct personality or lesson without the raw payoff.
+I|005|retire|-|Joke about making speeches delays the actual lesson and relies on raw notation.

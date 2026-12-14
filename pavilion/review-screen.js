@@ -1,4 +1,6 @@
+import { installedEditorialBank } from './coach-editorial-installation.js';
 import { inspectCoach } from './coach-inspector.js';
+import { conversationalCoach, conversationalExplanation, safeProse } from './coach-language.js';
 import { currentOpenings } from './openings.js';
 import { reviewNarrative } from './review-narrative.js';
 import { displayFortune } from './fortune.js';
@@ -132,7 +134,10 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
     caption.append(node('strong', '', momentName(entry, tiles[entry.index - 1])), node('small', '', label));
     const arrow = node('span', 'review-moment-arrow');
     arrow.innerHTML = seal('right');
-    const coach = coachHighlight(entry, tiles[index - 1], entry === swing, viewer, personality);
+    const move = tiles[index - 1];
+    let coach = coachHighlight(entry, move, entry === swing, viewer, personality);
+    if (coach && plainCoachPreview && !safeProse(coach))
+      coach = conversationalCoach({ text: coach, personality }, { move, entry, viewer, previous: tiles[index - 2] }).text;
     if (coach) choice.title = coach;
     choice.append(gradeBadge(reviewGrade(entry)), caption, arrow);
     choice.dataset.reviewIndex = entry.index;
@@ -143,10 +148,11 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
   overviewText.append(overview);
   const summaryNote = coachSummary(report.entries, headers, tiles, personality);
   const coachParagraph = id('review-coach-summary');
-  coachParagraph.textContent = summaryNote?.text ?? '';
+  const summaryText = summaryNote?.text ?? '';
+  coachParagraph.textContent = plainCoachPreview && !safeProse(summaryText) ? '' : summaryText;
   coachParagraph.dataset.coachScenario = summaryNote?.scenario ?? summaryNote?.id ?? '';
   coachParagraph.dataset.coachVariant = summaryNote?.id ?? '';
-  coachParagraph.hidden = !summaryNote;
+  coachParagraph.hidden = !coachParagraph.textContent;
   if (summaryNote?.trace) inspectCoach(coachParagraph, summaryNote.trace);
   id('review-result').replaceChildren(overviewText);
   const highlights = node('section', 'review-highlights');
@@ -209,15 +215,32 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
   summary.replaceChildren(highlights, ...(timeline.childNodes.length ? [timeline] : []), breakdown, metrics, phases);
 }
 
-export function drawMoveGrade(entry, move, preview, dialogue) {
+const coachLanguage = import.meta.env.DEV && typeof location !== 'undefined' &&
+  new URLSearchParams(location.search).get('coach-language');
+export const editorialCoachPreview = coachLanguage === 'bible51';
+export const plainCoachPreview = Boolean(installedEditorialBank) || coachLanguage === 'plain' || editorialCoachPreview;
+
+export function drawMoveGrade(entry, move, preview, dialogue, context) {
+  const explanation = plainCoachPreview && context?.explanation;
+  if (explanation) dialogue = conversationalExplanation(dialogue, explanation, { ...context, entry });
+  else if (plainCoachPreview) dialogue = conversationalCoach(dialogue, { ...context, move, entry,
+    branch: preview === 'experiment' ? 'experimental' : 'recorded' });
+  const editorial = plainCoachPreview && context?.editorial;
+  if (editorial && safeProse(editorial.text)) {
+    const { text, id, scenario, ...proof } = editorial;
+    dialogue = { ...dialogue, text, id, scenario, trace: { ...dialogue?.trace, rendered: text,
+      editorial: { ...proof, id, scenario } } };
+  }
   const panel = id('review-selection');
   const label = move ? reviewGrade(entry) ?? 'Unrated' : null;
   const score = entry?.played?.score;
   const shown = move;
   const reason = dialogue?.text;
-  const key = JSON.stringify([preview,label, move?.before, shown?.san, score, reason, dialogue?.personality, dialogue?.events, dialogue?.absence, dialogue?.trace?.episode, dialogue?.trace?.viewer]);
+  const key = JSON.stringify([preview,label, move?.before, shown?.san, score, reason, dialogue?.personality, dialogue?.events, dialogue?.absence, dialogue?.trace?.episode, dialogue?.trace?.viewer, editorial?.id, editorial?.ordinaryId,
+    explanation && [explanation.source, explanation.step, explanation.moves.map(tile => tile.lan)]]);
   if (panel.dataset.key === key) return;
   panel.dataset.key = key;
+  const focusedStep = panel.contains(document.activeElement) && document.activeElement.dataset.explainStep;
   panel.replaceChildren();
   const coach = node('div', 'review-coach');
   const message = node('div', 'review-callout');
@@ -237,13 +260,24 @@ export function drawMoveGrade(entry, move, preview, dialogue) {
     title.append(number);
   }
   message.append(title);
+  if (import.meta.env.DEV && editorial?.activation === 'development-only')
+    message.append(node('small', 'review-editorial-status', 'Unapproved editorial preview'));
   if (reason) {
     const text = node('p', 'grade-reason', reason);
     text.dataset.coachScenario = dialogue.scenario;
     text.dataset.coachVariant = dialogue.id;
     text.dataset.coachPersonality = dialogue.personality;
+    if (editorial) {
+      text.dataset.coachFingerprint = editorial.fingerprint;
+      text.dataset.coachProjection = editorial.projection;
+      text.dataset.coachEvidence = editorial.evidenceId;
+      text.dataset.coachRowFingerprint = editorial.rowFingerprint;
+      if (editorial.catalogueFingerprint) text.dataset.coachCatalogue = editorial.catalogueFingerprint;
+      if (editorial.ordinaryId) text.dataset.ordinaryVariant = editorial.ordinaryId;
+    }
     message.append(text);
   }
+  if (explanation) message.append(explanationLine(explanation));
   coach.append(message);
   panel.append(coach);
   inspectCoach(panel, dialogue?.trace);
@@ -252,6 +286,27 @@ export function drawMoveGrade(entry, move, preview, dialogue) {
     event.dataset.coachScenario = item.scenario;
     panel.append(event);
   }
+  if (focusedStep) panel.querySelector('[data-explain-step="' + focusedStep + '"]')?.focus({ preventScroll: true });
+}
+
+function explanationLine({ moves, source, step, seek }) {
+  const evidence = node('section', 'review-explain-evidence');
+  const label = { recorded: 'Played line', illustration: 'Possible continuation', alternative: 'Alternative line', experimental: 'Experimental move' }[source];
+  const title = node('h4', '', label);
+  const line = node('div', 'review-explain-moves');
+  for (const [index, move] of moves.entries()) {
+    const numbered = move.color === 'w' || index === 0;
+    const number = move.before.split(' ')[5] + (move.color === 'w' ? '.' : '…');
+    const action = node('button', 'button mono', numbered ? number + ' ' + move.san : move.san);
+    action.type = 'button';
+    action.dataset.explainStep = index + 1;
+    if (index + 1 === step) action.setAttribute('aria-current', 'step');
+    if (source === 'experimental') action.disabled = true;
+    else action.addEventListener('click', () => seek(index + 1));
+    line.append(action);
+  }
+  evidence.append(title, line);
+  return evidence;
 }
 
 let reviewPlot;
@@ -357,9 +412,10 @@ export function drawVariationNotice(state, move, mode) {
   if (state === 'loading') live.append(node('span', 'variation-spinner'));
   const title = state === 'loading' ? 'Analysing your move…' : state === 'failed' ? 'Analysis interrupted' :
     state === 'insufficient' ? 'Insufficient evidence' : mode === 'retry' ? 'Try another move' : 'Explore this position';
-  const detail = state === 'loading' ? move.san + ' · Comparing legal alternatives' :
+  const detail = state === 'loading' ? (plainCoachPreview ? 'Comparing legal alternatives.' : move.san + ' · Comparing legal alternatives') :
     state === 'failed' ? 'The variation is still available. Retry the search or play another move.' :
-      state === 'insufficient' ? 'The search did not find a reliable comparison for ' + move.san + '.' :
+      state === 'insufficient' ? (plainCoachPreview ? 'The search did not find a reliable comparison for this move.' :
+      'The search did not find a reliable comparison for ' + move.san + '.') :
         'Play a legal move for either side, or resume the original review.';
   const text = node('div');
   text.append(node('h3', 'grade-heading', title), node('p', 'grade-reason', detail));

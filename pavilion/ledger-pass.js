@@ -1,11 +1,23 @@
 import { sacrificeLedger } from './tile-ledger.js';
 import { classifyTile, expectedScore, fortuneLoss, fortuneValue } from './fortune.js';
-import {decisionProof, immediateDanger, investment, reliable, legalLine} from './decision-proof.js';
+import {discoveredResource, decisionProof, immediateDanger, investment, reliable, legalLine} from './decision-proof.js';
 import { tileCode } from './hand.js';
 import { offerRoots } from './tile-offers.js';
 import { readWind } from './open-wall.js';
 
-export const ledgerMethod = '5.0-decision-proof';
+export const ledgerMethod = '5.1-connected-resources';
+
+// New rare grades require a direct, unrestricted and complete comparison.
+// Production passes the requested width so a partial search cannot qualify.
+function comparableResource(meta, lines, requested) {
+  const { move } = meta;
+  return !meta.book && lines.length >= 2 && lines.length === requested &&
+    new Set(lines.map(line => line.pv[0])).size === lines.length &&
+    lines.every((line, i) => reliable(line, 16) && line.depth === lines[0].depth &&
+      line.rank === i + 1 && !line.partial && legalLine(move.before, line) &&
+      (!i || fortuneValue(lines[i-1].score) >= fortuneValue(line.score))) &&
+    lines[0].pv[0] === move.lan;
+}
 
 const budgets = {
   fast: [70, 13, 290, .24],
@@ -33,7 +45,7 @@ function materialEdge(fen, line) {
   return line?.pv.length >= 2 ? readWind(fen, line.pv, Math.min(6, line.pv.length - line.pv.length % 2)).material : 0;
 }
 
-export function rateLedger(meta, options, reply, verified = false, unrestricted = true) {
+export function rateLedger(meta, options, reply, verified = false, unrestricted = true, requested = options?.length) {
   const { move, legalMoves, terminal, phase, book, index, sparse, rating } = meta;
   const code = tileCode(move);
   let best = options?.[0];
@@ -70,7 +82,15 @@ export function rateLedger(meta, options, reply, verified = false, unrestricted 
   const supported=verified && sound && proof && !(best.rank>1) && reliable(best,15) && reliable(second,15) && legalLine(move.before,second) && second.depth===best.depth &&
     (best.pv[0]!==code || unrestricted && second.pv[0]!==code && fortuneLoss(best.score,second.score)>=115);
   const mechanism=supported && investment(move.before,played);
-  const exceptional=Boolean(mechanism && (!decided ||
+  const eligible = () => verified && matched && unrestricted && !terminal && legalMoves > 1 &&
+    comparableResource(meta, options, requested);
+  if (!witness.resource && needsProof && sound && best === direct && runner &&
+      best.score.type === 'cp' && runner.score.type === 'cp' && !decided &&
+      fortuneLoss(best.score, runner.score) >= 125 && beforeChance - expectedScore(runner.score, rating) >= .12 &&
+      move.captured && !(meta.previous?.captured && meta.previous.to === move.to) &&
+      eligible() && discoveredResource(move)) witness.resource = 'capture-and-discovered-threat';
+  const exceptional=Boolean(mechanism && (mechanism === 'forced-king-decoy' ?
+    best === direct && second.score.type === 'cp' && second.score.value < 350 && eligible() : !decided ||
     mechanism==='opened-line-recovery' && fortuneValue(best.score)<500 ||
     mechanism==='forced-clearance' && second.score.type==='cp' && second.score.value<350));
   const playedMaterial=compared && !decided && best.pv[0]!==code?materialEdge(move.before,played):0;
@@ -96,24 +116,57 @@ export function rateLedger(meta, options, reply, verified = false, unrestricted 
     sacrificeCandidate: Boolean(proof || naturalOffer), weight, decided,
     alternativeCount: options?.length ?? 0, constrained: !unrestricted,
     separation, ...(label === 'Great' && { runnerUp: options[1] }),
-    exceptional, matched:matched&&!played?.legalProof, exact };
+    exceptional, matched:matched&&!played?.legalProof, exact,
+    playedSource: terminal ? 'terminal-board' : played?.legalProof ? 'legal-mate-reply'
+      : direct ? 'root-search' : played ? 'reconstructed-child' : 'unavailable' };
+}
+
+// The scheduler version invalidates derived in-session/engine-cache reports,
+// while compatible saved snapshots remain available until explicitly reanalysed.
+export const verificationMethod = '3-bounded-followup';
+
+export function verificationAllowance(time, manual = false) {
+  let remaining = time * (manual ? 2 : 1) + Math.min(430, time);
+  return requested => {
+    const granted = Math.min(remaining, requested);
+    remaining -= granted;
+    return granted;
+  };
+}
+
+export function verificationPriority(entry) {
+  if (entry.exact) return { priority: 0, reason: 'exact' };
+  if (entry.verifyDanger || entry.immediateMate || entry.best?.score.type === 'mate' && entry.best.score.value === 1)
+    return { priority: 15, reason: 'mate-danger' };
+  if (entry.verifyGain) return { priority: 8, reason: 'conversion-loss' };
+  if (entry.verifyChoice) return { priority: 4, reason: 'exceptional-choice' };
+  if (entry.label === 'Book') return { priority: 0, reason: 'book' };
+  if (entry.sacrificeCandidate) return { priority: 9, reason: 'investment' };
+  if (entry.label === 'Unrated') return { priority: 12, reason: 'insufficient-comparison' };
+  if (entry.decided) return { priority: 0, reason: 'decided' };
+  if (entry.best?.score.type === 'mate' || entry.played?.score.type === 'mate')
+    return { priority: 10, reason: 'mate-score' };
+
+  const severity = { Blunder: 7, Miss: 7, Mistake: 5, Inaccuracy: 3, Great: 3 }[entry.label] ?? 0;
+  if (!entry.matched && reliable(entry.best, 0) && reliable(entry.played, 0) &&
+      entry.best.score.type === 'cp' && entry.played.score.type === 'cp') {
+    const gap = fortuneValue(entry.best.score) - fortuneValue(entry.played.score);
+    if (gap >= 45) return { priority: severity + 4, reason: 'unmatched-loss', gap };
+    if (gap <= -45) return { priority: severity + 4, reason: 'inconsistent-scores', gap };
+  }
+  return { priority: severity, reason: severity ? 'grade-severity' : 'routine' };
 }
 
 export function ledgerPriority(entry) {
-  if (entry.exact) return 0;
-  if(entry.verifyDanger || entry.immediateMate || entry.best?.score.type==='mate' && entry.best.score.value===1)return 15;
-  if(entry.verifyGain)return 8;
-  if(entry.verifyChoice)return 4;
-  if (entry.label === 'Book') return 0;
-  if (entry.sacrificeCandidate) return 9;
-  if (entry.label === 'Unrated') return 12;
-  if (entry.decided) return 0;
-  if (entry.best?.score.type === 'mate' || entry.played?.score.type === 'mate') return 10;
-  const severity = { Blunder: 7, Miss: 7, Mistake: 5, Inaccuracy: 3, Great: 3 }[entry.label] ?? 0;
-  const gap = (entry.played && entry.best) ? fortuneValue(entry.played.score) - fortuneValue(entry.best.score) : 0;
-  return severity + (!entry.matched && gap >= 45 ? 4 : 0);
+  return verificationPriority(entry).priority;
 }
 
+export function verificationCandidates(entries, share) {
+  return entries.map((entry, index) => ({ index, ...verificationPriority(entry) }))
+    .filter(entry => entry.priority > 0)
+    .sort((a, b) => b.priority - a.priority || a.index - b.index)
+    .slice(0, Math.max(4, Math.ceil(entries.length * share)));
+}
 
 export function confirmMatingRuns(entries) {
   const changes = new Map();
@@ -121,7 +174,8 @@ export function confirmMatingRuns(entries) {
     const mistake = entries[index];
     const before = mistake.best?.score;
     const after = mistake.played?.score;
-    if (mistake.label==='Forced' || mistake.immediateMate || mistake.best?.bound || mistake.played?.bound ||
+    if (['Forced','Brilliant','Great'].includes(mistake.label) || mistake.beforeChance < .12 ||
+        mistake.provisional || mistake.matched === false || mistake.immediateMate || mistake.best?.bound || mistake.played?.bound ||
         before?.bound || after?.bound || before?.type !== 'cp' || Math.abs(before.value) > 125 ||
         after?.type !== 'mate' || after.value < -3 || after.value >= -1) continue;
     const distance = -after.value;

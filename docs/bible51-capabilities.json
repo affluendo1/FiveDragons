@@ -1,0 +1,1524 @@
+{
+  "contract": "bible51-editorial-contract/0.1",
+  "revision": 9,
+  "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
+  "routes": [
+    {
+      "scenario": "tactical.fork",
+      "surface": "ordinary",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "primary",
+      "scope": "geometric",
+      "required": [
+        "attacker_np",
+        "targets_np"
+      ],
+      "optional": [],
+      "claims": [
+        "fork-geometry"
+      ],
+      "source": [
+        "pavilion/coach-semantics.js#coachProposition",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "fork-ordinary:positive"
+      ],
+      "negativeFixtures": [
+        "fork-ordinary:negative"
+      ]
+    },
+    {
+      "scenario": "tactical.fork",
+      "surface": "experimental",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "primary",
+      "scope": "geometric",
+      "required": [
+        "attacker_np",
+        "targets_np"
+      ],
+      "optional": [],
+      "claims": [
+        "fork-geometry"
+      ],
+      "source": [
+        "pavilion/coach-semantics.js#coachProposition",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "fork-experimental:positive"
+      ],
+      "negativeFixtures": [
+        "fork-experimental:negative"
+      ]
+    },
+    {
+      "scenario": "mate.checkmate",
+      "surface": "ordinary",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "primary",
+      "scope": "verified",
+      "required": [
+        "current_event_clause"
+      ],
+      "optional": [],
+      "claims": [
+        "checkmate-on-board"
+      ],
+      "source": [
+        "pavilion/coach-semantics.js#coachProposition",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "mate-ordinary:positive"
+      ],
+      "negativeFixtures": [
+        "mate-ordinary:negative"
+      ]
+    },
+    {
+      "scenario": "mate.checkmate",
+      "surface": "experimental",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "primary",
+      "scope": "verified",
+      "required": [
+        "current_event_clause"
+      ],
+      "optional": [],
+      "claims": [
+        "checkmate-on-board"
+      ],
+      "source": [
+        "pavilion/coach-semantics.js#coachProposition",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "mate-experimental:positive"
+      ],
+      "negativeFixtures": [
+        "mate-experimental:negative"
+      ]
+    },
+    {
+      "scenario": "position.central-control",
+      "surface": "ordinary",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "primary",
+      "scope": "geometric",
+      "required": [
+        "verified_observation_clause"
+      ],
+      "optional": [],
+      "claims": [
+        "new-central-coverage-or-occupation"
+      ],
+      "source": [
+        "pavilion/coach-positional-evidence.js#positionalWitness",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "centre-ordinary:positive"
+      ],
+      "negativeFixtures": [
+        "centre-ordinary:negative"
+      ]
+    },
+    {
+      "scenario": "promotion.passed-pawn",
+      "surface": "ordinary",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "primary",
+      "scope": "geometric",
+      "required": [
+        "verified_observation_clause"
+      ],
+      "optional": [],
+      "claims": [
+        "passed-pawn-on-board"
+      ],
+      "source": [
+        "pavilion/coach-positional-evidence.js#positionalWitness",
+        "pavilion/coach-semantics.js#naturalCoachArguments"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "passer-ordinary:positive"
+      ],
+      "negativeFixtures": [
+        "passer-ordinary:negative"
+      ]
+    },
+    {
+      "scenario": "delivery.coaching-absence",
+      "surface": "ordinary-announcement",
+      "voices": [
+        "uninterested"
+      ],
+      "slot": "primary",
+      "scope": "unresolved",
+      "required": [],
+      "optional": [],
+      "claims": [
+        "coach-state"
+      ],
+      "source": [
+        "pavilion/coach-dialogue.js#planCoachReview"
+      ],
+      "status": "blocked",
+      "positiveFixtures": [
+        "legacy-absence:positive"
+      ],
+      "negativeFixtures": [
+        "legacy-absence:negative"
+      ]
+    },
+    {
+      "scenario": "position.central-control",
+      "surface": "ordinary",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "primary",
+      "scope": "geometric",
+      "required": [
+        "piece_np"
+      ],
+      "optional": [],
+      "claims": [
+        "pawn-gains-central-attack"
+      ],
+      "source": [
+        "scripts/bible51-candidate.mjs#projectFixture"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "c2-central-pawn-advance:positive"
+      ],
+      "negativeFixtures": [
+        "c2-central-pawn-advance:negative"
+      ]
+    },
+    {
+      "scenario": "delivery.first-move-purpose",
+      "surface": "ordinary",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "reaction",
+      "scope": "legal",
+      "required": [],
+      "optional": [],
+      "claims": [
+        "immediate-recapture"
+      ],
+      "source": [
+        "pavilion/piece-history.js#evidenceAt"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "recapture-ordinary:positive"
+      ],
+      "negativeFixtures": [
+        "recapture-ordinary:negative"
+      ]
+    },
+    {
+      "scenario": "delivery.first-move-purpose",
+      "surface": "experimental",
+      "voices": [
+        "enthusiastic",
+        "analytical",
+        "uninterested",
+        "uninterested-but-interested"
+      ],
+      "slot": "reaction",
+      "scope": "legal",
+      "required": [],
+      "optional": [],
+      "claims": [
+        "immediate-recapture"
+      ],
+      "source": [
+        "pavilion/piece-history.js#evidenceAt"
+      ],
+      "status": "supported",
+      "positiveFixtures": [
+        "recapture-experimental:positive"
+      ],
+      "negativeFixtures": [
+        "recapture-experimental:negative"
+      ]
+    }
+  ],
+  "previewProofs": [
+    {
+      "fixtures": [
+        "comparative-5",
+        "comparative-17"
+      ],
+      "fact": "new-defender",
+      "scope": "conditional",
+      "proof": "The moved piece adds a guard to a named pawn and can recapture after a legally replayed capture. The prior guard count and central or advanced pawn status are checked separately."
+    },
+    {
+      "fixtures": [
+        "comparative-27",
+        "comparative-28"
+      ],
+      "fact": "possible-fork or alternative-fork",
+      "scope": "conditional, with separate engine-supported preference",
+      "proof": "Replay the relevant move at its own root and check two distinct new targets. A same-depth, unrestricted and replayable direct score pair with a sufficient gap is required for the preference claim."
+    },
+    {
+      "fixtures": [
+        "comparative-34"
+      ],
+      "fact": "lost-defence",
+      "scope": "geometric with legal capture witness",
+      "proof": "Verify the moved piece was the sole guard, no guard remains and the opposing piece has a legal capture. Availability carries no claim that the opponent must take."
+    },
+    {
+      "fixtures": [
+        "comparative-35",
+        "comparative-36",
+        "comparative-37"
+      ],
+      "fact": "capture and persistent-queen-attacks",
+      "scope": "legal capture with separately geometric pressure",
+      "proof": "Identify newly opened and direct attacks by identity, verify surviving pre-existing attacks across the bishop move and keep the first queen capture separate from net material."
+    },
+    {
+      "fixtures": [
+        "comparative-40"
+      ],
+      "fact": "recorded-queen-exchange",
+      "scope": "observed-interval, Explain only",
+      "proof": "Require four recorded captures through the endpoint and verify the last capture removes the original queen-taker by stable identity. Calculate signed material over that interval and replay its four moves. Reject an incomplete prefix, promotion or experimental continuation."
+    }
+  ],
+  "previewProofTests": [
+    "tests/connected-coach.test.js",
+    "tests/connected-evidence.test.js",
+    "scripts/connected-review-baseline.py"
+  ],
+  "unlisted": "evidence-needed or adapter-needed, subject to route review",
+  "fixtures": "tests/bible51.test.js",
+  "activation": "disabled",
+  "revisionNotes": "Revision 7 adds a fingerprint-bound development Game Review preview with separate proof adapters. Candidate statuses and production eligibility stay bound to the original exchange and approval gates. Revision 8 adds paired Conversational.1 runtime proof profiles with exact Explain fixtures. The exchange inspector routes remain unchanged. Revision 9 adds guarded Explain intensity, retained pawn guards, first bishop support and a recorded-only ordinary acknowledgement profile.",
+  "developmentPreview": {
+    "amendment": {
+      "group": "defend-the-priest",
+      "projection": "defend-the-priest",
+      "branch": "recorded",
+      "classification": ["Best", "Excellent", "Good", "Book", "Inaccuracy", "Mistake", "Blunder", "Unrated"],
+      "fallback": true,
+      "explain": "independent-played-position",
+      "claims": ["legal-quiet-relocation", "reply-side-to-move", "no-supported-ordinary-line"],
+      "ordinaryFixtures": ["defend-the-priest:positive", "defend-the-priest:negative"]
+    },
+    "contract": "bible51-game-review-preview/1",
+    "exchangeSha256": "6cba366fc012702e53e076e2a9ff3f5190a99466eacfbdb06f7f2a0e4de10836",
+    "matrixSha256": "dd462d62ca0c7cfd61d04027c3082c4bbb570fb7854553b1300a10768a5c7c06",
+    "positiveNegativeFixtures": "tests/bible51-integrated.test.js",
+    "profiles": [
+      {
+        "group": "0",
+        "projection": "fork",
+        "ordinaryFixtures": [
+          "fork-ordinary:positive",
+          "fork-ordinary:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "tactical.fork",
+        "surface": "ordinary",
+        "claims": [
+          "fork-geometry"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-000:positive",
+            "c4-explain-000:negative"
+          ]
+        ]
+      },
+      {
+        "group": "1",
+        "projection": "fork",
+        "ordinaryFixtures": [
+          "fork-experimental:positive",
+          "fork-experimental:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "tactical.fork",
+        "surface": "experimental",
+        "claims": [
+          "fork-geometry"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-001:positive",
+            "c4-explain-001:negative"
+          ]
+        ]
+      },
+      {
+        "group": "2",
+        "projection": "checkmate",
+        "ordinaryFixtures": [
+          "mate-ordinary:positive",
+          "mate-ordinary:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "mate.checkmate",
+        "surface": "ordinary",
+        "claims": [
+          "checkmate-on-board"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-002:positive",
+            "c4-explain-002:negative"
+          ]
+        ]
+      },
+      {
+        "group": "3",
+        "projection": "checkmate",
+        "ordinaryFixtures": [
+          "mate-experimental:positive",
+          "mate-experimental:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "mate.checkmate",
+        "surface": "experimental",
+        "claims": [
+          "checkmate-on-board"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-003:positive",
+            "c4-explain-003:negative"
+          ]
+        ]
+      },
+      {
+        "group": "4",
+        "projection": "absolute-pin",
+        "ordinaryFixtures": [
+          "legacy-tactical.absolute-pin:positive",
+          "legacy-tactical.absolute-pin:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "tactical.absolute-pin",
+        "surface": "ordinary",
+        "claims": [
+          "absolute-pin"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-004:positive",
+            "c4-explain-004:negative"
+          ]
+        ]
+      },
+      {
+        "group": "5",
+        "projection": "relative-pin",
+        "ordinaryFixtures": [
+          "legacy-tactical.relative-pin:positive",
+          "legacy-tactical.relative-pin:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "tactical.relative-pin",
+        "surface": "ordinary",
+        "claims": [
+          "relative-pin"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-005:positive",
+            "c4-explain-005:negative"
+          ]
+        ]
+      },
+      {
+        "group": "7",
+        "projection": "skewer",
+        "ordinaryFixtures": [
+          "legacy-tactical.skewer:positive",
+          "legacy-tactical.skewer:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "tactical.skewer",
+        "surface": "ordinary",
+        "claims": [
+          "skewer"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-007:positive",
+            "c4-explain-007:negative"
+          ]
+        ]
+      },
+      {
+        "group": "8",
+        "projection": "discovered-attack",
+        "ordinaryFixtures": [
+          "legacy-recorded:positive",
+          "legacy-recorded:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "tactical.discovered-attack",
+        "surface": "ordinary",
+        "claims": [
+          "ray"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-009:positive",
+            "c4-explain-009:negative"
+          ]
+        ]
+      },
+      {
+        "group": "9",
+        "projection": "discovered-attack",
+        "ordinaryFixtures": [
+          "legacy-recorded:positive",
+          "legacy-recorded:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "tactical.discovered-attack",
+        "surface": "ordinary",
+        "claims": [
+          "ray"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-009:positive",
+            "c4-explain-009:negative"
+          ]
+        ]
+      },
+      {
+        "group": "10",
+        "projection": "discovered-check",
+        "ordinaryFixtures": [
+          "legacy-tactical.discovered-check:positive",
+          "legacy-tactical.discovered-check:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "tactical.discovered-check",
+        "surface": "ordinary",
+        "claims": [
+          "discovered-check"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-010:positive",
+            "c4-explain-010:negative"
+          ]
+        ]
+      },
+      {
+        "group": "13",
+        "projection": "interposition",
+        "ordinaryFixtures": [
+          "legacy-tactical.interposition:positive",
+          "legacy-tactical.interposition:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "tactical.interposition",
+        "surface": "ordinary",
+        "claims": [
+          "interposition"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-014:positive",
+            "c4-explain-014:negative"
+          ]
+        ]
+      },
+      {
+        "group": "14",
+        "projection": "interposition",
+        "ordinaryFixtures": [
+          "legacy-tactical.interposition:positive",
+          "legacy-tactical.interposition:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "tactical.interposition",
+        "surface": "ordinary",
+        "claims": [
+          "interposition"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-014:positive",
+            "c4-explain-014:negative"
+          ]
+        ]
+      },
+      {
+        "group": "35",
+        "projection": "passed-pawn",
+        "ordinaryFixtures": [
+          "passer-ordinary:positive",
+          "passer-ordinary:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "promotion.passed-pawn",
+        "surface": "ordinary",
+        "claims": [
+          "passed-pawn-on-board"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-035:positive",
+            "c4-explain-035:negative"
+          ]
+        ]
+      },
+      {
+        "group": "38",
+        "projection": "central-control",
+        "ordinaryFixtures": [
+          "centre-ordinary:positive",
+          "centre-ordinary:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "position.central-control",
+        "surface": "ordinary",
+        "claims": [
+          "new-central-coverage-or-occupation"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-038:positive",
+            "c4-explain-038:negative"
+          ]
+        ]
+      },
+      {
+        "group": "42",
+        "projection": "open-file",
+        "ordinaryFixtures": [
+          "legacy-position.open-file:positive",
+          "legacy-position.open-file:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "position.open-file",
+        "surface": "ordinary",
+        "claims": [
+          "open-file"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-042:positive",
+            "c4-explain-042:negative"
+          ]
+        ]
+      },
+      {
+        "group": "43",
+        "projection": "semi-open-file",
+        "ordinaryFixtures": [
+          "legacy-position.semi-open-file:positive",
+          "legacy-position.semi-open-file:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "position.semi-open-file",
+        "surface": "ordinary",
+        "claims": [
+          "semi-open-file"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-043:positive",
+            "c4-explain-043:negative"
+          ]
+        ]
+      },
+      {
+        "group": "50",
+        "projection": "block-passer",
+        "ordinaryFixtures": [
+          "legacy-defence.blockade-passer:positive",
+          "legacy-defence.blockade-passer:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "defence.blockade-passer",
+        "surface": "ordinary",
+        "claims": [
+          "blockade-passer"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-050:positive",
+            "c4-explain-050:negative"
+          ]
+        ]
+      },
+      {
+        "group": "51",
+        "projection": "opposition",
+        "ordinaryFixtures": [
+          "legacy-endgame.opposition:positive",
+          "legacy-endgame.opposition:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "endgame.opposition",
+        "surface": "ordinary",
+        "claims": [
+          "opposition"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-051:positive",
+            "c4-explain-051:negative"
+          ]
+        ]
+      },
+      {
+        "group": "53",
+        "projection": "stalemate",
+        "ordinaryFixtures": [
+          "legacy-defence.stalemate:positive",
+          "legacy-defence.stalemate:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "defence.stalemate",
+        "surface": "ordinary",
+        "claims": [
+          "draw"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-053:positive",
+            "c4-explain-053:negative"
+          ]
+        ]
+      },
+      {
+        "group": "54",
+        "projection": "dead-material",
+        "ordinaryFixtures": [
+          "legacy-defence.insufficient-material:positive",
+          "legacy-defence.insufficient-material:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "defence.insufficient-material",
+        "surface": "ordinary",
+        "claims": [
+          "draw"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-054:positive",
+            "c4-explain-054:negative"
+          ]
+        ]
+      },
+      {
+        "group": "108",
+        "projection": "castle",
+        "ordinaryFixtures": [
+          "comparative-25:positive",
+          "comparative-25:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "delivery.first-move-purpose",
+        "surface": "ordinary",
+        "claims": [
+          "castling-observed"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-108:positive",
+            "c4-explain-108:negative"
+          ]
+        ]
+      },
+      {
+        "group": "109",
+        "projection": "knight-recapture-pawn",
+        "ordinaryFixtures": [
+          "comparative-22:positive",
+          "comparative-22:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "delivery.first-move-purpose",
+        "surface": "ordinary",
+        "claims": [
+          "recorded-recapture"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-109:positive",
+            "c4-explain-109:negative"
+          ]
+        ]
+      },
+      {
+        "group": "110",
+        "projection": "bishop-recapture-knight",
+        "ordinaryFixtures": [
+          "comparative-24:positive",
+          "comparative-24:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "delivery.first-move-purpose",
+        "surface": "ordinary",
+        "claims": [
+          "recorded-recapture"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-110:positive",
+            "c4-explain-110:negative"
+          ]
+        ]
+      },
+      {
+        "group": "111",
+        "projection": "knight-captures-queen",
+        "ordinaryFixtures": [
+          "comparative-37:positive",
+          "comparative-37:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "delivery.first-move-purpose",
+        "surface": "ordinary",
+        "claims": [
+          "recorded-queen-capture"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-111:positive",
+            "c4-explain-111:negative"
+          ]
+        ]
+      },
+      {
+        "group": "112",
+        "projection": "capture-double-queen",
+        "ordinaryFixtures": [
+          "comparative-35:positive",
+          "comparative-35:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "delivery.quiet-evidence",
+        "surface": "ordinary",
+        "claims": [
+          "recorded-bishop-capture",
+          "new-double-queen-attack"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-112:positive",
+            "c4-explain-112:negative"
+          ]
+        ]
+      },
+      {
+        "group": "113",
+        "projection": "continued-queen-pressure",
+        "ordinaryFixtures": [
+          "comparative-36:positive",
+          "comparative-36:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "delivery.quiet-evidence",
+        "surface": "ordinary",
+        "claims": [
+          "persistent-double-queen-attack",
+          "new-rook-attack"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-113:positive",
+            "c4-explain-113:negative"
+          ]
+        ]
+      },
+      {
+        "group": "115",
+        "projection": "opens-bishop",
+        "ordinaryFixtures": [
+          "comparative-12:positive",
+          "comparative-12:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "position.development",
+        "surface": "ordinary",
+        "claims": [
+          "new-bishop-diagonal"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-115:positive",
+            "c4-explain-115:negative"
+          ]
+        ]
+      },
+      {
+        "group": "122",
+        "projection": "queen-abandons-bishop",
+        "ordinaryFixtures": [
+          "comparative-34:positive",
+          "comparative-34:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "delivery.quiet-evidence",
+        "surface": "ordinary",
+        "claims": [
+          "lost-guard",
+          "last-defender",
+          "legal-bishop-capture"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-122:positive",
+            "c4-explain-122:negative"
+          ]
+        ]
+      },
+      {
+        "group": "124",
+        "projection": "knight-development",
+        "ordinaryFixtures": [
+          "c2-develop-knight:positive",
+          "c2-develop-knight:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "position.development",
+        "surface": "ordinary",
+        "claims": [
+          "home-knight-developed",
+          "new-central-control"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-124:positive",
+            "c4-explain-124:negative"
+          ]
+        ]
+      },
+      {
+        "group": "125",
+        "projection": "bishop-access",
+        "ordinaryFixtures": [
+          "c2-bishop-ray-cleared:positive",
+          "c2-bishop-ray-cleared:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "position.development",
+        "surface": "ordinary",
+        "claims": [
+          "friendly-pawn-clears-bishop-ray",
+          "new-bishop-access"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-125:positive",
+            "c4-explain-125:negative"
+          ]
+        ]
+      },
+      {
+        "group": "126",
+        "projection": "central-pawn-advance",
+        "ordinaryFixtures": [
+          "c2-central-pawn-advance:positive",
+          "c2-central-pawn-advance:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "position.central-control",
+        "surface": "ordinary",
+        "claims": [
+          "pawn-gains-central-attack"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-126:positive",
+            "c4-explain-126:negative"
+          ]
+        ]
+      },
+      {
+        "group": "129",
+        "projection": "abandoned-defender",
+        "ordinaryFixtures": [
+          "c2-last-guard-lost:positive",
+          "c2-last-guard-lost:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "delivery.quiet-evidence",
+        "surface": "ordinary",
+        "claims": [
+          "last-guard-abandoned",
+          "legal-target-capture"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-129:positive",
+            "c4-explain-129:negative"
+          ]
+        ]
+      },
+      {
+        "group": "130",
+        "projection": "rook-open-entry",
+        "ordinaryFixtures": [
+          "c2-rook-open-entry:positive",
+          "c2-rook-open-entry:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed"
+        ],
+        "scenario": "position.open-file",
+        "surface": "ordinary",
+        "claims": [
+          "rook-enters-open-file",
+          "new-rook-access"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-130:positive",
+            "c4-explain-130:negative"
+          ]
+        ]
+      },
+      {
+        "group": "recapture",
+        "projection": "recapture",
+        "ordinaryFixtures": [
+          "recapture-ordinary:positive",
+          "recapture-ordinary:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed",
+          "evidence-needed"
+        ],
+        "scenario": "delivery.first-move-purpose",
+        "surface": "ordinary",
+        "claims": [
+          "immediate-recapture"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-recapture-explain-prose:positive",
+            "c4-recapture-explain-prose:negative"
+          ]
+        ]
+      },
+      {
+        "group": "new-v5.1.delivery.first-move-purpose.enthusiastic.experimental.c4-recapture-2",
+        "projection": "recapture",
+        "ordinaryFixtures": [
+          "recapture-experimental:positive",
+          "recapture-experimental:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed",
+          "evidence-needed"
+        ],
+        "scenario": "delivery.first-move-purpose",
+        "surface": "experimental",
+        "claims": [
+          "immediate-recapture"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c5-pair-294:positive",
+            "c5-pair-294:negative"
+          ]
+        ]
+      },
+      {
+        "group": "106",
+        "projection": "develops-and-defends-pawn",
+        "ordinaryFixtures": [
+          "comparative-5:positive",
+          "comparative-5:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed",
+          "evidence-needed"
+        ],
+        "scenario": "delivery.quiet-evidence",
+        "surface": "ordinary",
+        "claims": [
+          "new-friendly-pawn-guard"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-106:positive",
+            "c4-explain-106:negative"
+          ]
+        ]
+      },
+      {
+        "group": "107",
+        "projection": "extra-pawn-guard",
+        "ordinaryFixtures": [
+          "comparative-17:positive",
+          "comparative-17:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed",
+          "evidence-needed"
+        ],
+        "scenario": "delivery.quiet-evidence",
+        "surface": "ordinary",
+        "claims": [
+          "extra-friendly-pawn-guard"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-107:positive",
+            "c4-explain-107:negative"
+          ]
+        ]
+      },
+      {
+        "group": "132",
+        "projection": "king-support",
+        "ordinaryFixtures": [
+          "c2-king-covers-pawn:positive",
+          "c2-king-covers-pawn:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed",
+          "evidence-needed"
+        ],
+        "scenario": "endgame.king-support",
+        "surface": "ordinary",
+        "claims": [
+          "king-new-friendly-pawn-guard",
+          "endgame-context"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-explain-132:positive",
+            "c4-explain-132:negative"
+          ]
+        ]
+      },
+      {
+        "group": "forced-king",
+        "projection": "forced-king",
+        "ordinaryFixtures": [
+          "c4-forced-king-ordinary:positive",
+          "c4-forced-king-ordinary:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed",
+          "evidence-needed"
+        ],
+        "scenario": "grade.forced",
+        "surface": "ordinary",
+        "claims": [
+          "final-forced",
+          "only-legal-king-move",
+          "in-check"
+        ],
+        "classification": "Forced",
+        "explainFixtureSets": [
+          [
+            "c4-forced-king-explain-prose:positive",
+            "c4-forced-king-explain-prose:negative"
+          ]
+        ]
+      },
+      {
+        "group": "connected-rooks",
+        "projection": "connected-rooks",
+        "ordinaryFixtures": [
+          "c4-connected-rooks-ordinary:positive",
+          "c4-connected-rooks-ordinary:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed",
+          "evidence-needed"
+        ],
+        "scenario": "position.connected-rooks",
+        "surface": "ordinary",
+        "claims": [
+          "new-rook-connection"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c4-connected-rooks-explain-prose:positive",
+            "c4-connected-rooks-explain-prose:negative"
+          ]
+        ]
+      },
+      {
+        "group": "c5-bishop-development",
+        "projection": "bishop-development",
+        "ordinaryFixtures": [
+          "c5-bishop-development-ordinary:positive",
+          "c5-bishop-development-ordinary:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed",
+          "evidence-needed"
+        ],
+        "scenario": "position.development",
+        "surface": "ordinary",
+        "claims": [
+          "home-bishop-developed",
+          "new-friendly-pawn-guard"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c5-bishop-development-explain-prose:positive",
+            "c5-bishop-development-explain-prose:negative"
+          ]
+        ]
+      },
+      {
+        "group": "c5-king-approach",
+        "projection": "king-approaches-passer",
+        "ordinaryFixtures": [
+          "c5-king-approach-ordinary:positive",
+          "c5-king-approach-ordinary:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed",
+          "evidence-needed"
+        ],
+        "scenario": "endgame.king-activity",
+        "surface": "ordinary",
+        "claims": [
+          "king-approaches-enemy-passer"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c5-king-approach-explain-prose:positive",
+            "c5-king-approach-explain-prose:negative"
+          ]
+        ]
+      },
+      {
+        "group": "c5-new-pawn-guard",
+        "projection": "new-pawn-guard",
+        "ordinaryFixtures": [
+          "c5-new-pawn-guard-ordinary:positive",
+          "c5-new-pawn-guard-ordinary:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed",
+          "evidence-needed"
+        ],
+        "scenario": "delivery.quiet-evidence",
+        "surface": "ordinary",
+        "claims": [
+          "new-pawn-guard-of-friendly-pawn"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c5-new-pawn-guard-explain-prose:positive",
+            "c5-new-pawn-guard-explain-prose:negative"
+          ]
+        ]
+      },
+      {
+        "group": "c5-promotion-check",
+        "projection": "promotion-check",
+        "ordinaryFixtures": [
+          "c5-promotion-check-ordinary:positive",
+          "c5-promotion-check-ordinary:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed",
+          "evidence-needed"
+        ],
+        "scenario": "promotion.promotion-with-check",
+        "surface": "ordinary",
+        "claims": [
+          "actual-promotion-gives-check-nonterminal"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c5-promotion-check-explain-prose:positive",
+            "c5-promotion-check-explain-prose:negative"
+          ]
+        ]
+      },
+      {
+        "group": "c5-double-check-mate",
+        "projection": "double-check-mate",
+        "ordinaryFixtures": [
+          "c5-double-check-mate-ordinary:positive",
+          "c5-double-check-mate-ordinary:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed",
+          "evidence-needed"
+        ],
+        "scenario": "mate.double-check-mate",
+        "surface": "ordinary",
+        "claims": [
+          "actual-double-check-checkmate"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c5-double-check-mate-explain-prose:positive",
+            "c5-double-check-mate-explain-prose:negative"
+          ]
+        ]
+      },
+      {
+        "group": "c5-actual-check",
+        "projection": "double-check",
+        "ordinaryFixtures": [
+          "c5-actual-check-ordinary:positive",
+          "c5-actual-check-ordinary:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed",
+          "evidence-needed"
+        ],
+        "scenario": "delivery.quiet-evidence",
+        "surface": "ordinary",
+        "claims": [
+          "actual-double-check-nonterminal"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c5-actual-check-explain-prose:positive",
+            "c5-actual-check-explain-prose:negative"
+          ]
+        ]
+      },
+      {
+        "group": "c5-quiet-king-new-guard",
+        "projection": "king-support",
+        "ordinaryFixtures": [
+          "c5-quiet-king-new-guard-ordinary:positive",
+          "c5-quiet-king-new-guard-ordinary:negative"
+        ],
+        "evidenceStatuses": [
+          "compatible",
+          "adapter-needed",
+          "evidence-needed"
+        ],
+        "scenario": "endgame.king-support",
+        "surface": "ordinary",
+        "claims": [
+          "king-new-friendly-pawn-guard"
+        ],
+        "classification": null,
+        "explainFixtureSets": [
+          [
+            "c5-quiet-king-new-guard-explain-prose:positive",
+            "c5-quiet-king-new-guard-explain-prose:negative"
+          ]
+        ]
+      }
+    ],
+    "edition": "candidate.5-conversational.1"
+  }
+}

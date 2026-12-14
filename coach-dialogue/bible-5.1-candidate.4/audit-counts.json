@@ -1,0 +1,67 @@
+{
+  "canonical": 4058,
+  "previous": 778,
+  "total": 1710,
+  "new": 932,
+  "exchange": 1710,
+  "pending": 0,
+  "dispositions": {
+    "retained": 740,
+    "revised": 38
+  },
+  "status": {
+    "compatible": 117,
+    "adapter-needed": 1189,
+    "evidence-needed": 400,
+    "blocked": 4
+  },
+  "surfaces": {
+    "ordinary": 926,
+    "experimental": 104,
+    "explain-prose": 628,
+    "summary": 52
+  },
+  "new_surfaces": {
+    "explain-prose": 560,
+    "ordinary": 300,
+    "experimental": 60,
+    "summary": 12
+  },
+  "voices": {
+    "enthusiastic": 429,
+    "analytical": 429,
+    "uninterested": 424,
+    "uninterested-but-interested": 428
+  },
+  "new_voices": {
+    "enthusiastic": 234,
+    "analytical": 234,
+    "uninterested": 230,
+    "uninterested-but-interested": 234
+  },
+  "scenarios": 119,
+  "pools": 301,
+  "single_variant_pools": 226,
+  "canonical_new_review": 145,
+  "canonical_review_dispositions": {
+    "held-reviewed": 53,
+    "consolidated": 50,
+    "retire-from-candidate": 42
+  },
+  "canonical_dispositions": {
+    "split": 8,
+    "revised": 414,
+    "consolidated": 100,
+    "blocked": 2751,
+    "held-reviewed": 131,
+    "retire-from-candidate": 653,
+    "retained": 1
+  },
+  "canonical_with_lineage": 523,
+  "ordinary_experimental_matrix_rows": 157,
+  "matrix_with_authored_explain": 137,
+  "ordinary_scenarios": 86,
+  "explain_scenarios": 97,
+  "manifest_scenarios": 315,
+  "exact_duplicate_drafts_excluded": 4
+}

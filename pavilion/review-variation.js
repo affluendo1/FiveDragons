@@ -56,6 +56,21 @@ export class ReviewVariations {
     return true;
   }
 
+  navigate(action, index) {
+    const item = this.active;
+    if (!item) return null;
+    const target = { first: item.start, previous: item.game.index - 1,
+      next: item.game.index + 1, last: item.game.tiles.length, seek: index }[action];
+    if (!Number.isInteger(target)) return null;
+    if (['first', 'previous', 'seek'].includes(action) && target <= item.start) {
+      // ReviewVariations owns only unsaved experiments. Keep unrelated lines.
+      const anchor = this.leave();
+      this.items = this.items.filter(branch => branch !== item);
+      return { anchor };
+    }
+    return this.seek(item.id, target) ? { item } : null;
+  }
+
   leave() {
     const anchor = this.active?.anchor;
     this.cancel();

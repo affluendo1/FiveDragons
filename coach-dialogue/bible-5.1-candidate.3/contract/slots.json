@@ -1,0 +1,79 @@
+{
+  "contract": "bible51-editorial-contract/0.1",
+  "status": "proposed interface; no runtime availability implied",
+  "grammar": "NP fields include determiners; clauses include subject and finite verb; avoid adding articles or verbs to already complete phrases. Capitalisation, punctuation, inflection, perspective and modal force must be tested. Do not feed raw SAN, coordinates, or legacy free text into any ordinary slot.",
+  "slots": {
+    "actor_subject": {
+      "grammar": "Complete capitalisation-ready subject phrase, e.g. You, Your opponent, White; verb agreement handled separately.",
+      "evidence": "viewer and actual mover"
+    },
+    "attacker_np": {
+      "grammar": "Complete natural noun phrase with determiner, e.g. Your knight; no square or SAN.",
+      "evidence": "piece identity, role and ownership"
+    },
+    "target_np": {
+      "grammar": "Complete natural noun phrase, e.g. your queen, the bishop.",
+      "evidence": "verified target identity"
+    },
+    "targets_np": {
+      "grammar": "Natural coordinated target list, e.g. their knight and rook.",
+      "evidence": "two or more distinct verified targets"
+    },
+    "defender_np": {
+      "grammar": "Complete natural noun phrase, e.g. your bishop.",
+      "evidence": "verified defensive duty"
+    },
+    "captured_np": {
+      "grammar": "Complete noun phrase, e.g. their bishop.",
+      "evidence": "actual capture event"
+    },
+    "piece_np": {
+      "grammar": "Complete natural noun phrase without coordinates.",
+      "evidence": "exact referenced piece"
+    },
+    "prior_piece_np": {
+      "grammar": "Natural reference to a previously identified piece, e.g. that knight you developed earlier.",
+      "evidence": "stable lineage and actual earlier event in same prefix"
+    },
+    "verified_observation_clause": {
+      "grammar": "Complete sentence-ready clause with explicit subject and finite verb, no terminal punctuation.",
+      "evidence": "route-specific observed board fact"
+    },
+    "conditional_reply_clause": {
+      "grammar": "Complete clause describing a legal hypothetical reply; no leading if and no terminal punctuation.",
+      "evidence": "exact same rooted conditional branch"
+    },
+    "conditional_payoff_clause": {
+      "grammar": "Complete clause with modal force as required; no terminal punctuation.",
+      "evidence": "same conditional branch and verified bounded consequence"
+    },
+    "actual_payoff_clause": {
+      "grammar": "Complete past-tense clause, no terminal punctuation.",
+      "evidence": "recorded outcome or proven transaction closure"
+    },
+    "alternative_action_clause": {
+      "grammar": "Natural conditional clause describing the supported alternative, including could where necessary.",
+      "evidence": "compatible distinct same-root engine comparison"
+    },
+    "prior_event_clause": {
+      "grammar": "Complete past-tense clause referring to the same recorded or experimental prefix.",
+      "evidence": "exact historical event, relation interval and ancestry"
+    },
+    "current_event_clause": {
+      "grammar": "Complete natural clause about actual current event.",
+      "evidence": "legal replay and episode linkage if used with prior event"
+    },
+    "clock_context_clause": {
+      "grammar": "Complete qualified natural clause, e.g. you had very little time remaining; no fabricated timing.",
+      "evidence": "recorded clock and meaningful time-control-relative pressure, pending"
+    },
+    "result_clause": {
+      "grammar": "Complete natural actual result clause.",
+      "evidence": "consistent terminal board or provider metadata"
+    },
+    "finish_clause": {
+      "grammar": "Complete natural clause about documented ending.",
+      "evidence": "verified termination reason"
+    }
+  }
+}

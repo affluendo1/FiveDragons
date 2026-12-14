@@ -1,10 +1,10 @@
 import packageInfo from '../package.json' with { type: 'json' };
 import { Chess } from 'chess.js';
-import { Jade } from './jade.js';
+import { coherentJadeRound, Jade } from './jade.js';
 import { fiveDragons, fortuneLoss, fortuneValue, heavenlyHand, readField } from './fortune.js';
 import { handStatus, tileCode } from './hand.js';
 import { accuracyMethod, handPhase, ratingMethod } from './ledger.js';
-import { ledgerBudget, ledgerPriority, rateLedger, ledgerMethod } from './ledger-pass.js';
+import { ledgerBudget, verificationAllowance, verificationCandidates, verificationMethod, rateLedger, ledgerMethod } from './ledger-pass.js';
 import { visibleLines, windBudget } from './pavilion.js';
 import { drawDoors, drawWind, windPlans } from './open-wall.js';
 import { offerRoots, offeredTile, judgeOffer } from './tile-offers.js';
@@ -12,6 +12,8 @@ import { positionFeatures } from './position-evidence.js';
 import { FlowerBook } from './flower-book.js';
 import { finalReview, entryTactics } from './review-results.js';
 import { readReview, saveReview } from './review-cache.js';
+import { createPieceHistory } from './piece-history.js';
+import { reviewDiagnostics, reviewSearchDetails, reviewDecisionDetails, scoreDetails } from './review-diagnostics.js';
 import { fullJadeRequested, jadeThreads } from './jade-review.js';
 
 const jadeUrl = import.meta.env.BASE_URL + 'jade/stockfish-18-lite-single.js';
@@ -87,7 +89,8 @@ export class FourWinds {
     const base = signature + '|' + position.key;
     const key = (spectrumDeep ? 'spectrum|' : '') + base;
     const cached = this.cache.get(key);
-    const preview = this.previewCache.get(key) ?? (spectrumDeep ? this.cache.get(base) ?? this.previewCache.get(base) : undefined);
+    const baseResult = spectrumDeep ? this.cache.get(base) : undefined;
+    const preview = this.previewCache.get(key) ?? baseResult ?? (spectrumDeep ? this.previewCache.get(base) : undefined);
     const tacticsHand = pavilion.tactics ? river.replay(river.index) : null;
     const view = {
       status: ended ? 'Complete' : cached ? 'Ready' : preview ? 'Refining' : this.jade ? 'Searching' : 'Starting Stockfish',
@@ -117,53 +120,63 @@ export class FourWinds {
       });
 
       const retainPreview = () => keep(this.previewCache, key, { lines: view.lines, spectrum: view.spectrum, draws: view.draws });
-      const scanSpectrum = async (depth, time, preliminary = false) => {
-        const show = (entries, working) => {
-          if (entries.length !== legal.length || entries[0]?.depth < 4) return;
+      const scanSpectrum = async (depth, time) => {
+        const legalRoots = new Set(legal);
+        const show = entries => {
+          if (entries.length !== legal.length || entries[0]?.depth < 2) return;
+          const roots = new Set(entries.map(entry => entry.pv[0]));
+          if (roots.size !== legal.length || [...roots].some(root => !legalRoots.has(root))) return;
           const existing = view.spectrum;
-          if (existing?.count === legal.length && existing.depth > entries[0].depth) return;
-          update({ spectrum: { entries: fiveDragons(entries), field: readField(entries), depth: entries[0].depth,
-            count: entries.length, working: preliminary || working, preliminary } });
-          if (pavilion.tactics && preliminary) {
-            const opportunities = immediateTactics(position.fen, entries, view.tactics?.opportunity);
-            update({ tactics: opportunities });
-          }
+          if (existing?.source === 'spectrum' && existing.depth >= entries[0].depth) return;
+          const patch = { spectrum: { entries: fiveDragons(entries), field: readField(entries), depth: entries[0].depth,
+            count: entries.length, source: 'spectrum', working: true } };
+          if (pavilion.tactics && entries[0].depth >= 4)
+            patch.tactics = immediateTactics(position.fen, entries, view.tactics?.opportunity);
+          update(patch);
           retainPreview();
         };
-        const breadth = await search(position, legal.length, depth, time, { progress: entries => show(entries, true) });
-        show(breadth, false);
+        const breadth = await search(position, legal.length, depth, time, { progress: show });
+        show(breadth);
+        update({ spectrum: { ...view.spectrum, working: false } });
+        retainPreview();
         return breadth;
       };
 
       let breadth = [];
       if (!cached && !ended) {
         const lanes = Math.min(count, legal.length);
+        let scanning = true;
         const updateLines = (lines, status) => {
           const top = view.lines[0];
           if (!lines.length || (top && lines[0].depth < top.depth) || lines.length < view.lines.length) return;
           lines = [...lines].sort((a, b) => fortuneValue(b.score) - fortuneValue(a.score));
           const patch = { status, lines };
-          if (!view.spectrum || view.spectrum.count < legal.length) {
+          if (view.spectrum?.source !== 'spectrum') {
             patch.spectrum = { entries: fiveDragons(lines), field: readField(lines), depth: lines[0].depth,
-              count: lines.length, working: true, preliminary: true };
+              count: lines.length, working: scanning, source: 'lines' };
           }
           if (pavilion.tactics) {
             const quick = immediateTactics(position.fen, lines);
-            patch.tactics = quick;
+            patch.tactics = { ...quick, discoveries: quick.discoveries.length
+              ? quick.discoveries : view.tactics?.discoveries ?? [] };
           }
           update(patch);
           retainPreview();
         };
 
-        if (budget.previewDepth && !preview?.lines?.length) {
-          await search(position, lanes, budget.previewDepth, budget.previewTime, {
+        if (!preview?.lines?.length) {
+          await search(position, lanes, Math.min(11, budget.depth), Math.min(budget.previewTime ?? 160, budget.time), {
             progress: lines => updateLines(lines, 'Refining'),
           });
-          await scanSpectrum(budget.quickSpectrumDepth, budget.quickSpectrumTime, true);
         }
+        // Cover the legal roots before the long Lines search and tactical
+        // probes. Stockfish publishes successive complete rounds at one depth.
+        breadth = await scanSpectrum(spectrumDeep ? Math.min(16, budget.spectrumDepth + 2) : Math.min(6, budget.spectrumDepth),
+          spectrumDeep ? budget.spectrumTime : Math.min(420, budget.spectrumTime));
+        scanning = false;
 
-        const lines = spectrumDeep && preview?.lines?.length ? preview.lines : await search(position, lanes, budget.depth, budget.time, {
-          progress: lines => updateLines(lines, budget.previewDepth ? 'Refining' : 'Searching'),
+        const lines = baseResult?.lines ?? await search(position, lanes, budget.depth, budget.time, {
+          progress: lines => updateLines(lines, 'Refining'),
         });
         updateLines(lines, 'Ready');
         if (!view.lines.length) throw new Error('Stockfish returned no complete search results. Retry the engine.');
@@ -195,8 +208,6 @@ export class FourWinds {
           }
         }
 
-        breadth = await scanSpectrum(spectrumDeep ? Math.min(16, budget.spectrumDepth + 2) : Math.min(6, budget.spectrumDepth),
-          spectrumDeep ? budget.spectrumTime : Math.min(420, budget.spectrumTime));
         if (tacticsHand && !view.draws.current && !view.draws.routes.some(route => route.forced)) {
           const mainRoots = new Set(view.lines.map(entry => entry.pv[0]));
           const drawCandidates = breadth.filter(entry => entry.depth >= 6 && entry.score.type === 'cp' &&
@@ -206,10 +217,6 @@ export class FourWinds {
             update({ draws: { ...view.draws, routes } });
           }
         }
-        const previousSpectrum = view.spectrum;
-        update({ spectrum: previousSpectrum?.entries
-          ? { ...previousSpectrum, working: false }
-          : { entries: null, depth: breadth[0]?.depth ?? 0, count: breadth.length, working: false } });
         retainPreview();
       }
 
@@ -266,7 +273,8 @@ export class FourWinds {
     this.queue = (this.queue ?? Promise.resolve()).then(() => {
       if (!controller.signal.aborted) return job();
     }).catch(error => {
-      if (!controller.signal.aborted) update({ status: 'Unavailable', error: error.message });
+      if (!controller.signal.aborted) update({ status: 'Unavailable', error: error.message,
+        spectrum: view.spectrum && { ...view.spectrum, working: false } });
     });
   }
 
@@ -294,11 +302,11 @@ export class FourWinds {
       const legalMoves = before.moves().length;
       const outcome = handStatus(river.hand);
       const terminal = outcome.ended ? river.hand.isCheckmate() ? 'mate' : outcome.title.toLowerCase() : null;
-      const meta = { move, index: river.index, phase: handPhase(before), legalMoves, terminal,
+      const meta = { move, previous: river.tiles[river.index - 2], index: river.index, phase: handPhase(before), legalMoves, terminal,
         rating: Number(river.headers[move.color === 'w' ? 'WhiteElo' : 'BlackElo']) };
-      const finish = (lines, unrestricted) => {
+      const finish = (lines, unrestricted, width = lines.length) => {
         const measured = legalMoves > 1 && lines.length < 2 && terminal !== 'mate' ? [] : lines;
-        const entry = rateLedger(meta, measured, undefined, true, unrestricted);
+        const entry = rateLedger(meta, measured, undefined, true, unrestricted, width);
         const result = { ...entry, tactical: entryTactics(entry, move, [], river.tiles[river.index - 2]) };
         if (result.label !== 'Unrated') keep(this.variationCache, key, result, 48);
         return result;
@@ -335,7 +343,7 @@ export class FourWinds {
         if (options.some(line => line.pv[0] === code) && options.some(line => line.pv[0] === preferred)) return finish(options, false);
         return finish([], false);
       }
-      return finish(options, true);
+      return finish(options, true, Math.min(3, legalMoves));
     });
     this.queue = job.catch(() => {});
     return job;
@@ -348,6 +356,9 @@ export class FourWinds {
     const { signal } = controller;
     const { full, next, blocked, engineUrl, engineVersion, threads, hash, depth, budget } = reviewConfig(pavilion);
     const settings = reviewSettingsKey(pavilion);
+    const trace = reviewDiagnostics;
+    const review = trace?.next();
+    const started = trace && performance.now();
     const reviewed = [];
     const tiles = [...river.tiles];
     const headers = { ...river.headers };
@@ -360,6 +371,8 @@ export class FourWinds {
     const report = (state, error, result, cached = false) => {
       if (signal.aborted || (!state && percent === lastProgress)) return;
       lastProgress = percent;
+      if (trace && state) trace.record({ kind: 'review', review, state, cached, engine,
+        elapsedMs: performance.now() - started, plies: tiles.length, verifyTotal, verified });
       publish({ ...result, entries: result?.entries ?? [], total: tiles.length, state: state ?? phase,
         percent, done: Boolean(state), error, engine, phase, verifyTotal, verified, cached, method: ledgerMethod, reviewSettings: settings });
     };
@@ -367,7 +380,7 @@ export class FourWinds {
     if (!tiles.length) { report('idle'); return; }
     const moves = tiles.map(tileCode);
     const rawKey = JSON.stringify([engineUrl, engineVersion, threads, hash, river.root, moves]);
-    const modelKey = JSON.stringify([ledgerMethod, accuracyMethod, ratingMethod, depth, budget, ratingContext]);
+    const modelKey = JSON.stringify([ledgerMethod, accuracyMethod, ratingMethod, depth, budget, ratingContext, verificationMethod]);
     const key = rawKey + modelKey;
     const cached = this.reviewCache.get(key);
     if (cached && !target && !force) {
@@ -406,7 +419,16 @@ export class FourWinds {
       const search = async (position, count, maxDepth, time, roots, lane = 0) => {
         if (signal.aborted) throw new DOMException('Review closed', 'AbortError');
         const searchKey = JSON.stringify([position.gameIndex, count, maxDepth, time, roots]);
-        if (!target && raw.has(searchKey)) return raw.get(searchKey);
+        const details = trace && reviewSearchDetails({ id: trace.next(), review,
+          fen: tiles[position.gameIndex]?.before ?? tiles.at(-1)?.after,
+          position, count, depth: maxDepth, time, roots, lane,
+          engine: { asset: engineUrl.split('/').at(-1), version: engineVersion }, hash, threads });
+        const stored = !target && raw.get(searchKey);
+        if (coherentJadeRound(stored, count, roots)) {
+          const options = stored;
+          if (trace) trace.record({ ...details, source: 'raw-cache', lines: options.map(scoreDetails) });
+          return options;
+        }
         const alternate = lane || full || next;
         const workerKey = engineUrl + ':' + lane;
         let worker = alternate ? this.reviewWorkers.get(workerKey) : this.jade;
@@ -417,10 +439,16 @@ export class FourWinds {
             else this.jade = worker;
           }
           try {
-            const options = await worker.search({ position, count, depth: maxDepth, time, signal, hash, roots, threads });
-            if (options.length && !signal.aborted) raw.set(searchKey, options);
+            let measured;
+            const options = await worker.search({ position, count, depth: maxDepth, time, signal, hash, roots, threads,
+              inspect: trace ? sample => { measured = sample; } : undefined });
+            if (trace) trace.record({ ...details, attempt: attempt + 1, source: 'worker', measured,
+              lines: options.map(scoreDetails) });
+            if (coherentJadeRound(options, count, roots) && !signal.aborted) raw.set(searchKey, options);
             return options;
           } catch (error) {
+            if (trace) trace.record({ ...details, attempt: attempt + 1,
+              source: 'worker', state: signal.aborted ? 'cancelled' : 'failed' });
             if (signal.aborted || attempt || !worker.failed) throw error;
           }
         }
@@ -439,7 +467,7 @@ export class FourWinds {
           parent.move(moves[index]);
           const outcome = handStatus(parent);
           const terminal = outcome.ended ? parent.isCheckmate() ? 'mate' : outcome.title.toLowerCase() : null;
-          return { index: index + 1, move, legalMoves, book, terminal, phase, sparse, rating: ratings[move.color] };
+          return { index: index + 1, move, previous: tiles[index - 1], legalMoves, book, terminal, phase, sparse, rating: ratings[move.color] };
         });
         const lines = [];
         if (target && cached) {
@@ -452,8 +480,10 @@ export class FourWinds {
           let reply = nextLine;
           const batch = [];
           for (let cursor = limit - 1; cursor >= pending; cursor--) {
-            batch.unshift(rateLedger(metadata[cursor], lines[cursor], reply));
-            reply = lines[cursor]?.[0] ?? batch[0].played;
+            const entry = rateLedger(metadata[cursor], lines[cursor], reply);
+            if (trace) trace.record({ kind: 'quick-decision', review, decision: reviewDecisionDetails(entry) });
+            batch.unshift(entry);
+            reply = lines[cursor]?.[0] ?? entry.played;
           }
           reviewed.push(...batch);
           pending = limit;
@@ -479,10 +509,9 @@ export class FourWinds {
             ? (await search(positionAt(tiles.length), 1, budget.quickDepth, budget.quickTime))[0] : undefined;
           emit(tiles.length, rootContinuation);
         }
-        const candidates = target ? [{ index: target - 1 }] : reviewed.map((entry, index) => ({ index, priority: ledgerPriority(entry) }))
-          .filter(entry => entry.priority > 0)
-          .sort((a, b) => b.priority - a.priority || a.index - b.index)
-          .slice(0, Math.max(4, Math.ceil(tiles.length * budget.share)));
+        const candidates = target ? [{ index: target - 1, reason: 'manual' }] : verificationCandidates(reviewed, budget.share);
+        if (trace) for (const candidate of candidates) trace.record({ kind: 'verification', review,
+          policy: verificationMethod, ...candidate, decision: reviewDecisionDetails(reviewed[candidate.index]) });
         phase = 'verify';
         percent = 60;
         verifyTotal = candidates.length;
@@ -501,20 +530,26 @@ export class FourWinds {
           let roots = !target && first?.pv[0] && first.pv[0] !== code ? [first.pv[0], code] : undefined;
           const limit = target ? Math.min(27, depth + 4) : depth;
           const time = target ? Math.max(1800, budget.verifyTime * 2) : budget.verifyTime;
+          const allowance = verificationAllowance(time, Boolean(target));
+          const probe = (ply, count, depth, time, roots) => {
+            const granted = allowance(time);
+            return granted ? search(positionAt(ply), count, depth, granted, roots, lane) : [];
+          };
           const count = roots ? roots.length : Math.min(target ? 3 : 2, meta.legalMoves);
-          let options = await search(positionAt(index), count, limit, time, roots, lane);
+          let options = await probe(index, count, limit, time, roots);
           if (!roots && options.length && !options.some(line => line.pv[0] === code) &&
               (target || reviewed[index].label === 'Unrated')) {
-            roots = [options[0].pv[0], code];
-            options = await search(positionAt(index), roots.length, limit, time, roots, lane);
+            const pair = [options[0].pv[0], code];
+            const retry = await probe(index, pair.length, limit, time, pair);
+            if (retry.length === pair.length) { roots = pair; options = retry; }
           }
-          let refined = rateLedger(meta, options, undefined, true, !roots);
+          let refined = rateLedger(meta, options, undefined, true, !roots, count);
           if (refined.matched && refined.loss <= 65 &&
               refined.best?.depth >= 10 && fortuneValue(refined.played.score) >= -45) {
             const offer = offerRoots(metadata[index].move.before, options).find(idea => tileCode(idea.move) === code);
             if (offer) {
-              const [response] = await search(positionAt(index + 1), 1, Math.min(depth, 15),
-                Math.min(430, budget.verifyTime), [tileCode(offer.capture)], lane);
+              const [response] = await probe(index + 1, 1, Math.min(depth, 15),
+                Math.min(430, budget.verifyTime), [tileCode(offer.capture)]);
               const line = judgeOffer(offer, response);
               if (line?.kind === 'Sacrifice' && response.depth >= 9) {
                 refined = { ...refined, acceptance: line.pv, acceptanceAnalysis: response };
@@ -545,6 +580,13 @@ export class FourWinds {
           throw new Error('The review could not account for every move.');
         }
         const result = finalReview(reviewed, headers, tiles);
+        if (trace) {
+          let history;
+          try { history = createPieceHistory(river.root, tiles); }
+          catch { /* A diagnostic failure must not interrupt review publication. */ }
+          for (const entry of result.entries) trace.record({ kind: 'decision', review,
+            decision: reviewDecisionDetails(entry), pieceEvent: history?.moveAt(entry.index) });
+        }
         keep(this.reviewCache, key, { result, engine }, 12);
         void saveReview(rawKey, { raw: [...raw], modelKey, result, engine });
         percent = 100;

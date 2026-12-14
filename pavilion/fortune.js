@@ -112,7 +112,8 @@ export function classifyTile(best, played, second, brilliant = false, legalMoves
   const actualChance = expectedScore(actual, evidence.rating);
   const delta=Math.max(0,bestChance-actualChance);
   if (evidence.immediateMate && !(baseline.type==='mate' && baseline.value<=0))
-    return {label:'Catastrophe', loss,pointLoss:delta,mateRun:1,immediateMate:evidence.immediateMate};
+    return {label:bestChance < .12 ? 'Blunder' : 'Catastrophe', loss, pointLoss:delta,
+      ...(bestChance >= .12 && {mateRun:1}), immediateMate:evidence.immediateMate};
   const discovery=brilliant && evidence.investment && reliable(played,15) && best.depth===played.depth;
   if (best.pv[0] === played.pv[0]) {
     const secondChance = second && expectedScore(second.score, evidence.rating);
@@ -122,7 +123,10 @@ export function classifyTile(best, played, second, brilliant = false, legalMoves
       second.score.value < 0 && bestChance >= .30;
     const onlyDrawing = comparable && best.depth >= 14 && bestChance >= .44 && bestChance <= .60 &&
       secondChance < .28 && fortuneLoss(baseline, second.score) >= 125;
-    const great = (onlySurvival || onlyDrawing) || comparable && best.depth >= 12 && best.depth === second.depth &&
+    const discovered = evidence.resource === 'capture-and-discovered-threat';
+    const great = discovered ? comparable &&
+      best.depth >= 16 && bestChance >= .42 && bestChance - secondChance >= .12 && fortuneLoss(baseline, second.score) >= 125 :
+      (onlySurvival || onlyDrawing) || comparable && best.depth >= 12 && best.depth === second.depth &&
       fortuneLoss(baseline, second.score) >= 125 &&
       bestChance - secondChance >= .16 && bestChance >= .38 && secondChance < .76;
     return { label: discovery ? 'Brilliant' : great ? 'Great' : 'Best', loss, pointLoss: 0,

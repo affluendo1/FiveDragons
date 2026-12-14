@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { River, tileCode, handStatus } from '../pavilion/hand.js';
 import { expectedScore, classifyTile, displayFortune, heavenlyHand } from '../pavilion/fortune.js';
-import { confirmMatingRuns, previousScore, rateLedger, ledgerPriority } from '../pavilion/ledger-pass.js';
+import { confirmMatingRuns, previousScore, rateLedger, ledgerPriority, verificationPriority, verificationCandidates } from '../pavilion/ledger-pass.js';
 import { ledgerAccuracy, ledgerPerformance, gradeReason } from '../pavilion/ledger.js';
 import { materialWind } from '../pavilion/open-wall.js';
 import { tileIdea } from '../pavilion/tile-ideas.js';
@@ -199,4 +199,26 @@ test('the review chart distinguishes large leads and mate distance', () => {
   assert.equal(value(-1000), -value(1000));
   assert.ok(value(1800) - value(900) > .15);
   assert.ok(reviewChartValue({ type: 'mate', value: 2 }) > reviewChartValue({ type: 'mate', value: 10 }));
+});
+
+test('verification distinguishes an unmatched loss from an unexpectedly stronger played score', () => {
+  const line = (value, code) => ({ depth: 12, score: { type: 'cp', value }, pv: [code] });
+  const entry = { label: 'Mistake', matched: false, best: line(0, 'e2e4'), played: line(-80, 'd2d4') };
+  assert.deepEqual(verificationPriority(entry), { priority: 9, reason: 'unmatched-loss', gap: 80 });
+  assert.deepEqual(verificationPriority({ ...entry, played: line(80, 'd2d4') }),
+    { priority: 9, reason: 'inconsistent-scores', gap: -80 });
+  assert.equal(ledgerPriority({ ...entry, played: line(-44, 'd2d4') }), 5);
+  assert.equal(ledgerPriority({ ...entry, matched: true }), 5);
+  assert.equal(ledgerPriority({ ...entry, played: { ...entry.played, bound: 'lower' } }), 5);
+  assert.equal(ledgerPriority({ ...entry, decided: true }), 0);
+  assert.equal(ledgerPriority({ ...entry, decided: true, verifyGain: true }), 8);
+  assert.equal(ledgerPriority({ ...entry, exact: true }), 0);
+});
+
+test('verification cap and equal-priority order stay stable as unmatched losses compete', () => {
+  const best = { depth: 12, score: { type: 'cp', value: 0 }, pv: ['e2e4'] };
+  const played = { depth: 11, score: { type: 'cp', value: -99 }, pv: ['d2d4'] };
+  const entry = { label: 'Mistake', matched: false, best, played };
+  const entries = [ { label: 'Blunder' }, entry, { verifyDanger: true }, entry, entry, entry, entry ];
+  assert.deepEqual(verificationCandidates(entries, .24).map(row => row.index), [2, 1, 3, 4]);
 });

@@ -1,0 +1,117 @@
+session,voice,surface,lines,changed_wording,changed_selection,before_with_exclamation,after_with_exclamation,before_longest_exclamation_run,after_longest_exclamation_run
+Comparative prefix,enthusiastic,ordinary,120,0,0,12,12,2,2
+Comparative prefix,enthusiastic,explain,120,48,0,3,3,1,1
+Comparative prefix,analytical,ordinary,120,33,0,0,0,0,0
+Comparative prefix,analytical,explain,120,114,0,0,0,0,0
+Comparative prefix,uninterested,ordinary,120,12,0,0,0,0,0
+Comparative prefix,uninterested,explain,120,18,0,0,0,0,0
+Comparative prefix,uninterested-but-interested,ordinary,120,0,0,0,0,0,0
+Comparative prefix,uninterested-but-interested,explain,120,0,0,0,0,0,0
+Beginner recapture and development,enthusiastic,ordinary,18,0,0,0,0,0,0
+Beginner recapture and development,enthusiastic,explain,18,6,0,0,0,0,0
+Beginner recapture and development,analytical,ordinary,18,0,0,0,0,0,0
+Beginner recapture and development,analytical,explain,18,18,0,0,0,0,0
+Beginner recapture and development,uninterested,ordinary,18,9,0,0,0,0,0
+Beginner recapture and development,uninterested,explain,18,6,0,0,0,0,0
+Beginner recapture and development,uninterested-but-interested,ordinary,18,0,0,0,0,0,0
+Beginner recapture and development,uninterested-but-interested,explain,18,0,0,0,0,0,0
+Positional opening,enthusiastic,ordinary,30,0,0,0,0,0,0
+Positional opening,enthusiastic,explain,30,15,0,0,0,0,0
+Positional opening,analytical,ordinary,30,3,0,0,0,0,0
+Positional opening,analytical,explain,30,30,0,0,0,0,0
+Positional opening,uninterested,ordinary,30,12,0,0,0,0,0
+Positional opening,uninterested,explain,30,6,0,0,0,0,0
+Positional opening,uninterested-but-interested,ordinary,30,0,0,0,0,0,0
+Positional opening,uninterested-but-interested,explain,30,0,0,0,0,0,0
+Short tactical mate,enthusiastic,ordinary,12,0,0,6,6,2,2
+Short tactical mate,enthusiastic,explain,12,0,0,3,3,1,1
+Short tactical mate,analytical,ordinary,12,0,0,0,0,0,0
+Short tactical mate,analytical,explain,12,12,0,0,0,0,0
+Short tactical mate,uninterested,ordinary,12,6,0,0,0,0,0
+Short tactical mate,uninterested,explain,12,0,0,0,0,0,0
+Short tactical mate,uninterested-but-interested,ordinary,12,0,0,0,0,0,0
+Short tactical mate,uninterested-but-interested,explain,12,0,0,0,0,0,0
+Endgame passer and promotion,enthusiastic,ordinary,9,0,0,3,3,1,1
+Endgame passer and promotion,enthusiastic,explain,9,0,0,0,0,0,0
+Endgame passer and promotion,analytical,ordinary,9,3,0,0,0,0,0
+Endgame passer and promotion,analytical,explain,9,9,0,0,0,0,0
+Endgame passer and promotion,uninterested,ordinary,9,0,0,0,0,0,0
+Endgame passer and promotion,uninterested,explain,9,3,0,0,0,0,0
+Endgame passer and promotion,uninterested-but-interested,ordinary,9,0,0,0,0,0,0
+Endgame passer and promotion,uninterested-but-interested,explain,9,0,0,0,0,0,0
+Extended Ruy Lopez prefix,enthusiastic,ordinary,51,3,0,0,0,0,0
+Extended Ruy Lopez prefix,enthusiastic,explain,51,18,0,0,0,0,0
+Extended Ruy Lopez prefix,analytical,ordinary,51,21,0,0,0,0,0
+Extended Ruy Lopez prefix,analytical,explain,51,51,0,0,0,0,0
+Extended Ruy Lopez prefix,uninterested,ordinary,51,15,0,0,0,0,0
+Extended Ruy Lopez prefix,uninterested,explain,51,6,0,0,0,0,0
+Extended Ruy Lopez prefix,uninterested-but-interested,ordinary,51,3,0,0,0,0,0
+Extended Ruy Lopez prefix,uninterested-but-interested,explain,51,0,0,0,0,0,0
+Tactical Italian prefix,enthusiastic,ordinary,48,0,0,0,0,0,0
+Tactical Italian prefix,enthusiastic,explain,48,21,0,0,0,0,0
+Tactical Italian prefix,analytical,ordinary,48,9,0,0,0,0,0
+Tactical Italian prefix,analytical,explain,48,45,0,0,0,0,0
+Tactical Italian prefix,uninterested,ordinary,48,12,0,0,0,0,0
+Tactical Italian prefix,uninterested,explain,48,6,0,0,0,0,0
+Tactical Italian prefix,uninterested-but-interested,ordinary,48,0,0,0,0,0,0
+Tactical Italian prefix,uninterested-but-interested,explain,48,0,0,0,0,0,0
+Scholar mate complete,enthusiastic,ordinary,21,0,0,3,3,1,1
+Scholar mate complete,enthusiastic,explain,21,6,0,3,3,1,1
+Scholar mate complete,analytical,ordinary,21,6,0,0,0,0,0
+Scholar mate complete,analytical,explain,21,21,0,0,0,0,0
+Scholar mate complete,uninterested,ordinary,21,9,0,0,0,0,0
+Scholar mate complete,uninterested,explain,21,0,0,0,0,0,0
+Scholar mate complete,uninterested-but-interested,ordinary,21,0,0,0,0,0,0
+Scholar mate complete,uninterested-but-interested,explain,21,0,0,0,0,0,0
+Promotion with check,enthusiastic,ordinary,3,0,0,3,3,1,1
+Promotion with check,enthusiastic,explain,3,3,0,0,0,0,0
+Promotion with check,analytical,ordinary,3,0,0,0,0,0,0
+Promotion with check,analytical,explain,3,0,0,0,0,0,0
+Promotion with check,uninterested,ordinary,3,0,0,0,0,0,0
+Promotion with check,uninterested,explain,3,0,0,0,0,0,0
+Promotion with check,uninterested-but-interested,ordinary,3,0,0,0,0,0,0
+Promotion with check,uninterested-but-interested,explain,3,0,0,0,0,0,0
+Stalemate fixture,enthusiastic,ordinary,3,0,0,3,3,1,1
+Stalemate fixture,enthusiastic,explain,3,3,0,0,0,0,0
+Stalemate fixture,analytical,ordinary,3,3,0,0,0,0,0
+Stalemate fixture,analytical,explain,3,3,0,0,0,0,0
+Stalemate fixture,uninterested,ordinary,3,0,0,0,0,0,0
+Stalemate fixture,uninterested,explain,3,0,0,0,0,0,0
+Stalemate fixture,uninterested-but-interested,ordinary,3,0,0,0,0,0,0
+Stalemate fixture,uninterested-but-interested,explain,3,0,0,0,0,0,0
+Bare kings fixture,enthusiastic,ordinary,3,0,0,0,0,0,0
+Bare kings fixture,enthusiastic,explain,3,0,0,0,0,0,0
+Bare kings fixture,analytical,ordinary,3,3,0,0,0,0,0
+Bare kings fixture,analytical,explain,3,3,0,0,0,0,0
+Bare kings fixture,uninterested,ordinary,3,0,0,0,0,0,0
+Bare kings fixture,uninterested,explain,3,0,0,0,0,0,0
+Bare kings fixture,uninterested-but-interested,ordinary,3,0,0,0,0,0,0
+Bare kings fixture,uninterested-but-interested,explain,3,0,0,0,0,0,0
+Experimental fork,enthusiastic,experimental,3,0,0,0,0,0,0
+Experimental fork,enthusiastic,explain,3,3,0,0,0,0,0
+Experimental fork,analytical,experimental,3,0,0,0,0,0,0
+Experimental fork,analytical,explain,3,3,0,0,0,0,0
+Experimental fork,uninterested,experimental,3,0,0,0,0,0,0
+Experimental fork,uninterested,explain,3,0,0,0,0,0,0
+Experimental fork,uninterested-but-interested,experimental,3,0,0,0,0,0,0
+Experimental fork,uninterested-but-interested,explain,3,3,0,0,0,0,0
+Experimental recapture,enthusiastic,experimental,3,0,0,0,0,0,0
+Experimental recapture,enthusiastic,explain,3,0,0,0,0,0,0
+Experimental recapture,analytical,experimental,3,3,0,0,0,0,0
+Experimental recapture,analytical,explain,3,3,0,0,0,0,0
+Experimental recapture,uninterested,experimental,3,0,0,0,0,0,0
+Experimental recapture,uninterested,explain,3,0,0,0,0,0,0
+Experimental recapture,uninterested-but-interested,experimental,3,0,0,0,0,0,0
+Experimental recapture,uninterested-but-interested,explain,3,0,0,0,0,0,0
+ALL,enthusiastic,ordinary,318,3,0,30,30,2,2
+ALL,enthusiastic,experimental,6,0,0,0,0,0,0
+ALL,enthusiastic,explain,324,123,0,9,9,1,1
+ALL,analytical,ordinary,318,81,0,0,0,0,0
+ALL,analytical,experimental,6,3,0,0,0,0,0
+ALL,analytical,explain,324,312,0,0,0,0,0
+ALL,uninterested,ordinary,318,75,0,0,0,0,0
+ALL,uninterested,experimental,6,0,0,0,0,0,0
+ALL,uninterested,explain,324,45,0,0,0,0,0
+ALL,uninterested-but-interested,ordinary,318,3,0,0,0,0,0
+ALL,uninterested-but-interested,experimental,6,0,0,0,0,0,0
+ALL,uninterested-but-interested,explain,324,3,0,0,0,0,0

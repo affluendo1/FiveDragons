@@ -1,0 +1,1170 @@
+{
+  "bishop-development": {
+    "guard": "First move by original bishop from home square, new geometric guard of named friendly pawn; no legal recapture promise.",
+    "claims": [
+      "home-bishop-developed",
+      "new-friendly-pawn-guard"
+    ],
+    "ordinary": [
+      "v5.1.position.development.enthusiastic.ordinary.c5-bishop-development",
+      "v5.1.position.development.analytical.ordinary.c5-bishop-development",
+      "v5.1.position.development.uninterested.ordinary.c5-bishop-development",
+      "v5.1.position.development.uninterested-but-interested.ordinary.c5-bishop-development",
+      "v5.1.position.development.enthusiastic.ordinary.c5-bishop-development-02",
+      "v5.1.position.development.analytical.ordinary.c5-bishop-development-02",
+      "v5.1.position.development.uninterested.ordinary.c5-bishop-development-02",
+      "v5.1.position.development.uninterested-but-interested.ordinary.c5-bishop-development-02"
+    ],
+    "explain": [
+      "v5.1.position.development.enthusiastic.explain-prose.c5-bishop-development",
+      "v5.1.position.development.analytical.explain-prose.c5-bishop-development",
+      "v5.1.position.development.uninterested.explain-prose.c5-bishop-development",
+      "v5.1.position.development.uninterested-but-interested.explain-prose.c5-bishop-development",
+      "v5.1.position.development.enthusiastic.explain-prose.c5-bishop-development-02",
+      "v5.1.position.development.analytical.explain-prose.c5-bishop-development-02",
+      "v5.1.position.development.uninterested.explain-prose.c5-bishop-development-02",
+      "v5.1.position.development.uninterested-but-interested.explain-prose.c5-bishop-development-02"
+    ],
+    "surface": "ordinary"
+  },
+  "new-pawn-pressure": {
+    "guard": "Noncapturing nonpromoting pawn advance creates new geometric attack on named enemy nonpawn; no legal capture or forced retreat claim.",
+    "claims": [
+      "new-pawn-attack-on-piece"
+    ],
+    "ordinary": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c5-new-pawn-pressure",
+      "v5.1.delivery.quiet-evidence.analytical.ordinary.c5-new-pawn-pressure",
+      "v5.1.delivery.quiet-evidence.uninterested.ordinary.c5-new-pawn-pressure",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c5-new-pawn-pressure",
+      "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c5-new-pawn-pressure-02",
+      "v5.1.delivery.quiet-evidence.analytical.ordinary.c5-new-pawn-pressure-02",
+      "v5.1.delivery.quiet-evidence.uninterested.ordinary.c5-new-pawn-pressure-02",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c5-new-pawn-pressure-02"
+    ],
+    "explain": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c5-new-pawn-pressure",
+      "v5.1.delivery.quiet-evidence.analytical.explain-prose.c5-new-pawn-pressure",
+      "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c5-new-pawn-pressure",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c5-new-pawn-pressure",
+      "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c5-new-pawn-pressure-02",
+      "v5.1.delivery.quiet-evidence.analytical.explain-prose.c5-new-pawn-pressure-02",
+      "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c5-new-pawn-pressure-02",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c5-new-pawn-pressure-02"
+    ],
+    "surface": "ordinary"
+  },
+  "retreat-escape": {
+    "guard": "Same stable piece threatened by legal opposing capture before move (hypothetical opponent turn, no check distortion); after retreat no legal enemy capture of that piece; no global safety claim.",
+    "claims": [
+      "moved-piece-escapes-legal-capture"
+    ],
+    "ordinary": [
+      "v5.1.defence.defensive-prevention.enthusiastic.ordinary.c5-retreat-escape",
+      "v5.1.defence.defensive-prevention.analytical.ordinary.c5-retreat-escape",
+      "v5.1.defence.defensive-prevention.uninterested.ordinary.c5-retreat-escape",
+      "v5.1.defence.defensive-prevention.uninterested-but-interested.ordinary.c5-retreat-escape",
+      "v5.1.defence.defensive-prevention.enthusiastic.ordinary.c5-retreat-escape-02",
+      "v5.1.defence.defensive-prevention.analytical.ordinary.c5-retreat-escape-02",
+      "v5.1.defence.defensive-prevention.uninterested.ordinary.c5-retreat-escape-02",
+      "v5.1.defence.defensive-prevention.uninterested-but-interested.ordinary.c5-retreat-escape-02"
+    ],
+    "explain": [
+      "v5.1.defence.defensive-prevention.enthusiastic.explain-prose.c5-retreat-escape",
+      "v5.1.defence.defensive-prevention.analytical.explain-prose.c5-retreat-escape",
+      "v5.1.defence.defensive-prevention.uninterested.explain-prose.c5-retreat-escape",
+      "v5.1.defence.defensive-prevention.uninterested-but-interested.explain-prose.c5-retreat-escape",
+      "v5.1.defence.defensive-prevention.enthusiastic.explain-prose.c5-retreat-escape-02",
+      "v5.1.defence.defensive-prevention.analytical.explain-prose.c5-retreat-escape-02",
+      "v5.1.defence.defensive-prevention.uninterested.explain-prose.c5-retreat-escape-02",
+      "v5.1.defence.defensive-prevention.uninterested-but-interested.explain-prose.c5-retreat-escape-02"
+    ],
+    "surface": "ordinary"
+  },
+  "king-approach": {
+    "guard": "King moves legally, Chebyshev distance to same surviving enemy passed pawn decreases; no interception or evaluation claim.",
+    "claims": [
+      "king-approaches-enemy-passer"
+    ],
+    "ordinary": [
+      "v5.1.endgame.king-activity.enthusiastic.ordinary.c5-king-approach",
+      "v5.1.endgame.king-activity.analytical.ordinary.c5-king-approach",
+      "v5.1.endgame.king-activity.uninterested.ordinary.c5-king-approach",
+      "v5.1.endgame.king-activity.uninterested-but-interested.ordinary.c5-king-approach"
+    ],
+    "explain": [
+      "v5.1.endgame.king-activity.enthusiastic.explain-prose.c5-king-approach",
+      "v5.1.endgame.king-activity.analytical.explain-prose.c5-king-approach",
+      "v5.1.endgame.king-activity.uninterested.explain-prose.c5-king-approach",
+      "v5.1.endgame.king-activity.uninterested-but-interested.explain-prose.c5-king-approach"
+    ],
+    "surface": "ordinary"
+  },
+  "mate-in-one-allowed": {
+    "guard": "Before move opponent has no legal immediate mating move under same-turn comparison; after move opponent has at least one legal mate in one; reject nonmate checks, existing mate, false branch.",
+    "claims": [
+      "new-immediate-mate-reply"
+    ],
+    "ordinary": [
+      "v5.1.mate.mate-allowed.enthusiastic.ordinary.c5-mate-in-one-allowed",
+      "v5.1.mate.mate-allowed.analytical.ordinary.c5-mate-in-one-allowed",
+      "v5.1.mate.mate-allowed.uninterested.ordinary.c5-mate-in-one-allowed",
+      "v5.1.mate.mate-allowed.uninterested-but-interested.ordinary.c5-mate-in-one-allowed"
+    ],
+    "explain": [
+      "v5.1.mate.mate-allowed.enthusiastic.explain-prose.c5-mate-in-one-allowed",
+      "v5.1.mate.mate-allowed.analytical.explain-prose.c5-mate-in-one-allowed",
+      "v5.1.mate.mate-allowed.uninterested.explain-prose.c5-mate-in-one-allowed",
+      "v5.1.mate.mate-allowed.uninterested-but-interested.explain-prose.c5-mate-in-one-allowed"
+    ],
+    "surface": "ordinary"
+  },
+  "new-pawn-guard": {
+    "guard": "Noncapture pawn advance creates new geometric guard of same friendly pawn; prior guard count unrestricted; no claim of legal recapture.",
+    "claims": [
+      "new-pawn-guard-of-friendly-pawn"
+    ],
+    "ordinary": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c5-new-pawn-guard",
+      "v5.1.delivery.quiet-evidence.analytical.ordinary.c5-new-pawn-guard",
+      "v5.1.delivery.quiet-evidence.uninterested.ordinary.c5-new-pawn-guard",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c5-new-pawn-guard",
+      "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c5-new-pawn-guard-02",
+      "v5.1.delivery.quiet-evidence.analytical.ordinary.c5-new-pawn-guard-02",
+      "v5.1.delivery.quiet-evidence.uninterested.ordinary.c5-new-pawn-guard-02",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c5-new-pawn-guard-02"
+    ],
+    "explain": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c5-new-pawn-guard",
+      "v5.1.delivery.quiet-evidence.analytical.explain-prose.c5-new-pawn-guard",
+      "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c5-new-pawn-guard",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c5-new-pawn-guard",
+      "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c5-new-pawn-guard-02",
+      "v5.1.delivery.quiet-evidence.analytical.explain-prose.c5-new-pawn-guard-02",
+      "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c5-new-pawn-guard-02",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c5-new-pawn-guard-02"
+    ],
+    "surface": "ordinary"
+  },
+  "queen-attack": {
+    "guard": "Queen relocation creates new geometric attack on named enemy knight; may itself be attacked; no praise or legal capture claim.",
+    "claims": [
+      "new-queen-attack-on-knight"
+    ],
+    "ordinary": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c5-queen-attack",
+      "v5.1.delivery.quiet-evidence.analytical.ordinary.c5-queen-attack",
+      "v5.1.delivery.quiet-evidence.uninterested.ordinary.c5-queen-attack",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c5-queen-attack"
+    ],
+    "explain": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c5-queen-attack",
+      "v5.1.delivery.quiet-evidence.analytical.explain-prose.c5-queen-attack",
+      "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c5-queen-attack",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c5-queen-attack"
+    ],
+    "surface": "ordinary"
+  },
+  "line-opening": {
+    "guard": "Moved friendly blocker vacates a square on same slider ray; at least one new empty square reached, no legal move or target capture promised.",
+    "claims": [
+      "friendly-blocker-vacates-slider-ray"
+    ],
+    "ordinary": [
+      "v5.1.tactical.line-opening.enthusiastic.ordinary.c5-line-opening",
+      "v5.1.tactical.line-opening.analytical.ordinary.c5-line-opening",
+      "v5.1.tactical.line-opening.uninterested.ordinary.c5-line-opening",
+      "v5.1.tactical.line-opening.uninterested-but-interested.ordinary.c5-line-opening"
+    ],
+    "explain": [
+      "v5.1.tactical.line-opening.enthusiastic.explain-prose.c5-line-opening",
+      "v5.1.tactical.line-opening.analytical.explain-prose.c5-line-opening",
+      "v5.1.tactical.line-opening.uninterested.explain-prose.c5-line-opening",
+      "v5.1.tactical.line-opening.uninterested-but-interested.explain-prose.c5-line-opening"
+    ],
+    "surface": "ordinary"
+  },
+  "line-closing": {
+    "guard": "Moved piece newly occupies empty square on enemy slider ray, strictly reduces reached squares beyond it; no legal defence claim.",
+    "claims": [
+      "new-blocker-shortens-slider-ray"
+    ],
+    "ordinary": [
+      "v5.1.tactical.line-closing.enthusiastic.ordinary.c5-line-closing",
+      "v5.1.tactical.line-closing.analytical.ordinary.c5-line-closing",
+      "v5.1.tactical.line-closing.uninterested.ordinary.c5-line-closing",
+      "v5.1.tactical.line-closing.uninterested-but-interested.ordinary.c5-line-closing"
+    ],
+    "explain": [
+      "v5.1.tactical.line-closing.enthusiastic.explain-prose.c5-line-closing",
+      "v5.1.tactical.line-closing.analytical.explain-prose.c5-line-closing",
+      "v5.1.tactical.line-closing.uninterested.explain-prose.c5-line-closing",
+      "v5.1.tactical.line-closing.uninterested-but-interested.explain-prose.c5-line-closing"
+    ],
+    "surface": "ordinary"
+  },
+  "family-fork": {
+    "guard": "Knight move gives check and newly attacks opposing queen and rook; no capture guarantee; verify actual legal move and queen survives.",
+    "claims": [
+      "knight-check-queen-rook-attack"
+    ],
+    "ordinary": [
+      "v5.1.tactical.family-fork.enthusiastic.ordinary.c5-family-fork",
+      "v5.1.tactical.family-fork.analytical.ordinary.c5-family-fork",
+      "v5.1.tactical.family-fork.uninterested.ordinary.c5-family-fork",
+      "v5.1.tactical.family-fork.uninterested-but-interested.ordinary.c5-family-fork"
+    ],
+    "explain": [
+      "v5.1.tactical.family-fork.enthusiastic.explain-prose.c5-family-fork",
+      "v5.1.tactical.family-fork.analytical.explain-prose.c5-family-fork",
+      "v5.1.tactical.family-fork.uninterested.explain-prose.c5-family-fork",
+      "v5.1.tactical.family-fork.uninterested-but-interested.explain-prose.c5-family-fork"
+    ],
+    "surface": "ordinary"
+  },
+  "multiple-fork": {
+    "guard": "One legal mover newly geometrically attacks at least three distinct enemy nonking pieces; no payoff or forced reply.",
+    "claims": [
+      "single-mover-three-distinct-new-enemy-targets"
+    ],
+    "ordinary": [
+      "v5.1.tactical.multiple-fork.enthusiastic.ordinary.c5-multiple-fork",
+      "v5.1.tactical.multiple-fork.analytical.ordinary.c5-multiple-fork",
+      "v5.1.tactical.multiple-fork.uninterested.ordinary.c5-multiple-fork",
+      "v5.1.tactical.multiple-fork.uninterested-but-interested.ordinary.c5-multiple-fork"
+    ],
+    "explain": [
+      "v5.1.tactical.multiple-fork.enthusiastic.explain-prose.c5-multiple-fork",
+      "v5.1.tactical.multiple-fork.analytical.explain-prose.c5-multiple-fork",
+      "v5.1.tactical.multiple-fork.uninterested.explain-prose.c5-multiple-fork",
+      "v5.1.tactical.multiple-fork.uninterested-but-interested.explain-prose.c5-multiple-fork"
+    ],
+    "surface": "ordinary"
+  },
+  "pinned-defender": {
+    "guard": "Pinned defender geometrically guards target but specific otherwise pseudo-legal recapture illegal due to own king check; verify exact branch and capture witness.",
+    "claims": [
+      "absolute-pin-prevents-named-recapture"
+    ],
+    "ordinary": [
+      "v5.1.tactical.pinned-defender.enthusiastic.ordinary.c5-pinned-defender",
+      "v5.1.tactical.pinned-defender.analytical.ordinary.c5-pinned-defender",
+      "v5.1.tactical.pinned-defender.uninterested.ordinary.c5-pinned-defender",
+      "v5.1.tactical.pinned-defender.uninterested-but-interested.ordinary.c5-pinned-defender"
+    ],
+    "explain": [
+      "v5.1.tactical.pinned-defender.enthusiastic.explain-prose.c5-pinned-defender",
+      "v5.1.tactical.pinned-defender.analytical.explain-prose.c5-pinned-defender",
+      "v5.1.tactical.pinned-defender.uninterested.explain-prose.c5-pinned-defender",
+      "v5.1.tactical.pinned-defender.uninterested-but-interested.explain-prose.c5-pinned-defender"
+    ],
+    "surface": "ordinary"
+  },
+  "material-offer": {
+    "guard": "Moved piece newly available to legal enemy capture, no proof of sound sacrifice or intent; use neutral recognition.",
+    "claims": [
+      "new-legal-capture-of-moved-piece"
+    ],
+    "ordinary": [
+      "v5.1.tactical.material-offer.enthusiastic.ordinary.c5-material-offer",
+      "v5.1.tactical.material-offer.analytical.ordinary.c5-material-offer",
+      "v5.1.tactical.material-offer.uninterested.ordinary.c5-material-offer",
+      "v5.1.tactical.material-offer.uninterested-but-interested.ordinary.c5-material-offer"
+    ],
+    "explain": [
+      "v5.1.tactical.material-offer.enthusiastic.explain-prose.c5-material-offer",
+      "v5.1.tactical.material-offer.analytical.explain-prose.c5-material-offer",
+      "v5.1.tactical.material-offer.uninterested.explain-prose.c5-material-offer",
+      "v5.1.tactical.material-offer.uninterested-but-interested.explain-prose.c5-material-offer"
+    ],
+    "surface": "ordinary"
+  },
+  "partial-pin": {
+    "guard": "Own king, pinned slider and enemy slider collinear; at least one legal move along pin line and specific off-line pseudo-legal move illegal due to check.",
+    "claims": [
+      "absolute-pin-along-ray-legal-move"
+    ],
+    "ordinary": [
+      "v5.1.tactical.partial-pin.enthusiastic.ordinary.c5-partial-pin",
+      "v5.1.tactical.partial-pin.analytical.ordinary.c5-partial-pin",
+      "v5.1.tactical.partial-pin.uninterested.ordinary.c5-partial-pin",
+      "v5.1.tactical.partial-pin.uninterested-but-interested.ordinary.c5-partial-pin"
+    ],
+    "explain": [
+      "v5.1.tactical.partial-pin.enthusiastic.explain-prose.c5-partial-pin",
+      "v5.1.tactical.partial-pin.analytical.explain-prose.c5-partial-pin",
+      "v5.1.tactical.partial-pin.uninterested.explain-prose.c5-partial-pin",
+      "v5.1.tactical.partial-pin.uninterested-but-interested.explain-prose.c5-partial-pin"
+    ],
+    "surface": "ordinary"
+  },
+  "two-piece-threat": {
+    "guard": "One legal move creates two new geometric attacks by two distinct friendly pieces on distinct enemy nonking targets; no legal capture or force.",
+    "claims": [
+      "two-distinct-new-attackers-distinct-targets"
+    ],
+    "ordinary": [
+      "v5.1.tactical.two-piece-double-threat.enthusiastic.ordinary.c5-two-piece-threat",
+      "v5.1.tactical.two-piece-double-threat.analytical.ordinary.c5-two-piece-threat",
+      "v5.1.tactical.two-piece-double-threat.uninterested.ordinary.c5-two-piece-threat",
+      "v5.1.tactical.two-piece-double-threat.uninterested-but-interested.ordinary.c5-two-piece-threat"
+    ],
+    "explain": [
+      "v5.1.tactical.two-piece-double-threat.enthusiastic.explain-prose.c5-two-piece-threat",
+      "v5.1.tactical.two-piece-double-threat.analytical.explain-prose.c5-two-piece-threat",
+      "v5.1.tactical.two-piece-double-threat.uninterested.explain-prose.c5-two-piece-threat",
+      "v5.1.tactical.two-piece-double-threat.uninterested-but-interested.explain-prose.c5-two-piece-threat"
+    ],
+    "surface": "ordinary"
+  },
+  "quiet-tactic": {
+    "guard": "Nonchecking noncapture move, exact legal reply and subsequent tactical action with bounded consequence; not universal.",
+    "claims": [
+      "nonchecking-noncapture-verified-tactical-reply"
+    ],
+    "ordinary": [
+      "v5.1.tactical.quiet-tactical-move.enthusiastic.ordinary.c5-quiet-tactic",
+      "v5.1.tactical.quiet-tactical-move.analytical.ordinary.c5-quiet-tactic",
+      "v5.1.tactical.quiet-tactical-move.uninterested.ordinary.c5-quiet-tactic",
+      "v5.1.tactical.quiet-tactical-move.uninterested-but-interested.ordinary.c5-quiet-tactic"
+    ],
+    "explain": [
+      "v5.1.tactical.quiet-tactical-move.enthusiastic.explain-prose.c5-quiet-tactic",
+      "v5.1.tactical.quiet-tactical-move.analytical.explain-prose.c5-quiet-tactic",
+      "v5.1.tactical.quiet-tactical-move.uninterested.explain-prose.c5-quiet-tactic",
+      "v5.1.tactical.quiet-tactical-move.uninterested-but-interested.explain-prose.c5-quiet-tactic"
+    ],
+    "surface": "ordinary"
+  },
+  "counterattack": {
+    "guard": "Mover under geometric attack before, moves and newly attacks named enemy piece; no safety or superiority claim.",
+    "claims": [
+      "attacked-mover-creates-new-enemy-attack"
+    ],
+    "ordinary": [
+      "v5.1.tactical.counterattack.enthusiastic.ordinary.c5-counterattack",
+      "v5.1.tactical.counterattack.analytical.ordinary.c5-counterattack",
+      "v5.1.tactical.counterattack.uninterested.ordinary.c5-counterattack",
+      "v5.1.tactical.counterattack.uninterested-but-interested.ordinary.c5-counterattack"
+    ],
+    "explain": [
+      "v5.1.tactical.counterattack.enthusiastic.explain-prose.c5-counterattack",
+      "v5.1.tactical.counterattack.analytical.explain-prose.c5-counterattack",
+      "v5.1.tactical.counterattack.uninterested.explain-prose.c5-counterattack",
+      "v5.1.tactical.counterattack.uninterested-but-interested.explain-prose.c5-counterattack"
+    ],
+    "surface": "ordinary"
+  },
+  "promotion-check": {
+    "guard": "Legal promotion, promoted piece itself gives check, nonterminal, no mate or force claim.",
+    "claims": [
+      "actual-promotion-gives-check-nonterminal"
+    ],
+    "ordinary": [
+      "v5.1.promotion.promotion-with-check.enthusiastic.ordinary.c5-promotion-check",
+      "v5.1.promotion.promotion-with-check.analytical.ordinary.c5-promotion-check",
+      "v5.1.promotion.promotion-with-check.uninterested.ordinary.c5-promotion-check",
+      "v5.1.promotion.promotion-with-check.uninterested-but-interested.ordinary.c5-promotion-check"
+    ],
+    "explain": [
+      "v5.1.promotion.promotion-with-check.enthusiastic.explain-prose.c5-promotion-check",
+      "v5.1.promotion.promotion-with-check.analytical.explain-prose.c5-promotion-check",
+      "v5.1.promotion.promotion-with-check.uninterested.explain-prose.c5-promotion-check",
+      "v5.1.promotion.promotion-with-check.uninterested-but-interested.explain-prose.c5-promotion-check"
+    ],
+    "surface": "ordinary"
+  },
+  "underpromotion-fork": {
+    "guard": "Legal knight promotion creates two distinct enemy nonking attacks; no claim queen promotion worse.",
+    "claims": [
+      "actual-knight-underpromotion-new-two-targets"
+    ],
+    "ordinary": [
+      "v5.1.promotion.underpromotion-knight-fork.enthusiastic.ordinary.c5-underpromotion-fork",
+      "v5.1.promotion.underpromotion-knight-fork.analytical.ordinary.c5-underpromotion-fork",
+      "v5.1.promotion.underpromotion-knight-fork.uninterested.ordinary.c5-underpromotion-fork",
+      "v5.1.promotion.underpromotion-knight-fork.uninterested-but-interested.ordinary.c5-underpromotion-fork"
+    ],
+    "explain": [
+      "v5.1.promotion.underpromotion-knight-fork.enthusiastic.explain-prose.c5-underpromotion-fork",
+      "v5.1.promotion.underpromotion-knight-fork.analytical.explain-prose.c5-underpromotion-fork",
+      "v5.1.promotion.underpromotion-knight-fork.uninterested.explain-prose.c5-underpromotion-fork",
+      "v5.1.promotion.underpromotion-knight-fork.uninterested-but-interested.explain-prose.c5-underpromotion-fork"
+    ],
+    "surface": "ordinary"
+  },
+  "underpromotion-mate": {
+    "guard": "Legal nonqueen promotion and resulting checkmate, promoted piece gives check; no claim unique.",
+    "claims": [
+      "actual-nonqueen-promotion-checkmate"
+    ],
+    "ordinary": [
+      "v5.1.promotion.underpromotion-mate.enthusiastic.ordinary.c5-underpromotion-mate",
+      "v5.1.promotion.underpromotion-mate.analytical.ordinary.c5-underpromotion-mate",
+      "v5.1.promotion.underpromotion-mate.uninterested.ordinary.c5-underpromotion-mate",
+      "v5.1.promotion.underpromotion-mate.uninterested-but-interested.ordinary.c5-underpromotion-mate"
+    ],
+    "explain": [
+      "v5.1.promotion.underpromotion-mate.enthusiastic.explain-prose.c5-underpromotion-mate",
+      "v5.1.promotion.underpromotion-mate.analytical.explain-prose.c5-underpromotion-mate",
+      "v5.1.promotion.underpromotion-mate.uninterested.explain-prose.c5-underpromotion-mate",
+      "v5.1.promotion.underpromotion-mate.uninterested-but-interested.explain-prose.c5-underpromotion-mate"
+    ],
+    "surface": "ordinary"
+  },
+  "pawn-race": {
+    "guard": "Both sides have passed pawns, replay legal alternating race through first promotion; payoff clause describes which promotes first in line, not guaranteed.",
+    "claims": [
+      "two-passers-legal-race-line"
+    ],
+    "ordinary": [
+      "v5.1.promotion.pawn-race.enthusiastic.ordinary.c5-pawn-race",
+      "v5.1.promotion.pawn-race.analytical.ordinary.c5-pawn-race",
+      "v5.1.promotion.pawn-race.uninterested.ordinary.c5-pawn-race",
+      "v5.1.promotion.pawn-race.uninterested-but-interested.ordinary.c5-pawn-race"
+    ],
+    "explain": [
+      "v5.1.promotion.pawn-race.enthusiastic.explain-prose.c5-pawn-race",
+      "v5.1.promotion.pawn-race.analytical.explain-prose.c5-pawn-race",
+      "v5.1.promotion.pawn-race.uninterested.explain-prose.c5-pawn-race",
+      "v5.1.promotion.pawn-race.uninterested-but-interested.explain-prose.c5-pawn-race"
+    ],
+    "surface": "ordinary"
+  },
+  "pawn-islands": {
+    "guard": "Move increases number of mover's connected occupied pawn-file groups; verify before/after, no automatic weakness claim.",
+    "claims": [
+      "new-pawn-island-count-increase"
+    ],
+    "ordinary": [
+      "v5.1.position.pawn-islands.enthusiastic.ordinary.c5-pawn-islands",
+      "v5.1.position.pawn-islands.analytical.ordinary.c5-pawn-islands",
+      "v5.1.position.pawn-islands.uninterested.ordinary.c5-pawn-islands",
+      "v5.1.position.pawn-islands.uninterested-but-interested.ordinary.c5-pawn-islands"
+    ],
+    "explain": [
+      "v5.1.position.pawn-islands.enthusiastic.explain-prose.c5-pawn-islands",
+      "v5.1.position.pawn-islands.analytical.explain-prose.c5-pawn-islands",
+      "v5.1.position.pawn-islands.uninterested.explain-prose.c5-pawn-islands",
+      "v5.1.position.pawn-islands.uninterested-but-interested.explain-prose.c5-pawn-islands"
+    ],
+    "surface": "ordinary"
+  },
+  "restricted-piece": {
+    "guard": "Same stable piece legal noncapture destination count decreases strictly in matched same-side snapshots without check or terminal context; no grade claim.",
+    "claims": [
+      "same-piece-decreased-quiet-mobility"
+    ],
+    "ordinary": [
+      "v5.1.position.restricted-piece.enthusiastic.ordinary.c5-restricted-piece",
+      "v5.1.position.restricted-piece.analytical.ordinary.c5-restricted-piece",
+      "v5.1.position.restricted-piece.uninterested.ordinary.c5-restricted-piece",
+      "v5.1.position.restricted-piece.uninterested-but-interested.ordinary.c5-restricted-piece"
+    ],
+    "explain": [
+      "v5.1.position.restricted-piece.enthusiastic.explain-prose.c5-restricted-piece",
+      "v5.1.position.restricted-piece.analytical.explain-prose.c5-restricted-piece",
+      "v5.1.position.restricted-piece.uninterested.explain-prose.c5-restricted-piece",
+      "v5.1.position.restricted-piece.uninterested-but-interested.explain-prose.c5-restricted-piece"
+    ],
+    "surface": "ordinary"
+  },
+  "coordination": {
+    "guard": "Two distinct surviving friendly nonking pieces newly mutually geometrically guard one another after legal move; no legal recapture or grade claim.",
+    "claims": [
+      "new-mutual-friendly-piece-guard"
+    ],
+    "ordinary": [
+      "v5.1.position.piece-coordination.enthusiastic.ordinary.c5-coordination",
+      "v5.1.position.piece-coordination.analytical.ordinary.c5-coordination",
+      "v5.1.position.piece-coordination.uninterested.ordinary.c5-coordination",
+      "v5.1.position.piece-coordination.uninterested-but-interested.ordinary.c5-coordination"
+    ],
+    "explain": [
+      "v5.1.position.piece-coordination.enthusiastic.explain-prose.c5-coordination",
+      "v5.1.position.piece-coordination.analytical.explain-prose.c5-coordination",
+      "v5.1.position.piece-coordination.uninterested.explain-prose.c5-coordination",
+      "v5.1.position.piece-coordination.uninterested-but-interested.explain-prose.c5-coordination"
+    ],
+    "surface": "ordinary"
+  },
+  "exchange-decision": {
+    "guard": "Exact recorded adjacent captures, stable recapture identity, equal material values and no promotion; no later result or evaluation claim.",
+    "claims": [
+      "two-recorded-equal-value-captures"
+    ],
+    "ordinary": [
+      "v5.1.position.exchange-decision.enthusiastic.ordinary.c5-exchange-decision",
+      "v5.1.position.exchange-decision.analytical.ordinary.c5-exchange-decision",
+      "v5.1.position.exchange-decision.uninterested.ordinary.c5-exchange-decision",
+      "v5.1.position.exchange-decision.uninterested-but-interested.ordinary.c5-exchange-decision",
+      "v5.1.position.exchange-decision.enthusiastic.ordinary.c5-exchange-decision-02",
+      "v5.1.position.exchange-decision.analytical.ordinary.c5-exchange-decision-02",
+      "v5.1.position.exchange-decision.uninterested.ordinary.c5-exchange-decision-02",
+      "v5.1.position.exchange-decision.uninterested-but-interested.ordinary.c5-exchange-decision-02"
+    ],
+    "explain": [
+      "v5.1.position.exchange-decision.enthusiastic.explain-prose.c5-exchange-decision",
+      "v5.1.position.exchange-decision.analytical.explain-prose.c5-exchange-decision",
+      "v5.1.position.exchange-decision.uninterested.explain-prose.c5-exchange-decision",
+      "v5.1.position.exchange-decision.uninterested-but-interested.explain-prose.c5-exchange-decision",
+      "v5.1.position.exchange-decision.enthusiastic.explain-prose.c5-exchange-decision-02",
+      "v5.1.position.exchange-decision.analytical.explain-prose.c5-exchange-decision-02",
+      "v5.1.position.exchange-decision.uninterested.explain-prose.c5-exchange-decision-02",
+      "v5.1.position.exchange-decision.uninterested-but-interested.explain-prose.c5-exchange-decision-02"
+    ],
+    "surface": "ordinary"
+  },
+  "king-cover": {
+    "guard": "Pawn move reduces number of friendly pawns adjacent to own stationary king, no legal threat or evaluation claim.",
+    "claims": [
+      "friendly-king-adjacent-pawn-cover-reduced"
+    ],
+    "ordinary": [
+      "v5.1.position.limited-king-cover.enthusiastic.ordinary.c5-king-cover",
+      "v5.1.position.limited-king-cover.analytical.ordinary.c5-king-cover",
+      "v5.1.position.limited-king-cover.uninterested.ordinary.c5-king-cover",
+      "v5.1.position.limited-king-cover.uninterested-but-interested.ordinary.c5-king-cover"
+    ],
+    "explain": [
+      "v5.1.position.limited-king-cover.enthusiastic.explain-prose.c5-king-cover",
+      "v5.1.position.limited-king-cover.analytical.explain-prose.c5-king-cover",
+      "v5.1.position.limited-king-cover.uninterested.explain-prose.c5-king-cover",
+      "v5.1.position.limited-king-cover.uninterested-but-interested.explain-prose.c5-king-cover"
+    ],
+    "surface": "ordinary"
+  },
+  "rook-cutoff": {
+    "guard": "Exact endgame, rook move creates new attack on square adjacent to opposing king, previously legal king destination now illegal specifically due to rook attack; no forced win.",
+    "claims": [
+      "rook-line-removes-enemy-king-legal-step"
+    ],
+    "ordinary": [
+      "v5.1.endgame.rook-cutoff.enthusiastic.ordinary.c5-rook-cutoff",
+      "v5.1.endgame.rook-cutoff.analytical.ordinary.c5-rook-cutoff",
+      "v5.1.endgame.rook-cutoff.uninterested.ordinary.c5-rook-cutoff",
+      "v5.1.endgame.rook-cutoff.uninterested-but-interested.ordinary.c5-rook-cutoff"
+    ],
+    "explain": [
+      "v5.1.endgame.rook-cutoff.enthusiastic.explain-prose.c5-rook-cutoff",
+      "v5.1.endgame.rook-cutoff.analytical.explain-prose.c5-rook-cutoff",
+      "v5.1.endgame.rook-cutoff.uninterested.explain-prose.c5-rook-cutoff",
+      "v5.1.endgame.rook-cutoff.uninterested-but-interested.explain-prose.c5-rook-cutoff"
+    ],
+    "surface": "ordinary"
+  },
+  "opposite-bishops": {
+    "guard": "Endgame one bishop per side, opposite square colours, no other bishops; no automatic draw or evaluation.",
+    "claims": [
+      "one-bishop-each-opposite-square-colour"
+    ],
+    "ordinary": [
+      "v5.1.endgame.opposite-bishops.enthusiastic.ordinary.c5-opposite-bishops",
+      "v5.1.endgame.opposite-bishops.analytical.ordinary.c5-opposite-bishops",
+      "v5.1.endgame.opposite-bishops.uninterested.ordinary.c5-opposite-bishops",
+      "v5.1.endgame.opposite-bishops.uninterested-but-interested.ordinary.c5-opposite-bishops"
+    ],
+    "explain": [
+      "v5.1.endgame.opposite-bishops.enthusiastic.explain-prose.c5-opposite-bishops",
+      "v5.1.endgame.opposite-bishops.analytical.explain-prose.c5-opposite-bishops",
+      "v5.1.endgame.opposite-bishops.uninterested.explain-prose.c5-opposite-bishops",
+      "v5.1.endgame.opposite-bishops.uninterested-but-interested.explain-prose.c5-opposite-bishops"
+    ],
+    "surface": "ordinary"
+  },
+  "king-escape": {
+    "guard": "Before actual king move in check, after no check, no castle; no only-move or evaluation claim.",
+    "claims": [
+      "checked-king-legal-escape"
+    ],
+    "ordinary": [
+      "v5.1.defence.emergency-king-escape.enthusiastic.ordinary.c5-king-escape",
+      "v5.1.defence.emergency-king-escape.analytical.ordinary.c5-king-escape",
+      "v5.1.defence.emergency-king-escape.uninterested.ordinary.c5-king-escape",
+      "v5.1.defence.emergency-king-escape.uninterested-but-interested.ordinary.c5-king-escape"
+    ],
+    "explain": [
+      "v5.1.defence.emergency-king-escape.enthusiastic.explain-prose.c5-king-escape",
+      "v5.1.defence.emergency-king-escape.analytical.explain-prose.c5-king-escape",
+      "v5.1.defence.emergency-king-escape.uninterested.explain-prose.c5-king-escape",
+      "v5.1.defence.emergency-king-escape.uninterested-but-interested.explain-prose.c5-king-escape"
+    ],
+    "surface": "ordinary"
+  },
+  "mate-missed": {
+    "guard": "At actual root mover has legal mating move, actual move not mate; no engine label claim, typed observation names exact legal mating alternative.",
+    "claims": [
+      "same-root-mate-in-one-missed"
+    ],
+    "ordinary": [
+      "v5.1.mate.mate-missed.enthusiastic.ordinary.c5-mate-missed",
+      "v5.1.mate.mate-missed.analytical.ordinary.c5-mate-missed",
+      "v5.1.mate.mate-missed.uninterested.ordinary.c5-mate-missed",
+      "v5.1.mate.mate-missed.uninterested-but-interested.ordinary.c5-mate-missed"
+    ],
+    "explain": [
+      "v5.1.mate.mate-missed.enthusiastic.explain-prose.c5-mate-missed",
+      "v5.1.mate.mate-missed.analytical.explain-prose.c5-mate-missed",
+      "v5.1.mate.mate-missed.uninterested.explain-prose.c5-mate-missed",
+      "v5.1.mate.mate-missed.uninterested-but-interested.explain-prose.c5-mate-missed"
+    ],
+    "surface": "ordinary"
+  },
+  "mate-avoided": {
+    "guard": "Opponent has legal immediate mating threat in hypothetical opponent turn at before root; actual move removes all immediate mating replies; no future safety claim.",
+    "claims": [
+      "verified-threat-of-mate-in-one-removed"
+    ],
+    "ordinary": [
+      "v5.1.mate.mate-avoided.enthusiastic.ordinary.c5-mate-avoided",
+      "v5.1.mate.mate-avoided.analytical.ordinary.c5-mate-avoided",
+      "v5.1.mate.mate-avoided.uninterested.ordinary.c5-mate-avoided",
+      "v5.1.mate.mate-avoided.uninterested-but-interested.ordinary.c5-mate-avoided"
+    ],
+    "explain": [
+      "v5.1.mate.mate-avoided.enthusiastic.explain-prose.c5-mate-avoided",
+      "v5.1.mate.mate-avoided.analytical.explain-prose.c5-mate-avoided",
+      "v5.1.mate.mate-avoided.uninterested.explain-prose.c5-mate-avoided",
+      "v5.1.mate.mate-avoided.uninterested-but-interested.explain-prose.c5-mate-avoided"
+    ],
+    "surface": "ordinary"
+  },
+  "mate-escape-squares": {
+    "guard": "Exact before/after same opponent turn comparison, new mover attack removes one or more previously legal king destinations; nonterminal, no mate claim.",
+    "claims": [
+      "opponent-king-loses-legal-destination"
+    ],
+    "ordinary": [
+      "v5.1.mate.escape-squares.enthusiastic.ordinary.c5-mate-escape-squares",
+      "v5.1.mate.escape-squares.analytical.ordinary.c5-mate-escape-squares",
+      "v5.1.mate.escape-squares.uninterested.ordinary.c5-mate-escape-squares",
+      "v5.1.mate.escape-squares.uninterested-but-interested.ordinary.c5-mate-escape-squares"
+    ],
+    "explain": [
+      "v5.1.mate.escape-squares.enthusiastic.explain-prose.c5-mate-escape-squares",
+      "v5.1.mate.escape-squares.analytical.explain-prose.c5-mate-escape-squares",
+      "v5.1.mate.escape-squares.uninterested.explain-prose.c5-mate-escape-squares",
+      "v5.1.mate.escape-squares.uninterested-but-interested.explain-prose.c5-mate-escape-squares"
+    ],
+    "surface": "ordinary"
+  },
+  "double-check-mate": {
+    "guard": "Replay actual mate with exactly two checking attackers, no legal reply.",
+    "claims": [
+      "actual-double-check-checkmate"
+    ],
+    "ordinary": [
+      "v5.1.mate.double-check-mate.enthusiastic.ordinary.c5-double-check-mate",
+      "v5.1.mate.double-check-mate.analytical.ordinary.c5-double-check-mate",
+      "v5.1.mate.double-check-mate.uninterested.ordinary.c5-double-check-mate",
+      "v5.1.mate.double-check-mate.uninterested-but-interested.ordinary.c5-double-check-mate"
+    ],
+    "explain": [
+      "v5.1.mate.double-check-mate.enthusiastic.explain-prose.c5-double-check-mate",
+      "v5.1.mate.double-check-mate.analytical.explain-prose.c5-double-check-mate",
+      "v5.1.mate.double-check-mate.uninterested.explain-prose.c5-double-check-mate",
+      "v5.1.mate.double-check-mate.uninterested-but-interested.explain-prose.c5-double-check-mate"
+    ],
+    "surface": "ordinary"
+  },
+  "opening-leave": {
+    "guard": "Versioned book exact root and prefix; prior position known, actual move absent from supported book continuation list; no rarity or inferiority claim.",
+    "claims": [
+      "exact-book-prefix-no-matching-continuation"
+    ],
+    "ordinary": [
+      "v5.1.opening.leaving-theory.enthusiastic.ordinary.c5-opening-leave",
+      "v5.1.opening.leaving-theory.analytical.ordinary.c5-opening-leave",
+      "v5.1.opening.leaving-theory.uninterested.ordinary.c5-opening-leave",
+      "v5.1.opening.leaving-theory.uninterested-but-interested.ordinary.c5-opening-leave"
+    ],
+    "explain": [
+      "v5.1.opening.leaving-theory.enthusiastic.explain-prose.c5-opening-leave",
+      "v5.1.opening.leaving-theory.analytical.explain-prose.c5-opening-leave",
+      "v5.1.opening.leaving-theory.uninterested.explain-prose.c5-opening-leave",
+      "v5.1.opening.leaving-theory.uninterested-but-interested.explain-prose.c5-opening-leave"
+    ],
+    "surface": "ordinary"
+  },
+  "opening-plan": {
+    "guard": "Opening original bishop moves from home square, strictly decreases occupied squares between own unmoved king and rook on same side; rights preserved; no castle legality claim.",
+    "claims": [
+      "opening-bishop-development-clears-castling-path"
+    ],
+    "ordinary": [
+      "v5.1.opening.opening-plan.enthusiastic.ordinary.c5-opening-plan",
+      "v5.1.opening.opening-plan.analytical.ordinary.c5-opening-plan",
+      "v5.1.opening.opening-plan.uninterested.ordinary.c5-opening-plan",
+      "v5.1.opening.opening-plan.uninterested-but-interested.ordinary.c5-opening-plan"
+    ],
+    "explain": [
+      "v5.1.opening.opening-plan.enthusiastic.explain-prose.c5-opening-plan",
+      "v5.1.opening.opening-plan.analytical.explain-prose.c5-opening-plan",
+      "v5.1.opening.opening-plan.uninterested.explain-prose.c5-opening-plan",
+      "v5.1.opening.opening-plan.uninterested-but-interested.explain-prose.c5-opening-plan"
+    ],
+    "surface": "ordinary"
+  },
+  "quiet-pawn-new-square": {
+    "guard": "Legal noncapturing nonpromoting pawn move changes attacked square set, typed observation names one new reachable square in natural language and its relevant relationship; no evaluation claim. Only use if no more salient fact.",
+    "claims": [
+      "noncapture-pawn-new-forward-diagonal"
+    ],
+    "ordinary": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c5-quiet-pawn-new-square",
+      "v5.1.delivery.quiet-evidence.analytical.ordinary.c5-quiet-pawn-new-square",
+      "v5.1.delivery.quiet-evidence.uninterested.ordinary.c5-quiet-pawn-new-square",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c5-quiet-pawn-new-square"
+    ],
+    "explain": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c5-quiet-pawn-new-square",
+      "v5.1.delivery.quiet-evidence.analytical.explain-prose.c5-quiet-pawn-new-square",
+      "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c5-quiet-pawn-new-square",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c5-quiet-pawn-new-square"
+    ],
+    "surface": "ordinary"
+  },
+  "quiet-piece-new-guard": {
+    "guard": "Mover creates new geometric guard of stable friendly nonking piece; no prior count or legal recapture claim; no more salient fact.",
+    "claims": [
+      "new-geometric-guard-of-friendly-nonking"
+    ],
+    "ordinary": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c5-quiet-piece-new-guard",
+      "v5.1.delivery.quiet-evidence.analytical.ordinary.c5-quiet-piece-new-guard",
+      "v5.1.delivery.quiet-evidence.uninterested.ordinary.c5-quiet-piece-new-guard",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c5-quiet-piece-new-guard",
+      "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c5-quiet-piece-new-guard-02",
+      "v5.1.delivery.quiet-evidence.analytical.ordinary.c5-quiet-piece-new-guard-02",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c5-quiet-piece-new-guard-02"
+    ],
+    "explain": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c5-quiet-piece-new-guard",
+      "v5.1.delivery.quiet-evidence.analytical.explain-prose.c5-quiet-piece-new-guard",
+      "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c5-quiet-piece-new-guard",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c5-quiet-piece-new-guard",
+      "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c5-quiet-piece-new-guard-02",
+      "v5.1.delivery.quiet-evidence.analytical.explain-prose.c5-quiet-piece-new-guard-02",
+      "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c5-quiet-piece-new-guard-02",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c5-quiet-piece-new-guard-02"
+    ],
+    "surface": "ordinary"
+  },
+  "quiet-king-new-guard": {
+    "guard": "Legal king move newly geometrically guards stable friendly pawn; no claim of legal recapture or win.",
+    "claims": [
+      "king-new-friendly-pawn-guard"
+    ],
+    "ordinary": [
+      "v5.1.endgame.king-support.enthusiastic.ordinary.c5-quiet-king-new-guard",
+      "v5.1.endgame.king-support.analytical.ordinary.c5-quiet-king-new-guard",
+      "v5.1.endgame.king-support.uninterested.ordinary.c5-quiet-king-new-guard",
+      "v5.1.endgame.king-support.uninterested-but-interested.ordinary.c5-quiet-king-new-guard"
+    ],
+    "explain": [
+      "v5.1.endgame.king-support.enthusiastic.explain-prose.c5-quiet-king-new-guard",
+      "v5.1.endgame.king-support.analytical.explain-prose.c5-quiet-king-new-guard",
+      "v5.1.endgame.king-support.uninterested.explain-prose.c5-quiet-king-new-guard",
+      "v5.1.endgame.king-support.uninterested-but-interested.explain-prose.c5-quiet-king-new-guard"
+    ],
+    "surface": "ordinary"
+  },
+  "legal-check-block": {
+    "guard": "Actual nonking noncapture move interposes on single enemy slider check ray; before in check, after not; no unique reply claim.",
+    "claims": [
+      "actual-single-slider-check-blocked"
+    ],
+    "ordinary": [
+      "v5.1.defence.defensive-prevention.enthusiastic.ordinary.c5-legal-check-block",
+      "v5.1.defence.defensive-prevention.analytical.ordinary.c5-legal-check-block",
+      "v5.1.defence.defensive-prevention.uninterested.ordinary.c5-legal-check-block",
+      "v5.1.defence.defensive-prevention.uninterested-but-interested.ordinary.c5-legal-check-block"
+    ],
+    "explain": [
+      "v5.1.defence.defensive-prevention.enthusiastic.explain-prose.c5-legal-check-block",
+      "v5.1.defence.defensive-prevention.analytical.explain-prose.c5-legal-check-block",
+      "v5.1.defence.defensive-prevention.uninterested.explain-prose.c5-legal-check-block",
+      "v5.1.defence.defensive-prevention.uninterested-but-interested.explain-prose.c5-legal-check-block"
+    ],
+    "surface": "ordinary"
+  },
+  "legal-check-capture": {
+    "guard": "Actual legal capture removes sole checking piece and leaves own king not in check; no material gain claim.",
+    "claims": [
+      "actual-checker-captured-check-resolved"
+    ],
+    "ordinary": [
+      "v5.1.defence.defensive-prevention.enthusiastic.ordinary.c5-legal-check-capture",
+      "v5.1.defence.defensive-prevention.analytical.ordinary.c5-legal-check-capture",
+      "v5.1.defence.defensive-prevention.uninterested.ordinary.c5-legal-check-capture",
+      "v5.1.defence.defensive-prevention.uninterested-but-interested.ordinary.c5-legal-check-capture"
+    ],
+    "explain": [
+      "v5.1.defence.defensive-prevention.enthusiastic.explain-prose.c5-legal-check-capture",
+      "v5.1.defence.defensive-prevention.analytical.explain-prose.c5-legal-check-capture",
+      "v5.1.defence.defensive-prevention.uninterested.explain-prose.c5-legal-check-capture",
+      "v5.1.defence.defensive-prevention.uninterested-but-interested.explain-prose.c5-legal-check-capture"
+    ],
+    "surface": "ordinary"
+  },
+  "forced-single-reply": {
+    "guard": "Final approved Forced label and complete legal enumeration exactly one move; no comparison to engine alternatives.",
+    "claims": [
+      "approved-forced-label-single-legal-move"
+    ],
+    "ordinary": [
+      "v5.1.grade.forced.enthusiastic.ordinary.c5-forced-single-reply",
+      "v5.1.grade.forced.analytical.ordinary.c5-forced-single-reply",
+      "v5.1.grade.forced.uninterested.ordinary.c5-forced-single-reply",
+      "v5.1.grade.forced.uninterested-but-interested.ordinary.c5-forced-single-reply"
+    ],
+    "explain": [
+      "v5.1.grade.forced.enthusiastic.explain-prose.c5-forced-single-reply",
+      "v5.1.grade.forced.analytical.explain-prose.c5-forced-single-reply",
+      "v5.1.grade.forced.uninterested.explain-prose.c5-forced-single-reply",
+      "v5.1.grade.forced.uninterested-but-interested.explain-prose.c5-forced-single-reply"
+    ],
+    "surface": "ordinary"
+  },
+  "actual-check": {
+    "guard": "Actual legal nonterminal double check from exactly two pieces, at least one legal king move; no mate claim.",
+    "claims": [
+      "actual-double-check-nonterminal"
+    ],
+    "ordinary": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c5-actual-check",
+      "v5.1.delivery.quiet-evidence.analytical.ordinary.c5-actual-check",
+      "v5.1.delivery.quiet-evidence.uninterested.ordinary.c5-actual-check",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c5-actual-check"
+    ],
+    "explain": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c5-actual-check",
+      "v5.1.delivery.quiet-evidence.analytical.explain-prose.c5-actual-check",
+      "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c5-actual-check",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c5-actual-check"
+    ],
+    "surface": "ordinary"
+  },
+  "rook-file-access": {
+    "guard": "Rook enters file containing no pawns, gains at least one new reached square along file; no claim file unobstructed or penetration guaranteed.",
+    "claims": [
+      "rook-enters-pawn-free-file-with-new-ray"
+    ],
+    "ordinary": [
+      "v5.1.position.open-file.enthusiastic.ordinary.c5-rook-file-access",
+      "v5.1.position.open-file.analytical.ordinary.c5-rook-file-access",
+      "v5.1.position.open-file.uninterested.ordinary.c5-rook-file-access",
+      "v5.1.position.open-file.uninterested-but-interested.ordinary.c5-rook-file-access"
+    ],
+    "explain": [
+      "v5.1.position.open-file.enthusiastic.explain-prose.c5-rook-file-access",
+      "v5.1.position.open-file.analytical.explain-prose.c5-rook-file-access",
+      "v5.1.position.open-file.uninterested.explain-prose.c5-rook-file-access",
+      "v5.1.position.open-file.uninterested-but-interested.explain-prose.c5-rook-file-access"
+    ],
+    "surface": "ordinary"
+  },
+  "semi-open-rook": {
+    "guard": "Rook enters file without friendly pawns and with at least one enemy pawn; no direct attack unless separate witness.",
+    "claims": [
+      "rook-enters-file-no-friendly-pawn-enemy-pawn-present"
+    ],
+    "ordinary": [
+      "v5.1.position.semi-open-file.enthusiastic.ordinary.c5-semi-open-rook",
+      "v5.1.position.semi-open-file.analytical.ordinary.c5-semi-open-rook",
+      "v5.1.position.semi-open-file.uninterested.ordinary.c5-semi-open-rook",
+      "v5.1.position.semi-open-file.uninterested-but-interested.ordinary.c5-semi-open-rook"
+    ],
+    "explain": [
+      "v5.1.position.semi-open-file.enthusiastic.explain-prose.c5-semi-open-rook",
+      "v5.1.position.semi-open-file.analytical.explain-prose.c5-semi-open-rook",
+      "v5.1.position.semi-open-file.uninterested.explain-prose.c5-semi-open-rook",
+      "v5.1.position.semi-open-file.uninterested-but-interested.explain-prose.c5-semi-open-rook"
+    ],
+    "surface": "ordinary"
+  },
+  "castling-queenside": {
+    "guard": "Legal queenside castling, king moves two squares towards original queenside rook and rook crosses to adjacent square; no safety claim.",
+    "claims": [
+      "actual-queenside-castling"
+    ],
+    "ordinary": [
+      "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c5-castling-queenside",
+      "v5.1.delivery.first-move-purpose.analytical.ordinary.c5-castling-queenside",
+      "v5.1.delivery.first-move-purpose.uninterested.ordinary.c5-castling-queenside",
+      "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c5-castling-queenside"
+    ],
+    "explain": [
+      "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c5-castling-queenside",
+      "v5.1.delivery.first-move-purpose.analytical.explain-prose.c5-castling-queenside",
+      "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c5-castling-queenside",
+      "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c5-castling-queenside"
+    ],
+    "surface": "ordinary"
+  },
+  "castling-kingside": {
+    "guard": "Legal kingside castling with original rook, rights and safe path; no improvement claim.",
+    "claims": [
+      "actual-kingside-castling"
+    ],
+    "ordinary": [
+      "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c5-castling-kingside",
+      "v5.1.delivery.first-move-purpose.analytical.ordinary.c5-castling-kingside",
+      "v5.1.delivery.first-move-purpose.uninterested.ordinary.c5-castling-kingside",
+      "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c5-castling-kingside",
+      "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c5-castling-kingside-02",
+      "v5.1.delivery.first-move-purpose.analytical.ordinary.c5-castling-kingside-02",
+      "v5.1.delivery.first-move-purpose.uninterested.ordinary.c5-castling-kingside-02",
+      "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c5-castling-kingside-02"
+    ],
+    "explain": [
+      "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c5-castling-kingside",
+      "v5.1.delivery.first-move-purpose.analytical.explain-prose.c5-castling-kingside",
+      "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c5-castling-kingside",
+      "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c5-castling-kingside",
+      "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c5-castling-kingside-02",
+      "v5.1.delivery.first-move-purpose.analytical.explain-prose.c5-castling-kingside-02",
+      "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c5-castling-kingside-02",
+      "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c5-castling-kingside-02"
+    ],
+    "surface": "ordinary"
+  },
+  "book-development": {
+    "guard": "Final approved Book label, exact versioned opening prefix and legal original minor piece development, no superiority claim.",
+    "claims": [
+      "approved-book-label-exact-development"
+    ],
+    "ordinary": [
+      "v5.1.grade.book.enthusiastic.ordinary.c5-book-development",
+      "v5.1.grade.book.analytical.ordinary.c5-book-development",
+      "v5.1.grade.book.uninterested.ordinary.c5-book-development",
+      "v5.1.grade.book.uninterested-but-interested.ordinary.c5-book-development"
+    ],
+    "explain": [
+      "v5.1.grade.book.enthusiastic.explain-prose.c5-book-development",
+      "v5.1.grade.book.analytical.explain-prose.c5-book-development",
+      "v5.1.grade.book.uninterested.explain-prose.c5-book-development",
+      "v5.1.grade.book.uninterested-but-interested.explain-prose.c5-book-development"
+    ],
+    "surface": "ordinary"
+  },
+  "book-pawn": {
+    "guard": "Final approved Book label, exact versioned book prefix and noncapture pawn gains central geometric attack; no superiority claim.",
+    "claims": [
+      "approved-book-label-exact-central-pawn-attack"
+    ],
+    "ordinary": [
+      "v5.1.grade.book.enthusiastic.ordinary.c5-book-pawn",
+      "v5.1.grade.book.analytical.ordinary.c5-book-pawn",
+      "v5.1.grade.book.uninterested.ordinary.c5-book-pawn",
+      "v5.1.grade.book.uninterested-but-interested.ordinary.c5-book-pawn"
+    ],
+    "explain": [
+      "v5.1.grade.book.enthusiastic.explain-prose.c5-book-pawn",
+      "v5.1.grade.book.analytical.explain-prose.c5-book-pawn",
+      "v5.1.grade.book.uninterested.explain-prose.c5-book-pawn",
+      "v5.1.grade.book.uninterested-but-interested.explain-prose.c5-book-pawn"
+    ],
+    "surface": "ordinary"
+  },
+  "endgame-simplification": {
+    "guard": "Endgame phase verified, two adjacent recorded captures of equal nonpawn value with stable recapture, no promotion; no win/draw claim.",
+    "claims": [
+      "recorded-equal-value-nonpawn-trade-endgame"
+    ],
+    "ordinary": [
+      "v5.1.endgame.endgame-simplification.enthusiastic.ordinary.c5-endgame-simplification",
+      "v5.1.endgame.endgame-simplification.analytical.ordinary.c5-endgame-simplification",
+      "v5.1.endgame.endgame-simplification.uninterested.ordinary.c5-endgame-simplification",
+      "v5.1.endgame.endgame-simplification.uninterested-but-interested.ordinary.c5-endgame-simplification"
+    ],
+    "explain": [
+      "v5.1.endgame.endgame-simplification.enthusiastic.explain-prose.c5-endgame-simplification",
+      "v5.1.endgame.endgame-simplification.analytical.explain-prose.c5-endgame-simplification",
+      "v5.1.endgame.endgame-simplification.uninterested.explain-prose.c5-endgame-simplification",
+      "v5.1.endgame.endgame-simplification.uninterested-but-interested.explain-prose.c5-endgame-simplification"
+    ],
+    "surface": "ordinary"
+  },
+  "repetition-claim": {
+    "guard": "Exact legal recorded prefix, same position incl side to move, legal castling and en passant rights at least three times, claim available under configured rules, not automatic draw.",
+    "claims": [
+      "current-threefold-claim-available"
+    ],
+    "ordinary": [
+      "v5.1.defence.threefold-claim.enthusiastic.ordinary.c5-repetition-claim",
+      "v5.1.defence.threefold-claim.analytical.ordinary.c5-repetition-claim",
+      "v5.1.defence.threefold-claim.uninterested.ordinary.c5-repetition-claim",
+      "v5.1.defence.threefold-claim.uninterested-but-interested.ordinary.c5-repetition-claim"
+    ],
+    "explain": [
+      "v5.1.defence.threefold-claim.enthusiastic.explain-prose.c5-repetition-claim",
+      "v5.1.defence.threefold-claim.analytical.explain-prose.c5-repetition-claim",
+      "v5.1.defence.threefold-claim.uninterested.explain-prose.c5-repetition-claim",
+      "v5.1.defence.threefold-claim.uninterested-but-interested.explain-prose.c5-repetition-claim"
+    ],
+    "surface": "ordinary"
+  },
+  "perpetual": {
+    "guard": "Exact legal illustrative cycle returns to same full repetition position with check at each checking-side turn; no proof forced or actual draw.",
+    "claims": [
+      "illustrated-repeated-check-cycle"
+    ],
+    "ordinary": [
+      "v5.1.defence.perpetual.enthusiastic.ordinary.c5-perpetual",
+      "v5.1.defence.perpetual.analytical.ordinary.c5-perpetual",
+      "v5.1.defence.perpetual.uninterested.ordinary.c5-perpetual",
+      "v5.1.defence.perpetual.uninterested-but-interested.ordinary.c5-perpetual"
+    ],
+    "explain": [
+      "v5.1.defence.perpetual.enthusiastic.explain-prose.c5-perpetual",
+      "v5.1.defence.perpetual.analytical.explain-prose.c5-perpetual",
+      "v5.1.defence.perpetual.uninterested.explain-prose.c5-perpetual",
+      "v5.1.defence.perpetual.uninterested-but-interested.explain-prose.c5-perpetual"
+    ],
+    "surface": "ordinary"
+  },
+  "comparative-exchange-end": {
+    "guard": "Exact comparative recorded prefix at ply 40 only: four adjacent captures Q,R,B,N, original queen-taker removed by final rook capture, no promotions, signed White material gain four over interval. Reject incomplete prefix, wrong origin, or hypothetical line.",
+    "claims": [
+      "recorded-exchange",
+      "material-interval"
+    ],
+    "ordinary": [
+      "v5.1.lifecycle.continued.enthusiastic.ordinary.c5-comparative-exchange-end",
+      "v5.1.lifecycle.continued.analytical.ordinary.c5-comparative-exchange-end",
+      "v5.1.lifecycle.continued.uninterested.ordinary.c5-comparative-exchange-end",
+      "v5.1.lifecycle.continued.uninterested-but-interested.ordinary.c5-comparative-exchange-end"
+    ],
+    "explain": [
+      "v5.1.lifecycle.continued.enthusiastic.explain-prose.c5-comparative-exchange-end",
+      "v5.1.lifecycle.continued.analytical.explain-prose.c5-comparative-exchange-end",
+      "v5.1.lifecycle.continued.uninterested.explain-prose.c5-comparative-exchange-end",
+      "v5.1.lifecycle.continued.uninterested-but-interested.explain-prose.c5-comparative-exchange-end"
+    ],
+    "surface": "ordinary"
+  },
+  "stronger-mechanism": {
+    "guard": "Exact same-root comparable search prefers branch; typed current observation states concrete branch improvement; alternative clause describes what the original move would do at the shared root in counterfactual form, no unrelated line.",
+    "claims": [
+      "same-root-comparable-improvement",
+      "verified-branch-mechanism",
+      "verified-original-weakness"
+    ],
+    "ordinary": [
+      "v5.1.variation.stronger.enthusiastic.experimental.c5-stronger-mechanism",
+      "v5.1.variation.stronger.analytical.experimental.c5-stronger-mechanism",
+      "v5.1.variation.stronger.uninterested.experimental.c5-stronger-mechanism",
+      "v5.1.variation.stronger.uninterested-but-interested.experimental.c5-stronger-mechanism"
+    ],
+    "explain": [
+      "v5.1.variation.stronger.enthusiastic.explain-prose.c5-stronger-mechanism",
+      "v5.1.variation.stronger.analytical.explain-prose.c5-stronger-mechanism",
+      "v5.1.variation.stronger.uninterested.explain-prose.c5-stronger-mechanism",
+      "v5.1.variation.stronger.uninterested-but-interested.explain-prose.c5-stronger-mechanism"
+    ],
+    "surface": "experimental"
+  },
+  "near-equivalent-mechanism": {
+    "guard": "Comparable same-root search within near-equivalence band; typed current observation describes branch fact and alternative clause describes what the original move would do at the shared root without comparative superiority.",
+    "claims": [
+      "same-root-near-equivalence",
+      "two-verified-distinct-effects"
+    ],
+    "ordinary": [
+      "v5.1.variation.near-equivalent.enthusiastic.experimental.c5-near-equivalent-mechanism",
+      "v5.1.variation.near-equivalent.analytical.experimental.c5-near-equivalent-mechanism",
+      "v5.1.variation.near-equivalent.uninterested.experimental.c5-near-equivalent-mechanism",
+      "v5.1.variation.near-equivalent.uninterested-but-interested.experimental.c5-near-equivalent-mechanism"
+    ],
+    "explain": [
+      "v5.1.variation.near-equivalent.enthusiastic.explain-prose.c5-near-equivalent-mechanism",
+      "v5.1.variation.near-equivalent.analytical.explain-prose.c5-near-equivalent-mechanism",
+      "v5.1.variation.near-equivalent.uninterested.explain-prose.c5-near-equivalent-mechanism",
+      "v5.1.variation.near-equivalent.uninterested-but-interested.explain-prose.c5-near-equivalent-mechanism"
+    ],
+    "surface": "experimental"
+  },
+  "preferred-mechanism": {
+    "guard": "Exact current preferred move with comparable search, concrete typed effect and no uniqueness claim.",
+    "claims": [
+      "same-root-current-preferred-move",
+      "verified-branch-mechanism"
+    ],
+    "ordinary": [
+      "v5.1.variation.find-preferred.enthusiastic.experimental.c5-preferred-mechanism",
+      "v5.1.variation.find-preferred.analytical.experimental.c5-preferred-mechanism",
+      "v5.1.variation.find-preferred.uninterested.experimental.c5-preferred-mechanism",
+      "v5.1.variation.find-preferred.uninterested-but-interested.experimental.c5-preferred-mechanism"
+    ],
+    "explain": [
+      "v5.1.variation.find-preferred.enthusiastic.explain-prose.c5-preferred-mechanism",
+      "v5.1.variation.find-preferred.analytical.explain-prose.c5-preferred-mechanism",
+      "v5.1.variation.find-preferred.uninterested.explain-prose.c5-preferred-mechanism",
+      "v5.1.variation.find-preferred.uninterested-but-interested.explain-prose.c5-preferred-mechanism"
+    ],
+    "surface": "experimental"
+  },
+  "blunder-improvement": {
+    "guard": "Final original Blunder label, comparable root improvement and exact branch/recorded chess effects, alternative clause states what the original move would do at the shared root; no recovery claim.",
+    "claims": [
+      "approved-original-blunder",
+      "comparable-improvement",
+      "verified-branch-mechanism",
+      "verified-original-weakness"
+    ],
+    "ordinary": [
+      "v5.1.variation.improve-on-blunder.enthusiastic.experimental.c5-blunder-improvement",
+      "v5.1.variation.improve-on-blunder.analytical.experimental.c5-blunder-improvement",
+      "v5.1.variation.improve-on-blunder.uninterested.experimental.c5-blunder-improvement",
+      "v5.1.variation.improve-on-blunder.uninterested-but-interested.experimental.c5-blunder-improvement"
+    ],
+    "explain": [
+      "v5.1.variation.improve-on-blunder.enthusiastic.explain-prose.c5-blunder-improvement",
+      "v5.1.variation.improve-on-blunder.analytical.explain-prose.c5-blunder-improvement",
+      "v5.1.variation.improve-on-blunder.uninterested.explain-prose.c5-blunder-improvement",
+      "v5.1.variation.improve-on-blunder.uninterested-but-interested.explain-prose.c5-blunder-improvement"
+    ],
+    "surface": "experimental"
+  },
+  "repeat-error-mechanism": {
+    "guard": "Exact same error mechanism in recorded and experimental moves with comparable root analysis; observation identifies common actual problem, conditional reply/payoff demonstrates it in branch.",
+    "claims": [
+      "same-root-same-verified-error",
+      "concrete-branch-consequence"
+    ],
+    "ordinary": [
+      "v5.1.variation.repeat-original-error.enthusiastic.experimental.c5-repeat-error-mechanism",
+      "v5.1.variation.repeat-original-error.analytical.experimental.c5-repeat-error-mechanism",
+      "v5.1.variation.repeat-original-error.uninterested.experimental.c5-repeat-error-mechanism",
+      "v5.1.variation.repeat-original-error.uninterested-but-interested.experimental.c5-repeat-error-mechanism"
+    ],
+    "explain": [
+      "v5.1.variation.repeat-original-error.enthusiastic.explain-prose.c5-repeat-error-mechanism",
+      "v5.1.variation.repeat-original-error.analytical.explain-prose.c5-repeat-error-mechanism",
+      "v5.1.variation.repeat-original-error.uninterested.explain-prose.c5-repeat-error-mechanism",
+      "v5.1.variation.repeat-original-error.uninterested-but-interested.explain-prose.c5-repeat-error-mechanism"
+    ],
+    "surface": "experimental"
+  },
+  "incomparable-with-fact": {
+    "guard": "Requested comparison fails exact-root or search comparability; independently replayed branch observation describes specific change and mechanism clause separately; no evaluation comparison.",
+    "claims": [
+      "incomparable-search",
+      "verified-independent-board-fact"
+    ],
+    "ordinary": [
+      "v5.1.variation.insufficient-evidence.enthusiastic.experimental.c5-incomparable-with-fact",
+      "v5.1.variation.insufficient-evidence.analytical.experimental.c5-incomparable-with-fact",
+      "v5.1.variation.insufficient-evidence.uninterested.experimental.c5-incomparable-with-fact",
+      "v5.1.variation.insufficient-evidence.uninterested-but-interested.experimental.c5-incomparable-with-fact"
+    ],
+    "explain": [
+      "v5.1.variation.insufficient-evidence.enthusiastic.explain-prose.c5-incomparable-with-fact",
+      "v5.1.variation.insufficient-evidence.analytical.explain-prose.c5-incomparable-with-fact",
+      "v5.1.variation.insufficient-evidence.uninterested.explain-prose.c5-incomparable-with-fact",
+      "v5.1.variation.insufficient-evidence.uninterested-but-interested.explain-prose.c5-incomparable-with-fact"
+    ],
+    "surface": "experimental"
+  }
+}

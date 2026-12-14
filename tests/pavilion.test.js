@@ -281,6 +281,22 @@ test('an interrupted UCI search flushes before reuse and drops its later output'
   assert.equal(worker.commands.at(-1), 'stop');
 });
 
+test('MultiPV keeps the last coherent ordered round after duplicate, restarted and off-root replies', async () => {
+  const worker = new TestWorker();
+  const jade = new Jade('', () => worker);
+  const search = jade.search({ position: new River().position(), count: 2, depth: 15, time: 1000, hash: 16,
+    roots: ['e2e4', 'd2d4'], signal: new AbortController().signal });
+  await new Promise(resolve => setImmediate(resolve));
+  const info = (depth, rank, code, bound = '') => worker.send('info depth ' + depth + ' multipv ' + rank + ' score cp 20 ' + bound + ' pv ' + code);
+  info(5, 1, 'e2e4'); info(5, 2, 'd2d4');
+  info(6, 1, 'e2e4'); info(6, 2, 'e2e4'); info(6, 2, 'd2d4');
+  info(7, 1, 'e2e4'); info(7, 1, 'e2e4', 'lowerbound'); info(7, 2, 'd2d4');
+  info(8, 1, 'e2e4'); info(8, 2, 'g1f3');
+  info(9, 2, 'd2d4'); info(9, 1, 'e2e4');
+  worker.send('bestmove e2e4');
+  assert.deepEqual((await search).map(line => [line.depth, line.pv[0]]), [[5, 'e2e4'], [5, 'd2d4']]);
+});
+
 test('saved settings use bounded values and Auto is the default', () => {
   assert.equal(normalizePavilion({ mode: 'invalid' }).mode, 'auto');
   assert.equal(windBudget(normalizePavilion({ mode: 'custom', depth: 300, seconds: 0 })).depth, 32);

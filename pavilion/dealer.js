@@ -1,3 +1,4 @@
+import { installedEditorialBank } from './coach-editorial-installation.js';
 import { loadOpenings, showOpening } from './openings.js';
 import '@fontsource/cormorant-garamond/latin-600.css';
 import '@fontsource-variable/inter/wght.css';
@@ -9,8 +10,10 @@ import './review-trail.css';
 import './hall.css';
 import './coach-board.css';
 import './review-library.css';
+import './profile-screen.css';
+import { mountProfileHome } from './profile-screen.js';
 import { reviewLibraryScreen, reviewImporter } from './review-library-screen.js';
-import { readSavedReview, needsRegrade, snapshotCompatible, storeCompletedReview, touchSavedReview } from './review-library.js';
+import { readSavedReview, findSavedReview, reviewIdentity, needsRegrade, snapshotCompatible, storeCompletedReview, touchSavedReview } from './review-library.js';
 import { ReviewVariations } from './review-variation.js';
 import releaseText from '../CHANGELOG.md?raw';
 import { Chess } from 'chess.js';
@@ -32,9 +35,11 @@ import { tacticalEpisodes, inspectLine } from './chess-evidence.js';
 import { positionEditor } from './position-editor.js';
 import { reviewArrows } from './ledger.js';
 import { historyGrade, reviewGrade, reviewTrail } from './review-trail.js';
-import { drawMoveGrade, drawVariationNotice, drawReviewChart, drawReviewOverview, gradeBadge } from './review-screen.js';
+import { drawMoveGrade, drawVariationNotice, drawReviewChart, drawReviewOverview, gradeBadge, editorialCoachPreview, plainCoachPreview } from './review-screen.js';
 import { explainReview, lineForReview } from './coach-explain.js';
+import { explainOnPlayedBoard } from './coach-language.js';
 import { branchCoach, planCoachReview } from './coach-dialogue.js';
+import { createPieceHistory } from './piece-history.js';
 
 const byId = id => document.getElementById(id);
 const create = (tag, cls, content) => {
@@ -68,6 +73,49 @@ let branch;
 let branchBase = 0;
 let active = 'main';
 let mode = 'position';
+let homeSelection = 0;
+const profilePreview = import.meta.env.DEV && new URLSearchParams(location.search).get('profile-preview') === '1';
+const home = profilePreview && mountProfileHome(byId('bestmove-home'), byId('local-profile-name'), {
+  async openGame(review, signal, target) {
+    if (signal.aborted || mode !== 'home') return;
+    const selection = ++homeSelection;
+    const current = () => !signal.aborted && mode === 'home' && selection === homeSelection;
+    if (target === 'position') {
+      branchBase = 0;
+      branch = review.game;
+      active = 'branch';
+      setMode('position');
+      return;
+    }
+    let card, saved;
+    try { card = await findSavedReview(review.game, review.source); } catch {}
+    if (card) {
+      try {
+        if (card.identity !== await reviewIdentity(review.game)) throw new Error('Mismatched saved game');
+        saved = await readSavedReview(card.id);
+      } catch {
+        if (current()) byId('profile-status').textContent = 'The saved game could not be matched. Open the existing review from the library.';
+        return;
+      }
+    }
+    if (current()) installReview(review, { saved });
+  },
+  async openSaved(id, signal) {
+    const selection = ++homeSelection;
+    const current = () => !signal.aborted && mode === 'home' && selection === homeSelection;
+    try {
+      const saved = await readSavedReview(id);
+      if (current()) installReview(saved, { saved });
+    } catch {
+      if (current()) byId('profile-status').textContent = 'The saved review could not be opened.';
+    }
+  },
+});
+if (home) {
+  document.documentElement.dataset.profilePreview = '';
+  byId('profile-shortcut').hidden = byId('home-tab').hidden = false;
+}
+
 let report = { entries: [], total: 0, state: 'idle' };
 let reviewGame;
 let reviewSelection = 0;
@@ -82,6 +130,36 @@ const reviewReady = () => report.state === 'complete' && !reviewReveal;
 const motionAllowed = () => pavilion.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let reviewBranch;
 let presentation; // Owned by a single review and original ply. Never seek the recorded River.
+let trialExplanation;
+let editorialBank = installedEditorialBank;
+const editorialLenses = new WeakMap();
+if (import.meta.env.DEV && editorialCoachPreview) {
+  Promise.all([import('./coach-editorial.js'), fetch(new URL('./__bestmove-editorial-preview', document.baseURI))])
+    .then(async ([{ createEditorialSession }, response]) => {
+      if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return;
+      const packet = await response.json();
+      if (packet.contract !== 'bible51-game-review-preview/1' || packet.activation !== 'development-only') return;
+      editorialBank = { packet, createEditorialSession };
+      if (mode === 'review' && reviewGame) drawReview();
+    }).catch(() => {});
+}
+
+function editorialLens(game, plan, viewer, trial) {
+  if (!editorialBank) return null;
+  const key = trial ?? plan;
+  const voice = pavilion.coachPersonality;
+  const cached = editorialLenses.get(key);
+  if (cached?.moves === game.tiles && cached.viewer === viewer && cached.voice === voice && cached.entry === (trial ? variations.entry : report.entries))
+    return cached.session;
+  const entries = trial ? game.tiles.map((_, i) => trial.entries[i - trial.start]?.entry) : report.entries;
+  const messages = trial ? game.tiles.map((_, i) => i < trial.start ? null : { personality: voice }) : plan.messages;
+  try {
+    const session = editorialBank.createEditorialSession(editorialBank.packet,
+      { root: game.root, moves: game.tiles, entries, messages, viewer, voice, recordedThrough: trial?.rootIndex ?? game.tiles.length });
+    editorialLenses.set(key, { moves: game.tiles, viewer, voice, entry: trial ? variations.entry : report.entries, session });
+    return session;
+  } catch { return null; }
+}
 let reviewStep = 0;
 let replayTimer;
 const reviewMobile = matchMedia('(max-width: 735px)');
@@ -89,8 +167,6 @@ const hallWide = matchMedia('(min-width: 1180px)');
 let hover;
 let reviewVisited = false;
 let rootFen;
-let alertedPosition;
-let alertReturn;
 let spectrumExpanded = false;
 let view = {};
 let promotion;
@@ -139,9 +215,10 @@ byId('game-review').addEventListener('fan-change', () => {
   if (reviewMobile.matches) window.scrollTo(0, 0);
 });
 byId('position-dock').addEventListener('fan-change', event => {
-  if (event.detail !== 1 && mode === 'position' && view.spectrumDeep && view.spectrum?.working) {
+  if (mode !== 'position') return;
+  if (event.detail !== 1 && view.spectrumDeep && view.spectrum?.working) {
     fourWinds.start(river(), pavilion, handStatus(river().hand).ended);
-  }
+  } else drawAnalysis();
 });
 const lantern = new Lantern({
   table: byId('mini-table'), arrows: byId('mini-arrows'), caption: byId('preview-caption'), notation: byId('preview-notation'),
@@ -185,6 +262,7 @@ function setPavilion(key, value) {
   sealPavilion(pavilion);
   updatePavilion();
   if (mode === 'play') { sparring.show(pavilion); return; }
+  if (mode === 'home') return;
   const engineChanged = key === 'hash' || (mode === 'review'
     ? ['reviewMode', 'reviewEngine'].includes(key) : ['mode', 'depth', 'seconds'].includes(key));
   if (mode === 'review' && reviewBranch) {
@@ -335,7 +413,7 @@ function beginVariation() {
   stopReplay();
   const demo = reviewVariant();
   variations.draft(game, { index: game.index, kind: reviewBranch, step: reviewStep, pane: reviewFan.index }, {
-    rootIndex: demo ? game.index - 1 : game.index,
+    rootIndex: demo ? demo.start : game.index,
     demo: demo ? demo.moves.slice(0, reviewStep).map(tileCode) : [],
     origin: demo && presentation.source !== 'recorded' ? 'engine' : 'continuation',
   });
@@ -343,7 +421,10 @@ function beginVariation() {
 }
 
 function resumeVariation(redraw = true) {
-  const anchor = variations.leave();
+  restoreVariationAnchor(variations.leave(), redraw);
+}
+
+function restoreVariationAnchor(anchor, redraw = true) {
   if (!anchor || !reviewGame) return;
   reviewGame.game.seek(anchor.index);
   if (redraw && anchor.kind) {
@@ -377,9 +458,12 @@ function analyseVariation() {
 
 function visitVariation(id, cursor) {
   if (!reviewReady() || !variations.seek(id, cursor)) return;
+  showActiveVariation();
+}
+
+function showActiveVariation() {
   stopReplay();
-  const item = variations.active;
-  reviewGame.game.seek(item.anchor.index);
+  reviewGame.game.seek(variations.active.anchor.index);
   clearPresentation();
   reviewFan.select(0, false);
   analyseVariation();
@@ -432,10 +516,18 @@ function drawBoard() {
   const bottom = pavilion.flipped ? 'b' : 'w';
   const names = { w: current.headers.White, b: current.headers.Black };
   for (const color of ['w', 'b']) if (names[color] === '?') names[color] = '';
+  const lineStart = variant?.start;
+  const shownLine = variant ? variant.moves.slice(0, reviewStep) : [];
   const seats = overview ? { hand, index: current.tiles.length, tiles: current.tiles } : variant ?
-    { hand, index: current.index - 1 + reviewStep, tiles: [...current.tiles.slice(0, current.index - 1), ...variant.moves.slice(0, reviewStep)] } : trial?.game ?? current;
+    { hand, index: lineStart + reviewStep, tiles: [...current.tiles.slice(0, lineStart), ...shownLine] } : trial?.game ?? current;
   showOpening(byId('board-opening'), variant ? {root:current.root,...seats} : trial?.game ?? current, seats.index);
-  showSeats([byId('analysis-top'), byId('analysis-bottom')], seats, bottom, names, pavilion);
+  const recorded = !trial && (!variant || shownLine.every((tile, index) => {
+    const original = current.tiles[lineStart + index];
+    return original?.lan === tile.lan && original.before === tile.before;
+  }));
+  const clocks = current.clocks.some(Boolean) ? recorded ? current.clocksAt(seats.index) : { w: null, b: null } : undefined;
+  const elapsed = recorded ? current.elapsed[seats.index - 1] : null;
+  showSeats([byId('analysis-top'), byId('analysis-bottom')], seats, bottom, names, pavilion, false, clocks, elapsed);
   byId('turn').textContent = status.ended ? status.title : (names[hand.turn()] || (hand.turn() === bottom ? 'Your turn' : 'Opponent to move'));
   if (!status.ended && names[hand.turn()]) byId('turn').textContent += ' to move';
   byId('turn-icon').dataset.side = hand.turn();
@@ -649,6 +741,8 @@ function drawAnalysis() {
     spectrumExpanded = false;
     tacticPreview = null;
     clearTimeout(tacticTimer);
+    byId('tactics-card').classList.remove('has-findings');
+    byId('tactic-indicator').textContent = '';
   } else {
     // The native toggle event is deferred. A fresh engine frame can replace
     // the details element before that event fires, so read its live state.
@@ -678,18 +772,9 @@ function drawAnalysis() {
     (found.side !== bottom && found.title.startsWith(' have') ? found.title.replace(' have', ' has') : found.title) } : found;
   const notice = byId('board-alert');
   notice.hidden = !alert;
-  notice.textContent = alert?.title ?? '';
+  const alertTitle = alert?.title ?? '';
+  if (notice.textContent !== alertTitle) notice.textContent = alertTitle;
   notice.dataset.tone = alert?.tone ?? '';
-  if (alert?.urgent && alertedPosition !== fen) {
-    alertedPosition = fen;
-    if (positionFan.index !== 2) {
-      alertReturn = positionFan.index;
-      positionFan.select(2, false);
-    }
-  } else if (!alert?.urgent && alertReturn !== undefined && (strongest || end.ended || !pavilion.tactics || view.error)) {
-    if (positionFan.index === 2) positionFan.select(alertReturn, false);
-    alertReturn = undefined;
-  }
   if (positionFan.index === 2) {
     paintSection(tacticsStack, JSON.stringify([fen, river().tiles[river().index - 1]?.lan, view.tactics, view.offers, view.draws, view.plans, view.features, alert, lines.map(line => [line.depth, line.score, line.pv]), pavilion.tactics, pavilion.flipped, pavilion.pieces]),
       container => drawTactics(container, fen, alert));
@@ -732,8 +817,12 @@ function drawSpectrum(container, fen) {
   container.append(actionButton(scan?.working && view.spectrumDeep ? 'Cancel deep scan' : 'Refine Spectrum',
     scan?.working && view.spectrumDeep ? 'spectrum-cancel' : 'spectrum-refine'));
   const coverage = scan?.entries ? scan.count + ' of ' + view.legalCount + ' legal moves · Depth ' + scan.depth : '';
-  if (coverage) container.append(create('p', 'section-note spectrum-coverage',
-    coverage + ' · Separate from the Lines search'));
+  if (coverage) {
+    const stage = scan.source === 'lines' ? 'Preview from Lines' :
+      scan.working ? 'Refining' : scan.depth < 4 ? 'Shallow scan' : '';
+    container.append(create('p', 'section-note spectrum-coverage', coverage + (stage ? ' · ' + stage : '')));
+  } else container.append(create('p', 'section-note spectrum-coverage',
+    view.error ? 'Spectrum unavailable' : 'Checking legal moves…'));
   const threat = view.lines?.[0]?.score;
   if (threat?.type === 'mate' && threat.value !== 0) {
     const jump = actionButton('See the mating line', 'tactical-alert', 'text-button');
@@ -780,7 +869,8 @@ function drawSpectrum(container, fen) {
       const slot = create('div', 'spectrum-slot');
       slot.dataset.tone = tone;
       slot.append(create('span', 'band-title', heading), create('span', 'spectrum-dash', '—'));
-      if (scan?.entries && scan.count === view.legalCount && index === 4) slot.append(create('small', '', 'None found'));
+      if (scan?.source === 'spectrum' && !scan.working && scan.depth >= 4 && index === 4)
+        slot.append(create('small', '', 'None found'));
       grid.append(slot);
       continue;
     }
@@ -829,8 +919,16 @@ function drawSpectrum(container, fen) {
     spectrumExpanded = expanded.open;
     showMoves();
   });
-  const summary = create('summary', '', 'Compare all ' + scan.field.length + ' scored moves');
+  const summary = create('summary', '', 'Compare ' + (scan.count === view.legalCount ? 'all ' : 'the ') + scan.field.length + ' scored moves');
   summary.dataset.focusCode = 'ranked-moves';
+  summary.addEventListener('click', event => {
+    // Keep the user choice even if a worker redraw replaces this details
+    // element before the browser delivers its native toggle event.
+    event.preventDefault();
+    spectrumExpanded = !expanded.open;
+    expanded.open = spectrumExpanded;
+    showMoves();
+  });
   expanded.append(summary);
   showMoves();
   container.append(expanded);
@@ -848,38 +946,38 @@ function drawName(kind) {
 function tacticalAlert(hand, best, end) {
   if (view.draws?.current) {
     const kind = view.draws.current;
-    if (end.title === 'Fivefold repetition') return { title: 'Draw by fivefold repetition', tone: 'average', urgent: true,
+    if (end.title === 'Fivefold repetition') return { title: 'Draw by fivefold repetition', tone: 'average',
       text: 'The same position occurred five times in the recorded line, ending the game.' };
     return { title: kind === 'repetition' ? 'Draw by repetition available' : 'Stalemate',
-      tone: 'average', urgent: true, text: kind === 'repetition'
+      tone: 'average', text: kind === 'repetition'
         ? 'This same position has occurred at least three times. The recorded move history supports a draw claim.'
         : 'The side to move has no legal move and is outside check.' };
   }
-  if (end.ended) return hand.isCheckmate() ? { title: end.note + ' by checkmate', tone: 'best', urgent: true,
+  if (end.ended) return hand.isCheckmate() ? { title: end.note + ' by checkmate', tone: 'best',
     text: 'The king has no legal escape, block or capture.' } : null;
   const route = view.draws?.routes.find(entry => entry.forced);
   if (best?.score.type === 'mate' && best.depth >= 4 && (best.score.value > 0 || !route)) {
     const winner = best.score.value > 0 ? hand.turn() : opposite(hand.turn());
-    return { title: ' can force mate', side: winner, tone: best.score.value > 0 ? 'best' : 'blunder', urgent: true,
+    return { title: ' can force mate', side: winner, tone: best.score.value > 0 ? 'best' : 'blunder',
       text: 'Stockfish sees mate in ' + Math.abs(best.score.value) + ' at depth ' + best.depth + '. Follow the checks and replies in the line.',
       pv: best.pv };
   }
   const leading = best && fortuneValue(best.score) >= 130;
   if (route) return { title: leading ? 'Watch for ' + drawName(route.kind) : 'Draw available by ' + drawName(route.kind),
-    tone: leading ? 'bad' : 'average', urgent: !leading && (Boolean(best) || route.kind === 'repetition'),
+    tone: leading ? 'bad' : 'average',
     text: route.pv.length === 1 ? 'This legal move reaches the draw immediately.' :
       'All legal replies in this checked continuation allow a draw. Follow the line to see the defence.', pv: route.pv };
   const offer = view.offers?.reply;
   if (offer?.kind === 'Blunder' || offer?.kind === 'Sacrifice') return {
     title: offer.kind === 'Blunder' ? ' blundered a ' + offer.piece : ' offered a dangerous sacrifice',
     side: offer.move.color, tone: offer.kind === 'Blunder' ? 'good' : 'brilliant',
-    urgent: true, text: offer.text, pv: offer.pv, rootReply: true,
+    text: offer.text, pv: offer.pv,
   };
   const candidate = view.offers?.ideas[0];
   if (candidate) return { title: ' may have a sacrifice', side: hand.turn(),
-    tone: 'brilliant', urgent: true, text: candidate.text, pv: candidate.pv };
+    tone: 'brilliant', text: candidate.text, pv: candidate.pv };
   const gain = materialWind(hand.fen(), best);
-  if (gain) return { title: ' can win material', side: hand.turn(), tone: 'good', urgent: true,
+  if (gain) return { title: ' can win material', side: hand.turn(), tone: 'good',
     text: [gain.purpose, gain.capture.san + ' is the key capture. The shown exchanges gain ' + gain.material +
       ' points of material.'].filter(Boolean).join(' '), pv: gain.pv };
   return null;
@@ -941,7 +1039,9 @@ function openTactic(fen, episode, tone, focus = true) {
   const preview = byId('tactic-preview');
   if (focus) {
     preview.focus({ preventScroll: true });
-    preview.scrollIntoView({ block: 'nearest' });
+    const pane = preview.closest('.details');
+    if (reviewMobile.matches) preview.scrollIntoView({ block: 'nearest' });
+    else if (pane) pane.scrollTop += preview.getBoundingClientRect().top - pane.getBoundingClientRect().top;
   }
 }
 
@@ -1107,10 +1207,11 @@ function controlTactic(action) {
 function reviewVariant() {
   if (!reviewBranch || !presentation || presentation.owner !== reviewGame ||
       presentation.index !== river().index) return null;
-  const { moves } = presentation;
-  const hand = river().replay(river().index - 1);
+  const { moves, recordedExchange } = presentation;
+  const start = recordedExchange?.fromPly ?? river().index - 1;
+  const hand = river().replay(start);
   for (const tile of moves.slice(0, reviewStep)) hand.move(tile.lan);
-  return { moves, move: moves[reviewStep - 1], hand };
+  return { moves, move: moves[reviewStep - 1], hand, start };
 }
 
 function currentTrail() {
@@ -1179,10 +1280,12 @@ function paintReviewTrail() {
   byId('review-trail').toggleAttribute('data-variation', Boolean(trial));
   const explain = document.querySelector('[data-action=review-explain]');
   const line = document.querySelector('[data-action=review-line]');
-  explain.hidden = line.hidden = Boolean(trial);
-  explain.disabled = !current;
+  const trialCanExplain = plainCoachPreview && trial && trial.game.index > trial.start;
+  explain.hidden = Boolean(trial && !trialCanExplain);
+  line.hidden = Boolean(trial);
+  explain.disabled = trial ? !trialCanExplain : !current;
   line.disabled = !current || !entry?.played?.pv?.length || entry.played.pv[0] !== river().tiles[current-1].lan;
-  explain.setAttribute('aria-pressed', String(reviewBranch === 'explain'));
+  explain.setAttribute('aria-pressed', String(trial ? trialExplanation?.trial === trial && trialExplanation.index === trial.game.index : reviewBranch === 'explain'));
   line.setAttribute('aria-pressed', String(reviewBranch === 'played'));
   byId('review-autoplay').disabled = Boolean(trial) || !report.entries.length;
 }
@@ -1225,21 +1328,51 @@ function playReview() {
 
 function showReviewLine(branch, refreshOnly = false, step) {
   stopReplay();
+  const trial = variations.active;
+  if (trial && plainCoachPreview && branch === 'explain' && trial.game.index > trial.start) {
+    trialExplanation = trialExplanation?.trial === trial && trialExplanation.index === trial.game.index ? null :
+      { trial, index: trial.game.index };
+    drawReview();
+    return;
+  }
   if (!refreshOnly && branch === reviewBranch) return leaveReviewLine();
   const game = river(), index = game.index, entry = report.entries[index - 1];
   if (!index || variations.active || !reviewReady()) return;
   const explain = branch === 'explain';
-  const data = explain ? explainReview(report.entries, game.tiles, game.headers, index - 1,
-    byId('review-side').value, pavilion.coachPersonality) : lineForReview(game.tiles[index-1], entry);
+  const viewer = byId('review-side').value;
+  const plan = explain && editorialBank && planCoachReview(report.entries, game.tiles, game.headers, viewer, pavilion.coachPersonality);
+  const editorial = plan && editorialLens(game, plan, viewer)?.explain(index - 1);
+  let data = explain ? explainReview(report.entries, game.tiles, game.headers, index - 1,
+    viewer, pavilion.coachPersonality) : lineForReview(game.tiles[index-1], entry);
+  if (!data?.moves.length && explain && plainCoachPreview)
+    data = { source: 'recorded', moves: [game.tiles[index - 1]], arrows: [], dialogue: { personality: pavilion.coachPersonality } };
   if (!data?.moves.length) return leaveReviewLine();
-  const frame = presentation = { ...data, index, owner: reviewGame };
+  const previousStep = plainCoachPreview && refreshOnly && presentation?.index === index && reviewBranch === branch
+    ? reviewStep : undefined;
+  const latestCaptures = plainCoachPreview && explain && data.source === 'recorded' && index >= 4 &&
+    game.tiles.slice(index - 4, index);
+  const recordedExchange = latestCaptures && latestCaptures[0].captured === 'q' &&
+    latestCaptures.every(move => move.captured && !move.promotion) &&
+    createPieceHistory(game.root, game.tiles.slice(0, index)).recordedQueenExchangeAt(index);
+  const move = game.tiles[index - 1];
+  const usePlayedBoard = !recordedExchange && (editorial || explain && plainCoachPreview &&
+    (plan && editorialLens(game, plan, viewer)?.at(index - 1)?.projection === 'defend-the-priest' ||
+      explainOnPlayedBoard(move, entry, game.tiles[index - 2])));
+  const frame = presentation = { ...data, index, owner: reviewGame, ...(usePlayedBoard && {
+    editorial, source: 'recorded', moves: [move],
+    arrows: editorial?.arrows ?? [{ code: move.lan, tone: 'best', label: 'P', role: 'Played', san: move.san }],
+  }), ...(recordedExchange && {
+    recordedExchange, moves: latestCaptures, arrows: [],
+  }) };
   reviewBranch = branch;
-  reviewStep = Math.min(step ?? (explain && data.source !== 'alternative' ? 1 : 0), data.moves.length);
+  const startAfterMove = explain && (frame.source !== 'alternative' || plainCoachPreview && !motionAllowed());
+  reviewStep = Math.min(step ?? previousStep ?? (recordedExchange ? frame.moves.length : startAfterMove ? 1 : 0),
+    frame.moves.length);
   board.selected = null;
-  if (!motionAllowed() && step == null && !explain) reviewStep = data.moves.length;
+  if (!motionAllowed() && step == null && !explain) reviewStep = frame.moves.length;
   drawBoard();
   drawReview();
-  if (refreshOnly || !motionAllowed() || reviewStep >= data.moves.length) return;
+  if (refreshOnly || !motionAllowed() || reviewStep >= frame.moves.length) return;
   const timer = replayTimer = setInterval(() => {
     if (presentation !== frame || replayTimer !== timer || mode !== 'review' ||
         reviewGame !== frame.owner || game.index !== index || variations.active) {
@@ -1328,9 +1461,16 @@ function drawReview() {
     const state = variations.entry;
     const branchMove = trial.game.index > trial.start ? trial.game.tiles[trial.game.index - 1] : null;
     const branchEntry = state?.entry;
-    if (state?.state === 'ready') {
+    const explicit = plainCoachPreview && trialExplanation?.trial === trial && trialExplanation.index === trial.game.index;
+    const lens = editorialLens(trial.game, null, viewer, trial);
+    if (explicit) {
+      drawMoveGrade(branchEntry, branchMove, 'experiment-explain', { personality: pavilion.coachPersonality, trace: {} },
+        { viewer, previous: trial.game.tiles[trial.game.index - 2], explicit: true, branch: 'experimental',
+          editorial: lens?.explain(trial.game.index - 1), explanation: { source: 'experimental', moves: [branchMove], step: 1, seek() {} } });
+    } else if (state?.state === 'ready') {
       drawMoveGrade(branchEntry, branchMove, 'experiment',
-        branchCoach(trial, pavilion.coachPersonality, referenceForVariation, undefined, viewer));
+        branchCoach(trial, pavilion.coachPersonality, referenceForVariation, undefined, viewer),
+        { viewer, previous: trial.game.tiles[trial.game.index - 2], editorial: lens?.at(trial.game.index - 1) });
     } else drawVariationNotice(state?.state, branchMove, trial.origin);
     drawReviewArrows(state?.state === 'ready' ? reviewArrows(branchEntry, branchMove, false) : []);
     stampReviewTile(state?.state === 'ready' ? branchEntry : null, branchMove);
@@ -1338,7 +1478,19 @@ function drawReview() {
   } else if (reviewFan.index === 0) {
     const plan = detail ? null : planCoachReview(report.entries, current.tiles, current.headers, viewer, pavilion.coachPersonality);
     const dialogue = detail?.dialogue ?? (move ? plan.messages[current.index - 1] : { events: plan.openingEvents });
-    drawMoveGrade(inspected, move, reviewBranch, dialogue);
+    drawMoveGrade(inspected, move, reviewBranch, dialogue,
+      { viewer, previous: current.tiles[current.index - 2], explicit: Boolean(detail),
+        editorial: detail ? detail.editorial : move && editorialLens(current, plan, viewer)?.at(current.index - 1),
+        ...(plainCoachPreview && detail && {
+        explanation: { source: detail.source, moves: detail.moves, step: reviewStep,
+          recordedExchange: detail.recordedExchange, seek: step => {
+          if (presentation !== detail) return;
+          stopReplay();
+          reviewStep = step;
+          drawBoard();
+          drawReview();
+        } },
+      }) });
   }
   drawReviewChart(report, summary ? current.tiles.length : inspected?.index ?? current.index, index => {
     stopReplay();
@@ -1541,17 +1693,26 @@ function explore() {
 
 function displayReviewWorkspace() {
   const reviewing = mode === 'review';
+  byId('bestmove-home').hidden = mode !== 'home';
   byId('review-home').hidden = !reviewing || Boolean(reviewGame);
-  byId('analysis-workspace').hidden = mode === 'play' || reviewing && !reviewGame;
+  byId('analysis-workspace').hidden = mode === 'play' || mode === 'home' || reviewing && !reviewGame;
   byId('review-library-back').hidden = !reviewing || !reviewGame;
-  document.querySelector('.workspace-share').hidden = reviewing && !reviewGame;
+  document.querySelector('.workspace-share').hidden = mode === 'home' || reviewing && !reviewGame;
   byId('position-dock').hidden = reviewing;
   byId('game-review').hidden = !reviewing;
   if (reviewing && !reviewGame) library.render();
 }
 
-function setMode(next, loadReview = true) {
-  if (mode === next) return;
+function setMode(next, loadReview = true, focusProfile = false) {
+  if (next === 'home' && !home) return;
+  if (mode === next) {
+    if (focusProfile && home) byId('profile-form').elements.displayName.focus();
+    return;
+  }
+  if (mode === 'home') {
+    homeSelection++;
+    home.leave();
+  }
   if (mode === 'review') {
     rememberReviewCursor();
     resumeVariation(false);
@@ -1566,19 +1727,25 @@ function setMode(next, loadReview = true) {
   mode = next;
   clearPresentation();
   document.documentElement.dataset.workbench = next;
-  byId('title').textContent = next === 'play' ? 'Play chess' : next === 'review' ? 'Game review' : 'Position analysis';
+  byId('title').textContent = next === 'play' ? 'Play chess' : next === 'review' ? 'Game review' : next === 'home' ? 'Home' : 'Position analysis';
   byId('play-workspace').hidden = next !== 'play';
   document.querySelector('.position-button').hidden = next !== 'position';
   byId('setup-button').hidden = next !== 'position';
   hover = null;
   lantern.pause();
   displayReviewWorkspace();
+  // Compact Review moves shared elements into board slots outside the Review
+  // panel. Detach them before another mode can render over the shared board.
+  if (next !== 'review') syncReviewLayout();
   for (const button of document.querySelectorAll('[data-mode]')) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   }
-  if (mode === 'play') {
+  if (mode === 'home') {
     stampReviewTile();
-    syncReviewLayout();
+    fourWinds.controller?.abort();
+    home.enter(focusProfile);
+  } else if (mode === 'play') {
+    stampReviewTile();
     fourWinds.controller?.abort();
     sparring.show(pavilion);
   } else {
@@ -1667,9 +1834,9 @@ function seek(action, ply) {
   if (mode === 'review' && !reviewReady()) return;
   const trial = mode === 'review' && reviewFan.index === 0 ? variations.active : null;
   if (trial) {
-    const game = trial.game;
-    const point = { first: trial.start, previous: game.index - 1, next: game.index + 1, last: game.tiles.length }[action];
-    if (point !== undefined) visitVariation(trial.id, point);
+    const navigation = variations.navigate(action, Number(ply));
+    if (navigation?.anchor) restoreVariationAnchor(navigation.anchor);
+    else if (navigation?.item) showActiveVariation();
     return;
   }
   const current = river();
@@ -1743,7 +1910,7 @@ document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   const { action, mode: nextMode, ply, piece, reviewIndex } = button.dataset;
-  if (nextMode) setMode(nextMode);
+  if (nextMode) setMode(nextMode, true, button.id === 'profile-shortcut');
   if (mode === 'review' && !reviewReady() && (navigation.includes(action) ||
       ['history', 'review-explain', 'review-line', 'review-next', 'review-jump', 'review-start',
         'review-autoplay', 'review-grade-filter'].includes(action))) return;
@@ -1871,7 +2038,7 @@ document.addEventListener('change', event => {
 });
 
 document.addEventListener('keydown', event => {
-  if (mode === 'play' || event.defaultPrevented || document.querySelector('dialog[open]') ||
+  if (mode === 'play' || mode === 'home' || event.defaultPrevented || document.querySelector('dialog[open]') ||
       event.target.closest('input, textarea, select, [contenteditable]')) return;
   if (event.key === 'Escape' && mode === 'review') {
     if (variations.active) resumeVariation();
@@ -1958,5 +2125,5 @@ if (recovered) {
 
 loadOpenings().then(() => {
   if (mode === 'play') sparring.paint();
-  else { drawBoard(); if (mode === 'review') { drawReview(); if (!reviewGame) library.render(); } }
+  else if (mode !== 'home') { drawBoard(); if (mode === 'review') { drawReview(); if (!reviewGame) library.render(); } }
 }).catch(() => {});

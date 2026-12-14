@@ -1,0 +1,18 @@
+#profile-shortcut[hidden], #home-tab[hidden], #bestmove-home[hidden] { display: none; }
+#bestmove-home { display: grid; gap: 1rem; }
+#bestmove-home .home-shortcuts { display: flex; flex-wrap: wrap; gap: .5rem; }
+#profile-shortcut { max-width: 10rem; }
+#local-profile-name { overflow: hidden; text-overflow: ellipsis; }
+#profile-form { align-items: end; }
+#profile-form input, #profile-form select { min-width: 0; }
+#profile-result { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; }
+#profile-result img { border-radius: 50%; object-fit: cover; }
+#profile-recent-games { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+#profile-recent-games li { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+@media (max-width: 735px) {
+  [data-profile-preview] .mode-switch { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #profile-shortcut { max-width: 3rem; }
+  #profile-shortcut .header-label { display: none; }
+  #profile-form { display: flex; flex-wrap: wrap; }
+  #profile-form label { flex: 1 1 11rem; }
+}

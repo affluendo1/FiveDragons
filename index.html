@@ -15,8 +15,11 @@
         <img src="./bestmove.svg" width="37" height="37" alt="">
         <span class="brand-wordmark">BestMove <small>Chess</small></span>
       </a>
-      <span class="edition">2.0.0</span>
+      <span class="edition">2.1.0</span>
       <div class="header-actions">
+        <button id="profile-shortcut" class="button" type="button" data-mode="home" aria-label="Open BestMove profile" hidden>
+          <span aria-hidden="true">◉</span><span id="local-profile-name" class="header-label">Profile</span>
+        </button>
         <button class="button releases-button" type="button" data-action="releases" aria-label="Release notes"><span data-icon="book"></span><span class="header-label">Release notes</span></button>
         <button id="theme" class="icon-button" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme"><span data-icon="moon"></span></button>
         <button class="button settings-button" type="button" data-action="settings" aria-label="Settings"><span data-icon="sliders"></span><span class="settings-label">Settings</span></button>
@@ -26,6 +29,7 @@
 
   <main class="shell">
     <nav class="hall-nav mode-switch" aria-label="Chess workspace">
+      <button id="home-tab" type="button" data-mode="home" aria-pressed="false" hidden><span>Home</span></button>
       <button type="button" data-mode="play" aria-pressed="false"><span data-icon="knight"></span><span>Play</span></button>
       <button type="button" data-mode="position" aria-pressed="true"><span data-icon="compass"></span><span>Analyse</span></button>
       <button type="button" data-mode="review" aria-pressed="false"><span data-icon="report"></span><span>Game review</span></button>
@@ -36,6 +40,28 @@
       <button class="button workspace-share" type="button" data-action="share"><span data-icon="share"></span> Share</button>
       <button class="button position-button" type="button" data-action="position" aria-label="FEN / PGN"><span data-icon="upload"></span> Import</button>
       <button class="button primary" id="review-library-back" type="button" data-action="review-library" hidden>New Review</button>
+    </section>
+    <section id="bestmove-home" class="review-home" aria-label="BestMove Home" hidden>
+      <div class="review-home-lead"><div><h2>Welcome to BestMove</h2><p>Explore your games or follow a public chess profile from this device.</p></div></div>
+      <div class="home-shortcuts">
+        <button type="button" class="button" data-mode="play">Play</button>
+        <button type="button" class="button" data-mode="position">Analyse</button>
+        <button type="button" class="button" data-mode="review">Game Review</button>
+      </div>
+      <form class="library-filters" id="profile-form">
+        <label>Display name <input name="displayName" maxlength="40" autocomplete="off"></label>
+        <button type="button" class="button" id="save-local-name">Save display name</button>
+        <label>Platform <select name="provider"><option value="chesscom">Chess.com</option><option value="lichess">Lichess</option></select></label>
+        <label>Public username <input name="username" required maxlength="30" autocomplete="off"></label>
+        <button type="submit" class="button primary">Find public profile</button>
+        <button type="button" class="button" id="unlink-profile">Unlink profile</button>
+      </form>
+      <p id="profile-status" role="status"></p>
+      <div id="profile-result"></div>
+      <ul id="profile-recent-games"></ul>
+      <h3>Saved reviews</h3>
+      <div id="home-saved-reviews" class="home-shortcuts"></div>
+      <p class="panel-message">BestMove is independent of Chess.com and Lichess. Following a public profile does not sign you in to that account.</p>
     </section>
     <section id="review-home" class="review-home" aria-label="Review library" hidden>
       <div class="review-home-lead"><div><h2>Review library</h2><p>Revisit completed reviews and explore the moves that shaped each game.</p></div>
@@ -76,8 +102,10 @@
           </div>
         </div>
         <div id="analysis-bottom"></div>
-        <div id="board-caption" class="board-caption" hidden></div>
-        <button id="board-alert" class="board-alert" type="button" data-action="tactical-alert" aria-live="polite" hidden></button>
+        <div class="board-feedback">
+          <div id="board-caption" class="board-caption" hidden></div>
+          <button id="board-alert" class="board-alert" type="button" data-action="tactical-alert" aria-live="polite" hidden></button>
+        </div>
         <div id="review-mobile-replay" hidden>
           <div id="review-tape-slot"></div>
           <div id="review-mobile-transport"></div>
@@ -259,9 +287,11 @@
       <section class="board-area play-board" aria-label="Chess game">
         <button id="play-opening" class="text-button board-opening" type="button" data-action="openings" hidden></button>
         <div id="play-top"></div>
-        <div class="table-frame">
-          <div id="play-table" class="table" role="group" aria-label="Game chessboard"></div>
-          <svg id="play-arrows" class="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+        <div class="play-board-stage">
+          <div class="table-frame">
+            <div id="play-table" class="table" role="group" aria-label="Game chessboard"></div>
+            <svg id="play-arrows" class="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+          </div>
         </div>
         <div id="play-bottom"></div>
         <p id="match-state" class="match-state" role="status"></p>
@@ -314,7 +344,7 @@
         </section>
       </aside>
     </div>
-    <footer><span>BestMove Chess · 2.0.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
+    <footer><span>BestMove Chess · 2.1.0</span><div><button class="text-button" type="button" data-action="releases">Release notes</button><button class="text-button" type="button" data-action="about">About &amp; licenses</button></div></footer>
   </main>
 
   <dialog id="opening-dialog" class="opening-dialog" aria-labelledby="opening-title">

@@ -1,0 +1,146 @@
+{
+  "package": "BestMove Coach Dialogue Bible 5.1 — The Art of Explanation",
+  "edition": "5.1-editorial-candidate.1",
+  "approval": "unapproved",
+  "contract": "bible51-editorial-contract/0.1",
+  "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
+  "released_baseline_commit": "5087eb865561c2da293573866842a80b03fe198c",
+  "development_validation_commit": "2adc79f1aa770f1d540f7fa2ae95cd2baf3c2f1d",
+  "capability_revision": 3,
+  "source_git_blobs": {
+    "coach-dialogue/phase5/dialogue-library-v5.json": "00523d4cce34327ee4457598c6eb348e3c4afbc3",
+    "coach-dialogue/phase5/dialogue-bible-v5.md": "7329741223757a2e434a46cde09a3f868d6abd8b",
+    "coach-dialogue/v5-scenario-manifest.json": "5e61962e0e9e572a1c952eee2e6216586a8f79a7",
+    "release/policy.json": "16fa06bee29339b6b891971ba7db3779aab92918"
+  },
+  "counts": {
+    "canonical": 4058,
+    "historically_approved": 1509,
+    "historical_routes": 94,
+    "source_scenarios_with_authored_rows": 178,
+    "manifest_scenarios": 315,
+    "archived_public_notation": 105,
+    "archived_renders": 576,
+    "authored_candidates": 464,
+    "candidate_scenarios": 97,
+    "pool_count": 116,
+    "screen_warnings": 448,
+    "scenarios_with_released_rows_covered": 94,
+    "pending_source_ids": 3087,
+    "dispositions": {
+      "split": 8,
+      "blocked": 3087,
+      "revised": 367,
+      "retire-from-candidate": 595,
+      "retained": 1
+    },
+    "coverage_cells": 3804,
+    "statuses": {
+      "compatible": 16,
+      "adapter-needed": 428,
+      "evidence-needed": 16,
+      "blocked": 4
+    },
+    "surfaces": {
+      "ordinary": 336,
+      "experimental": 32,
+      "explain-prose": 60,
+      "summary": 36
+    },
+    "engine_adapter": {
+      "eligible-for-editorial-review": 16,
+      "quarantined": 448,
+      "positive_renders": 120,
+      "negative_assertions": 912,
+      "distinct_four_voice_groups": 30,
+      "new_activations": 0
+    },
+    "synthetic_interpolations": 448,
+    "legacy_inventory": {
+      "ordinary/fallback pool": 1661,
+      "canonical legacy": 3457,
+      "summary": 648
+    },
+    "legacy_inventory_literal_flags": 0,
+    "candidate_exact_duplicate_templates": 4,
+    "released_rows_traced_to_a_candidate": 376,
+    "observed_rows_traced_to_a_candidate": 178
+  },
+  "artifacts": [
+    {
+      "name": "README.md",
+      "bytes": 4137,
+      "sha256": "a5ccd8c1f4192c357842210367d8c0afbe90f112e25cffbfe5d3824ef47fea6b"
+    },
+    {
+      "name": "archived-render-audit.csv",
+      "bytes": 145130,
+      "sha256": "0b2ecf087ecef07113728399b42ef79a7955bfe4ce0d1b99ea27bb50797976c8"
+    },
+    {
+      "name": "audit-counts.json",
+      "bytes": 2340,
+      "sha256": "a07fc5869cab439d1bdb5eeb61def433daff02793b601315abedd465631593d9"
+    },
+    {
+      "name": "coverage.csv",
+      "bytes": 489393,
+      "sha256": "05c571d084eeab08a91bc2f1559d9dc8603a5609eeb685b5f0e4419a3ea152bb"
+    },
+    {
+      "name": "dialogue-bible-v5.1-candidate.md",
+      "bytes": 98342,
+      "sha256": "ef085c943c74146ae9101f760264253eda38f95c1a90e6285656183a1b8838a5"
+    },
+    {
+      "name": "dialogue-library-v5.1-candidate.json",
+      "bytes": 418245,
+      "sha256": "97fbd3cbed9ad7aa23ada8ee54b6ddefcdbadafe4d09064feb560abace25d261"
+    },
+    {
+      "name": "editorial-review.md",
+      "bytes": 7047,
+      "sha256": "c52daab558ca04cd56de25bce13090355a3463f6f6d2b0cde930315bb6c71239"
+    },
+    {
+      "name": "fixture-expectations.json",
+      "bytes": 147344,
+      "sha256": "558b4aed4ad0e2dd11352deba4bcd5ea230132db4954dda6a45168ae8e57e9ab"
+    },
+    {
+      "name": "legacy-fallback-inventory.csv",
+      "bytes": 1088036,
+      "sha256": "998175529f4ffb7c1b39473ce3da4d46396d05625e1dd9aec8eea0c305d9aff0"
+    },
+    {
+      "name": "migration-map.json",
+      "bytes": 797949,
+      "sha256": "3876bd8b3b4205f7e07d85b90c02377820c443036d0c720d7ae839dc4feb1008"
+    },
+    {
+      "name": "rendered-examples.json",
+      "bytes": 265308,
+      "sha256": "1d8d5d030b1d7b2e2ade7f36dff3e15bd6a6122115cc8d3e1cec88c2dda21daf"
+    },
+    {
+      "name": "semantic-slot-requests.json",
+      "bytes": 65682,
+      "sha256": "70a1c590806e6c93462ec5ddefa3cc976f2b90a898507f220c02449189632119"
+    },
+    {
+      "name": "source-audit.csv",
+      "bytes": 2939571,
+      "sha256": "4b93210d6544df0e51c117566c19ae17b60e16189dbab237061beadf549e833d"
+    },
+    {
+      "name": "verify-board-fixtures.mjs",
+      "bytes": 6189,
+      "sha256": "8ef9ff13c3c85dafc392991bdb52b1cffd9539825c0bc8ae28d8c69327deff30"
+    },
+    {
+      "name": "verify-render.mjs",
+      "bytes": 5923,
+      "sha256": "313eb41eb85ed831b9a9210f89bf830727aa45225d6aa68acf0617e61cfb3814"
+    }
+  ]
+}

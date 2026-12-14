@@ -63,6 +63,14 @@
 .review-coach .review-callout .grade-mark:not(.has-art) { background: #e8d7b9; color: var(--coach-ink); border-color: #95876f; }
 .review-coach .review-callout .coach-score { background: #223228; color: #fff4dc; }
 .review-coach .grade-title { gap: 7px; }
+.review-explain-evidence { display: grid; gap: 5px; margin-top: 10px; }
+.review-explain-evidence h4 { font-size: 12px; }
+.review-explain-moves { display: flex; flex-wrap: wrap; gap: 5px; }
+.review-explain-moves .button {
+  min-height: 30px; padding-inline: 7px; border-color: #95876f;
+  background: transparent; color: var(--coach-ink); font-size: 12px;
+}
+.review-explain-moves .button[aria-current='step'] { background: #223228; color: #fff4dc; }
 .grade-title .grade-mark { width: 26px; height: 26px; font-size: 13px; }
 .grade-title .grade-mark svg { width: 17px; height: 17px; }
 .grade-title .grade-heading { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; font: 690 14px/1.2 'Inter Variable', sans-serif; }

@@ -330,10 +330,12 @@ function buildPlan(moves, facts, viewer, voice, timeline, observe, resolver) {
     }
     if (!line.components && line.tacticalKey && finish) notes.push(finish);
     const picked = phase === 'silent' ? { ...line, text: '', canonical: '', silent: true }
-      : phase === 'return-terminal' && absenceLine ? { ...line, text: [absenceLine.text, line.text].join(' ') }
+      : phase === 'return-terminal' && absenceLine ? { ...line, text: [absenceLine.text, line.text].join(' '),
+        absenceAnnouncement: absenceLine.text }
         : absenceLine || composeWording(line, notes, ledger);
     if (events.length) picked.events = events;
     if (absenceLine) picked.absence = phase;
+    if (ending && !picked.silent) picked.recordEnding = { id: ending.id, ...ending.fields };
     if (picked.humour && !absenceLine && !picked.silent) humour++;
     if (quiet && picked.quietDeadpan) quietDeadpan++;
     if (picked.scenario === 'near-tie' || picked.note?.scenario === 'position-near-idea') nearTies++;

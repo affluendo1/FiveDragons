@@ -1,0 +1,374 @@
+{
+  "package": "BestMove Coach Dialogue Bible 5.1",
+  "edition": "5.1-editorial-candidate.4",
+  "approval": "unapproved",
+  "activation": "disabled",
+  "contract": "bible51-editorial-contract/0.1",
+  "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
+  "released_baseline_commit": "5087eb865561c2da293573866842a80b03fe198c",
+  "current_engineering_commit": "354d404e5c3aab791eb49e24cd2ec266e61fc5b2",
+  "capability_revision": 6,
+  "capability_blob": "965fb32682b1bf79e7441e856d74dd26a5f94ea9",
+  "counts": {
+    "canonical": 4058,
+    "previous": 778,
+    "total": 1710,
+    "new": 932,
+    "exchange": 1710,
+    "pending": 0,
+    "dispositions": {
+      "retained": 740,
+      "revised": 38
+    },
+    "status": {
+      "compatible": 117,
+      "adapter-needed": 1189,
+      "evidence-needed": 400,
+      "blocked": 4
+    },
+    "surfaces": {
+      "ordinary": 926,
+      "experimental": 104,
+      "explain-prose": 628,
+      "summary": 52
+    },
+    "new_surfaces": {
+      "explain-prose": 560,
+      "ordinary": 300,
+      "experimental": 60,
+      "summary": 12
+    },
+    "voices": {
+      "enthusiastic": 429,
+      "analytical": 429,
+      "uninterested": 424,
+      "uninterested-but-interested": 428
+    },
+    "new_voices": {
+      "enthusiastic": 234,
+      "analytical": 234,
+      "uninterested": 230,
+      "uninterested-but-interested": 234
+    },
+    "scenarios": 119,
+    "pools": 301,
+    "single_variant_pools": 226,
+    "canonical_new_review": 145,
+    "canonical_review_dispositions": {
+      "held-reviewed": 53,
+      "consolidated": 50,
+      "retire-from-candidate": 42
+    },
+    "canonical_dispositions": {
+      "split": 8,
+      "revised": 414,
+      "consolidated": 100,
+      "blocked": 2751,
+      "held-reviewed": 131,
+      "retire-from-candidate": 653,
+      "retained": 1
+    },
+    "canonical_with_lineage": 523,
+    "ordinary_experimental_matrix_rows": 157,
+    "matrix_with_authored_explain": 137,
+    "ordinary_scenarios": 86,
+    "explain_scenarios": 97,
+    "manifest_scenarios": 315,
+    "exact_duplicate_drafts_excluded": 4
+  },
+  "validation": {
+    "schema": "pass",
+    "structural_errors": [],
+    "lineage_errors": [],
+    "route_profile_errors": [],
+    "synthetic_interpolations": 5661,
+    "notation_failures": [],
+    "grammar_flags": [],
+    "missing_argument_rejections": 1283,
+    "multiplicity_probes": 168,
+    "negative_notation_probes": 10,
+    "near_duplicate_flags": 0,
+    "exact_duplicate_flags": 0,
+    "frozen_comparisons": 778,
+    "legal_replay": "not executed in chess.js; no local dependency",
+    "runtime_rendering": "not executed",
+    "human_assessment": "not conducted",
+    "activation": "disabled",
+    "independent_fixed_fixture_replay": {
+      "replayed_plies": 63,
+      "comparative_plies": 40,
+      "comparative_assertions": [
+        "ply 24 bishop takes knight; same stable recaptured piece",
+        "ply 22 knight takes pawn",
+        "ply 17 b4 adds existing pawn guard; ply 18 b6",
+        "ply 5 adds central pawn guard",
+        "ply 6 legal pawn push attacking knight",
+        "ply 8 pawn capture attacks bishop",
+        "ply 12 opens bishop diagonal",
+        "ply 14 central pawn attack",
+        "ply 23 legal queen exchange before knight capture",
+        "ply 29 knight attacks bishop",
+        "legal quiet queen fork alternative",
+        "ply 34 last bishop guard lost; legal knight capture",
+        "ply 35 bishop capture with two new queen attacks",
+        "ply 36 persistent queen attacks and rook attack",
+        "plies 37–40 capture sequence Q,R,B,N; original queen-taker removed; net +4 White"
+      ],
+      "sessions": [
+        {
+          "name": "Comparative prefix (intermediate/tactical)",
+          "moves": 40,
+          "with_ordinary": 36,
+          "with_explain": 36,
+          "repeat_within_8": {
+            "enthusiastic": 0,
+            "analytical": 0,
+            "uninterested": 0,
+            "uninterested-but-interested": 0
+          }
+        },
+        {
+          "name": "Beginner recapture and development",
+          "moves": 6,
+          "with_ordinary": 5,
+          "with_explain": 5,
+          "repeat_within_8": {
+            "enthusiastic": 0,
+            "analytical": 0,
+            "uninterested": 0,
+            "uninterested-but-interested": 0
+          }
+        },
+        {
+          "name": "Positional opening",
+          "moves": 10,
+          "with_ordinary": 7,
+          "with_explain": 7,
+          "repeat_within_8": {
+            "enthusiastic": 0,
+            "analytical": 0,
+            "uninterested": 0,
+            "uninterested-but-interested": 0
+          }
+        },
+        {
+          "name": "Short tactical mate",
+          "moves": 4,
+          "with_ordinary": 3,
+          "with_explain": 3,
+          "repeat_within_8": {
+            "enthusiastic": 0,
+            "analytical": 0,
+            "uninterested": 0,
+            "uninterested-but-interested": 0
+          }
+        },
+        {
+          "name": "Endgame passer and promotion",
+          "moves": 3,
+          "with_ordinary": 2,
+          "with_explain": 2,
+          "repeat_within_8": {
+            "enthusiastic": 0,
+            "analytical": 0,
+            "uninterested": 0,
+            "uninterested-but-interested": 0
+          }
+        }
+      ],
+      "limits": "Independent fixed-fixture replay only. No chess.js, engine search, runtime rendering, universal move generator, en passant or external editorial approval. No later comparative result inferred."
+    },
+    "engine_inspector": "Independent static profile mirror executed; actual Node inspector not executed (chess.js unavailable)."
+  },
+  "source_git_blobs": {
+    "docs/bible51-capabilities.json": "965fb32682b1bf79e7441e856d74dd26a5f94ea9",
+    "docs/bible51-slots.json": "79a3d2a49ca9fb036b87a0c0a85c657ced0860f5",
+    "docs/bible51-editorial-exchange.schema.json": "3cb18cea0d383680c460eaf2eb143d5a3d189766",
+    "docs/bible51-integration.md": "007f3b9b6dcac1ee760f3d3db8d17b1d5d3f1560",
+    "docs/connected-coach-development.md": "69eeb53be4c8fa4b5a087a1e9688f7a089cee778",
+    "scripts/bible51-candidate.mjs": "8566a5411fdd67db2e41b84f49f46385973d6ed8",
+    "pavilion/coach-semantics.js": "5b7b36e3fa1fd05a9899ecef3defc992d9c4931e",
+    "pavilion/coach-language.js": "da145ddfefdc792b4f427f2f003e77840568c0c8",
+    "pavilion/piece-history.js": "01cdf9d7d78ad450f8526c70eca4cc9324cfba1d",
+    "tests/bible51.test.js": "00b4bc61669410748e6def6e7b64e09e57dac548",
+    "tests/fixtures/connected-coach/comparative.pgn": "3e4da819c7c6d682638f8374872ada6bc6b6b6c4"
+  },
+  "candidate3_archive_sha256": "ed3f927bfa097c3709f473aeb71819e08969746394236503784344ce6029c2eb",
+  "candidate2_archive_sha256": "1d31c68c6a2802499dae641d35ffbb6b50db23b39b158de13d0770f8ccb99f3c",
+  "candidate1_archive_sha256": "170bdba04acf95b73e43f9bdd9637ae8ddd21d4d154920a780682190ef16bc63",
+  "writer_kit_sha256": "8a49a31ddc81e384b8bbbf5926fd1e4d1fca61e200e701a551f741f9471b2a18",
+  "artifacts": {
+    "README.md": {
+      "sha256": "b8b5bb7ae0441631171cdca53f13d81a06c3ada3345cacd2925397f7cf10ede9",
+      "bytes": 1481
+    },
+    "archived-render-audit.csv": {
+      "sha256": "0b2ecf087ecef07113728399b42ef79a7955bfe4ce0d1b99ea27bb50797976c8",
+      "bytes": 145130
+    },
+    "audit-counts.json": {
+      "sha256": "1dcae23d5cda1a6999b2035ff813243cfaafb6b6e271d0fec3b6812711dd654f",
+      "bytes": 1436
+    },
+    "before-after-comparison.json": {
+      "sha256": "0dd0b39fff4ad08b3205643b14f3894d8b9f9cba6400d9b30374c400007450f2",
+      "bytes": 454847
+    },
+    "blinded-answer-key.json": {
+      "sha256": "30f02b2f8bf5cfefc6f5c270be316001267692acb46a0faa4ae236fdefeaad42",
+      "bytes": 5597
+    },
+    "blinded-editorial-packet.json": {
+      "sha256": "5e031f2f15b28d2e562bd54381d599f8bf02befc510f9123aab91c56b50244db",
+      "bytes": 22360
+    },
+    "candidate-review-ledger.csv": {
+      "sha256": "51d3b57f9db3b93fb5ecd44c7c6fa8bea3a908a1bc8319fe4c1eeecd5bcab27f",
+      "bytes": 439871
+    },
+    "changelog.json": {
+      "sha256": "6ebb7de3713d8ce203147f303be35593332c43f94613e33992a12f877d4894b0",
+      "bytes": 1046374
+    },
+    "classification-objectives.csv": {
+      "sha256": "a21aaa4ed3e7a80fa461e05ac2458b43cdc1381c6436019069d2b393e1e1748d",
+      "bytes": 2841
+    },
+    "comparative-anonymised.pgn": {
+      "sha256": "050c96ffb04c59e7ec39c2c1cddeeca60d303090fbad6ca5fa129a931b1314a7",
+      "bytes": 397
+    },
+    "complete-editorial-catalogue.json": {
+      "sha256": "a1b162eeab6798a8a3e875e7af165387228db6e66d47c50f3a66524716c04146",
+      "bytes": 1672111
+    },
+    "contract/EDITORIAL-EXCHANGE.schema.json": {
+      "sha256": "3097f0d25964a38de79dfff6db73f59e9a68ea98081132f44625aa8b19efb7c1",
+      "bytes": 4289
+    },
+    "contract/bible51-capabilities.json": {
+      "sha256": "5d4150bbbb90395577c885a4b5ae44eff5e228a01d0d1e3ffa4cc6176ae74d6f",
+      "bytes": 9590
+    },
+    "contract/slots.json": {
+      "sha256": "5bba66e95965391fb13e1880b56171e0c51b764d35e74c2c4ef92c07c3afb283",
+      "bytes": 3772
+    },
+    "dialogue-bible-v5.1-candidate.md": {
+      "sha256": "d454ecfdf20ceebf8c8f8f819acb267da46344803389f44f303c1e615e4e8a0e",
+      "bytes": 835067
+    },
+    "dialogue-library-v5.1-candidate.json": {
+      "sha256": "a1b162eeab6798a8a3e875e7af165387228db6e66d47c50f3a66524716c04146",
+      "bytes": 1672111
+    },
+    "diversity-audit.csv": {
+      "sha256": "8a0b2f2ef4bde3dde24cb1156ead670add525d38d92445deedbf9d5627812486",
+      "bytes": 36891
+    },
+    "editorial-architecture.md": {
+      "sha256": "515ec6c57e4dedc5d415d94683ed40a0d61f5b817091de9b7fe697933428dcfd",
+      "bytes": 5839
+    },
+    "editorial-review.md": {
+      "sha256": "bd847c42e0070be41bb46e1d24c66694fbe923a74ab7ba80bed1cd257a25c74d",
+      "bytes": 4213
+    },
+    "factual-regression-audit.md": {
+      "sha256": "be86612e5c16f7676bece7feef48ef19f10db6e1bf3f314250268ecb68497a9b",
+      "bytes": 2058
+    },
+    "fixed-fixture-replay-report.json": {
+      "sha256": "fcd283cf1ce333f1fabe5d5f02c1c61696f86172279c8ad720cca39be12609d7",
+      "bytes": 2477
+    },
+    "fixture-expectations.json": {
+      "sha256": "6c4b8f9fd1c2062ec070dc899282f83e21deb0089561ee83e540213f90e6bdc8",
+      "bytes": 351308
+    },
+    "historical-candidate1-rendered-examples.json": {
+      "sha256": "1d8d5d030b1d7b2e2ade7f36dff3e15bd6a6122115cc8d3e1cec88c2dda21daf",
+      "bytes": 265308
+    },
+    "individual-review-ledger.csv": {
+      "sha256": "3539e5c8e22b169f4ae5935209511c4a62d6d19abfca1b849e905073c0d1ec1d",
+      "bytes": 45571
+    },
+    "legacy-fallback-inventory.csv": {
+      "sha256": "998175529f4ffb7c1b39473ce3da4d46396d05625e1dd9aec8eea0c305d9aff0",
+      "bytes": 1088036
+    },
+    "length-report.csv": {
+      "sha256": "89b398b8ffe90f490a3e4aa514634308553d78793be1bf7c0cbcc99a064f8cbc",
+      "bytes": 1014
+    },
+    "migration-map.json": {
+      "sha256": "9fc567ea75af3e6f55d4b3cadc9edd75633a4d96e54fa275c1e7d264f153dce2",
+      "bytes": 834453
+    },
+    "new-proof-pools.json": {
+      "sha256": "4c21c0141e0a25dddee306b247f0de617c89dd6bf8485cb3b28d94b0f5e9f772",
+      "bytes": 34300
+    },
+    "ordinary-explain-coverage.csv": {
+      "sha256": "e6db74e701709b57c0f91128c5d356d5e89c682625cad5caa53a17421fec7a74",
+      "bytes": 218111
+    },
+    "ordinary-explain-paired-examples.json": {
+      "sha256": "78e05e24d08bb0726cd6fd162a38c17922bb1d01dbe86212e1f58540f4bb6799",
+      "bytes": 166526
+    },
+    "outstanding-canonical-ids.csv": {
+      "sha256": "3958d56062d776f7542e6b49eec31fdccbce07151bfd1e4dd721541e7dda2e8e",
+      "bytes": 722107
+    },
+    "pending-narrower-routes.json": {
+      "sha256": "8a037985918e761a422c01195d44d93a9b1aa93c541f01f0ea99719eed549ebd",
+      "bytes": 134
+    },
+    "personality-review.md": {
+      "sha256": "322df1263a0b7075f738c3e4e522c76153f8760921ed91d5fe0d2f7411cd39e8",
+      "bytes": 1585
+    },
+    "rendered-examples.json": {
+      "sha256": "2a36b21844f9eab95c0e6a897e21ff7ca6434e7b2d87d5418b59b18eb6ea04d0",
+      "bytes": 2446539
+    },
+    "repetition-review-flags.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "scenario-coverage.csv": {
+      "sha256": "3391cb68326849b8593f3b63073d72803cf8f9aaffd11498eea44e58a8720cc5",
+      "bytes": 32267
+    },
+    "semantic-slot-requests.json": {
+      "sha256": "9aa87a506bcf0d0e7b920d83a807fe4c69fda2d6ee587952805362eaa54ff1ee",
+      "bytes": 197431
+    },
+    "session-demonstrations.json": {
+      "sha256": "72a2489e91cafb113cfd2da81c249fdf10817ce6fe9d4a2c12e42b3f853413b7",
+      "bytes": 129564
+    },
+    "source-audit.csv": {
+      "sha256": "8a6c6f4a07c2c3bf435c2f474782950fd530aa8d4e5a408c7123615139100b93",
+      "bytes": 3259529
+    },
+    "source-snapshot.json": {
+      "sha256": "5076fbdaf0e4c12c81d0c95f67a396edfdf272e4f2973f125b2308585bde0aa9",
+      "bytes": 2451
+    },
+    "tools/screen_candidates.py": {
+      "sha256": "b87169a1ee8b36834e6940bf843ff01d2bc19cca9e4709ab4635f6f1de460f27",
+      "bytes": 4519
+    },
+    "validation-report.json": {
+      "sha256": "de8d03779f6b173b2925f0cdb7731f66b8d5b4577174c7616971c72c40f79a94",
+      "bytes": 3361
+    },
+    "verify-board-fixtures.mjs": {
+      "sha256": "8ef9ff13c3c85dafc392991bdb52b1cffd9539825c0bc8ae28d8c69327deff30",
+      "bytes": 6189
+    }
+  }
+}

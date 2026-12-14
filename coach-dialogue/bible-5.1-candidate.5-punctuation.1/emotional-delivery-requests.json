@@ -1,0 +1,716 @@
+{
+  "status": "proposed; not runtime contract or approval",
+  "requests": [
+    {
+      "id": "intensity-salience",
+      "requirement": "Gate strong reactions by verified tactical/terminal/defensive significance and viewer role, not a grade alone. For geometry, ordinary quiet action or unknown significance, choose the calm variant; do not remove necessary factual slots.",
+      "positive": "Verified double check, completed mate, or approved exceptional defensive resource with actual proof.",
+      "negative": "Routine development, ordinary capture, geometry without significance, obvious Best, uncalibrated Great/Catastrophe."
+    },
+    {
+      "id": "reaction-composition",
+      "requirement": "Classification-only reaction must not replace available recognition; do not append a second excited ending. Serious adverse grades use viewer-sensitive reaction and concrete chess consequence when available.",
+      "positive": "One excited reaction followed by a factual sentence.",
+      "negative": "Multiple excited clauses; praise of adverse mover or wrong viewer."
+    },
+    {
+      "id": "session-intensity",
+      "requirement": "Use eligible calm variants after routine moves; do not impose a numerical quota. Track recent delivered reactions per exact branch, voice and viewer. Preserve silence/absence, and permit explicit Explain as a separate calm layer.",
+      "positive": "Routine opening streak, followed by meaningful tactical discovery.",
+      "negative": "Repeated astonishment at routine moves; suppressed terminal interruption; recorded-future leakage."
+    }
+  ],
+  "strong_reaction_candidates": [
+    {
+      "candidate_id": "v5.1.mate.checkmate.enthusiastic.ordinary.mate-ordinary",
+      "claims": [
+        "checkmate-on-board"
+      ],
+      "surface": "ordinary",
+      "text": "{current_event_clause}! No reply left.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.checkmate.enthusiastic.ordinary.mate-ordinary.c3-02",
+      "claims": [
+        "checkmate-on-board"
+      ],
+      "surface": "ordinary",
+      "text": "And that's the finish: {current_event_clause}!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.checkmate.enthusiastic.experimental.mate-experimental",
+      "claims": [
+        "checkmate-on-board"
+      ],
+      "surface": "experimental",
+      "text": "{current_event_clause} in this line!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.checkmate.enthusiastic.experimental.mate-experimental.c3-02",
+      "claims": [
+        "checkmate-on-board"
+      ],
+      "surface": "experimental",
+      "text": "That's mate in this variation: {current_event_clause}!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.tactical.discovered-check.enthusiastic.ordinary.tactical.discovered-check",
+      "claims": [
+        "discovered-check"
+      ],
+      "surface": "ordinary",
+      "text": "Discovered check! {attacker_np} gives check through the gap.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.tactical.double-check.enthusiastic.ordinary.tactical.double-check",
+      "claims": [
+        "double-check"
+      ],
+      "surface": "ordinary",
+      "text": "Double check! The king has to move if it can.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.promotion.promotion.enthusiastic.ordinary.promotion.promotion",
+      "claims": [
+        "promotion"
+      ],
+      "surface": "ordinary",
+      "text": "Promotion!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.promotion.underpromotion.enthusiastic.ordinary.promotion.underpromotion",
+      "claims": [
+        "underpromotion"
+      ],
+      "surface": "ordinary",
+      "text": "Not a queen this time!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.defence.stalemate.enthusiastic.ordinary.defence.stalemate",
+      "claims": [
+        "draw"
+      ],
+      "surface": "ordinary",
+      "text": "Stalemate! No legal moves, but no check.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.grade.blunder.enthusiastic.ordinary.grade.blunder",
+      "claims": [
+        "reaction"
+      ],
+      "surface": "ordinary",
+      "text": "Ouch! That's a big drop.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.grade.catastrophe.enthusiastic.ordinary.catastrophe",
+      "claims": [
+        "reaction"
+      ],
+      "surface": "ordinary",
+      "text": "Oh no! That's a huge drop.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.narrative.reversal.enthusiastic.summary.narrative.reversal",
+      "claims": [
+        "turn"
+      ],
+      "surface": "summary",
+      "text": "What a turnaround! {current_event_clause}.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.narrative.comeback.enthusiastic.summary.narrative.comeback",
+      "claims": [
+        "character"
+      ],
+      "surface": "summary",
+      "text": "What a comeback from the eventual winner!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.narrative.short-mate.enthusiastic.summary.narrative.short-mate",
+      "claims": [
+        "finish"
+      ],
+      "surface": "summary",
+      "text": "A quick game ending in checkmate!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.back-rank-mate.enthusiastic.ordinary.mate.back-rank-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Back-rank mate! The king's own pieces block the exits.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.smothered-mate.enthusiastic.ordinary.mate.smothered-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Smothered mate! A knight finishes it.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.ladder-mate.enthusiastic.ordinary.mate.ladder-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Ladder mate! The two pieces work together.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.arabian-mate.enthusiastic.ordinary.mate.arabian-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Arabian mate! Look at the knight guarding the rook and the exit.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.anastasia-mate.enthusiastic.ordinary.mate.anastasia-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Anastasia's mate! The knight covers those two diagonal exits.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.boden-mate.enthusiastic.ordinary.mate.boden-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Boden's mate! Two bishops working together.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.epaulette-mate.enthusiastic.ordinary.mate.epaulette-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Epaulette mate! Both sides of the king are blocked.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.dovetail-mate.enthusiastic.ordinary.mate.dovetail-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Dovetail mate! The queen checks diagonally and both retreats are blocked.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.greco-mate.enthusiastic.ordinary.mate.greco-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Greco's mate! The bishop covers the diagonal escape.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.morphy-mate.enthusiastic.ordinary.mate.morphy-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Morphy's mate! The rook cuts off the escape.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.hook-mate.enthusiastic.ordinary.mate.hook-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Hook mate! Pawn guards knight, knight guards rook.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.swallows-tail-mate.enthusiastic.ordinary.mate.swallows-tail-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Swallow's tail mate! The queen is right next to the king.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.damiano-mate.enthusiastic.ordinary.mate.damiano-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Damiano's mate! The pawn backs up the queen.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.lolli-mate.enthusiastic.ordinary.mate.lolli-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Lolli mate! The advanced pawn protects the queen.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.suffocation-mate.enthusiastic.ordinary.mate.suffocation-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Suffocation mate! The bishop covers the open exits.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.two-bishop-mate.enthusiastic.ordinary.mate.two-bishop-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Two bishops and a king working together!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.bishop-knight-mate.enthusiastic.ordinary.mate.bishop-knight-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Bishop and knight mate!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.queen-knight-mate.enthusiastic.ordinary.mate.queen-knight-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Queen and knight mate!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.queen-bishop-mate.enthusiastic.ordinary.mate.queen-bishop-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "Queen and bishop mate!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.pawn-mate.enthusiastic.ordinary.mate.pawn-mate",
+      "claims": [
+        "mate"
+      ],
+      "surface": "ordinary",
+      "text": "A pawn gives checkmate!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.comparative-37",
+      "claims": [
+        "recorded-queen-capture"
+      ],
+      "surface": "ordinary",
+      "text": "The queen goes to the knight!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.comparative-37.c2-01",
+      "claims": [
+        "recorded-queen-capture"
+      ],
+      "surface": "ordinary",
+      "text": "Knight takes queen!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-35",
+      "claims": [
+        "recorded-bishop-capture",
+        "new-double-queen-attack"
+      ],
+      "surface": "ordinary",
+      "text": "Bishop taken, and two attacks on the queen!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-35.c2-01",
+      "claims": [
+        "recorded-bishop-capture",
+        "new-double-queen-attack"
+      ],
+      "surface": "ordinary",
+      "text": "Look at that! The knight takes the bishop and opens a second attack on the queen.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-34",
+      "claims": [
+        "lost-guard",
+        "last-defender",
+        "legal-bishop-capture"
+      ],
+      "surface": "ordinary",
+      "text": "Oops! The queen’s move leaves the bishop unprotected.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.comparative-34.c2-01",
+      "claims": [
+        "lost-guard",
+        "last-defender",
+        "legal-bishop-capture"
+      ],
+      "surface": "ordinary",
+      "text": "The bishop has lost its last defender. The knight can take it!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.last-guard-lost.c2-01",
+      "claims": [
+        "last-guard-abandoned",
+        "legal-target-capture"
+      ],
+      "surface": "ordinary",
+      "text": "Oops! Moving {defender_np} lets {attacker_np} take {target_np}.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.last-guard-lost.c2-02",
+      "claims": [
+        "last-guard-abandoned",
+        "legal-target-capture"
+      ],
+      "surface": "ordinary",
+      "text": "{attacker_np} can now take {target_np}! Its last guard, {defender_np}, moved.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.checkmate.enthusiastic.explain-prose.c4-pair-002",
+      "claims": [
+        "checkmate-on-board"
+      ],
+      "surface": "explain-prose",
+      "text": "{current_event_clause}! There is no legal way to move the king out of check, block the check or take the checking piece.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-pair-112",
+      "claims": [
+        "recorded-bishop-capture",
+        "new-double-queen-attack"
+      ],
+      "surface": "explain-prose",
+      "text": "Look at the knight's move! It takes the bishop and attacks the queen from its new square. Moving the knight also opens a line for its own queen, so the opposing queen has two new attackers.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.checkmate.enthusiastic.ordinary.c4-variant-002-01",
+      "claims": [
+        "checkmate-on-board"
+      ],
+      "surface": "ordinary",
+      "text": "That's checkmate! {current_event_clause}.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.tactical.discovered-check.enthusiastic.ordinary.c4-variant-010-01",
+      "claims": [
+        "discovered-check"
+      ],
+      "surface": "ordinary",
+      "text": "The line's open! {attacker_np} gives discovered check.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.tactical.double-check.enthusiastic.ordinary.c4-variant-011-01",
+      "claims": [
+        "double-check"
+      ],
+      "surface": "ordinary",
+      "text": "Two checks at once! Only a king move can answer them.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.promotion.promotion.enthusiastic.ordinary.c4-variant-031-01",
+      "claims": [
+        "promotion"
+      ],
+      "surface": "ordinary",
+      "text": "All the way to promotion!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-variant-111-01",
+      "claims": [
+        "recorded-queen-capture"
+      ],
+      "surface": "ordinary",
+      "text": "The knight gets the queen!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c4-variant-112-01",
+      "claims": [
+        "recorded-bishop-capture",
+        "new-double-queen-attack"
+      ],
+      "surface": "ordinary",
+      "text": "Two new queen attacks from a bishop capture!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c4-variant-122-01",
+      "claims": [
+        "lost-guard",
+        "last-defender",
+        "legal-bishop-capture"
+      ],
+      "surface": "ordinary",
+      "text": "The queen was the last guard of that bishop! The knight can take it now.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c4-variant-129-01",
+      "claims": [
+        "last-guard-abandoned",
+        "legal-target-capture"
+      ],
+      "surface": "ordinary",
+      "text": "{defender_np} was the last guard! {attacker_np} can now take {target_np}.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.tactical.royal-fork.enthusiastic.ordinary.c4-royal-fork",
+      "claims": [
+        "royal-fork",
+        "actual-check",
+        "queen-attacked"
+      ],
+      "surface": "ordinary",
+      "text": "Check and an attack on {target_np} from {attacker_np}!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.lifecycle.missed.enthusiastic.ordinary.c4-mate-lost",
+      "claims": [
+        "prior-forced-mate",
+        "actual-move-loses-mate",
+        "verified-no-forced-mate"
+      ],
+      "surface": "ordinary",
+      "text": "The mate was there! {verified_observation_clause}.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.grade.brilliant.enthusiastic.ordinary.c4-brilliant-bishop",
+      "claims": [
+        "final-brilliant",
+        "verified-sound-bishop-offer",
+        "legal-acceptance-line",
+        "attack-compensation"
+      ],
+      "surface": "ordinary",
+      "text": "What a bishop sacrifice! If {conditional_reply_clause}, {conditional_payoff_clause}.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.grade.brilliant.enthusiastic.ordinary.c4-brilliant-defence",
+      "claims": [
+        "final-brilliant",
+        "rare-defensive-resource",
+        "verified-avoided-loss"
+      ],
+      "surface": "ordinary",
+      "text": "What a save! {verified_observation_clause}.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.grade.great.enthusiastic.ordinary.c4-great-resource",
+      "claims": [
+        "final-approved-great",
+        "verified-critical-resource",
+        "comparable-alternative"
+      ],
+      "surface": "ordinary",
+      "text": "Great find! {verified_observation_clause}.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.grade.mistake.enthusiastic.ordinary.c4-mistake-defence",
+      "claims": [
+        "final-mistake",
+        "abandoned-last-guard",
+        "legal-capture"
+      ],
+      "surface": "ordinary",
+      "text": "Oops! Moving {defender_np} lets {attacker_np} take {target_np}.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.grade.miss.enthusiastic.ordinary.c4-miss-fork",
+      "claims": [
+        "final-miss",
+        "root-matched-stronger-fork",
+        "legal-alternative"
+      ],
+      "surface": "ordinary",
+      "text": "Ah, there was a fork! {attacker_np} could attack {targets_np} together.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.grade.blunder.enthusiastic.ordinary.c4-blunder-capture",
+      "claims": [
+        "final-blunder",
+        "exposed-legal-capture",
+        "no-immediate-recapture"
+      ],
+      "surface": "ordinary",
+      "text": "Ouch! {attacker_np} can take {target_np} without an immediate recapture.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.grade.catastrophe.enthusiastic.ordinary.c4-catastrophe-mate",
+      "claims": [
+        "final-approved-catastrophe",
+        "avoidable-new-forced-mate",
+        "verified-mate"
+      ],
+      "surface": "ordinary",
+      "text": "Oh no! {verified_observation_clause}.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.mate-allowed.enthusiastic.ordinary.c5-mate-in-one-allowed",
+      "claims": [
+        "new-immediate-mate-reply"
+      ],
+      "surface": "ordinary",
+      "text": "Careful! There's checkmate available for the other side.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.tactical.family-fork.enthusiastic.ordinary.c5-family-fork",
+      "claims": [
+        "knight-check-queen-rook-attack"
+      ],
+      "surface": "ordinary",
+      "text": "A knight check and attacks on the queen and rook!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.promotion.promotion-with-check.enthusiastic.ordinary.c5-promotion-check",
+      "claims": [
+        "actual-promotion-gives-check-nonterminal"
+      ],
+      "surface": "ordinary",
+      "text": "Promotion with check!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.promotion.underpromotion-knight-fork.enthusiastic.ordinary.c5-underpromotion-fork",
+      "claims": [
+        "actual-knight-underpromotion-new-two-targets"
+      ],
+      "surface": "ordinary",
+      "text": "A knight promotion with a fork!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.promotion.underpromotion-mate.enthusiastic.ordinary.c5-underpromotion-mate",
+      "claims": [
+        "actual-nonqueen-promotion-checkmate"
+      ],
+      "surface": "ordinary",
+      "text": "Checkmate with an underpromotion!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.mate-missed.enthusiastic.ordinary.c5-mate-missed",
+      "claims": [
+        "same-root-mate-in-one-missed"
+      ],
+      "surface": "ordinary",
+      "text": "There was an immediate checkmate available!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.mate-avoided.enthusiastic.ordinary.c5-mate-avoided",
+      "claims": [
+        "verified-threat-of-mate-in-one-removed"
+      ],
+      "surface": "ordinary",
+      "text": "The immediate mating threat is gone!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.double-check-mate.enthusiastic.ordinary.c5-double-check-mate",
+      "claims": [
+        "actual-double-check-checkmate"
+      ],
+      "surface": "ordinary",
+      "text": "Double check and checkmate!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.lifecycle.continued.enthusiastic.ordinary.c5-comparative-exchange-end",
+      "claims": [
+        "recorded-exchange",
+        "material-interval"
+      ],
+      "surface": "ordinary",
+      "text": "Four captures later, White comes out four points ahead in that exchange!",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.checkmate.enthusiastic.ordinary.c5-variant-002-01",
+      "claims": [
+        "checkmate-on-board"
+      ],
+      "surface": "ordinary",
+      "text": "That's the finish! {current_event_clause}.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c5-variant-121-01",
+      "claims": [
+        "last-guard-abandoned",
+        "legal-target-capture"
+      ],
+      "surface": "ordinary",
+      "text": "Watch out! {defender_np} moves away, and {attacker_np} can take {target_np}.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    },
+    {
+      "candidate_id": "v5.1.mate.checkmate.enthusiastic.explain-prose.c5-variant-135-01",
+      "claims": [
+        "checkmate-on-board"
+      ],
+      "surface": "explain-prose",
+      "text": "{current_event_clause}! Try looking for a king move, a capture or a block. None removes the check here.",
+      "delivery": "Preserve existing chess proof; choose strong reaction only when the event is salient for this viewer. No grade-only activation."
+    }
+  ]
+}

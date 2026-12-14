@@ -1,0 +1,17 @@
+voice,surface,samples,mean_words,max_words
+enthusiastic,ordinary,915,8.51,32
+analytical,ordinary,915,10.45,34
+uninterested,ordinary,885,5.11,28
+uninterested-but-interested,ordinary,912,10.04,34
+enthusiastic,experimental,96,10.32,18
+analytical,experimental,96,11.14,23
+uninterested,experimental,96,7.39,15
+uninterested-but-interested,experimental,96,11.17,25
+enthusiastic,explain-prose,771,24.89,43
+uninterested,explain-prose,771,13.75,31
+uninterested-but-interested,explain-prose,771,19.39,37
+analytical,explain-prose,771,24.46,43
+enthusiastic,summary,51,9.65,23
+analytical,summary,51,11.82,21
+uninterested,summary,51,5.71,16
+uninterested-but-interested,summary,51,10.82,22

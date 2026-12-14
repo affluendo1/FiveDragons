@@ -1,0 +1,25 @@
+{
+  "edition": "2.1-amendment-1",
+  "parent": "3de8c1cdef37898435bd4657344ff78ec9a24d1096b3a7e74d95069badf5bd04",
+  "approved": false,
+  "anotherGuard": "v5.1.position.development.analytical.ordinary.c5-bishop-development",
+  "support": {
+    "candidate_id": "v5.1.position.development.analytical.ordinary.amendment-bishop-support",
+    "template": "Bringing out {piece_np} gives {target_np} some support.",
+    "notes": "Owner-supplied wording. Original home bishop develops and newly covers a friendly pawn geometrically. First or additional support. No recapture claim."
+  },
+  "fixtures": {
+    "bishop-support": {
+      "positive": {"fen":"7k/8/8/4P3/8/8/8/2B4K w - - 0 1","move":"c1f4","target":"e5"},
+      "negative": {"fen":"7k/8/8/4p3/8/8/8/2B4K w - - 0 1","move":"c1f4","reason":"enemy pawn"}
+    },
+    "bishop-additional": {
+      "positive": {"fen":"7k/8/8/4P3/3P4/8/8/2B4K w - - 0 1","move":"c1f4","target":"e5","retained":"d4"},
+      "negative": {"fen":"7k/8/8/4P3/8/6B1/8/2B4K w - - 0 1","move":"c1f4","reason":"blocks previous bishop on g3"}
+    },
+    "defend-the-priest": {
+      "positive": {"fen":"8/7k/8/8/8/8/R7/4K3 w - - 0 1","move":"a2a3","message":"unsafe notation and no proposition"},
+      "negative": {"fen":"7k/8/8/8/8/8/R7/4K3 w - - 0 1","move":"a2a8","reason":"check takes priority"}
+    }
+  }
+}

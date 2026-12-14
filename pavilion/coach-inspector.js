@@ -1,6 +1,6 @@
 import { hash32 } from './coach-timeline.js';
 
-export const debugCoach = typeof location !== 'undefined' && new URLSearchParams(location.search).get('coach-debug') === '1';
+export const debugCoach = import.meta.env?.DEV === true && typeof location !== 'undefined' && new URLSearchParams(location.search).get('coach-debug') === '1';
 const brief = text => typeof text === 'string' ? text.slice(0, 600) : undefined;
 const hash = value => hash32(value).toString(16);
 function raw(event) {

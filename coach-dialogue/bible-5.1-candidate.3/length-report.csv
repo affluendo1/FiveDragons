@@ -1,0 +1,17 @@
+voice,surface,frozen_pairs,before_mean,after_mean,before_median,after_median,min,max,all_synthetic_samples,words_1_5,words_6_12,words_13_20,words_21_plus
+enthusiastic,experimental,10,13.4,8.7,13.5,8.5,6,15,57,0,46,11,0
+enthusiastic,explain-prose,17,15.65,13.94,14,13,8,24,51,0,21,27,3
+enthusiastic,ordinary,141,14.04,8.35,15,9,1,17,513,105,352,56,0
+enthusiastic,summary,10,12.3,8,13.0,8.0,5,11,30,6,24,0,0
+analytical,experimental,10,13.8,9.2,13.0,9.0,6,15,57,0,41,16,0
+analytical,explain-prose,17,17.82,14.53,17,14,10,20,51,0,15,36,0
+analytical,ordinary,141,16.18,11.06,16,11,2,21,513,33,290,188,2
+analytical,summary,10,13.1,10,13.5,10.0,6,14,30,0,27,3,0
+uninterested,experimental,10,6,5.2,4.0,4.0,2,12,57,24,33,0,0
+uninterested,explain-prose,17,11.29,9.06,10,8,4,19,51,6,39,6,0
+uninterested,ordinary,141,7.6,4.65,8,4,1,15,510,305,197,8,0
+uninterested,summary,10,6.2,4.7,5.5,3.0,2,9,30,18,12,0,0
+uninterested-but-interested,experimental,10,11.6,8.4,11.0,8.0,4,16,57,9,28,20,0
+uninterested-but-interested,explain-prose,17,14.76,13.47,13,13,10,26,51,0,24,24,3
+uninterested-but-interested,ordinary,141,14.4,9.99,14,10,2,17,510,48,338,124,0
+uninterested-but-interested,summary,10,12.6,9.7,12.5,9.5,7,13,30,0,27,3,0

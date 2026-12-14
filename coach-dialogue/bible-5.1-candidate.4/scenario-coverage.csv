@@ -1,0 +1,316 @@
+scenario,manifest_family,ordinary,experimental,explain,summary,compatible,classifications,gap
+tactical.fork,tactical,40,12,20,0,44,,Runtime and independent approval pending
+tactical.royal-fork,tactical,4,0,4,0,0,,Runtime and independent approval pending
+tactical.family-fork,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.multiple-fork,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.absolute-pin,tactical,16,0,8,0,0,,Runtime and independent approval pending
+tactical.relative-pin,tactical,12,0,4,0,0,,Runtime and independent approval pending
+tactical.skewer,tactical,4,0,4,0,0,,Runtime and independent approval pending
+tactical.discovered-attack,tactical,8,0,8,0,0,,Runtime and independent approval pending
+tactical.discovered-check,tactical,8,0,4,0,0,,Runtime and independent approval pending
+tactical.double-check,tactical,8,0,4,0,0,,Runtime and independent approval pending
+tactical.remove-defender,tactical,0,4,4,0,0,,Runtime and independent approval pending
+tactical.pinned-defender,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.zwischencheck,tactical,0,4,4,0,0,,Runtime and independent approval pending
+tactical.temporary-sacrifice,tactical,4,0,4,0,0,,Runtime and independent approval pending
+tactical.material-offer,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.quiet-tactical-move,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.overloading,tactical,0,4,4,0,0,,Runtime and independent approval pending
+tactical.deflection,tactical,0,4,4,0,0,,Runtime and independent approval pending
+tactical.interference,tactical,0,4,4,0,0,,Runtime and independent approval pending
+tactical.square-clearance,tactical,0,4,4,0,0,,Runtime and independent approval pending
+tactical.battery,tactical,4,0,4,0,0,,Runtime and independent approval pending
+tactical.cross-pin,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.x-ray,tactical,0,4,4,0,0,,Runtime and independent approval pending
+tactical.two-piece-double-threat,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.zwischenzug,tactical,0,4,4,0,0,,Runtime and independent approval pending
+tactical.countercheck,tactical,8,0,4,0,0,,Runtime and independent approval pending
+tactical.delay-recapture,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.break-pin,tactical,4,0,4,0,0,,Runtime and independent approval pending
+tactical.interposition,tactical,8,0,4,0,0,,Runtime and independent approval pending
+tactical.decoy,tactical,0,4,4,0,0,,Runtime and independent approval pending
+tactical.double-attack,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.partial-pin,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.exploit-pin,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.line-opening,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.line-closing,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.line-clearance,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.disrupt-coordination,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.induce-exchange,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.counterattack,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.forcing-exchange,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.tempo,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.tactical-retreat,tactical,4,0,4,0,0,,Runtime and independent approval pending
+tactical.move-order,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.forcing-chain,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.capture-elsewhere,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.pawn-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.knight-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.bishop-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.rook-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.queen-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.exchange-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.exposed-other-piece-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.accepted-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.declined-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.unsound-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.mating-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.recovery-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.desperado,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.mate-threat-fork,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.promotion-threat-fork,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.windmill,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.king-distraction,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.multi-piece-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.positional-compensation-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.perpetual-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.stalemate-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.promotion-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.shield-sacrifice,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+tactical.stronger-quiet-threat,tactical,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.checkmate,mate,12,8,8,0,20,,Runtime and independent approval pending
+mate.back-rank-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.smothered-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.underpromotion-mate,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.engine-mate,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.mate-allowed,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.mate-missed,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.mate-avoided,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.ladder-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.arabian-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.anastasia-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.boden-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.epaulette-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.dovetail-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.scholar-mate,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.legal-mate,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.opera-mate,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.greco-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.morphy-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.swallows-tail-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.hook-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.damiano-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.lolli-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.suffocation-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.two-bishop-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.bishop-knight-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.queen-knight-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.queen-bishop-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.pawn-mate,mate,4,0,4,0,0,,Runtime and independent approval pending
+mate.fools-mate,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.discovered-mate,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.en-passant-mate,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.castle-mate,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.mate-converted,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.mate-delayed,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.mating-net,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.escape-squares,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.mate-defence,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.double-check-mate,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.multiple-mating-continuations,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.blackburne-mate,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.corridor-mate,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.kill-box-mate,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+mate.mating-pattern-transition,mate,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+promotion.promotion,promotion,12,0,4,0,0,,Runtime and independent approval pending
+promotion.underpromotion,promotion,4,0,4,0,0,,Runtime and independent approval pending
+promotion.underpromotion-mate,promotion,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+promotion.en-passant,promotion,4,0,4,0,0,,Runtime and independent approval pending
+promotion.en-passant-discovery,promotion,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+promotion.pawn-race,promotion,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+promotion.passed-pawn,promotion,11,0,8,0,11,,Runtime and independent approval pending
+promotion.protected-passer,promotion,4,0,4,0,0,,Runtime and independent approval pending
+promotion.connected-passers,promotion,4,0,4,0,0,,Runtime and independent approval pending
+promotion.underpromotion-avoids-stalemate,promotion,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+promotion.underpromotion-knight-fork,promotion,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+promotion.promotion-with-check,promotion,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+promotion.forced-promotion,promotion,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+promotion.pawn-break,promotion,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+promotion.outside-passer,promotion,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+promotion.pawn-decoy,promotion,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+promotion.pawn-deflection,promotion,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+promotion.pawn-shelter-change,promotion,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+promotion.forced-pawn-breakthrough,promotion,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+promotion.pawn-entry-square,promotion,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.stalemate,defence,4,0,4,0,0,,Runtime and independent approval pending
+defence.insufficient-material,defence,4,0,4,0,0,,Runtime and independent approval pending
+defence.defensive-prevention,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.blockade-passer,defence,11,0,4,0,0,,Runtime and independent approval pending
+defence.perpetual,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.threefold-claim,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.fivefold,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.fifty-move-claim,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.seventy-five-move,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.legal-draw-claim,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.stalemate-trap,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.emergency-king-escape,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.defensive-exchange,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.drawn-liquidation,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.preserve-draw,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.preserve-win,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.preserve-resistance,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.avoid-mate,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.luft,defence,12,0,4,0,0,,Runtime and independent approval pending
+defence.threaten-counterplay,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.defensive-multi-purpose,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.fortress,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.counter-sacrifice,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+defence.quiet-prophylaxis,defence,12,0,8,0,0,,Runtime and independent approval pending
+defence.prevent-back-rank,defence,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.isolated-pawn,position,16,0,8,0,0,,Runtime and independent approval pending
+position.doubled-pawns,position,16,0,8,0,0,,Runtime and independent approval pending
+position.pawn-islands,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.pawn-chain,position,12,0,8,0,0,,Runtime and independent approval pending
+position.bishop-pair,position,4,0,4,0,0,,Runtime and independent approval pending
+position.central-control,position,22,0,12,0,22,,Runtime and independent approval pending
+position.open-file,position,28,0,16,0,0,,Runtime and independent approval pending
+position.semi-open-file,position,4,0,4,0,0,,Runtime and independent approval pending
+position.seventh-rank,position,4,0,4,0,0,,Runtime and independent approval pending
+position.doubled-rooks,position,12,0,8,0,0,,Runtime and independent approval pending
+position.hanging-pawns,position,4,0,4,0,0,,Runtime and independent approval pending
+position.outpost,position,12,0,4,0,0,,Runtime and independent approval pending
+position.backward-pawn,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.king-safety,position,4,0,4,0,0,,Runtime and independent approval pending
+position.development,position,52,0,20,0,0,,Runtime and independent approval pending
+position.connected-rooks,position,4,0,4,0,0,,Runtime and independent approval pending
+position.limited-king-cover,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.space,position,4,0,4,0,0,,Runtime and independent approval pending
+position.weak-square,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.pawn-break,position,4,0,4,0,0,,Runtime and independent approval pending
+position.exchange-decision,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.piece-coordination,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.restricted-piece,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.structural-weakness,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.positional-compensation,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.game-phase,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.king-shelter-destruction,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.weak-bishop,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.strong-bishop,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.knight-bishop-comparison,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.worst-placed-piece,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.minority-attack,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.structural-blockade,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.overextension,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+position.weak-colour-complex,position,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.opposition,endgame,8,0,4,0,0,,Runtime and independent approval pending
+endgame.pawn-race,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.rook-behind-passer,endgame,4,0,4,0,0,,Runtime and independent approval pending
+endgame.opposite-bishops,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.rook-cutoff,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.distant-opposition,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.wrong-bishop-rook-pawn,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.king-activity,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.king-support,endgame,11,0,4,0,0,,Runtime and independent approval pending
+endgame.endgame-simplification,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.rule-of-square,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.pawns-in-race,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.triangulation,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.zugzwang,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.corresponding-squares,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.key-squares,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.shoulder-block,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.outflanking,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.lucena,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.philidor,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.rook-ending-technique,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.queen-versus-pawn,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.exact-endgame-result,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+endgame.tablebase-result,endgame,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+lifecycle.available,lifecycle,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+lifecycle.created,lifecycle,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+lifecycle.executed,lifecycle,20,0,12,0,0,,Runtime and independent approval pending
+lifecycle.missed,lifecycle,4,0,4,0,0,,Runtime and independent approval pending
+lifecycle.allowed,lifecycle,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+lifecycle.prevented,lifecycle,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+lifecycle.continued,lifecycle,16,0,24,0,0,,Runtime and independent approval pending
+lifecycle.refuted,lifecycle,0,4,4,0,0,,Runtime and independent approval pending
+lifecycle.neutralised,lifecycle,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+lifecycle.attempted-unsuccessfully,lifecycle,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+lifecycle.forced-multi-branch-consequence,lifecycle,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+grade.brilliant,grade,16,0,8,0,0,brilliant,Runtime and independent approval pending
+grade.great,grade,12,0,4,0,0,great,Runtime and independent approval pending
+grade.best,grade,12,0,4,0,0,best,Runtime and independent approval pending
+grade.excellent,grade,12,0,4,0,0,excellent,Runtime and independent approval pending
+grade.good,grade,12,0,4,0,0,good,Runtime and independent approval pending
+grade.book,grade,12,0,8,0,0,book,Runtime and independent approval pending
+grade.forced,grade,12,0,8,0,0,forced,Runtime and independent approval pending
+grade.inaccuracy,grade,12,0,4,0,0,inaccuracy,Runtime and independent approval pending
+grade.mistake,grade,8,0,4,0,0,mistake,Runtime and independent approval pending
+grade.miss,grade,8,0,4,0,0,miss,Runtime and independent approval pending
+grade.blunder,grade,8,0,4,0,0,blunder,Runtime and independent approval pending
+grade.catastrophe,grade,8,0,4,0,0,catastrophe,Runtime and independent approval pending
+grade.unrated,grade,4,0,4,0,0,unrated,Runtime and independent approval pending
+opening.identified,opening,4,0,4,0,0,,Runtime and independent approval pending
+opening.variation,opening,4,0,4,0,0,,Runtime and independent approval pending
+opening.opening-plan,opening,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+opening.leaving-theory,opening,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+opening.opening-trap,opening,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.advantage,narrative,0,0,0,4,0,,Runtime and independent approval pending
+narrative.equaliser,narrative,0,0,0,4,0,,Runtime and independent approval pending
+narrative.reversal,narrative,0,0,0,4,0,,Runtime and independent approval pending
+narrative.reversals,narrative,0,0,0,4,0,,Runtime and independent approval pending
+narrative.balanced,narrative,0,0,0,4,0,,Runtime and independent approval pending
+narrative.conversion,narrative,0,0,0,4,0,,Runtime and independent approval pending
+narrative.short-mate,narrative,0,0,0,4,0,,Runtime and independent approval pending
+narrative.termination-contradiction,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.comeback,narrative,0,0,0,4,0,,Runtime and independent approval pending
+narrative.failed-conversion,narrative,0,0,0,4,0,,Runtime and independent approval pending
+narrative.gradual-advantage,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.decisive-swing,narrative,0,0,0,4,0,,Runtime and independent approval pending
+narrative.endgame-transition,narrative,0,0,0,4,0,,Runtime and independent approval pending
+narrative.tactical-episode,narrative,0,0,0,4,0,,Runtime and independent approval pending
+narrative.resignation,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.timeout,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.agreed-draw,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.recorded-abandonment,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.recorded-adjudication,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.unknown-ending,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.draw-offer,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.draw-acceptance,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.draw-decline,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.rare-move,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.walkout,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.walkout-return,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.opening-disaster,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.middle-collapse,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.endgame-collapse,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.early-domination,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.one-decisive-mistake,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.accumulated-errors,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.missed-win,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.missed-draw,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.game-ended-unclear,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.final-eval-result-disagree,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.sustained-pressure,narrative,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+narrative.successful-defence,narrative,0,0,0,4,0,,Runtime and independent approval pending
+delivery.quiet-evidence,delivery,127,0,72,0,0,,Runtime and independent approval pending
+delivery.first-move-purpose,delivery,76,8,32,0,20,,Runtime and independent approval pending
+delivery.tactical-connection,delivery,8,0,12,0,0,,Runtime and independent approval pending
+delivery.alternative-line,delivery,0,0,12,0,0,,Runtime and independent approval pending
+delivery.ending-close,delivery,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+delivery.contextual-reaction,delivery,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+delivery.optional-humour,delivery,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+delivery.role-aware-actor,delivery,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+delivery.coaching-absence,delivery,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+variation.enter,variation,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+variation.retry-original,variation,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+variation.continue-board,variation,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+variation.from-engine-demonstration,variation,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+variation.stronger,variation,0,4,0,0,0,,Runtime and independent approval pending
+variation.near-equivalent,variation,0,4,0,0,0,,Runtime and independent approval pending
+variation.return-original,variation,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+variation.insufficient-evidence,variation,0,4,0,0,0,,Runtime and independent approval pending
+variation.find-preferred,variation,0,4,0,0,0,,Runtime and independent approval pending
+variation.repeat-original-error,variation,0,4,0,0,0,,Runtime and independent approval pending
+variation.improve-on-blunder,variation,0,4,0,0,0,,Runtime and independent approval pending
+variation.different-error,variation,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+variation.defend-threat,variation,0,4,0,0,0,,Runtime and independent approval pending
+variation.find-combination,variation,0,4,0,0,0,,Runtime and independent approval pending
+variation.miss-tactic,variation,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+variation.allow-counterplay,variation,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+variation.sound-sacrifice,variation,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+variation.unsound-sacrifice,variation,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+variation.find-saving-move,variation,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+variation.alternative-win,variation,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+variation.continue-several-moves,variation,0,0,0,0,0,,No authored candidates; require scenario-specific proof and wording
+variation.recover-after-error,variation,0,4,0,0,0,,Runtime and independent approval pending

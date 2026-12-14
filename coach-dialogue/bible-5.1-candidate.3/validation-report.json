@@ -1,0 +1,19 @@
+{
+  "structural_errors": [],
+  "lineage_errors": [],
+  "route_errors": [],
+  "schema": "pass",
+  "synthetic_interpolations": 2640,
+  "notation_failures": [],
+  "grammar_flags": [],
+  "over_25_word_ordinary_flags": [],
+  "missing_argument_rejections": 441,
+  "multiplicity_probes": 108,
+  "negative_notation_probes": 10,
+  "near_duplicate_flags": 0,
+  "frozen_comparison_pairs": 712,
+  "legal_replay": "not executed: chess.js unavailable; network DNS inaccessible",
+  "runtime_rendering": "not executed",
+  "human_assessment": "not conducted",
+  "activation": "disabled"
+}

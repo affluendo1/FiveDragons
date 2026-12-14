@@ -1,0 +1,206 @@
+{
+  "contract": "bible51-editorial-contract/0.1",
+  "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
+  "candidates": [
+    {
+      "candidate_id": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-01",
+      "source_ids": [],
+      "scenario": "position.central-control",
+      "voice": "enthusiastic",
+      "slot": "primary",
+      "surface": "ordinary",
+      "template": "{piece_np} now attacks a new central square!",
+      "required_slots": [
+        "piece_np"
+      ],
+      "scope": "geometric",
+      "claims": [
+        "pawn-gains-central-attack"
+      ],
+      "positive_fixtures": [
+        "c2-central-pawn-advance:positive"
+      ],
+      "negative_fixtures": [
+        "c2-central-pawn-advance:negative"
+      ],
+      "status": "adapter-needed",
+      "approved": false,
+      "notes": "Moved pawn newly attacks at least one of the four central squares; no promise of secure occupation, net control or positive grade. Candidate.2 new guarded route; do not activate."
+    },
+    {
+      "candidate_id": "v5.1.position.central-control.enthusiastic.ordinary.central-pawn-advance.c2-02",
+      "source_ids": [],
+      "scenario": "position.central-control",
+      "voice": "enthusiastic",
+      "slot": "primary",
+      "surface": "ordinary",
+      "template": "Look at {piece_np} reaching into the centre.",
+      "required_slots": [
+        "piece_np"
+      ],
+      "scope": "geometric",
+      "claims": [
+        "pawn-gains-central-attack"
+      ],
+      "positive_fixtures": [
+        "c2-central-pawn-advance:positive"
+      ],
+      "negative_fixtures": [
+        "c2-central-pawn-advance:negative"
+      ],
+      "status": "adapter-needed",
+      "approved": false,
+      "notes": "Moved pawn newly attacks at least one of the four central squares; no promise of secure occupation, net control or positive grade. Candidate.2 new guarded route; do not activate."
+    },
+    {
+      "candidate_id": "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-01",
+      "source_ids": [],
+      "scenario": "position.central-control",
+      "voice": "analytical",
+      "slot": "primary",
+      "surface": "ordinary",
+      "template": "{piece_np} gains an attack on a central square.",
+      "required_slots": [
+        "piece_np"
+      ],
+      "scope": "geometric",
+      "claims": [
+        "pawn-gains-central-attack"
+      ],
+      "positive_fixtures": [
+        "c2-central-pawn-advance:positive"
+      ],
+      "negative_fixtures": [
+        "c2-central-pawn-advance:negative"
+      ],
+      "status": "adapter-needed",
+      "approved": false,
+      "notes": "Moved pawn newly attacks at least one of the four central squares; no promise of secure occupation, net control or positive grade. Candidate.2 new guarded route; do not activate."
+    },
+    {
+      "candidate_id": "v5.1.position.central-control.analytical.ordinary.central-pawn-advance.c2-02",
+      "source_ids": [],
+      "scenario": "position.central-control",
+      "voice": "analytical",
+      "slot": "primary",
+      "surface": "ordinary",
+      "template": "Moving {piece_np} adds a new central attack.",
+      "required_slots": [
+        "piece_np"
+      ],
+      "scope": "geometric",
+      "claims": [
+        "pawn-gains-central-attack"
+      ],
+      "positive_fixtures": [
+        "c2-central-pawn-advance:positive"
+      ],
+      "negative_fixtures": [
+        "c2-central-pawn-advance:negative"
+      ],
+      "status": "adapter-needed",
+      "approved": false,
+      "notes": "Moved pawn newly attacks at least one of the four central squares; no promise of secure occupation, net control or positive grade. Candidate.2 new guarded route; do not activate."
+    },
+    {
+      "candidate_id": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-01",
+      "source_ids": [],
+      "scenario": "position.central-control",
+      "voice": "uninterested",
+      "slot": "primary",
+      "surface": "ordinary",
+      "template": "{piece_np} covers a new central square.",
+      "required_slots": [
+        "piece_np"
+      ],
+      "scope": "geometric",
+      "claims": [
+        "pawn-gains-central-attack"
+      ],
+      "positive_fixtures": [
+        "c2-central-pawn-advance:positive"
+      ],
+      "negative_fixtures": [
+        "c2-central-pawn-advance:negative"
+      ],
+      "status": "adapter-needed",
+      "approved": false,
+      "notes": "Moved pawn newly attacks at least one of the four central squares; no promise of secure occupation, net control or positive grade. Candidate.2 new guarded route; do not activate."
+    },
+    {
+      "candidate_id": "v5.1.position.central-control.uninterested.ordinary.central-pawn-advance.c2-02",
+      "source_ids": [],
+      "scenario": "position.central-control",
+      "voice": "uninterested",
+      "slot": "primary",
+      "surface": "ordinary",
+      "template": "New central attack from {piece_np}.",
+      "required_slots": [
+        "piece_np"
+      ],
+      "scope": "geometric",
+      "claims": [
+        "pawn-gains-central-attack"
+      ],
+      "positive_fixtures": [
+        "c2-central-pawn-advance:positive"
+      ],
+      "negative_fixtures": [
+        "c2-central-pawn-advance:negative"
+      ],
+      "status": "adapter-needed",
+      "approved": false,
+      "notes": "Moved pawn newly attacks at least one of the four central squares; no promise of secure occupation, net control or positive grade. Candidate.2 new guarded route; do not activate."
+    },
+    {
+      "candidate_id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-01",
+      "source_ids": [],
+      "scenario": "position.central-control",
+      "voice": "uninterested-but-interested",
+      "slot": "primary",
+      "surface": "ordinary",
+      "template": "{piece_np} has found something new to attack in the middle.",
+      "required_slots": [
+        "piece_np"
+      ],
+      "scope": "geometric",
+      "claims": [
+        "pawn-gains-central-attack"
+      ],
+      "positive_fixtures": [
+        "c2-central-pawn-advance:positive"
+      ],
+      "negative_fixtures": [
+        "c2-central-pawn-advance:negative"
+      ],
+      "status": "adapter-needed",
+      "approved": false,
+      "notes": "Moved pawn newly attacks at least one of the four central squares; no promise of secure occupation, net control or positive grade. Candidate.2 new guarded route; do not activate."
+    },
+    {
+      "candidate_id": "v5.1.position.central-control.uninterested-but-interested.ordinary.central-pawn-advance.c2-02",
+      "source_ids": [],
+      "scenario": "position.central-control",
+      "voice": "uninterested-but-interested",
+      "slot": "primary",
+      "surface": "ordinary",
+      "template": "{piece_np} is doing a bit more in the centre now.",
+      "required_slots": [
+        "piece_np"
+      ],
+      "scope": "geometric",
+      "claims": [
+        "pawn-gains-central-attack"
+      ],
+      "positive_fixtures": [
+        "c2-central-pawn-advance:positive"
+      ],
+      "negative_fixtures": [
+        "c2-central-pawn-advance:negative"
+      ],
+      "status": "adapter-needed",
+      "approved": false,
+      "notes": "Moved pawn newly attacks at least one of the four central squares; no promise of secure occupation, net control or positive grade. Candidate.2 new guarded route; do not activate."
+    }
+  ]
+}

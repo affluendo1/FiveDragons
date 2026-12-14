@@ -1,0 +1,344 @@
+[
+  {
+    "case": "B001",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "One mover has made at least two new attacks on distinct enemy targets. State the attacks and leave the likely exchange out. Candidate.2 authored diversity variant; same evidence gate.",
+    "A": "The queen is doing a lot of work against White’s knight and rook!",
+    "B": "The queen has a fork on White’s knight and rook!",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B002",
+    "voice": "uninterested",
+    "surface": "ordinary",
+    "proof_guard": "One mover has made at least two new attacks on distinct enemy targets. State the attacks and leave the likely exchange out. Candidate.2 authored diversity variant; same evidence gate.",
+    "A": "Under attack: White’s knight and rook. Attacker: the queen.",
+    "B": "The queen attacks White’s knight and rook.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B003",
+    "voice": "uninterested",
+    "surface": "ordinary",
+    "proof_guard": "One mover has made at least two new attacks on distinct enemy targets. State the attacks and leave the likely exchange out. Candidate.2 authored diversity variant; same evidence gate.",
+    "A": "The queen has a fork on White’s knight and rook.",
+    "B": "One piece: the queen. Targets: White’s knight and rook.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B004",
+    "voice": "uninterested-but-interested",
+    "surface": "ordinary",
+    "proof_guard": "One mover has made at least two new attacks on distinct enemy targets. State the attacks and leave the likely exchange out.",
+    "A": "The queen has a few things going on: attacks on White’s knight and rook.",
+    "B": "The queen has a fork on White’s knight and rook. That's worth a look.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B005",
+    "voice": "uninterested-but-interested",
+    "surface": "ordinary",
+    "proof_guard": "One mover has made at least two new attacks on distinct enemy targets. State the attacks and leave the likely exchange out. Candidate.2 authored diversity variant; same evidence gate.",
+    "A": "The queen isn't short of targets. Look at White’s knight and rook.",
+    "B": "The queen has several targets at once: White’s knight and rook.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B006",
+    "voice": "uninterested-but-interested",
+    "surface": "experimental",
+    "proof_guard": "The active branch shows the same geometric fork. Keep this fact local to the board being explored. Candidate.2 authored diversity variant; same evidence gate.",
+    "A": "In this variation, the queen has plenty to do against White’s knight and rook.",
+    "B": "In this variation, the queen forks White’s knight and rook. That's worth checking.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B007",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "The checked side has zero legal responses on the replayed board. Voices must work when the viewer lost.",
+    "A": "Black delivers checkmate! That's it!",
+    "B": "Black delivers checkmate! No reply left!",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B008",
+    "voice": "uninterested",
+    "surface": "ordinary",
+    "proof_guard": "The mover vacates an actual blocker square and exposes a previously blocked attack by a distinct friendly piece against the named enemy target.",
+    "A": "New attack on the rook.",
+    "B": "Discovered attack on the rook.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B009",
+    "voice": "uninterested-but-interested",
+    "surface": "ordinary",
+    "proof_guard": "The mover vacates an actual blocker square and exposes a previously blocked attack by a distinct friendly piece against the named enemy target.",
+    "A": "The piece that moved opened the attack from the bishop to the rook.",
+    "B": "Look behind the move: the bishop now attacks the rook.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B010",
+    "voice": "enthusiastic",
+    "surface": "explain-prose",
+    "proof_guard": "The same piece has two defensive duties and the replay shows a choice where performing one leaves the other unmet. Do not universalize.",
+    "A": "One piece has two jobs! This reply covers one and leaves the other exposed.",
+    "B": "One piece has two jobs! In this line it can only cover one of them.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B011",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "Two friendly pawns are each passed and occupy adjacent files. Avoid claiming they currently defend each other or can both legally advance.",
+    "A": "Two passed pawns on neighbouring files!",
+    "B": "Two passed pawns next to each other!",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B012",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "Two same-colour pawns occupy a file. Do not claim inherent weakness or that neighbouring pawns cannot help. Candidate.2 authored diversity variant; same evidence gate.",
+    "A": "Two pawns in a row, with no direct support between them.",
+    "B": "Two pawns on the same file, with no direct support between them.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B013",
+    "voice": "uninterested-but-interested",
+    "surface": "ordinary",
+    "proof_guard": "Project a tested specific change in pawn cover, exposed ray, or king shelter. Never claim that the king is now safe, or that an attack will follow.",
+    "A": "Around the king, the pawn move leaves the king with less pawn cover.",
+    "B": "The pawn move leaves the king with less pawn cover. That's the change around the king.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B014",
+    "voice": "analytical",
+    "surface": "ordinary",
+    "proof_guard": "A defending piece actually occupies the square immediately in front of an opposing passed pawn. No promise of a permanent blockade. Candidate.2 authored diversity variant; same evidence gate.",
+    "A": "The passed pawn can't move straight ahead while the rook occupies the square in front.",
+    "B": "The passed pawn can't advance while the rook occupies the square in front.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B015",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "Requires the final non-provisional Brilliant label. Offer only a short reaction after the evidence, with no claims about the tactic, sacrifice or uniqueness. Candidate.4: reaction component only; require separate salient, proof-backed recognition before delivery on important moves. Never standalone Explain.",
+    "A": "WOW! Brilliant!",
+    "B": "Brilliant find!",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B016",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "Requires the final non-provisional Brilliant label. Offer only a short reaction after the evidence, with no claims about the tactic, sacrifice or uniqueness. Candidate.4: reaction component only; require separate salient, proof-backed recognition before delivery on important moves. Never standalone Explain.",
+    "A": "What a find!",
+    "B": "What a move!",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B017",
+    "voice": "uninterested-but-interested",
+    "surface": "ordinary",
+    "proof_guard": "A guarded queen gives mate from an adjacent orthogonal square and friendly blockers occupy both diagonal retreats away from it.",
+    "A": "The queen checks next to the king. The king's own pieces block both retreats.",
+    "B": "The queen checks next to the king. Its own pieces block both retreats.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B018",
+    "voice": "analytical",
+    "surface": "ordinary",
+    "proof_guard": "Actual two-bishop endgame mate. One bishop gives diagonal check and the second controls open flight geometry with their king helping control the remaining exits.",
+    "A": "One bishop checks while the other bishop and their king cover the escapes.",
+    "B": "One bishop checks in the corner while the other bishop and king cover the escapes.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B019",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "The replay that develops the knight adds a guard to its own central pawn. A friendly pawn occupying an attacked square is defended in coaching prose.",
+    "A": "More support in the centre! The knight now guards the central pawn.",
+    "B": "Support in the centre! The knight now guards the central pawn.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B020",
+    "voice": "uninterested-but-interested",
+    "surface": "ordinary",
+    "proof_guard": "The replay that develops the knight adds a guard to its own central pawn. A friendly pawn occupying an attacked square is defended in coaching prose.",
+    "A": "The knight is now guarding the central pawn in the centre.",
+    "B": "The knight is giving the central pawn some backup.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B021",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "Replay the immediate legal recapture. Correctly identify the bishop and knight taken. No net piece gain from this single event. Candidate.4 exact roles: bishop captures knight on ply 24; no net accounting.",
+    "A": "The knight recaptures!",
+    "B": "Bishop recaptures the knight!",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B022",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "Replay the immediate legal recapture. Correctly identify the bishop and knight taken. No net piece gain from this single event. Candidate.2 authored diversity variant; same evidence gate. Candidate.4 exact roles: bishop captures knight on ply 24; no net accounting.",
+    "A": "That's the recapture!",
+    "B": "That's the bishop's recapture!",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B023",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "Replay the immediate legal recapture. Correctly identify the bishop and knight taken. No net piece gain from this single event. Candidate.2 authored diversity variant; same evidence gate. Candidate.4 exact roles: bishop captures knight on ply 24; no net accounting.",
+    "A": "The knight takes that pawn back!",
+    "B": "The bishop takes that knight back!",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B024",
+    "voice": "analytical",
+    "surface": "ordinary",
+    "proof_guard": "Replay the immediate legal recapture. Correctly identify the bishop and knight taken. No net piece gain from this single event. Candidate.4 exact roles: bishop captures knight on ply 24; no net accounting.",
+    "A": "The bishop takes the knight back on the same square.",
+    "B": "The knight takes the pawn back on the same square.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B025",
+    "voice": "analytical",
+    "surface": "ordinary",
+    "proof_guard": "Replay the immediate legal recapture. Correctly identify the bishop and knight taken. No net piece gain from this single event. Candidate.2 authored diversity variant; same evidence gate. Candidate.4 exact roles: bishop captures knight on ply 24; no net accounting.",
+    "A": "The pawn is taken back by the knight.",
+    "B": "The knight is taken back by the bishop.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B026",
+    "voice": "analytical",
+    "surface": "ordinary",
+    "proof_guard": "Replay the immediate legal recapture. Correctly identify the bishop and knight taken. No net piece gain from this single event. Candidate.2 authored diversity variant; same evidence gate. Candidate.4 exact roles: bishop captures knight on ply 24; no net accounting.",
+    "A": "The knight answers the capture by taking the pawn.",
+    "B": "The bishop answers the capture by taking the knight.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B027",
+    "voice": "uninterested",
+    "surface": "ordinary",
+    "proof_guard": "Replay the immediate legal recapture. Correctly identify the bishop and knight taken. No net piece gain from this single event. Candidate.4 exact roles: bishop captures knight on ply 24; no net accounting.",
+    "A": "Pawn taken back.",
+    "B": "Knight taken back.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B028",
+    "voice": "uninterested",
+    "surface": "ordinary",
+    "proof_guard": "Replay the immediate legal recapture. Correctly identify the bishop and knight taken. No net piece gain from this single event. Candidate.2 authored diversity variant; same evidence gate. Candidate.4 exact roles: bishop captures knight on ply 24; no net accounting.",
+    "A": "Bishop takes knight back.",
+    "B": "Knight takes pawn back.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B029",
+    "voice": "uninterested-but-interested",
+    "surface": "ordinary",
+    "proof_guard": "Replay the immediate legal recapture. Correctly identify the bishop and knight taken. No net piece gain from this single event. Candidate.4 exact roles: bishop captures knight on ply 24; no net accounting.",
+    "A": "The knight takes it back. Straightforward.",
+    "B": "The bishop takes it back. Straightforward.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B030",
+    "voice": "uninterested-but-interested",
+    "surface": "ordinary",
+    "proof_guard": "Replay the immediate legal recapture. Correctly identify the bishop and knight taken. No net piece gain from this single event. Candidate.2 authored diversity variant; same evidence gate. Candidate.4 exact roles: bishop captures knight on ply 24; no net accounting.",
+    "A": "That knight's been taken back already.",
+    "B": "That pawn’s already been taken back.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B031",
+    "voice": "uninterested-but-interested",
+    "surface": "ordinary",
+    "proof_guard": "Replay the immediate legal recapture. Correctly identify the bishop and knight taken. No net piece gain from this single event. Candidate.2 authored diversity variant; same evidence gate. Candidate.4 exact roles: bishop captures knight on ply 24; no net accounting.",
+    "A": "The knight's taken the pawn back.",
+    "B": "The bishop's taken the knight back.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B032",
+    "voice": "analytical",
+    "surface": "ordinary",
+    "proof_guard": "Confirm the legal bishop capture and two new enemy-queen attacks created by that move, one direct and one uncovered. No final material gain.",
+    "A": "Taking the bishop creates a knight attack and opens a second attack on the queen.",
+    "B": "Taking the bishop opens a second attack on the queen.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B033",
+    "voice": "uninterested",
+    "surface": "ordinary",
+    "proof_guard": "Confirm the legal bishop capture and two new enemy-queen attacks created by that move, one direct and one uncovered. No final material gain. Candidate.2 authored diversity variant; same evidence gate.",
+    "A": "Knight takes bishop and opens a second attack on the queen.",
+    "B": "Knight takes bishop and opens another queen attack.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B034",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "Two queen attackers persist after the bishop move; the moved bishop now attacks the opposing rook. Do not imply either capture is legal unless checked separately. Candidate.2 authored diversity variant; same evidence gate.",
+    "A": "Look at the rook too! The two queen attacks are still there.",
+    "B": "Both attacks on the queen remain, and the bishop now attacks the rook!",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B035",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "A knight leaves its original square for the first time in the opening and gains a geometric attack on at least one previously unattacked central square; no net central-control or safety claim. Candidate.2 new guarded route; do not activate.",
+    "A": "The knight comes out and attacks a new central square!",
+    "B": "Look at the knight covering more of the centre!",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B036",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "Actual friendly pawn vacates a blocking square and the same bishop gains at least one empty accessible square along that diagonal; distinguish geometric reach from legal/safe moves. Candidate.2 new guarded route; do not activate.",
+    "A": "The bishop has more room along its diagonal now!",
+    "B": "The bishop has more space along its diagonal now!",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B037",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "Stable friendly target was geometrically defended before and remains defended by a surviving prior guard; new distinct mover guard is present afterward; do not imply legal recapture. Candidate.2 new guarded route; do not activate.",
+    "A": "Extra protection! The knight now also guards the central pawn.",
+    "B": "Extra support! The knight now also guards the central pawn.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  },
+  {
+    "case": "B038",
+    "voice": "enthusiastic",
+    "surface": "ordinary",
+    "proof_guard": "Mover was last geometric guard of same friendly target; moves away; zero guards remain; named opponent attacker has immediate legal capture of that target from exact post-move board. No profitability claim. Candidate.2 new guarded route; do not activate.",
+    "A": "Oops! The queen leaves the bishop hanging to the opposing knight!",
+    "B": "Oops! Moving the queen lets the opposing knight take the bishop.",
+    "assessment": "Judge factual fidelity, recognition, naturalness, educational usefulness, personality, and appropriate length. No score supplied."
+  }
+]

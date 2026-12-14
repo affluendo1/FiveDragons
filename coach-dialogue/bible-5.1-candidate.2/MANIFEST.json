@@ -1,0 +1,275 @@
+{
+  "package": "BestMove Coach Dialogue Bible 5.1 — The Art of Explanation",
+  "edition": "5.1-editorial-candidate.2",
+  "approval": "unapproved",
+  "contract": "bible51-editorial-contract/0.1",
+  "source_commit": "09e671dfe59726ebea116654f0cb115fbbe142d7",
+  "released_baseline_commit": "5087eb865561c2da293573866842a80b03fe198c",
+  "development_validation_commit": null,
+  "capability_revision": 3,
+  "source_git_blobs": {
+    "coach-dialogue/phase5/dialogue-library-v5.json": "00523d4cce34327ee4457598c6eb348e3c4afbc3",
+    "coach-dialogue/phase5/dialogue-bible-v5.md": "7329741223757a2e434a46cde09a3f868d6abd8b",
+    "coach-dialogue/v5-scenario-manifest.json": "5e61962e0e9e572a1c952eee2e6216586a8f79a7",
+    "release/policy.json": "16fa06bee29339b6b891971ba7db3779aab92918"
+  },
+  "counts": {
+    "canonical": 4058,
+    "historical_approved": 1509,
+    "historical_routes": 94,
+    "candidate1_templates": 464,
+    "candidate2_templates": 712,
+    "added": 248,
+    "revised_existing": 25,
+    "candidate_scenarios": 105,
+    "pool_count": 133,
+    "new_pools": 17,
+    "statuses": {
+      "compatible": 44,
+      "adapter-needed": 596,
+      "evidence-needed": 68,
+      "blocked": 4
+    },
+    "surfaces": {
+      "ordinary": 564,
+      "experimental": 40,
+      "explain-prose": 68,
+      "summary": 40
+    },
+    "voices": {
+      "enthusiastic": 178,
+      "analytical": 178,
+      "uninterested": 178,
+      "uninterested-but-interested": 178
+    },
+    "semantic_requests": 129,
+    "individual_reviews_this_assignment": 127,
+    "review_dispositions": {
+      "revise": 47,
+      "consolidate": 7,
+      "hold": 57,
+      "retire": 16
+    },
+    "remaining_unreviewed_from_3087": 2960,
+    "reviewed_but_held": 57,
+    "source_dispositions": {
+      "split": 8,
+      "revised": 414,
+      "consolidated": 7,
+      "blocked": 2960,
+      "held-reviewed": 57,
+      "retire-from-candidate": 611,
+      "retained": 1
+    },
+    "canonical_with_lineage": 430,
+    "coverage_cells": 3804,
+    "observed_remaining_unreviewed": 423
+  },
+  "artifacts": [
+    {
+      "name": "README.md",
+      "sha256": "11239f47359b6026000765eda7a2ed6942276f5e645136b4c23dc59795243e7b",
+      "bytes": 4714
+    },
+    {
+      "name": "archived-render-audit.csv",
+      "sha256": "0b2ecf087ecef07113728399b42ef79a7955bfe4ce0d1b99ea27bb50797976c8",
+      "bytes": 145130
+    },
+    {
+      "name": "audit-counts.json",
+      "sha256": "62e2a20ba98fd611b50a27a3b0b914ddc0bb32045f5e2e3210dfc2d693d1d133",
+      "bytes": 1145
+    },
+    {
+      "name": "before-after-comparison.json",
+      "sha256": "c98bd8eedbe5f7b9514c5e27b56f2d064e247f8635b0951bc2716ffcdfae3307",
+      "bytes": 12984
+    },
+    {
+      "name": "blinded-answer-key.json",
+      "sha256": "904a0a4927cdc674dd83de7908ed5ed63b242ac750e2ba1575ebaf14e9363e03",
+      "bytes": 3629
+    },
+    {
+      "name": "blinded-editorial-packet.json",
+      "sha256": "a1a899c45e26e50d6dee9d2074ba7cd96d97de6a677b4b1fc8057126ef03fce9",
+      "bytes": 16723
+    },
+    {
+      "name": "changelog.json",
+      "sha256": "1825a073e0c4fa265273e5a90aa8b65f798f84744e0ec4403be0dcb79cefa537",
+      "bytes": 71121
+    },
+    {
+      "name": "comparative-anonymised.pgn",
+      "sha256": "050c96ffb04c59e7ec39c2c1cddeeca60d303090fbad6ca5fa129a931b1314a7",
+      "bytes": 397
+    },
+    {
+      "name": "contract/EDITORIAL-EXCHANGE.schema.json",
+      "sha256": "3097f0d25964a38de79dfff6db73f59e9a68ea98081132f44625aa8b19efb7c1",
+      "bytes": 4289
+    },
+    {
+      "name": "contract/bible51-capabilities.json",
+      "sha256": "5581317bf571429e4f8b0abad38db35b0ab047bfc63babcffc128fed7917b920",
+      "bytes": 3912
+    },
+    {
+      "name": "contract/slots.json",
+      "sha256": "5bba66e95965391fb13e1880b56171e0c51b764d35e74c2c4ef92c07c3afb283",
+      "bytes": 3772
+    },
+    {
+      "name": "coverage.csv",
+      "sha256": "7707e8c30076f2370e8d4e0d5f1ca7301a231ee832e987e821c0d7fcadc348aa",
+      "bytes": 655806
+    },
+    {
+      "name": "dialogue-bible-v5.1-candidate.md",
+      "sha256": "cbf67b51e43b4bec693e80b58c8236ae52206947611811c4ab6764b96943aa0e",
+      "bytes": 175820
+    },
+    {
+      "name": "dialogue-library-v5.1-candidate.json",
+      "sha256": "dd1d5e0df01326bd89fc868c066b4504ecccb422c1a6dbbf48b2b8cf0be3b6ae",
+      "bytes": 661644
+    },
+    {
+      "name": "diversity-audit.csv",
+      "sha256": "793059fd95c0d55fca699bb0863596573e56104893aeea1934d1ec3fde0b8e98",
+      "bytes": 15253
+    },
+    {
+      "name": "editorial-review.md",
+      "sha256": "4533d25b7cbad053c03f1c4f0576883bfa0b1f00fe9f23000d1e83aeb397e343",
+      "bytes": 6755
+    },
+    {
+      "name": "fixture-expectations.json",
+      "sha256": "65887c88433e99db7b7985f3a18bd0ecf140d56b5c8abf09032c09e9a4b96a1b",
+      "bytes": 165318
+    },
+    {
+      "name": "historical-candidate1-rendered-examples.json",
+      "sha256": "1d8d5d030b1d7b2e2ade7f36dff3e15bd6a6122115cc8d3e1cec88c2dda21daf",
+      "bytes": 265308
+    },
+    {
+      "name": "individual-review-ledger.csv",
+      "sha256": "108d15d4e6e6fa89c2b799c2fa6e4070c211d182c2931c79f2628c3da59a4986",
+      "bytes": 45494
+    },
+    {
+      "name": "legacy-fallback-inventory.csv",
+      "sha256": "998175529f4ffb7c1b39473ce3da4d46396d05625e1dd9aec8eea0c305d9aff0",
+      "bytes": 1088036
+    },
+    {
+      "name": "migration-map.json",
+      "sha256": "1dfe5ddeacc989afb83704a7dc39285f3fc13ebac3400c7595c4c34cb45f07cb",
+      "bytes": 822312
+    },
+    {
+      "name": "new-pools.txt",
+      "sha256": "27e40c22f5cf7c51e12b3f68cd107742b7b10d4725b993a9fce11131f865aee5",
+      "bytes": 16647
+    },
+    {
+      "name": "outstanding-canonical-ids.csv",
+      "sha256": "e67231ca76f4259f960773d8a246d0e789323cfa261181e8582cddc2d5ac4670",
+      "bytes": 773194
+    },
+    {
+      "name": "personality-review.md",
+      "sha256": "f971655442ea6279f358d66a559779103aa77e03ac2b0d51580fde74adbfb1de",
+      "bytes": 2214
+    },
+    {
+      "name": "rendered-examples.json",
+      "sha256": "e4e0ee68b7473d49157ff34769d82b503f7081a6b98de8730c27e57b4f616070",
+      "bytes": 1013010
+    },
+    {
+      "name": "repetition-review-flags.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "name": "reviews.txt",
+      "sha256": "ba0696aaa788dc29fb4af763fa67669e30f943f7e8c137a594b85d9771e53255",
+      "bytes": 13848
+    },
+    {
+      "name": "semantic-slot-requests.json",
+      "sha256": "16f2070563d97b2fea0e2b0245c72d556f0347d07549b73d47b128e2dbcbd038",
+      "bytes": 80425
+    },
+    {
+      "name": "source-audit.csv",
+      "sha256": "6a53abe588250c1eec0750012aec2c9102c856e2437406719ad3b502887f96c7",
+      "bytes": 3077249
+    },
+    {
+      "name": "source-snapshot.json",
+      "sha256": "8ae6a8667eb2b5f47514e7a739b22357122f99540d4895fa88522533915652c8",
+      "bytes": 1501
+    },
+    {
+      "name": "tools/screen_candidates.py",
+      "sha256": "b87169a1ee8b36834e6940bf843ff01d2bc19cca9e4709ab4635f6f1de460f27",
+      "bytes": 4519
+    },
+    {
+      "name": "tools/validate_candidate2.py",
+      "sha256": "9659e6b00ee9cbc925736727dbc6e5cdf77473c588440a9ee5c11fa2c755ec2b",
+      "bytes": 8883
+    },
+    {
+      "name": "validation-report.json",
+      "sha256": "6b2fa8bce94fd28a9d9ed03ec7479a1d088ec01c25e67a742cc540193d202cf1",
+      "bytes": 577
+    },
+    {
+      "name": "variants.txt",
+      "sha256": "1b5009d5833758b254bd4c09bb39a685b49757b95ab9a6097295e9d04ed68115",
+      "bytes": 10976
+    },
+    {
+      "name": "verify-board-fixtures.mjs",
+      "sha256": "8ef9ff13c3c85dafc392991bdb52b1cffd9539825c0bc8ae28d8c69327deff30",
+      "bytes": 6189
+    },
+    {
+      "name": "verify-render.mjs",
+      "sha256": "3e06601e169c3e03bd35ced5e31e31f1edad566b16a58deba3fbfd751bee0d56",
+      "bytes": 5922
+    }
+  ],
+  "current_engineering_commit": "eca965e98af1b0aa9ffffaf5cf263b59cb8aa793",
+  "candidate1_validation_commit": "2adc79f1aa770f1d540f7fa2ae95cd2baf3c2f1d",
+  "candidate1_archive_sha256": "170bdba04acf95b73e43f9bdd9637ae8ddd21d4d154920a780682190ef16bc63",
+  "writer_kit_sha256": "8a49a31ddc81e384b8bbbf5926fd1e4d1fca61e200e701a551f741f9471b2a18",
+  "validation": {
+    "structural_errors": [],
+    "quarantine_warnings": 668,
+    "json_schema": "pass",
+    "candidate_rows": 712,
+    "table_matched": 44,
+    "route_errors": [],
+    "synthetic_interpolations": 2376,
+    "notation_failures": [],
+    "grammar_flags": [],
+    "overlong_flags": [],
+    "missing_argument_rejections": 298,
+    "multiplicity_probes": 36,
+    "negative_notation_probes": 10,
+    "near_duplicate_flags": 0,
+    "comparison_pairs": 25,
+    "independent_human_assessment": "not conducted",
+    "new_legal_replay": "not executed: dependency unavailable",
+    "new_runtime_rendering": "not executed"
+  },
+  "activation": "disabled"
+}

@@ -1,0 +1,709 @@
+{
+  "recapture": {
+    "guard": "Exact active prefix: current capture removes the stable piece that made the immediately preceding capture on its landing square. No material restoration or grade claim. Reject unrelated captures, wrong prefix or origin.",
+    "claims": [
+      "immediate-recapture"
+    ],
+    "requested_evidence_slots": [],
+    "ordinary": [
+      "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-recapture",
+      "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-recapture",
+      "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-recapture",
+      "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-recapture"
+    ],
+    "explain": [
+      "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-recapture",
+      "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-recapture",
+      "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-recapture",
+      "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-recapture"
+    ]
+  },
+  "fork-legal-opportunity": {
+    "guard": "Rebuild fork on exact root; in one legal opponent reply the same tracked attacker has a legal capture of a named target. Conditional payoff clause describes capture opportunity only, not gain; reject blocked or pinned capture, wrong branch and omitted reply.",
+    "claims": [
+      "fork-geometry",
+      "legal-reply",
+      "legal-target-capture"
+    ],
+    "requested_evidence_slots": [
+      "attacker_np",
+      "targets_np",
+      "conditional_reply_clause",
+      "conditional_payoff_clause"
+    ],
+    "ordinary": [
+      "v5.1.tactical.fork.enthusiastic.ordinary.c4-fork-legal-opportunity",
+      "v5.1.tactical.fork.analytical.ordinary.c4-fork-legal-opportunity",
+      "v5.1.tactical.fork.uninterested.ordinary.c4-fork-legal-opportunity",
+      "v5.1.tactical.fork.uninterested-but-interested.ordinary.c4-fork-legal-opportunity"
+    ],
+    "explain": [
+      "v5.1.tactical.fork.enthusiastic.explain-prose.c4-fork-legal-opportunity",
+      "v5.1.tactical.fork.analytical.explain-prose.c4-fork-legal-opportunity",
+      "v5.1.tactical.fork.uninterested.explain-prose.c4-fork-legal-opportunity",
+      "v5.1.tactical.fork.uninterested-but-interested.explain-prose.c4-fork-legal-opportunity"
+    ]
+  },
+  "fork-conditional-gain": {
+    "guard": "Replay fork and stated legal reply through complete explicitly bounded illustrative capture interval. Payoff clause states signed positive net change for actor over that interval only, including all captures and promotions. Reject incomplete interval, changed branch, negative or even net and claims of forced gain.",
+    "claims": [
+      "fork-geometry",
+      "legal-reply",
+      "bounded-positive-material-interval"
+    ],
+    "requested_evidence_slots": [
+      "attacker_np",
+      "targets_np",
+      "conditional_reply_clause",
+      "conditional_payoff_clause"
+    ],
+    "ordinary": [
+      "v5.1.tactical.fork.enthusiastic.ordinary.c4-fork-conditional-gain",
+      "v5.1.tactical.fork.analytical.ordinary.c4-fork-conditional-gain",
+      "v5.1.tactical.fork.uninterested.ordinary.c4-fork-conditional-gain",
+      "v5.1.tactical.fork.uninterested-but-interested.ordinary.c4-fork-conditional-gain"
+    ],
+    "explain": [
+      "v5.1.tactical.fork.enthusiastic.explain-prose.c4-fork-conditional-gain",
+      "v5.1.tactical.fork.analytical.explain-prose.c4-fork-conditional-gain",
+      "v5.1.tactical.fork.uninterested.explain-prose.c4-fork-conditional-gain",
+      "v5.1.tactical.fork.uninterested-but-interested.explain-prose.c4-fork-conditional-gain"
+    ]
+  },
+  "fork-recorded-success": {
+    "guard": "Exact earlier recorded fork and later legal capture by same tracked attacker of one original tracked target, on actual ancestry. Require verified link and no unrelated recapture. No net payoff claim.",
+    "claims": [
+      "prior-fork",
+      "tracked-fork-target-captured",
+      "recorded-ancestry"
+    ],
+    "requested_evidence_slots": [
+      "attacker_np",
+      "target_np"
+    ],
+    "ordinary": [
+      "v5.1.lifecycle.executed.enthusiastic.ordinary.c4-fork-recorded-success",
+      "v5.1.lifecycle.executed.analytical.ordinary.c4-fork-recorded-success",
+      "v5.1.lifecycle.executed.uninterested.ordinary.c4-fork-recorded-success",
+      "v5.1.lifecycle.executed.uninterested-but-interested.ordinary.c4-fork-recorded-success"
+    ],
+    "explain": [
+      "v5.1.lifecycle.executed.enthusiastic.explain-prose.c4-fork-recorded-success",
+      "v5.1.lifecycle.executed.analytical.explain-prose.c4-fork-recorded-success",
+      "v5.1.lifecycle.executed.uninterested.explain-prose.c4-fork-recorded-success",
+      "v5.1.lifecycle.executed.uninterested-but-interested.explain-prose.c4-fork-recorded-success"
+    ]
+  },
+  "fork-complete-transaction": {
+    "guard": "Rooted recorded fork episode, all intervening captures and promotions accounted, verified closure with no unresolved immediate transaction continuation, positive net for fork actor. Clauses explicitly name fork and bounded net. Reject sibling branch, incomplete exchange or unrelated gain.",
+    "claims": [
+      "prior-fork",
+      "complete-linked-recorded-transaction",
+      "net-material-gain"
+    ],
+    "requested_evidence_slots": [
+      "prior_event_clause",
+      "actual_payoff_clause"
+    ],
+    "ordinary": [
+      "v5.1.lifecycle.executed.enthusiastic.ordinary.c4-fork-complete-transaction",
+      "v5.1.lifecycle.executed.analytical.ordinary.c4-fork-complete-transaction",
+      "v5.1.lifecycle.executed.uninterested.ordinary.c4-fork-complete-transaction",
+      "v5.1.lifecycle.executed.uninterested-but-interested.ordinary.c4-fork-complete-transaction"
+    ],
+    "explain": [
+      "v5.1.lifecycle.executed.enthusiastic.explain-prose.c4-fork-complete-transaction",
+      "v5.1.lifecycle.executed.analytical.explain-prose.c4-fork-complete-transaction",
+      "v5.1.lifecycle.executed.uninterested.explain-prose.c4-fork-complete-transaction",
+      "v5.1.lifecycle.executed.uninterested-but-interested.explain-prose.c4-fork-complete-transaction"
+    ]
+  },
+  "limited-legal-check": {
+    "guard": "Exact played legal move gives single check from named attacker. No mate or evaluation claim. Require nonterminal and at least one legal response. Reject double check or checkmate.",
+    "claims": [
+      "actual-check",
+      "legal-reply-enumeration"
+    ],
+    "requested_evidence_slots": [
+      "attacker_np"
+    ],
+    "ordinary": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c4-limited-legal-check",
+      "v5.1.delivery.quiet-evidence.analytical.ordinary.c4-limited-legal-check",
+      "v5.1.delivery.quiet-evidence.uninterested.ordinary.c4-limited-legal-check",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c4-limited-legal-check"
+    ],
+    "explain": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-limited-legal-check",
+      "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-limited-legal-check",
+      "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-limited-legal-check",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-limited-legal-check"
+    ]
+  },
+  "limited-mobility": {
+    "guard": "Compare legal noncapture destinations for same tracked piece at before and after with consistent side-to-move, no terminal or check context, strict increase. No overall improvement claim; reject geometric-only counts.",
+    "claims": [
+      "same-piece-increased-legal-quiet-mobility"
+    ],
+    "requested_evidence_slots": [
+      "piece_np"
+    ],
+    "ordinary": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c4-limited-mobility",
+      "v5.1.delivery.quiet-evidence.analytical.ordinary.c4-limited-mobility",
+      "v5.1.delivery.quiet-evidence.uninterested.ordinary.c4-limited-mobility",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c4-limited-mobility"
+    ],
+    "explain": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-limited-mobility",
+      "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-limited-mobility",
+      "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-limited-mobility",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-limited-mobility"
+    ]
+  },
+  "limited-observation": {
+    "guard": "Typed verified before/after local relation clause, not SAN narration or grade. Require useful changed guard, ray or target and no more salient adverse fact. No causal or comparison claims. If no concrete relation, leave unresolved.",
+    "claims": [
+      "concrete-local-change",
+      "limited-evidence"
+    ],
+    "requested_evidence_slots": [
+      "verified_observation_clause"
+    ],
+    "ordinary": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.ordinary.c4-limited-observation",
+      "v5.1.delivery.quiet-evidence.analytical.ordinary.c4-limited-observation",
+      "v5.1.delivery.quiet-evidence.uninterested.ordinary.c4-limited-observation",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.ordinary.c4-limited-observation"
+    ],
+    "explain": [
+      "v5.1.delivery.quiet-evidence.enthusiastic.explain-prose.c4-limited-observation",
+      "v5.1.delivery.quiet-evidence.analytical.explain-prose.c4-limited-observation",
+      "v5.1.delivery.quiet-evidence.uninterested.explain-prose.c4-limited-observation",
+      "v5.1.delivery.quiet-evidence.uninterested-but-interested.explain-prose.c4-limited-observation"
+    ]
+  },
+  "limited-capture": {
+    "guard": "Exact legal non-recapture, stable capturing and removed piece, no more salient fact. No free material claim. Reject recapture or hypothetical move presented as recorded.",
+    "claims": [
+      "actual-capture",
+      "non-recapture"
+    ],
+    "requested_evidence_slots": [
+      "attacker_np",
+      "captured_np"
+    ],
+    "ordinary": [
+      "v5.1.delivery.first-move-purpose.enthusiastic.ordinary.c4-limited-capture",
+      "v5.1.delivery.first-move-purpose.analytical.ordinary.c4-limited-capture",
+      "v5.1.delivery.first-move-purpose.uninterested.ordinary.c4-limited-capture",
+      "v5.1.delivery.first-move-purpose.uninterested-but-interested.ordinary.c4-limited-capture"
+    ],
+    "explain": [
+      "v5.1.delivery.first-move-purpose.enthusiastic.explain-prose.c4-limited-capture",
+      "v5.1.delivery.first-move-purpose.analytical.explain-prose.c4-limited-capture",
+      "v5.1.delivery.first-move-purpose.uninterested.explain-prose.c4-limited-capture",
+      "v5.1.delivery.first-move-purpose.uninterested-but-interested.explain-prose.c4-limited-capture"
+    ]
+  },
+  "royal-fork": {
+    "guard": "Actual legal move gives check with same piece that newly geometrically attacks opposing queen named target. No forced queen loss. Reject separate checking piece or no queen attack.",
+    "claims": [
+      "royal-fork",
+      "actual-check",
+      "queen-attacked"
+    ],
+    "requested_evidence_slots": [
+      "attacker_np",
+      "target_np"
+    ],
+    "ordinary": [
+      "v5.1.tactical.royal-fork.enthusiastic.ordinary.c4-royal-fork",
+      "v5.1.tactical.royal-fork.analytical.ordinary.c4-royal-fork",
+      "v5.1.tactical.royal-fork.uninterested.ordinary.c4-royal-fork",
+      "v5.1.tactical.royal-fork.uninterested-but-interested.ordinary.c4-royal-fork"
+    ],
+    "explain": [
+      "v5.1.tactical.royal-fork.enthusiastic.explain-prose.c4-royal-fork",
+      "v5.1.tactical.royal-fork.analytical.explain-prose.c4-royal-fork",
+      "v5.1.tactical.royal-fork.uninterested.explain-prose.c4-royal-fork",
+      "v5.1.tactical.royal-fork.uninterested-but-interested.explain-prose.c4-royal-fork"
+    ]
+  },
+  "connected-rooks": {
+    "guard": "Two same-colour rooks now share unobstructed rank or file and geometrically guard one another; no prior relation. Reject intervening piece or preexisting connection.",
+    "claims": [
+      "new-rook-connection"
+    ],
+    "requested_evidence_slots": [],
+    "ordinary": [
+      "v5.1.position.connected-rooks.enthusiastic.ordinary.c4-connected-rooks",
+      "v5.1.position.connected-rooks.analytical.ordinary.c4-connected-rooks",
+      "v5.1.position.connected-rooks.uninterested.ordinary.c4-connected-rooks",
+      "v5.1.position.connected-rooks.uninterested-but-interested.ordinary.c4-connected-rooks"
+    ],
+    "explain": [
+      "v5.1.position.connected-rooks.enthusiastic.explain-prose.c4-connected-rooks",
+      "v5.1.position.connected-rooks.analytical.explain-prose.c4-connected-rooks",
+      "v5.1.position.connected-rooks.uninterested.explain-prose.c4-connected-rooks",
+      "v5.1.position.connected-rooks.uninterested-but-interested.explain-prose.c4-connected-rooks"
+    ]
+  },
+  "space": {
+    "guard": "Same tracked piece gains geometric coverage of at least one empty square in opponent half not covered by that piece before; no net space or superiority claim.",
+    "claims": [
+      "new-empty-square-coverage-opponent-half"
+    ],
+    "requested_evidence_slots": [
+      "piece_np"
+    ],
+    "ordinary": [
+      "v5.1.position.space.enthusiastic.ordinary.c4-space",
+      "v5.1.position.space.analytical.ordinary.c4-space",
+      "v5.1.position.space.uninterested.ordinary.c4-space",
+      "v5.1.position.space.uninterested-but-interested.ordinary.c4-space"
+    ],
+    "explain": [
+      "v5.1.position.space.enthusiastic.explain-prose.c4-space",
+      "v5.1.position.space.analytical.explain-prose.c4-space",
+      "v5.1.position.space.uninterested.explain-prose.c4-space",
+      "v5.1.position.space.uninterested-but-interested.explain-prose.c4-space"
+    ]
+  },
+  "bishop-pair": {
+    "guard": "Exact side has one bishop on each square colour, other side lacks pair if comparison used (no comparison here). Require relevant move or exchange preserving/acquiring pair; no superiority.",
+    "claims": [
+      "opposite-colour-bishop-pair"
+    ],
+    "requested_evidence_slots": [],
+    "ordinary": [
+      "v5.1.position.bishop-pair.enthusiastic.ordinary.c4-bishop-pair",
+      "v5.1.position.bishop-pair.analytical.ordinary.c4-bishop-pair",
+      "v5.1.position.bishop-pair.uninterested.ordinary.c4-bishop-pair",
+      "v5.1.position.bishop-pair.uninterested-but-interested.ordinary.c4-bishop-pair"
+    ],
+    "explain": [
+      "v5.1.position.bishop-pair.enthusiastic.explain-prose.c4-bishop-pair",
+      "v5.1.position.bishop-pair.analytical.explain-prose.c4-bishop-pair",
+      "v5.1.position.bishop-pair.uninterested.explain-prose.c4-bishop-pair",
+      "v5.1.position.bishop-pair.uninterested-but-interested.explain-prose.c4-bishop-pair"
+    ]
+  },
+  "pawn-break": {
+    "guard": "Actual pawn advance newly attacks named enemy pawn that belongs to verified chain. No forced exchange or opened line claim.",
+    "claims": [
+      "pawn-advance-new-contact-enemy-chain"
+    ],
+    "requested_evidence_slots": [
+      "piece_np",
+      "target_np"
+    ],
+    "ordinary": [
+      "v5.1.position.pawn-break.enthusiastic.ordinary.c4-pawn-break",
+      "v5.1.position.pawn-break.analytical.ordinary.c4-pawn-break",
+      "v5.1.position.pawn-break.uninterested.ordinary.c4-pawn-break",
+      "v5.1.position.pawn-break.uninterested-but-interested.ordinary.c4-pawn-break"
+    ],
+    "explain": [
+      "v5.1.position.pawn-break.enthusiastic.explain-prose.c4-pawn-break",
+      "v5.1.position.pawn-break.analytical.explain-prose.c4-pawn-break",
+      "v5.1.position.pawn-break.uninterested.explain-prose.c4-pawn-break",
+      "v5.1.position.pawn-break.uninterested-but-interested.explain-prose.c4-pawn-break"
+    ]
+  },
+  "retreat": {
+    "guard": "Same piece moves from enemy-attacked square to one with zero geometric enemy attacks on post-board. No overall safety or best claim.",
+    "claims": [
+      "tracked-piece-escapes-geometric-attack"
+    ],
+    "requested_evidence_slots": [
+      "piece_np"
+    ],
+    "ordinary": [
+      "v5.1.tactical.tactical-retreat.enthusiastic.ordinary.c4-retreat",
+      "v5.1.tactical.tactical-retreat.analytical.ordinary.c4-retreat",
+      "v5.1.tactical.tactical-retreat.uninterested.ordinary.c4-retreat",
+      "v5.1.tactical.tactical-retreat.uninterested-but-interested.ordinary.c4-retreat"
+    ],
+    "explain": [
+      "v5.1.tactical.tactical-retreat.enthusiastic.explain-prose.c4-retreat",
+      "v5.1.tactical.tactical-retreat.analytical.explain-prose.c4-retreat",
+      "v5.1.tactical.tactical-retreat.uninterested.explain-prose.c4-retreat",
+      "v5.1.tactical.tactical-retreat.uninterested-but-interested.explain-prose.c4-retreat"
+    ]
+  },
+  "mate-maintained": {
+    "guard": "Exact actual ancestry and same winning side; verified forced mate before and after current move under agreed exhaustive or tablebase proof, not merely one PV. Clause identifies maintained mate. Reject new unrelated mate, mate lost, branch or engine-only proof.",
+    "claims": [
+      "same-root-mating-episode",
+      "verified-mate-retained"
+    ],
+    "requested_evidence_slots": [
+      "verified_observation_clause"
+    ],
+    "ordinary": [
+      "v5.1.lifecycle.continued.enthusiastic.ordinary.c4-mate-maintained",
+      "v5.1.lifecycle.continued.analytical.ordinary.c4-mate-maintained",
+      "v5.1.lifecycle.continued.uninterested.ordinary.c4-mate-maintained",
+      "v5.1.lifecycle.continued.uninterested-but-interested.ordinary.c4-mate-maintained"
+    ],
+    "explain": [
+      "v5.1.lifecycle.continued.enthusiastic.explain-prose.c4-mate-maintained",
+      "v5.1.lifecycle.continued.analytical.explain-prose.c4-mate-maintained",
+      "v5.1.lifecycle.continued.uninterested.explain-prose.c4-mate-maintained",
+      "v5.1.lifecycle.continued.uninterested-but-interested.explain-prose.c4-mate-maintained"
+    ]
+  },
+  "mate-lost": {
+    "guard": "Exact before proof of forced mate and after proof no forced mate in defined complete scope; alternative clause identifies actual missed mating move; observation identifies verified escape. Reject mate distance merely increases, incomplete search or changed root.",
+    "claims": [
+      "prior-forced-mate",
+      "actual-move-loses-mate",
+      "verified-no-forced-mate"
+    ],
+    "requested_evidence_slots": [
+      "alternative_action_clause",
+      "verified_observation_clause"
+    ],
+    "ordinary": [
+      "v5.1.lifecycle.missed.enthusiastic.ordinary.c4-mate-lost",
+      "v5.1.lifecycle.missed.analytical.ordinary.c4-mate-lost",
+      "v5.1.lifecycle.missed.uninterested.ordinary.c4-mate-lost",
+      "v5.1.lifecycle.missed.uninterested-but-interested.ordinary.c4-mate-lost"
+    ],
+    "explain": [
+      "v5.1.lifecycle.missed.enthusiastic.explain-prose.c4-mate-lost",
+      "v5.1.lifecycle.missed.analytical.explain-prose.c4-mate-lost",
+      "v5.1.lifecycle.missed.uninterested.explain-prose.c4-mate-lost",
+      "v5.1.lifecycle.missed.uninterested-but-interested.explain-prose.c4-mate-lost"
+    ]
+  },
+  "brilliant-bishop": {
+    "guard": "Approved final Brilliant and exact sound bishop sacrifice classification, root-matched comparative engine proof plus legal acceptance and verified attacking compensation. Conditional clauses must name acceptance and concrete compensation (not just eval). Reject unsupported sacrifice, forced claim, or viewer-relative praise without ownership.",
+    "claims": [
+      "final-brilliant",
+      "verified-sound-bishop-offer",
+      "legal-acceptance-line",
+      "attack-compensation"
+    ],
+    "requested_evidence_slots": [
+      "conditional_reply_clause",
+      "conditional_payoff_clause"
+    ],
+    "ordinary": [
+      "v5.1.grade.brilliant.enthusiastic.ordinary.c4-brilliant-bishop",
+      "v5.1.grade.brilliant.analytical.ordinary.c4-brilliant-bishop",
+      "v5.1.grade.brilliant.uninterested.ordinary.c4-brilliant-bishop",
+      "v5.1.grade.brilliant.uninterested-but-interested.ordinary.c4-brilliant-bishop"
+    ],
+    "explain": [
+      "v5.1.grade.brilliant.enthusiastic.explain-prose.c4-brilliant-bishop",
+      "v5.1.grade.brilliant.analytical.explain-prose.c4-brilliant-bishop",
+      "v5.1.grade.brilliant.uninterested.explain-prose.c4-brilliant-bishop",
+      "v5.1.grade.brilliant.uninterested-but-interested.explain-prose.c4-brilliant-bishop"
+    ]
+  },
+  "brilliant-defence": {
+    "guard": "Final Brilliant independently approved; comparable search and replay prove difficult defensive resource avoids specific loss that named alternative permits. Observation names defence and alternative names adverse comparison. No inferred difficulty from label alone.",
+    "claims": [
+      "final-brilliant",
+      "rare-defensive-resource",
+      "verified-avoided-loss"
+    ],
+    "requested_evidence_slots": [
+      "verified_observation_clause",
+      "alternative_action_clause"
+    ],
+    "ordinary": [
+      "v5.1.grade.brilliant.enthusiastic.ordinary.c4-brilliant-defence",
+      "v5.1.grade.brilliant.analytical.ordinary.c4-brilliant-defence",
+      "v5.1.grade.brilliant.uninterested.ordinary.c4-brilliant-defence",
+      "v5.1.grade.brilliant.uninterested-but-interested.ordinary.c4-brilliant-defence"
+    ],
+    "explain": [
+      "v5.1.grade.brilliant.enthusiastic.explain-prose.c4-brilliant-defence",
+      "v5.1.grade.brilliant.analytical.explain-prose.c4-brilliant-defence",
+      "v5.1.grade.brilliant.uninterested.explain-prose.c4-brilliant-defence",
+      "v5.1.grade.brilliant.uninterested-but-interested.explain-prose.c4-brilliant-defence"
+    ]
+  },
+  "great-resource": {
+    "guard": "Great calibration independently approved; exact current resource and rooted inferior alternative with meaningful gap, material/defensive reason typed in both clauses. Reject provisional label and incidental feature.",
+    "claims": [
+      "final-approved-great",
+      "verified-critical-resource",
+      "comparable-alternative"
+    ],
+    "requested_evidence_slots": [
+      "verified_observation_clause",
+      "alternative_action_clause"
+    ],
+    "ordinary": [
+      "v5.1.grade.great.enthusiastic.ordinary.c4-great-resource",
+      "v5.1.grade.great.analytical.ordinary.c4-great-resource",
+      "v5.1.grade.great.uninterested.ordinary.c4-great-resource",
+      "v5.1.grade.great.uninterested-but-interested.ordinary.c4-great-resource"
+    ],
+    "explain": [
+      "v5.1.grade.great.enthusiastic.explain-prose.c4-great-resource",
+      "v5.1.grade.great.analytical.explain-prose.c4-great-resource",
+      "v5.1.grade.great.uninterested.explain-prose.c4-great-resource",
+      "v5.1.grade.great.uninterested-but-interested.explain-prose.c4-great-resource"
+    ]
+  },
+  "best-comparison": {
+    "guard": "Final Best, current preferred root move, same-depth unrestricted comparison with distinct alternative. Clauses name actual chess advantage of preferred move and specific alternative drawback. No unique best or global proof.",
+    "claims": [
+      "final-best",
+      "preferred-same-root",
+      "verified-comparative-chess-reason"
+    ],
+    "requested_evidence_slots": [
+      "verified_observation_clause",
+      "alternative_action_clause"
+    ],
+    "ordinary": [
+      "v5.1.grade.best.enthusiastic.ordinary.c4-best-comparison",
+      "v5.1.grade.best.analytical.ordinary.c4-best-comparison",
+      "v5.1.grade.best.uninterested.ordinary.c4-best-comparison",
+      "v5.1.grade.best.uninterested-but-interested.ordinary.c4-best-comparison"
+    ],
+    "explain": [
+      "v5.1.grade.best.enthusiastic.explain-prose.c4-best-comparison",
+      "v5.1.grade.best.analytical.explain-prose.c4-best-comparison",
+      "v5.1.grade.best.uninterested.explain-prose.c4-best-comparison",
+      "v5.1.grade.best.uninterested-but-interested.explain-prose.c4-best-comparison"
+    ]
+  },
+  "excellent-effect": {
+    "guard": "Final Excellent and concrete relevant beneficial effect verified by board/legal/appropriate comparative evidence; clause includes useful reason, not grade or generic improvement. Reject incidental feature and unsupported better-than-other claim.",
+    "claims": [
+      "final-excellent",
+      "verified-useful-move-effect"
+    ],
+    "requested_evidence_slots": [
+      "verified_observation_clause"
+    ],
+    "ordinary": [
+      "v5.1.grade.excellent.enthusiastic.ordinary.c4-excellent-effect",
+      "v5.1.grade.excellent.analytical.ordinary.c4-excellent-effect",
+      "v5.1.grade.excellent.uninterested.ordinary.c4-excellent-effect",
+      "v5.1.grade.excellent.uninterested-but-interested.ordinary.c4-excellent-effect"
+    ],
+    "explain": [
+      "v5.1.grade.excellent.enthusiastic.explain-prose.c4-excellent-effect",
+      "v5.1.grade.excellent.analytical.explain-prose.c4-excellent-effect",
+      "v5.1.grade.excellent.uninterested.explain-prose.c4-excellent-effect",
+      "v5.1.grade.excellent.uninterested-but-interested.explain-prose.c4-excellent-effect"
+    ]
+  },
+  "good-effect": {
+    "guard": "Final Good and verified relevant useful board effect; do not assert best or superiority to an alternative. Clause must state actual concrete mechanism or benefit.",
+    "claims": [
+      "final-good",
+      "verified-relevant-effective-change"
+    ],
+    "requested_evidence_slots": [
+      "verified_observation_clause"
+    ],
+    "ordinary": [
+      "v5.1.grade.good.enthusiastic.ordinary.c4-good-effect",
+      "v5.1.grade.good.analytical.ordinary.c4-good-effect",
+      "v5.1.grade.good.uninterested.ordinary.c4-good-effect",
+      "v5.1.grade.good.uninterested-but-interested.ordinary.c4-good-effect"
+    ],
+    "explain": [
+      "v5.1.grade.good.enthusiastic.explain-prose.c4-good-effect",
+      "v5.1.grade.good.analytical.explain-prose.c4-good-effect",
+      "v5.1.grade.good.uninterested.explain-prose.c4-good-effect",
+      "v5.1.grade.good.uninterested-but-interested.explain-prose.c4-good-effect"
+    ]
+  },
+  "book-purpose": {
+    "guard": "Final Book and exact versioned opening prefix plus verified concrete positional effect or mechanism, not assumed from opening name. Clause names it. Reject mere known move without lesson.",
+    "claims": [
+      "final-book",
+      "exact-opening-prefix",
+      "verified-opening-board-purpose"
+    ],
+    "requested_evidence_slots": [
+      "verified_observation_clause"
+    ],
+    "ordinary": [
+      "v5.1.grade.book.enthusiastic.ordinary.c4-book-purpose",
+      "v5.1.grade.book.analytical.ordinary.c4-book-purpose",
+      "v5.1.grade.book.uninterested.ordinary.c4-book-purpose",
+      "v5.1.grade.book.uninterested-but-interested.ordinary.c4-book-purpose"
+    ],
+    "explain": [
+      "v5.1.grade.book.enthusiastic.explain-prose.c4-book-purpose",
+      "v5.1.grade.book.analytical.explain-prose.c4-book-purpose",
+      "v5.1.grade.book.uninterested.explain-prose.c4-book-purpose",
+      "v5.1.grade.book.uninterested-but-interested.explain-prose.c4-book-purpose"
+    ]
+  },
+  "forced-king": {
+    "guard": "Final Forced, pre-board in check, exhaustive legal enumeration exactly one move, that move is king move. No legal block/capture by another piece; reject multiple king escapes or engine-only forced.",
+    "claims": [
+      "final-forced",
+      "only-legal-king-move",
+      "in-check"
+    ],
+    "requested_evidence_slots": [],
+    "ordinary": [
+      "v5.1.grade.forced.enthusiastic.ordinary.c4-forced-king",
+      "v5.1.grade.forced.analytical.ordinary.c4-forced-king",
+      "v5.1.grade.forced.uninterested.ordinary.c4-forced-king",
+      "v5.1.grade.forced.uninterested-but-interested.ordinary.c4-forced-king"
+    ],
+    "explain": [
+      "v5.1.grade.forced.enthusiastic.explain-prose.c4-forced-king",
+      "v5.1.grade.forced.analytical.explain-prose.c4-forced-king",
+      "v5.1.grade.forced.uninterested.explain-prose.c4-forced-king",
+      "v5.1.grade.forced.uninterested-but-interested.explain-prose.c4-forced-king"
+    ]
+  },
+  "inaccuracy-alternative": {
+    "guard": "Final Inaccuracy and meaningful same-root comparison; alternative names specific missed benefit, observation actual lesser effect. Do not exaggerate loss.",
+    "claims": [
+      "final-inaccuracy",
+      "root-matched-better-alternative",
+      "verified-missed-benefit"
+    ],
+    "requested_evidence_slots": [
+      "alternative_action_clause",
+      "verified_observation_clause"
+    ],
+    "ordinary": [
+      "v5.1.grade.inaccuracy.enthusiastic.ordinary.c4-inaccuracy-alternative",
+      "v5.1.grade.inaccuracy.analytical.ordinary.c4-inaccuracy-alternative",
+      "v5.1.grade.inaccuracy.uninterested.ordinary.c4-inaccuracy-alternative",
+      "v5.1.grade.inaccuracy.uninterested-but-interested.ordinary.c4-inaccuracy-alternative"
+    ],
+    "explain": [
+      "v5.1.grade.inaccuracy.enthusiastic.explain-prose.c4-inaccuracy-alternative",
+      "v5.1.grade.inaccuracy.analytical.explain-prose.c4-inaccuracy-alternative",
+      "v5.1.grade.inaccuracy.uninterested.explain-prose.c4-inaccuracy-alternative",
+      "v5.1.grade.inaccuracy.uninterested-but-interested.explain-prose.c4-inaccuracy-alternative"
+    ]
+  },
+  "mistake-defence": {
+    "guard": "Final Mistake and salient actual last geometric guard abandoned, named enemy legal capture. Reject if not actual cause or more important adverse effect; no gain claim.",
+    "claims": [
+      "final-mistake",
+      "abandoned-last-guard",
+      "legal-capture"
+    ],
+    "requested_evidence_slots": [
+      "defender_np",
+      "target_np",
+      "attacker_np"
+    ],
+    "ordinary": [
+      "v5.1.grade.mistake.enthusiastic.ordinary.c4-mistake-defence",
+      "v5.1.grade.mistake.analytical.ordinary.c4-mistake-defence",
+      "v5.1.grade.mistake.uninterested.ordinary.c4-mistake-defence",
+      "v5.1.grade.mistake.uninterested-but-interested.ordinary.c4-mistake-defence"
+    ],
+    "explain": [
+      "v5.1.grade.mistake.enthusiastic.explain-prose.c4-mistake-defence",
+      "v5.1.grade.mistake.analytical.explain-prose.c4-mistake-defence",
+      "v5.1.grade.mistake.uninterested.explain-prose.c4-mistake-defence",
+      "v5.1.grade.mistake.uninterested-but-interested.explain-prose.c4-mistake-defence"
+    ]
+  },
+  "miss-fork": {
+    "guard": "Final Miss; distinct stronger alternative replayed from exact root with comparable search and fork geometry by named piece. No forced material gain.",
+    "claims": [
+      "final-miss",
+      "root-matched-stronger-fork",
+      "legal-alternative"
+    ],
+    "requested_evidence_slots": [
+      "attacker_np",
+      "targets_np"
+    ],
+    "ordinary": [
+      "v5.1.grade.miss.enthusiastic.ordinary.c4-miss-fork",
+      "v5.1.grade.miss.analytical.ordinary.c4-miss-fork",
+      "v5.1.grade.miss.uninterested.ordinary.c4-miss-fork",
+      "v5.1.grade.miss.uninterested-but-interested.ordinary.c4-miss-fork"
+    ],
+    "explain": [
+      "v5.1.grade.miss.enthusiastic.explain-prose.c4-miss-fork",
+      "v5.1.grade.miss.analytical.explain-prose.c4-miss-fork",
+      "v5.1.grade.miss.uninterested.explain-prose.c4-miss-fork",
+      "v5.1.grade.miss.uninterested-but-interested.explain-prose.c4-miss-fork"
+    ]
+  },
+  "blunder-capture": {
+    "guard": "Final Blunder; exact newly exposed target and legal enemy capture, exhaustive immediate recapture check finds none; causal relevance to adverse move. Reject if legal recapture exists or incidental. No forced opponent reply or whole exchange claim.",
+    "claims": [
+      "final-blunder",
+      "exposed-legal-capture",
+      "no-immediate-recapture"
+    ],
+    "requested_evidence_slots": [
+      "attacker_np",
+      "target_np"
+    ],
+    "ordinary": [
+      "v5.1.grade.blunder.enthusiastic.ordinary.c4-blunder-capture",
+      "v5.1.grade.blunder.analytical.ordinary.c4-blunder-capture",
+      "v5.1.grade.blunder.uninterested.ordinary.c4-blunder-capture",
+      "v5.1.grade.blunder.uninterested-but-interested.ordinary.c4-blunder-capture"
+    ],
+    "explain": [
+      "v5.1.grade.blunder.enthusiastic.explain-prose.c4-blunder-capture",
+      "v5.1.grade.blunder.analytical.explain-prose.c4-blunder-capture",
+      "v5.1.grade.blunder.uninterested.explain-prose.c4-blunder-capture",
+      "v5.1.grade.blunder.uninterested-but-interested.explain-prose.c4-blunder-capture"
+    ]
+  },
+  "catastrophe-mate": {
+    "guard": "Independently approved Catastrophe classifier and final label; before has verified non-mated alternative in defined complete scope, actual move allows new verified forced mate. Clause names mate consequence, alternative names legal avoidance. Reject already-lost unavoidable mate or provisional label.",
+    "claims": [
+      "final-approved-catastrophe",
+      "avoidable-new-forced-mate",
+      "verified-mate"
+    ],
+    "requested_evidence_slots": [
+      "verified_observation_clause",
+      "alternative_action_clause"
+    ],
+    "ordinary": [
+      "v5.1.grade.catastrophe.enthusiastic.ordinary.c4-catastrophe-mate",
+      "v5.1.grade.catastrophe.analytical.ordinary.c4-catastrophe-mate",
+      "v5.1.grade.catastrophe.uninterested.ordinary.c4-catastrophe-mate",
+      "v5.1.grade.catastrophe.uninterested-but-interested.ordinary.c4-catastrophe-mate"
+    ],
+    "explain": [
+      "v5.1.grade.catastrophe.enthusiastic.explain-prose.c4-catastrophe-mate",
+      "v5.1.grade.catastrophe.analytical.explain-prose.c4-catastrophe-mate",
+      "v5.1.grade.catastrophe.uninterested.explain-prose.c4-catastrophe-mate",
+      "v5.1.grade.catastrophe.uninterested-but-interested.explain-prose.c4-catastrophe-mate"
+    ]
+  },
+  "unrated-observation": {
+    "guard": "No final grade or uncertain grade; concrete local verified board change selected by salience. No praise, comparative or evaluation claim. If no meaningful fact, unresolved coverage.",
+    "claims": [
+      "unrated-or-provisional",
+      "concrete-verified-change"
+    ],
+    "requested_evidence_slots": [
+      "verified_observation_clause"
+    ],
+    "ordinary": [
+      "v5.1.grade.unrated.enthusiastic.ordinary.c4-unrated-observation",
+      "v5.1.grade.unrated.analytical.ordinary.c4-unrated-observation",
+      "v5.1.grade.unrated.uninterested.ordinary.c4-unrated-observation",
+      "v5.1.grade.unrated.uninterested-but-interested.ordinary.c4-unrated-observation"
+    ],
+    "explain": [
+      "v5.1.grade.unrated.enthusiastic.explain-prose.c4-unrated-observation",
+      "v5.1.grade.unrated.analytical.explain-prose.c4-unrated-observation",
+      "v5.1.grade.unrated.uninterested.explain-prose.c4-unrated-observation",
+      "v5.1.grade.unrated.uninterested-but-interested.explain-prose.c4-unrated-observation"
+    ]
+  }
+}
