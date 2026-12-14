@@ -54,6 +54,12 @@ function promotions(move, comparison) {
     alternativeMate: comparison.best.value, playedMate: comparison.played.value };
 }
 
+function passedPawn(board, move) {
+  return !board.board().flat().some(target => target?.type === 'p' && target.color !== move.color &&
+    Math.abs(target.square.charCodeAt(0) - move.to.charCodeAt(0)) <= 1 &&
+    (move.color === 'w' ? target.square[1] > move.to[1] : target.square[1] < move.to[1]));
+}
+
 function recurringPasser(move, history) {
   // Exact pawn identity within a small recorded interval. A capture or another
   // piece on the tracked square ends the chain.
@@ -62,7 +68,8 @@ function recurringPasser(move, history) {
   for (let offset = history.length - 1; offset >= Math.max(0, history.length - 8); offset--) {
     const earlier = history[offset];
     if (earlier.to !== square && earlier.from !== square) continue;
-    if (earlier.to !== square || earlier.color !== move.color || earlier.piece !== 'p' || earlier.promotion) break;
+    if (earlier.to !== square || earlier.color !== move.color || earlier.piece !== 'p' || earlier.promotion ||
+        !passedPawn(new Chess(earlier.after), earlier)) break;
     count++;
     square = earlier.from;
   }
@@ -134,7 +141,7 @@ export function refinementFacts(move, entry, history = [], following) {
   }) : [];
   const development = developing && { contacts, opensCastlingPath: ['b','n'].includes(move.piece) &&
     'fg'.includes(move.from[0]) && before.get('e' + move.from[1])?.type === 'k' &&
-    before.get('h' + move.from[1])?.type === 'r' };
+    before.get('h' + move.from[1])?.type === 'r' && before.getCastlingRights(move.color).k };
   const bishopDiagonal = entry?.phase === 'Opening' && move.piece === 'p' && !move.captured && !adverse.has(entry?.label) &&
     after.attackers(move.from, move.color).some(square => {
       if (after.get(square)?.type !== 'b') return false;
@@ -150,10 +157,7 @@ export function refinementFacts(move, entry, history = [], following) {
     legalLine(move.before, entry.played) && entry.played.pv.length === 2 * entry.played.score.value - 1 &&
     entry.played.pv.length > 1 && move.piece !== 'p' && !after.isCheckmate()
     ? entry.played.score.value : null;
-  const passer = entry?.phase === 'Endgame' && move.piece === 'p' && !move.promotion &&
-    !after.board().flat().some(target => target?.type === 'p' && target.color !== move.color &&
-      Math.abs(target.square.charCodeAt(0) - move.to.charCodeAt(0)) <= 1 &&
-      (move.color === 'w' ? target.square[1] > move.to[1] : target.square[1] < move.to[1]));
+  const passer = entry?.phase === 'Endgame' && move.piece === 'p' && !move.promotion && passedPawn(after, move);
   const ranks = move.color === 'w' ? 8 - Number(move.to[1]) : Number(move.to[1]) - 1;
   const advance = passer && ranks <= 4 && { ranks, earlierAdvances: recurringPasser(move, history) };
   const joint = entry?.tactical?.find(event => event.lifecycle === 'continued' && event.status === 'verified' &&

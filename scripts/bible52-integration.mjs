@@ -16,6 +16,7 @@ const read = (name, expected) => {
 const json = (name, expected) => JSON.parse(read(name, expected));
 const equivalent = (a,b) => fingerprint(a) === fingerprint(b);
 const voices = new Set(['enthusiastic','analytical','uninterested','uninterested-but-interested']);
+const heldLolliVoices = new Set(['enthusiastic','uninterested']);
 
 function readMatrix(data) {
   const [header, ...rows] = data.toString().trimEnd().split(/\r?\n/u).map(line =>
@@ -79,6 +80,7 @@ export function proposeBible52() {
   });
   const newGroups = bible52Routes.flatMap(route => {
     const pairs = matrix.filter(row => row.route === route).flatMap(use => {
+      if (route === 'named-lolli-mate' && heldLolliVoices.has(use.voice)) return [];
       const ordinary = byId.get(use.ordinary_id), explain = byId.get(use.explain_id);
       if (!ordinary || !explain || use.branch !== 'recorded' ||
           ![ordinary,explain].every(row => row.voice === use.voice && row.scope === use.scope &&

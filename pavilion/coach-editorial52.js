@@ -168,6 +168,7 @@ function project(move, entry, f, message, viewer) {
     { verified_observation_clause: phrase(discoveredCheck.attackers[0]) + ' is the piece giving check' });
   if (f.payoff?.recapture) add('recorded-fork-payoff-recapture', {
     prior_event_clause: 'The ' + roles[f.payoff.opening.piece] + ' attacked the target on its earlier move',
+    current_event_clause: describeMove(move),
     conditional_reply_clause: replyClause(f.payoff.recapture),
   });
   const great = { 'important-pawn-capture': 'great-pawn-capture', 'important-choice': 'great-choice',
@@ -212,6 +213,7 @@ export function createEditorial52Session(packet, context) {
     if (!move || index >= recordedThrough || !message || message.silent || message.absence ||
         entry?.label === 'Unrated' || !['both','w','b'].includes(viewer)) return null;
     for (const {route, args} of project(move, entry, factsAt(index), message, viewer)) {
+      if (route === 'named-smothered-mate' && move.promotion && voice === 'enthusiastic') continue;
       const group = groups.get(route);
       const pairs = group?.pairs.filter(p => p.ordinary.voice === voice) ?? [];
       for (const {ordinary, explain} of pairs) {
