@@ -10,12 +10,19 @@ if(mode==='development')await build();
 else {
   const policy=JSON.parse(readFileSync('release/policy.json'));
   const {version}=JSON.parse(readFileSync('package.json'));
-  if (version === '2.1.2' || version.startsWith('2.1.2-'))
+  if (version.startsWith('2.1.2-'))
     throw Error('BestMove 2.1.2 is an engineering preview. Production requires a separately approved Bible 5.2 release.');
   const connectedVersion=['2.1.0','2.1.1'].includes(version);
   if(mode==='release' && connectedVersion && policy.mode!=='connected-coach')
     throw Error('Missing or stale Connected Coach approval package');
-  if(mode==='release' && policy.mode==='legacy'){
+  if (mode === 'release' && version === '2.1.2') {
+    const {approveBible52} = await import('./bible52-approval.mjs');
+    const packet = approveBible52(policy);
+    await build({plugins:[{name:'approved-bible52',enforce:'pre',load(id){
+      if (id.endsWith('/pavilion/coach-editorial-installation.js')) return ("import {createEditorial52Session as createEditorialSession} from './coach-editorial52.js';export const installedEditorialBank={createEditorialSession,packet:" +
+        JSON.stringify(packet) + '};');
+    }}]});
+  } else if(mode==='release' && policy.mode==='legacy'){
     console.log('Explicit legacy rollback');
     await build();
   }else if(mode==='release' && policy.mode==='connected-coach'){

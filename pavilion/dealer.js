@@ -36,7 +36,7 @@ import { tacticalEpisodes, inspectLine } from './chess-evidence.js';
 import { positionEditor } from './position-editor.js';
 import { reviewArrows } from './ledger.js';
 import { historyGrade, reviewGrade, reviewTrail } from './review-trail.js';
-import { drawMoveGrade, drawVariationNotice, drawReviewChart, drawReviewOverview, gradeBadge, editorialCoachPreview,
+import { drawMoveGrade, drawVariationNotice, drawReviewChart, drawReviewOverview, gradeBadge, editorialCoachPreview, bible52Preview,
   recordedExplanation, reviewHighlights, reviewLineLabels, reviewMoveDialogue, reviewSummaryText } from './review-screen.js';
 import { exportReviewPGN, reviewMoveName } from './review-export.js';
 import { lineForReview } from './coach-explain.js';
@@ -135,12 +135,15 @@ let trialExplanation;
 let editorialBank = installedEditorialBank;
 const editorialLenses = new WeakMap();
 if (import.meta.env.DEV && editorialCoachPreview) {
-  Promise.all([import('./coach-editorial.js'), fetch(new URL('./__bestmove-editorial-preview', document.baseURI))])
-    .then(async ([{ createEditorialSession }, response]) => {
+  const bankModule = bible52Preview ? import('./coach-editorial52.js') : import('./coach-editorial.js');
+  const endpoint = bible52Preview ? './__bestmove-bible52-preview' : './__bestmove-editorial-preview';
+  const contract = bible52Preview ? 'bible52-game-review-preview/1' : 'bible51-game-review-preview/1';
+  Promise.all([bankModule, fetch(new URL(endpoint, document.baseURI))])
+    .then(async ([bank, response]) => {
       if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return;
       const packet = await response.json();
-      if (packet.contract !== 'bible51-game-review-preview/1' || packet.activation !== 'development-only') return;
-      editorialBank = { packet, createEditorialSession };
+      if (packet.contract !== contract || packet.activation !== 'development-only') return;
+      editorialBank = { packet, createEditorialSession: bank.createEditorial52Session ?? bank.createEditorialSession };
       if (mode === 'review' && reviewGame) drawReview();
     }).catch(() => {});
 }

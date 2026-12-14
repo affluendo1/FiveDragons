@@ -1,0 +1,16 @@
+# Bible 5.2 Candidate.2 integration and release gate
+
+Candidate.2 replaces Candidate.1. The exact source catalogue has SHA-256 `568309117586e30a4a719a0de6f398dfde9886b3563bd7e764d6401613ec0870`. The source archive in this branch is a candidate inventory. Its presence does not activate dialogue.
+
+Run `node scripts/bible52-integration.mjs > proposal.json` from the repository root. The proposal contains the exact pending rows, permitted uses, pairings, proof boundaries, held IDs, input digests and final fingerprint. The fingerprint binds the selected row and use digests, original catalogue and pairing matrix, runtime code and dependencies. A changed decision set or implementation needs a fresh fingerprint and review. The old approval files in the archive are pinned migration inputs for the 5.1 proof mappings. They convey no approval for Candidate.2.
+
+To preview locally, set `BESTMOVE_EDITORIAL_PREVIEW=1` when starting Vite and open the application with `?coach-language=bible52`. The ordinary card and Explain expose exact selected IDs and proof route in the DOM. The candidate bank stays out of the standard development build and its preview endpoint exists only in an opted-in Vite server. Production requires the protected build with `release/policy.json` in `bible52` mode.
+
+The new selectors distinguish recorded lines, legal possibilities and compared search samples. Closed same-square transactions are attributed once at the closing ply. Where applicable the exact pair can name the checking and supporting pieces, describe the refutation on the recorded and sampled branches, or explain a material benefit inside an overall losing position. Evidence unsupported by the runtime stays held. For example, the conditional rook-for-queen payoff is valid in the holdout, while a claim that White threatened mate is unproved. The fallback continues to communicate the legal conditional payoff.
+
+## Independent and owner decisions
+
+1. The independent reviewer assesses wording, pairing, emotional suitability, proof and every permitted use against the exact proposal fingerprint. Record decisions on the pull request or in a review artifact referenced there. A request for a 5.1 approval, blanket publication permission or a previous review cannot authenticate changed 5.2 wording.
+2. If the reviewer rejects a row or use, carry out the exact reduction or remedy and regenerate the proposal, then obtain an exact independent decision on that fingerprint.
+3. The owner authenticates the independent decision and exact catalogue fingerprint on the pull request. Verify both identities, the independent review URL, the owner comment URL and the exact decisions against GitHub before creating receipts.
+4. Populate `release/policy.json` with `mode`, `catalogueFingerprint`, `independentReview` (`reviewer`, `url`, `catalogueFingerprint`), `ownerAuthentication` (`login`, `url`, `independentReviewUrl`, `catalogueFingerprint`), and an `authorisations` receipt for every exact row and use digest. A receipt includes `id`, `rowFingerprint`, `useFingerprint`, `decision`, `reviewer`, and `independentReviewUrl`. Verify the stable protected build and its rendered release artefacts before merge and publication.

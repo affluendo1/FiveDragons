@@ -213,7 +213,8 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
 
 const coachLanguage = import.meta.env?.DEV && typeof location !== 'undefined' &&
   new URLSearchParams(location.search).get('coach-language');
-export const editorialCoachPreview = coachLanguage === 'bible51';
+export const editorialCoachPreview = coachLanguage === 'bible51' || coachLanguage === 'bible52';
+export const bible52Preview = coachLanguage === 'bible52';
 
 export function recordedExplanation(game, entries, index, viewer, voice, lens) {
   const editorial = lens?.explain(index);

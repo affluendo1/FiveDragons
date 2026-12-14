@@ -1,0 +1,112 @@
+{
+  "source_commit": "146b3227d3ae035a9f6c8403b45dde9b561bc562",
+  "schema_version": "bible52-editorial-contract/0.1",
+  "editorial_edition": "Bible 5.2 candidate.2",
+  "catalogue_sha256": "568309117586e30a4a719a0de6f398dfde9886b3563bd7e764d6401613ec0870",
+  "files": {
+    "README.md": {
+      "sha256": "2345ad2eedd5d45dbe904d0dac0c416500e9456028f57b492318c44760205260",
+      "bytes": 5370
+    },
+    "REVIEW-STATUS.md": {
+      "sha256": "9c33840f283052369724b8a7c9d7412f9ba046a8306a3907d9df6158f05b17a1",
+      "bytes": 657
+    },
+    "bible52-editorial-exchange.schema.json": {
+      "sha256": "a25ca43ef52ababf57076cd2b1c7571032a2f29a4f0cdffa0cc179049ed3118c",
+      "bytes": 4277
+    },
+    "candidate1-change-history.json": {
+      "sha256": "5be92327380fadb3a0cacc64eccb17df723c3fa61e048f994262c3ab6c25e326",
+      "bytes": 228534
+    },
+    "candidate1-editorial-review.md": {
+      "sha256": "aac394d6c0ea83e017eec771fccfeac5c22a7c48dea6ba2345f78b281721799f",
+      "bytes": 82201
+    },
+    "candidate2-wording-delta.json": {
+      "sha256": "5152184e3e50a38eed26c7334900b15c44d62a37be862e70cd4bcd2db935cbe1",
+      "bytes": 498570
+    },
+    "change-manifest.json": {
+      "sha256": "0c429ceb1d1631d56c77f2eb793795f80b023cf4f3ccf694352ef871fd18090f",
+      "bytes": 471491
+    },
+    "deferred-catalogue-index.json": {
+      "sha256": "356273d150c80dd6e7b5d147ad869f479b33bd1d2fc888c8ddbeb21553f28bfb",
+      "bytes": 686498
+    },
+    "deferred-new-route-proposals.json": {
+      "sha256": "b10c8e0ddc1384a23f626a736e61e6393df28f4449b9526fb484114b4433a9c4",
+      "bytes": 449706
+    },
+    "dialogue-library-v5.2-candidate.json": {
+      "sha256": "568309117586e30a4a719a0de6f398dfde9886b3563bd7e764d6401613ec0870",
+      "bytes": 3520012
+    },
+    "editorial-audit.json": {
+      "sha256": "425e7a60ed44d4790b3dfd67a2da52be95088b6e8cf5a3d10ae40357c84c98dd",
+      "bytes": 2928
+    },
+    "editorial-review.md": {
+      "sha256": "c0e17a5092f011ef8cc3be11d2e9e78c1d6bab01c0e0da7f116e340dd66eeed8",
+      "bytes": 16516
+    },
+    "editorial-row-dispositions.csv": {
+      "sha256": "4c7d998806c681f705989595c9b6659253fb9bf35e119fc1f7182f16f2d7b20f",
+      "bytes": 1300992
+    },
+    "family-review-coverage.csv": {
+      "sha256": "e7c842eff26969fcb165a2db1e164bfb7fed06f2d59e72be11cfbae3513720a8",
+      "bytes": 18762
+    },
+    "historical-proposed-pairing-map.csv": {
+      "sha256": "dd462d62ca0c7cfd61d04027c3082c4bbb570fb7854553b1300a10768a5c7c06",
+      "bytes": 309716
+    },
+    "integration-notes.md": {
+      "sha256": "25f4a2d8639a8163d052240a43059442fbc1d85851ac5713277b2fc0dbde08a5",
+      "bytes": 6480
+    },
+    "legacy-defend-the-priest.json": {
+      "sha256": "0d5b2a9a55e7c3d3c0e25bbf566737195187915f7fda370810f5ff9a041cd249",
+      "bytes": 127408
+    },
+    "legacy-permitted-uses.json": {
+      "sha256": "38775886facb08079b4d8e8b90f9870db1c323b19b2fdd7f5c76ed7da9039726",
+      "bytes": 447736
+    },
+    "migration-map.json": {
+      "sha256": "f68961f3febcdc920be9c99bdfca9672e8f1bde8f70d7ec7b794af4f60cebce5",
+      "bytes": 817094
+    },
+    "new-route-coverage.csv": {
+      "sha256": "7c534c5bc01e4f22572a81cdfcf5aae753aec8f4a290041be0cc13ced2aca1ce",
+      "bytes": 24261
+    },
+    "ordinary-explain-coverage.csv": {
+      "sha256": "373a4cce6730019d75224dbe4a5c1dfdd4f4010037e82b7c7cc4d7005607ea24",
+      "bytes": 699977
+    },
+    "ordinary-explain-wording-review.csv": {
+      "sha256": "edc41fb2a50cd1cd413c7771c5834849d0ce0b88ae001e19d53abd530cad95ee",
+      "bytes": 995215
+    },
+    "personality-coverage.csv": {
+      "sha256": "9e9c8a55d860fc251ec70da918346dcc0660d720da241279ce745afd7d8b11ba",
+      "bytes": 961
+    },
+    "removed-or-replaced.json": {
+      "sha256": "0e8f6681b529664a6ccea58e292f8049d7b29016af3c099dc3ea7f64dd034583",
+      "bytes": 266175
+    },
+    "scenario-audit.csv": {
+      "sha256": "f459847573a464e1cd3cbbdb3eb6dada539f5115e65736df94c542609de98891",
+      "bytes": 87527
+    },
+    "semantic-review-flags.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    }
+  }
+}
