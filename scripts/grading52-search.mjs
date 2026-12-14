@@ -10,7 +10,13 @@ const [depthArg, output, ...paths] = process.argv.slice(2);
 const depth = Number(depthArg);
 if (!output || !paths.length || !Number.isInteger(depth) || depth < 12 || depth > 20)
   throw Error('Usage: grading52-search.mjs DEPTH OUTPUT.json NAME=game.pgn ...');
-const worker = spawn(process.execPath, ['node_modules/stockfish/src/stockfish-18-lite-single.js'],
+const engines = {
+  '18-lite': 'node_modules/stockfish/src/stockfish-18-lite-single.js',
+  '19-full': 'node_modules/stockfish-next/bin/stockfish-19-single.js',
+};
+const engineProfile = process.env.BESTMOVE_SEARCH_ENGINE ?? '18-lite';
+if (!Object.hasOwn(engines, engineProfile)) throw Error('Unknown search engine profile');
+const worker = spawn(process.execPath, [engines[engineProfile]],
   { stdio: ['pipe', 'pipe', 'inherit'] });
 const stream = createInterface({ input: worker.stdout })[Symbol.asyncIterator]();
 async function run(commands, end, inspect) {
@@ -52,7 +58,7 @@ try {
       const compared = field.some(line => line.pv[0] === move.lan) ? null :
         await search(position, 2, [field[0].pv[0], move.lan]);
       rows.push({ name, ply: index + 1, root: game.root, prefix, fen: move.before, field, compared });
-      writeFileSync(output, JSON.stringify({ engine, depth, threads: 1, hashMB: 32, rows }) + '\n');
+      writeFileSync(output, JSON.stringify({ engine, engineProfile, depth, threads: 1, hashMB: 32, rows }) + '\n');
     }
     console.error(name + ' · analysed ' + (selected?.length ?? game.tiles.length) + ' half-moves');
   }

@@ -4,7 +4,7 @@ Target the Grading 5.2 engineering preview on the 2.1.2 development branch. This
 
 ## Read the kit in this order
 
-1. Start with the engineering results and the annotated reference PGNs. The Four Knights game has two exports of the same moves. Use that pair to judge voice, and use the three unique games for chess decisions.
+1. Start with the engineering results and the annotated reference PGNs. The Four Knights game has two exports of the same moves. Use that pair to judge voice, and use the four unique games for chess decisions.
 2. Read the evidence contract and coverage matrix. The included 5.1 slot registry, exchange schema, compiler, source files and authorisation record show how literal wording and exact allowed uses are bound together.
 3. Use the generated approved 5.1 packet as the production wording reference. It contains the 872 approved IDs and their actual templates. The adjacent review inventory includes all 882 uses and links. The complete original submission and prior candidate exchanges are labelled separately.
 4. Compare the recorded **2.1.1** exports with the engineering replay in the benchmark JSON. The latter uses new fixed-depth searches and the source-authored 2.1.2 frontend. Engine disagreements occur, so use the provided position and score evidence for each proposed claim.
@@ -40,3 +40,12 @@ Work from the preview branch and the exact submitted ZIP. Validate the manifest,
 Use the existing 5.1 architecture in `scripts/bible51-candidate.mjs`, `scripts/bible51-review-preview.mjs`, `pavilion/coach-editorial.js` and `scripts/bible51-release.mjs` as the compatibility model. Add a version-specific, development-only candidate validator and renderer. The 5.1 inspector can validate archived 5.1 input and rejects the new contract by design. Reuse its checks for evidence, scopes, fixtures and exact fingerprints. Each retained ordinary/Explain use needs a positive legal replay and a negative ownership, root, causation or branch control. Test all perspectives and voices and reject notation in prose. Rerun `npm test`, the grading audit, the browser smoke and full PGN export parity before making the review packet.
 
 Derive the exact reviewed proposal from immutable data and the running selectors. Obtain new independent wording and permitted-use receipts tied to the catalogue fingerprint and authenticated owner/reviewer decision. Verify withdrawals or exclusions invalidate affected paired uses. Old Bible 5.1 receipts are historical evidence and fail against the changed implementation. Publication requires a new protected 5.2 release branch path that validates the new packet, a passing production build, and separate merge and deployment authorisation. The engineering preview explicitly blocks publication until that work is completed.
+
+
+## Amendment handoff
+
+Use this revision as a complete replacement for the original writing kit. Its public evidence contract and companion audit use `5.2-critical-opportunities-r2` and `2.1.2-bounded-evidence`. The fifth export adds 36 unique half-moves. The fixture set now contains four unique games and five exported renders.
+
+Author the full catalogue across the original families and the amended bounded comparison, linked forcing check and fork, observed payoff, and short sampled-mate families. Include root/branch scope and actual-versus-hypothetical conditions in the pairing matrix. A row can refer to the first check and a later material exchange when both are in the same legal sample. Distinguish a difference between samples from a verified local consequence. For the most important new examples, provide complete ordinary and Explain phrasing for each voice rather than shared wording with different interjections.
+
+Use the Stockfish 19 Full replays as the primary evidence for the new game and the Stockfish 18 Lite replay as a sensitivity check. The end-of-game example needs an engine-line qualifier and a separate actual abandonment event. The observed queen capture needs the possible rook recapture as conditional information. The revised selector gives compatible approved text priority on both surfaces. These new evidence routes still need writer output, exact editorial review, and version-specific production adapters.

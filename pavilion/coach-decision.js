@@ -4,7 +4,7 @@ import { Chess } from 'chess.js';
 import { decisionProof, immediateDanger, investment, escapeContrast } from './decision-proof.js';
 
 export function decisionMessage(entry,move,voice='analytical',detail=false){
-  if(entry?.matched && !entry.provisional && ['Blunder','Mistake'].includes(entry.label) &&
+  if(entry?.matched && !entry.provisional && ['Blunder','Mistake','Miss'].includes(entry.label) &&
     entry.move===move?.san && entry.color===move.color){
     const contrast=escapeContrast(move,entry.best,entry.played);
     if(contrast){

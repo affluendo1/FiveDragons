@@ -32,6 +32,7 @@ function summaryLines(game, report, { viewer, voice, summary, highlights, openin
   return [
     'BestMove Chess ' + version + ' Game Review',
     tags.White + ' vs ' + tags.Black + ' | Result: ' + tags.Result,
+    headers.Termination && 'Recorded termination: ' + headers.Termination,
     opening && 'Opening: ' + [opening.eco, opening.name].filter(Boolean).join(' '),
     report.engine && 'Engine: ' + report.engine,
     'Coach: ' + voice + ' | Perspective: ' + ({ w: 'White', b: 'Black', both: 'Both players' })[viewer],

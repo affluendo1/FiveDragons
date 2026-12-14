@@ -21,7 +21,12 @@ const original = (await import(resolve(originalTree, 'pavilion/ledger-pass.js'))
 const production = (await import(resolve(productionTree, 'pavilion/ledger-pass.js'))).rateLedger;
 const book = new FlowerBook(readdirSync('pavilion/flowers').filter(name => name.endsWith('.json')).sort()
   .flatMap(name => JSON.parse(readFileSync('pavilion/flowers/' + name))));
-const scoreSets = [scoreFile, extraFile].map(file => JSON.parse(readFileSync(file)));
+const priorPath = process.env.BESTMOVE_PREVIOUS;
+const earlier = priorPath && (await import(resolve(priorPath, 'pavilion/ledger-pass.js'))).rateLedger;
+const earlierScreen = priorPath && await import(resolve(priorPath, 'pavilion/review-screen.js'));
+const earlierPlan = priorPath && (await import(resolve(priorPath, 'pavilion/coach-dialogue.js'))).planCoachReview;
+const supplementFile = process.env.BESTMOVE_SUPPLEMENT;
+const scoreSets = [scoreFile, extraFile, supplementFile].filter(Boolean).map(file => JSON.parse(readFileSync(file)));
 const rows = scoreSets.flatMap(set => set.rows);
 const captured = (file, name) => {
   const game = River.fromPGN(readFileSync(file, 'utf8'));
@@ -82,10 +87,13 @@ function compare(games) {
       evidence: b.critical, best: b.best?.score, played: b.played?.score, decided: b.decided }];
   });
   const thresholds = {
-    conservative: { pawn: [120,.14], material: [150,.16], choice: [175,.19], contender: [.49,.70] },
+    'old-both-gaps': { pawn: [105,.11], material: [120,.12], choice: [130,.13], contender: [.43,.78],
+      conversion: [175,.15] },
+    'either-gap': { ...opportunityThresholds, tactical: false },
     selected: opportunityThresholds,
-    wider: { pawn: [90,.10], material: [105,.11], choice: [110,.12], contender: [.38,.81],
-      conversion: [150,.13] },
+    'lower-centipawn-floor': { ...opportunityThresholds, choice: [85,.145] },
+    'competitive-band-expanded': { ...opportunityThresholds, contender: [.32,.92], choice: [95,.13] },
+    'wider-without-tactics': { ...opportunityThresholds, contender: [.32,.92], choice: [80,.115], tactical: false },
   };
   const greatSensitivity = Object.fromEntries(Object.entries(thresholds).map(([name, profile]) => [name, cases.reduce((total, { input }, index) => {
     const [meta, field, , verified, unrestricted, requested = field.length] = input;
@@ -95,53 +103,85 @@ function compare(games) {
     return total + Number(entry.label === 'Great' ||
       criticalOpportunity(meta, field, entry, context, profile).label === 'Great');
   }, 0)]));
-  return { greatSensitivity, preProof: { ...counts(preProof.entries), milliseconds: preProof.milliseconds },
+  const firstPreview = earlier && counts(cases.map(({ input }) => earlier(...input)));
+  return { greatSensitivity, firstPreview, preProof: { ...counts(preProof.entries), milliseconds: preProof.milliseconds },
     grading51: { ...counts(baseline.entries), milliseconds: baseline.milliseconds },
     grading52: { ...counts(next.entries), milliseconds: next.milliseconds }, transitions, changed };
 }
 
+const negative = new Set(['Inaccuracy','Mistake','Miss','Blunder','Catastrophe']);
 function coaching({ name, game, inputs }) {
-  const run = finalReview(inputs.map(input => rateLedger(...input)), game.headers, game.tiles);
-  const render = voice => {
-    const plan = planCoachReview(run.entries, game.tiles, game.headers, 'both', voice);
-    const summary = { identical: 0, missing: 0, notation: 0, kinds: {} };
+  const render = (voice, viewer, prior = false) => {
+    const rate = prior ? earlier : rateLedger;
+    const planning = prior ? earlierPlan : planCoachReview;
+    const frameFor = prior ? earlierScreen.recordedExplanation : recordedExplanation;
+    const dialogueFor = prior ? earlierScreen.reviewMoveDialogue : reviewMoveDialogue;
+    const run = finalReview(inputs.map(input => rate(...input)), game.headers, game.tiles);
+    const plan = planning(run.entries, game.tiles, game.headers, viewer, voice);
+    const summary = { viewer, voice, exact: 0, missing: 0, notation: 0, semantic: {}, adverse: {}, routeCounts: {} };
     const examples = [];
+    const normal = text => text?.toLowerCase().replace(/[^\p{L}\d ]/gu, '').replace(/\s+/gu, ' ').trim();
     for (const [index, move] of game.tiles.entries()) {
       const entry = run.entries[index];
-      const context = { viewer: 'both', previous: game.tiles[index - 1], history: game.tiles.slice(0, index) };
-      const ordinary = reviewMoveDialogue(entry, move, null, plan.messages[index], context);
-      const frame = recordedExplanation(game, run.entries, index, 'both', voice, null);
-      const notes = frame.moves.map((tile, i) => reviewMoveDialogue(entry, move, 'explain', frame.dialogue,
+      const context = { viewer, previous: game.tiles[index - 1], history: game.tiles.slice(0, index) };
+      const ordinary = dialogueFor(entry, move, null, plan.messages[index], context);
+      const frame = frameFor(game, run.entries, index, viewer, voice, null);
+      const notes = frame.moves.map((tile, i) => dialogueFor(entry, move, 'explain', frame.dialogue,
         { ...context, ordinary, explicit: true, explanation: { ...frame, step: i + 1 } }));
       const step = frame.recordedExchange ? notes.length - 1 : 0;
-      if (notes[step]?.text && ordinary?.text === notes[step].text) summary.identical++;
-      if (!notes.some(note => note.text)) summary.missing++;
-      if ([ordinary, ...notes].some(note => containsChessNotation(note?.text))) summary.notation++;
+      const note = notes[step], text = note?.text ?? '';
+      const exact = Boolean(text && ordinary?.text === text);
+      const uncertainty = /reason is (?:still )?unclear|does not establish a more specific|needs more evidence|no clear tactical or positional|can’t verify/i.test(text);
+      const sameFact = exact || text && normal(text) === normal(ordinary?.text) ||
+        ordinary?.semantic?.kind && ordinary.semantic.kind === note?.trace?.naturalProposition?.kind &&
+        !note?.semanticQuality && !['immediate-recapture','recorded-queen-exchange'].includes(note?.trace?.explanationProof);
+      const generic = /A fork creates multiple threats|That is a legal reply|Play through the line to see how/i.test(text);
+      const provenGradeCause = ['bounded-comparison'].includes(note?.refinementKind) ||
+        ['allows-mate','missed-immediate-mate','missed-material','escape-contrast','lost-defence']
+          .includes(note?.trace?.naturalProposition?.kind) && !uncertainty;
+      const semantic = uncertainty ? 'uncertainty' : sameFact ? 'repetition' : generic ? 'generic' :
+        note?.semanticQuality === 'specific' || note?.trace?.explanationProof ? 'specific-witness' : 'unadjudicated';
+      summary.exact += Number(exact);
+      summary.missing += Number(!notes.some(note => note?.text));
+      summary.notation += Number([ordinary, ...notes].some(note => containsChessNotation(note?.text)));
+      summary.semantic[semantic] = (summary.semantic[semantic] ?? 0) + 1;
+      if (negative.has(entry.label)) {
+        const kind = provenGradeCause ? 'specific-contrast' : note?.refinementKind === 'bounded-played-exchange' ||
+          note?.refinementKind === 'sampled-mate' ? 'verified-consequence' : uncertainty ? 'explicit-limit' : 'not-demonstrated';
+        summary.adverse[kind] = (summary.adverse[kind] ?? 0) + 1;
+      }
       for (const message of [ordinary, ...notes]) if (message?.refinementKind)
-        summary.kinds[message.refinementKind] = (summary.kinds[message.refinementKind] ?? 0) + 1;
+        summary.routeCounts[message.refinementKind] = (summary.routeCounts[message.refinementKind] ?? 0) + 1;
       examples.push({ ply: index + 1, move: move.san, grade: entry.label, ordinary: ordinary?.text,
-        explain: notes.map(note => note.text).filter(Boolean), kinds: [ordinary?.refinementKind, ...notes.map(note => note.refinementKind)] });
+        explain: notes.map(note => note?.text).filter(Boolean), semantic,
+        ordinaryEvents: ordinary?.events?.map(event => event.text),
+        kinds: [ordinary?.refinementKind, ...notes.map(note => note?.refinementKind)] });
     }
     return { ...summary, examples };
   };
-  const enthusiastic = render('enthusiastic');
-  const spectator = render('uninterested-but-interested');
-  const analytical = render('analytical');
-  const uninterested = render('uninterested');
-  return { name, gameSize: game.tiles.length, enthusiastic, spectator, analytical, uninterested,
+  const voices = ['enthusiastic','uninterested-but-interested','analytical','uninterested'];
+  const viewers = name === 'supplement' ? ['both','w','b'] : ['both'];
+  const renders = viewers.flatMap(viewer => voices.map(voice => render(voice, viewer)));
+  const [enthusiastic,spectator] = renders;
+  return { name, gameSize: game.tiles.length, renders,
+    previous: earlier && render('enthusiastic', 'both', true),
     matchingOrdinary: enthusiastic.examples.filter(({ ordinary }, i) =>
       ordinary && ordinary === spectator.examples[i].ordinary).length };
 }
 
-const probeRows = process.env.BESTMOVE_PROBES ? JSON.parse(readFileSync(process.env.BESTMOVE_PROBES)).rows : [];
+const probeFiles = [process.env.BESTMOVE_PROBES, process.env.BESTMOVE_DEEP_PROBES, process.env.BESTMOVE_LITE_PROBES].filter(Boolean);
+const probeRows = probeFiles.flatMap(file => {
+  const { engine, depth, rows } = JSON.parse(readFileSync(file));
+  return rows.map(row => ({ ...row, engine, depth }));
+});
 const namedProbes = probeRows.map(row => {
   const group = supplied.find(group => group.name === row.name);
   const [meta] = group.inputs[row.ply - 1];
   assert.equal(row.fen, meta.move.before);
   const field = row.compared ?? row.field;
   const entry = rateLedger(meta, field, undefined, true, !row.compared);
-  return { game: group.name, ply: row.ply, move: meta.move.san, grade: entry.label,
-    best: entry.best.score, played: entry.played.score, critical: entry.critical };
+  return { game: group.name, ply: row.ply, move: meta.move.san, engine: row.engine, depth: row.depth,
+    grade: entry.label, best: entry.best.score, played: entry.played.score, runner: row.field[1]?.score, critical: entry.critical };
 });
 console.log(JSON.stringify({ ledgerMethod, namedProbes, searches: scoreSets.map(({ rows, ...info }) => ({ ...info, rows: rows.length })),
   historical: compare([...frozen, ...outside]), freshSupplied: compare(supplied),

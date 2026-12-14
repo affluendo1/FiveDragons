@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Chess } from 'chess.js';
-import { rateLedger } from '../pavilion/ledger-pass.js';
+import { rateLedger, verificationCandidates } from '../pavilion/ledger-pass.js';
 import { compareCoachingRoots, refinementFacts, refinementCopy } from '../pavilion/coach-refinement.js';
 import { containsChessNotation } from '../pavilion/coach-language.js';
+import { reviewMoveDialogue } from '../pavilion/review-screen.js';
 
 const line = (rank, value, ...pv) => ({ rank, depth: 15, pv, score: { type: 'cp', value } });
 const metadata = (board, san) => ({ move: board.move(san), legalMoves: 20, phase: 'Middlegame', index: 1 });
@@ -74,4 +75,94 @@ test('actual promotion and named mate witnesses supply distinct ordinary and Exp
     assert.match(excited.explain, detail);
     assert.equal(containsChessNotation(excited.explain), false);
   }
+});
+
+test('a major fork under discovered check can convert in a winning position', () => {
+  const board = new Chess('r1b1r1k1/ppp2ppp/q7/1n1N4/P7/5P2/1P1B2PP/R2Q1K1R b - - 0 16');
+  const meta = metadata(board, 'Nc3+');
+  const field = [
+    line(1, 842, 'b5c3','f1f2','c3d1','h1d1','c8e6','d5f6'),
+    line(2, 460, 'b5d4','f1g1','c8f5'),
+  ];
+  const entry = rateLedger(meta, field, undefined, true);
+  assert.equal(entry.label, 'Great');
+  assert.equal(entry.critical.pathway, 'forcing-tactical-conversion');
+  assert.notEqual(rateLedger(meta, field, undefined, true, false).label, 'Great');
+  const nearTie = [field[0], { ...field[1], score: { type: 'cp', value: 817 } }];
+  assert.equal(rateLedger(meta, nearTie, undefined, true).label, 'Best');
+  const facts = refinementFacts(meta.move, entry);
+  assert.deepEqual(facts.fork.targets.map(target => target.type).sort(), ['n','q']);
+  assert.equal(facts.discoveredCheck.attackers[0].type, 'q');
+  const enthusiastic = refinementCopy(meta.move, entry, facts, 'both', 'enthusiastic');
+  const analytical = refinementCopy(meta.move, entry, facts, 'both', 'analytical');
+  assert.equal(analytical.kind, 'fork-and-discovered-check');
+  assert.match(analytical.explain, /deal with the check.*searched line.*takes the queen/);
+  assert.notEqual(analytical.ordinary, enthusiastic.ordinary);
+
+  const response = board.move('Kg1');
+  const payoff = board.move('Nxd1');
+  const actual = refinementFacts(payoff, { label: 'Best' }, [meta.move, response]);
+  assert.equal(actual.payoff.capture.captured, 'q');
+  assert.equal(actual.payoff.recapture.piece, 'r');
+  assert.equal(refinementCopy(payoff, { label: 'Best' }, actual, 'both', 'analytical').kind, 'recorded-fork-payoff');
+  assert.equal(refinementFacts(payoff, {}, [meta.move, { ...response, after: response.before }]).payoff, null);
+});
+
+test('bounded adverse comparisons distinguish play, alternative and unsettled material', () => {
+  const board = new Chess('r1b1k2r/ppp2ppp/8/q7/3n1B2/2N2P2/PP4PP/R2QK2R b KQkq - 3 12');
+  const meta = metadata(board, 'Nb5');
+  const field = [
+    line(1, 112, 'c7c5','e1g1','e8g8','c3e2','d4c6','d1e1'),
+    line(2, -665, 'd4b5','d1e2','e8d8','e2b5','a5b5','c3b5'),
+  ];
+  const entry = rateLedger(meta, field, undefined, true, false);
+  assert.equal(entry.label, 'Blunder');
+  const facts = refinementFacts(meta.move, entry);
+  assert.equal(facts.comparison.continuation.playedLine.material, -3);
+  const copy = refinementCopy(meta.move, entry, facts, 'both', 'analytical');
+  assert.equal(copy.kind, 'bounded-comparison');
+  assert.match(copy.explain, /after the played move.*White gives check.*takes a knight.*queens come off.*3 points/);
+  assert.doesNotMatch(copy.explain, /forced|permanent/);
+});
+
+test('the final check can advertise a mating sample without declaring a recorded mate', () => {
+  const board = new Chess('r1b1r1k1/ppN2ppp/q7/8/P7/5P2/1P1B2PP/R2n2KR b - - 0 18');
+  const meta = metadata(board, 'Qb6+');
+  const entry = rateLedger(meta, [
+    { ...line(1, 3, 'a6b6','d2e3','b6e3','g1f1','e3f2'), score:{ type:'mate',value:3 }},
+    line(2, 1000, 'a6g6','h2h3'),
+  ], undefined, true);
+  assert.equal(board.isCheckmate(), false);
+  const facts = refinementFacts(meta.move, entry);
+  assert.equal(facts.matingSample.mate, true);
+  const copy = refinementCopy(meta.move, entry, facts, 'both', 'analytical');
+  assert.match(copy.ordinary, /mate-in-3 line in the engine search/);
+  assert.match(copy.explain, /end of that line/);
+  const truncated = { ...entry, played: { ...entry.played, pv: entry.played.pv.slice(0, -1) } };
+  assert.equal(refinementFacts(meta.move, truncated).matingSample, null);
+});
+
+
+test('editorial text selected by the evidence lens takes precedence on both surfaces', () => {
+  const move = new Chess('3k4/Q7/1R6/8/8/P7/6PP/6K1 w - - 19 47').move('Rb8#');
+  const entry = { label: 'Best', terminal: 'mate' };
+  const editorial = { id:'test-fixture', scenario:'terminal.mate', text:'The two heavy pieces finish together.' };
+  const dialogue = { personality:'analytical', text:'Checkmate.' };
+  const context = { viewer:'both', editorial };
+  assert.equal(reviewMoveDialogue(entry, move, null, dialogue, context).text, editorial.text);
+  assert.equal(reviewMoveDialogue(entry, move, 'explain', dialogue, { ...context,
+    explicit:true, explanation:{ source:'recorded', moves:[move], step:1 },
+  }).text, editorial.text);
+  const silent = reviewMoveDialogue(entry, move, null, { ...dialogue, silent:true }, context);
+  assert.equal(silent.text, '');
+});
+
+test('verification retains its cap and reserves comparisons without displacing mate checks', () => {
+  const entries = Array.from({ length: 32 }, () => ({ label:'Blunder' }));
+  entries[0] = { label:'Blunder', verifyDanger:true };
+  entries[30] = { label:'Best', verifyChoice:true, separation:.13 };
+  entries[31] = { label:'Best', verifyChoice:true, separation:.25 };
+  const verified = verificationCandidates(entries, .25);
+  assert.equal(verified.length, 8);
+  assert.deepEqual(verified.slice(0,3).map(row => row.index), [0,31,30]);
 });

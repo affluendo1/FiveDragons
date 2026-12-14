@@ -96,7 +96,9 @@ The 2.1.2 engineering branch adds matched-search Great and Miss pathways, review
 | Remaining investigation | 2.1.2 boundary and 2.2 acceptance |
 | --- | --- |
 | Persistent opportunity identity and interruption | Local replay and existing payoff links cover short observed sequences. Establish identity through a changed or restored defence, overlapping opportunities and branch boundaries using explicit proof. |
-| Strategic comparisons and teaching progression | The patch can name a verified reply or compare two matched roots. Research causal positional differences, transferable opening principles and independent whole-game teaching summaries on game-disjoint fixtures. |
+| Strategic comparisons and teaching progression | The patch compares bounded samples with late captures, checks, and material endpoints. Research causal positional differences, transferable opening principles and independent whole-game teaching summaries on game-disjoint fixtures. |
 | Technical endgames and opening research | Reuse the existing mate detectors and local promotion facts. Research conversion plans, king interception, pawn races and more complete opening/transposition recognition separately. |
 | Independent grade and estimate research | Calibrate broader Great and Miss on human-adjudicated games across ratings and device search depths. Research accuracy, rating and additional visible classifications separately. |
 | Diagnostics export | The patch keeps the annotated PGN and local decision diagnostics. Define a consent-aware, schema-versioned research export for engine provenance, evidence and review metrics. |
+
+The supplemental 2.1.2 preview also links a discovered check to its recorded fork payoff and keeps sampled mate distinct from actual game termination. General piece tracking across interruptions, search-budget calibration by device and independent semantic adjudication of Explain remain 2.2 work.

@@ -10,7 +10,7 @@ import { seal } from './icons.js';
 import { coachHighlight, coachSummary } from './coach-dialogue.js';
 import { explainReview } from './coach-explain.js';
 import { createPieceHistory } from './piece-history.js';
-import { refinementCopy, refinementFacts } from './coach-refinement.js';
+import { refinementCopy, refinementDemo, refinementFacts } from './coach-refinement.js';
 import { Chess } from 'chess.js';
 
 const node = (tag, className, text) => {
@@ -226,7 +226,10 @@ export function recordedExplanation(game, entries, index, viewer, voice, lens) {
     latestCaptures.every(tile => tile.captured && !tile.promotion) &&
     createPieceHistory(game.root, game.tiles.slice(0, index + 1)).recordedQueenExchangeAt(index + 1);
   if (recordedExchange) return { ...data, recordedExchange, moves: latestCaptures, arrows: [] };
-  const copy = refinementCopy(move, entries[index], refinementFacts(move, entries[index]), viewer, voice);
+  const facts = refinementFacts(move, entries[index], game.tiles.slice(0, index));
+  const copy = refinementCopy(move, entries[index], facts, viewer, voice);
+  const demo = !editorial && refinementDemo(move, facts, entries[index]);
+  if (demo) return { ...data, ...demo, arrows: [] };
   if (editorial || copy.force || lens?.at(index)?.projection === 'defend-the-priest' ||
       explainOnPlayedBoard(move, entries[index], game.tiles[index - 1])) {
     return { ...data, editorial, source: 'recorded', moves: [move],
@@ -258,9 +261,10 @@ export function reviewMoveDialogue(entry, move, preview, dialogue, context) {
   else dialogue = conversationalCoach(dialogue, { ...context, move, entry,
     branch: preview === 'experiment' ? 'experimental' : 'recorded' });
   const editorial = context?.editorial;
-  if (editorial && safeProse(editorial.text)) {
+  if (editorial?.text && safeProse(editorial.text) &&
+      (explanation && context?.explicit || !dialogue?.silent && !dialogue?.absence)) {
     const { text, id, scenario, ...proof } = editorial;
-    dialogue = { ...dialogue, text, id, scenario, trace: { ...dialogue?.trace, rendered: text,
+    return { ...dialogue, text, id, scenario, trace: { ...dialogue?.trace, rendered: text,
       editorial: { ...proof, id, scenario } } };
   }
   if (!move || !dialogue) return dialogue;
@@ -270,8 +274,8 @@ export function reviewMoveDialogue(entry, move, preview, dialogue, context) {
   const copy = refinementCopy(move, entry, refinementFacts(move, entry, context?.history), context?.viewer, dialogue.personality);
   const previousOrdinary = context?.ordinary;
   let text = dialogue.text;
-  let kind;
-  if (!explanation && !editorial && !dialogue.silent && !dialogue.absence && copy.ordinary &&
+  let kind, semanticQuality;
+  if (!explanation && !dialogue.silent && !dialogue.absence && copy.ordinary &&
       (copy.force || !entry?.investment && !entry?.immediateMate && !dialogue.tacticalKey)) {
     text = copy.ordinary;
     kind = copy.kind;
@@ -280,6 +284,7 @@ export function reviewMoveDialogue(entry, move, preview, dialogue, context) {
         explanation.source === 'alternative' || entry?.critical?.label === 'Miss')) {
     text = copy.explain;
     kind = copy.kind;
+    semanticQuality = kind === 'comparison' && /reason is unclear|needs more evidence/u.test(text) ? 'limited' : 'specific';
   } else if (explanation && anchor && previousOrdinary?.text &&
       (previousOrdinary.text === text || previousOrdinary.semantic?.kind &&
         previousOrdinary.semantic.kind === dialogue.trace?.naturalProposition?.kind &&
@@ -294,9 +299,10 @@ export function reviewMoveDialogue(entry, move, preview, dialogue, context) {
         observed.text : 'The available evidence does not establish a more specific consequence.';
     text = supplement;
     kind = 'supplement';
+    semanticQuality = count !== null ? 'specific' : supplement === observed?.text ? 'board-observation' : 'unresolved';
   }
-  return kind && safeProse(text) ? { ...dialogue, text, refinementKind: kind,
-    trace: { ...dialogue.trace, rendered: text, refinementKind: kind } } : dialogue;
+  return kind && safeProse(text) ? { ...dialogue, text, refinementKind: kind, semanticQuality,
+    trace: { ...dialogue.trace, rendered: text, refinementKind: kind, semanticQuality } } : dialogue;
 }
 
 export function drawMoveGrade(entry, move, preview, dialogue, context) {
