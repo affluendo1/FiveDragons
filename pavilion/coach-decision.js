@@ -101,7 +101,7 @@ export function recordedMessage(entry,moves,i,voice,detail=false){
       text,canonical:text.toLowerCase(),shape:'insufficient',tacticalKey:'draw',recorded:true,codes:[m.lan]};
   }
   if(!entry || entry.move!==m.san || entry.color!==m.color || entry.terminal || m.promotion || m.san.endsWith('#'))return;
-  const accurate=['Best','Excellent','Good'].includes(entry.label);
+  const accurate=['Brilliant','Great','Best','Excellent','Good'].includes(entry.label);
   let text,kind,last=i;
   if(accurate && !m.captured && !m.san.endsWith('+') && r?.captured && t?.captured && !r.promotion && !t.promotion &&
       t.from===m.to && t.to===r.to && !entry.tactical?.length && recorded(moves,i,i+2) &&

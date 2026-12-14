@@ -5,7 +5,9 @@ import { tileCode } from './hand.js';
 import { offerRoots } from './tile-offers.js';
 import { readWind } from './open-wall.js';
 
-export const ledgerMethod = '5.1-connected-resources';
+import { criticalOpportunity, grading52, lostPositionQuality } from './critical-opportunity.js';
+
+export const ledgerMethod = grading52;
 
 // New rare grades require a direct, unrestricted and complete comparison.
 // Production passes the requested width so a partial search cannot qualify.
@@ -96,17 +98,21 @@ export function rateLedger(meta, options, reply, verified = false, unrestricted 
   const playedMaterial=compared && !decided && best.pv[0]!==code?materialEdge(move.before,played):0;
   const grade=compared || exact || witness.immediateMate ? classifyTile(best,played,runner,exceptional,legalMoves,
     {rating,...witness,investment:mechanism,materialLoss:-playedMaterial}):null;
+  const context = { verified: verified && matched && compared && !exact && !danger, unrestricted,
+    requested, decided, resource: witness.resource };
+  const critical = lostPositionQuality(meta, options, grade, context) ?? criticalOpportunity(meta, options, grade, context);
+  const finalGrade = critical.label ?? grade?.label;
   const naturalOffer = !verified && !exact && reliable(played,6) && (!decided || fortuneValue(played.score)<500 || played.score.type==='mate') &&
     fortuneValue(played.score) >= -85 && offerRoots(move.before, [played]).length > 0;
   const separation = unrestricted && options?.[1] && best ? Math.max(0, beforeChance - expectedScore(options[1].score, rating)) : null;
   const verifyChoice=!verified && !exact && reliable(best,8) && reliable(runner,8) &&
-    best.depth===runner.depth && best.pv[0]===code && separation>=.16 &&
-    fortuneLoss(best.score,runner.score)>=125 && !move.promotion;
+    best.depth===runner.depth && best.pv[0]===code && separation>=.11 &&
+    fortuneLoss(best.score,runner.score)>=105 && !move.promotion;
   const verifyGain=!verified && decided && reliable(best,8) && reliable(played,8) &&
-    best.score.type==='cp' && best.score.value>=120 && loss>=150 && best.pv[0]!==code;
+    best.score.type==='cp' && (best.score.value>=120 && loss>=150 || beforeChance<=.08 && loss>=240) && best.pv[0]!==code;
   const weight = decided ? sparse ? .04 : .38 : 1;
-  const label=book && !terminal && ['Best','Good','Excellent'].includes(grade?.label) ? 'Book' : grade?.label ?? 'Unrated';
-  return { ...grade, label, index, move: move.san, color: move.color,
+  const label=book && !terminal && ['Best','Good','Excellent'].includes(finalGrade) ? 'Book' : finalGrade ?? 'Unrated';
+  return { ...grade, label, critical, index, move: move.san, color: move.color,
     best, played, phase, book, terminal, depth:played?.legalProof?best.depth:depth, beforeChance,
     afterChance:played?.legalProof?0:afterChance, sparse, provisional: !verified && !exact && Boolean(grade) && !witness.immediateMate,
     ...(verifyChoice && {verifyChoice:true}), ...(verifyGain && {verifyGain:true}),
@@ -123,7 +129,7 @@ export function rateLedger(meta, options, reply, verified = false, unrestricted 
 
 // The scheduler version invalidates derived in-session/engine-cache reports,
 // while compatible saved snapshots remain available until explicitly reanalysed.
-export const verificationMethod = '3-bounded-followup';
+export const verificationMethod = '4-critical-opportunities';
 
 export function verificationAllowance(time, manual = false) {
   let remaining = time * (manual ? 2 : 1) + Math.min(430, time);

@@ -1,0 +1,77 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Chess } from 'chess.js';
+import { rateLedger } from '../pavilion/ledger-pass.js';
+import { compareCoachingRoots, refinementFacts, refinementCopy } from '../pavilion/coach-refinement.js';
+import { containsChessNotation } from '../pavilion/coach-language.js';
+
+const line = (rank, value, ...pv) => ({ rank, depth: 15, pv, score: { type: 'cp', value } });
+const metadata = (board, san) => ({ move: board.move(san), legalMoves: 20, phase: 'Middlegame', index: 1 });
+
+test('a significant pawn capture can earn Great without a fork or other tactical proof', () => {
+  const start = new Chess('4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1');
+  const legalMoves = start.moves().length;
+  const meta = { ...metadata(start, 'exd5'), legalMoves };
+  const options = [line(1, 182, 'e4d5', 'e8d7'), line(2, 22, 'e1d2', 'e8d7')];
+  const entry = rateLedger(meta, options, null, true);
+  assert.equal(entry.label, 'Great');
+  assert.equal(entry.critical.pathway, 'important-pawn-capture');
+  assert.equal(entry.resource, undefined);
+  assert.equal(rateLedger(meta, options, null, true, false).label, 'Best');
+  assert.equal(rateLedger(meta, options, null, true, true, 3).label, 'Best');
+  assert.equal(rateLedger({ ...meta, previous: { to: meta.move.to, captured: 'n' } }, options, null, true).label, 'Best');
+  const equivalent = [options[0], line(2, 170, 'e1d2')];
+  assert.equal(rateLedger(meta, equivalent, null, true).label, 'Best');
+  assert.equal(rateLedger({ ...meta, book: true }, options, null, true).label, 'Book');
+});
+
+test('Miss requires a surrendered opportunity, with fresh decisive losses still Blunders', () => {
+  const board = new Chess('4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1');
+  const meta = metadata(board, 'Kd2');
+  const best = line(1, 370, 'e4d5', 'e8d7');
+  const adequate = line(2, 348, 'e1d2', 'e8d7');
+  const edge = line(2, 25, 'e1d2', 'e8d7');
+  const collapse = line(2, -490, 'e1d2', 'e8d7');
+  const missed = rateLedger(meta, [best, edge], null, true, false);
+  assert.equal(missed.label, 'Miss');
+  assert.equal(missed.critical.pathway, 'missed-advantage');
+  assert.notEqual(rateLedger(meta, [best, adequate], null, true).label, 'Miss');
+  assert.equal(rateLedger(meta, [best, collapse], null, true).label, 'Blunder');
+  assert.notEqual(rateLedger(meta, [best, { ...edge, depth: 12 }], null, true).label, 'Miss');
+  const facts = refinementFacts(meta.move, missed);
+  assert.equal(facts.comparison.alternative.color, 'w');
+  assert.equal(facts.comparison.scope, 'paired-search');
+  assert.equal(compareCoachingRoots(meta.move, { ...missed, color: 'b' }), null);
+  assert.equal(compareCoachingRoots(meta.move, { ...missed, played: { ...missed.played, pv: ['e1d2','a8b8'] } }), null);
+  assert.equal(containsChessNotation(refinementCopy(meta.move, missed, facts, 'both', 'analytical').explain), false);
+});
+
+test('actual promotion and named mate witnesses supply distinct ordinary and Explain facts', () => {
+  const hand = new Chess('8/5P2/8/8/8/P3Q3/2k3PP/6K1 w - - 1 37');
+  const meta = { ...metadata(hand, 'f8=R'), phase: 'Endgame' };
+  const mate = (rank, value, pv) => ({ rank, depth: 18, score: { type: 'mate', value }, pv });
+  const field = [mate(1, 3, ['f7f8q','c2b2','f8f2','b2a1','e3c1']),
+    mate(2, 4, ['f7f8r','c2d1','f8f1','d1c2','f1f2','c2d1','e3d2'])];
+  const entry = rateLedger(meta, field, undefined, true, false);
+  const promotion = refinementCopy(meta.move, entry, refinementFacts(meta.move, entry), 'both', 'analytical');
+  assert.match(promotion.ordinary, /underpromotion/);
+  assert.match(promotion.explain, /mate in 3 with a queen.*mate in 4 with the rook/);
+  const shallow = { ...entry, played: { ...entry.played, depth: 12 } };
+  assert.doesNotMatch(refinementCopy(meta.move, shallow, refinementFacts(meta.move, shallow), 'both', 'analytical').explain,
+    /mate in/);
+  for (const [fen, san, name, detail] of [
+    ['3k4/Q7/1R6/8/8/P7/6PP/6K1 w - - 19 47', 'Rb8#', /Ladder mate/, /parallel line/],
+    ['3Q2rk/p1p4p/1p2PN2/8/6P1/7p/PPP2P1P/R3R1K1 w - - 5 27', 'Qxg8#', /Queen-and-knight/, /protects the checking queen/],
+  ]) {
+    const move = new Chess(fen).move(san);
+    const facts = refinementFacts(move, { label: 'Best', terminal: 'mate' });
+    const excited = refinementCopy(move, {}, facts, 'both', 'enthusiastic');
+    const analytical = refinementCopy(move, {}, facts, 'both', 'analytical');
+    assert.match(excited.ordinary, name);
+    assert.match(analytical.ordinary, name);
+    assert.notEqual(excited.ordinary, analytical.ordinary);
+    assert.equal(excited.explain, analytical.explain);
+    assert.match(excited.explain, detail);
+    assert.equal(containsChessNotation(excited.explain), false);
+  }
+});

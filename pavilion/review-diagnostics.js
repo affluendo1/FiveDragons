@@ -40,10 +40,10 @@ export function scoreDetails(line) {
 export function reviewDecisionDetails(entry) {
   if (!entry) return null;
   const { index, color, label, phase, depth, matched, constrained, provisional, exact, decided, verifyDanger, verifyGain, verifyChoice, sacrificeCandidate,
-    loss, pointLoss, materialLoss, opportunity, resource, investment, immediateMate, mateRun, playedSource } = entry;
+    loss, pointLoss, materialLoss, opportunity, critical, resource, investment, immediateMate, mateRun, playedSource } = entry;
   return {
     index, color, label, phase, depth, matched, constrained, provisional, exact, decided, verifyDanger, verifyGain, verifyChoice, sacrificeCandidate,
-    loss, pointLoss, materialLoss, opportunity, resource, investment, immediateMate, mateRun,
+    loss, pointLoss, materialLoss, opportunity, critical, resource, investment, immediateMate, mateRun,
     perspective: 'mover', comparison: {
       playedSource: playedSource ?? 'unknown',
       depthDifference: Number.isInteger(entry.best?.depth) && Number.isInteger(entry.played?.depth)

@@ -10,6 +10,8 @@ if(mode==='development')await build();
 else {
   const policy=JSON.parse(readFileSync('release/policy.json'));
   const {version}=JSON.parse(readFileSync('package.json'));
+  if (version === '2.1.2' || version.startsWith('2.1.2-'))
+    throw Error('BestMove 2.1.2 is an engineering preview. Production requires a separately approved Bible 5.2 release.');
   const connectedVersion=['2.1.0','2.1.1'].includes(version);
   if(mode==='release' && connectedVersion && policy.mode!=='connected-coach')
     throw Error('Missing or stale Connected Coach approval package');

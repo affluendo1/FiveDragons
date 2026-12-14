@@ -71,7 +71,8 @@ test('a deeper checking capture can earn Great, unlike a free queen or a recaptu
   const free=new Chess('4k3/8/3q4/8/2N5/8/8/4K3 w - - 0 1');
   assert.equal(rateLedger({legalMoves:free.moves().length,move:free.move('Nxd6+')},
     [line('c4d6 e8d8',360),field[1]],null,true).label,'Best');
-  assert.equal(long.entries[30].label,'Best');
+  assert.equal(long.entries[30].label,'Great');
+  assert.equal(long.entries[30].critical.pathway,'important-material');
   assert.equal(long.entries[40].label,'Best');
 });
 

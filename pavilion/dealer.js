@@ -37,12 +37,10 @@ import { positionEditor } from './position-editor.js';
 import { reviewArrows } from './ledger.js';
 import { historyGrade, reviewGrade, reviewTrail } from './review-trail.js';
 import { drawMoveGrade, drawVariationNotice, drawReviewChart, drawReviewOverview, gradeBadge, editorialCoachPreview,
-  plainCoachPreview, reviewHighlights, reviewLineLabels, reviewMoveDialogue, reviewSummaryText } from './review-screen.js';
+  recordedExplanation, reviewHighlights, reviewLineLabels, reviewMoveDialogue, reviewSummaryText } from './review-screen.js';
 import { exportReviewPGN, reviewMoveName } from './review-export.js';
-import { explainReview, lineForReview } from './coach-explain.js';
-import { explainOnPlayedBoard } from './coach-language.js';
+import { lineForReview } from './coach-explain.js';
 import { branchCoach, coachSummary, planCoachReview } from './coach-dialogue.js';
-import { createPieceHistory } from './piece-history.js';
 
 const byId = id => document.getElementById(id);
 const create = (tag, cls, content) => {
@@ -1283,7 +1281,7 @@ function paintReviewTrail() {
   byId('review-trail').toggleAttribute('data-variation', Boolean(trial));
   const explain = document.querySelector('[data-action=review-explain]');
   const line = document.querySelector('[data-action=review-line]');
-  const trialCanExplain = plainCoachPreview && trial && trial.game.index > trial.start;
+  const trialCanExplain = trial && trial.game.index > trial.start;
   explain.hidden = Boolean(trial && !trialCanExplain);
   line.hidden = Boolean(trial);
   explain.disabled = trial ? !trialCanExplain : !current;
@@ -1329,30 +1327,10 @@ function playReview() {
   }, 750);
 }
 
-function recordedExplanation(game, entries, index, viewer, voice, lens) {
-  const editorial = lens?.explain(index);
-  let data = explainReview(entries, game.tiles, game.headers, index, viewer, voice);
-  const move = game.tiles[index];
-  if (!data?.moves.length && plainCoachPreview)
-    data = { source: 'recorded', moves: [move], arrows: [], dialogue: { personality: voice } };
-  if (!data?.moves.length) return null;
-  const latestCaptures = plainCoachPreview && data.source === 'recorded' && index >= 3 &&
-    game.tiles.slice(index - 3, index + 1);
-  const recordedExchange = latestCaptures && latestCaptures[0].captured === 'q' &&
-    latestCaptures.every(move => move.captured && !move.promotion) &&
-    createPieceHistory(game.root, game.tiles.slice(0, index + 1)).recordedQueenExchangeAt(index + 1);
-  if (recordedExchange) return { ...data, recordedExchange, moves: latestCaptures, arrows: [] };
-  const usePlayedBoard = editorial || plainCoachPreview && (lens?.at(index)?.projection === 'defend-the-priest' ||
-    explainOnPlayedBoard(move, entries[index], game.tiles[index - 1]));
-  return usePlayedBoard ? { ...data, editorial, source: 'recorded', moves: [move],
-    arrows: editorial?.arrows ?? [{ code: move.lan, tone: 'best', label: 'P', role: 'Played', san: move.san }],
-  } : data;
-}
-
 function showReviewLine(branch, refreshOnly = false, step) {
   stopReplay();
   const trial = variations.active;
-  if (trial && plainCoachPreview && branch === 'explain' && trial.game.index > trial.start) {
+  if (trial && branch === 'explain' && trial.game.index > trial.start) {
     trialExplanation = trialExplanation?.trial === trial && trialExplanation.index === trial.game.index ? null :
       { trial, index: trial.game.index };
     drawReview();
@@ -1369,12 +1347,12 @@ function showReviewLine(branch, refreshOnly = false, step) {
   const frameData = explain ? recordedExplanation(game, report.entries, index - 1, viewer, voice, lens) :
     lineForReview(game.tiles[index - 1], entry);
   if (!frameData?.moves.length) return leaveReviewLine();
-  const previousStep = plainCoachPreview && refreshOnly && presentation?.index === index && reviewBranch === branch
+  const previousStep = refreshOnly && presentation?.index === index && reviewBranch === branch
     ? reviewStep : undefined;
   const frame = presentation = { ...frameData, index, owner: reviewGame };
   const { recordedExchange } = frame;
   reviewBranch = branch;
-  const startAfterMove = explain && (frame.source !== 'alternative' || plainCoachPreview && !motionAllowed());
+  const startAfterMove = explain && (frame.source !== 'alternative' || !motionAllowed());
   reviewStep = Math.min(step ?? previousStep ?? (recordedExchange ? frame.moves.length : startAfterMove ? 1 : 0),
     frame.moves.length);
   board.selected = null;
@@ -1435,13 +1413,13 @@ async function downloadFullReview(button) {
       commentary(index) {
         if (owner !== reviewGame || completed !== report) throw Error('Review changed');
         const move = game.tiles[index], entry = completed.entries[index];
-        const context = { viewer, previous: game.tiles[index - 1] };
+        const context = { viewer, previous: game.tiles[index - 1], history: game.tiles.slice(0, index) };
         const ordinary = reviewMoveDialogue(entry, move, null, plan.messages[index],
           { ...context, editorial: lens?.at(index) });
         const frame = recordedExplanation(game, completed.entries, index, viewer, voice, lens);
         const explanations = frame ? frame.moves.map((tile, offset) => {
           const dialogue = reviewMoveDialogue(entry, move, 'explain', frame.dialogue, {
-            ...context, explicit: true, editorial: frame.editorial, explanation: { ...frame, step: offset + 1 },
+            ...context, ordinary, explicit: true, editorial: frame.editorial, explanation: { ...frame, step: offset + 1 },
           });
           return { ...dialogue, move: reviewMoveName(tile) };
         }) : [];
@@ -1512,7 +1490,7 @@ function drawReview() {
     const state = variations.entry;
     const branchMove = trial.game.index > trial.start ? trial.game.tiles[trial.game.index - 1] : null;
     const branchEntry = state?.entry;
-    const explicit = plainCoachPreview && trialExplanation?.trial === trial && trialExplanation.index === trial.game.index;
+    const explicit = trialExplanation?.trial === trial && trialExplanation.index === trial.game.index;
     const lens = editorialLens(trial.game, null, viewer, trial);
     if (explicit) {
       drawMoveGrade(branchEntry, branchMove, 'experiment-explain', { personality: pavilion.coachPersonality, trace: {} },
@@ -1527,12 +1505,16 @@ function drawReview() {
     stampReviewTile(state?.state === 'ready' ? branchEntry : null, branchMove);
     byId('board-caption').hidden = true;
   } else if (reviewFan.index === 0) {
-    const plan = detail ? null : planCoachReview(report.entries, current.tiles, current.headers, viewer, pavilion.coachPersonality);
-    const dialogue = detail?.dialogue ?? (move ? plan.messages[current.index - 1] : { events: plan.openingEvents });
-    drawMoveGrade(inspected, move, reviewBranch, dialogue,
-      { viewer, previous: current.tiles[current.index - 2], explicit: Boolean(detail),
-        editorial: detail ? detail.editorial : move && editorialLens(current, plan, viewer)?.at(current.index - 1),
-        ...(plainCoachPreview && detail && {
+    const plan = planCoachReview(report.entries, current.tiles, current.headers, viewer, pavilion.coachPersonality);
+    const index = current.index - 1;
+    const context = { viewer, previous: current.tiles[index - 1], history: current.tiles.slice(0, Math.max(0, index)) };
+    const original = move ? plan.messages[index] : { events: plan.openingEvents };
+    const editorial = move && editorialLens(current, plan, viewer)?.at(index);
+    const ordinary = detail && reviewMoveDialogue(inspected, move, null, original, { ...context, editorial });
+    drawMoveGrade(inspected, move, reviewBranch, detail?.dialogue ?? original,
+      { ...context, ordinary, explicit: Boolean(detail),
+        editorial: detail ? detail.editorial : editorial,
+        ...(detail && {
         explanation: { source: detail.source, moves: detail.moves, step: reviewStep,
           recordedExchange: detail.recordedExchange, seek: step => {
           if (presentation !== detail) return;

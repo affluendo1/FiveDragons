@@ -1,3 +1,4 @@
+import { coachingRevision } from './coach-refinement.js';
 import { DEFAULT_POSITION } from 'chess.js';
 import { displayFortune } from './fortune.js';
 import { pearlLine } from './hand.js';
@@ -34,6 +35,8 @@ function summaryLines(game, report, { viewer, voice, summary, highlights, openin
     opening && 'Opening: ' + [opening.eco, opening.name].filter(Boolean).join(' '),
     report.engine && 'Engine: ' + report.engine,
     'Coach: ' + voice + ' | Perspective: ' + ({ w: 'White', b: 'Black', both: 'Both players' })[viewer],
+    report.versions?.classification && 'Classification engine: ' + report.versions.classification,
+    report.versions?.classification?.startsWith('5.2-') && 'Coaching evidence revision: ' + coachingRevision,
     'Evaluations are from White’s perspective.',
     summary && 'Coach summary: ' + summary,
     ...report.sides.map((side, index) =>

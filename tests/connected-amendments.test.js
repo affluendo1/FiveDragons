@@ -51,11 +51,16 @@ test('Full Stockfish grading probes preserve actual root, prefix, mover and comp
 test('both independent budgets support decoy and discovery, reject unsound, routine and ambiguous alternatives', () => {
   for (const [name, label] of Object.entries({
     decoy:'Brilliant', 'other-mating-line':'Best', 'king-escape':'Miss', 'holding-net':'Blunder',
-    'double-attack':'Great', 'connected-coach/comparative':'Great', recapturable:'Best',
+    'double-attack':'Great', 'connected-coach/comparative':'Great', recapturable:'Great',
     'winning-alternative':'Best', 'analysis-benchmark':'Best', 'intelligence/nd3':'Good',
   })) for (const row of results(name)) {
     const args = replay(row);
-    assert.equal(rateLedger(...args).label, label, name);
+    const result = rateLedger(...args);
+    assert.equal(result.label, label, name);
+    if (name === 'recapturable') {
+      assert.equal(result.critical.pathway, 'important-choice');
+      assert.equal(result.resource, undefined);
+    }
     if (!['Great','Brilliant'].includes(label)) continue;
     const [meta, field] = args;
     const board = new Chess(row.fen);
@@ -68,7 +73,12 @@ test('both independent budgets support decoy and discovery, reject unsound, rout
       const lines = field.map((line,i) => i === 1 ? {...line,...changed} : line);
       assert.notEqual(rateLedger(meta,lines,null,true).label, label);
     }
-    assert.notEqual(rateLedger(meta,field.map(l=>({...l,depth:14})),null,true).label, label);
+    const shallower = rateLedger(meta,field.map(l=>({...l,depth:14})),null,true);
+    if (label === 'Brilliant') assert.notEqual(shallower.label, label);
+    else if (shallower.label === 'Great') {
+      assert.ok(['important-material', 'important-pawn-capture', 'important-choice', 'only-saving'].includes(shallower.critical.pathway));
+      assert.notEqual(shallower.resource, 'capture-and-discovered-threat');
+    }
     assert.notEqual(rateLedger(meta,field.slice(0,2),null,true,true,3).label, label);
     assert.notEqual(rateLedger(meta,field,null,true,false).label, label);
     assert.notEqual(rateLedger(meta,field,null,false).label, label);
