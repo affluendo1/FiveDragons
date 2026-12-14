@@ -12,10 +12,11 @@ import './coach-board.css';
 import './review-library.css';
 import './profile-screen.css';
 import { mountProfileHome } from './profile-screen.js';
-import { reviewLibraryScreen, reviewImporter } from './review-library-screen.js';
+import { downloadReviewPGN, reviewLibraryScreen, reviewImporter } from './review-library-screen.js';
 import { readSavedReview, findSavedReview, reviewIdentity, needsRegrade, snapshotCompatible, storeCompletedReview, touchSavedReview } from './review-library.js';
 import { ReviewVariations } from './review-variation.js';
 import releaseText from '../CHANGELOG.md?raw';
+import { version } from '../package.json';
 import { Chess } from 'chess.js';
 import { River, handStatus, tileCode } from './hand.js';
 import { FourWinds, reviewSettingsKey } from './four-winds.js';
@@ -35,10 +36,12 @@ import { tacticalEpisodes, inspectLine } from './chess-evidence.js';
 import { positionEditor } from './position-editor.js';
 import { reviewArrows } from './ledger.js';
 import { historyGrade, reviewGrade, reviewTrail } from './review-trail.js';
-import { drawMoveGrade, drawVariationNotice, drawReviewChart, drawReviewOverview, gradeBadge, editorialCoachPreview, plainCoachPreview } from './review-screen.js';
+import { drawMoveGrade, drawVariationNotice, drawReviewChart, drawReviewOverview, gradeBadge, editorialCoachPreview,
+  plainCoachPreview, reviewHighlights, reviewLineLabels, reviewMoveDialogue, reviewSummaryText } from './review-screen.js';
+import { exportReviewPGN, reviewMoveName } from './review-export.js';
 import { explainReview, lineForReview } from './coach-explain.js';
 import { explainOnPlayedBoard } from './coach-language.js';
-import { branchCoach, planCoachReview } from './coach-dialogue.js';
+import { branchCoach, coachSummary, planCoachReview } from './coach-dialogue.js';
 import { createPieceHistory } from './piece-history.js';
 
 const byId = id => document.getElementById(id);
@@ -1326,6 +1329,26 @@ function playReview() {
   }, 750);
 }
 
+function recordedExplanation(game, entries, index, viewer, voice, lens) {
+  const editorial = lens?.explain(index);
+  let data = explainReview(entries, game.tiles, game.headers, index, viewer, voice);
+  const move = game.tiles[index];
+  if (!data?.moves.length && plainCoachPreview)
+    data = { source: 'recorded', moves: [move], arrows: [], dialogue: { personality: voice } };
+  if (!data?.moves.length) return null;
+  const latestCaptures = plainCoachPreview && data.source === 'recorded' && index >= 3 &&
+    game.tiles.slice(index - 3, index + 1);
+  const recordedExchange = latestCaptures && latestCaptures[0].captured === 'q' &&
+    latestCaptures.every(move => move.captured && !move.promotion) &&
+    createPieceHistory(game.root, game.tiles.slice(0, index + 1)).recordedQueenExchangeAt(index + 1);
+  if (recordedExchange) return { ...data, recordedExchange, moves: latestCaptures, arrows: [] };
+  const usePlayedBoard = editorial || plainCoachPreview && (lens?.at(index)?.projection === 'defend-the-priest' ||
+    explainOnPlayedBoard(move, entries[index], game.tiles[index - 1]));
+  return usePlayedBoard ? { ...data, editorial, source: 'recorded', moves: [move],
+    arrows: editorial?.arrows ?? [{ code: move.lan, tone: 'best', label: 'P', role: 'Played', san: move.san }],
+  } : data;
+}
+
 function showReviewLine(branch, refreshOnly = false, step) {
   stopReplay();
   const trial = variations.active;
@@ -1340,30 +1363,16 @@ function showReviewLine(branch, refreshOnly = false, step) {
   if (!index || variations.active || !reviewReady()) return;
   const explain = branch === 'explain';
   const viewer = byId('review-side').value;
-  const plan = explain && editorialBank && planCoachReview(report.entries, game.tiles, game.headers, viewer, pavilion.coachPersonality);
-  const editorial = plan && editorialLens(game, plan, viewer)?.explain(index - 1);
-  let data = explain ? explainReview(report.entries, game.tiles, game.headers, index - 1,
-    viewer, pavilion.coachPersonality) : lineForReview(game.tiles[index-1], entry);
-  if (!data?.moves.length && explain && plainCoachPreview)
-    data = { source: 'recorded', moves: [game.tiles[index - 1]], arrows: [], dialogue: { personality: pavilion.coachPersonality } };
-  if (!data?.moves.length) return leaveReviewLine();
+  const voice = pavilion.coachPersonality;
+  const plan = explain && editorialBank && planCoachReview(report.entries, game.tiles, game.headers, viewer, voice);
+  const lens = plan ? editorialLens(game, plan, viewer) : null;
+  const frameData = explain ? recordedExplanation(game, report.entries, index - 1, viewer, voice, lens) :
+    lineForReview(game.tiles[index - 1], entry);
+  if (!frameData?.moves.length) return leaveReviewLine();
   const previousStep = plainCoachPreview && refreshOnly && presentation?.index === index && reviewBranch === branch
     ? reviewStep : undefined;
-  const latestCaptures = plainCoachPreview && explain && data.source === 'recorded' && index >= 4 &&
-    game.tiles.slice(index - 4, index);
-  const recordedExchange = latestCaptures && latestCaptures[0].captured === 'q' &&
-    latestCaptures.every(move => move.captured && !move.promotion) &&
-    createPieceHistory(game.root, game.tiles.slice(0, index)).recordedQueenExchangeAt(index);
-  const move = game.tiles[index - 1];
-  const usePlayedBoard = !recordedExchange && (editorial || explain && plainCoachPreview &&
-    (plan && editorialLens(game, plan, viewer)?.at(index - 1)?.projection === 'defend-the-priest' ||
-      explainOnPlayedBoard(move, entry, game.tiles[index - 2])));
-  const frame = presentation = { ...data, index, owner: reviewGame, ...(usePlayedBoard && {
-    editorial, source: 'recorded', moves: [move],
-    arrows: editorial?.arrows ?? [{ code: move.lan, tone: 'best', label: 'P', role: 'Played', san: move.san }],
-  }), ...(recordedExchange && {
-    recordedExchange, moves: latestCaptures, arrows: [],
-  }) };
+  const frame = presentation = { ...frameData, index, owner: reviewGame };
+  const { recordedExchange } = frame;
   reviewBranch = branch;
   const startAfterMove = explain && (frame.source !== 'alternative' || plainCoachPreview && !motionAllowed());
   reviewStep = Math.min(step ?? previousStep ?? (recordedExchange ? frame.moves.length : startAfterMove ? 1 : 0),
@@ -1394,6 +1403,7 @@ function advanceReview() {
   if (target <= index) {
     if (report.done) {
       byId('review-finish-text').textContent = 'You reached the end of the review.';
+      byId('review-export-status').textContent = '';
       byId('review-finish').showModal();
     }
     return;
@@ -1404,6 +1414,47 @@ function advanceReview() {
       seek('next');
       if (river().index >= target) stopReplay();
     }, 290);
+  }
+}
+
+async function downloadFullReview(button) {
+  if (mode !== 'review' || !reviewReady()) return;
+  const owner = reviewGame, completed = report, game = owner.game;
+  const viewer = byId('review-side').value, voice = pavilion.coachPersonality;
+  const voiceLabel = document.querySelector('[data-setting=coachPersonality] option:checked')?.textContent ?? voice;
+  const status = byId('review-export-status');
+  button.disabled = true;
+  status.textContent = 'Preparing annotated PGN…';
+  try {
+    const plan = planCoachReview(completed.entries, game.tiles, game.headers, viewer, voice);
+    const lens = editorialLens(game, plan, viewer);
+    const pgn = await exportReviewPGN(game, completed, {
+      version, viewer, voice: voiceLabel, openingEvents: plan.openingEvents,
+      summary: reviewSummaryText(coachSummary(completed.entries, game.headers, game.tiles, voice)),
+      highlights: reviewHighlights(completed, game.tiles, viewer, voice),
+      commentary(index) {
+        if (owner !== reviewGame || completed !== report) throw Error('Review changed');
+        const move = game.tiles[index], entry = completed.entries[index];
+        const context = { viewer, previous: game.tiles[index - 1] };
+        const ordinary = reviewMoveDialogue(entry, move, null, plan.messages[index],
+          { ...context, editorial: lens?.at(index) });
+        const frame = recordedExplanation(game, completed.entries, index, viewer, voice, lens);
+        const explanations = frame ? frame.moves.map((tile, offset) => {
+          const dialogue = reviewMoveDialogue(entry, move, 'explain', frame.dialogue, {
+            ...context, explicit: true, editorial: frame.editorial, explanation: { ...frame, step: offset + 1 },
+          });
+          return { ...dialogue, move: reviewMoveName(tile) };
+        }) : [];
+        return { ordinary, explanations, explainLabel: frame && reviewLineLabels[frame.source], explainMoves: frame?.moves };
+      },
+    });
+    if (owner !== reviewGame || completed !== report) return;
+    downloadReviewPGN(pgn, 'bestmove-full-review.pgn');
+    status.textContent = 'Annotated PGN download requested.';
+  } catch {
+    if (owner === reviewGame) status.textContent = 'The review could not be exported. Try again.';
+  } finally {
+    button.disabled = false;
   }
 }
 
@@ -1959,6 +2010,7 @@ document.addEventListener('click', event => {
     setPavilion('flipped', button.dataset.side === 'b');
     startReview();
   }
+  if (action === 'review-export') downloadFullReview(button);
   if (action === 'review-summary') { button.closest('dialog')?.close(); reviewFan.select(2, false); }
   if (action === 'review-stop') {
     fourWinds.controller?.abort();

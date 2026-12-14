@@ -420,7 +420,11 @@
   <dialog id="review-finish"><div class="dialog-shell">
     <div class="dialog-header"><h2>Review complete</h2><button type="button" class="icon-button" data-action="close" aria-label="Close review completion"><span data-icon="close"></span></button></div>
     <div id="review-finish-text"></div>
-    <div class="dialog-actions"><button type="button" class="button primary" data-action="review-summary">Return to summary</button></div>
+    <div id="review-export-status" role="status"></div>
+    <div class="dialog-actions">
+      <button type="button" class="button" data-action="review-export">Export full review (PGN)</button>
+      <button type="button" class="button primary" data-action="review-summary">Return to summary</button>
+    </div>
   </div></dialog>
   <dialog id="history-dialog"><div class="dialog-shell">
     <div class="dialog-header"><h2>Move history</h2><button class="icon-button" type="button" data-action="close" aria-label="Close move history"><span data-icon="close"></span></button></div>
