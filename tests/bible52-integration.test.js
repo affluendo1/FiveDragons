@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Chess } from 'chess.js';
 import { bible52Projections, createEditorial52Session } from '../pavilion/coach-editorial52.js';
+import { endingEvidence } from '../pavilion/coach-v3-facts.js';
 import { approveBible52 } from '../scripts/bible52-approval.mjs';
 import { exchangeSha, proposeBible52 } from '../scripts/bible52-integration.mjs';
 
@@ -43,4 +44,16 @@ test('the queen-and-bishop mate routes through personality-specific pairs and re
   const silence = createEditorial52Session(proposal.packet, { ...context, messages:[{ silent:true }], voice:'analytical' });
   assert.equal(silence.at(0), null);
   assert.equal(silence.explain(0), null);
+});
+
+test('an abandoned game keeps the searched mating finish hypothetical', () => {
+  const move = new Chess('r1b1r1k1/ppN2ppp/q7/8/P7/5P2/1P1B2PP/R2n2KR b - - 0 18').move('Qb6+');
+  const ending = endingEvidence(move, { Result:'0-1', Termination:'Black won - game abandoned' });
+  assert.equal(ending.fields.terminationReason, 'abandonment');
+  const entry = { label:'Best', matched:true, move:move.san, color:move.color,
+    played:{ depth:18, score:{ type:'mate',value:3 }, pv:['a6b6','d2e3','b6e3','g1f1','e3f2'] }};
+  const [mate] = bible52Projections(move, entry, [], undefined, { recordEnding:ending.fields }, 'both');
+  assert.equal(mate.route, 'sampled-mate-abandonment');
+  assert.match(mate.args.conditional_payoff_clause, /^In the searched line, Black mates in 3/u);
+  assert.match(mate.args.finish_clause, /record lists abandonment/u);
 });

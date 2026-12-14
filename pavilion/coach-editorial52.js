@@ -25,8 +25,8 @@ export const bible52Routes = [...namedMates, 'named-queen-bishop-mate-guard', 'n
   'sampled-mate','sampled-mate-abandonment'];
 
 const describeMove = move => side(move.color) + (move.isKingsideCastle() || move.isQueensideCastle() ? ' castles' :
-  ' moves the ' + roles[move.piece] + (move.captured ? ' to take a ' + roles[move.captured] : '')) +
-  (/[+#]$/u.test(move.san) ? ' and gives check' : '');
+  move.captured ? ' takes a ' + roles[move.captured] + ' with the ' + roles[move.piece] :
+  /[+#]$/u.test(move.san) ? ' gives check by moving the ' + roles[move.piece] : ' moves the ' + roles[move.piece]);
 const samplePayoff = (balance, color) => (balance ? side(balance > 0 ? color : other(color)) + ' gains ' +
   Math.abs(balance) + ' material ' + (Math.abs(balance) === 1 ? 'point' : 'points') :
   'neither player gains material') + ' within this exchange';
@@ -35,6 +35,11 @@ function replyClause(reply) {
   if (!reply) return null;
   return reply.captured ? side(reply.color) + ' can take the ' + roles[reply.captured] + ' with a ' + roles[reply.piece] :
     'One possible reply is that ' + describeMove(reply);
+}
+
+function sampleActions(line, first) {
+  const captures = line.steps.slice(first + 1).filter(step => step.move.captured).slice(0, 3);
+  return [describeMove(line.steps[first].move), ...captures.map(step => describeMove(step.move))].join(', then ');
 }
 
 export function bible52Projections(move, entry, prefix, following, message, viewer) {
@@ -121,11 +126,11 @@ function project(move, entry, f, message, viewer) {
         conditional_payoff_clause: 'If the rook is recaptured, ' + samplePayoff(-4, move.color) });
     }
     if (c?.materialContrast && reply) {
-      const args = { conditional_reply_clause: 'In the preferred sample, ' + describeMove(comparison.alternative),
+      const args = { conditional_reply_clause: 'In the preferred sample, ' + sampleActions(c.preferredLine, 0),
         conditional_payoff_clause: 'In the preferred sample, ' + samplePayoff(c.preferredLine.material, move.color) +
           ', while in the played sample ' + samplePayoff(c.playedLine.material, move.color) };
       if (c.playedLine.steps[1].check) add('bounded-check-exchange', { ...args,
-        conditional_reply_clause: 'In the played sample, ' + side(reply.color) + ' gives check' });
+        conditional_reply_clause: 'In the played sample, ' + sampleActions(c.playedLine, 1) });
       add('bounded-comparison', args);
     } else if (reply?.captured && c?.playedLine.material <= -2 && !c.playedLine.recapture && c.preferredLine.recapture &&
         c.playedLine.steps.filter(s => s.move.captured).length >= 3) {
@@ -140,14 +145,22 @@ function project(move, entry, f, message, viewer) {
   }
   if (adverse.has(entry?.label)) return projections;
   if (fork && discoveredCheck) {
+    const combined = phrase(discoveredCheck.attackers[0]) + ' gives check while ' +
+      piece + ' attacks ' + list.format(fork.targets.map(phrase));
     const witness = checkedEntry && entry.label === 'Great' && path === 'forcing-tactical-conversion' &&
       replayContinuation(move.before, entry.played.pv, 4);
     const take = witness?.steps?.[2]?.move;
-    if (take?.captured === 'q' && take.from === move.to && witness.material >= 5)
-      add('forcing-tactical-conversion', { conditional_reply_clause: 'In the searched sample, ' +
-        describeMove(witness.steps[1].move), conditional_payoff_clause: 'The attacking ' + roles[move.piece] + ' can then take the queen' });
-    add('fork-check', { verified_observation_clause: phrase(discoveredCheck.attackers[0]) + ' gives check while ' +
-      piece + ' attacks ' + list.format(fork.targets.map(phrase)) });
+    if (take?.captured === 'q' && take.from === move.to && witness.material >= 5) {
+      const reply = 'The check has to be answered first. In the searched sample, ' + describeMove(witness.steps[1].move);
+      const payoff = 'The attacking ' + roles[move.piece] + ' can then take the queen';
+      add('forcing-tactical-conversion', {
+        verified_observation_clause: combined,
+        conditional_reply_clause: combined + '. ' + reply,
+        conditional_payoff_clause: message?.personality === 'enthusiastic' ? reply + '. ' + payoff :
+          message?.personality === 'uninterested' ? combined + '. ' + reply + '. ' + payoff : payoff,
+      });
+    }
+    add('fork-check', { verified_observation_clause: combined });
   }
   if (discoveredCheck && move.captured === 'q') add('capture-discovered-check',
     { verified_observation_clause: phrase(discoveredCheck.attackers[0]) + ' is the piece giving check' });
