@@ -8,8 +8,8 @@ import { approveEditorialRelease, proposeEditorialRelease } from '../scripts/bib
 import { installedEditorialBank } from '../pavilion/coach-editorial-installation.js';
 
 const { version } = JSON.parse(readFileSync('package.json'));
-if (version.startsWith('2.1.2-')) {
-  test('the 2.1.2 engineering branch cannot install the 2.1.1 approvals', () => {
+if (/^2\.1\.2(?:-|$)/u.test(version)) {
+  test('2.1.2 cannot install the 2.1.1 approvals', () => {
     const policy = JSON.parse(readFileSync('release/policy.json'));
     assert.throws(() => approveEditorialRelease(policy), /Changed source or implementation/);
     assert.equal(installedEditorialBank, undefined);

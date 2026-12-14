@@ -57,3 +57,11 @@ test('an abandoned game keeps the searched mating finish hypothetical', () => {
   assert.match(mate.args.conditional_payoff_clause, /^In the searched line, Black mates in 3/u);
   assert.match(mate.args.finish_clause, /record lists abandonment/u);
 });
+
+test('suffocation wording is held when the checking knight also covers an unblocked escape', () => {
+  const board = new Chess('4Bbkb/6r1/8/3N4/8/8/8/K7 w - - 0 1');
+  const move = board.move('Nf6#');
+  assert.ok(board.isCheckmate());
+  assert.ok(!bible52Projections(move, { label:'Best' }, [], undefined, {}, 'both')
+    .some(row => row.route === 'named-suffocation-mate'));
+});

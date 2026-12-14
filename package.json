@@ -1,6 +1,6 @@
 {
   "name": "five-dragons",
-  "version": "2.1.2-dev.2",
+  "version": "2.1.2",
   "private": true,
   "type": "module",
   "scripts": {

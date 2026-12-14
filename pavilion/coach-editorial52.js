@@ -3,6 +3,7 @@ import { createEditorialSession, interpolateEditorial } from './coach-editorial.
 import { refinementFacts, refinementCopy } from './coach-refinement.js';
 import { replayContinuation } from './continuation-evidence.js';
 import { coachPiecePhrase } from './coach-semantics.js';
+import { endingEvidence } from './coach-v3-facts.js';
 import { reliable } from './decision-proof.js';
 
 const roles = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
@@ -72,6 +73,7 @@ function project(move, entry, f, message, viewer) {
     const captures = color => list.format(recordedExchange.steps.filter(s => s.move.color === color)
       .map(s => 'a ' + roles[s.move.captured]));
     const delta = recordedExchange.actor === move.color ? recordedExchange.material : -recordedExchange.material;
+    if (delta > 0 && adverse.has(entry?.label)) return projections;
     const args = { prior_event_clause: 'White took ' + captures('w') + ', while Black took ' + captures('b'),
       actual_payoff_clause: samplePayoff(delta, move.color) };
     const mine = recordedExchange.steps.filter(s => s.move.color === move.color).map(s => s.move.captured).join('');
@@ -119,8 +121,8 @@ function project(move, entry, f, message, viewer) {
   if (checkedEntry && adverse.has(entry?.label) && comparison) {
     const c = comparison.continuation;
     const reply = c?.playedLine.steps[1]?.move, answer = c?.playedLine.steps[2]?.move;
-    if (move.piece === 'q' && reply?.piece === 'r' && reply.captured === 'q' && reply.to === move.to &&
-        answer?.captured === 'r' && answer.to === move.to && !new Chess(answer.after).moves({verbose:true})
+    if (move.piece === 'q' && !move.captured && reply?.piece === 'r' && reply.captured === 'q' && reply.to === move.to &&
+        answer?.captured === 'r' && !answer.promotion && answer.to === move.to && !new Chess(answer.after).moves({verbose:true})
           .some(next => next.to === answer.to && next.captured)) {
       add('queen-for-rook', { conditional_reply_clause: replyClause(reply),
         conditional_payoff_clause: 'If the rook is recaptured, ' + samplePayoff(-4, move.color) });
@@ -194,7 +196,7 @@ function project(move, entry, f, message, viewer) {
 // new routes must have an exact compatible ordinary/Explain pair.
 export function createEditorial52Session(packet, context) {
   const legacy = createEditorialSession(packet, context);
-  const { moves, entries, messages, viewer, voice, recordedThrough = moves.length } = context;
+  const { moves, entries, messages, headers, viewer, voice, recordedThrough = moves.length } = context;
   const groups = new Map(packet.newGroups.map(group => [group.route, group]));
   const selected = [];
   const facts = [];
@@ -204,7 +206,9 @@ export function createEditorial52Session(packet, context) {
   }
   const normal = text => text.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/gu, ' ').trim();
   function choose(index) {
-    const move = moves[index], entry = entries[index], message = messages[index];
+    const move = moves[index], entry = entries[index], original = messages[index];
+    const message = original && headers && index + 1 === moves.length && moves.length === recordedThrough ?
+      { ...original, recordEnding:endingEvidence(move, headers).fields } : original;
     if (!move || index >= recordedThrough || !message || message.silent || message.absence ||
         entry?.label === 'Unrated' || !['both','w','b'].includes(viewer)) return null;
     for (const {route, args} of project(move, entry, factsAt(index), message, viewer)) {

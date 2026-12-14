@@ -159,7 +159,8 @@ function editorialLens(game, plan, viewer, trial) {
   const messages = trial ? game.tiles.map((_, i) => i < trial.start ? null : { personality: voice }) : plan.messages;
   try {
     const session = editorialBank.createEditorialSession(editorialBank.packet,
-      { root: game.root, moves: game.tiles, entries, messages, viewer, voice, recordedThrough: trial?.rootIndex ?? game.tiles.length });
+      { root: game.root, moves: game.tiles, entries, messages, headers: game.headers, viewer, voice,
+        recordedThrough: trial?.rootIndex ?? game.tiles.length });
     editorialLenses.set(key, { moves: game.tiles, viewer, voice, entry: trial ? variations.entry : report.entries, session });
     return session;
   } catch { return null; }

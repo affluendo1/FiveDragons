@@ -134,7 +134,7 @@ export function matingGeometry(hand, king, checkers, pieces) {
   }
   if (checker.type === 'n' && neighbors.filter(blocked).length >= 2) {
     const bishop = attackers.find(piece => piece.type === 'b' && flight(piece).length &&
-      neighbors.every(square => blocked(square) || guarded(checker, square) || guarded(piece, square)));
+      neighbors.every(square => blocked(square) || guarded(piece, square)));
     if (bishop) return outcome('suffocation-mate', 'Suffocation mate',
       'The knight delivers check. The bishop covers the open exits and the king’s own pieces block the rest.',
       bishop, [...flight(bishop), ...neighbors.filter(blocked)]);

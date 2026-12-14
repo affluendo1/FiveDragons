@@ -1,5 +1,12 @@
 # Release notes
 
+## Tactical Review · 2.1.2
+
+- Grading 5.2 recognises more significant choices as Great, including some check evasions and tactical conversions in winning positions. Miss distinguishes an opportunity that slipped away from a move that creates a decisive new loss.
+- Bible 5.2 connects ordinary commentary and Explain across the four coaches. When comparative search supports it, Explain can follow a check through the resulting captures and compare the exchanges in the two lines.
+- Game Review distinguishes a tactic's geometry from what works in play, then connects a recorded capture to the earlier setup. Same-square exchanges are counted once when the exchange concludes.
+- The coach can explain passed-pawn progress, promotion and verified mating patterns. Sampled mating lines remain separate from the game's actual termination in the full-review PGN export.
+
 ## Full Review Export · 2.1.1
 
 - Choose **Export full review (PGN)** when you finish Game Review. The download includes the recorded game, every move classification and evaluation, the game summary and accuracy breakdown, and the current coach’s comments and Explain detail. The export includes both players’ moves even when you reviewed a filtered selection.
