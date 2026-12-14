@@ -2,7 +2,7 @@
 
 ## BestMove Chess 2.1.0
 
-The Connected Coach candidate adds 80 Defend the Priest acknowledgements, guarded bishop support, expressive Explain and the 5.1 Brilliant, Great and Catastrophe changes. The development candidate provides notation-free ordinary coaching linked to Explain, four deterministic personalities, progressive Spectrum, stable desktop review, annotated PGN clocks and saved-review reuse. Publication awaits authenticated independent approval of the exact Bible 5.1 inventory and verification of the resulting protected build. See the [2.1 release ledger](docs/release-readiness-2.1.md), [publication process](docs/release-2.1-publication.md) and [original 2.1 roadmap](docs/ROADMAP-2.1.md).
+The reviewed Connected Coach candidate retains 79 of 80 Defend the Priest acknowledgements, guarded bishop support, expressive Explain and the 5.1 Brilliant, Great and Catastrophe changes. The development candidate provides notation-free ordinary coaching linked to Explain, four deterministic personalities, progressive Spectrum, stable desktop review, annotated PGN clocks and saved-review reuse. Publication awaits authenticated independent approval of the exact Bible 5.1 inventory and verification of the resulting protected build. See the [2.1 release ledger](docs/release-readiness-2.1.md), [publication process](docs/release-2.1-publication.md) and [original 2.1 roadmap](docs/ROADMAP-2.1.md).
 
 ## BestMove Chess 2.2
 

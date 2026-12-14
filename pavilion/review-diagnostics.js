@@ -1,6 +1,6 @@
 import { hash32 } from './coach-timeline.js';
 
-const enabled = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('review-debug') === '1';
+const enabled = import.meta.env?.DEV === true && typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('review-debug') === '1';
 
 // Local, opt-in diagnostic data. No headers, full move history, URLs, PGNs or network output.
 export const reviewDiagnostics = enabled ? createReviewDiagnostics() : null;

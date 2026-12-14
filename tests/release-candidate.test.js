@@ -28,7 +28,7 @@ import {signature,similar} from '../pavilion/coach-diversity.js';
 
 test('nominations bind wording, use, reviewed bytes and fixtures, with no default authorisation',()=>{
   const packet = JSON.parse(readFileSync('docs/release/recommendations.json'));
-  const policy = JSON.parse(readFileSync('release/policy.json'));
+  const policy = JSON.parse(readFileSync('release/2.0.0-policy.json'));
   assert.equal(packet.packageHash,digest(JSON.stringify(packet.identity)));
   assert.equal(packet.packageHash,policy.packageHash);
   assert.equal(policy.packageHash,'74e664c06f0a95bfe3717615f8deefd85d31a75a8beb824751afc19615fcf8c2');

@@ -78,3 +78,19 @@ test('neither the prior 880-row identity nor a single stale association can acti
       /Invalid Connected Coach authorisation/);
   }
 });
+
+test('installed production inventory matches the authenticated reduction and rejects 2.0 receipts', () => {
+  const approved = JSON.parse(readFileSync('release/policy.json'));
+  const previous = JSON.parse(readFileSync('release/2.0.0-policy.json'));
+  assert.throws(() => approveEditorialRelease(previous), /stale/);
+  assert.equal(approved.authentication.url, 'https://github.com/affluendo1/FiveDragons/pull/1#issuecomment-7682229445');
+  assert.equal(approved.authentication.login, 'affluendo1');
+  assert.ok(approved.authentication.body.includes(catalogueFingerprint));
+  assert.deepEqual(approved.authorisations, identity.rows.map(row => ({
+    ...row, reviewer: decision.reviewer, date: decision.date,
+  })));
+  const bank = approveEditorialRelease(approved);
+  assert.equal(bank.activation, 'approved');
+  assert.equal(bank.catalogueFingerprint, catalogueFingerprint);
+  for (const id of decision.excludedIds) assert.ok(!JSON.stringify(bank).includes(id));
+});
