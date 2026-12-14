@@ -50,3 +50,21 @@ export function compareContinuations(fen, preferred, played) {
   return { preferredLine, playedLine, width, difference,
     materialContrast: difference >= 2 && !preferredLine.recapture && !playedLine.recapture };
 }
+
+// Credit the maximal uninterrupted capture chain once, on its closing ply.
+export function recordedSquareExchange(history, move, following) {
+  if (!move.captured || move.promotion || move.isEnPassant() ||
+      following?.captured && following.to === move.to) return null;
+  const chain = [move];
+  for (let index = history.length - 1; index >= 0; index--) {
+    const previous = history[index];
+    if (!previous.captured || previous.to !== move.to) break;
+    if (previous.promotion || previous.isEnPassant() || previous.after !== chain[0].before || chain.length === limit) return null;
+    chain.unshift(previous);
+  }
+  if (chain.length < 2) return null;
+  const replay = replayContinuation(chain[0].before, chain.map(step => step.lan));
+  if (!replay || replay.recapture || replay.steps.some(({ move: actual }, i) =>
+    actual.before !== chain[i].before || actual.after !== chain[i].after || actual.captured !== chain[i].captured)) return null;
+  return { ...replay, actor: chain[0].color, scope: 'recorded' };
+}

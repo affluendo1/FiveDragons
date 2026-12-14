@@ -226,7 +226,7 @@ export function recordedExplanation(game, entries, index, viewer, voice, lens) {
     latestCaptures.every(tile => tile.captured && !tile.promotion) &&
     createPieceHistory(game.root, game.tiles.slice(0, index + 1)).recordedQueenExchangeAt(index + 1);
   if (recordedExchange) return { ...data, recordedExchange, moves: latestCaptures, arrows: [] };
-  const facts = refinementFacts(move, entries[index], game.tiles.slice(0, index));
+  const facts = refinementFacts(move, entries[index], game.tiles.slice(0, index), game.tiles[index + 1]);
   const copy = refinementCopy(move, entries[index], facts, viewer, voice);
   const demo = !editorial && refinementDemo(move, facts, entries[index]);
   if (demo) return { ...data, ...demo, arrows: [] };
@@ -271,7 +271,7 @@ export function reviewMoveDialogue(entry, move, preview, dialogue, context) {
   const shown = explanation?.moves[explanation.step - 1];
   const anchor = explanation?.source === 'alternative' ? Boolean(shown) && explanation.step === 1 :
     shown?.before === move.before && shown?.lan === move.lan;
-  const copy = refinementCopy(move, entry, refinementFacts(move, entry, context?.history), context?.viewer, dialogue.personality);
+  const copy = refinementCopy(move, entry, refinementFacts(move, entry, context?.history, context?.following), context?.viewer, dialogue.personality);
   const previousOrdinary = context?.ordinary;
   let text = dialogue.text;
   let kind, semanticQuality;

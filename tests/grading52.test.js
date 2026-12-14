@@ -166,3 +166,49 @@ test('verification retains its cap and reserves comparisons without displacing m
   assert.equal(verified.length, 8);
   assert.deepEqual(verified.slice(0,3).map(row => row.index), [0,31,30]);
 });
+
+test('recorded forks, exchanges, and the conditional rook payoff preserve their scope', () => {
+  const game = (fen, codes) => {
+    const board = new Chess(fen);
+    return codes.map(code => board.move(code));
+  };
+  const verify = (moves, expected) => {
+    for (let index = 0; index < moves.length; index++) {
+      const facts = refinementFacts(moves[index], {}, moves.slice(0, index), moves[index + 1]);
+      if (index < moves.length - 1) assert.equal(facts.recordedExchange, null);
+      else {
+        const exchange = facts.recordedExchange;
+        assert.equal(exchange.scope, 'recorded');
+        assert.equal(exchange.actor === 'w' ? exchange.material : -exchange.material, expected);
+        assert.equal(refinementCopy(moves[index], {}, facts, 'both', 'analytical').kind, 'recorded-square-exchange');
+      }
+    }
+  };
+  const fork = game('rnbqk2r/pppp1ppp/3n4/4N3/2B5/2P5/P1PP1PPP/R1BQK2R w KQkq - 2 7',
+    ['e5f7','d6f7','c4f7','e8f7']);
+  const entry = { played: line(1, -400, 'e5f7', 'd8e7') };
+  const facts = refinementFacts(fork[0], entry, [], fork[1]);
+  assert.equal(facts.forkCapture.lan, 'd6f7');
+  const explanation = refinementCopy(fork[0], entry, facts, 'both', 'analytical');
+  assert.match(explanation.explain, /In the game, Black took.*knight/);
+  assert.match(explanation.explain, /different reply, a queen check/);
+  verify(fork, -2);
+  verify(game('r1bqr1k1/pppp2pp/8/n7/3P4/B1P5/P1P1QPPP/R3R1K1 b - - 2 13',
+    ['e8e2','e1e2']), -4);
+  const rook = game('r1bq2k1/pppp2pp/8/8/3P4/n1P5/P1P1RPPP/4R1K1 w - - 0 16',
+    ['e2e8','d8e8','e1e8']);
+  const resource = refinementFacts(rook[0], {}, [], rook[1]);
+  assert.equal(resource.rookForQueen, true);
+  assert.match(refinementCopy(rook[0], {}, resource, 'both', 'analytical').explain, /^If the queen takes/);
+  assert.equal(refinementFacts(rook[0], {}, []).rookForQueen, false);
+  verify(rook, 4);
+});
+
+test('queen and bishop geometry supplies a named mate explanation', () => {
+  const move = new Chess('8/p1p2k1p/3pb2P/8/7K/8/n7/6q1 b - - 5 39').move('Qg4#');
+  const facts = refinementFacts(move, {});
+  assert.equal(facts.mate.id, 'queen-bishop-mate');
+  const copy = refinementCopy(move, {}, facts, 'both', 'analytical');
+  assert.match(copy.ordinary, /Queen-and-bishop/);
+  assert.match(copy.explain, /bishop protects the checking queen/);
+});

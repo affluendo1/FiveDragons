@@ -2,7 +2,7 @@ import { Chess } from 'chess.js';
 import { inspectMove } from './chess-evidence.js';
 import { coachPiecePhrase } from './coach-semantics.js';
 import { legalLine, reliable } from './decision-proof.js';
-import { compareContinuations, replayContinuation, immediateRecapture } from './continuation-evidence.js';
+import { compareContinuations, replayContinuation, immediateRecapture, recordedSquareExchange } from './continuation-evidence.js';
 import { fortuneValue } from './fortune.js';
 
 export const coachingRevision = '2.1.2-bounded-evidence';
@@ -96,7 +96,7 @@ function matingSample(move, entry) {
   return { ...sample, distance: Math.abs(line.score.value), winner: last.color };
 }
 
-export function refinementFacts(move, entry, history = []) {
+export function refinementFacts(move, entry, history = [], following) {
   if (!move) return {};
   const board = boardFacts(move);
   if (!board) return {};
@@ -113,6 +113,14 @@ export function refinementFacts(move, entry, history = []) {
       ['verified', 'bounded'].includes(event.status) && event.motifs?.includes('fork') && event.material >= 2))
     ? { ...candidateFork, targets: forkTargets } : null;
   const discoveredAttack = motifs.find(fact => fact.id === 'discovered-attack' && fact.targets[0]?.type === 'q');
+  const recordedReply = following?.before === move.after &&
+    replayContinuation(move.before, [move.lan, following.lan])?.steps[1]?.move;
+  const forkCapture = fork && recordedReply?.to === move.to && recordedReply.captured === move.piece ?
+    recordedReply : null;
+  const queenTakesRook = move.piece === 'r' && move.san.endsWith('+') && !move.captured &&
+    recordedReply?.piece === 'q' && recordedReply.captured === 'r' && recordedReply.to === move.to;
+  const rookReply = queenTakesRook && immediateRecapture(recordedReply);
+  const rookForQueen = rookReply?.piece === 'r' && rookReply.captured === 'q' && !immediateRecapture(rookReply);
   const comparison = (move.promotion || adverse.has(entry?.label) || entry?.critical?.pathway) ?
     compareCoachingRoots(move, entry) : null;
   const promotable = move.promotion && { role: move.promotion, alternatives: promotions(move, comparison) };
@@ -154,7 +162,7 @@ export function refinementFacts(move, entry, history = []) {
     event.continuation?.every((code, index) =>
       (history[event.continuedFrom - 1 + index] ?? move).lan === code));
   return { mate, pairedMate, fork, discoveredCheck, discoveredAttack, promotion: promotable, development, bishopDiagonal, conversion, advance,
-    comparison, previous: history.at(-1)?.after === move.before ? history.at(-1) : null,
+    comparison, forkCapture, rookForQueen, recordedExchange: recordedSquareExchange(history, move, following), previous: history.at(-1)?.after === move.before ? history.at(-1) : null,
     continued: joint, payoff: recordedForkPayoff(move, history),
     matingSample: matingSample(move, entry ?? {}), significance: mate ? 'finish' : fork || discoveredCheck || move.captured === 'q' ? 'major-tactic' :
       ['Brilliant', 'Great', 'Miss', 'Blunder', 'Catastrophe'].includes(entry?.label) ? 'critical' : promotable ? 'conversion' : 'routine' };
@@ -208,6 +216,7 @@ function boundedContrast(move, comparison) {
 }
 
 export function refinementDemo(move, facts, entry) {
+  if (facts.forkCapture || facts.rookForQueen || facts.recordedExchange) return null;
   return facts.matingSample ? { source: 'illustration', moves: facts.matingSample.steps.map(step => step.move) } :
     adverse.has(entry?.label) && boundedContrast(move, facts.comparison);
 }
@@ -251,6 +260,32 @@ export function refinementCopy(move, entry, facts, viewer, voice) {
     const protection = facts.pairedMate && !/protects the queen/u.test(mate.explanation) ?
       ' The knight also protects the checking queen.' : '';
     return result('named-mate', lead + mate.headline + '.', mate.explanation + protection, true);
+  }
+  if (facts.forkCapture && !facts.rookForQueen) {
+    const reply = facts.forkCapture;
+    const targets = group.format(fork.targets.map(target => piece(target, move, viewer)));
+    const engineReply = entry?.played?.pv?.[0] === move.lan && !entry.played.partial && reliable(entry.played, 12) &&
+      replayContinuation(move.before, entry.played.pv, 2)?.steps[1];
+    const separate = engineReply && engineReply.move.lan !== reply.lan && engineReply.check &&
+      engineReply.move.piece === 'q' ? ' The searched continuation shows a different reply, a queen check.' : '';
+    return result('capturable-fork', upper(mover(move, viewer)) + ' attacks ' + targets + ', but the fork can be answered.',
+      'In the game, ' + side(reply.color) + ' took the forking piece with a ' + roles[reply.piece] +
+      ' before it could take either target.' + separate, true);
+  }
+  if (facts.rookForQueen) return result('conditional-rook-for-queen',
+    'The rook check sets up a possible material trade.',
+    'If the queen takes the checking rook, the remaining rook can take the queen. That gains four points in this exchange.', true);
+  if (facts.recordedExchange) {
+    const { actor, steps, material } = facts.recordedExchange;
+    const white = actor === 'w' ? material : -material;
+    if (white) {
+      const captures = color => group.format(steps.filter(step => step.move.color === color)
+        .map(step => capturedPiece(step.move)));
+      const winner = white > 0 ? 'White' : 'Black';
+      const detail = 'White took ' + captures('w') + '. Black took ' + captures('b') +
+        '. ' + winner + ' gained ' + Math.abs(white) + ' points of material in this exchange.';
+      return result('recorded-square-exchange', winner + ' comes out ahead in the exchange.', detail, true);
+    }
   }
   if (promotion) {
     const type = roles[promotion.role], alternatives = promotion.alternatives;

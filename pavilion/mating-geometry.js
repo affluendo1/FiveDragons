@@ -159,9 +159,10 @@ export function matingGeometry(hand, king, checkers, pieces) {
           blocked(square) || guarded(checker, square) || guarded(piece, square)));
       if (partner) {
         const name = type === 'n' ? 'knight' : 'bishop';
+        const escapes = flight(partner).filter(square => square !== checker.square);
         return outcome('queen-' + name + '-mate', 'Queen-and-' + name + ' checkmate',
           'The queen gives check while the ' + name + ' ' +
-          (flight(partner).length ? 'covers an escape square.' : 'protects the checking queen.'), partner, flight(partner));
+          (escapes.length ? 'covers an escape square.' : 'protects the checking queen.'), partner, escapes);
       }
     }
   }

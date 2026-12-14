@@ -1413,7 +1413,7 @@ async function downloadFullReview(button) {
       commentary(index) {
         if (owner !== reviewGame || completed !== report) throw Error('Review changed');
         const move = game.tiles[index], entry = completed.entries[index];
-        const context = { viewer, previous: game.tiles[index - 1], history: game.tiles.slice(0, index) };
+        const context = { viewer, previous: game.tiles[index - 1], history: game.tiles.slice(0, index), following: game.tiles[index + 1] };
         const ordinary = reviewMoveDialogue(entry, move, null, plan.messages[index],
           { ...context, editorial: lens?.at(index) });
         const frame = recordedExplanation(game, completed.entries, index, viewer, voice, lens);
@@ -1507,7 +1507,7 @@ function drawReview() {
   } else if (reviewFan.index === 0) {
     const plan = planCoachReview(report.entries, current.tiles, current.headers, viewer, pavilion.coachPersonality);
     const index = current.index - 1;
-    const context = { viewer, previous: current.tiles[index - 1], history: current.tiles.slice(0, Math.max(0, index)) };
+    const context = { viewer, previous: current.tiles[index - 1], history: current.tiles.slice(0, Math.max(0, index)), following: current.tiles[index + 1] };
     const original = move ? plan.messages[index] : { events: plan.openingEvents };
     const editorial = move && editorialLens(current, plan, viewer)?.at(index);
     const ordinary = detail && reviewMoveDialogue(inspected, move, null, original, { ...context, editorial });

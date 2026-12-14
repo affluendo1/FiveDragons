@@ -26,7 +26,8 @@ const earlier = priorPath && (await import(resolve(priorPath, 'pavilion/ledger-p
 const earlierScreen = priorPath && await import(resolve(priorPath, 'pavilion/review-screen.js'));
 const earlierPlan = priorPath && (await import(resolve(priorPath, 'pavilion/coach-dialogue.js'))).planCoachReview;
 const supplementFile = process.env.BESTMOVE_SUPPLEMENT;
-const scoreSets = [scoreFile, extraFile, supplementFile].filter(Boolean).map(file => JSON.parse(readFileSync(file)));
+const additionalFile = process.env.BESTMOVE_ADDITIONAL_HOLDOUT;
+const scoreSets = [scoreFile, extraFile, supplementFile, additionalFile].filter(Boolean).map(file => JSON.parse(readFileSync(file)));
 const rows = scoreSets.flatMap(set => set.rows);
 const captured = (file, name) => {
   const game = River.fromPGN(readFileSync(file, 'utf8'));
@@ -53,7 +54,8 @@ const captured = (file, name) => {
 };
 const groups = inputs.map(arg => captured(arg.slice(arg.indexOf('=') + 1), arg.slice(0, arg.indexOf('='))));
 const frozen = names.map(name => ({ name, inputs: review(name, false, production, (entries) => ({ entries })).inputs.filter(Boolean) }));
-const supplied = groups.filter(group => !group.name.startsWith('holdout-'));
+const additional = groups.find(group => group.name === 'owner-holdout');
+const supplied = groups.filter(group => group !== additional && !group.name.startsWith('holdout-'));
 const outside = groups.filter(group => group.name.startsWith('holdout-'));
 function sharesGamePrefix(candidate, reference) {
   const first = candidate.game.tiles, second = reference.game.tiles;
@@ -123,7 +125,7 @@ function coaching({ name, game, inputs }) {
     const normal = text => text?.toLowerCase().replace(/[^\p{L}\d ]/gu, '').replace(/\s+/gu, ' ').trim();
     for (const [index, move] of game.tiles.entries()) {
       const entry = run.entries[index];
-      const context = { viewer, previous: game.tiles[index - 1], history: game.tiles.slice(0, index) };
+      const context = { viewer, previous: game.tiles[index - 1], history: game.tiles.slice(0, index), following: game.tiles[index + 1] };
       const ordinary = dialogueFor(entry, move, null, plan.messages[index], context);
       const frame = frameFor(game, run.entries, index, viewer, voice, null);
       const notes = frame.moves.map((tile, i) => dialogueFor(entry, move, 'explain', frame.dialogue,
@@ -160,7 +162,7 @@ function coaching({ name, game, inputs }) {
     return { ...summary, examples };
   };
   const voices = ['enthusiastic','uninterested-but-interested','analytical','uninterested'];
-  const viewers = name === 'supplement' ? ['both','w','b'] : ['both'];
+  const viewers = ['supplement','owner-holdout'].includes(name) ? ['both','w','b'] : ['both'];
   const renders = viewers.flatMap(viewer => voices.map(voice => render(voice, viewer)));
   const [enthusiastic,spectator] = renders;
   return { name, gameSize: game.tiles.length, renders,
@@ -175,7 +177,7 @@ const probeRows = probeFiles.flatMap(file => {
   return rows.map(row => ({ ...row, engine, depth }));
 });
 const namedProbes = probeRows.map(row => {
-  const group = supplied.find(group => group.name === row.name);
+  const group = groups.find(group => group.name === row.name);
   const [meta] = group.inputs[row.ply - 1];
   assert.equal(row.fen, meta.move.before);
   const field = row.compared ?? row.field;
@@ -185,4 +187,4 @@ const namedProbes = probeRows.map(row => {
 });
 console.log(JSON.stringify({ ledgerMethod, namedProbes, searches: scoreSets.map(({ rows, ...info }) => ({ ...info, rows: rows.length })),
   historical: compare([...frozen, ...outside]), freshSupplied: compare(supplied),
-  freshHeldOut: compare(holdout), coaching: supplied.map(coaching) }, null, 2));
+  freshHeldOut: compare(holdout), additionalHoldout: additional && compare([additional]), coaching: [...supplied, ...(additional ? [additional] : [])].map(coaching) }, null, 2));
