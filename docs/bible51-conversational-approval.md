@@ -1,8 +1,14 @@
 # Bible 5.1 Conversational.1 independent review
 
-**Status: proposed. The owner designated their separate ChatGPT editorial review agent on 14 December 2026. Its decisions are outstanding. Publication is conditionally authorised under the revised 2.1 scope.**
+**Approved for 2.1.0.** [Owner authentication](https://github.com/affluendo1/FiveDragons/pull/1#issuecomment-7682229445) confirms the separate ChatGPT (GPT-6.2) editorial review dated 14 December 2026 in Melbourne. The [decision record](../release/connected-coach-2.1/REVIEW-RECORD.md) covers the precise reduction to 872 IDs and 882 uses. Eight IDs were excluded and eight retained use fingerprints changed only through removal of reciprocal links. No wording, classification guard or proof profile changed.
 
-## Exact review target
+The production catalogue fingerprint is `25007d119399acae51550f9f2d3360ce6a8819956f55ec73283cdc42379807f5`. The JSON emitted by `node scripts/bible51-release.mjs` has SHA-256 `e3b2b3f68daf8bb57d8f08290fd50c48d7cf3305f89a4e8701d84568975a2226`. The [policy](../release/policy.json) records all 872 receipts against the reduced inventory, including 535 ordinary, 309 Explain and 28 experimental templates. 79 of the ordinary templates are acknowledgements. The [2.0 policy](../release/2.0.0-policy.json) remains byte-identical to the rollback source.
+
+The [compiler](../scripts/bible51-release.mjs) regenerates the original inventory, validates the archived review material and re-derives each paired link after filtering. The retained wordings, 21 bound files and 48 profiles match the reviewed inputs. The review is an AI editorial assessment, with no assertion of human grading or a measured educational success rate.
+
+## Historical submission before exclusions
+
+The following records describe the submitted inventory at `26e10c9a14f3949bb30cb2801af6de5ad0d6450a`. Reproduce this earlier payload at that commit only. Use the reduced identity above for publication.
 
 - Proposed production catalogue: `edfd3c952a66d0440bb50479563f02c96ad93deba251b7b44ee2673dfaaf7df6`
 - Source ZIP: `6135fc8b62b4a84821eb5166d3e55d039f48bc0973a8ef2eaeed2dba5a07463b`
