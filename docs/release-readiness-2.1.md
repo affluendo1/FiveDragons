@@ -1,5 +1,15 @@
 # BestMove Chess 2.1 release-readiness ledger
 
+## 14 December 2026 · RELEASED AND VERIFIED
+
+[BestMove Chess 2.1.0 — The Connected Coach](https://affluendo1.github.io/FiveDragons/) is live. [PR #1](https://github.com/affluendo1/FiveDragons/pull/1) merged the validated development revision [`f2860d735399c97fbb5c6b72b8613f5dfe99998f`](https://github.com/affluendo1/FiveDragons/commit/f2860d735399c97fbb5c6b72b8613f5dfe99998f) into main at [`5b46228f9aed40c48ed4705903ab0e9c89db0226`](https://github.com/affluendo1/FiveDragons/commit/5b46228f9aed40c48ed4705903ab0e9c89db0226). Both trees equal `4c9d527885bdd235d63564d81774d07bcbe92cae`. The [production workflow](https://github.com/affluendo1/FiveDragons/actions/runs/49200008042) completed build, Pages deployment and stable release successfully. [v2.1.0](https://github.com/affluendo1/FiveDragons/releases/tag/v2.1.0) points to that main commit. This post-deployment record is a documentation-only follow-up on development.
+
+The public page displayed 2.1.0. The HTML, entry JavaScript, CSS, openings, Stockfish Lite 18 worker and WASM matched the protected build byte for byte over HTTPS. Live Chromium checks used the workspace proxy. Chromium did not trust its local certificate, so the isolated sessions used Playwright's HTTPS error override and the asset comparison used certificate-verified curl separately.
+
+- [Public Game Review captures](release/published-2.1-smoke.json.gz) cover all four personalities over 160 plies with Quick, Balanced and Deep, White, Black and neutral views, explicit Explain on all 160 turns, 6 silent ordinary turns, branch return and saved restoration. 75 ordinary cards and 57 Explain cards matched the authenticated catalogue and row fingerprints. The ordinary total includes 20 Defend the Priest acknowledgements. The comparison at ply 24 correctly showed the bishop taking the knight.
+- Live Analyse, Spectrum, Tactics, Play, review, branch clocks, viewport transitions, PGN import/export, reanalysis and library checks passed. All three tested desktop sizes kept board bounds unchanged with zero page scroll. The first three Deep Spectrum moves appeared at 8.175 seconds from page navigation through the proxy and all 20 at 8.296 seconds, followed by deeper refinement. These timings include network loading and represent one run. Rapid style toggles cancelled some in-flight outline image requests. All 12 deployed SVGs were fetched separately and matched the release files.
+- The [2.0.0 tag](https://github.com/affluendo1/FiveDragons/releases/tag/v2.0.0) still resolves to the tested recovery commit. Retain the limitations below and the [2.2 scope](ROADMAP-2.2.md).
+
 ## 14 December 2026 · Approved production build
 
 **Local production validation passed.** The [release pull request](https://github.com/affluendo1/FiveDragons/pull/1) and [Pages workflow](https://github.com/affluendo1/FiveDragons/actions/workflows/four-winds.yml) track publication. This section supersedes the earlier review checkpoints below.
