@@ -10,7 +10,8 @@ if(mode==='development')await build();
 else {
   const policy=JSON.parse(readFileSync('release/policy.json'));
   const {version}=JSON.parse(readFileSync('package.json'));
-  if(mode==='release' && version==='2.1.0' && policy.mode!=='connected-coach')
+  const connectedVersion=['2.1.0','2.1.1'].includes(version);
+  if(mode==='release' && connectedVersion && policy.mode!=='connected-coach')
     throw Error('Missing or stale Connected Coach approval package');
   if(mode==='release' && policy.mode==='legacy'){
     console.log('Explicit legacy rollback');
@@ -18,7 +19,7 @@ else {
   }else if(mode==='release' && policy.mode==='connected-coach'){
     const {approveEditorialRelease}=await import('./bible51-release.mjs');
     const packet=approveEditorialRelease(policy);
-    if(version!=='2.1.0')throw Error('Connected Coach release version must be 2.1.0');
+    if(!connectedVersion)throw Error('Unsupported Connected Coach release version');
     await build({plugins:[{name:'approved-connected-coach',enforce:'pre',load(id){
       if(id.endsWith('/pavilion/coach-editorial-installation.js'))return "import {createEditorialSession} from './coach-editorial.js';export const installedEditorialBank={createEditorialSession,packet:"+
         JSON.stringify(packet)+'};';

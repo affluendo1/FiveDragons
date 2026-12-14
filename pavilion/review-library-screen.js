@@ -52,11 +52,11 @@ function cardInfo(card, style) {
   return [miniPosition(card.final, style), meta];
 }
 
-export function downloadReviewPGN(pgn) {
+export function downloadReviewPGN(pgn, filename = 'bestmove-game.pgn') {
   const url = URL.createObjectURL(new Blob([pgn], { type: 'application/x-chess-pgn' }));
   const link = node('a');
   link.href = url;
-  link.download = 'bestmove-game.pgn';
+  link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

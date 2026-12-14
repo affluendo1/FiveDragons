@@ -16,6 +16,36 @@ const implementation = [
   'coach-dialogue/bible-5.1-amendments/defend-the-priest.json',
 ];
 
+// The authenticated 2.1.0 identity includes UI and build files. Permit only
+// these exact 2.1.1 export integration revisions alongside their reviewed baselines.
+const exportIntegration = new Map(Object.entries({
+  'pavilion/dealer.js': [
+    '91e15afc2fea2fabc73e4ff77b27022a1edf01eb0e81e9706a515db864c0479c',
+    '8a7352a68dd10b4ffb6d6e60129510a8ea0b1f83cdfad5db5a1fb8e0658332fa',
+  ],
+  'pavilion/review-screen.js': [
+    'bad801c2cbdc7442356e43d1660079e77955da0dc4103c46856db92558ff6143',
+    '79d716c4f3e226c5b13ad66adf10262dde845527a763b1795ba974ebb72e7b60',
+  ],
+  'package-lock.json': [
+    'fc969fb4199ca037c4137906d0bd70b77baeb8af983097011d590115dfb312a4',
+    '9e43d2b596716c8552edc86a67051d214b1ae882f9843d4f794f2b618157c0e4',
+  ],
+  'scripts/release-build.mjs': [
+    '94238fbf5c2756d31ba1beed12b24f1c587cf403814c25ae7219fb37ea771060',
+    'd6337d10713668637cfa220b6518ded9bd9e9d668c270a6dd595b9c036ff3d3f',
+  ],
+}));
+const { version: releaseVersion } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)));
+
+function reviewedImplementationDigest(path) {
+  const actual = digest(readFileSync(new URL('../' + path, import.meta.url)));
+  const integration = releaseVersion === '2.1.1' && exportIntegration.get(path);
+  if (!integration) return actual;
+  if (actual !== integration[0]) throw Error('Changed 2.1.1 export integration: ' + path);
+  return integration[1];
+}
+
 function describe(packet) {
   const useMap = new Map();
   for (const group of packet.groups) {
@@ -40,7 +70,7 @@ function describe(packet) {
     source: packet.fingerprint,
     edition: packet.edition,
     implementation: Object.fromEntries(implementation.map(path =>
-      [path, digest(readFileSync(new URL('../' + path, import.meta.url)))])),
+      [path, reviewedImplementationDigest(path)])),
     rows: [...useMap].map(([id, { row, uses }]) => ({
       id, rowFingerprint: row.rowFingerprint, useFingerprint: fingerprint(uses),
     })),

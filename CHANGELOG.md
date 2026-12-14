@@ -1,5 +1,9 @@
 # Release notes
 
+## Full Review Export · 2.1.1
+
+- Choose **Export full review (PGN)** when you finish Game Review. The download includes the recorded game, every move classification and evaluation, the game summary and accuracy breakdown, and the current coach’s comments and Explain detail. The export includes both players’ moves even when you reviewed a filtered selection.
+
 ## The Connected Coach · 2.1.0
 
 - Bible 5.1 Conversational.1 connects notation-free ordinary comments and deeper explanations to the same chess evidence. The independent editorial review retained 872 templates across 48 proof profiles. Enthusiastic Explain can use an exclamation for a significant event from the appropriate perspective. A bishop can provide first support or join a defender that remains in place. Ask for Explain during the Uninterested coach’s quiet turns.
