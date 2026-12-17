@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101916">
+  <meta name="theme-color" content="#141b23">
   <meta name="description" content="Explore chess positions, compare candidate moves and review games with Stockfish running locally in your browser.">
   <link rel="icon" href="./bestmove.svg" type="image/svg+xml">
   <title>BestMove Chess · Chess Analysis</title>
@@ -16,6 +16,12 @@
         <span class="brand-wordmark">BestMove <small>Chess</small></span>
       </a>
       <span class="edition">2.1.2</span>
+      <nav class="hall-nav mode-switch" aria-label="Chess workspace">
+        <button id="home-tab" type="button" data-mode="home" aria-pressed="false" hidden><span>Home</span></button>
+        <button type="button" data-mode="play" aria-pressed="false"><span data-icon="knight"></span><span>Play</span></button>
+        <button type="button" data-mode="position" aria-pressed="true"><span data-icon="compass"></span><span>Analyse</span></button>
+        <button type="button" data-mode="review" aria-pressed="false"><span data-icon="report"></span><span>Game review</span></button>
+      </nav>
       <div class="header-actions">
         <button id="profile-shortcut" class="button" type="button" data-mode="home" aria-label="Open BestMove profile" hidden>
           <span aria-hidden="true">◉</span><span id="local-profile-name" class="header-label">Profile</span>
@@ -28,12 +34,6 @@
   </header>
 
   <main class="shell">
-    <nav class="hall-nav mode-switch" aria-label="Chess workspace">
-      <button id="home-tab" type="button" data-mode="home" aria-pressed="false" hidden><span>Home</span></button>
-      <button type="button" data-mode="play" aria-pressed="false"><span data-icon="knight"></span><span>Play</span></button>
-      <button type="button" data-mode="position" aria-pressed="true"><span data-icon="compass"></span><span>Analyse</span></button>
-      <button type="button" data-mode="review" aria-pressed="false"><span data-icon="report"></span><span>Game review</span></button>
-    </nav>
     <section class="workspace-header" aria-labelledby="title">
       <h1 id="title">Position analysis</h1>
       <button class="icon-button review-flip" type="button" data-action="flip" aria-label="Flip review board" title="Flip review board"><span data-icon="flip"></span></button>
@@ -85,9 +85,7 @@
           <div><span id="turn-icon" class="turn-icon"></span><strong id="turn">White to move</strong><span id="board-note" class="board-note"></span></div>
           <span id="move-number" class="mono move-number">Move 1</span>
         </div>
-        <button id="board-opening" class="text-button board-opening" type="button" data-action="openings" hidden></button>
         <div id="review-eval-slot" hidden></div>
-        <div id="review-card-slot" hidden></div>
         <div id="analysis-top"></div>
         <div id="analysis-board-body" class="board-body">
           <div class="eval-rail" id="eval-rail" role="img" aria-label="Position evaluation unavailable" data-state="empty">
@@ -102,8 +100,10 @@
           </div>
         </div>
         <div id="analysis-bottom"></div>
+        <div id="review-card-slot" hidden></div>
         <div class="board-feedback">
           <div id="board-caption" class="board-caption" hidden></div>
+          <button id="board-opening" class="text-button board-opening" type="button" data-action="openings" hidden></button>
           <button id="board-alert" class="board-alert" type="button" data-action="tactical-alert" aria-live="polite" hidden></button>
         </div>
         <div id="review-mobile-replay" hidden>
@@ -285,7 +285,6 @@
 
     <div class="workspace" id="play-workspace" hidden>
       <section class="board-area play-board" aria-label="Chess game">
-        <button id="play-opening" class="text-button board-opening" type="button" data-action="openings" hidden></button>
         <div id="play-top"></div>
         <div class="play-board-stage">
           <div class="table-frame">
@@ -294,6 +293,7 @@
           </div>
         </div>
         <div id="play-bottom"></div>
+        <button id="play-opening" class="text-button board-opening" type="button" data-action="openings" hidden></button>
         <p id="match-state" class="match-state" role="status"></p>
         <div class="play-tools">
           <button type="button" class="button" data-match="flip">Flip board</button>
