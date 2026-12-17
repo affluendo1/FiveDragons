@@ -71,7 +71,8 @@ test('a deeper checking capture can earn Great, unlike a free queen or a recaptu
   const free=new Chess('4k3/8/3q4/8/2N5/8/8/4K3 w - - 0 1');
   assert.equal(rateLedger({legalMoves:free.moves().length,move:free.move('Nxd6+')},
     [line('c4d6 e8d8',360),field[1]],null,true).label,'Best');
-  assert.equal(long.entries[30].label,'Best');
+  assert.equal(long.entries[30].label,'Great');
+  assert.equal(long.entries[30].critical.pathway,'important-material');
   assert.equal(long.entries[40].label,'Best');
 });
 
@@ -92,7 +93,10 @@ test('escape with tempo links a missed rook to the first move and intervening ex
   const [meta,[best,played]]=long.inputs[29];
   assert.equal(long.entries[29].label,'Miss');
   assert.deepEqual(long.entries[29].transaction,{target:'r',square:'a1',gain:3,steps:6});
-  assert.notEqual(rateLedger(meta,[{...best,pv:best.pv.slice(0,5)},played],null,true).label,'Miss');
+  const shortened = rateLedger(meta,[{...best,pv:best.pv.slice(0,5)},played],null,true);
+  assert.equal(shortened.label, 'Miss');
+  assert.equal(shortened.critical.pathway, 'missed-advantage');
+  assert.equal(shortened.transaction, undefined);
   assert.equal(long.entries[32].label,'Blunder');
   assert.equal(long.entries[39].label,'Blunder');
   assert.equal(long.entries[43].label,'Blunder');
@@ -200,7 +204,8 @@ test('intermediate check and quiet promotion support survive stricter Great requ
 test('the shallower Bd4 line supports the threat but no realised rook gain',()=>{
   const {entries,game}=review('phase62/complete',false);
   const reason=decisionMessage(entries[29],game.tiles[29]);
-  assert.equal(entries[29].label,'Blunder');
+  assert.equal(entries[29].label,'Miss');
+  assert.equal(entries[29].transaction, undefined);
   assert.match(reason.text,/Rxg1.*bishop.*Bd4.*rook on a1/);
   assert.doesNotMatch(reason.text,/Bxa1|wins/);
 });

@@ -4,7 +4,7 @@ import { Chess } from 'chess.js';
 import { decisionProof, immediateDanger, investment, escapeContrast } from './decision-proof.js';
 
 export function decisionMessage(entry,move,voice='analytical',detail=false){
-  if(entry?.matched && !entry.provisional && ['Blunder','Mistake'].includes(entry.label) &&
+  if(entry?.matched && !entry.provisional && ['Blunder','Mistake','Miss'].includes(entry.label) &&
     entry.move===move?.san && entry.color===move.color){
     const contrast=escapeContrast(move,entry.best,entry.played);
     if(contrast){
@@ -101,7 +101,7 @@ export function recordedMessage(entry,moves,i,voice,detail=false){
       text,canonical:text.toLowerCase(),shape:'insufficient',tacticalKey:'draw',recorded:true,codes:[m.lan]};
   }
   if(!entry || entry.move!==m.san || entry.color!==m.color || entry.terminal || m.promotion || m.san.endsWith('#'))return;
-  const accurate=['Best','Excellent','Good'].includes(entry.label);
+  const accurate=['Brilliant','Great','Best','Excellent','Good'].includes(entry.label);
   let text,kind,last=i;
   if(accurate && !m.captured && !m.san.endsWith('+') && r?.captured && t?.captured && !r.promotion && !t.promotion &&
       t.from===m.to && t.to===r.to && !entry.tactical?.length && recorded(moves,i,i+2) &&

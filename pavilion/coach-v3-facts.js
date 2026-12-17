@@ -93,8 +93,9 @@ export function endingEvidence(move, headers) {
   if (result === '1/2-1/2' && /\b(draw agreed|agreed draw|draw by (?:mutual )?agreement|agreement)\b/i.test(reason)) {
     return coachCase('last-move-agreement', { result, finalContext: move.san + ' was the final recorded move' });
   }
-  const adjudication = /\b(adjudication|abandonment)\b/i.exec(reason)?.[1];
-  if (adjudication) return coachCase('last-move-adjudication', { result, terminationReason: adjudication.toLowerCase() });
+  const terminationReason = /\babandon(?:ed|ment)\b/i.test(reason) ? 'abandonment' :
+    /\badjudication\b/i.test(reason) ? 'adjudication' : null;
+  if (terminationReason) return coachCase('last-move-adjudication', { result, terminationReason });
   return coachCase('last-move-unknown', { result });
 }
 

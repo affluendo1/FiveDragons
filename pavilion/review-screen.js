@@ -1,6 +1,5 @@
-import { installedEditorialBank } from './coach-editorial-installation.js';
 import { inspectCoach } from './coach-inspector.js';
-import { conversationalCoach, conversationalExplanation, safeProse } from './coach-language.js';
+import { conversationalCoach, conversationalExplanation, explainObservedMove, explainOnPlayedBoard, safeProse } from './coach-language.js';
 import { currentOpenings } from './openings.js';
 import { reviewNarrative } from './review-narrative.js';
 import { displayFortune } from './fortune.js';
@@ -9,6 +8,10 @@ import { seatsFor, seatPortrait } from './seats.js';
 import { decisionSwing, momentName, reviewGrade, historyGrade, reviewChartValue, reviewError } from './review-trail.js';
 import { seal } from './icons.js';
 import { coachHighlight, coachSummary } from './coach-dialogue.js';
+import { explainReview } from './coach-explain.js';
+import { createPieceHistory } from './piece-history.js';
+import { refinementCopy, refinementDemo, refinementFacts } from './coach-refinement.js';
+import { Chess } from 'chess.js';
 
 const node = (tag, className, text) => {
   const element = document.createElement(tag);
@@ -208,14 +211,37 @@ export function drawReviewOverview(report, headers, tiles, viewer, personality) 
   summary.replaceChildren(highlights, ...(timeline.childNodes.length ? [timeline] : []), breakdown, metrics, phases);
 }
 
-const coachLanguage = import.meta.env.DEV && typeof location !== 'undefined' &&
+const coachLanguage = import.meta.env?.DEV && typeof location !== 'undefined' &&
   new URLSearchParams(location.search).get('coach-language');
-export const editorialCoachPreview = coachLanguage === 'bible51';
-export const plainCoachPreview = Boolean(installedEditorialBank) || coachLanguage === 'plain' || editorialCoachPreview;
+export const editorialCoachPreview = coachLanguage === 'bible51' || coachLanguage === 'bible52';
+export const bible52Preview = coachLanguage === 'bible52';
+
+export function recordedExplanation(game, entries, index, viewer, voice, lens) {
+  const editorial = lens?.explain(index);
+  const move = game.tiles[index];
+  const data = explainReview(entries, game.tiles, game.headers, index, viewer, voice) ??
+    { source: 'recorded', moves: [move], arrows: [], dialogue: { personality: voice } };
+  if (!data.moves.length) return { ...data, source: 'recorded', moves: [move] };
+  const latestCaptures = data.source === 'recorded' && index >= 3 && game.tiles.slice(index - 3, index + 1);
+  const recordedExchange = latestCaptures && latestCaptures[0].captured === 'q' &&
+    latestCaptures.every(tile => tile.captured && !tile.promotion) &&
+    createPieceHistory(game.root, game.tiles.slice(0, index + 1)).recordedQueenExchangeAt(index + 1);
+  if (recordedExchange) return { ...data, recordedExchange, moves: latestCaptures, arrows: [] };
+  const facts = refinementFacts(move, entries[index], game.tiles.slice(0, index), game.tiles[index + 1]);
+  const copy = refinementCopy(move, entries[index], facts, viewer, voice);
+  const demo = !editorial && refinementDemo(move, facts, entries[index]);
+  if (demo) return { ...data, ...demo, arrows: [] };
+  if (editorial || copy.force || lens?.at(index)?.projection === 'defend-the-priest' ||
+      explainOnPlayedBoard(move, entries[index], game.tiles[index - 1])) {
+    return { ...data, editorial, source: 'recorded', moves: [move],
+      arrows: editorial?.arrows ?? [{ code: move.lan, tone: 'best', label: 'P', role: 'Played', san: move.san }] };
+  }
+  return data;
+}
 
 export function reviewSummaryText(note) {
   const text = note?.text ?? '';
-  return plainCoachPreview && !safeProse(text) ? '' : text;
+  return !safeProse(text) ? '' : text;
 }
 
 export function reviewHighlights(report, tiles, viewer, personality) {
@@ -224,30 +250,66 @@ export function reviewHighlights(report, tiles, viewer, personality) {
   return report.highlights.map(({ label, index }) => {
     const entry = report.entries[index - 1], move = tiles[index - 1];
     let coach = coachHighlight(entry, move, entry === swing, viewer, personality);
-    if (coach && plainCoachPreview && !safeProse(coach))
+    if (coach && !safeProse(coach))
       coach = conversationalCoach({ text: coach, personality }, { move, entry, viewer, previous: tiles[index - 2] }).text;
     return { label, index, coach };
   });
 }
 
 export function reviewMoveDialogue(entry, move, preview, dialogue, context) {
-  const explanation = plainCoachPreview && context?.explanation;
+  const explanation = context?.explanation;
   if (explanation) dialogue = conversationalExplanation(dialogue, explanation, { ...context, entry });
-  else if (plainCoachPreview) dialogue = conversationalCoach(dialogue, { ...context, move, entry,
+  else dialogue = conversationalCoach(dialogue, { ...context, move, entry,
     branch: preview === 'experiment' ? 'experimental' : 'recorded' });
-  const editorial = plainCoachPreview && context?.editorial;
-  if (editorial && safeProse(editorial.text)) {
+  const editorial = context?.editorial;
+  if (editorial?.text && safeProse(editorial.text) &&
+      (explanation && context?.explicit || !dialogue?.silent && !dialogue?.absence)) {
     const { text, id, scenario, ...proof } = editorial;
-    dialogue = { ...dialogue, text, id, scenario, trace: { ...dialogue?.trace, rendered: text,
+    return { ...dialogue, text, id, scenario, trace: { ...dialogue?.trace, rendered: text,
       editorial: { ...proof, id, scenario } } };
   }
-  return dialogue;
+  if (!move || !dialogue) return dialogue;
+  const shown = explanation?.moves[explanation.step - 1];
+  const anchor = explanation?.source === 'alternative' ? Boolean(shown) && explanation.step === 1 :
+    shown?.before === move.before && shown?.lan === move.lan;
+  const copy = refinementCopy(move, entry, refinementFacts(move, entry, context?.history, context?.following), context?.viewer, dialogue.personality);
+  const previousOrdinary = context?.ordinary;
+  let text = dialogue.text;
+  let kind, semanticQuality;
+  if (!explanation && !dialogue.silent && !dialogue.absence && copy.ordinary &&
+      (copy.force || !entry?.investment && !entry?.immediateMate && !dialogue.tacticalKey)) {
+    text = copy.ordinary;
+    kind = copy.kind;
+  } else if (explanation && !explanation.recordedExchange && anchor && copy.explain &&
+      (copy.kind !== 'comparison' || !dialogue.trace?.explanationProof || dialogue.trace?.explanationLimitation ||
+        explanation.source === 'alternative' || entry?.critical?.label === 'Miss')) {
+    text = copy.explain;
+    kind = copy.kind;
+    semanticQuality = kind === 'comparison' && /reason is unclear|needs more evidence/u.test(text) ? 'limited' : 'specific';
+  } else if (explanation && anchor && previousOrdinary?.text &&
+      (previousOrdinary.text === text || previousOrdinary.semantic?.kind &&
+        previousOrdinary.semantic.kind === dialogue.trace?.naturalProposition?.kind &&
+        !['immediate-recapture', 'recorded-queen-exchange'].includes(dialogue.trace?.explanationProof))) {
+    const observed = explainObservedMove(move, context?.viewer);
+    const replies = new Chess(move.after);
+    const count = replies.isCheck() ? replies.moves().length : null;
+    const supplement = count === 0 ? 'Checkmate ends the game because there is no legal reply.' :
+      count === 1 ? 'There is only one legal reply to this check.' :
+      count > 1 ? 'There are ' + count + ' legal replies to this check.' :
+      ['legal-capture', 'pawn-advance'].includes(observed?.kind) && !previousOrdinary.text.includes(observed.text) ?
+        observed.text : 'The available evidence does not establish a more specific consequence.';
+    text = supplement;
+    kind = 'supplement';
+    semanticQuality = count !== null ? 'specific' : supplement === observed?.text ? 'board-observation' : 'unresolved';
+  }
+  return kind && safeProse(text) ? { ...dialogue, text, refinementKind: kind, semanticQuality,
+    trace: { ...dialogue.trace, rendered: text, refinementKind: kind, semanticQuality } } : dialogue;
 }
 
 export function drawMoveGrade(entry, move, preview, dialogue, context) {
   dialogue = reviewMoveDialogue(entry, move, preview, dialogue, context);
-  const explanation = plainCoachPreview && context?.explanation;
-  const editorial = plainCoachPreview && context?.editorial;
+  const explanation = context?.explanation;
+  const editorial = context?.editorial;
   const panel = id('review-selection');
   const label = move ? reviewGrade(entry) ?? 'Unrated' : null;
   const score = entry?.played?.score;
@@ -277,7 +339,7 @@ export function drawMoveGrade(entry, move, preview, dialogue, context) {
     title.append(number);
   }
   message.append(title);
-  if (import.meta.env.DEV && editorial?.activation === 'development-only')
+  if (import.meta.env?.DEV && editorial?.activation === 'development-only')
     message.append(node('small', 'review-editorial-status', 'Unapproved editorial preview'));
   if (reason) {
     const text = node('p', 'grade-reason', reason);
@@ -433,10 +495,9 @@ export function drawVariationNotice(state, move, mode) {
   if (state === 'loading') live.append(node('span', 'variation-spinner'));
   const title = state === 'loading' ? 'Analysing your move…' : state === 'failed' ? 'Analysis interrupted' :
     state === 'insufficient' ? 'Insufficient evidence' : mode === 'retry' ? 'Try another move' : 'Explore this position';
-  const detail = state === 'loading' ? (plainCoachPreview ? 'Comparing legal alternatives.' : move.san + ' · Comparing legal alternatives') :
+  const detail = state === 'loading' ? 'Comparing legal alternatives.' :
     state === 'failed' ? 'The variation is still available. Retry the search or play another move.' :
-      state === 'insufficient' ? (plainCoachPreview ? 'The search did not find a reliable comparison for this move.' :
-      'The search did not find a reliable comparison for ' + move.san + '.') :
+      state === 'insufficient' ? 'The search did not find a reliable comparison for this move.' :
         'Play a legal move for either side, or resume the original review.';
   const text = node('div');
   text.append(node('h3', 'grade-heading', title), node('p', 'grade-reason', detail));

@@ -87,3 +87,18 @@ The existing public game imports, guest tools and manual PGN workflows remain pa
 ## Verification expansion
 
 The 2.1 Chromium checks at desktop and emulated mobile widths are the baseline. Physical iOS and Android, Safari and assistive-technology assessments move to 2.2. Test Game Review, Explain and silence, keyboard and screen-reader focus, Spectrum under load, historical clocks, responsive motion and reduced-motion preferences, PGN, saved-review restoration and provider error states. Record the real device, OS, browser, assistive technology, cold and warm path and result. Prioritise discoverable controls, board stability, cache recovery and safe retry on low-resource devices. [Original quality plan](roadmap-2.1-quality.md) · [2.1 runtime evidence](release/bible51-closure-runtime-samples.json) · [Browser regression scripts](../scripts/connected-review-interface.py)
+
+
+## Follow-up from 2.1.2 Coaching Refinement
+
+The 2.1.2 engineering branch adds matched-search Great and Miss pathways, review-only comparative explanations, source-authored evidence routing for selected openings, promotions and mating patterns, and a bounded local link for recorded tactical payoffs and passed-pawn progress. The patch includes a typed evidence handoff for a separately reviewed Bible 5.2. The original 2.2 workstreams above govern the broader implementation.
+
+| Remaining investigation | 2.1.2 boundary and 2.2 acceptance |
+| --- | --- |
+| Persistent opportunity identity and interruption | Local replay and existing payoff links cover short observed sequences. Establish identity through a changed or restored defence, overlapping opportunities and branch boundaries using explicit proof. |
+| Strategic comparisons and teaching progression | The patch compares bounded samples with late captures, checks, and material endpoints. Research causal positional differences, transferable opening principles and independent whole-game teaching summaries on game-disjoint fixtures. |
+| Technical endgames and opening research | Reuse the existing mate detectors and local promotion facts. Research conversion plans, king interception, pawn races and more complete opening/transposition recognition separately. |
+| Independent grade and estimate research | Calibrate broader Great and Miss on human-adjudicated games across ratings and device search depths. Research accuracy, rating and additional visible classifications separately. |
+| Diagnostics export | The patch keeps the annotated PGN and local decision diagnostics. Define a consent-aware, schema-versioned research export for engine provenance, evidence and review metrics. |
+
+The supplemental 2.1.2 preview also links a discovered check to its recorded fork payoff and keeps sampled mate distinct from actual game termination. General piece tracking across interruptions, search-budget calibration by device and independent semantic adjudication of Explain remain 2.2 work.

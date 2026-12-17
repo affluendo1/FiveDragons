@@ -5,7 +5,9 @@ import { tileCode } from './hand.js';
 import { offerRoots } from './tile-offers.js';
 import { readWind } from './open-wall.js';
 
-export const ledgerMethod = '5.1-connected-resources';
+import { criticalOpportunity, grading52, lostPositionQuality, potentialGreatCandidate, potentialTacticalConversion } from './critical-opportunity.js';
+
+export const ledgerMethod = grading52;
 
 // New rare grades require a direct, unrestricted and complete comparison.
 // Production passes the requested width so a partial search cannot qualify.
@@ -96,20 +98,23 @@ export function rateLedger(meta, options, reply, verified = false, unrestricted 
   const playedMaterial=compared && !decided && best.pv[0]!==code?materialEdge(move.before,played):0;
   const grade=compared || exact || witness.immediateMate ? classifyTile(best,played,runner,exceptional,legalMoves,
     {rating,...witness,investment:mechanism,materialLoss:-playedMaterial}):null;
+  const context = { verified: verified && matched && compared && !exact && !danger, unrestricted,
+    requested, decided, resource: witness.resource };
+  const critical = lostPositionQuality(meta, options, grade, context) ?? criticalOpportunity(meta, options, grade, context);
+  const finalGrade = critical.label ?? grade?.label;
   const naturalOffer = !verified && !exact && reliable(played,6) && (!decided || fortuneValue(played.score)<500 || played.score.type==='mate') &&
     fortuneValue(played.score) >= -85 && offerRoots(move.before, [played]).length > 0;
   const separation = unrestricted && options?.[1] && best ? Math.max(0, beforeChance - expectedScore(options[1].score, rating)) : null;
-  const verifyChoice=!verified && !exact && reliable(best,8) && reliable(runner,8) &&
-    best.depth===runner.depth && best.pv[0]===code && separation>=.16 &&
-    fortuneLoss(best.score,runner.score)>=125 && !move.promotion;
+  const verifyChoice = !verified && !exact && potentialGreatCandidate(meta, best, runner, separation);
+  const verifyTacticalChoice = !verified && !exact && potentialTacticalConversion(meta, best, runner);
   const verifyGain=!verified && decided && reliable(best,8) && reliable(played,8) &&
-    best.score.type==='cp' && best.score.value>=120 && loss>=150 && best.pv[0]!==code;
+    best.score.type==='cp' && (best.score.value>=120 && loss>=150 || beforeChance<=.08 && loss>=240) && best.pv[0]!==code;
   const weight = decided ? sparse ? .04 : .38 : 1;
-  const label=book && !terminal && ['Best','Good','Excellent'].includes(grade?.label) ? 'Book' : grade?.label ?? 'Unrated';
-  return { ...grade, label, index, move: move.san, color: move.color,
+  const label=book && !terminal && ['Best','Good','Excellent'].includes(finalGrade) ? 'Book' : finalGrade ?? 'Unrated';
+  return { ...grade, label, critical, index, move: move.san, color: move.color,
     best, played, phase, book, terminal, depth:played?.legalProof?best.depth:depth, beforeChance,
     afterChance:played?.legalProof?0:afterChance, sparse, provisional: !verified && !exact && Boolean(grade) && !witness.immediateMate,
-    ...(verifyChoice && {verifyChoice:true}), ...(verifyGain && {verifyGain:true}),
+    ...(verifyChoice && { verifyChoice: true }), ...(verifyTacticalChoice && { verifyTacticalChoice: true }), ...(verifyGain && {verifyGain:true}),
     ...(danger && !witness.immediateMate && {verifyDanger:true}),
     ...(exceptional && {investment:mechanism}),
     ...(grade?.opportunity==='material' && {transaction:witness.transaction}),
@@ -123,7 +128,7 @@ export function rateLedger(meta, options, reply, verified = false, unrestricted 
 
 // The scheduler version invalidates derived in-session/engine-cache reports,
 // while compatible saved snapshots remain available until explicitly reanalysed.
-export const verificationMethod = '3-bounded-followup';
+export const verificationMethod = '5-bounded-opportunities';
 
 export function verificationAllowance(time, manual = false) {
   let remaining = time * (manual ? 2 : 1) + Math.min(430, time);
@@ -138,6 +143,7 @@ export function verificationPriority(entry) {
   if (entry.exact) return { priority: 0, reason: 'exact' };
   if (entry.verifyDanger || entry.immediateMate || entry.best?.score.type === 'mate' && entry.best.score.value === 1)
     return { priority: 15, reason: 'mate-danger' };
+  if (entry.verifyTacticalChoice) return { priority: 11, reason: 'forcing-conversion' };
   if (entry.verifyGain) return { priority: 8, reason: 'conversion-loss' };
   if (entry.verifyChoice) return { priority: 4, reason: 'exceptional-choice' };
   if (entry.label === 'Book') return { priority: 0, reason: 'book' };
@@ -162,10 +168,21 @@ export function ledgerPriority(entry) {
 }
 
 export function verificationCandidates(entries, share) {
-  return entries.map((entry, index) => ({ index, ...verificationPriority(entry) }))
+  const limit = Math.max(4, Math.ceil(entries.length * share));
+  const ranked = entries.map((entry, index) => ({ index, ...verificationPriority(entry) }))
     .filter(entry => entry.priority > 0)
-    .sort((a, b) => b.priority - a.priority || a.index - b.index)
-    .slice(0, Math.max(4, Math.ceil(entries.length * share)));
+    .sort((a, b) => b.priority - a.priority || a.index - b.index);
+  if (limit < 8) return ranked.slice(0, limit);
+  const protectedChecks = ranked.filter(candidate => candidate.priority >= 9).slice(0, limit);
+  const remaining = limit - protectedChecks.length;
+  const candidates = ranked.filter(candidate => candidate.priority < 9);
+  // Use part of the existing budget on credible unrestricted comparisons.
+  // Mate and other high-priority verification retain their places.
+  const choices = candidates.filter(candidate => candidate.reason === 'exceptional-choice')
+    .sort((a, b) => (entries[b.index].separation ?? 0) - (entries[a.index].separation ?? 0) || a.index - b.index)
+    .slice(0, Math.min(remaining, Math.floor(limit / 4)));
+  const ordered = [...new Set([...choices, ...candidates])];
+  return [...protectedChecks, ...ordered.slice(0, remaining)];
 }
 
 export function confirmMatingRuns(entries) {

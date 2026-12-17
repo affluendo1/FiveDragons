@@ -23,7 +23,7 @@ function nearby(left, right) {
   return shared / (words.size + other.size - shared) >= .85;
 }
 
-function interpolate(row, args) {
+export function interpolateEditorial(row, args) {
   if (!row.required_slots.every(slot => typeof args[slot] === 'string' && args[slot].trim())) return null;
   const text = row.template.replace(tokens, (_, slot, offset, template) => {
     const argument = args[slot], before = template.slice(0, offset).trimEnd();
@@ -228,13 +228,15 @@ export function createEditorialSession(packet, { root, moves, entries, messages,
       // Explain never records intensity or changes the later ordinary timeline.
       const usable = (row, text) => text && (row.candidate_id !== group.retainedGuardId || args.retainedGuard) &&
         (!text.includes('!') || voice === 'enthusiastic' && salience && (!recentStrong || fact?.kind === 'checkmate')) &&
-        (!fixed || row.scope === fixed.scope && norm(text) !== norm(fixed.text)) &&
+        (!fixed || row.scope === fixed.scope && (!fixed.links ? norm(text) !== norm(fixed.text) :
+          fixed.links.includes(row.candidate_id) && !nearby(norm(text), norm(fixed.text)))) &&
         (entry?.label !== 'Unrated' && entry || !/\b(?:nice|great|excellent|brilliant|best|good)\b/iu.test(text));
       const distinctDetails = explicit ? [] : group.explain.filter(row => row.voice === voice)
-        .map(row => ({ row, scope: row.scope, text: interpolate(row, args) }))
+        .map(row => ({ row, scope: row.scope, text: interpolateEditorial(row, args) }))
         .filter(detail => usable(detail.row, detail.text));
-      const lines = rows.map(row => ({ row, text: interpolate(row, args) })).filter(item => usable(item.row, item.text) &&
-        (group.fallback || explicit || distinctDetails.some(detail => detail.scope === item.row.scope && norm(detail.text) !== norm(item.text))));
+      const lines = rows.map(row => ({ row, text: interpolateEditorial(row, args) })).filter(item => usable(item.row, item.text) &&
+        (group.fallback || explicit || distinctDetails.some(detail => detail.scope === item.row.scope && (!item.row.links ? norm(detail.text) !== norm(item.text) :
+          item.row.links.includes(detail.row.candidate_id) && !nearby(norm(detail.text), norm(item.text))))));
       if (!lines.length) continue;
       const arrows = [{ code: move.lan, tone: 'best', label: 'P', role: 'Played', san: move.san }];
       if (group.projection === 'fork') {
@@ -252,7 +254,7 @@ export function createEditorialSession(packet, { root, moves, entries, messages,
       return lines.map(({ row, text }) => ({ text, id: row.candidate_id, scenario: row.scenario, arrows,
         group: group.group, projection: group.projection, fingerprint: packet.fingerprint, claims: row.claims,
         rowFingerprint: row.rowFingerprint, catalogueFingerprint: packet.catalogueFingerprint, activation: packet.activation,
-        scope: row.scope, viewer, branch, ply: index + 1,
+        scope: row.scope, links: row.links, viewer, branch, ply: index + 1,
         evidenceId: [packet.fingerprint, group.group, history.root, ...moves.slice(0, index + 1).map(m => m.lan)].join(' '),
         ordinaryId: fixed?.id ?? null }));
     }
