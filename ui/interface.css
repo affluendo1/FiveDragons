@@ -21,6 +21,7 @@
 #game-menu { inset: 98px 12px auto auto; }
 #game-menu button {
   display: flex;
+  grid-column: 1;
   margin: 0;
   justify-content: flex-start;
   border-radius: 0;
@@ -40,6 +41,9 @@
 .play-actions .play-tools button:disabled, .play-actions .play-tools:not(:has(button:not(:disabled, [hidden]))) { display: none; }
 .play-assistance summary { min-height: 44px; line-height: 44px; cursor: pointer; color: var(--muted-strong); }
 :root[data-workbench='library'] .workspace-header { display: none; }
+@media (min-width: 736px) {
+  :root[data-workbench='library'] .shell { grid-template-rows: minmax(0, 1fr) auto; }
+}
 
 dialog:is(#opening-dialog) { overflow: hidden; }
 #opening-dialog .dialog-shell {
