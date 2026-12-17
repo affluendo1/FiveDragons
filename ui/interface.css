@@ -1,0 +1,271 @@
+@import './appearance.css';
+
+.chevron {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -2px;
+}
+
+.workspace-header .game-menu-toggle {
+  anchor-name: --game-menu;
+  min-height: 44px;
+  padding-inline: 10px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.workspace-header:not(:has(#game-menu > button:not([hidden], .review-flip))) .game-menu-toggle { display: none; }
+#game-menu { inset: 98px 12px auto auto; }
+#game-menu button {
+  display: flex;
+  grid-column: 1;
+  margin: 0;
+  justify-content: flex-start;
+  border-radius: 0;
+  background: transparent;
+}
+#game-menu button:hover { background: var(--raised); }
+:root:not([data-workbench='overview'], [data-workbench='review']) #game-menu .review-flip { display: none; }
+@supports (position-area: block-end) {
+  #game-menu {
+    position-anchor: --game-menu;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-inline;
+    inset: auto;
+  }
+}
+.play-history:not(:has(.play-history-list > button)) { display: none; }
+.play-actions .play-tools button:disabled, .play-actions .play-tools:not(:has(button:not(:disabled, [hidden]))) { display: none; }
+.play-assistance summary { min-height: 44px; line-height: 44px; cursor: pointer; color: var(--muted-strong); }
+:root[data-workbench='library'] .workspace-header { display: none; }
+@media (min-width: 736px) {
+  :root[data-workbench='library'] .shell { grid-template-rows: minmax(0, 1fr) auto; }
+}
+
+dialog:is(#opening-dialog) { overflow: hidden; }
+#opening-dialog .dialog-shell {
+  display: flex;
+  flex-direction: column;
+  height: min(660px, 82dvh);
+}
+#opening-dialog .dialog-header { flex: none; }
+#opening-dialog input {
+  appearance: none;
+  flex: none;
+  margin: 6px 0 0;
+  padding-inline: 12px;
+  background: var(--bar);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  color-scheme: inherit;
+}
+#opening-dialog input:focus { border-color: var(--gold); }
+#opening-results-status {
+  flex: none;
+  margin-block: 13px 8px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.opening-list {
+  overflow: auto;
+  min-block-size: 0;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  border-block: 1px solid var(--line);
+  padding-inline-end: 7px;
+}
+.opening-result { padding: 0; border-bottom: 1px solid var(--fine); }
+.opening-result:last-child { border-bottom: 0; }
+.opening-result summary {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  padding: 9px 10px;
+  min-height: 46px;
+  font-size: 14px;
+  font-weight: 590;
+}
+.opening-result summary::-webkit-details-marker { display: none; }
+.opening-result summary::after, #release-notes summary::after {
+  content: '';
+  justify-self: center;
+  width: 6px;
+  height: 6px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: -45deg;
+}
+.opening-result[open] > summary::after, #release-notes details[open] > summary::after { rotate: 45deg; }
+.opening-result summary:focus-visible { outline-offset: -2px; }
+.opening-result summary:hover, .opening-result[open] { background: var(--bar); }
+.opening-variation {
+  display: block;
+  margin-block-start: 3px;
+  color: var(--muted);
+  font: 11px/1.4 ui-monospace, monospace;
+}
+.opening-code { color: var(--gold-bright); font: 650 12px ui-monospace, monospace; }
+.opening-result p { margin: 4px 12px 12px 62px; font: 12px/1.65 ui-monospace, monospace; overflow-wrap: anywhere; }
+.opening-result .button { margin: 0 12px 12px 62px; min-block-size: 42px; border-radius: 4px; }
+#opening-more { margin: 8px; min-height: 44px; }
+
+#game-review #review-move-chart { display: none; }
+#review-chart svg :is(.graph-line, .graph-mid, .graph-cursor, .graph-point) { vector-effect: non-scaling-stroke; }
+#review-chart .graph-line {
+  stroke: var(--gold);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#review-chart .graph-fill { fill: color-mix(in srgb, var(--gold) 14%, transparent); }
+#review-chart .graph-mid { stroke-width: 1; stroke: var(--muted); stroke-dasharray: 4 4; opacity: .68; }
+#review-chart .graph-cursor { stroke: var(--ink); stroke-width: 1; opacity: .7; }
+#review-chart .graph-point {
+  display: none;
+  transform-origin: center;
+  transform-box: fill-box;
+  transform: scaleY(var(--round-point, 1));
+}
+#review-chart-home .graph-point:is([data-quality='brilliant'], [data-quality='great'], [data-quality='miss'], [data-quality='blunder'], [data-quality='catastrophe']),
+#review-chart .graph-point[visibility] {
+  display: inline;
+  r: 3;
+  stroke: var(--bar);
+  stroke-width: 1;
+}
+#review-chart .graph-point[visibility] { r: 5; fill: var(--ink); stroke-width: 1.5; }
+#review-graph-panel .section-heading { padding-block-end: 11px; }
+.evaluation-figure { border-top: 1px solid var(--line); }
+.graph-readout {
+  min-height: 46px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  padding: 12px 0 10px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 660;
+}
+.graph-readout #graph-evaluation { font-size: 12px; color: var(--muted-strong); font-weight: 500; }
+#review-chart-home .review-chart:has(svg) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr);
+  align-items: start;
+}
+#game-review #review-chart-home svg {
+  --graph-height: clamp(144px, 24dvh, 244px);
+  height: var(--graph-height);
+  margin: 0;
+  border-radius: 0;
+  background: var(--bar);
+}
+#review-chart-home { --graph-height: clamp(144px, 24dvh, 244px); }
+.graph-scale { display: none; }
+#review-chart-home .graph-scale {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  min-height: var(--graph-height);
+  color: var(--muted-strong);
+  font-size: 11px;
+}
+.graph-scale span:last-child { align-self: end; }
+
+#review-chart-home svg { grid-area: 1 / 2; }
+#review-overview-chart .review-graph-events { display: none; }
+#game-review #review-overview-chart svg { height: clamp(76px, 11dvh, 120px); }
+#review-chart-home .review-axis { grid-column: 2; margin-block: 8px 10px; font-size: 11px; font-variant-numeric: tabular-nums; }
+#review-chart-home .review-graph-events { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 7px; }
+#review-chart-home .review-graph-events button { min-height: 42px; }
+
+#promotion-dialog[data-board-promotion] {
+  position: fixed;
+  inset: var(--promotion-y) auto auto var(--promotion-x);
+  width: var(--promotion-width);
+  height: calc(4 * var(--promotion-height));
+  max-block-size: none;
+  margin: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: 0 0 0 2px var(--gold), 0 2px 13px #0005;
+}
+#promotion-dialog[data-board-promotion]::backdrop { background: #1118271a; }
+#promotion-dialog[data-board-promotion] .dialog-shell { padding: 0; }
+#promotion-dialog[data-board-promotion] .dialog-header {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  min-block-size: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  padding: 0;
+  border: 0;
+}
+#promotion-dialog[data-board-promotion] .dialog-header button { display: none; }
+#promotion-dialog[data-board-promotion] .promotion-tiles { display: flex; flex-direction: column; gap: 0; }
+#promotion-dialog[data-promotion-reversed] .promotion-tiles { flex-direction: column-reverse; }
+#promotion-dialog[data-board-promotion] .promotion-choice {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--promotion-height);
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  background: #dfebef;
+}
+#promotion-dialog[data-board-promotion] .promotion-choice:nth-child(even) { background: #cbdde4; }
+#promotion-dialog[data-board-promotion] .promotion-choice:is(:hover, :focus-visible) {
+  outline: 2px solid #20516d;
+  outline-offset: -3px;
+  background: #f0f7f8;
+}
+#promotion-dialog[data-board-promotion] .promotion-choice > span { display: none; }
+#promotion-dialog[data-board-promotion] .promotion-choice img { width: 84%; height: 84%; object-fit: contain; }
+
+dialog .dialog-header { margin-block-end: 12px; }
+#releases-dialog #release-notes details { border-bottom: 1px solid var(--fine); }
+#releases-dialog #release-notes summary {
+  display: grid;
+  grid-template-columns: 1fr 16px;
+  align-items: center;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 650;
+}
+#release-notes summary::-webkit-details-marker { display: none; }
+#release-notes details[open] summary { color: var(--gold-bright); }
+#release-notes h3 { margin-block-start: 12px; font-size: 14px; }
+#release-notes ul { margin: 0 0 14px; }
+#release-notes li + li, .credits li + li { margin-block-start: 6px; }
+#share-pgn { font: 13px/1.5 ui-monospace, monospace; }
+#review-import-dialog:has(#review-import-preview > *) #review-import-pgn .primary { background: transparent; color: var(--muted-strong); border-color: var(--line); }
+
+@media (max-width: 735px) {
+  #opening-dialog .dialog-shell { height: min(650px, 87dvh); }
+  .opening-result summary { grid-template-columns: 36px minmax(0, 1fr) 14px; gap: 6px; }
+  .opening-result p, .opening-result .button { margin-inline-start: 52px; }
+  .workspace-header .game-menu-toggle { padding-inline: 8px; }
+  #review-graph-panel .section-heading h2 { font-size: 16px; }
+  #game-review #review-chart-home svg, #review-chart-home { --graph-height: clamp(132px, 20dvh, 185px); }
+  :root[data-workbench='review']:has(#review-tab-graph[aria-selected='true']) #analysis-workspace
+    :is(.board-meta, .board-feedback, .review-arrow-key) { display: none; }
+  :root[data-workbench='review']:has(#review-tab-graph[aria-selected='true']) #analysis-workspace
+    :is(#analysis-top, #analysis-board-body, #analysis-bottom) {
+    width: min(100%, 336px, 37dvh);
+    margin-inline: auto;
+  }
+}

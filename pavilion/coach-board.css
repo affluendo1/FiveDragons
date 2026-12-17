@@ -37,20 +37,19 @@
 .review-transport .icon-button { width: 100%; min-height: 43px; border-radius: 8px; background: var(--bar); }
 .review-transport .icon-button[aria-label='Pause game'] { color: var(--gold-bright); background: var(--gold-tint); }
 .review-callout {
-  min-width: 0; padding: 9px 11px; border-radius: 5px 11px 11px 11px;
-  border-inline-start: 3px solid var(--gold); background: var(--raised); color: var(--ink);
+  min-width: 0; padding: 9px 11px; border-radius: 0;
+  border-block: 1px solid var(--line); background: var(--bar); color: var(--ink);
 }
 .review-callout p { color: var(--muted-strong); font-size: 13px; line-height: 1.4; margin-top: 3px; }
 .review-result { font: 600 clamp(23px, 3vw, 30px)/1 var(--serif); }
 .review-selection:not(:empty) { border: 0; background: none; padding: 0; gap: 7px; }
 .review-coach .review-callout {
-  --coach-paper: #fff0d5;
-  --coach-ink: #202820;
-  --coach-grade: color-mix(in srgb, var(--quality, #84561e) 42%, #231b1c);
+  --coach-paper: var(--bar);
+  --coach-ink: var(--ink);
+  --coach-grade: var(--quality, var(--gold));
   background: var(--coach-paper);
   color: var(--coach-ink);
-  border-inline-start: 4px solid var(--coach-grade);
-  box-shadow: 0 2px 16px #0003;
+  box-shadow: none;
   padding: 12px 14px;
 }
 .review-coach .review-callout :is(.grade-heading, .grade-san, .grade-reason) { color: var(--coach-ink); }
@@ -60,8 +59,8 @@
   margin-top: 6px;
 }
 .review-coach .review-callout .grade-label { color: var(--coach-grade); border-color: #95876f; }
-.review-coach .review-callout .grade-mark:not(.has-art) { background: #e8d7b9; color: var(--coach-ink); border-color: #95876f; }
-.review-coach .review-callout .coach-score { background: #223228; color: #fff4dc; }
+.review-coach .review-callout .grade-mark:not(.has-art) { background: transparent; color: var(--coach-grade); border-color: var(--line); }
+.review-coach .review-callout .coach-score { background: var(--gold-tint); color: var(--ink); }
 .review-coach .grade-title { gap: 7px; }
 .review-explain-evidence { display: grid; gap: 5px; margin-top: 10px; }
 .review-explain-evidence h4 { font-size: 12px; }
@@ -70,7 +69,7 @@
   min-height: 30px; padding-inline: 7px; border-color: #95876f;
   background: transparent; color: var(--coach-ink); font-size: 12px;
 }
-.review-explain-moves .button[aria-current='step'] { background: #223228; color: #fff4dc; }
+.review-explain-moves .button[aria-current='step'] { background: var(--gold-tint); color: var(--ink); }
 .grade-title .grade-mark { width: 26px; height: 26px; font-size: 13px; }
 .grade-title .grade-mark svg { width: 17px; height: 17px; }
 .grade-title .grade-heading { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; font: 690 14px/1.2 'Inter Variable', sans-serif; }
@@ -113,10 +112,10 @@
 .seat-card .seat-accuracy strong { padding: 5px 8px; min-width: 55px; font-size: clamp(19px, 5vw, 26px); border-radius: 7px; background: var(--raised); color: var(--ink); }
 .seat-card[data-color='white'] .seat-accuracy strong { color: #24312b; background: #e9ddbf; }
 .review-highlights {
-  background: var(--gold-tint); border-color: var(--edge);
-  padding: 10px; margin: 5px 0; border-radius: 12px;
+  background: transparent; border: 0; border-block: 1px solid var(--line);
+  padding: 10px 0; margin: 5px 0; border-radius: 0;
 }
-.review-highlights h2 { color: var(--gold-bright); font-size: 25px; margin: 0 0 7px; }
+.review-highlights h2 { color: var(--ink); font-size: 17px; margin: 0 0 7px; }
 .review-highlights .review-moments { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
 .review-highlights .button { padding-inline: 5px; gap: 4px; grid-template-columns: auto minmax(0,1fr); }
 .review-highlights .button[data-quality='catastrophe'] {
@@ -149,7 +148,7 @@
 }
 .review-classifications > summary::-webkit-details-marker { display: none; }
 .review-classifications[open] > summary svg { transform: rotate(180deg); }
-.review-metrics { padding: 9px; border: 1px solid var(--hall-hairline); border-radius: 11px; background: var(--bar); font-size: 12px; }
+.review-metrics { padding: 9px 0; border: 0; border-top: 1px solid var(--line); background: transparent; font-size: 12px; }
 .review-metrics h2 { color: var(--gold-bright); font: 600 23px/1 var(--serif); margin: 0 0 7px; }
 .review-metrics .phase-row { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr); gap: 4px; align-items: center; }
 .rating-value { display: inline-block; border-radius: 5px; padding: 5px 3px; background: var(--raised); color: var(--ink); font-size: 16px; }
@@ -193,9 +192,9 @@
 
 @media (min-width: 736px) {
   [data-review-game][data-workbench='overview'] #analysis-workspace {
-    grid-template-columns: minmax(0, min(66%, max(370px, calc(100dvh - 155px)), 1120px)) minmax(0, 1fr);
+    grid-template-columns: var(--board-layout);
   }
-  :root:is([data-workbench='overview'], [data-workbench='review']) .workspace-header h1 { font-size: clamp(30px, 3.4vw, 48px); }
+  :root:is([data-workbench='overview'], [data-workbench='review']) .workspace-header h1 { font-size: 23px; }
   :root:is([data-workbench='overview'], [data-workbench='review']) .workspace-header .workspace-share { margin-left: 0; }
   [data-workbench='overview'] #analysis-workspace .review-overview { grid-template-columns: minmax(0,1fr); }
   #game-review #review-summary-panel { padding: 11px 12px; }
@@ -219,15 +218,14 @@
   .review-coach .review-callout .grade-reason { font-size: 14px; }
 }
 @media (max-width: 380px) {
-  .workspace-header h1 { font-size: 25px; }
-  [data-review-move] .workspace-header h1 { font-size: 24px; }
+  .workspace-header h1, [data-review-move] .workspace-header h1 { font-size: 18px; }
   .workspace-header .position-button, .workspace-header .workspace-share { gap: 3px; padding-inline: 5px; min-width: 0; }
   .workspace-header .position-button svg, .workspace-header .workspace-share svg { width: 14px; height: 14px; }
 }
 #review-history-home:empty { display: none; }
 @media (max-width: 735px) {
   [data-review-move] #review-eval-slot { margin-block: 2px 7px; }
-  [data-review-move] #review-card-slot { margin-block: 0 6px; }
+  [data-review-move] #review-card-slot { margin-block: 8px 4px; }
   [data-review-move] #review-card-slot .grade-heading { font: 690 14px/1.2 'Inter Variable', sans-serif; }
   [data-review-move] .board-body { width: 100%; }
   [data-review-move] .seat-bar { min-height: 28px; }

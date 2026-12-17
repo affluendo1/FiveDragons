@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101916">
+  <meta name="theme-color" content="#141b23">
   <meta name="description" content="Explore chess positions, compare candidate moves and review games with Stockfish running locally in your browser.">
   <link rel="icon" href="./bestmove.svg" type="image/svg+xml">
   <title>BestMove Chess · Chess Analysis</title>
@@ -16,11 +16,16 @@
         <span class="brand-wordmark">BestMove <small>Chess</small></span>
       </a>
       <span class="edition">2.1.2</span>
+      <nav class="hall-nav mode-switch" aria-label="Chess workspace">
+        <button id="home-tab" type="button" data-mode="home" aria-pressed="false" hidden><span>Home</span></button>
+        <button type="button" data-mode="play" aria-pressed="false"><span data-icon="knight"></span><span>Play</span></button>
+        <button type="button" data-mode="position" aria-pressed="true"><span data-icon="compass"></span><span>Analyse</span></button>
+        <button type="button" data-mode="review" aria-pressed="false"><span data-icon="report"></span><span>Game review</span></button>
+      </nav>
       <div class="header-actions">
         <button id="profile-shortcut" class="button" type="button" data-mode="home" aria-label="Open BestMove profile" hidden>
           <span aria-hidden="true">◉</span><span id="local-profile-name" class="header-label">Profile</span>
         </button>
-        <button class="button releases-button" type="button" data-action="releases" aria-label="Release notes"><span data-icon="book"></span><span class="header-label">Release notes</span></button>
         <button id="theme" class="icon-button" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme"><span data-icon="moon"></span></button>
         <button class="button settings-button" type="button" data-action="settings" aria-label="Settings"><span data-icon="sliders"></span><span class="settings-label">Settings</span></button>
       </div>
@@ -28,18 +33,15 @@
   </header>
 
   <main class="shell">
-    <nav class="hall-nav mode-switch" aria-label="Chess workspace">
-      <button id="home-tab" type="button" data-mode="home" aria-pressed="false" hidden><span>Home</span></button>
-      <button type="button" data-mode="play" aria-pressed="false"><span data-icon="knight"></span><span>Play</span></button>
-      <button type="button" data-mode="position" aria-pressed="true"><span data-icon="compass"></span><span>Analyse</span></button>
-      <button type="button" data-mode="review" aria-pressed="false"><span data-icon="report"></span><span>Game review</span></button>
-    </nav>
     <section class="workspace-header" aria-labelledby="title">
       <h1 id="title">Position analysis</h1>
-      <button class="icon-button review-flip" type="button" data-action="flip" aria-label="Flip review board" title="Flip review board"><span data-icon="flip"></span></button>
-      <button class="button workspace-share" type="button" data-action="share"><span data-icon="share"></span> Share</button>
-      <button class="button position-button" type="button" data-action="position" aria-label="FEN / PGN"><span data-icon="upload"></span> Import</button>
-      <button class="button primary" id="review-library-back" type="button" data-action="review-library" hidden>New Review</button>
+      <button class="button game-menu-toggle" type="button" popovertarget="game-menu" aria-label="Game options"><span>Game</span><span aria-hidden="true" class="chevron"></span></button>
+      <div class="board-menu" id="game-menu" popover aria-label="Game options">
+        <button class="text-button position-button" type="button" data-action="position">Import position or game</button>
+        <button class="text-button workspace-share" type="button" data-action="share">Share game</button>
+        <button class="text-button review-flip" type="button" data-action="flip">Flip board</button>
+      </div>
+      <button class="button primary" id="review-library-back" type="button" data-action="review-library" hidden>Library</button>
     </section>
     <section id="bestmove-home" class="review-home" aria-label="BestMove Home" hidden>
       <div class="review-home-lead"><div><h2>Welcome to BestMove</h2><p>Explore your games or follow a public chess profile from this device.</p></div></div>
@@ -64,7 +66,7 @@
       <p class="panel-message">BestMove is independent of Chess.com and Lichess. Following a public profile does not sign you in to that account.</p>
     </section>
     <section id="review-home" class="review-home" aria-label="Review library" hidden>
-      <div class="review-home-lead"><div><h2>Review library</h2><p>Revisit completed reviews and explore the moves that shaped each game.</p></div>
+      <div class="review-home-lead"><div><h2>Review library</h2></div>
         <button type="button" class="button primary library-new" data-action="review-new">New Game Review <span data-icon="right"></span></button>
       </div>
       <div class="library-heading"><h3 id="library-heading">Recent reviews</h3><button id="library-all" type="button" class="text-button" hidden>View all reviews</button></div>
@@ -85,9 +87,7 @@
           <div><span id="turn-icon" class="turn-icon"></span><strong id="turn">White to move</strong><span id="board-note" class="board-note"></span></div>
           <span id="move-number" class="mono move-number">Move 1</span>
         </div>
-        <button id="board-opening" class="text-button board-opening" type="button" data-action="openings" hidden></button>
         <div id="review-eval-slot" hidden></div>
-        <div id="review-card-slot" hidden></div>
         <div id="analysis-top"></div>
         <div id="analysis-board-body" class="board-body">
           <div class="eval-rail" id="eval-rail" role="img" aria-label="Position evaluation unavailable" data-state="empty">
@@ -102,8 +102,10 @@
           </div>
         </div>
         <div id="analysis-bottom"></div>
+        <div id="review-card-slot" hidden></div>
         <div class="board-feedback">
           <div id="board-caption" class="board-caption" hidden></div>
+          <button id="board-opening" class="text-button board-opening" type="button" data-action="openings" hidden></button>
           <button id="board-alert" class="board-alert" type="button" data-action="tactical-alert" aria-live="polite" hidden></button>
         </div>
         <div id="review-mobile-replay" hidden>
@@ -112,20 +114,22 @@
         </div>
         <ul id="review-arrow-key" class="review-arrow-key" aria-label="Review arrows" hidden></ul>
         <div class="board-toolbar">
-        <div class="board-controls">
-          <button class="icon-button" type="button" data-action="flip" aria-label="Flip board" title="Flip board"><span data-icon="flip"></span></button>
+          <div class="board-controls">
           <div class="navigation" aria-label="Move navigation">
             <button class="icon-button" type="button" data-action="first" aria-label="First position" title="First position"><span data-icon="first"></span></button>
             <button class="icon-button" type="button" data-action="previous" aria-label="Previous move" title="Previous move"><span data-icon="left"></span></button>
             <button class="icon-button" type="button" data-action="next" aria-label="Next move" title="Next move"><span data-icon="right"></span></button>
             <button class="icon-button" type="button" data-action="last" aria-label="Latest move" title="Latest move"><span data-icon="last"></span></button>
           </div>
-          <button class="icon-button" type="button" data-action="reset" aria-label="Reset board" title="Reset board"><span data-icon="reset"></span></button>
-        </div>
-        <div class="board-tools"><button class="text-button" type="button" data-action="openings">Openings</button><button class="text-button" id="setup-button" type="button" data-action="setup">Set up position</button>
-        <button class="text-button board-history" type="button" data-action="history">
-          <span data-icon="history"></span> Move history <small id="move-count" class="mono"></small>
-        </button></div>
+            <button type="button" class="text-button board-menu-toggle" popovertarget="board-menu">Board tools</button>
+          </div>
+          <div class="board-menu" id="board-menu" popover aria-label="Board tools">
+            <button type="button" class="text-button" data-action="flip" popovertarget="board-menu" popovertargetaction="hide">Flip board</button>
+            <button type="button" class="text-button" data-action="openings">Opening explorer</button>
+            <button type="button" class="text-button" id="setup-button" data-action="setup">Set up position</button>
+            <button type="button" class="text-button board-history" data-action="history">Move history <small id="move-count" class="mono"></small></button>
+            <button type="button" class="text-button" data-action="reset">Reset board</button>
+          </div>
         </div>
       </section>
 
@@ -226,7 +230,10 @@
             </section>
             <section id="review-graph-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-graph">
               <div class="section-heading"><h2>Game graph</h2></div>
-              <div id="review-chart-home"><div id="review-chart" class="review-chart"></div></div>
+              <div class="evaluation-figure">
+                <div class="graph-readout" aria-live="polite"><span id="graph-move">Starting position</span><span id="graph-evaluation"></span></div>
+                <div id="review-chart-home"><div id="review-chart" class="review-chart"></div></div>
+              </div>
             </section>
             <section id="review-summary-panel" class="dock-slide" role="tabpanel" aria-labelledby="review-tab-summary">
           <p id="review-error" class="panel-message" role="status" hidden></p><button type="button" class="button" id="review-resume" data-action="review-resume" hidden>Resume or retry</button>
@@ -265,7 +272,6 @@
             </div>
               <div id="review-start-home"><div class="review-entrance" id="review-entrance">
                 <button class="button primary review-start" id="review-launch-button" data-action="review-start" type="button">Start guided review <span data-icon="right"></span></button>
-                <button class="button" type="button" disabled title="Practise mistakes is currently unavailable"><span data-icon="branch"></span> Practise mistakes</button>
               </div></div>
           </div>
             </section>
@@ -285,7 +291,6 @@
 
     <div class="workspace" id="play-workspace" hidden>
       <section class="board-area play-board" aria-label="Chess game">
-        <button id="play-opening" class="text-button board-opening" type="button" data-action="openings" hidden></button>
         <div id="play-top"></div>
         <div class="play-board-stage">
           <div class="table-frame">
@@ -294,6 +299,7 @@
           </div>
         </div>
         <div id="play-bottom"></div>
+        <button id="play-opening" class="text-button board-opening" type="button" data-action="openings" hidden></button>
         <p id="match-state" class="match-state" role="status"></p>
         <div class="play-tools">
           <button type="button" class="button" data-match="flip">Flip board</button>
@@ -329,9 +335,11 @@
           </div>
           <div class="play-history-list" id="play-history"></div>
         </section>
-        <section class="tide-dock match-card" aria-label="Game actions">
+        <section class="tide-dock match-card play-actions" aria-label="Game actions">
+          <details class="play-assistance"><summary>Playing aids</summary>
           <label class="match-check"><input type="checkbox" name="coach"> Bot coaching</label>
           <label class="match-check"><input type="checkbox" name="assist"> Show suggestion arrows</label>
+          </details>
           <div class="coach-card" hidden>
             <strong>Coach</strong><p id="coach-text" aria-live="polite"></p>
             <button type="button" class="button" data-match="hint">Another hint</button>
@@ -348,12 +356,16 @@
   </main>
 
   <dialog id="opening-dialog" class="opening-dialog" aria-labelledby="opening-title">
-    <form method="dialog" class="opening-heading"><h2 id="opening-title">Opening explorer</h2><button class="button">Close</button></form>
+    <div class="dialog-shell">
+    <div class="dialog-header"><h2 id="opening-title">Opening explorer</h2><button type="button" class="icon-button" data-action="close" aria-label="Close openings"><span data-icon="close"></span></button></div>
     <label for="opening-search">Opening name or ECO code</label>
-    <input id="opening-search" type="search" autocomplete="off" placeholder="Sicilian, Najdorf, B90">
+    <input id="opening-search" type="search" autocomplete="off" placeholder="e.g. Najdorf or B90" autofocus>
     <p id="opening-results-status" role="status"></p>
-    <div id="opening-results"></div>
-    <button id="opening-more" class="button" type="button" hidden>Show more openings</button>
+    <div class="opening-list" role="region" aria-label="Matching openings">
+      <div id="opening-results"></div>
+      <button id="opening-more" class="button" type="button" hidden>Show more openings</button>
+    </div>
+    </div>
   </dialog>
 
   <dialog id="share-dialog" aria-labelledby="share-title"><div class="dialog-shell">
@@ -367,6 +379,7 @@
     <p id="share-status" class="dialog-status" role="status"></p>
   </div></dialog>
   <dialog id="review-import-dialog" class="review-import-dialog" aria-labelledby="review-import-title">
+    <div class="dialog-shell">
     <div class="dialog-header"><h2 id="review-import-title">New Game Review</h2>
       <button type="button" class="icon-button" data-action="close" aria-label="Close import"><span data-icon="close"></span></button></div>
     <div id="review-import-sources" class="import-sources" role="group" aria-label="Game source">
@@ -375,7 +388,7 @@
       <button type="button" data-import-source="lichess" aria-controls="review-import-lichess"><span data-icon="history"></span>Lichess</button>
     </div>
     <form id="review-import-pgn" class="review-source-form">
-      <label>Game notation<textarea name="pgn" rows="5" spellcheck="false" placeholder="Paste your PGN or drop a file here"></textarea></label>
+      <label>Game notation<textarea name="pgn" rows="5" autofocus spellcheck="false" placeholder="Paste your PGN or drop a file here"></textarea></label>
       <div class="import-actions">
         <label class="button import-file"><span data-icon="upload"></span>Choose file<input name="file" type="file" accept=".pgn,.txt,application/x-chess-pgn,text/plain"></label>
         <small>Up to 4 MB</small>
@@ -401,39 +414,40 @@
     <p id="review-import-status" role="status"></p>
     <div id="review-import-results" aria-label="Games" role="group"></div>
     <div id="review-import-preview" aria-live="polite"></div>
+    </div>
   </dialog>
   <dialog id="library-delete-dialog" aria-labelledby="library-delete-title">
-    <form method="dialog">
-      <h2 id="library-delete-title">Delete saved review?</h2>
+    <form method="dialog" class="dialog-shell">
+      <div class="dialog-header"><h2 id="library-delete-title">Delete saved review?</h2></div>
       <p id="library-delete-message"></p>
-      <div class="dialog-actions"><button class="button" value="cancel">Cancel</button>
-      <button class="button primary" value="delete">Delete review</button></div>
+      <div class="dialog-actions"><button class="button" value="cancel" autofocus>Cancel</button>
+      <button class="button primary danger" value="delete">Delete review</button></div>
     </form>
   </dialog>
-  <dialog id="review-practice"><div class="dialog-shell">
-    <div class="dialog-header"><h2>Try again</h2><button type="button" class="icon-button" data-action="close" aria-label="Close exercise"><span data-icon="close"></span></button></div>
+  <dialog id="review-practice" aria-labelledby="review-practice-title"><div class="dialog-shell">
+    <div class="dialog-header"><h2 id="review-practice-title">Try again</h2><button type="button" class="icon-button" data-action="close" aria-label="Close exercise"><span data-icon="close"></span></button></div>
     <p id="practice-prompt"></p>
     <div class="table-frame practice-frame"><div id="practice-table" class="table" aria-label="Practice chessboard"></div><svg id="practice-arrows" class="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg></div>
     <p id="practice-feedback" role="status"></p>
     <div class="dialog-actions"><button type="button" class="button" data-action="practice-reset">Reset position</button><button type="button" class="button" data-action="practice-reveal">Show solution</button><button type="button" class="button primary" data-action="practice-next" hidden>Next exercise</button></div>
   </div></dialog>
-  <dialog id="review-finish"><div class="dialog-shell">
-    <div class="dialog-header"><h2>Review complete</h2><button type="button" class="icon-button" data-action="close" aria-label="Close review completion"><span data-icon="close"></span></button></div>
+  <dialog id="review-finish" aria-labelledby="review-finish-title"><div class="dialog-shell">
+    <div class="dialog-header"><h2 id="review-finish-title">Review complete</h2><button type="button" class="icon-button" data-action="close" aria-label="Close review completion"><span data-icon="close"></span></button></div>
     <div id="review-finish-text"></div>
     <div id="review-export-status" role="status"></div>
     <div class="dialog-actions">
-      <button type="button" class="button" data-action="review-export">Export full review (PGN)</button>
-      <button type="button" class="button primary" data-action="review-summary">Return to summary</button>
+      <button type="button" class="button" data-action="review-summary">Return to summary</button>
+      <button type="button" class="button primary" data-action="review-export">Export full review (PGN)</button>
     </div>
   </div></dialog>
-  <dialog id="history-dialog"><div class="dialog-shell">
-    <div class="dialog-header"><h2>Move history</h2><button class="icon-button" type="button" data-action="close" aria-label="Close move history"><span data-icon="close"></span></button></div>
+  <dialog id="history-dialog" aria-labelledby="history-dialog-title"><div class="dialog-shell">
+    <div class="dialog-header"><h2 id="history-dialog-title">Move history</h2><button class="icon-button" type="button" data-action="close" aria-label="Close move history"><span data-icon="close"></span></button></div>
     <div id="branch-note" class="branch-note" hidden></div>
     <div id="history-home"><div id="history" class="history" aria-label="Recorded moves"></div></div>
   </div></dialog>
 
-  <dialog id="pavilion-dialog"><div class="dialog-shell">
-    <div class="dialog-header"><h2>Settings</h2><button class="icon-button" type="button" data-action="close" aria-label="Close settings"><span data-icon="close"></span></button></div>
+  <dialog id="pavilion-dialog" aria-labelledby="pavilion-dialog-title"><div class="dialog-shell">
+    <div class="dialog-header"><h2 id="pavilion-dialog-title">Settings</h2><button class="icon-button" type="button" data-action="close" aria-label="Close settings"><span data-icon="close"></span></button></div>
     <div class="settings-tabs" role="tablist" aria-label="Settings sections">
       <button class="button" role="tab" id="settings-tab-appearance" aria-controls="settings-appearance" aria-selected="true" type="button">Appearance</button>
       <button class="button" role="tab" id="settings-tab-models" aria-controls="settings-models" aria-selected="false" tabindex="-1" type="button">Models &amp; review</button>
@@ -463,14 +477,36 @@
     </div></div>
     </div>
     <div id="settings-appearance" role="tabpanel" aria-labelledby="settings-tab-appearance">
-    <div class="settings-section"><h3>Appearance</h3><div class="settings-grid">
-      <label>Theme<select data-setting="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
-      <label>Board palette<select data-setting="palette"><option value="tide">Tide</option><option value="moss">Moss</option><option value="sand">Sand</option><option value="slate">Slate</option><option value="royal">Royal</option><option value="coral">Coral</option><option value="custom">Custom colours</option></select></label>
+    <div class="settings-section"><h3>Appearance</h3>
+    <div class="appearance-lead">
+      <div id="appearance-preview" class="appearance-preview" aria-hidden="true">
+        <span class="square square-light"><img src="./faces/classic/wN.svg" width="42" height="42" alt=""></span><span class="square square-dark"></span>
+        <span class="square square-dark"></span><span class="square square-light"><img src="./faces/classic/bK.svg" width="42" height="42" alt=""></span>
+      </div>
+      <div class="appearance-main">
+        <label>Appearance preset<select id="appearance-preset"></select></label>
+        <label>Light or dark<select data-setting="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      </div>
+    </div>
+    <details class="dialog-disclosure" id="appearance-customize"><summary>Customize appearance</summary>
+    <div class="settings-grid">
+      <label>Interface theme<select data-appearance="tone"><option value="original">Original</option><option value="ash">Ash</option><option value="forest">Forest</option><option value="clay">Clay</option><option value="iris">Iris</option><option value="lagoon">Lagoon</option></select></label>
+      <label>Background<select data-appearance="background"><option value="plain">Plain</option><option value="paper">Paper grain</option><option value="linen">Linen</option><option value="slate">Stone</option></select></label>
+      <label>Board colours<select data-appearance="board"><option value="workspace">Use workspace palette</option><option value="walnut">Walnut</option><option value="alpine">Alpine</option><option value="dusk">Dusk</option><option value="ink">Ink</option><option value="rose">Rosewood</option><option value="lagoon">Lagoon</option><option value="sandstone">Sandstone</option><option value="custom">Custom colours</option></select></label>
+      <label>Board texture<select data-appearance="texture"><option value="smooth">Smooth</option><option value="wood">Wood grain</option><option value="slate">Stone</option><option value="linen">Linen</option><option value="paper">Paper grain</option></select></label>
+      <fieldset id="appearance-colours" class="custom-options colour-options" hidden><legend>Custom squares</legend>
+        <label>Light squares<input data-appearance-colour="light" type="color" value="#dce5ed"></label>
+        <label>Dark squares<input data-appearance-colour="dark" type="color" value="#668399"></label>
+      </fieldset>
+      <label id="legacy-board">Workspace palette<select data-setting="palette"><option value="tide">Tide</option><option value="moss">Moss</option><option value="sand">Sand</option><option value="slate">Slate</option><option value="royal">Royal</option><option value="coral">Coral</option><option value="custom">Custom colours</option></select></label>
       <fieldset id="custom-colours" class="custom-options colour-options" hidden><legend>Custom board colours</legend>
         <label>Light squares<input data-setting="lightTile" type="color"></label>
         <label>Dark squares<input data-setting="darkTile" type="color"></label>
       </fieldset>
-      <label>Piece style<select data-setting="pieces"><option value="classic">Classic</option><option value="outline">Illustrated</option><option value="fantasy">Fantasy</option><option value="spatial">Spatial</option></select></label>
+      <label>Piece set<select data-appearance="pieces"><option value="classic">Classic</option><option value="outline">Illustrated</option><option value="fantasy">Fantasy</option><option value="spatial">Spatial</option><option value="studio">Studio</option><option value="carved">Carved</option></select></label>
+      <select data-setting="pieces" hidden aria-hidden="true"><option value="classic">Classic</option><option value="outline">Illustrated</option><option value="fantasy">Fantasy</option><option value="spatial">Spatial</option></select>
+    </div></details>
+    <details class="dialog-disclosure"><summary>Board and preview options</summary><div class="settings-grid">
       <label>Piece size <input data-setting="pieceSize" type="range" min="72" max="100"></label>
       <label>Arrow style<select data-setting="arrowStyle"><option value="ribbon">Glass</option><option value="outline">Outline</option><option value="bold">Bold</option></select></label>
       <label>Preview speed<select data-setting="previewSpeed"><option value="400">Quick</option><option value="650">Standard</option><option value="1000">Slow</option></select></label>
@@ -480,22 +516,27 @@
       <label class="check-setting"><input data-setting="highlights" type="checkbox"> Last move highlight</label>
       <label class="check-setting"><input data-setting="arrowLabels" type="checkbox"> Arrow labels</label>
       <label class="check-setting"><input data-setting="motion" type="checkbox"> Piece animations</label>
-    </div></div>
+    </div></details>
+    </div>
     </div>
     <button class="text-button settings-about" type="button" data-action="about">About &amp; licenses</button>
   </div></dialog>
 
-  <dialog id="scroll-dialog"><div class="dialog-shell">
-    <div class="dialog-header"><h2>Import or export</h2><button class="icon-button" type="button" data-action="close" aria-label="Close import or export"><span data-icon="close"></span></button></div>
+  <dialog id="scroll-dialog" aria-labelledby="scroll-dialog-title"><div class="dialog-shell">
+    <div class="dialog-header"><h2 id="scroll-dialog-title">Import or export</h2><button class="icon-button" type="button" data-action="close" aria-label="Close import or export"><span data-icon="close"></span></button></div>
     <label for="scroll-input">Position (FEN) or game (PGN)</label>
-    <textarea id="scroll-input" rows="7" spellcheck="false" placeholder="Paste a FEN or PGN here"></textarea>
+    <textarea id="scroll-input" rows="7" autofocus spellcheck="false" placeholder="Paste a FEN or PGN here"></textarea>
     <p id="scroll-status" class="dialog-status" role="status"></p>
-    <div class="dialog-actions"><button class="button primary" type="button" data-action="import">Load position or game</button><button class="button" type="button" data-action="fen">Copy FEN</button><button class="button" type="button" data-action="pgn">Copy PGN</button></div>
+    <div class="dialog-actions"><button class="button primary" type="button" data-action="import">Load position or game</button></div>
+    <details class="dialog-disclosure">
+      <summary>Copy current position or game</summary>
+      <div class="dialog-actions"><button class="button" type="button" data-action="fen">Copy FEN</button><button class="button" type="button" data-action="pgn">Copy PGN</button></div>
+    </details>
   </div></dialog>
 
-  <dialog id="setup-dialog">
+  <dialog id="setup-dialog" aria-labelledby="setup-dialog-title">
     <div class="dialog-shell">
-      <div class="dialog-header"><h2>Set up a position</h2><button type="button" class="icon-button" data-action="close" aria-label="Close position editor"><span data-icon="close"></span></button></div>
+      <div class="dialog-header"><h2 id="setup-dialog-title">Set up a position</h2><button type="button" class="icon-button" data-action="close" aria-label="Close position editor"><span data-icon="close"></span></button></div>
       <div class="setup-pieces" role="group" aria-label="Place or erase a piece"></div>
       <div class="setup-board table-frame"><div class="table" role="group" aria-label="Editable chessboard"></div><svg class="arrows" aria-hidden="true"></svg></div>
       <div class="match-options setup-options">
@@ -514,24 +555,24 @@
       </div>
     </div>
   </dialog>
-  <dialog id="promotion-dialog"><div class="dialog-shell">
-    <div class="dialog-header"><h2>Promote pawn</h2><button class="icon-button" type="button" data-action="close" aria-label="Cancel promotion"><span data-icon="close"></span></button></div>
+  <dialog id="promotion-dialog" aria-labelledby="promotion-dialog-title"><div class="dialog-shell">
+    <div class="dialog-header"><h2 id="promotion-dialog-title">Promote pawn</h2><button class="icon-button" type="button" data-action="close" aria-label="Cancel promotion"><span data-icon="close"></span></button></div>
     <div id="promotion-tiles" class="promotion-tiles"></div>
   </div></dialog>
 
-  <dialog id="reset-dialog"><div class="dialog-shell">
-    <div class="dialog-header"><h2>Reset board?</h2><button class="icon-button" type="button" data-action="close" aria-label="Cancel reset"><span data-icon="close"></span></button></div>
+  <dialog id="reset-dialog" aria-labelledby="reset-dialog-title"><div class="dialog-shell">
+    <div class="dialog-header"><h2 id="reset-dialog-title">Reset board?</h2></div>
     <p id="reset-description"></p>
-    <div class="dialog-actions"><button class="button primary" type="button" data-action="confirm-reset">Reset board</button><button class="button" type="button" data-action="close">Cancel</button></div>
+    <div class="dialog-actions"><button class="button" type="button" data-action="close" autofocus>Cancel</button><button class="button primary danger" type="button" data-action="confirm-reset">Reset board</button></div>
   </div></dialog>
 
-  <dialog id="releases-dialog"><div class="dialog-shell">
-    <div class="dialog-header"><h2>Release notes</h2><button class="icon-button" type="button" data-action="close" aria-label="Close release notes"><span data-icon="close"></span></button></div>
+  <dialog id="releases-dialog" aria-labelledby="releases-dialog-title"><div class="dialog-shell">
+    <div class="dialog-header"><h2 id="releases-dialog-title">Release notes</h2><button class="icon-button" type="button" data-action="close" aria-label="Close release notes"><span data-icon="close"></span></button></div>
     <div id="release-notes" class="release-notes"></div>
   </div></dialog>
 
-  <dialog id="about-dialog"><div class="dialog-shell">
-    <div class="dialog-header"><h2>About BestMove Chess</h2><button class="icon-button" type="button" data-action="close" aria-label="Close about"><span data-icon="close"></span></button></div>
+  <dialog id="about-dialog" aria-labelledby="about-dialog-title"><div class="dialog-shell">
+    <div class="dialog-header"><h2 id="about-dialog-title">About BestMove Chess</h2><button class="icon-button" type="button" data-action="close" aria-label="Close about"><span data-icon="close"></span></button></div>
     <p>BestMove Chess is a free chess workbench for independent practice and post-game review. Analysis runs in your browser. BestMove Chess is independently developed.</p>
     <p>For Chess.com games imported from PGN, BestMove Chess may look up public player avatars using the Chess.com Published-Data API. BestMove Chess is not affiliated with Chess.com.</p>
     <ul class="credits">
@@ -540,10 +581,12 @@
       <li>chess.js · <a href="./jade/chess.js-BSD-2-Clause.txt">BSD 2-Clause</a></li>
       <li>Classic pieces by Alexis Luengas · <a href="./faces/classic/LICENSE.txt">Apache 2.0</a></li>
       <li>Illustrated pieces by RhosGFX · <a href="./faces/outline/LICENSE.txt">CC0 1.0</a></li>
+      <li>Studio and Carved pieces, and board textures by BestMove.</li>
       <li>Fantasy and Spatial pieces by Maurizio Monge · <a href="./faces/Maurizio-Monge-MIT.txt">MIT</a></li>
       <li><a href="./jade/Inter-OFL-1.1.txt">Inter</a> and <a href="./jade/Cormorant-Garamond-OFL-1.1.txt">Cormorant Garamond</a> · SIL Open Font License 1.1</li>
     </ul>
   </div></dialog>
   <script type="module" src="./pavilion/dealer.js"></script>
+  <script type="module" src="./ui/interface.js"></script>
 </body>
 </html>
