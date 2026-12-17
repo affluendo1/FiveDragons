@@ -1,3 +1,5 @@
+@import './dialogs.css';
+
 #profile-shortcut[hidden], #home-tab[hidden], #bestmove-home[hidden] { display: none; }
 #bestmove-home { display: grid; gap: 1rem; }
 #bestmove-home .home-shortcuts { display: flex; flex-wrap: wrap; gap: .5rem; }
