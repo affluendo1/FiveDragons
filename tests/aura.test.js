@@ -154,3 +154,73 @@ test('Queues never extend a short recorded opponent turn or move a different pie
  assert.equal(result.durations[2],80);
  assert.equal(result.plans[3].prem,false);
 });
+
+const queenTrap='1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Ng5 h6 6. Nxf7 Kxf7 7. Bc4+ Ke8 8. Nf3 Bg4 9. O-O Nbd7 10. Bg5 hxg5 11. Ne5 Bxd1 12. Bf7# 1-0';
+async function replayTrap(extra={},pgn=queenTrap){
+ const game=AuraChoreo.annotate(pgn,parse(pgn));
+ const opt={side:'w',anticipate:true,reference:true,arrows:true,premove:true,drag:true,glide:180,square:S,think:1500,reaction:500,...extra};
+ const point=n=>squarePoint(n,opt.side),home=()=>({x:774,y:847});
+ const result=AuraChoreo.prepare(await AuraChoreo.analyse(game,opt),opt,point,home);
+ return {...result,game,at:(i,ms)=>AuraChoreo.scene(result,i,ms/result.durations[i],opt,point,home)};
+}
+
+test('AURA traces the bishop capture, marks the queen and queues the mating bishop in one turn',async()=>{
+ for(const extra of [{},{reference:false,frequent:true,reaction:320,think:1650},{reference:false,hyper:true,think:650}]){
+  const {game,plans,durations,at}=await replayTrap(extra);
+  const move=plans[21],a=move.annotation,q=move.queue;
+  assert.equal(move.trap,true);
+  assert.equal(move.arrow,game.moves[21]);
+  assert.equal(game.states[21].b[move.mark],'Q');
+  assert.deepEqual([move.arrow.f,move.arrow.t],[38,59]); // g4 to d1
+  const trace=at(21,a.approach+a.tracing*.5);
+  assert.ok(Math.abs(trace.arrows[0].partial-.5)<.001);
+  assert.equal(trace.held,null);
+  assert.deepEqual(at(21,a.tap+5).marks,[59]);
+  assert.ok(a.tap<q.begin&&q.begin<q.pickup&&q.finish+200<=durations[21]);
+  const drag=at(21,(q.pickup+q.finish)/2);
+  assert.equal(drag.held.f,34); // c4
+  assert.deepEqual(drag.held.pos,drag.cursor);
+  const queued=at(21,q.finish+40);
+  assert.deepEqual(queued.marks,[59]);
+  assert.equal(queued.arrows[0],move.arrow);
+  assert.equal(queued.queued,game.moves[22]);
+  assert.equal(queued.queued.t,13); // f7
+  const taking=at(21,durations[21]-40);
+  assert.deepEqual(taking.arrows,[]);
+  assert.deepEqual(taking.marks,[]);
+  assert.ok(taking.movepos);
+  assert.equal(plans[22].prem,true);
+  assert.equal(durations[22],100);
+  assert.equal(at(22,50).queued.san,'Bf7#');
+  for(const atMs of [a.approach,a.tap,q.begin,q.approach,q.pickup,q.finish]){
+   const u=at(21,atMs-.1).cursor,v=at(21,atMs+.1).cursor;
+   assert.ok(Math.hypot(v.x-u.x,v.y-u.y)<2);
+  }
+ }
+});
+
+test('Trap detection respects the chosen player, annotation and queue settings, and actual checkmate',async()=>{
+ const noArrow=await replayTrap({arrows:false});
+ assert.equal(noArrow.plans[21].annotation,undefined);
+ assert.ok(noArrow.plans[22].prem);
+ const manual=await replayTrap({premove:false});
+ assert.ok(manual.plans[21].annotation);
+ assert.equal(manual.plans[22].prem,false);
+ const black=await replayTrap({side:'b'});
+ assert.ok(!black.plans[21].trap);
+ const quiet=await replayTrap({},queenTrap.replace('Bf7# 1-0','Raxd1 *'));
+ assert.ok(!quiet.plans.some(p=>p.trap));
+ const lan=await replayTrap({},queenTrap.replace('Bf7# 1-0','c4f7 *'));
+ assert.ok(lan.plans[21].trap);
+});
+
+test('AURA simplifies the gesture instead of stretching recorded time on a trap',async()=>{
+ for(const [ms,expected] of [[1900,'arrow'],[1500,'mark'],[950,'queue'],[100,'manual']]){
+  const pgn=queenTrap.replace('Bxd1','Bxd1 {[%emt '+ms/1000+']}');
+  const {plans,durations}=await replayTrap({clocks:true},pgn);
+  const p=plans[21];
+  assert.equal(durations[21],ms);
+  assert.equal(p.annotation?p.highlightOnly?'mark':'arrow':p.queue?'queue':'manual',expected);
+  assert.equal(plans[22].prem,expected!=='manual');
+ }
+});

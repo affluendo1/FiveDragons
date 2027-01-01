@@ -92,6 +92,41 @@ function reviewPosition(s,p,i){
  return {complex,tactical,serious,gap,playedLoss:played&&top?Math.max(0,score(top)-score(played)):null,features};
 }
 function score(line){return line?.score?.type==='mate'?(line.score.value>0?100000-line.score.value:-100000-line.score.value):line?.score?.value??0;}
+// Pick one moment when accepting material allows a concrete punishment.
+// A trap often starts with a blunder outside the engine's top three moves.
+// Check the played branch, and prove immediate mates directly on the board.
+function findTrap(game,plans,side){
+ const {states,moves}=game;
+ let best=-1,priority=0;
+ for(let i=1;i+1<moves.length;i++){
+  const capture=moves[i],reply=moves[i+1],s=states[i];
+  const offered=value(s.b[capture.t]);
+  if(reply.c!==side||offered<3||capture.t===reply.t||reply.castle||reply.pr)continue;
+  if(!legal({...s,turn:side,ep:-1}).some(move=>same(move,reply)))continue;
+  const after=states[i+2],enemy=after.turn;
+  if(!attacked(after,after.b.indexOf(enemy==='w'?'K':'k'),side))continue;
+  let rank=0;
+  if(!legal(after).length)rank=100;
+  else{
+   // For a longer combination require the actual continuation to match
+   // Stockfish, ending in mate or a verified fork winning more than we gave.
+   const next=plans[i+1];
+   const line=next.lines.find(l=>l.pv[0]===uci(reply))||next.playedLine;
+   if(!line||line.pv[0]!==uci(reply))continue;
+   const follows=n=>line.pv.length>=n&&i+n<moves.length&&
+    line.pv.slice(0,n).every((code,j)=>code===uci(moves[i+1+j]));
+   if(line.score?.type==='mate'&&[2,3].includes(line.score.value)&&follows(2*line.score.value-1)){
+    rank=80;
+   }else if(follows(3)&&next.evidence?.actual?.code===uci(reply)&&next.review?.playedLoss<=60){
+    const won=value(states[i+3].b[moves[i+3].t]);
+    const lost=value(after.b[moves[i+2].t]);
+    if(won>=offered+lost+2&&score(line)>150)rank=40;
+   }
+  }
+  if(rank&&rank+offered>priority){best=i;priority=rank+offered;}
+ }
+ return best;
+}
 // Rank the played replies before planning gestures. A move that still works
 // against several likely continuations makes a better queue than a guess.
 function selectPremoves(game,plans,opt){
@@ -101,6 +136,7 @@ function selectPremoves(game,plans,opt){
  for(let i=0;i+1<plans.length;i++){
   const p=plans[i],next=plans[i+1],m=p.m,n=next.m,s=game.states[i],after=game.states[i+1];
   if(n.c!==side||n.castle||n.pr||!s.b[n.f]||s.b[n.f]!==after.b[n.f])continue;
+  if(p.trap){options.push({i,weight:1000});continue;}
   const trade=!!s.b[m.t]&&n.t===m.t;
   const forced=legal(after).length===1;
   const predicted=p.lines.find(l=>l.pv[0]===uci(m));
@@ -156,6 +192,8 @@ async function analyse(g,opt,signal,onProgress){
   const ideas=new Set(alternatives.map(e=>e.code));
   p.lines.forEach((l,j)=>{if(ideas.has(l.pv[0]))p.review.features[j].forcing=true;});
  }
+ const trap=opt.arrows||opt.premove?findTrap(g,plans,opt.side):-1;
+ if(trap>=0)plans[trap].trap=true;
  const chosen=selectPremoves(g,plans,opt);
  let lastCue=-99,lastMiss=-99,lastGuess=null;
  for(let i=0;i<plans.length;i++){
@@ -190,6 +228,13 @@ async function analyse(g,opt,signal,onProgress){
     }
    }
   }
+  if(p.trap&&opt.arrows){
+   p.arrow=m;p.mark=m.t;
+   p.fixedTime=opt.clocks&&g.clock?.rows[i]?.elapsed!=null;
+   lastCue=i;continue;
+  }
+  // Give the sacrifice a clean board in the lead-up.
+  if(opt.arrows&&i<trap&&trap-i<7)continue;
   // Sparse, own-side annotations. A candidate continuation must be legal in
   // the engine's concrete line and have an actual tactical point.
   if(!opt.arrows||p.queued||i-lastCue<7||i<6)continue;
@@ -261,8 +306,12 @@ function progress(samples,t){
 }
 function stroke(a,b,t,seed,profile=reach){
  const u=progress(profile,t),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
- const arc=Math.sin(Math.PI*u)*Math.min(len*.115,48);
- const bend=arc*((seed-.5)*1.8+.22*Math.sin(u*6.28+seed*5));
+ // Give held pieces a single shallow sweep. Keep small aiming corrections
+ // and the cursor's empty-handed travel on their original paths.
+ const carrying=profile!==reach;
+ const arc=Math.sin(Math.PI*u)*Math.min(len*(carrying ? .14 : .115),carrying?60:48);
+ const bend=arc*(carrying?(seed<.5?-1:1)*(.32+Math.abs(seed-.5)*1.15)+.11*Math.sin(u*6.28+seed*5)
+                        :(seed-.5)*1.8+.22*Math.sin(u*6.28+seed*5));
  return {x:a.x+dx*u-dy/len*bend,y:a.y+dy*u+dx/len*bend};
 }
 function gestureSample(g,ms,point,waiting){
@@ -288,7 +337,7 @@ function makeGesture(own,start,available,existing,opt,point,waitingDots=[]){
  const target=offset(point(own.m.t),random(),size*.84);
  const speed=cursorSpeed(opt),length=distance(source,target)/size;
  const profile=seed<.42?pawn:knight;
- const drag=own.m.castle?300:(opt.reference?175+length*(.95+random()*.7):90+length*.72)*size/speed;
+ const drag=own.m.castle?300:.94*(opt.reference?175+length*(.95+random()*.7):90+length*.72)*size/speed;
  const pickup=(opt.hyper?14:28)+random()*(opt.reference?63:22);
  const reachTime=(50+distance(start,source)/speed*.78);
  const dropAt=Math.max(existing,reachTime+pickup+drag-available,own.m.castle?drag:0);
@@ -319,10 +368,46 @@ function makeGesture(own,start,available,existing,opt,point,waitingDots=[]){
  return {m:own.m,start,source,target,waypoints,seed,profile,startAt,selectAt,dragAt,dropAt,
   useDrag:opt.drag&&(opt.reference||!!own.m.castle||seed>.06),legal:own.legal,waitDots:waitingDots};
 }
+function queueMotion(origin,begin,source,target,speed){
+ const approach=begin+Math.max(70,travelTime(origin,source,speed)),pickup=approach+32;
+ const finish=pickup+Math.max(100,.94*travelTime(source,target,speed));
+ return {origin,begin,source,target,approach,pickup,finish};
+}
+// Trace the capture, tap its target, then reach for the actual reply.
+// Budget every leg from the last cursor position. If recorded time is
+// short, sacrifice the arrow first, then the mark, never the clock.
+function planTrap(p,next,d,opt,point){
+ const speed=cursorSpeed(opt),quick=opt.hyper;
+ const wait=p.fixedTime?slideTime(p.m,opt,d)+55:quick?210:490;
+ const to=point(p.m.t),from=point(p.m.f);
+ const source=offset(point(next.m.f),next.seed,scale(opt));
+ const target=offset(point(next.m.t),1-next.seed,scale(opt));
+ const modes=p.arrow?['arrow','mark','none']:['none'];
+ for(const mode of modes){
+  const trace=mode==='arrow',show=mode!=='none';
+  const start=trace?from:to,origin=show?to:p.start;
+  const approach=Math.max(90,travelTime(p.start,start,speed));
+  const tracing=trace?Math.max(125,travelTime(from,to,speed)):0;
+  const tap=approach+tracing+(trace?85:35);
+  const begin=show?tap+(quick?105:185):0;
+  const queue=p.queued?queueMotion(origin,begin,source,target,speed):null;
+  const needed=Math.ceil((queue?.finish??begin)+(queue?wait:145));
+  if(p.fixedTime&&needed>d)continue;
+  if(show){
+   p.highlightOnly=!trace;
+   p.annotation={from:start,to,approach,tracing,tap,end:begin};
+  }else p.arrow=null;
+  return {anchor:origin,reserve:begin,queue,duration:Math.max(d,needed)};
+ }
+ // A very short recorded window still permits a normal, unqueued reply.
+ p.arrow=null;p.queued=null;
+ return {anchor:p.start,reserve:0,queue:null,duration:d};
+}
 function prepare(result,opt,point,home){
  let end=home();
  for(let i=0;i<result.plans.length;i++){
-  const p=result.plans[i],m=p.m,d=result.durations[i],own=m.c===opt.side;
+  const p=result.plans[i],m=p.m,own=m.c===opt.side;
+  let d=result.durations[i];
   p.start=end;p.source=offset(point(m.f),p.seed);p.target=offset(point(m.t),1-p.seed);
   if(own){
    if(p.prem){p.end=end;}
@@ -332,7 +417,12 @@ function prepare(result,opt,point,home){
    }p.end=p.gesture.target;}
   }else{
    let anchor=end,reserve=0;const next=result.plans[i+1];p.end=end;
-   if(p.arrow){
+   let motion;
+   if(p.trap&&(p.arrow||p.queued)){
+    const plan=planTrap(p,next,d,opt,point);
+    d=result.durations[i]=plan.duration;
+    anchor=p.end=plan.anchor;reserve=plan.reserve;motion=plan.queue;
+   }else if(p.arrow){
     const arrowTo=offset(point(p.arrow.t),1-p.seed),arrowFrom=p.highlightOnly?arrowTo:offset(point(p.arrow.f),p.seed);
     const speed=cursorSpeed(opt),approach=travelTime(end,arrowFrom,speed);
     const tracing=p.highlightOnly?45:travelTime(arrowFrom,arrowTo,speed);
@@ -341,16 +431,18 @@ function prepare(result,opt,point,home){
     else{p.annotation={from:arrowFrom,to:arrowTo,approach,tracing,end:reserve};anchor=arrowTo;p.end=anchor;}
    }
    if(p.queued&&next){
-    const source=offset(point(p.queued.f),next.seed,scale(opt)),target=offset(point(p.queued.t),1-next.seed,scale(opt)),speed=cursorSpeed(opt);
-    const approach=Math.max(70,travelTime(end,source,speed)),pickup=approach+32;
-    const finish=pickup+Math.max(100,travelTime(source,target,speed));
+    const speed=cursorSpeed(opt);
+    motion??=queueMotion(anchor,reserve,offset(point(p.queued.f),next.seed,scale(opt)),
+      offset(point(p.queued.t),1-next.seed,scale(opt)),speed);
+    const {source,target,finish}=motion;
     const needed=Math.ceil(finish+(opt.hyper?78:145));
     if(needed<=d||(!p.fixedTime&&needed<=(opt.hyper?530:opt.frequent?1250:980))){
      result.durations[i]=Math.max(d,needed);
      // Let the hand clear the queued square while both tints remain.
      const spare=result.durations[i]-finish;
      const rest=spare>185?cursorCurve(target,source,Math.min(.6,64/distance(target,source)),p.seed):target;
-     p.queue={source,target,approach,pickup,finish,rest,clearTime:travelTime(target,rest,speed)};
+     const clearTime=p.trap?Math.min(spare-45,460):travelTime(target,rest,speed);
+     p.queue={...motion,rest,clearTime};
      p.end=rest;
      if(p.failed){
       next.gesture=makeGesture(next,rest,0,Math.max(80,opt.reaction*.75),opt,point);
@@ -375,6 +467,9 @@ function prepare(result,opt,point,home){
  }
  return result;
 }
+function slideTime(m,opt,d){
+ return Math.min(d,m.castle?300:opt.relaxed?184:opt.reference?127:108);
+}
 function rawScene(result,i,t,opt,point,home){
  const p=result?.plans[i],previous=result?.plans[i-1],fallback=previous?.end||home();if(!p)return{cursor:fallback};
  const m=p.m,d=result.durations[i],ms=t*d,own=m.c===opt.side;
@@ -388,12 +483,18 @@ function rawScene(result,i,t,opt,point,home){
   if(p.release)cp=stroke(p.start,p.release,ms/Math.min(d,365),p.seed);
   if(p.annotation){
    const a=p.annotation;
-   if(ms<a.approach)cp=cursorCurve(p.start,a.from,ms/a.approach,p.seed);
+   if(ms<a.approach)cp=p.trap?stroke(p.start,a.from,ms/a.approach,p.seed):cursorCurve(p.start,a.from,ms/a.approach,p.seed);
    else if(ms<a.approach+a.tracing){const phase=(ms-a.approach)/a.tracing;cp=cursorCurve(a.from,a.to,phase,p.seed);if(!p.highlightOnly)arrows=[{...p.arrow,partial:phase}];}
-   else{cp=a.to;if(p.highlightOnly)marks=[p.mark];else arrows=[p.arrow];}
+   else{
+    cp=a.to;
+    if(!p.highlightOnly)arrows=[p.arrow];
+    if(p.trap?ms>=a.tap:p.highlightOnly)marks=[p.mark];
+   }
   }
-  if(p.queue){
-   const q=p.queue;if(ms<q.approach)cp=stroke(p.start,q.source,ms/q.approach,p.seed);
+  if(p.trap&&ms>=d-slideTime(m,opt,d)){marks=[];arrows=[];}
+  if(p.queue&&ms>=p.queue.begin){
+   const q=p.queue;
+   if(ms<q.approach)cp=stroke(q.origin,q.source,(ms-q.begin)/(q.approach-q.begin),p.seed);
    else if(ms<q.finish){
     selection=p.queued.f;dots=p.queueDots;
     cp=stroke(q.source,q.target,(ms-q.pickup)/(q.finish-q.pickup),p.seed,knight);
@@ -401,14 +502,18 @@ function rawScene(result,i,t,opt,point,home){
      held={f:selection,pos:{...cp}};
     }
    }
-   else{cp=cursorCurve(q.target,q.rest,(ms-q.finish-45)/q.clearTime,p.seed);queued=p.queued;}
+   else{
+    const phase=(ms-q.finish-45)/q.clearTime;
+    cp=p.trap?stroke(q.target,q.rest,phase,p.seed):cursorCurve(q.target,q.rest,phase,p.seed);
+    queued=p.queued;
+   }
   }else if(p.previewGesture){
    const relative=ms-d,g=p.previewGesture;
    if(relative>=g.startAt){const shot=gestureSample(g,relative,point,true);cp=shot.cursor;selection=shot.selection;dots=shot.dots;held=shot.held;if(shot.selection!=null){arrows=[];marks=[];}}
   }
  }
  let rook=null;
- const slide=Math.min(d,m.castle?300:opt.relaxed?195:opt.reference?135:115);
+ const slide=slideTime(m,opt,d);
  const phase=1+(ms-d)/slide;
  if(phase>=0&&m.castle){
   const motion=castleFrame(m,phase,point);rook=motion.rook;
