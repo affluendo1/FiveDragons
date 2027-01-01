@@ -435,25 +435,32 @@ function ultraSequence(game,opt,point,home){
  const square=opt.square||80;
  const park={x:right+square*.66,y:home().y-1.5*square};
  const clear=Math.max(280,travelTime(cursor,park,speed));
- return {start,entries,park,clear,lead:Math.ceil(at+clear+380),last:cursor};
+ return {start,entries,park,clear,lead:Math.ceil(at+clear+200),last:cursor};
+}
+function premoveMarks(entries,from,to){
+ const squares=new Set();
+ for(let k=from;k<to;k++){
+  squares.add(entries[k].m.f);
+  squares.add(entries[k].m.t);
+ }
+ return [...squares];
+}
+function projectBoard(startBoard,entries,from,side){
+ let board=startBoard;
+ for(let k=from;k<entries.length;k++){
+  board=apply({b:board,turn:side,rights:'',ep:-1},entries[k].m).b;
+ }
+ return board;
 }
 function ultraFrame(result,i,t,opt,point){
- const {entries,lead,start,park,clear,last}=result.ultra;
+ const {entries,boards,lead,start,park,clear,last}=result.ultra;
  const count=entries.length;
  if(i===0&&t<0){
   const ms=lead+t*result.durations[0];
   const index=entries.findIndex(e=>ms<e.drop);
   const e=entries[index],queued=index<0?count:index,prev=entries[queued-1];
-  // Retain a short trail of earlier drops without flooding a long game
-  // with red squares. The most recent pair keeps the normal premove tint.
-  const trail=new Map();
-  for(let k=Math.max(0,queued-6);k<queued-1;k++){
-   const m=entries[k].m,alpha=(6-queued+k)*.045+.085;
-   for(const n of [m.f,m.t])trail.set(n,alpha);
-  }
-  const frame={cursor:last,preview:e?.board||prev?.after,phase:ms-start,trail,
-   pending:queued,entries,reset:unit((ms-lead+240)/240),
-   marks:prev?[prev.m.f,prev.m.t]:[]};
+  const frame={cursor:last,preview:e?.board||prev?.after,phase:ms-start,
+   marks:premoveMarks(entries,0,queued)};
   if(!e){
    frame.cursor=stroke(last,park,(ms-(prev?.drop??start+485)-60)/clear,.75);
    return frame;
@@ -470,23 +477,25 @@ function ultraFrame(result,i,t,opt,point){
   }
   return frame;
  }
- // Replay the real PGN from its initial position. Each local move leaves
- // the queue on landing. No later hand gestures or alternative branches.
+ // Keep dropped pieces on their premoved squares and clear each premove's
+ // red squares only when that premove plays.
  const p=result.plans[i],m=p.m,d=result.durations[i],ms=t*d;
- const index=p.played,upcoming=entries[index]?.m;
- const frame={cursor:park,pending:count-index,entries};
- const phase=1+(ms-d)/slideTime(m,opt,d);
- if(upcoming&&(p.prem||phase<0))frame.marks=[upcoming.f,upcoming.t];
- if(phase>=0){
-  const castle=m.castle&&castleFrame(m,phase,point);
-  frame.movepos=linear(point(m.f),point(m.t),castle?castle.king:glideOut(phase));
-  if(castle)frame.rook=castle.rook;
+ const index=p.played;
+ const frame={cursor:park,preview:boards[i],marks:premoveMarks(entries,index,count)};
+ if(!p.prem){
+  const phase=1+(ms-d)/slideTime(m,opt,d);
+  if(phase>=0){
+   const castle=m.castle&&castleFrame(m,phase,point);
+   frame.movepos=linear(point(m.f),point(m.t),castle?castle.king:glideOut(phase));
+   if(castle)frame.rook=castle.rook;
+  }
  }
  return frame;
 }
 function prepare(result,opt,point,home){
  if(opt.ultra){
   result.ultra=ultraSequence(result.game,opt,point,home);
+  result.ultra.boards=result.plans.map((p,i)=>projectBoard(result.game.states[i].b,result.ultra.entries,p.played,opt.side));
   for(const p of result.plans)p.end=result.ultra.park;
   return result;
  }

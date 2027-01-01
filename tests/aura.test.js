@@ -236,37 +236,65 @@ async function ultraReplay(side,pgn=queenTrap){
 }
 
 test('ULTRA queues the entire selected side before the game and plays without further input',async()=>{
+ const expectedMarks=list=>[...new Set(list.flatMap(e=>[e.m.f,e.m.t]))];
  for(const side of ['w','b']){
   const {game,plans,durations,ultra,frame,preview,snapshot}=await ultraReplay(side);
   const own=game.moves.filter(m=>m.c===side);
   assert.deepEqual(ultra.entries.map(e=>e.m),own);
-  assert.equal(preview(0).pending,0);
+  assert.deepEqual(preview(0).marks,[]);
+  assert.equal(preview(0).trail,undefined);
+  assert.equal(preview(0).reset,undefined);
+  assert.equal(preview(0).pending,undefined);
   for(const [n,e] of ultra.entries.entries()){
    const carrying=preview((e.drag+e.drop)/2);
-   assert.equal(carrying.pending,n);
+   assert.deepEqual(carrying.marks,expectedMarks(ultra.entries.slice(0,n)));
    assert.equal(carrying.held.f,e.m.f);
    assert.equal(carrying.preview[e.m.f],game.states[e.ply].b[e.m.f]);
    assert.deepEqual(carrying.cursor,carrying.held.pos);
-   assert.equal(preview(e.drop+1).pending,n+1);
-   assert.equal(preview(e.drop+1).preview[e.m.t],game.states[e.ply+1].b[e.m.t]);
+   const dropped=preview(e.drop+1);
+   assert.deepEqual(dropped.marks,expectedMarks(ultra.entries.slice(0,n+1)));
+   assert.equal(dropped.preview[e.m.t],game.states[e.ply+1].b[e.m.t]);
    assert.ok(e.drop<ultra.lead);
   }
-  assert.deepEqual(preview(ultra.lead-1).cursor,ultra.park);
+  const endPreview=preview(ultra.lead-1);
+  assert.deepEqual(endPreview.cursor,ultra.park);
+  assert.equal(endPreview.reset,undefined);
+  assert.equal(endPreview.trail,undefined);
+  assert.deepEqual(endPreview.preview,ultra.entries.at(-1).after);
+  assert.deepEqual(endPreview.marks,expectedMarks(ultra.entries));
+  assert.deepEqual(frame(0,0).preview,endPreview.preview);
+  assert.deepEqual(frame(0,0).marks,endPreview.marks);
   let remaining=own.length;
   for(const [i,p] of plans.entries()){
    assert.equal(p.prem,p.m.c===side);
+   const activeMarks=expectedMarks(ultra.entries.slice(p.played));
    for(const t of [0,.5,.99]){
     const scene=frame(i,t);
-    assert.equal(scene.pending,remaining);
     assert.deepEqual(scene.cursor,ultra.park);
-    assert.ok(!scene.held&&!scene.queued&&!scene.preview);
-    if(t===.99)assert.ok(scene.movepos);
+    assert.ok(!scene.held&&!scene.queued&&!scene.trail&&!scene.reset&&!scene.pending);
+    assert.deepEqual(scene.marks,activeMarks);
+    if(p.prem){
+     assert.equal(scene.movepos,undefined);
+     assert.equal(scene.rook,undefined);
+    }else if(t===.99){
+     assert.ok(scene.movepos);
+    }
    }
-   if(p.prem){assert.equal(durations[i],100);remaining--;}
+   if(p.prem){
+    assert.equal(durations[i],100);
+    if(i+1<plans.length)assert.deepEqual(frame(i,.5).preview,frame(i+1,0).preview);
+    remaining--;
+   }
   }
   assert.equal(remaining,0);
   assert.equal(JSON.stringify(game),snapshot);
  }
+ const white=await ultraReplay('w');
+ assert.ok(!white.frame(1,0).marks.includes(52));
+ assert.ok(white.frame(1,0).marks.includes(36));
+ assert.equal(white.frame(13,.99).preview[13],'B');
+ assert.equal(white.game.states[13].b[13],'k');
+ assert.ok(white.frame(13,.99).movepos);
 });
 
 test('ULTRA accounts for castling, en passant, and promotion in the separate queue board',async()=>{
@@ -276,7 +304,11 @@ test('ULTRA accounts for castling, en passant, and promotion in the separate que
  assert.equal(castle.after[62],'K');
  assert.equal(castle.after[63],null);
  assert.ok(replay.preview((castle.drag+castle.drop)/2).rook);
- assert.ok(replay.frame(castle.ply,.5).rook);
+ assert.equal(replay.frame(castle.ply,.5).rook,undefined);
+ assert.equal(replay.frame(castle.ply,.5).preview[62],'K');
+ assert.equal(replay.frame(castle.ply,.5).preview[61],'R');
+ const blackReplay=await ultraReplay('b');
+ assert.ok(blackReplay.frame(castle.ply,.99).rook);
  const ep=await ultraReplay('w','1. e4 a6 2. e5 d5 3. exd6');
  assert.ok(ep.ultra.entries.at(-1).m.ep);
  assert.equal(ep.ultra.entries.at(-1).after[19],'P');
@@ -284,7 +316,7 @@ test('ULTRA accounts for castling, en passant, and promotion in the separate que
  assert.equal(promoted.ultra.entries.at(-1).after[0],'N');
  const empty=await ultraReplay('b','1. e4');
  assert.equal(empty.ultra.entries.length,0);
- assert.equal(empty.preview(30).pending,0);
+ assert.deepEqual(empty.preview(30).marks,[]);
 });
 
 test('ULTRA cues line up with drops, then game audio and recorded clocks start independently',async()=>{
