@@ -130,10 +130,81 @@ function showStage(which){
  $('generationStage').hidden=which!=='generation';$('videoStage').hidden=which!=='video';
  host.classList.toggle('stage-active',which!=='setup');
 }
-function clearVideo(){const v=$('replayVideo');v.pause();v.removeAttribute('src');v.load();if(videoURL)URL.revokeObjectURL(videoURL);videoURL=null;videoBlob=null;}
+// Upload only the final recording, after an explicit sharing action.
+const shareBox=document.createElement('section');
+shareBox.style.cssText='width:100%;display:grid;gap:12px;justify-items:center;min-width:0';
+shareBox.innerHTML=`
+<button class="secondary" id="showShare">Share video</button>
+<div id="linkPanel" hidden>
+ <p style="font-size:14px;margin:0 0 12px">Upload this recording, including visible names, to Filebin for about five days. Anyone with the link can download or delete it.</p>
+ <button id="uploadClip" class="primary">Upload and create link</button>
+ <div id="linkResult" hidden>
+  <input aria-label="Video link" id="clipLink" readonly style="width:100%;margin-bottom:12px">
+  <button class="secondary" id="copyClip">Copy link</button>
+  <button class="secondary" id="sendClip">Share link</button>
+ </div>
+ <p id="linkExpiry" style="font-size:14px;margin:10px 0"></p>
+ <span role="status" id="linkStatus"></span>
+</div>`;
+$('readyActions').insertBefore(shareBox,$('editSetup'));
+let upload;
+function resetSharing(){
+ upload?.abort();upload=null;
+ $('linkPanel').hidden=$('linkResult').hidden=true;
+ $('uploadClip').hidden=false;
+ $('uploadClip').textContent='Upload and create link';
+ $('clipLink').value=$('linkExpiry').textContent=$('linkStatus').textContent='';
+}
+$('showShare').onclick=()=>{
+ $('linkPanel').hidden=!$('linkPanel').hidden;
+ if(!$('linkPanel').hidden)shareBox.scrollIntoView({block:'nearest'});
+};
+$('uploadClip').onclick=async()=>{
+ if(upload){upload.abort();return;}
+ if(!videoBlob)return;
+ const clip=videoBlob,controller=upload=new AbortController();
+ const bin=crypto.randomUUID().replaceAll('-','').slice(0,24);
+ const url='https://filebin.net/'+bin;
+ const name='aura-replay.'+(clip.type.includes('mp4')?'mp4':'webm');
+ const status=$('linkStatus');
+ $('uploadClip').textContent='Cancel upload';
+ status.textContent='Uploading '+(clip.size/1048576).toFixed(1)+' MB…';
+ const deadline=setTimeout(()=>controller.abort('timeout'),300000);
+ try{
+  const response=await fetch(url+'/'+name,{method:'POST',body:clip.slice(),credentials:'omit',
+   referrerPolicy:'no-referrer',signal:controller.signal,headers:{Accept:'application/json'}});
+  if(!response.ok)throw Error('Filebin returned '+response.status);
+  const data=await response.json();
+  if(data.bin?.id!==bin||data.file?.filename!==name)throw Error('Upload could not be verified');
+  if(upload!==controller)return;
+  $('clipLink').value=url;
+  const expiry=Date.parse(data.bin.expired_at);
+  $('linkExpiry').textContent=Number.isFinite(expiry)?'Expires '+new Date(expiry).toLocaleString():'Expires in about five days';
+  $('uploadClip').hidden=true;
+  $('linkResult').hidden=false;
+  status.textContent='Link ready. Save it before leaving this screen.';
+  shareBox.scrollIntoView({block:'nearest'});
+ }catch(e){
+  if(upload===controller)status.textContent=controller.signal.aborted&&controller.signal.reason!=='timeout'?'Upload cancelled.':'Upload failed. Try again or download the video.';
+ }finally{
+  clearTimeout(deadline);
+  if(upload===controller){upload=null;$('uploadClip').textContent='Upload and create link';}
+ }
+};
+$('copyClip').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('clipLink').value);$('linkStatus').textContent='Link copied.';}
+ catch{$('clipLink').select();$('linkStatus').textContent='Copy the selected link.';}
+};
+$('sendClip').hidden=!navigator.share;
+$('sendClip').onclick=async()=>{
+ try{await navigator.share({title:'BestMove Chess Replay',url:$('clipLink').value});}
+ catch(e){if(e.name!=='AbortError')$('linkStatus').textContent='Use Copy link instead.';}
+};
+
+function clearVideo(){resetSharing();const v=$('replayVideo');v.pause();v.removeAttribute('src');v.load();if(videoURL)URL.revokeObjectURL(videoURL);videoURL=null;videoBlob=null;}
 function stopStream(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
 function resetGeneration(){generationToken++;analysisAbort?.abort();analysisAbort=null;cancelAnimationFrame(animationFrame);clearTimeout(finishTimer);playing=false;if(recording&&recording.state!=='inactive'){try{recording.stop();}catch{}}recording=null;stopStream();}
-function returnToSetup(){resetGeneration();$('replayVideo').pause();if(root.fullscreenElement=== $('videoStage'))document.exitFullscreen().catch(()=>{});showStage('setup');$('exportStatus').textContent='Ready to generate a new video.';}
+function returnToSetup(){upload?.abort();resetGeneration();$('replayVideo').pause();if(root.fullscreenElement=== $('videoStage'))document.exitFullscreen().catch(()=>{});showStage('setup');$('exportStatus').textContent='Ready to generate a new video.';}
 function download(){if(!videoBlob||!videoURL)return;let a=document.createElement('a');a.href=videoURL;a.download='aura-replay.'+(videoBlob.type.includes('mp4')?'mp4':'webm');a.click();}
 function showProgress(ms,total){const pct=Math.min(99,Math.max(0,Math.round(ms/total*100)));$('generationProgress').value=pct;$('generationPercent').textContent=pct+'%';$('generationMoves').textContent=index+' / '+game.moves.length+' moves · '+Math.ceil(Math.max(0,total-ms)/1000)+'s remaining';}
 function videoConfig(){
