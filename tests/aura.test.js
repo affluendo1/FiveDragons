@@ -101,3 +101,56 @@ test('Cursor follows the hand through each turn and only picks up played pieces'
     assert.ok(drags>0);
   }
 });
+
+import {cueList,unpack} from '../pavilion/aura/sound.js';
+import {readFileSync} from 'node:fs';
+
+test('Recorded effects are isolated and timed against the scaled chess timeline',()=>{
+ const file=readFileSync(new URL('../public/aura/game-sounds.pcm',import.meta.url));
+ const clips=unpack(file.buffer.slice(file.byteOffset,file.byteOffset+file.length));
+ for(const clip of Object.values(clips)){
+  assert.ok(clip.some(v=>Math.abs(v)>.25));
+  assert.ok(clip.length<=48000*.4);
+ }
+ const pgn='[TimeControl "11+0"]\n1. f3 e5 2. g4 Qh4# 0-1';
+ const game=AuraChoreo.annotate(pgn,parse(pgn));
+ const events=cueList(game,{side:'w'},[700,700,700,700],[0,700,1400,2100,2800],1480,.5);
+ assert.deepEqual(events.map(e=>e.name),['start','self','opponent','warning','self','opponent','end']);
+ assert.equal(events[0].ms,2960);
+ assert.equal(events[3].ms,(1480+1400+300)*2);
+ assert.equal(events.at(-1).ms,8635);
+ const open=parse('1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. O-O Bg4');
+ const cues=cueList(open,{side:'w'},open.moves.map(()=>800),open.states.map((_,i)=>800*i),600,1);
+ assert.deepEqual(cues.slice(-4).map(e=>e.name),['capture','capture','castle','opponent']);
+ const check=parse('1. e4 d5 2. Bb5+');
+ assert.equal(cueList(check,{side:'w'},[500,500,500],[0,500,1000,1500],600,1).at(-1).name,'check');
+});
+
+test('Premove ranks tactical replies, skips losses and keeps some moves manual',()=>{
+ const game=parse('1. Nf3 e5 2. Nxe5 Nc6 3. Nxc6 dxc6 4. e4 Bc5 5. Bc4 b6 6. O-O Bg4 7. Qxg4 f5 8. Qxf5 Qd4');
+ const codes=['g1f3','e7e5','f3e5','b8c6','e5c6','d7c6','e2e4','f8c5','f1c4','b7b6','e1g1','c8g4','d1g4','f7f5','g4f5','d8d4'];
+ const plans=game.moves.map((m,i)=>({m,seed:i/16,lines:[{pv:[codes[i]]}],review:{playedLoss:i===11?350:0}}));
+ plans[7].evidence={actual:{code:codes[7]}};
+ const opts={side:'b',premove:true,anticipate:true};
+ const ordinary=AuraChoreo.selectPremoves(game,plans,opts);
+ const many=AuraChoreo.selectPremoves(game,plans,{...opts,frequent:true});
+ assert.ok(ordinary.has(4));
+ assert.ok(many.size>ordinary.size&&many.size<8);
+ assert.ok(many.has(6)&&!many.has(10));
+ for(const i of many){
+  assert.equal(plans[i+1].m.c,'b');
+  assert.ok(![2,4,6].every(offset=>many.has(i+offset)));
+ }
+ assert.equal(AuraChoreo.selectPremoves(game,plans,{...opts,premove:false}).size,0);
+});
+
+test('Queues never extend a short recorded opponent turn or move a different piece',async()=>{
+ const input='1. e4 d5 2. exd5 {[%emt 0:00:00.08]} Qxd5 3. Nc3 Qa5';
+ const game=AuraChoreo.annotate(input,parse(input));
+ const opts={side:'b',premove:true,anticipate:true,clocks:true,think:1500,reaction:300,glide:180,drag:true,square:S};
+ const result=await AuraChoreo.analyse(game,opts);
+ assert.equal(result.plans[2].queued,game.moves[3]);
+ AuraChoreo.prepare(result,opts,n=>squarePoint(n,'b'),()=>({x:774,y:847}));
+ assert.equal(result.durations[2],80);
+ assert.equal(result.plans[3].prem,false);
+});

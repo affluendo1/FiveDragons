@@ -2,6 +2,7 @@ import { createRenderer, squarePoint, S } from './table.js';
 import { loadOpenings } from '../openings.js';
 import { AuraChoreo } from './choreo.js';
 import { AuraThemes } from './themes.js';
+import { soundtrack,connectAudio } from './sound.js';
 import { AuraEncoder } from './encoder.js';
 import { alg, color, opposite, initial, normalizePGN, parse } from './rules.js';
 import { pgnGames } from '../review-import.js';
@@ -23,7 +24,7 @@ let game, choreography=null, timings=[], analysisAbort=null, index=0, playing=fa
 const drawTable=createRenderer(ctx);
 const point=n=>squarePoint(n,$('side').value);
 const home=()=>({x:774,y:847});
-function options(){return{square:S,side:$('side').value,reference:$('pace').value==='reference',relaxed:$('pace').value==='relaxed',hyper:$('pace').value==='hyper',reaction:+$('reaction').value,think:+$('think').value,glide:+$('glide').value,anticipate:$('anticipate').checked,drag:$('drag').checked,engine:$('engine').checked,arrows:$('arrows').checked,premove:$('premove').checked,declined:$('declined').checked,clocks:$('clocks').checked};}
+function options(){return{square:S,side:$('side').value,frequent:$('pace').value==='premove',reference:$('pace').value==='reference',relaxed:$('pace').value==='relaxed',hyper:$('pace').value==='hyper',reaction:+$('reaction').value,think:+$('think').value,glide:+$('glide').value,anticipate:$('anticipate').checked,drag:$('drag').checked,engine:$('engine').checked,arrows:$('arrows').checked,premove:$('premove').checked,declined:$('declined').checked,clocks:$('clocks').checked};}
 function timing(i){return timings[i]??(game.moves[i].c===$('side').value?+$('reaction').value:+$('think').value);}
 function duration(i){let total=0;for(let j=0;j<i;j++)total+=timing(j);return total;}
 function timeString(ms){let s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
@@ -34,12 +35,13 @@ function render(i=index,t=0,endMs=0,introMs=0){
  drawTable({game,i,t,scene,opt,names,timings,endMs,introMs});
 }
 // Setup and generation are completely separate from the finished video.
-const HOLD_START=600,HOLD_END=1000;
+const leadTime=()=>['reference','premove'].includes($('pace').value)?1480:600;
+let audioContext;
 // Keep the chess timeline in game milliseconds. Both encoders sample it
 // at the requested rate, so slower exports still have full frame density.
 function videoRate(){return Number($('videoSpeed').value)/100;}
-function videoLength(gameMs,rate){return (HOLD_START+gameMs)/rate+($('pace').value==='reference'?2400:HOLD_END);}
-function estimate(){if(!game)return;timings=AuraChoreo.timing(game,options());$('durationEstimate').textContent=timeString(videoLength(duration(game.moves.length),videoRate()));let count=game.clock?.rows.filter((r,i)=>game.moves[i].c!==$('side').value&&r.elapsed!=null).length||0;$('timingSource').textContent=$('clocks').checked&&count?count+' opponent moves use recorded times. Turn off PGN timing to use the delay slider for all moves.':options().reference?'Uses the opening rhythm and typical move times from the recording.':'Opponent delays vary around your chosen pace.';}
+function videoLength(gameMs,rate){return (leadTime()+gameMs)/rate+(['reference','premove'].includes($('pace').value)?4200:3150);}
+function estimate(){if(!game)return;timings=AuraChoreo.timing(game,options());$('durationEstimate').textContent=timeString(videoLength(duration(game.moves.length),videoRate()));let count=game.clock?.rows.filter((r,i)=>game.moves[i].c!==$('side').value&&r.elapsed!=null).length||0;$('timingSource').textContent=(options().frequent?'Stockfish and BestMove tactics prioritise frequent premoves for your side. ':'')+($('clocks').checked&&count?count+' opponent moves use recorded times. Turn off PGN timing to use the delay slider for all moves.':options().reference?'Uses the opening rhythm and typical move times from the recording.':'Opponent delays vary around your chosen pace.');}
 let loadedPGN=null,selectedSide=$('side').value,pgnTimer=null;
 const normalName=name=>String(name||'').trim().toLowerCase();
 function setPlayerChoices(tags){
@@ -70,25 +72,34 @@ $('load').onclick=()=>{clearTimeout(pgnTimer);load();};$('demo').onclick=()=>{$(
 $('pgn').oninput=()=>{clearTimeout(pgnTimer);$('error').textContent='';$('durationEstimate').textContent='—';pgnTimer=setTimeout(load,260);};
 $('side').onchange=()=>{const side=$('side').value;if(normalizePGN($('pgn').value)!==loadedPGN&&!load())return;$('side').value=side;if(side!==selectedSide){if(game.tags.White||game.tags.Black){const oldName=$('name').value;$('name').value=$('opponent').value;$('opponent').value=oldName;}selectedSide=side;}estimate();};
 for(let id of ['reaction','think','glide']){$(id).oninput=()=>{$(id+'Num').value=id==='reaction'&&$('pace').value==='reference'?(+$('reaction').value/500).toFixed(2)+'×':(+$(id).value/1000).toFixed(2)+'s';estimate();};}
-const speeds={reference:100,relaxed:60,normal:100,hyper:100};
+const speeds={premove:100,reference:100,relaxed:60,normal:100,hyper:100};
 function updateRate(){
  $('videoSpeedNum').value=videoRate().toFixed(2)+'×';
  $('videoSpeed').setAttribute('aria-valuetext',videoRate().toFixed(2)+' times normal speed');
 }
 $('videoSpeed').oninput=()=>{updateRate();estimate();};
 updateRate();
-const delays={reference:1500,relaxed:2000,normal:650,hyper:650};
-const pacePreferences={reference:{reaction:500,premove:false,clocks:false},standard:{reaction:170,premove:true,clocks:true}};
+const delays={premove:1650,reference:1500,relaxed:2000,normal:650,hyper:650};
+const pacePreferences={premove:{reaction:320,premove:true,clocks:true},reference:{reaction:500,premove:true,clocks:false},standard:{reaction:170,premove:true,clocks:true}};
+let savedOptions;
 let currentPace=$('pace').value;
 $('pace').oninput=()=>{
  speeds[currentPace]=+$('videoSpeed').value;
  delays[currentPace]=+$('think').value;
- const previous=pacePreferences[currentPace==='reference'?'reference':'standard'];
+ const previous=pacePreferences[currentPace]||pacePreferences.standard;
  Object.assign(previous,{reaction:+$('reaction').value,premove:$('premove').checked,clocks:$('clocks').checked});
+ if(savedOptions){
+  for(const [key,checked] of Object.entries(savedOptions))$(key).checked=checked;
+  savedOptions=null;
+ }
  currentPace=$('pace').value;
- const settings=pacePreferences[currentPace==='reference'?'reference':'standard'];
+ if(currentPace==='premove'){
+  savedOptions={engine:$('engine').checked,anticipate:$('anticipate').checked};
+  $('engine').checked=$('anticipate').checked=true;
+ }
+ const settings=pacePreferences[currentPace]||pacePreferences.standard;
  $('reaction').value=settings.reaction;
- $('premove').checked=settings.premove;syncQueues();
+ $('premove').checked=currentPace==='premove'||settings.premove;syncQueues();
  $('clocks').checked=settings.clocks;
  root.querySelector('label[for="reaction"]').textContent=currentPace==='reference'?'Reply time scale':'Reply target';
  $('reaction').oninput();
@@ -97,6 +108,9 @@ $('pace').oninput=()=>{
  $('think').oninput();
 };
 function syncQueues(){
+ const locked=currentPace==='premove';
+ for(const key of ['engine','anticipate','premove'])$(key).disabled=locked;
+
  $('declined').closest('label').hidden=!$('premove').checked;
 }
 syncQueues();
@@ -178,7 +192,7 @@ $('sendClip').onclick=async()=>{
 };
 
 function clearVideo(){resetSharing();const v=$('replayVideo');v.pause();v.removeAttribute('src');v.load();if(videoURL)URL.revokeObjectURL(videoURL);videoURL=null;videoBlob=null;}
-function stopStream(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
+function stopStream(){audioContext?.close().catch(()=>{});audioContext=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
 function resetGeneration(){generationToken++;analysisAbort?.abort();analysisAbort=null;cancelAnimationFrame(animationFrame);clearTimeout(finishTimer);playing=false;if(recording&&recording.state!=='inactive'){try{recording.stop();}catch{}}recording=null;stopStream();}
 function returnToSetup(){upload?.abort();resetGeneration();$('replayVideo').pause();if(root.fullscreenElement=== $('videoStage'))document.exitFullscreen().catch(()=>{});showStage('setup');$('exportStatus').textContent='Ready to generate a new video.';}
 function download(){if(!videoBlob||!videoURL)return;let a=document.createElement('a');a.href=videoURL;a.download='aura-replay.'+(videoBlob.type.includes('mp4')?'mp4':'webm');a.click();}
@@ -200,6 +214,11 @@ async function generate(){
  $('generationStage').classList.remove('is-ready');$('generationTitle').textContent='Generating your video';$('generationMessage').textContent='Rendering your fullscreen recording. Keep this tab open.';$('generationProgress').value=0;$('generationPercent').textContent='0%';$('generationMoves').textContent='0 / '+game.moves.length+' moves';$('cancelGeneration').hidden=false;$('readyActions').hidden=true;showStage('generation');
  try{
    const opt=options(), rate=videoRate(), controller=new AbortController();analysisAbort=controller;$('generationTitle').textContent='Analysing your game';$('generationMessage').textContent=opt.engine?'Starting BestMove’s Stockfish engine…':'Planning legal moves and cursor choreography…';
+   const sound=$('sounds').checked,lead=leadTime();
+   // Reserve audio on the user gesture for browsers that require real-time capture.
+   if(sound&&window.AudioContext){
+    try{audioContext=new AudioContext();audioContext.resume().catch(()=>{});}catch{}
+   }
    choreography=await AuraChoreo.analyse(game,opt,controller.signal,(done,total,engineOK)=>{if(token!==generationToken)return;$('generationMoves').textContent=done+' / '+total+' positions';$('generationProgress').value=Math.round(done/total*100);$('generationPercent').textContent=Math.round(done/total*100)+'%';$('generationMessage').textContent=engineOK?'BestMove · checking tactical lines for both sides…':'Planning legal movement and timing…';});
    if(token!==generationToken)return;
    if(opt.engine&&choreography.engineOK)root.dispatchEvent(new CustomEvent('reviewed',{detail:choreography}));
@@ -207,23 +226,27 @@ async function generate(){
    const config=setupVideoCanvas();
    let timeline=[0];for(let j=0;j<game.moves.length;j++)timeline.push(timeline[j]+timing(j));
    let total=videoLength(timeline.at(-1),rate),startTime=null;
+   const track=sound?await soundtrack(game,opt,timings,timeline,lead,rate,controller.signal):null;
+   if(token!==generationToken)return;
    const draw=elapsed=>{
-    const moveTime=elapsed*rate-HOLD_START;
+    const moveTime=elapsed*rate-lead;
     if(moveTime<0){index=0;playing=game.moves[0].c===opt.side&&opt.anticipate;render(0,playing?moveTime/timing(0):0,0,-moveTime);}
-    else if(moveTime<timeline.at(-1)){while(index<game.moves.length&&moveTime>=timeline[index+1])index++;playing=true;render(index,(moveTime-timeline[index])/(timeline[index+1]-timeline[index]));}
+    else if(moveTime<timeline.at(-1)){while(index<game.moves.length&&moveTime>=timeline[index+1])index++;playing=true;render(index,(moveTime-timeline[index])/(timeline[index+1]-timeline[index]),0,index===0?-moveTime:0);}
     else{index=game.moves.length;playing=false;render(index,0,(moveTime-timeline.at(-1))/rate);}
    };
-   const accept=blob=>{if(token!==generationToken)return;videoBlob=blob;videoURL=URL.createObjectURL(blob);$('replayVideo').src=videoURL;ready();};
+   const accept=blob=>{if(token!==generationToken)return;stopStream();videoBlob=blob;videoURL=URL.createObjectURL(blob);$('replayVideo').src=videoURL;ready();};
    // Render at exact video timestamps, as fast as the encoder allows.
    if(window.VideoEncoder&&window.VideoFrame){
     try{$('generationMessage').textContent='Accelerated video encoding · processing frames directly…';
-      const blob=await AuraEncoder.encode(canvas,config,total,draw,(elapsed,total)=>{if(token!==generationToken)return;showProgress(elapsed,total);$('generationMoves').textContent=index+' / '+game.moves.length+' moves encoded';},controller.signal);
+      const blob=await AuraEncoder.encode(canvas,config,total,draw,(elapsed,total)=>{if(token!==generationToken)return;showProgress(elapsed,total);$('generationMoves').textContent=index+' / '+game.moves.length+' moves encoded';},controller.signal,track);
       if(token!==generationToken)return;if(blob){accept(blob);return;}
     }catch(e){if(token!==generationToken||controller.signal.aborted)return;console.warn('Accelerated encoding unavailable',e);}
    }
    if(!canvas.captureStream||!window.MediaRecorder)throw Error('This browser has no compatible video encoder.');
-   index=0;playing=false;render(0,0);$('generationMessage').textContent='Compatibility recording · keep this tab open.';stream=canvas.captureStream(config.fps);
-   const types=['video/mp4','video/webm;codecs=vp8','video/webm;codecs=vp9','video/webm',''];
+   index=0;draw(0);$('generationMessage').textContent='Compatibility recording · keep this tab open.';stream=canvas.captureStream(config.fps);
+   if(track&&audioContext?.state!=='running')throw Error('Enable browser audio or disable game sound effects.');
+   const play=track?connectAudio(audioContext,stream,track):null;
+   const types=['video/mp4','video/webm;codecs=vp8'+(track?',opus':''),'video/webm;codecs=vp9'+(track?',opus':''),'video/webm',''];
    let rec=null,type='',lastError;
    for(const candidate of types){
     try{if(candidate&&typeof MediaRecorder.isTypeSupported==='function'&&!MediaRecorder.isTypeSupported(candidate))continue;
@@ -238,7 +261,8 @@ async function generate(){
    rec.start(250);
    const frame=now=>{
     if(token!==generationToken)return;
-    try{if(startTime===null)startTime=now;let elapsed=now-startTime;draw(elapsed);
+    try{if(startTime===null){play?.();startTime=play?audioContext.currentTime:now;}
+    const elapsed=play?(audioContext.currentTime-startTime)*1000:now-startTime;draw(elapsed);
     showProgress(elapsed,total);
     if(elapsed>=total){playing=false;$('generationMessage').textContent='Finalising video file…';if(rec.state==='recording')rec.stop();return;}
     animationFrame=requestAnimationFrame(frame);
@@ -291,7 +315,7 @@ buildThemes();AuraThemes.onChange(refreshThemes);refreshThemes();
 function openThemes(){$('themesDialog').showModal();refreshThemes();}
 $('themesOpen').onclick=openThemes;$('themesClose').onclick=()=> $('themesDialog').close();$('themesDone').onclick=()=> $('themesDialog').close();
 $('themesDialog').addEventListener('click',e=>{if(e.target===$('themesDialog'))$('themesDialog').close();});
-const spec=videoConfig();$('videoSpec').textContent=spec.width+' × '+spec.height+' · '+spec.fps+' fps target · Silent';
+const spec=videoConfig();$('videoSpec').textContent=spec.width+' × '+spec.height+' · '+spec.fps+' fps target';
 $('export').disabled=true;
 $('useRecording').onclick=AuraThemes.reset;
 loadOpenings().catch(()=>{});

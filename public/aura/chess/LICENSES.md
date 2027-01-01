@@ -39,3 +39,7 @@ Engine: [Stockfish.js 18.0.0 Lite](https://github.com/nmrugg/stockfish.js/tree/v
 ## Recording theme
 
 The monochrome piece sheet and table surround are adapted from the screen recording supplied for AURA. The licences above apply only to the listed assets. Names, board positions, move times, clocks and annotations are rendered for the imported game.
+
+The game sound bank (../game-sounds.pcm) contains start, opponent move, local move, capture, castling, check, low-time and finish effects isolated from the supplied recording. The spoken review is omitted.
+
+The small result icons and coach portrait in ../result.webp are cropped from the same supplied video. The result, counts and captions are rendered from the game.

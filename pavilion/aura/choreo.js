@@ -92,6 +92,49 @@ function reviewPosition(s,p,i){
  return {complex,tactical,serious,gap,playedLoss:played&&top?Math.max(0,score(top)-score(played)):null,features};
 }
 function score(line){return line?.score?.type==='mate'?(line.score.value>0?100000-line.score.value:-100000-line.score.value):line?.score?.value??0;}
+// Rank the played replies before planning gestures. A move that still works
+// against several likely continuations makes a better queue than a guess.
+function selectPremoves(game,plans,opt){
+ const chosen=new Set(),options=[];
+ if(!opt.anticipate||!opt.premove)return chosen;
+ const frequent=opt.frequent,side=opt.side;
+ for(let i=0;i+1<plans.length;i++){
+  const p=plans[i],next=plans[i+1],m=p.m,n=next.m,s=game.states[i],after=game.states[i+1];
+  if(n.c!==side||n.castle||n.pr||!s.b[n.f]||s.b[n.f]!==after.b[n.f])continue;
+  const trade=!!s.b[m.t]&&n.t===m.t;
+  const forced=legal(after).length===1;
+  const predicted=p.lines.find(l=>l.pv[0]===uci(m));
+  const expected=predicted?.pv[1]===uci(n);
+  const tactic=next.evidence?.actual?.code===uci(n);
+  const loss=next.review?.playedLoss;
+  if(!forced&&loss!=null&&loss>(frequent?175:85))continue;
+  const known=next.lines.some(l=>l.pv[0]===uci(n));
+  const stable=p.lines.filter(l=>{
+   const candidate=fromUci(s,l.pv[0]);
+   return candidate&&legal(apply(s,candidate)).some(x=>same(x,n));
+  }).length;
+  const ready=legal({...s,turn:side,ep:-1}).some(x=>same(x,n));
+  const reliable=ready&&stable>=Math.min(2,p.lines.length);
+  // With analysis disabled or unavailable, restrict queues to simple
+  // exchanges, forced responses and safe development in the new preset.
+  const safe=reliable&&!attacked(after,n.t,m.c);
+  const forcing=forced||trade||expected||tactic;
+  if(!forcing&&!(frequent&&reliable&&(known||safe||(loss!=null&&loss<=90))))continue;
+  if(!frequent&&!trade&&!forced&&!(expected&&(tactic||known&&next.review?.tactical)))continue;
+  const weight=8*trade+7*forced+5*expected+4*tactic+2*known+stable+Number(safe)
+   +Number(!!predicted)-(loss??0)/100+p.seed;
+  options.push({i,weight});
+ }
+ const count=plans.filter(p=>p.m.c===side).length;
+ const limit=Math.min(count-1,Math.ceil(count*(frequent?.73:.27)));
+ for(const {i} of options.sort((a,b)=>b.weight-a.weight)){
+  if(chosen.size>=limit)break;
+  let adjacent=0;
+  for(const dir of [-2,2])for(let j=i+dir;chosen.has(j);j+=dir)adjacent++;
+  if(adjacent<(frequent?3:2))chosen.add(i);
+ }
+ return chosen;
+}
 async function analyse(g,opt,signal,onProgress){
  const plans=g.moves.map((m,i)=>({m,legal:legal(g.states[i]).filter(x=>x.f===m.f),lines:[],prem:false,queued:null,arrow:null,mark:null}));
  const durations=timing(g,opt);let engineOK=false,engineError='',rows=[];
@@ -113,8 +156,7 @@ async function analyse(g,opt,signal,onProgress){
   const ideas=new Set(alternatives.map(e=>e.code));
   p.lines.forEach((l,j)=>{if(ideas.has(l.pv[0]))p.review.features[j].forcing=true;});
  }
- // Only genuine recaptures earn a premove. Quiet development, checks,
- // and forced non-captures still use a continuous cross-turn gesture.
+ const chosen=selectPremoves(g,plans,opt);
  let lastCue=-99,lastMiss=-99,lastGuess=null;
  for(let i=0;i<plans.length;i++){
   const p=plans[i],m=p.m,s=g.states[i],d=durations[i];
@@ -126,14 +168,10 @@ async function analyse(g,opt,signal,onProgress){
    p.waitDots=legal(waitState).filter(x=>x.f===n.f);
    p.waitLegal=legal(waitState);
    const victim=s.b[m.t],recapture=!!victim&&color(victim)===opt.side&&n.t===m.t&&!!s.b[n.f]&&color(s.b[n.f])===opt.side;
-   const predicted=p.lines.find(x=>x.pv[0]===uci(m)),reply=next.lines.find(x=>x.pv[0]===uci(n));
-   const forced=legal(g.states[i+1]).length===1;
-   const goodReply=predicted?.pv[1]===uci(n)||reply&&score(next.lines[0])-score(reply)<=90||forced;
-   // A declined trade is a branch of the review, never part of the game.
-   if(opt.premove&&!n.castle&&prior&&p.lines.length){
-    const priorLine=prior.lines.find(l=>l.pv[0]===uci(prior.m))||prior.playedLine;
-    if(recapture&&goodReply&&(predicted||prior.m.t===m.t||value(victim)>=3))p.queued=n;
-    else if(opt.declined&&!recapture&&i-lastMiss>=6){
+   if(opt.premove&&!n.castle&&!n.pr){
+    const priorLine=prior&&(prior.lines.find(l=>l.pv[0]===uci(prior.m))||prior.playedLine);
+    if(chosen.has(i))p.queued=n;
+    else if(prior&&opt.declined&&!recapture&&i-lastMiss>=6){
      const branches=p.lines.filter(l=>score(p.lines[0])-score(l)<=110).map(l=>l.pv);
      if(priorLine)branches.push(priorLine.pv.slice(1));
      for(const [capture,reply] of branches){
@@ -213,12 +251,18 @@ const knight=[0,.035,.12,.25,.43,.62,.80,.91,.97,1];
 const reach=[0,.055,.17,.33,.52,.70,.83,.92,.98,1];
 function progress(samples,t){
  const f=unit(t)*(samples.length-1),i=Math.floor(f);
- return samples[i]+((samples[i+1]??1)-samples[i])*(f-i);
+ if(i===samples.length-1)return 1;
+ // Monotone cubic joins keep velocity continuous at recorded samples.
+ const u=f-i,d=samples[i+1]-samples[i];
+ const tangent=v=>2*v*d/(v+d);
+ const a=i?tangent(samples[i]-samples[i-1]):0;
+ const b=i+2<samples.length?tangent(samples[i+2]-samples[i+1]):0;
+ return samples[i]+u*(a+u*(3*d-2*a-b+u*(a+b-2*d)));
 }
 function stroke(a,b,t,seed,profile=reach){
  const u=progress(profile,t),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
  const arc=Math.sin(Math.PI*u)*Math.min(len*.115,48);
- const bend=arc*((seed-.5)*1.8+.26*Math.sin(u*6.28+seed*5));
+ const bend=arc*((seed-.5)*1.8+.22*Math.sin(u*6.28+seed*5));
  return {x:a.x+dx*u-dy/len*bend,y:a.y+dy*u+dx/len*bend};
 }
 function gestureSample(g,ms,point,waiting){
@@ -267,7 +311,7 @@ function makeGesture(own,start,available,existing,opt,point,waitingDots=[]){
   const steps=Math.floor((arrive-rest)/530);
   for(let j=1;j<=steps;j++){
    const u=j/(steps+1),v=linear(via,close,u);
-   add(rest+u*(arrive-rest),offset(v,random(),1.35*size));
+   add(rest+u*(arrive-rest),offset(v,random(),1.19*size));
   }
   add(arrive,close);
  }
@@ -298,9 +342,10 @@ function prepare(result,opt,point,home){
    }
    if(p.queued&&next){
     const source=offset(point(p.queued.f),next.seed,scale(opt)),target=offset(point(p.queued.t),1-next.seed,scale(opt)),speed=cursorSpeed(opt);
-    const approach=travelTime(end,source,speed),pickup=approach+22,finish=pickup+travelTime(source,target,speed);
+    const approach=Math.max(70,travelTime(end,source,speed)),pickup=approach+32;
+    const finish=pickup+Math.max(100,travelTime(source,target,speed));
     const needed=Math.ceil(finish+(opt.hyper?78:145));
-    if(needed<=d||(!p.fixedTime&&needed<=(opt.hyper?530:980))){
+    if(needed<=d||(!p.fixedTime&&needed<=(opt.hyper?530:opt.frequent?1250:980))){
      result.durations[i]=Math.max(d,needed);
      // Let the hand clear the queued square while both tints remain.
      const spare=result.durations[i]-finish;
@@ -380,7 +425,7 @@ const totalWeight=kernel.reduce((a,b)=>a+b,0);
 function scene(result,i,t,opt,point,home){
  const frame=rawScene(result,i,t,opt,point,home);
  if(!result?.plans[i])return frame;
- const ds=result.durations,step=4*Math.min(1,1.3*scale(opt)/cursorSpeed(opt));
+ const ds=result.durations,step=4.8*Math.min(1,1.3*scale(opt)/cursorSpeed(opt));
  let x=0,y=0;
  for(let j=0;j<kernel.length;j++){
   let k=i,ms=t*ds[i]+(j-8)*step;
@@ -398,5 +443,5 @@ function scene(result,i,t,opt,point,home){
  frame.cursor=cursor;
  return frame;
 }
-return {annotate,timing,analyse,prepare,scene,curve,cursorCurve,cursorSpeed,fen};
+return {annotate,timing,selectPremoves,analyse,prepare,scene,curve,cursorCurve,cursorSpeed,fen};
 })();

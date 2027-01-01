@@ -53,7 +53,8 @@ async function loadSet(id){if(pieces[id])return pieces[id];if(pending[id])return
  }
  pending[id]=Promise.all([...['w','b']].flatMap(c=>[...'kqrbnp'].map(async p=>[c+p,id==='main'?transparentMain(await loadImage(BASE+'pieces/'+id+'/'+set.file(c,p))):await loadImage(BASE+'pieces/'+id+'/'+set.file(c,p))]))).then(arr=>pieces[id]=Object.fromEntries(arr)).catch(e=>{console.error(e);delete pending[id];throw e;});return pending[id];
 }
-async function init(){let errors=[];await Promise.all([loadImage('aura/table.webp').then(img=>table=img).catch(e=>errors.push(e)),...sets.map(s=>loadSet(s.id).catch(e=>errors.push(e))),...boards.filter(b=>b.file).map(async b=>{try{boardImages[b.id]=await loadImage(BASE+'boards/'+b.file);}catch(e){errors.push(e);}})]);if(!pieces[state.pieces])state.pieces=sets.find(s=>pieces[s.id])?.id||'main';ready=true;notify();return errors;}
+let resultArt;
+async function init(){let errors=[];await Promise.all([loadImage('aura/result.webp').then(img=>resultArt=img).catch(e=>errors.push(e)),loadImage('aura/table.webp').then(img=>table=img).catch(e=>errors.push(e)),...sets.map(s=>loadSet(s.id).catch(e=>errors.push(e))),...boards.filter(b=>b.file).map(async b=>{try{boardImages[b.id]=await loadImage(BASE+'boards/'+b.file);}catch(e){errors.push(e);}})]);if(!pieces[state.pieces])state.pieces=sets.find(s=>pieces[s.id])?.id||'main';ready=true;notify();return errors;}
 function current(){return {set:byId(sets,state.pieces),board:byId(boards,state.board),background:byId(backgrounds,state.background)};}
 function board(g,x,y,size,id=state.board){let b=byId(boards,id);if(boardImages[b.id])g.drawImage(boardImages[b.id],x,y,size,size);else{let step=size/8;for(let row=0;row<8;row++)for(let col=0;col<8;col++){g.fillStyle=b.colors[(row+col)%2];g.fillRect(x+col*step,y+row*step,step,step);}}}
 function piece(g,key,x,y,size,id=state.pieces){const atlas=pieces[id]?.atlas;
@@ -65,5 +66,5 @@ function piece(g,key,x,y,size,id=state.pieces){const atlas=pieces[id]?.atlas;
 function reset(){state={...defaults};save();}
 function save(){try{localStorage.setItem('aura.visual-themes.v1',JSON.stringify(state));}catch{}notify();}
 function select(key,id){const list={pieces:sets,board:boards,background:backgrounds}[key];if(!list?.some(x=>x.id===id))return;state[key]=id;save();}
-return {sets,boards,backgrounds,init,reset,get table(){return table;},current,select,board,piece,onChange(cb){listeners.add(cb);},get ready(){return ready;},get state(){return {...state}}};
+return {sets,boards,backgrounds,init,reset,get resultArt(){return resultArt;},get table(){return table;},current,select,board,piece,onChange(cb){listeners.add(cb);},get ready(){return ready;},get state(){return {...state}}};
 })();
