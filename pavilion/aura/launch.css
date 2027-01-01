@@ -1,4 +1,5 @@
-#aura-dialog { position:fixed; inset:0; width:100%; max-width:none; height:100dvh; max-height:none; background:var(--page); color:var(--ink); margin:0; padding:0; border:0; border-radius:0; overflow-y:auto; overscroll-behavior:contain }
+/* Outrank the mobile bottom sheet rule in hall.css. */
+dialog#aura-dialog { box-sizing:border-box; height:100vh; position:fixed; inset:0; width:100%; max-width:none; height:100dvh; max-height:none; background:var(--page); color:var(--ink); margin:0; padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); border:0; border-radius:0; overflow-y:auto; overscroll-behavior:contain }
 #aura-dialog::backdrop { background:var(--page) }
 #aura-dialog:has(.stage-active), html:has(#aura-dialog[open]) { overflow:hidden }
 #aura-host:not(:has(*)) { font-family:inherit }
