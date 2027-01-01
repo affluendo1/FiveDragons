@@ -120,26 +120,6 @@ async function analyse(g,opt,signal,onProgress){
  // Only genuine recaptures earn a premove. Quiet development, checks,
  // and forced non-captures still use a continuous cross-turn gesture.
  let lastCue=-99,lastMiss=-99,lastGuess=null;
- function choices(plan,state,actual){
-  if(!plan.review?.complex&&!plan.review?.serious)return [];
-  const possible=legal(state).filter(x=>!same(x,actual)),top=plan.lines[0];
-  const ideas=new Set(plan.evidence.alternatives.map(e=>e.code));
-  return plan.lines.filter((line,j)=>score(top)-score(line)<=180&&
-    (plan.review.features[j]?.forcing||plan.review.serious))
-    .sort((a,b)=>Number(ideas.has(b.pv[0]))-Number(ideas.has(a.pv[0])))
-    .map(l=>possible.find(m=>uci(m)===l.pv[0])).filter(Boolean);
- }
- let lastInspection=-99;
- for(let i=0;i<plans.length;i++){
-  const p=plans[i];if(p.m.c!==opt.side)continue;
-  p.allLegal=legal(g.states[i]);
-  if((p.review?.complex||p.review?.serious)&&i>=6&&i-lastInspection>=8&&p.seed<.82){
-   p.consider=choices(p,g.states[i],p.m);
-   if(p.consider.length){lastInspection=i;
-    if(!opt.reference&&opt.explore&&(!opt.relaxed||!opt.anticipate))durations[i]=Math.max(durations[i],Math.round((opt.hyper?500:780)+p.seed*(opt.hyper?280:650)));
-   }
-  }
- }
  for(let i=0;i<plans.length;i++){
   const p=plans[i],m=p.m,s=g.states[i],d=durations[i];
   if(m.c===opt.side)continue;
@@ -149,8 +129,6 @@ async function analyse(g,opt,signal,onProgress){
    const waitState={...s,turn:opt.side,ep:-1};
    p.waitDots=legal(waitState).filter(x=>x.f===n.f);
    p.waitLegal=legal(waitState);
-   // Only alternatives legal on the displayed board may be inspected.
-   p.consider=next.consider?.length?choices(next,waitState,n):[];
    const victim=s.b[m.t],recapture=!!victim&&color(victim)===opt.side&&n.t===m.t&&!!s.b[n.f]&&color(s.b[n.f])===opt.side;
    const predicted=p.lines.find(x=>x.pv[0]===uci(m)),reply=next.lines.find(x=>x.pv[0]===uci(n));
    const forced=legal(g.states[i+1]).length===1;
@@ -287,28 +265,6 @@ function makeGesture(own,start,available,existing,opt,point,waitingDots=[]){
  }
  return {reference:opt.reference,m:own.m,settle,start,source,target,seed:own.seed,startAt,selectAt,dragAt,dropAt,grab:{x:source.x-point(own.m.f).x,y:source.y-point(own.m.f).y},useDrag:opt.drag&&(opt.reference||!!own.m.castle||own.seed>.06),legal:own.legal,waitDots:waitingDots};
 }
-// A rejected move is lifted and dragged partway; release sends the piece
-// independently back to its origin while the mouse sets off for the real move.
-function inspection(plan,start,budget,point,waiting=false,opt={}){
- const candidates=plan.consider||[],all=waiting?plan.waitLegal:plan.allLegal;
- if(!candidates.length||!all?.length||budget<250)return null;
- const pick=candidates.find(m=>m.f!==plan.m.f)||candidates[0],origin=point(pick.f),source=offset(origin,plan.seed),destination=point(pick.t);
- const target=cursorCurve(source,destination,.48+plan.seed*.14,plan.seed),speed=cursorSpeed(opt),approach=travelTime(start,source,speed);
- const dwell=24+plan.seed*24,hover=travelTime(source,target,speed),end=approach+dwell+hover;
- if(end>budget)return null;
- return {start,source,target,approach,dwell,hover,end,returnTime:150,origin,move:pick,dots:all.filter(m=>m.f===pick.f),seed:plan.seed};
-}
-function viewInspection(x,ms){
- if(ms<x.approach)return {cursor:cursorCurve(x.start,x.source,ms/x.approach,x.seed),selection:null,dots:[],held:null};
- if(ms<x.approach+x.dwell)return {cursor:x.source,selection:x.move.f,dots:x.dots,held:null};
- if(ms<x.end){const cp=cursorCurve(x.source,x.target,(ms-x.approach-x.dwell)/x.hover,x.seed);return {cursor:cp,selection:x.move.f,dots:x.dots,held:{f:x.move.f,pos:{x:cp.x-x.source.x+x.origin.x,y:cp.y-x.source.y+x.origin.y}}};}
- return {cursor:x.target,selection:null,dots:[],held:null};
-}
-function snapback(trial,ms){
- if(!trial||ms<trial.end||ms>=trial.end+trial.returnTime)return null;
- const from={x:trial.target.x-trial.source.x+trial.origin.x,y:trial.target.y-trial.source.y+trial.origin.y};
- return {f:trial.move.f,pos:curve(from,trial.origin,(ms-trial.end)/trial.returnTime,trial.seed)};
-}
 function prepare(result,opt,point,home){
  let end=home();
  for(let i=0;i<result.plans.length;i++){
@@ -317,13 +273,7 @@ function prepare(result,opt,point,home){
   if(own){
    if(p.prem){p.end=end;}
    else{if(!p.gesture){
-    let anchor=end,reserve=0;
-    if(opt.explore&&d>=500){
-     const trial=inspection(p,end,d-220,point,false,opt);
-     if(trial){p.inspection=trial;anchor=trial.target;reserve=trial.end;}
-    }
-    p.gesture=makeGesture(p,anchor,i===0&&opt.anticipate&&!reserve?600:0,Math.max(70,d-reserve),opt,point);
-    if(reserve){p.gesture.startAt+=reserve;p.gesture.selectAt+=reserve;p.gesture.dragAt+=reserve;p.gesture.dropAt+=reserve;}
+    p.gesture=makeGesture(p,end,i===0&&opt.anticipate?600:0,Math.max(70,d),opt,point);
     result.durations[i]=p.gesture.dropAt;
    }p.end=p.gesture.target;}
   }else{
@@ -347,7 +297,6 @@ function prepare(result,opt,point,home){
      const rest=spare>185?cursorCurve(target,source,Math.min(.6,64/distance(target,source)),p.seed):target;
      p.queue={source,target,approach,pickup,finish,rest,clearTime:travelTime(target,rest,speed)};
      p.end=rest;
-     next.consider=[];
      if(p.failed){
       next.gesture=makeGesture(next,rest,0,Math.max(80,opt.reaction*.75),opt,point);
       result.durations[i+1]=next.gesture.dropAt;
@@ -357,22 +306,9 @@ function prepare(result,opt,point,home){
     }else{p.queued=null;p.failed=false;}
    }
    if(!p.queue&&p.upcoming&&next&&opt.anticipate){
-    if(opt.explore&&!p.annotation&&d>=420){
-     const trial=inspection(p,anchor,d-(opt.relaxed?Math.max(310,travelTime(point(next.m.f),point(next.m.t),cursorSpeed(opt))):110),point,true,opt);
-     if(trial){p.inspection=trial;anchor=trial.target;reserve=trial.end;p.end=anchor;next.consider=[];}
-    }
-    // If an alternative couldn't fit on the waiting turn, animate it on
-    // the player's own turn instead, using that turn's extra think time.
-    if(!next.consider?.length||!opt.explore||p.inspection||result.durations[i+1]<500){
      const g=makeGesture(next,anchor,Math.max(0,d-reserve),result.durations[i+1],opt,point,p.waitDots);
      p.previewGesture=g;next.gesture=g;result.durations[i+1]=g.dropAt;
      p.end=gestureSample(g,0,point,true).cursor;
-    }else{
-     // Start easing toward the alternate piece as the opponent thinks.
-     const target=offset(point(next.consider[0].f),next.seed),travel=travelTime(anchor,target,cursorSpeed(opt));
-     const time=Math.min(travel,Math.max(0,d-reserve));const reached=cursorCurve(anchor,target,time/travel,next.seed);
-     p.look={from:anchor,to:target,start:reserve,end:reserve+travel};p.end=reached;
-    }
    }
   }
   end=p.end;
@@ -382,24 +318,21 @@ function prepare(result,opt,point,home){
 function rawScene(result,i,t,opt,point,home){
  const p=result?.plans[i],previous=result?.plans[i-1],fallback=previous?.end||home();if(!p)return{cursor:fallback};
  const m=p.m,d=result.durations[i],ms=t*d,own=m.c===opt.side;
- let cp=p.start,selection=null,dots=[],arrows=[],marks=[],queued=null,movepos=null,held=null,returning=null;
+ let cp=p.start,selection=null,dots=[],arrows=[],marks=[],queued=null,movepos=null,held=null;
  if(own){
-  returning=snapback(p.inspection,ms)||snapback(previous?.inspection,ms+(result.durations[i-1]||0));
   if(p.prem){queued=m;movepos=linear(point(m.f),point(m.t),glideOut(t));}
   else if(p.gesture){
-   const shot=p.inspection&&ms<p.gesture.startAt?viewInspection(p.inspection,ms):gestureSample(p.gesture,ms,point,false);cp=shot.cursor;selection=shot.selection;dots=shot.dots;held=shot.held;
+   const shot=gestureSample(p.gesture,ms,point,false);cp=shot.cursor;selection=shot.selection;dots=shot.dots;held=shot.held;
    // Click-to-move uses a short piece glide on release, rather than dragging.
 
   }
  }else{
-  if(p.inspection){const shot=viewInspection(p.inspection,ms);cp=shot.cursor;selection=shot.selection;dots=shot.dots;held=shot.held;returning=snapback(p.inspection,ms);}
   if(p.annotation){
    const a=p.annotation;
    if(ms<a.approach)cp=cursorCurve(p.start,a.from,ms/a.approach,p.seed);
    else if(ms<a.approach+a.tracing){const phase=(ms-a.approach)/a.tracing;cp=cursorCurve(a.from,a.to,phase,p.seed);if(!p.highlightOnly)arrows=[{...p.arrow,partial:phase}];}
    else{cp=a.to;if(p.highlightOnly)marks=[p.mark];else arrows=[p.arrow];}
   }
-  if(p.look&&ms>=p.look.start)cp=cursorCurve(p.look.from,p.look.to,(ms-p.look.start)/Math.max(1,p.look.end-p.look.start),p.seed);
   if(p.queue){
    const q=p.queue;if(ms<q.approach)cp=cursorCurve(p.start,q.source,ms/q.approach,p.seed);
    else if(ms<q.finish){
@@ -425,8 +358,7 @@ function rawScene(result,i,t,opt,point,home){
  }else if(phase>=0&&(!own||p.gesture&&!p.gesture.useDrag)){
   movepos=linear(point(m.f),point(m.t),glideOut(phase));
  }
- if(held&&returning?.f===held.f)returning=null;
- return{cursor:cp,selection,dots,arrows,marks,queued,movepos,held,returning,rook};
+ return{cursor:cp,selection,dots,arrows,marks,queued,movepos,held,rook};
 }
 // Symmetric shutter around the requested time. Sample across turns so
 // a change of direction rounds off without lagging behind the click.

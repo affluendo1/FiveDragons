@@ -27,7 +27,7 @@ function cursor(x,y,click=false){if(AuraChoreo.drawCursor(ctx,{x,y}))return;ctx.
 const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
 function lerp(a,b,t){t=ease(t);return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};}
 const home=()=>({x:766,y:730});
-function options(){return{side:$('side').value,reference:$('pace').value==='reference',relaxed:$('pace').value==='relaxed',hyper:$('pace').value==='hyper',reaction:+$('reaction').value,think:+$('think').value,glide:+$('glide').value,anticipate:$('anticipate').checked,drag:$('drag').checked,explore:$('explore').checked,engine:$('engine').checked,arrows:$('arrows').checked,premove:$('premove').checked,clocks:$('clocks').checked};}
+function options(){return{side:$('side').value,reference:$('pace').value==='reference',relaxed:$('pace').value==='relaxed',hyper:$('pace').value==='hyper',reaction:+$('reaction').value,think:+$('think').value,glide:+$('glide').value,anticipate:$('anticipate').checked,drag:$('drag').checked,engine:$('engine').checked,arrows:$('arrows').checked,premove:$('premove').checked,clocks:$('clocks').checked};}
 function timing(i){return timings[i]??(game.moves[i].c===$('side').value?+$('reaction').value:+$('think').value);}
 function duration(i){let total=0;for(let j=0;j<i;j++)total+=timing(j);return total;}
 function clockFor(c,i,t){let clock=game.clock?.base??180000,inc=game.clock?.inc??0;for(let j=0;j<i;j++)if(game.moves[j].c===c){clock=Math.max(0,clock-timing(j)+inc);if(c!==$('side').value&&$('clocks').checked&&game.clock?.rows[j]?.clk!=null)clock=game.clock.rows[j].clk;}if(game.moves[i]?.c===c)clock=Math.max(0,clock-Math.max(0,t)*timing(i));return clock;}
@@ -46,13 +46,12 @@ AuraThemes.board(ctx,BX,BY,BS);for(let n=0;n<64;n++){let p=point(n),x=p.x-S/2,y=
 if(scene.selection!=null)squareTint(scene.selection,'#d1e37699');
 if(scene.marks)scene.marks.forEach(n=>squareTint(n,'#dd6a5e99'));
 if(scene.queued){squareTint(scene.queued.f,'#c76a7d88');squareTint(scene.queued.t,'#c76a7daa');}
-const movepos=scene.movepos,held=scene.held,returning=scene.returning;
+const movepos=scene.movepos,held=scene.held;
 // The opponent can move while the local player is already holding a piece.
 // Keep the held piece above the opponent animation and do not duplicate it.
-for(let n=0;n<64;n++){if(!s.b[n]||n===scene.rook?.f||(movepos&&n===m.f)||(held&&n===held.f)||(returning&&n===returning.f))continue;const p=point(n);piece(s.b[n],p.x,p.y);}
+for(let n=0;n<64;n++){if(!s.b[n]||n===scene.rook?.f||(movepos&&n===m.f)||(held&&n===held.f))continue;const p=point(n);piece(s.b[n],p.x,p.y);}
 if(movepos)piece(s.b[m.f],movepos.x,movepos.y);
 if(scene.dots?.length)drawDots(s,scene.dots);
-if(returning&&s.b[returning.f])piece(s.b[returning.f],returning.pos.x,returning.pos.y);
 if(held&&s.b[held.f])piece(s.b[held.f],held.pos.x,held.pos.y);
 if(scene.rook)piece(s.b[scene.rook.f],scene.rook.pos.x,scene.rook.pos.y);
 if(scene.arrows)scene.arrows.forEach(drawArrow);
@@ -124,7 +123,7 @@ $('pace').oninput=()=>{
  $('think').value=delays[currentPace];
  $('think').oninput();
 };
-for(let id of ['clocks','engine','premove','arrows','anticipate','drag','explore'])$(id).oninput=estimate;
+for(let id of ['clocks','engine','premove','arrows','anticipate','drag'])$(id).oninput=estimate;
 function showStage(which){
  $('setupHeader').hidden=which!=='setup';$('setupScreen').hidden=which!=='setup';
  $('generationStage').hidden=which!=='generation';$('videoStage').hidden=which!=='video';
@@ -213,7 +212,7 @@ function videoConfig(){
 }
 function setupVideoCanvas(){const c=videoConfig();canvas.width=c.width;canvas.height=c.height;ctx.setTransform(c.width/1440,0,0,c.height/810,0,0);return c;}
 function ready(){
- playing=false;$('generationTitle').textContent='Your video is ready';const queued=choreography?.plans.filter(p=>p.prem).length||0,cues=choreography?.plans.filter(p=>p.arrow||p.highlightOnly).length||0;$('generationMessage').textContent=(choreography?.engineOK?'BestMove · '+choreography.plans.length+' positions reviewed · ':options().engine?'Analysis unavailable · ':'')+cues+' on-board cues · '+queued+' premoves played · '+(choreography?.plans.filter(p=>p.failed&&p.queue).length||0)+' cancelled · '+(choreography?.plans.filter(p=>p.inspection).length||0)+' reconsidered moves. Open or download your recording.';$('generationProgress').value=100;$('generationPercent').textContent='100%';$('generationMoves').textContent=game.moves.length+' / '+game.moves.length+' moves';
+ playing=false;$('generationTitle').textContent='Your video is ready';const queued=choreography?.plans.filter(p=>p.prem).length||0,cues=choreography?.plans.filter(p=>p.arrow||p.highlightOnly).length||0;$('generationMessage').textContent=(choreography?.engineOK?'BestMove · '+choreography.plans.length+' positions reviewed · ':options().engine?'Analysis unavailable · ':'')+cues+' on-board cues · '+queued+' premoves played · '+(choreography?.plans.filter(p=>p.failed&&p.queue).length||0)+' cancelled. Open or download your recording.';$('generationProgress').value=100;$('generationPercent').textContent='100%';$('generationMoves').textContent=game.moves.length+' / '+game.moves.length+' moves';
  $('cancelGeneration').hidden=true;$('readyActions').hidden=false;$('generationStage').classList.add('is-ready');$('openVideo').focus();
 }
 function fail(message){resetGeneration();showStage('setup');$('exportStatus').textContent=message;$('exportStatus').scrollIntoView({block:'nearest'});}
