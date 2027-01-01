@@ -131,7 +131,7 @@ function showStage(which){
 const shareBox=document.createElement('section');
 shareBox.style.cssText='width:100%;display:grid;gap:12px;justify-items:center;min-width:0';
 shareBox.innerHTML=`
-<button class="secondary" id="showShare">Share video</button>
+<button class="secondary" id="showShare">Share link</button>
 <div id="linkPanel" hidden>
  <p style="font-size:14px;margin:0 0 12px">Upload this recording, including visible names, to Filebin for about five days. Anyone with the link can download or delete it.</p>
  <button id="uploadClip" class="primary">Upload and create link</button>
@@ -198,7 +198,31 @@ $('sendClip').onclick=async()=>{
  catch(e){if(e.name!=='AbortError')$('linkStatus').textContent='Use Copy link instead.';}
 };
 
-function clearVideo(){resetSharing();const v=$('replayVideo');v.pause();v.removeAttribute('src');v.load();if(videoURL)URL.revokeObjectURL(videoURL);videoURL=null;videoBlob=null;}
+function videoFile(){
+ if(!videoBlob)return null;
+ const mp4=videoBlob.type.includes('mp4');
+ return new File([videoBlob],'aura-replay.'+(mp4?'mp4':'webm'),{type:mp4?'video/mp4':'video/webm'});
+}
+function canShareVideoFile(){
+ const file=videoFile();
+ if(!file||typeof navigator.canShare!=='function'||typeof navigator.share!=='function')return false;
+ try{return navigator.canShare({files:[file]});}catch{return false;}
+}
+function updateExportButtons(){
+ const ext=videoBlob?.type.includes('mp4')?'MP4':videoBlob?.type.includes('webm')?'WebM':'video';
+ $('readyDownload').textContent='Download '+ext;
+ $('downloadVideo').textContent='Download '+ext;
+ const shareable=canShareVideoFile();
+ $('readySavePhotos').hidden=!shareable;
+ $('savePhotos').hidden=!shareable;
+}
+async function saveToPhotos(){
+ const file=videoFile();
+ if(!file||!canShareVideoFile())return;
+ try{await navigator.share({files:[file],title:'BestMove Chess Replay'});}
+ catch(e){if(e.name!=='AbortError')download();}
+}
+function clearVideo(){resetSharing();const v=$('replayVideo');v.pause();v.removeAttribute('src');v.load();if(videoURL)URL.revokeObjectURL(videoURL);videoURL=null;videoBlob=null;$('readySavePhotos').hidden=$('savePhotos').hidden=true;}
 function stopStream(){audioContext?.close().catch(()=>{});audioContext=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
 function resetGeneration(){generationToken++;analysisAbort?.abort();analysisAbort=null;cancelAnimationFrame(animationFrame);clearTimeout(finishTimer);playing=false;if(recording&&recording.state!=='inactive'){try{recording.stop();}catch{}}recording=null;stopStream();}
 function returnToSetup(){upload?.abort();resetGeneration();$('replayVideo').pause();if(root.fullscreenElement=== $('videoStage'))document.exitFullscreen().catch(()=>{});showStage('setup');$('exportStatus').textContent='Ready to generate a new video.';}
@@ -206,13 +230,17 @@ function download(){if(!videoBlob||!videoURL)return;let a=document.createElement
 function showProgress(ms,total){const pct=Math.min(99,Math.max(0,Math.round(ms/total*100)));$('generationProgress').value=pct;$('generationPercent').textContent=pct+'%';$('generationMoves').textContent=index+' / '+game.moves.length+' moves · '+Math.ceil(Math.max(0,total-ms)/1000)+'s remaining';}
 function videoConfig(){
  const mobile=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- return mobile?{width:1280,height:720,fps:60,bitrate:5000000}:{width:1920,height:1080,fps:60,bitrate:10000000};
+ const format=$('videoFormat').value;
+ return mobile?{width:1280,height:720,fps:60,bitrate:5000000,format}:{width:1920,height:1080,fps:60,bitrate:10000000,format};
 }
 function setupVideoCanvas(){const c=videoConfig();canvas.width=c.width;canvas.height=c.height;ctx.setTransform(c.width/1920,0,0,c.height/1080,0,0);return c;}
 function ready(){
- playing=false;$('generationTitle').textContent='Your video is ready';const queued=choreography?.plans.filter(p=>p.prem).length||0,cues=choreography?.plans.filter(p=>p.arrow||p.highlightOnly).length||0;$('generationMessage').textContent=choreography?.ultra?
+ playing=false;updateExportButtons();
+ const requested=$('videoFormat').value,gotMp4=videoBlob?.type.includes('mp4');
+ const formatNote=requested==='mp4'&&!gotMp4?' MP4 was unavailable in this browser, so WebM was saved.':requested==='webm'&&gotMp4?' WebM was unavailable in this browser, so MP4 was saved.':'';
+ $('generationTitle').textContent='Your video is ready';const queued=choreography?.plans.filter(p=>p.prem).length||0,cues=choreography?.plans.filter(p=>p.arrow||p.highlightOnly).length||0;$('generationMessage').textContent=(choreography?.ultra?
   queued+' moves queued before the first turn. Open or download your recording.':
-  (choreography?.engineOK?'BestMove · '+choreography.plans.length+' positions reviewed · ':options().engine?'Analysis unavailable · ':'')+cues+' on-board cues · '+queued+' premoves played · '+(choreography?.plans.filter(p=>p.failed&&p.queue).length||0)+' cancelled. Open or download your recording.';$('generationProgress').value=100;$('generationPercent').textContent='100%';$('generationMoves').textContent=game.moves.length+' / '+game.moves.length+' moves';
+  (choreography?.engineOK?'BestMove · '+choreography.plans.length+' positions reviewed · ':options().engine?'Analysis unavailable · ':'')+cues+' on-board cues · '+queued+' premoves played · '+(choreography?.plans.filter(p=>p.failed&&p.queue).length||0)+' cancelled. Open or download your recording.')+formatNote;$('generationProgress').value=100;$('generationPercent').textContent='100%';$('generationMoves').textContent=game.moves.length+' / '+game.moves.length+' moves';
  $('cancelGeneration').hidden=true;$('readyActions').hidden=false;$('generationStage').classList.add('is-ready');$('openVideo').focus();
 }
 function fail(message){resetGeneration();showStage('setup');$('exportStatus').textContent=message;$('exportStatus').scrollIntoView({block:'nearest'});}
@@ -256,7 +284,8 @@ async function generate(){
    index=0;draw(0);$('generationMessage').textContent='Compatibility recording · keep this tab open.';stream=canvas.captureStream(config.fps);
    if(track&&audioContext?.state!=='running')throw Error('Enable browser audio or disable game sound effects.');
    const play=track?connectAudio(audioContext,stream,track):null;
-   const types=['video/mp4','video/webm;codecs=vp8'+(track?',opus':''),'video/webm;codecs=vp9'+(track?',opus':''),'video/webm',''];
+   const webmTypes=['video/webm;codecs=vp8'+(track?',opus':''),'video/webm;codecs=vp9'+(track?',opus':''),'video/webm'];
+   const types=config.format==='webm'?[...webmTypes,'video/mp4','']:['video/mp4',...webmTypes,''];
    let rec=null,type='',lastError;
    for(const candidate of types){
     try{if(candidate&&typeof MediaRecorder.isTypeSupported==='function'&&!MediaRecorder.isTypeSupported(candidate))continue;
@@ -282,6 +311,7 @@ async function generate(){
 }
 $('export').onclick=generate;$('cancelGeneration').onclick=returnToSetup;$('editSetup').onclick=returnToSetup;$('backToSetup').onclick=returnToSetup;
 $('readyDownload').onclick=download;$('downloadVideo').onclick=download;
+$('readySavePhotos').onclick=saveToPhotos;$('savePhotos').onclick=saveToPhotos;
 function revealOverlay(){const stage=$('videoStage');stage.classList.remove('hide-overlay');clearTimeout(overlayTimer);if(!$('replayVideo').paused)overlayTimer=setTimeout(()=>stage.classList.add('hide-overlay'),2200);}
 $('openVideo').onclick=()=>{
  if(!videoURL)return;showStage('video');const v=$('replayVideo');v.currentTime=0;v.play().catch(()=>{});revealOverlay();

@@ -88,7 +88,8 @@ async function encode(canvas,config,total,draw,progress,signal,track){
  const base={width:config.width,height:config.height,bitrate:Math.min(config.bitrate,5000000),framerate:config.fps,latencyMode:'realtime'};
  const vp8={...base,codec:'vp8'},h264={...base,codec:avc,avc:{format:'avc'}};
  let settings=null,audio=null;
- for(const candidate of (config.height<=720?[h264,vp8]:[vp8,h264])){
+ const order=config.format==='mp4'?[h264,vp8]:config.format==='webm'?[vp8,h264]:config.height<=720?[h264,vp8]:[vp8,h264];
+ for(const candidate of order){
   const mime=candidate.codec==='vp8'?'video/webm; codecs="vp8"':'video/mp4; codecs="'+candidate.codec+'"';
   if(!video.canPlayType(mime))continue;
   try{const support=await VideoEncoder.isConfigSupported(candidate);if(support.supported){
