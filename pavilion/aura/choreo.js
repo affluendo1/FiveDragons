@@ -18,20 +18,16 @@ function annotate(raw,game){
 }
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function seedFor(g,side){return [...g.moves.map(uci).join('')+side].reduce((v,c)=>Math.imul(v^c.charCodeAt(0),16777619),2166136261);}
-// Milliseconds at the first highlighted frame of each move (30 fps).
-// Local highlights change on release, remote ones at the start of the slide.
-const releases=[1000,2967,5267,7367,9767,13200,16033,19067,22133,25767,30400,37633];
-const replies=[1967,4033,6400,8333,11167,14767,17667,20667,23667,27400,33567];
+// Rounded move times from the recording's scoresheet, in game seconds.
+// Reuse the opening rhythm, then sample the quicker middlegame exchanges.
+// Do not recreate the long abandoned lines in the recording.
+const opponent=[.8,1.4,1.2,1.9,1.3,1.5,1.4,1.2,1.6,2.1,2.6,2,2.7,3,1.2,3.1,2.6,1.3,1.7,1.4,1.5,1.5,1.7,3,1.3];
+const local=[.7,.55,.6,1.35,.8,1.2,.8,1.15,.9,1.5,1.1,.7,1.6,.9,1.4,.6,1.4,1.1,.85];
 function referenceTime(g,i,opt,rand){
- const own=g.moves[i].c===opt.side,k=Math.floor(i/2);
- const remoteSlide=j=>g.moves[j]?.castle?300:115;
+ const own=g.moves[i].c===opt.side,k=Math.floor(i/2),samples=own?local:opponent;
+ const seconds=samples[k<9?k:Math.floor(rand()*samples.length)];
  const scale=own?opt.reaction/500:opt.think/1500;
- // For longer games, vary the middle-game intervals and keep long pauses rare.
- const j=k<replies.length||own&&k===replies.length?k:
-  rand()<.09?replies.length-1:2+Math.floor(rand()*8);
- const wait=own?releases[j]-(j?replies[j-1]:0):replies[j]-releases[j];
- const adjust=own?(i?-remoteSlide(i-1):0):remoteSlide(i);
- return Math.max(65,Math.round(wait*scale+adjust-(i===0?600:0)));
+ return Math.max(65,Math.round(seconds*1000*scale));
 }
 function timing(g,opt){let rand=rng(seedFor(g,opt.side));return g.moves.map((m,i)=>{
  if(opt.reference&&m.c===opt.side)return referenceTime(g,i,opt,rand);
@@ -137,7 +133,7 @@ async function analyse(g,opt,signal,onProgress){
    if(opt.premove&&!n.castle&&prior&&p.lines.length){
     const priorLine=prior.lines.find(l=>l.pv[0]===uci(prior.m))||prior.playedLine;
     if(recapture&&goodReply&&(predicted||prior.m.t===m.t||value(victim)>=3))p.queued=n;
-    else if(!recapture&&i-lastMiss>=6){
+    else if(opt.declined&&!recapture&&i-lastMiss>=6){
      const branches=p.lines.filter(l=>score(p.lines[0])-score(l)<=110).map(l=>l.pv);
      if(priorLine)branches.push(priorLine.pv.slice(1));
      for(const [capture,reply] of branches){
@@ -188,15 +184,14 @@ async function analyse(g,opt,signal,onProgress){
  return {plans,durations,engineOK,engineError};
 }
 function curve(a,b,t,seed=0){t=Math.max(0,Math.min(1,t));const u=t*t*(3-2*t),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,bend=Math.min(36,d*.17)*(seed<.5?-1:1)*Math.sin(Math.PI*u),wobble=Math.sin(u*Math.PI*3)*Math.sin(Math.PI*u)*Math.min(3,d*.02);return{x:a.x+dx*u-dy/d*bend+dx/d*wobble,y:a.y+dy*u+dx/d*bend+dy/d*wobble};}
-function offset(p,seed){return{x:p.x+(seed-.5)*9,y:p.y+(Math.cos(seed*27))*4};}
-// A gesture is one continuous path with times relative to the instant
-// the opponent releases their piece (zero). The identical path is sampled
-// by both half-moves, so the cursor never resets at the ply boundary.
 const distance=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y);
-// Cursor velocity is in board-space pixels per millisecond. Every gesture
-// uses the same baseline, including piece pickups, arrows and rejected moves.
-// Short, gentle arcs preserve speed instead of easing from zero at every stop.
-function cursorSpeed(opt){return (opt.hyper?1.45:opt.relaxed?.82:1.04)*Math.max(.55,Math.min(1.55,Math.sqrt(180/Math.max(80,opt.glide||180))));}
+const scale=opt=>(opt.square||80)/80;
+function offset(p,seed,amount=1){
+ return {x:p.x+(seed-.5)*45*amount,y:p.y+Math.cos(seed*27)*18*amount};
+}
+function cursorSpeed(opt){
+ return scale(opt)*(opt.hyper?1.55:opt.relaxed?.86:1.02)*Math.max(.55,Math.min(1.55,Math.sqrt(180/Math.max(80,opt.glide||180))));
+}
 function cursorCurve(a,b,t,seed=.5){
  t=Math.max(0,Math.min(1,t));const u=t-.008*Math.sin(2*Math.PI*t),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,bend=Math.min(26,d*.09)*(seed<.5?-1:1)*Math.sin(Math.PI*u);
  return{x:a.x+dx*u-dy/d*bend,y:a.y+dy*u+dx/d*bend};
@@ -210,60 +205,75 @@ function castleFrame(m,t,point){
  const f=(m.f>>3)*8+(m.castle===1?7:0),u=unit((t*300-45)/205);
  return {king:u*u*(3-2*u),rook:{f,pos:linear(point(f),point(m.f+m.castle),1-(1-unit(t*300/240))**3)}};
 }
+// Normalised travel measured on the e7-e5 and b8-c6 drags, respectively.
+// Interpolate distance separately from lateral correction. This keeps a short
+// hesitation inside a single stroke without stopping at every sample.
+const pawn=[0,.07,.25,.44,.53,.63,.72,.82,.92,1];
+const knight=[0,.035,.12,.25,.43,.62,.80,.91,.97,1];
+const reach=[0,.055,.17,.33,.52,.70,.83,.92,.98,1];
+function progress(samples,t){
+ const f=unit(t)*(samples.length-1),i=Math.floor(f);
+ return samples[i]+((samples[i+1]??1)-samples[i])*(f-i);
+}
+function stroke(a,b,t,seed,profile=reach){
+ const u=progress(profile,t),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+ const arc=Math.sin(Math.PI*u)*Math.min(len*.115,48);
+ const bend=arc*((seed-.5)*1.8+.26*Math.sin(u*6.28+seed*5));
+ return {x:a.x+dx*u-dy/len*bend,y:a.y+dy*u+dx/len*bend};
+}
 function gestureSample(g,ms,point,waiting){
  let cp=g.start,selection=null,dots=[],held=null;
- if(ms<g.startAt){
-  if(g.settle)cp=cursorCurve(g.settle.from,g.start,(ms-g.settle.at)/g.settle.duration,g.seed);
-  return{cursor:cp,selection,dots,held};
- }
- if(ms<g.selectAt)cp=cursorCurve(g.start,g.source,(ms-g.startAt)/Math.max(1,g.selectAt-g.startAt),g.seed);
- else if(ms<g.dragAt){cp=g.source;selection=g.m.f;dots=waiting?g.waitDots:g.legal;}
- else{
+ if(ms<g.selectAt){
+  const k=g.waypoints.findIndex(k=>ms<=k.at);
+  if(k>0){
+   const a=g.waypoints[k-1],b=g.waypoints[k];
+   cp=stroke(a,b,(ms-a.at)/(b.at-a.at),b.seed);
+  }
+ }else{
+  selection=g.m.f;dots=waiting?g.waitDots:g.legal;
   const t=unit((ms-g.dragAt)/Math.max(1,g.dropAt-g.dragAt));
-  if(g.m.castle)cp=linear(g.source,g.target,castleFrame(g.m,t,point).king);
-  else if(g.reference){
-   // Brief pickup and release with a steady middle stroke.
-   const u=unit((t-.055)/.85);
-   cp=cursorCurve(g.source,g.target,u-.065*Math.sin(2*Math.PI*u),g.seed);
-  }else cp=cursorCurve(g.source,g.target,t,g.seed);selection=g.m.f;dots=waiting?g.waitDots:g.legal;
-  if(g.useDrag)held={f:g.m.f,pos:{x:cp.x-g.grab.x,y:cp.y-g.grab.y}};
+  cp=stroke(g.source,g.target,g.m.castle?castleFrame(g.m,t,point).king:t,g.seed,g.profile);
+  // Pickup centres the sprite on the hand, even for an off-centre grab.
+  if(g.useDrag)held={f:g.m.f,pos:{...cp}};
  }
  return{cursor:cp,selection,dots,held};
 }
 function makeGesture(own,start,available,existing,opt,point,waitingDots=[]){
- const source=offset(point(own.m.f),own.seed),target=offset(point(own.m.t),1-own.seed);
- if(opt.reference||own.m.castle){
-  const a=point(own.m.f),b=point(own.m.t);
-  target.x=source.x+b.x-a.x;target.y=source.y+b.y-a.y;
- }
- const base=cursorSpeed(opt),reaction=Math.max(65,existing),pick=9+Math.round(own.seed*9);
- const length=distance(start,source)+distance(source,target);
- // Match approach and drag speed. Use at most a small adjustment to take
- // advantage of a short opponent turn; never stretch only the approach.
- const wanted=length/Math.max(1,available+reaction-pick);
- const speed=Math.max(base*.89,Math.min(base*1.05,wanted));
- const approach=travelTime(start,source,speed),dragDuration=own.m.castle?300:opt.reference?(155+distance(source,target)*.56)*Math.sqrt(opt.glide/180):travelTime(source,target,speed),travel=approach+pick+dragDuration;
- // End at the requested reaction time if the distance permits. If not,
- // extend the move instead of suddenly accelerating the pointer.
- const dropAt=Math.max(reaction,travel-available,own.m.castle?dragDuration:0);
- let startAt=dropAt-travel,settle=null;
- const selectAt=startAt+approach,dragAt=selectAt+pick;
- // Slip off the last drop towards the next pickup, then finish the reach
- // near the opponent's release. Keep both strokes at the same hand speed.
- if(available>0&&startAt+available>225&&approach>65){
-  const rest=cursorCurve(start,source,Math.min(.82,(65+own.seed*75)/distance(start,source)),own.seed);
-  settle={from:start,at:-available+32,duration:travelTime(start,rest,speed)};
-  if(opt.reference){
-   settle.at+=60;settle.duration=Math.min(startAt-settle.at,settle.duration*2.2);
-  }else if(opt.relaxed){
-   // Spread the first reach over spare opponent time, keeping the drag quick.
-   const slack=startAt+available;
-   settle.at+=Math.min(145,slack*.12);
-   settle.duration+=Math.min(175,slack*.25,settle.duration);
+ const seed=own.seed,size=scale(opt),random=rng(Math.floor(seed*2147483647));
+ const source=offset(point(own.m.f),seed,size);
+ const target=offset(point(own.m.t),random(),size*.84);
+ const speed=cursorSpeed(opt),length=distance(source,target)/size;
+ const profile=seed<.42?pawn:knight;
+ const drag=own.m.castle?300:(opt.reference?175+length*(.95+random()*.7):90+length*.72)*size/speed;
+ const pickup=(opt.hyper?14:28)+random()*(opt.reference?63:22);
+ const reachTime=(50+distance(start,source)/speed*.78);
+ const dropAt=Math.max(existing,reachTime+pickup+drag-available,own.m.castle?drag:0);
+ const dragAt=dropAt-drag,selectAt=dragAt-pickup,startAt=-available;
+ const slack=Math.max(0,selectAt-startAt-reachTime);
+ const waypoints=[{...start,at:startAt}];
+ const add=(at,pos)=>waypoints.push({...pos,at,seed:random()});
+ // Follow through after release, drift across the board, then settle over
+ // the actual piece. Never pick up a candidate from a different line.
+ if(slack>105){
+  const via=stroke(start,source,.24+random()*.27,seed);
+  const amount=Math.min(1,slack/400)*size;
+  via.x+=(random()-.5)*85*amount;via.y+=(random()-.5)*72*amount;
+  const leave=Math.min(85,slack*.12);
+  add(startAt+leave,linear(start,via,Math.min(.12,12/(distance(start,via)||1))));
+  const rest=startAt+reachTime*.52+Math.min(260,slack*.38);
+  add(rest,via);
+  const arrive=selectAt-Math.min(510,slack*.30);
+  const close=offset(source,random(),size*Math.min(.52,slack/1200));
+  const steps=Math.floor((arrive-rest)/530);
+  for(let j=1;j<=steps;j++){
+   const u=j/(steps+1),v=linear(via,close,u);
+   add(rest+u*(arrive-rest),offset(v,random(),1.35*size));
   }
-  start=rest;startAt=selectAt-travelTime(start,source,speed);
+  add(arrive,close);
  }
- return {reference:opt.reference,m:own.m,settle,start,source,target,seed:own.seed,startAt,selectAt,dragAt,dropAt,grab:{x:source.x-point(own.m.f).x,y:source.y-point(own.m.f).y},useDrag:opt.drag&&(opt.reference||!!own.m.castle||own.seed>.06),legal:own.legal,waitDots:waitingDots};
+ add(selectAt,source);
+ return {m:own.m,start,source,target,waypoints,seed,profile,startAt,selectAt,dragAt,dropAt,
+  useDrag:opt.drag&&(opt.reference||!!own.m.castle||seed>.06),legal:own.legal,waitDots:waitingDots};
 }
 function prepare(result,opt,point,home){
  let end=home();
@@ -287,7 +297,7 @@ function prepare(result,opt,point,home){
     else{p.annotation={from:arrowFrom,to:arrowTo,approach,tracing,end:reserve};anchor=arrowTo;p.end=anchor;}
    }
    if(p.queued&&next){
-    const source=offset(point(p.queued.f),next.seed),target=offset(point(p.queued.t),1-next.seed),speed=cursorSpeed(opt);
+    const source=offset(point(p.queued.f),next.seed,scale(opt)),target=offset(point(p.queued.t),1-next.seed,scale(opt)),speed=cursorSpeed(opt);
     const approach=travelTime(end,source,speed),pickup=approach+22,finish=pickup+travelTime(source,target,speed);
     const needed=Math.ceil(finish+(opt.hyper?78:145));
     if(needed<=d||(!p.fixedTime&&needed<=(opt.hyper?530:980))){
@@ -301,9 +311,14 @@ function prepare(result,opt,point,home){
       next.gesture=makeGesture(next,rest,0,Math.max(80,opt.reaction*.75),opt,point);
       result.durations[i+1]=next.gesture.dropAt;
      }else{
-      next.prem=true;result.durations[i+1]=50+Math.round(next.seed*35);
+      next.prem=true;result.durations[i+1]=100;
      }
     }else{p.queued=null;p.failed=false;}
+   }
+   if(!next&&!p.annotation){
+    // Let the hand clear the last drop while the opponent finishes.
+    p.release=linear(end,{x:home().x,y:home().y-170*scale(opt)},.29);
+    p.end=p.release;
    }
    if(!p.queue&&p.upcoming&&next&&opt.anticipate){
      const g=makeGesture(next,anchor,Math.max(0,d-reserve),result.durations[i+1],opt,point,p.waitDots);
@@ -320,13 +335,12 @@ function rawScene(result,i,t,opt,point,home){
  const m=p.m,d=result.durations[i],ms=t*d,own=m.c===opt.side;
  let cp=p.start,selection=null,dots=[],arrows=[],marks=[],queued=null,movepos=null,held=null;
  if(own){
-  if(p.prem){queued=m;movepos=linear(point(m.f),point(m.t),glideOut(t));}
+  if(p.prem){queued=m;}
   else if(p.gesture){
    const shot=gestureSample(p.gesture,ms,point,false);cp=shot.cursor;selection=shot.selection;dots=shot.dots;held=shot.held;
-   // Click-to-move uses a short piece glide on release, rather than dragging.
-
   }
  }else{
+  if(p.release)cp=stroke(p.start,p.release,ms/Math.min(d,365),p.seed);
   if(p.annotation){
    const a=p.annotation;
    if(ms<a.approach)cp=cursorCurve(p.start,a.from,ms/a.approach,p.seed);
@@ -334,23 +348,22 @@ function rawScene(result,i,t,opt,point,home){
    else{cp=a.to;if(p.highlightOnly)marks=[p.mark];else arrows=[p.arrow];}
   }
   if(p.queue){
-   const q=p.queue;if(ms<q.approach)cp=cursorCurve(p.start,q.source,ms/q.approach,p.seed);
+   const q=p.queue;if(ms<q.approach)cp=stroke(p.start,q.source,ms/q.approach,p.seed);
    else if(ms<q.finish){
     selection=p.queued.f;dots=p.queueDots;
-    cp=cursorCurve(q.source,q.target,(ms-q.pickup)/(q.finish-q.pickup),p.seed);
+    cp=stroke(q.source,q.target,(ms-q.pickup)/(q.finish-q.pickup),p.seed,knight);
     if(opt.drag&&ms>=q.pickup){
-     const origin=point(selection);
-     held={f:selection,pos:{x:origin.x+cp.x-q.source.x,y:origin.y+cp.y-q.source.y}};
+     held={f:selection,pos:{...cp}};
     }
    }
    else{cp=cursorCurve(q.target,q.rest,(ms-q.finish-45)/q.clearTime,p.seed);queued=p.queued;}
   }else if(p.previewGesture){
    const relative=ms-d,g=p.previewGesture;
-   if(relative>=(g.settle?.at??g.startAt)){const shot=gestureSample(g,relative,point,true);cp=shot.cursor;selection=shot.selection;dots=shot.dots;held=shot.held;if(shot.selection!=null){arrows=[];marks=[];}}
+   if(relative>=g.startAt){const shot=gestureSample(g,relative,point,true);cp=shot.cursor;selection=shot.selection;dots=shot.dots;held=shot.held;if(shot.selection!=null){arrows=[];marks=[];}}
   }
  }
  let rook=null;
- const slide=Math.min(d,m.castle?300:opt.relaxed?195:115);
+ const slide=Math.min(d,m.castle?300:opt.relaxed?195:opt.reference?135:115);
  const phase=1+(ms-d)/slide;
  if(phase>=0&&m.castle){
   const motion=castleFrame(m,phase,point);rook=motion.rook;
@@ -367,7 +380,7 @@ const totalWeight=kernel.reduce((a,b)=>a+b,0);
 function scene(result,i,t,opt,point,home){
  const frame=rawScene(result,i,t,opt,point,home);
  if(!result?.plans[i])return frame;
- const ds=result.durations,step=8*Math.min(1,1.3/cursorSpeed(opt));
+ const ds=result.durations,step=4*Math.min(1,1.3*scale(opt)/cursorSpeed(opt));
  let x=0,y=0;
  for(let j=0;j<kernel.length;j++){
   let k=i,ms=t*ds[i]+(j-8)*step;
@@ -385,8 +398,5 @@ function scene(result,i,t,opt,point,home){
  frame.cursor=cursor;
  return frame;
 }
-let cursorArt=null;
-async function loadCursor(){try{let b=await (await fetch('aura/cursor/default.xcursor')).arrayBuffer();let v=new DataView(b);let n=v.getUint32(12,true),pos=0;for(let i=0;i<n;i++)if(v.getUint32(16+i*12+4,true)===24){pos=v.getUint32(16+i*12+8,true);break;}if(!pos)throw Error('Cursor size missing');let w=v.getUint32(pos+16,true),h=v.getUint32(pos+20,true),hotX=v.getUint32(pos+24,true),hotY=v.getUint32(pos+28,true),offset=pos+v.getUint32(pos,true);let c=document.createElement('canvas');c.width=w;c.height=h;let g=c.getContext('2d'),im=g.createImageData(w,h);for(let i=0;i<w*h;i++){let p=v.getUint32(offset+i*4,true),a=p>>>24;im.data[i*4]=a?Math.min(255,((p>>>16)&255)*255/a):0;im.data[i*4+1]=a?Math.min(255,((p>>>8)&255)*255/a):0;im.data[i*4+2]=a?Math.min(255,(p&255)*255/a):0;im.data[i*4+3]=a;}g.putImageData(im,0,0);cursorArt={c,hotX,hotY};}catch(e){console.warn('Cursor asset unavailable',e);}}
-function drawCursor(ctx,p){if(!cursorArt)return false;const {c,hotX,hotY}=cursorArt,scale=.88;ctx.drawImage(c,p.x-hotX*scale,p.y-hotY*scale,c.width*scale,c.height*scale);return true;}
-return {annotate,timing,analyse,prepare,scene,loadCursor,drawCursor,curve,cursorCurve,cursorSpeed,fen};
+return {annotate,timing,analyse,prepare,scene,curve,cursorCurve,cursorSpeed,fen};
 })();

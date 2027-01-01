@@ -7,10 +7,18 @@ const id=n=>{const a=[];do{a.unshift(n&255);n=Math.floor(n/256);}while(n);return
 function vint(n){let len=1;while(n>=Math.pow(2,7*len)-1)len++;let a=new Uint8Array(len);for(let i=len-1;i>=0;i--){a[i]=n%256;n=Math.floor(n/256);}a[0]|=1<<(8-len);return a;}
 const el=(n,v)=>cat(id(n),vint(v.length),v),uint=(n,v)=>el(n,id(v)),str=(n,v)=>el(n,new TextEncoder().encode(v));
 const dbl=(n,v)=>{let a=new Uint8Array(8);new DataView(a.buffer).setFloat64(0,v);return el(n,a);};
-function mux(frames,w,h,fps,duration){
+function mux(frames,w,h,fps,duration,space){
  const head=el(0x1A45DFA3,cat(uint(0x4286,1),uint(0x42F7,1),uint(0x42F2,4),uint(0x42F3,8),str(0x4282,'webm'),uint(0x4287,4),uint(0x4285,2)));
  const info=el(0x1549A966,cat(uint(0x2AD7B1,1000000),str(0x4D80,'AURA'),str(0x5741,'AURA'),dbl(0x4489,duration)));
- const tracks=el(0x1654AE6B,el(0xAE,cat(uint(0xD7,1),uint(0x73C5,1),uint(0x83,1),uint(0x9C,0),str(0x86,'V_VP8'),uint(0x23E383,Math.round(1e9/fps)),el(0xE0,cat(uint(0xB0,w),uint(0xBA,h))))));
+ // Signal the actual encoder range. Otherwise a full-range canvas may
+ // be expanded a second time during playback, crushing the dark surround.
+ const fields=[];
+ if(space?.matrix==='bt709')fields.push(uint(0x55B1,1));
+ if(space?.fullRange!=null)fields.push(uint(0x55B9,space.fullRange?2:1));
+ if(space?.transfer==='iec61966-2-1')fields.push(uint(0x55BA,13));
+ if(space?.primaries==='bt709')fields.push(uint(0x55BB,1));
+ const colour=fields.length?el(0x55B0,cat(...fields)):new Uint8Array();
+ const tracks=el(0x1654AE6B,el(0xAE,cat(uint(0xD7,1),uint(0x73C5,1),uint(0x83,1),uint(0x9C,0),str(0x86,'V_VP8'),uint(0x23E383,Math.round(1e9/fps)),el(0xE0,cat(uint(0xB0,w),uint(0xBA,h),colour)))));
  const clusters=[],cues=[];let base=0,blocks=[],offset=info.length+tracks.length;
  const finish=()=>{if(!blocks.length)return;const cluster=el(0x1F43B675,cat(uint(0xE7,base),...blocks));cues.push(el(0xBB,cat(uint(0xB3,base),el(0xB7,cat(uint(0xF7,1),uint(0xF1,offset))))));clusters.push(cluster);offset+=cluster.length;blocks=[];};
  for(const f of frames){const ms=Math.round(f.time/1000);if(!blocks.length||f.key&&ms-base>=1500){finish();base=ms;}
@@ -63,7 +71,7 @@ async function encode(canvas,config,total,draw,progress,signal){
   try{const support=await VideoEncoder.isConfigSupported(candidate);if(support.supported){settings=candidate;break;}}catch{}
  }
  if(!settings)return null;
- let failure=null,frames=[],description=null,encoder=new VideoEncoder({output:(chunk,metadata)=>{let data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);if(metadata?.decoderConfig?.description)description=new Uint8Array(metadata.decoderConfig.description);frames.push({time:chunk.timestamp,key:chunk.type==='key',data});},error:e=>{failure=e;}});
+ let failure=null,frames=[],space,description=null,encoder=new VideoEncoder({output:(chunk,metadata)=>{space??=metadata?.decoderConfig?.colorSpace;let data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);if(metadata?.decoderConfig?.description)description=new Uint8Array(metadata.decoderConfig.description);frames.push({time:chunk.timestamp,key:chunk.type==='key',data});},error:e=>{failure=e;}});
  const yieldTask=()=>new Promise(r=>setTimeout(r,0));
  try{
   encoder.configure(settings);const count=Math.ceil(total*config.fps/1000),step=1000/config.fps;
@@ -75,7 +83,7 @@ async function encode(canvas,config,total,draw,progress,signal){
    if(i%8===0){progress(ms,total);await yieldTask();}
   }
   await encoder.flush();if(failure)throw failure;if(signal.aborted)throw new DOMException('Cancelled','AbortError');if(frames.length!==count)throw Error('Encoder dropped frames');
-  return settings.codec==='vp8'?mux(frames,config.width,config.height,config.fps,count*step):muxMP4(frames,config.width,config.height,config.fps,description);
+  return settings.codec==='vp8'?mux(frames,config.width,config.height,config.fps,count*step,space):muxMP4(frames,config.width,config.height,config.fps,description);
  }finally{if(encoder.state!=='closed')encoder.close();}
 }
 return {encode,mux,muxMP4};

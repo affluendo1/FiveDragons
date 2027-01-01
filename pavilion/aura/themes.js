@@ -1,11 +1,13 @@
 'use strict';
 export const AuraThemes=(()=>{
 const BASE='aura/chess/', sets=[
+ {id:'recording',name:'Recording',note:'Textured monochrome pieces from the reference'},
  {id:'main',name:'Main',note:'Textured illustrated pieces',file:(c,p)=>c+p+'.png'},
  {id:'cburnett',name:'CBurnett',note:'Classic tournament silhouettes',file:(c,p)=>c+p.toUpperCase()+'.svg'},
  {id:'meridian',name:'Meridian',note:'Clean, sculpted pieces',file:(c,p)=>c+p+'.svg'},
  {id:'tatiana',name:'Tatiana',note:'Distinctive traditional pieces',file:(c,p)=>c+p.toUpperCase()+'.svg'}
 ], boards=[
+ {id:'sand',name:'Sand',colors:['#f6f6f6','#caa96b','#b4f638']},
  {id:'green',name:'Green',file:'green.png',colors:['#ffffdd','#6d8753','#f4e65d']},
  {id:'blue',name:'Blue',file:'blue.png',colors:['#dee3e6','#788a94','#c8f56b']},
  {id:'brown',name:'Brown',file:'brown.png',colors:['#f0d9b5','#946f51','#f7dc69']},
@@ -15,6 +17,7 @@ const BASE='aura/chess/', sets=[
  {id:'emerald',name:'Emerald',colors:['#dfebcb','#547c65','#f0d681']},
  {id:'ivory',name:'Ivory',colors:['#eadcc0','#997853','#fce87c']}
 ], backgrounds=[
+ {id:'table',name:'Chess table',base:'#181617',rail:'#121011',panel:'#151314',stripe:'#211f20',border:'#383637'},
  {id:'original',name:'Original',base:'#11141b',rail:'#191d25',panel:'#1c2029',stripe:'#232832',border:'#343b47'},
  {id:'obsidian',name:'Obsidian',base:'#0c0d0f',rail:'#151619',panel:'#1b1c20',stripe:'#222429',border:'#31333a'},
  {id:'forest',name:'Forest',base:'#17201b',rail:'#202c24',panel:'#26372d',stripe:'#2c4033',border:'#3b5242'},
@@ -22,7 +25,8 @@ const BASE='aura/chess/', sets=[
  {id:'graphite',name:'Graphite',base:'#282a2f',rail:'#33363d',panel:'#3b4049',stripe:'#444954',border:'#575f6b'}
 ];
 const byId=(list,id)=>list.find(x=>x.id===id)||list[0];
-let state={pieces:'main',board:'green',background:'original'};
+const defaults={pieces:'recording',board:'sand',background:'table'};
+let state={...defaults},table;
 try{const v=JSON.parse(localStorage.getItem('aura.visual-themes.v1')||'{}');for(let [k,list] of [['pieces',sets],['board',boards],['background',backgrounds]])if(list.some(x=>x.id===v[k]))state[k]=v[k];}catch{}
 const pieces={}, boardImages={}, pending={}, listeners=new Set();let ready=false;
 function notify(){for(const cb of listeners)cb();}
@@ -43,12 +47,23 @@ function transparentMain(im){
  g.putImageData(data,0,0);return c;
 }
 async function loadSet(id){if(pieces[id])return pieces[id];if(pending[id])return pending[id];const set=byId(sets,id);
+ if(id==='recording'){
+  pending[id]=loadImage('aura/recording-pieces.webp').then(atlas=>pieces[id]={atlas});
+  return pending[id];
+ }
  pending[id]=Promise.all([...['w','b']].flatMap(c=>[...'kqrbnp'].map(async p=>[c+p,id==='main'?transparentMain(await loadImage(BASE+'pieces/'+id+'/'+set.file(c,p))):await loadImage(BASE+'pieces/'+id+'/'+set.file(c,p))]))).then(arr=>pieces[id]=Object.fromEntries(arr)).catch(e=>{console.error(e);delete pending[id];throw e;});return pending[id];
 }
-async function init(){let errors=[];await Promise.all([...sets.map(s=>loadSet(s.id).catch(e=>errors.push(e))),...boards.filter(b=>b.file).map(async b=>{try{boardImages[b.id]=await loadImage(BASE+'boards/'+b.file);}catch(e){errors.push(e);}})]);if(!pieces[state.pieces])state.pieces=sets.find(s=>pieces[s.id])?.id||'main';ready=true;notify();return errors;}
+async function init(){let errors=[];await Promise.all([loadImage('aura/table.webp').then(img=>table=img).catch(e=>errors.push(e)),...sets.map(s=>loadSet(s.id).catch(e=>errors.push(e))),...boards.filter(b=>b.file).map(async b=>{try{boardImages[b.id]=await loadImage(BASE+'boards/'+b.file);}catch(e){errors.push(e);}})]);if(!pieces[state.pieces])state.pieces=sets.find(s=>pieces[s.id])?.id||'main';ready=true;notify();return errors;}
 function current(){return {set:byId(sets,state.pieces),board:byId(boards,state.board),background:byId(backgrounds,state.background)};}
 function board(g,x,y,size,id=state.board){let b=byId(boards,id);if(boardImages[b.id])g.drawImage(boardImages[b.id],x,y,size,size);else{let step=size/8;for(let row=0;row<8;row++)for(let col=0;col<8;col++){g.fillStyle=b.colors[(row+col)%2];g.fillRect(x+col*step,y+row*step,step,step);}}}
-function piece(g,key,x,y,size,id=state.pieces){let im=pieces[id]?.[key];if(!im)return false;const inset=id==='main'?0.96:0.96,dim=size*inset;g.drawImage(im,x-dim/2,y-dim/2,dim,dim);return true;}
-function select(key,id){const list={pieces:sets,board:boards,background:backgrounds}[key];if(!list?.some(x=>x.id===id))return;state[key]=id;try{localStorage.setItem('aura.visual-themes.v1',JSON.stringify(state));}catch{}notify();}
-return {sets,boards,backgrounds,init,current,select,board,piece,onChange(cb){listeners.add(cb);},get ready(){return ready;},get state(){return {...state}}};
+function piece(g,key,x,y,size,id=state.pieces){const atlas=pieces[id]?.atlas;
+ if(atlas){
+  const col='kqrbnp'.indexOf(key[1]),row=key[0]==='w'?0:1;
+  g.drawImage(atlas,118*col,118*row,118,118,x-size/2,y-size/2,size,size);return true;
+ }
+ let im=pieces[id]?.[key];if(!im)return false;const dim=size*.96;g.drawImage(im,x-dim/2,y-dim/2,dim,dim);return true;}
+function reset(){state={...defaults};save();}
+function save(){try{localStorage.setItem('aura.visual-themes.v1',JSON.stringify(state));}catch{}notify();}
+function select(key,id){const list={pieces:sets,board:boards,background:backgrounds}[key];if(!list?.some(x=>x.id===id))return;state[key]=id;save();}
+return {sets,boards,backgrounds,init,reset,get table(){return table;},current,select,board,piece,onChange(cb){listeners.add(cb);},get ready(){return ready;},get state(){return {...state}}};
 })();

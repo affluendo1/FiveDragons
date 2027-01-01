@@ -89,3 +89,4 @@ h1{font-size:clamp(38px,5vw,62px)}
 #setupScreen textarea{min-height:185px}
 #setupScreen footer{color:var(--muted)}
 @media(max-width:600px){.edition{font-size:9px;letter-spacing:.07em}.game-panel .twocol{grid-template-columns:1fr}.panel-title h2,.panel h2{font-size:23px}}
+#useRecording{margin:16px 16px 0}

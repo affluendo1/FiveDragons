@@ -1,3 +1,5 @@
+import { createRenderer, squarePoint, S } from './table.js';
+import { loadOpenings } from '../openings.js';
 import { AuraChoreo } from './choreo.js';
 import { AuraThemes } from './themes.js';
 import { AuraEncoder } from './encoder.js';
@@ -18,55 +20,26 @@ export function mount(host){
 const $=id=>root.getElementById(id), canvas=$('screen'), ctx=canvas.getContext('2d');
 const demo='1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Ng5 h6 6. Nxf7 Kxf7 7. Bc4+ Ke8 8. Nf3 Bg4 9. O-O Nbd7 10. Bg5 hxg5 11. Ne5 Bxd1 12. Bf7# 1-0';
 let game, choreography=null, timings=[], analysisAbort=null, index=0, playing=false, recording=null, chunks=[], animationFrame=0, videoURL=null, videoBlob=null, stream=null, generationToken=0, finishTimer=0, overlayTimer=0;
-const BX=106,BY=78,S=80,BS=640,RX=790,RW=590;ctx.setTransform(4/3,0,0,4/3,0,0);
-function point(i){let col=i%8,row=i>>3;if($('side').value==='b'){col=7-col;row=7-row;}return {x:BX+(col+.5)*S,y:BY+(row+.5)*S};}
-function round(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
-function text(str,x,y,size=20,fill='#dce1e8',weight=500,align='left',font='system-ui'){ctx.font=weight+' '+size+'px '+font;ctx.fillStyle=fill;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(str,x,y);}
-function piece(p,x,y,alpha=1){ctx.save();ctx.globalAlpha=alpha;AuraThemes.piece(ctx,color(p)+p.toLowerCase(),x,y,S);ctx.restore();}
-function cursor(x,y,click=false){if(AuraChoreo.drawCursor(ctx,{x,y}))return;ctx.save();ctx.translate(x,y);if(click){ctx.beginPath();ctx.arc(1,2,20,0,Math.PI*2);ctx.strokeStyle='#c6f56caa';ctx.lineWidth=3;ctx.stroke();}ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,30);ctx.lineTo(8,23);ctx.lineTo(15,35);ctx.lineTo(21,31);ctx.lineTo(14,20);ctx.lineTo(25,19);ctx.closePath();ctx.shadowColor='#0009';ctx.shadowBlur=4;ctx.fillStyle='#fff';ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle='#15171c';ctx.lineWidth=2;ctx.stroke();ctx.restore();}
-const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
-function lerp(a,b,t){t=ease(t);return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};}
-const home=()=>({x:766,y:730});
-function options(){return{side:$('side').value,reference:$('pace').value==='reference',relaxed:$('pace').value==='relaxed',hyper:$('pace').value==='hyper',reaction:+$('reaction').value,think:+$('think').value,glide:+$('glide').value,anticipate:$('anticipate').checked,drag:$('drag').checked,engine:$('engine').checked,arrows:$('arrows').checked,premove:$('premove').checked,clocks:$('clocks').checked};}
+const drawTable=createRenderer(ctx);
+const point=n=>squarePoint(n,$('side').value);
+const home=()=>({x:774,y:847});
+function options(){return{square:S,side:$('side').value,reference:$('pace').value==='reference',relaxed:$('pace').value==='relaxed',hyper:$('pace').value==='hyper',reaction:+$('reaction').value,think:+$('think').value,glide:+$('glide').value,anticipate:$('anticipate').checked,drag:$('drag').checked,engine:$('engine').checked,arrows:$('arrows').checked,premove:$('premove').checked,declined:$('declined').checked,clocks:$('clocks').checked};}
 function timing(i){return timings[i]??(game.moves[i].c===$('side').value?+$('reaction').value:+$('think').value);}
 function duration(i){let total=0;for(let j=0;j<i;j++)total+=timing(j);return total;}
-function clockFor(c,i,t){let clock=game.clock?.base??180000,inc=game.clock?.inc??0;for(let j=0;j<i;j++)if(game.moves[j].c===c){clock=Math.max(0,clock-timing(j)+inc);if(c!==$('side').value&&$('clocks').checked&&game.clock?.rows[j]?.clk!=null)clock=game.clock.rows[j].clk;}if(game.moves[i]?.c===c)clock=Math.max(0,clock-Math.max(0,t)*timing(i));return clock;}
-function squareTint(n,fill){if(n==null)return;let p=point(n);ctx.fillStyle=fill;ctx.fillRect(p.x-S/2,p.y-S/2,S,S);}
-function drawArrow(m){let a=point(m.f),b=point(m.t);if(m.partial!=null)b=AuraChoreo.curve(a,b,m.partial,.5);let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<7)return;let ux=dx/d,uy=dy/d,head=Math.min(24,d*.45),end={x:b.x-ux*head*.65,y:b.y-uy*head*.65};ctx.save();ctx.globalAlpha=.78;ctx.strokeStyle='#eea139';ctx.fillStyle='#eea139';ctx.lineWidth=11;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(end.x,end.y);ctx.stroke();ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-ux*head-uy*head*.62,b.y-uy*head+ux*head*.62);ctx.lineTo(b.x-ux*head+uy*head*.62,b.y-uy*head-ux*head*.62);ctx.closePath();ctx.fill();ctx.restore();}
-function drawDots(s,moves){for(let n of moves){let p=point(n.t);ctx.fillStyle='#19202255';ctx.strokeStyle='#19202266';ctx.lineWidth=6;if(s.b[n.t]||n.ep){ctx.beginPath();ctx.arc(p.x,p.y,S*.43,0,Math.PI*2);ctx.stroke();}else{ctx.beginPath();ctx.arc(p.x,p.y,S*.115,0,Math.PI*2);ctx.fill();}}}
 function timeString(ms){let s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
-function render(i=index,t=0){if(!game)return;let s=game.states[i],m=game.moves[i],own=m&&m.c===$('side').value, prev=game.moves[i-1],theme=AuraThemes.current().board.colors, bg=AuraThemes.current().background, side=$('side').value;
-ctx.fillStyle=bg.base;ctx.fillRect(0,0,1440,810);ctx.fillStyle=bg.rail;ctx.fillRect(0,0,74,810);text('♞',37,42,37,'#c6f56c',700,'center');for(let [j,ch] of ['▦','◷','♟','⚙'].entries())text(ch,37,130+j*68,27,j===0?'#c6f56c':'#626b79',600,'center');text('AURA',35,780,11,'#777f8e',800,'center');
-const nameFor=c=>c===side?$('name').value||'You':$('opponent').value||'Opponent';
-function player(c,y){round(BX,y,35,35,6,c===side?'#c6f56c':'#353c49');text(c==='w'?'♔':'♚',BX+17.5,y+18,23,c===side?'#263018':'#d2d5df',700,'center');text(nameFor(c),BX+46,y+13,22,'#f1f2f4',700);text(c===side?'YOU':'OPPONENT',BX+46,y+33,11,'#8992a1',700);let clockMs=clockFor(c,i,t);round(BX+BS-162,y-1,162,43,6,s.turn===c?'#e3e7ec':'#272c36');text(timeString(clockMs)+'.'+Math.floor(clockMs%1000/100),BX+BS-81,y+21,31,s.turn===c?'#1b1e25':'#a7b1be',700,'center','monospace');}
-player(opposite(side),25);player(side,735);
-const scene=playing?AuraChoreo.scene(choreography,i,t,options(),point,home):{cursor:i>0?choreography?AuraChoreo.scene(choreography,i-1,1,options(),point,home).cursor:home():home()};
-const highlight=scene.movepos&&!own?m:prev;
-AuraThemes.board(ctx,BX,BY,BS);for(let n=0;n<64;n++){let p=point(n),x=p.x-S/2,y=p.y-S/2;if(highlight&&(n===highlight.f||n===highlight.t)){ctx.fillStyle=theme[2]+'80';ctx.fillRect(x,y,S,S);}let col=Math.round((p.x-BX-S/2)/S),row=Math.round((p.y-BY-S/2)/S);let ink=theme[1-(((n%8)+(n>>3))%2)];if(col===0)text(alg(n)[1],x+5,y+11,12,ink,800);if(row===7)text(alg(n)[0],x+S-8,y+S-9,12,ink,800,'center');}
-if(scene.selection!=null)squareTint(scene.selection,'#d1e37699');
-if(scene.marks)scene.marks.forEach(n=>squareTint(n,'#dd6a5e99'));
-if(scene.queued){squareTint(scene.queued.f,'#c76a7d88');squareTint(scene.queued.t,'#c76a7daa');}
-const movepos=scene.movepos,held=scene.held;
-// The opponent can move while the local player is already holding a piece.
-// Keep the held piece above the opponent animation and do not duplicate it.
-for(let n=0;n<64;n++){if(!s.b[n]||n===scene.rook?.f||(movepos&&n===m.f)||(held&&n===held.f))continue;const p=point(n);piece(s.b[n],p.x,p.y);}
-if(movepos)piece(s.b[m.f],movepos.x,movepos.y);
-if(scene.dots?.length)drawDots(s,scene.dots);
-if(held&&s.b[held.f])piece(s.b[held.f],held.pos.x,held.pos.y);
-if(scene.rook)piece(s.b[scene.rook.f],scene.rook.pos.x,scene.rook.pos.y);
-if(scene.arrows)scene.arrows.forEach(drawArrow);
-round(RX,78,RW,640,12,bg.panel,bg.border);text('LIVE REPLAY',RX+25,110,15,'#a9b1bf',750);text((game.clock?.known?Math.round(game.clock.base/60000)+' + '+Math.round(game.clock.inc/1000):'3 + 0')+'  ·  Game',RX+25,145,25,'#f4f5f7',700);ctx.fillStyle='#313742';ctx.fillRect(RX,169,RW,1);
-let startRow=Math.max(0,Math.floor(Math.max(0,i-1)/2)-10);for(let r=startRow;r<Math.min(Math.ceil(game.moves.length/2),startRow+11);r++){let y=188+(r-startRow)*37;if(r%2===0)round(RX+12,y-13,RW-24,34,4,bg.stripe);text((r+1)+'.',RX+28,y+6,16,'#9099a9',600);for(let k=0;k<2;k++){let j=r*2+k;if(j>=i)continue;let xx=RX+94+k*240;if(j===i-1)round(xx-10,y-12,190,36,4,'#485b36');text(game.moves[j].san,xx,y+6,21,j===i-1?'#c6f56c':'#dde1e8',650);}}
-ctx.fillStyle=bg.border;ctx.fillRect(RX+20,620,RW-40,1);text('LAST MOVE TIME',RX+25,650,12,'#8994a6',750);let lastOwn=-1;for(let j=i-1;j>=0;j--)if(game.moves[j].c===side){lastOwn=j;break;}text(lastOwn>=0?(timing(lastOwn)/1000).toFixed(2)+'s':'—',RX+25,687,31,'#c6f56c',800);
-text(i===game.moves.length?'REPLAY COMPLETE':'SIMULATED GAME',RX+RW-25,687,11,'#7e8796',700,'right');
-cursor(scene.cursor.x,scene.cursor.y,false);}
+function render(i=index,t=0,endMs=0,introMs=0){
+ if(!game)return;
+ const opt=options(),names={[opt.side]:$('name').value||'You',[opposite(opt.side)]:$('opponent').value||'Opponent'};
+ const scene=playing?AuraChoreo.scene(choreography,i,t,opt,point,home):{cursor:choreography?.plans[i-1]?.end||home()};
+ drawTable({game,i,t,scene,opt,names,timings,endMs,introMs});
+}
 // Setup and generation are completely separate from the finished video.
 const HOLD_START=600,HOLD_END=1000;
 // Keep the chess timeline in game milliseconds. Both encoders sample it
 // at the requested rate, so slower exports still have full frame density.
 function videoRate(){return Number($('videoSpeed').value)/100;}
 function videoLength(gameMs,rate){return (HOLD_START+gameMs)/rate+($('pace').value==='reference'?2400:HOLD_END);}
-function estimate(){if(!game)return;timings=AuraChoreo.timing(game,options());$('durationEstimate').textContent=timeString(videoLength(duration(game.moves.length),videoRate()));let count=game.clock?.rows.filter((r,i)=>game.moves[i].c!==$('side').value&&r.elapsed!=null).length||0;$('timingSource').textContent=$('clocks').checked&&count?count+' opponent moves use recorded times. Turn off PGN timing to use the delay slider for all moves.':options().reference?'Uses the clip’s first 11 opponent delays, then varies them for longer games.':'Opponent delays vary around your chosen pace.';}
+function estimate(){if(!game)return;timings=AuraChoreo.timing(game,options());$('durationEstimate').textContent=timeString(videoLength(duration(game.moves.length),videoRate()));let count=game.clock?.rows.filter((r,i)=>game.moves[i].c!==$('side').value&&r.elapsed!=null).length||0;$('timingSource').textContent=$('clocks').checked&&count?count+' opponent moves use recorded times. Turn off PGN timing to use the delay slider for all moves.':options().reference?'Uses the opening rhythm and typical move times from the recording.':'Opponent delays vary around your chosen pace.';}
 let loadedPGN=null,selectedSide=$('side').value,pgnTimer=null;
 const normalName=name=>String(name||'').trim().toLowerCase();
 function setPlayerChoices(tags){
@@ -115,7 +88,7 @@ $('pace').oninput=()=>{
  currentPace=$('pace').value;
  const settings=pacePreferences[currentPace==='reference'?'reference':'standard'];
  $('reaction').value=settings.reaction;
- $('premove').checked=settings.premove;
+ $('premove').checked=settings.premove;syncQueues();
  $('clocks').checked=settings.clocks;
  root.querySelector('label[for="reaction"]').textContent=currentPace==='reference'?'Reply time scale':'Reply target';
  $('reaction').oninput();
@@ -123,7 +96,11 @@ $('pace').oninput=()=>{
  $('think').value=delays[currentPace];
  $('think').oninput();
 };
-for(let id of ['clocks','engine','premove','arrows','anticipate','drag'])$(id).oninput=estimate;
+function syncQueues(){
+ $('declined').closest('label').hidden=!$('premove').checked;
+}
+syncQueues();
+for(let id of ['clocks','engine','premove','arrows','anticipate','drag','declined'])$(id).oninput=()=>{syncQueues();estimate();};
 function showStage(which){
  $('setupHeader').hidden=which!=='setup';$('setupScreen').hidden=which!=='setup';
  $('generationStage').hidden=which!=='generation';$('videoStage').hidden=which!=='video';
@@ -210,7 +187,7 @@ function videoConfig(){
  const mobile=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  return mobile?{width:1280,height:720,fps:60,bitrate:5000000}:{width:1920,height:1080,fps:60,bitrate:10000000};
 }
-function setupVideoCanvas(){const c=videoConfig();canvas.width=c.width;canvas.height=c.height;ctx.setTransform(c.width/1440,0,0,c.height/810,0,0);return c;}
+function setupVideoCanvas(){const c=videoConfig();canvas.width=c.width;canvas.height=c.height;ctx.setTransform(c.width/1920,0,0,c.height/1080,0,0);return c;}
 function ready(){
  playing=false;$('generationTitle').textContent='Your video is ready';const queued=choreography?.plans.filter(p=>p.prem).length||0,cues=choreography?.plans.filter(p=>p.arrow||p.highlightOnly).length||0;$('generationMessage').textContent=(choreography?.engineOK?'BestMove · '+choreography.plans.length+' positions reviewed · ':options().engine?'Analysis unavailable · ':'')+cues+' on-board cues · '+queued+' premoves played · '+(choreography?.plans.filter(p=>p.failed&&p.queue).length||0)+' cancelled. Open or download your recording.';$('generationProgress').value=100;$('generationPercent').textContent='100%';$('generationMoves').textContent=game.moves.length+' / '+game.moves.length+' moves';
  $('cancelGeneration').hidden=true;$('readyActions').hidden=false;$('generationStage').classList.add('is-ready');$('openVideo').focus();
@@ -232,9 +209,9 @@ async function generate(){
    let total=videoLength(timeline.at(-1),rate),startTime=null;
    const draw=elapsed=>{
     const moveTime=elapsed*rate-HOLD_START;
-    if(moveTime<0){index=0;playing=game.moves[0].c===opt.side&&opt.anticipate;render(0,playing?moveTime/timing(0):0);}
+    if(moveTime<0){index=0;playing=game.moves[0].c===opt.side&&opt.anticipate;render(0,playing?moveTime/timing(0):0,0,-moveTime);}
     else if(moveTime<timeline.at(-1)){while(index<game.moves.length&&moveTime>=timeline[index+1])index++;playing=true;render(index,(moveTime-timeline[index])/(timeline[index+1]-timeline[index]));}
-    else{index=game.moves.length;playing=false;render(index,0);}
+    else{index=game.moves.length;playing=false;render(index,0,(moveTime-timeline.at(-1))/rate);}
    };
    const accept=blob=>{if(token!==generationToken)return;videoBlob=blob;videoURL=URL.createObjectURL(blob);$('replayVideo').src=videoURL;ready();};
    // Render at exact video timestamps, as fast as the encoder allows.
@@ -302,11 +279,12 @@ function refreshThemes(){
   const key=el.dataset.themeKey,id=el.dataset.themeId,c=el.querySelector('canvas'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
   if(key==='pieces'){g.fillStyle='#a5ad91';g.fillRect(0,0,c.width,c.height);g.fillStyle='#697e57';g.fillRect(c.width/2,0,c.width/2,c.height);AuraThemes.piece(g,'wn',c.width/4,c.height/2,74,id);AuraThemes.piece(g,'bq',c.width*3/4,c.height/2,74,id);}
   else if(key==='board'){AuraThemes.board(g,0,-32,128,id);}
+  else if(id==='table'&&AuraThemes.table){g.drawImage(AuraThemes.table,0,0,128,64);AuraThemes.board(g,22,4,56); }
   else{const b=AuraThemes.backgrounds.find(x=>x.id===id);g.fillStyle=b.base;g.fillRect(0,0,128,64);g.fillStyle=b.rail;g.fillRect(0,0,12,64);g.fillStyle=b.panel;g.fillRect(83,8,37,48);g.strokeStyle=b.border;g.strokeRect(83,8,37,48);g.fillStyle=b.stripe;g.fillRect(89,19,25,6);g.fillRect(89,31,25,6);g.fillRect(89,43,25,6);g.fillStyle='#9ca789';g.fillRect(23,8,48,48);g.fillStyle='#64755e';for(let y=0;y<4;y++)for(let x=0;x<4;x++)if((x+y)%2)g.fillRect(23+x*12,8+y*12,12,12);}
   el.setAttribute('aria-pressed',String(AuraThemes.state[key]===id));
  }
  drawThemePreview($('themePreview'),board.id,set.id);drawThemePreview($('themeMini'),board.id,set.id,true);
- $('themeTitle').textContent=set.name+' / '+board.name;$('themeSubtitle').textContent=background.name+' background';$('previewName').textContent=set.name+' · '+board.name;$('previewWindow').style.background=background.base;$('previewWindow').style.borderColor=background.border;
+ $('themeTitle').textContent=set.name+' / '+board.name;$('themeSubtitle').textContent=background.name+' background';$('previewName').textContent=set.name+' · '+board.name;$('previewWindow').style.background=background.id==='table'?"#181617 url('aura/table.webp') left center / cover":background.base;$('previewWindow').style.borderColor=background.border;
  if(!playing)render();
 }
 buildThemes();AuraThemes.onChange(refreshThemes);refreshThemes();
@@ -315,7 +293,9 @@ $('themesOpen').onclick=openThemes;$('themesClose').onclick=()=> $('themesDialog
 $('themesDialog').addEventListener('click',e=>{if(e.target===$('themesDialog'))$('themesDialog').close();});
 const spec=videoConfig();$('videoSpec').textContent=spec.width+' × '+spec.height+' · '+spec.fps+' fps target · Silent';
 $('export').disabled=true;
-Promise.all([AuraThemes.init(),AuraChoreo.loadCursor()]).then(([errors])=>{$('export').disabled=false;root.dispatchEvent(new Event('assetsready'));$('exportStatus').textContent=errors.length?'Some theme assets could not load. Try another theme.':'Ready to generate a fullscreen video.';});
+$('useRecording').onclick=AuraThemes.reset;
+loadOpenings().catch(()=>{});
+AuraThemes.init().then(errors=>{$('export').disabled=false;root.dispatchEvent(new Event('assetsready'));$('exportStatus').textContent=errors.length?'Some theme assets could not load. Try another theme.':'Ready to generate a fullscreen video.';});
 
 const el=id=>root.getElementById(id);
 const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};

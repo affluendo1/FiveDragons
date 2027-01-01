@@ -35,3 +35,7 @@ This focused archive contains **3 piece sets** (`cburnett`, `tatiana`, `meridian
 
 Cursor: KDE Breeze Light desktop cursor (GPL-2+), unmodified Xcursor asset. See [package attribution](../cursor/LICENSE.txt).
 Engine: [Stockfish.js 18.0.0 Lite](https://github.com/nmrugg/stockfish.js/tree/v18.0.0), GPLv3; [licence](../../jade/stockfish-GPL-3.0.txt), [authors](../../jade/stockfish-AUTHORS.txt). Jade UCI adapter from BestMove Chess with the owner's permission.
+
+## Recording theme
+
+The monochrome piece sheet and table surround are adapted from the screen recording supplied for AURA. The licences above apply only to the listed assets. Names, board positions, move times, clocks and annotations are rendered for the imported game.
