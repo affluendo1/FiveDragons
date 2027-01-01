@@ -33,6 +33,9 @@
       <button type="button" data-mode="play" aria-pressed="false"><span data-icon="knight"></span><span>Play</span></button>
       <button type="button" data-mode="position" aria-pressed="true"><span data-icon="compass"></span><span>Analyse</span></button>
       <button type="button" data-mode="review" aria-pressed="false"><span data-icon="report"></span><span>Game review</span></button>
+      <button class="aura-rail" type="button" data-replay="studio" aria-label="AURA Chess Replay" aria-haspopup="dialog">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 8.5v7l5-3.5z"/></svg><span>AURA</span>
+      </button>
     </nav>
     <section class="workspace-header" aria-labelledby="title">
       <h1 id="title">Position analysis</h1>
@@ -44,6 +47,7 @@
     <section id="bestmove-home" class="review-home" aria-label="BestMove Home" hidden>
       <div class="review-home-lead"><div><h2>Welcome to BestMove</h2><p>Explore your games or follow a public chess profile from this device.</p></div></div>
       <div class="home-shortcuts">
+        <button class="button" type="button" data-replay="studio">AURA Chess Replay</button>
         <button type="button" class="button" data-mode="play">Play</button>
         <button type="button" class="button" data-mode="position">Analyse</button>
         <button type="button" class="button" data-mode="review">Game Review</button>
@@ -67,7 +71,7 @@
       <div class="review-home-lead"><div><h2>Review library</h2><p>Revisit completed reviews and explore the moves that shaped each game.</p></div>
         <button type="button" class="button primary library-new" data-action="review-new">New Game Review <span data-icon="right"></span></button>
       </div>
-      <div class="library-heading"><h3 id="library-heading">Recent reviews</h3><button id="library-all" type="button" class="text-button" hidden>View all reviews</button></div>
+      <div class="library-heading"><button type="button" class="text-button" data-replay="library">Create a replay</button><h3 id="library-heading">Recent reviews</h3><button id="library-all" type="button" class="text-button" hidden>View all reviews</button></div>
       <form id="library-filters" class="library-filters" hidden>
         <label>Search <input name="query" type="search" placeholder="Player, opening or ECO"></label>
         <label>Source <select name="source"><option value="">All sources</option><option value="pgn">PGN</option><option value="chesscom">Chess.com</option><option value="lichess">Lichess</option><option value="play">BestMove</option></select></label>
@@ -254,6 +258,7 @@
               </section>
               <div id="review-players" class="review-players"></div>
               <div id="review-summary"></div>
+              <button type="button" class="button" data-replay="game">Create AURA replay</button>
               <details class="review-lens">
                 <summary>Choose what to review</summary>
                 <div class="review-choices">
@@ -361,6 +366,7 @@
     <label for="share-pgn">Game PGN</label>
     <textarea id="share-pgn" rows="6" readonly spellcheck="false"></textarea>
     <div class="dialog-actions">
+      <button type="button" class="button" data-replay="game">Create AURA replay</button>
       <button type="button" class="button primary" data-action="share-copy">Copy PGN</button>
       <button type="button" class="button" data-action="share-download"><span data-icon="download"></span> Download PGN</button>
     </div>
@@ -422,6 +428,7 @@
     <div id="review-finish-text"></div>
     <div id="review-export-status" role="status"></div>
     <div class="dialog-actions">
+      <button type="button" class="button" data-replay="game">Create AURA replay</button>
       <button type="button" class="button" data-action="review-export">Export full review (PGN)</button>
       <button type="button" class="button primary" data-action="review-summary">Return to summary</button>
     </div>
@@ -545,5 +552,10 @@
     </ul>
   </div></dialog>
   <script type="module" src="./pavilion/dealer.js"></script>
+  <dialog id="aura-dialog" aria-label="AURA Chess Replay">
+    <button type="button" id="aura-dismiss" class="button" hidden>Back to BestMove</button>
+    <div id="aura-host">Loading AURA…</div>
+  </dialog>
+  <script type="module" src="./pavilion/aura/launch.js"></script>
 </body>
 </html>

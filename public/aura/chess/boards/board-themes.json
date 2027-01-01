@@ -1,0 +1,52 @@
+[
+  {
+    "id": "blue",
+    "file": "blue.png",
+    "file_ext": "png",
+    "coord_color_white": "#dee3e6",
+    "coord_color_black": "#788a94",
+    "present_in_repo": true,
+    "license": "AGPLv3+",
+    "author": "the lila authors and pirouetti"
+  },
+  {
+    "id": "brown",
+    "file": "brown.png",
+    "file_ext": "png",
+    "coord_color_white": "#f0d9b5",
+    "coord_color_black": "#946f51",
+    "present_in_repo": true,
+    "license": "AGPLv3+",
+    "author": "the lila authors and pirouetti"
+  },
+  {
+    "id": "green",
+    "file": "green.png",
+    "file_ext": "png",
+    "coord_color_white": "#ffd",
+    "coord_color_black": "#6d8753",
+    "present_in_repo": true,
+    "license": "AGPLv3+",
+    "author": "the lila authors and pirouetti"
+  },
+  {
+    "id": "grey",
+    "file": "grey.jpg",
+    "file_ext": "jpg",
+    "coord_color_white": "#b8b8b8",
+    "coord_color_black": "#7d7d7d",
+    "present_in_repo": true,
+    "license": "AGPLv3+",
+    "author": "the lila authors and pirouetti"
+  },
+  {
+    "id": "maple",
+    "file": "maple.jpg",
+    "file_ext": "jpg",
+    "coord_color_white": "#e8ceab",
+    "coord_color_black": "#bc7944",
+    "present_in_repo": true,
+    "license": "AGPLv3+",
+    "author": "the lila authors and pirouetti"
+  }
+]

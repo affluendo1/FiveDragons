@@ -1,5 +1,12 @@
 # Release notes
 
+## AURA · Chess Replay
+
+### Make a replay
+- Open AURA from the workspace, choose a saved review, or use Share to turn the current game into a video. You can also import a Chess.com archive, a public Lichess game or a PGN file.
+- Choose a player, pace and visual theme. BestMove checks tactical lines locally before adding cursor movements, highlights, arrows and optional premoves.
+- Watch the simulated recording full screen or download it from your browser. Close AURA to return to your previous workspace.
+
 ## Tactical Review · 2.1.2
 
 - Grading 5.2 recognises more significant choices as Great, including some check evasions and tactical conversions in winning positions. Miss distinguishes an opportunity that slipped away from a move that creates a decisive new loss.

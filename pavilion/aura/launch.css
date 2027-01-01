@@ -1,0 +1,11 @@
+#aura-dialog { position:fixed; inset:0; width:100%; max-width:none; height:100dvh; max-height:none; background:var(--page); color:var(--ink); margin:0; padding:0; border:0; border-radius:0; overflow-y:auto; overscroll-behavior:contain }
+#aura-dialog::backdrop { background:var(--page) }
+#aura-dialog:has(.stage-active), html:has(#aura-dialog[open]) { overflow:hidden }
+#aura-host:not(:has(*)) { font-family:inherit }
+#aura-dismiss { margin:24px }
+.aura-rail svg { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+@media(max-width:735px){
+  .shell .hall-nav.mode-switch { grid-template-columns:repeat(4,minmax(0,1fr));gap:2px }
+  [data-profile-preview] .shell .hall-nav.mode-switch { grid-template-columns:repeat(5,minmax(0,1fr)) }
+  .shell .hall-nav.mode-switch button { padding-inline:1px;font-size:clamp(9px,2.65vw,11px) }
+}
