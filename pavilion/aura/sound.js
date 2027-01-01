@@ -17,10 +17,11 @@ export function unpack(buffer){
  return bank;
 }
 
-export function cueList(game,opt,durations,timeline,lead,rate){
+export function cueList(game,opt,durations,timeline,lead,rate,ultra){
  const sheet=scoresheet(game,durations,opt),cues=[];
  const at=(ms,name)=>cues.push({ms:Math.max(0,ms),name});
- at(lead/rate,'start');
+ at((ultra?.start??lead)/rate,'start');
+ if(ultra)for(const entry of ultra.entries)at(entry.drop/rate,'queue');
  let warned=false;
  game.moves.forEach((m,i)=>{
   const before=game.states[i],after=game.states[i+1],own=m.c===opt.side;
@@ -41,11 +42,12 @@ export function cueList(game,opt,durations,timeline,lead,rate){
  if(['1-0','0-1','1/2-1/2'].includes(sheet.result))at((lead+timeline.at(-1))/rate+75,'end');
  return cues.sort((a,b)=>a.ms-b.ms);
 }
-export async function soundtrack(game,opt,durations,timeline,lead,rate,signal){
+export async function soundtrack(game,opt,durations,timeline,lead,rate,signal,ultra){
  const response=await fetch('aura/game-sounds.pcm',{signal});
  if(!response.ok)throw Error('Could not load game sounds. Reload AURA or turn off game sounds.');
  const bank=unpack(await response.arrayBuffer());
- return cueList(game,opt,durations,timeline,lead,rate).map(({ms,name})=>({start:Math.round(ms*48),clip:bank[name]}));
+ if(ultra)bank.queue=bank.self.map(sample=>sample*.42);
+ return cueList(game,opt,durations,timeline,lead,rate,ultra).map(({ms,name})=>({start:Math.round(ms*48),clip:bank[name]}));
 }
 
 // Encode small batches so a long game never needs a full-length PCM buffer.

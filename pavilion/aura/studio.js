@@ -24,7 +24,7 @@ let game, choreography=null, timings=[], analysisAbort=null, index=0, playing=fa
 const drawTable=createRenderer(ctx);
 const point=n=>squarePoint(n,$('side').value);
 const home=()=>({x:774,y:847});
-function options(){return{square:S,side:$('side').value,frequent:$('pace').value==='premove',reference:$('pace').value==='reference',relaxed:$('pace').value==='relaxed',hyper:$('pace').value==='hyper',reaction:+$('reaction').value,think:+$('think').value,glide:+$('glide').value,anticipate:$('anticipate').checked,drag:$('drag').checked,engine:$('engine').checked,arrows:$('arrows').checked,premove:$('premove').checked,declined:$('declined').checked,clocks:$('clocks').checked};}
+function options(){const ultra=$('pace').value==='ultra';return{ultra,square:S,side:$('side').value,frequent:$('pace').value==='premove',reference:$('pace').value==='reference',relaxed:$('pace').value==='relaxed',hyper:$('pace').value==='hyper',reaction:+$('reaction').value,think:+$('think').value,glide:+$('glide').value,anticipate:$('anticipate').checked,drag:$('drag').checked,engine:!ultra&&$('engine').checked,arrows:$('arrows').checked,premove:$('premove').checked,declined:$('declined').checked,clocks:$('clocks').checked};}
 function timing(i){return timings[i]??(game.moves[i].c===$('side').value?+$('reaction').value:+$('think').value);}
 function duration(i){let total=0;for(let j=0;j<i;j++)total+=timing(j);return total;}
 function timeString(ms){let s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
@@ -35,13 +35,17 @@ function render(i=index,t=0,endMs=0,introMs=0){
  drawTable({game,i,t,scene,opt,names,timings,endMs,introMs});
 }
 // Setup and generation are completely separate from the finished video.
-const leadTime=()=>['reference','premove'].includes($('pace').value)?1480:600;
+const fullIntro=()=>['reference','premove','ultra'].includes($('pace').value);
+const leadTime=()=>fullIntro()?1480:600;
 let audioContext;
 // Keep the chess timeline in game milliseconds. Both encoders sample it
 // at the requested rate, so slower exports still have full frame density.
 function videoRate(){return Number($('videoSpeed').value)/100;}
-function videoLength(gameMs,rate){return (leadTime()+gameMs)/rate+(['reference','premove'].includes($('pace').value)?4200:3150);}
-function estimate(){if(!game)return;timings=AuraChoreo.timing(game,options());$('durationEstimate').textContent=timeString(videoLength(duration(game.moves.length),videoRate()));let count=game.clock?.rows.filter((r,i)=>game.moves[i].c!==$('side').value&&r.elapsed!=null).length||0;$('timingSource').textContent=(options().frequent?'Stockfish and BestMove tactics prioritise frequent premoves for your side. ':'')+($('clocks').checked&&count?count+' opponent moves use recorded times. Turn off PGN timing to use the delay slider for all moves.':options().reference?'Uses the opening rhythm and typical move times from the recording.':'Opponent delays vary around your chosen pace.');}
+function videoLength(gameMs,rate,lead){return (lead+gameMs)/rate+(fullIntro()?4200:3150);}
+function estimate(){if(!game)return;const opt=options();
+ const lead=opt.ultra?AuraChoreo.ultraSequence(game,opt,point,home).lead:leadTime();
+ timings=AuraChoreo.timing(game,opt);
+ $('durationEstimate').textContent=timeString(videoLength(duration(game.moves.length),videoRate(),lead));let count=game.clock?.rows.filter((r,i)=>game.moves[i].c!==$('side').value&&r.elapsed!=null).length||0;$('timingSource').textContent=(options().frequent?'Stockfish and BestMove tactics prioritise frequent premoves for your side. ':'')+($('clocks').checked&&count?count+' opponent moves use recorded times. Turn off PGN timing to use the delay slider for all moves.':options().reference?'Uses the opening rhythm and typical move times from the recording.':'Opponent delays vary around your chosen pace.');}
 let loadedPGN=null,selectedSide=$('side').value,pgnTimer=null;
 const normalName=name=>String(name||'').trim().toLowerCase();
 function setPlayerChoices(tags){
@@ -72,15 +76,15 @@ $('load').onclick=()=>{clearTimeout(pgnTimer);load();};$('demo').onclick=()=>{$(
 $('pgn').oninput=()=>{clearTimeout(pgnTimer);$('error').textContent='';$('durationEstimate').textContent='—';pgnTimer=setTimeout(load,260);};
 $('side').onchange=()=>{const side=$('side').value;if(normalizePGN($('pgn').value)!==loadedPGN&&!load())return;$('side').value=side;if(side!==selectedSide){if(game.tags.White||game.tags.Black){const oldName=$('name').value;$('name').value=$('opponent').value;$('opponent').value=oldName;}selectedSide=side;}estimate();};
 for(let id of ['reaction','think','glide']){$(id).oninput=()=>{$(id+'Num').value=id==='reaction'&&$('pace').value==='reference'?(+$('reaction').value/500).toFixed(2)+'×':(+$(id).value/1000).toFixed(2)+'s';estimate();};}
-const speeds={premove:100,reference:100,relaxed:60,normal:100,hyper:100};
+const speeds={ultra:100,premove:100,reference:100,relaxed:60,normal:100,hyper:100};
 function updateRate(){
  $('videoSpeedNum').value=videoRate().toFixed(2)+'×';
  $('videoSpeed').setAttribute('aria-valuetext',videoRate().toFixed(2)+' times normal speed');
 }
 $('videoSpeed').oninput=()=>{updateRate();estimate();};
 updateRate();
-const delays={premove:1650,reference:1500,relaxed:2000,normal:650,hyper:650};
-const pacePreferences={premove:{reaction:320,premove:true,clocks:true},reference:{reaction:500,premove:true,clocks:false},standard:{reaction:170,premove:true,clocks:true}};
+const delays={ultra:1350,premove:1650,reference:1500,relaxed:2000,normal:650,hyper:650};
+const pacePreferences={ultra:{reaction:100,premove:true,clocks:true},premove:{reaction:320,premove:true,clocks:true},reference:{reaction:500,premove:true,clocks:false},standard:{reaction:170,premove:true,clocks:true}};
 let savedOptions;
 let currentPace=$('pace').value;
 $('pace').oninput=()=>{
@@ -108,10 +112,13 @@ $('pace').oninput=()=>{
  $('think').oninput();
 };
 function syncQueues(){
- const locked=currentPace==='premove';
+ const locked=currentPace==='premove',ultra=currentPace==='ultra';
+ $('ultraHint').hidden=!ultra;
+ $('reaction').hidden=$('reactionNum').closest('.setting').hidden=ultra;
+ for(const key of ['anticipate','premove','engine','arrows','drag'])$(key).closest('label').hidden=ultra;
  for(const key of ['engine','anticipate','premove'])$(key).disabled=locked;
 
- $('declined').closest('label').hidden=!$('premove').checked;
+ $('declined').closest('label').hidden=ultra||!$('premove').checked;
 }
 syncQueues();
 for(let id of ['clocks','engine','premove','arrows','anticipate','drag','declined'])$(id).oninput=()=>{syncQueues();estimate();};
@@ -203,7 +210,9 @@ function videoConfig(){
 }
 function setupVideoCanvas(){const c=videoConfig();canvas.width=c.width;canvas.height=c.height;ctx.setTransform(c.width/1920,0,0,c.height/1080,0,0);return c;}
 function ready(){
- playing=false;$('generationTitle').textContent='Your video is ready';const queued=choreography?.plans.filter(p=>p.prem).length||0,cues=choreography?.plans.filter(p=>p.arrow||p.highlightOnly).length||0;$('generationMessage').textContent=(choreography?.engineOK?'BestMove · '+choreography.plans.length+' positions reviewed · ':options().engine?'Analysis unavailable · ':'')+cues+' on-board cues · '+queued+' premoves played · '+(choreography?.plans.filter(p=>p.failed&&p.queue).length||0)+' cancelled. Open or download your recording.';$('generationProgress').value=100;$('generationPercent').textContent='100%';$('generationMoves').textContent=game.moves.length+' / '+game.moves.length+' moves';
+ playing=false;$('generationTitle').textContent='Your video is ready';const queued=choreography?.plans.filter(p=>p.prem).length||0,cues=choreography?.plans.filter(p=>p.arrow||p.highlightOnly).length||0;$('generationMessage').textContent=choreography?.ultra?
+  queued+' moves queued before the first turn. Open or download your recording.':
+  (choreography?.engineOK?'BestMove · '+choreography.plans.length+' positions reviewed · ':options().engine?'Analysis unavailable · ':'')+cues+' on-board cues · '+queued+' premoves played · '+(choreography?.plans.filter(p=>p.failed&&p.queue).length||0)+' cancelled. Open or download your recording.';$('generationProgress').value=100;$('generationPercent').textContent='100%';$('generationMoves').textContent=game.moves.length+' / '+game.moves.length+' moves';
  $('cancelGeneration').hidden=true;$('readyActions').hidden=false;$('generationStage').classList.add('is-ready');$('openVideo').focus();
 }
 function fail(message){resetGeneration();showStage('setup');$('exportStatus').textContent=message;$('exportStatus').scrollIntoView({block:'nearest'});}
@@ -214,7 +223,7 @@ async function generate(){
  $('generationStage').classList.remove('is-ready');$('generationTitle').textContent='Generating your video';$('generationMessage').textContent='Rendering your fullscreen recording. Keep this tab open.';$('generationProgress').value=0;$('generationPercent').textContent='0%';$('generationMoves').textContent='0 / '+game.moves.length+' moves';$('cancelGeneration').hidden=false;$('readyActions').hidden=true;showStage('generation');
  try{
    const opt=options(), rate=videoRate(), controller=new AbortController();analysisAbort=controller;$('generationTitle').textContent='Analysing your game';$('generationMessage').textContent=opt.engine?'Starting BestMove’s Stockfish engine…':'Planning legal moves and cursor choreography…';
-   const sound=$('sounds').checked,lead=leadTime();
+   const sound=$('sounds').checked;
    // Reserve audio on the user gesture for browsers that require real-time capture.
    if(sound&&window.AudioContext){
     try{audioContext=new AudioContext();audioContext.resume().catch(()=>{});}catch{}
@@ -225,12 +234,13 @@ async function generate(){
    timings=choreography.durations;AuraChoreo.prepare(choreography,opt,point,home);$('generationProgress').value=0;$('generationPercent').textContent='0%';$('generationTitle').textContent='Generating your video';$('generationMessage').textContent=opt.engine&&!choreography.engineOK?'Stockfish was unavailable; rendering legal moves without engine cues.':'Rendering your fullscreen recording. Keep this tab open.';
    const config=setupVideoCanvas();
    let timeline=[0];for(let j=0;j<game.moves.length;j++)timeline.push(timeline[j]+timing(j));
-   let total=videoLength(timeline.at(-1),rate),startTime=null;
-   const track=sound?await soundtrack(game,opt,timings,timeline,lead,rate,controller.signal):null;
+   const lead=choreography.ultra?.lead??leadTime();
+   let total=videoLength(timeline.at(-1),rate,lead),startTime=null;
+   const track=sound?await soundtrack(game,opt,timings,timeline,lead,rate,controller.signal,choreography.ultra):null;
    if(token!==generationToken)return;
    const draw=elapsed=>{
     const moveTime=elapsed*rate-lead;
-    if(moveTime<0){index=0;playing=game.moves[0].c===opt.side&&opt.anticipate;render(0,playing?moveTime/timing(0):0,0,-moveTime);}
+    if(moveTime<0){index=0;playing=opt.ultra||game.moves[0].c===opt.side&&opt.anticipate;render(0,playing?moveTime/timing(0):0,0,-moveTime);}
     else if(moveTime<timeline.at(-1)){while(index<game.moves.length&&moveTime>=timeline[index+1])index++;playing=true;render(index,(moveTime-timeline[index])/(timeline[index+1]-timeline[index]),0,index===0?-moveTime:0);}
     else{index=game.moves.length;playing=false;render(index,0,(moveTime-timeline.at(-1))/rate);}
    };

@@ -224,3 +224,81 @@ test('AURA simplifies the gesture instead of stretching recorded time on a trap'
   assert.equal(plans[22].prem,expected!=='manual');
  }
 });
+
+async function ultraReplay(side,pgn=queenTrap){
+ const game=AuraChoreo.annotate(pgn,parse(pgn)),snapshot=JSON.stringify(game);
+ const opt={side,ultra:true,clocks:true,square:S,think:1350,glide:180,anticipate:false,premove:false,drag:false};
+ const point=n=>squarePoint(n,side),home=()=>({x:774,y:847});
+ const result=AuraChoreo.prepare(await AuraChoreo.analyse(game,opt),opt,point,home);
+ const frame=(i,t)=>AuraChoreo.scene(result,i,t,opt,point,home);
+ const preview=ms=>frame(0,(ms-result.ultra.lead)/result.durations[0]);
+ return {...result,game,opt,frame,preview,snapshot};
+}
+
+test('ULTRA queues the entire selected side before the game and plays without further input',async()=>{
+ for(const side of ['w','b']){
+  const {game,plans,durations,ultra,frame,preview,snapshot}=await ultraReplay(side);
+  const own=game.moves.filter(m=>m.c===side);
+  assert.deepEqual(ultra.entries.map(e=>e.m),own);
+  assert.equal(preview(0).pending,0);
+  for(const [n,e] of ultra.entries.entries()){
+   const carrying=preview((e.drag+e.drop)/2);
+   assert.equal(carrying.pending,n);
+   assert.equal(carrying.held.f,e.m.f);
+   assert.equal(carrying.preview[e.m.f],game.states[e.ply].b[e.m.f]);
+   assert.deepEqual(carrying.cursor,carrying.held.pos);
+   assert.equal(preview(e.drop+1).pending,n+1);
+   assert.equal(preview(e.drop+1).preview[e.m.t],game.states[e.ply+1].b[e.m.t]);
+   assert.ok(e.drop<ultra.lead);
+  }
+  assert.deepEqual(preview(ultra.lead-1).cursor,ultra.park);
+  let remaining=own.length;
+  for(const [i,p] of plans.entries()){
+   assert.equal(p.prem,p.m.c===side);
+   for(const t of [0,.5,.99]){
+    const scene=frame(i,t);
+    assert.equal(scene.pending,remaining);
+    assert.deepEqual(scene.cursor,ultra.park);
+    assert.ok(!scene.held&&!scene.queued&&!scene.preview);
+    if(t===.99)assert.ok(scene.movepos);
+   }
+   if(p.prem){assert.equal(durations[i],100);remaining--;}
+  }
+  assert.equal(remaining,0);
+  assert.equal(JSON.stringify(game),snapshot);
+ }
+});
+
+test('ULTRA accounts for castling, en passant, and promotion in the separate queue board',async()=>{
+ const replay=await ultraReplay('w');
+ const castle=replay.ultra.entries.find(e=>e.m.castle);
+ assert.equal(castle.after[61],'R');
+ assert.equal(castle.after[62],'K');
+ assert.equal(castle.after[63],null);
+ assert.ok(replay.preview((castle.drag+castle.drop)/2).rook);
+ assert.ok(replay.frame(castle.ply,.5).rook);
+ const ep=await ultraReplay('w','1. e4 a6 2. e5 d5 3. exd6');
+ assert.ok(ep.ultra.entries.at(-1).m.ep);
+ assert.equal(ep.ultra.entries.at(-1).after[19],'P');
+ const promoted=await ultraReplay('w','1. a4 h5 2. a5 h4 3. a6 h3 4. axb7 hxg2 5. bxa8=N');
+ assert.equal(promoted.ultra.entries.at(-1).after[0],'N');
+ const empty=await ultraReplay('b','1. e4');
+ assert.equal(empty.ultra.entries.length,0);
+ assert.equal(empty.preview(30).pending,0);
+});
+
+test('ULTRA cues line up with drops, then game audio and recorded clocks start independently',async()=>{
+ const {game,opt,durations,ultra}=await ultraReplay('w',raw);
+ assert.equal(durations[1],2000);
+ const sheet=scoresheet(game,durations,opt);
+ assert.deepEqual(sheet.times[2],{w:179900,b:178000});
+ assert.equal(sheet.times[4].w,179800);
+ const timeline=[0];
+ for(const ms of durations)timeline.push(timeline.at(-1)+ms);
+ for(const rate of [1,.5]){
+  const cues=cueList(game,opt,durations,timeline,ultra.lead,rate,ultra);
+  assert.equal(cues[0].ms,ultra.start/rate);
+  assert.deepEqual(cues.filter(c=>c.name==='queue').map(c=>c.ms),ultra.entries.map(e=>e.drop/rate));
+  assert.equal(cues.find(c=>c.name==='self').ms,(ultra.lead+100)/rate);
+ }
+});

@@ -30,6 +30,7 @@ function referenceTime(g,i,opt,rand){
  return Math.max(65,Math.round(seconds*1000*scale));
 }
 function timing(g,opt){let rand=rng(seedFor(g,opt.side));return g.moves.map((m,i)=>{
+ if(opt.ultra&&m.c===opt.side)return 100;
  if(opt.reference&&m.c===opt.side)return referenceTime(g,i,opt,rand);
  if(m.c===opt.side){
   const roll=rand(),v=rand(),forced=legal(g.states[i]).length===1;
@@ -191,6 +192,14 @@ async function analyse(g,opt,signal,onProgress){
   if(actual||findings.length||alternatives.some(e=>e.status==='engine-supported'))p.review.serious=true;
   const ideas=new Set(alternatives.map(e=>e.code));
   p.lines.forEach((l,j)=>{if(ideas.has(l.pv[0]))p.review.features[j].forcing=true;});
+ }
+ if(opt.ultra){
+  let played=0;
+  for(const p of plans){
+   p.played=played;
+   if(p.m.c===opt.side){p.prem=true;played++;}
+  }
+  return {plans,durations,engineOK,engineError,game:g};
  }
  const trap=opt.arrows||opt.premove?findTrap(g,plans,opt.side):-1;
  if(trap>=0)plans[trap].trap=true;
@@ -403,7 +412,84 @@ function planTrap(p,next,d,opt,point){
  p.arrow=null;p.queued=null;
  return {anchor:p.start,reserve:0,queue:null,duration:d};
 }
+// Build a second, speculative board for the pre-game drags. Never advance
+// the game, reveal an opponent move or debit either clock while queueing.
+function ultraSequence(game,opt,point,home){
+ const start=1480,entries=[],speed=cursorSpeed(opt)*1.62;
+ let at=start+485,cursor=home(),board=game.states[0].b;
+ const rand=rng(seedFor(game,opt.side)^0x53b19);
+ for(const [ply,m] of game.moves.entries()){
+  if(m.c!==opt.side)continue;
+  const seed=rand(),source=offset(point(m.f),seed,scale(opt)*.56);
+  const target=offset(point(m.t),rand(),scale(opt)*.54);
+  const pickup=at+Math.max(70,travelTime(cursor,source,speed));
+  const drag=pickup+28+rand()*20;
+  const drop=drag+Math.max(m.castle?185:116,travelTime(source,target,speed*.86));
+  // Only the local pieces are advanced. apply also handles the rook,
+  // en passant and the new piece after a promotion.
+  const after=apply({b:board,turn:opt.side,rights:'',ep:-1},m).b;
+  entries.push({m,ply,seed,source,target,from:cursor,at,pickup,drag,drop,board,after});
+  cursor=target;board=after;at=drop+34+rand()*35;
+ }
+ const right=point(opt.side==='w'?7:56).x;
+ const square=opt.square||80;
+ const park={x:right+square*.66,y:home().y-1.5*square};
+ const clear=Math.max(280,travelTime(cursor,park,speed));
+ return {start,entries,park,clear,lead:Math.ceil(at+clear+380),last:cursor};
+}
+function ultraFrame(result,i,t,opt,point){
+ const {entries,lead,start,park,clear,last}=result.ultra;
+ const count=entries.length;
+ if(i===0&&t<0){
+  const ms=lead+t*result.durations[0];
+  const index=entries.findIndex(e=>ms<e.drop);
+  const e=entries[index],queued=index<0?count:index,prev=entries[queued-1];
+  // Retain a short trail of earlier drops without flooding a long game
+  // with red squares. The most recent pair keeps the normal premove tint.
+  const trail=new Map();
+  for(let k=Math.max(0,queued-6);k<queued-1;k++){
+   const m=entries[k].m,alpha=(6-queued+k)*.045+.085;
+   for(const n of [m.f,m.t])trail.set(n,alpha);
+  }
+  const frame={cursor:last,preview:e?.board||prev?.after,phase:ms-start,trail,
+   pending:queued,entries,reset:unit((ms-lead+240)/240),
+   marks:prev?[prev.m.f,prev.m.t]:[]};
+  if(!e){
+   frame.cursor=stroke(last,park,(ms-(prev?.drop??start+485)-60)/clear,.75);
+   return frame;
+  }
+  if(ms<e.pickup){
+   frame.cursor=stroke(e.from,e.source,(ms-e.at)/(e.pickup-e.at),e.seed);
+  }else{
+   const phase=unit((ms-e.drag)/(e.drop-e.drag));
+   frame.selection=e.m.f;
+   frame.dots=result.plans[e.ply].legal;
+   frame.cursor=stroke(e.source,e.target,phase,e.seed,knight);
+   frame.held={f:e.m.f,pos:frame.cursor};
+   if(e.m.castle)frame.rook=castleFrame(e.m,phase,point).rook;
+  }
+  return frame;
+ }
+ // Replay the real PGN from its initial position. Each local move leaves
+ // the queue on landing. No later hand gestures or alternative branches.
+ const p=result.plans[i],m=p.m,d=result.durations[i],ms=t*d;
+ const index=p.played,upcoming=entries[index]?.m;
+ const frame={cursor:park,pending:count-index,entries};
+ const phase=1+(ms-d)/slideTime(m,opt,d);
+ if(upcoming&&(p.prem||phase<0))frame.marks=[upcoming.f,upcoming.t];
+ if(phase>=0){
+  const castle=m.castle&&castleFrame(m,phase,point);
+  frame.movepos=linear(point(m.f),point(m.t),castle?castle.king:glideOut(phase));
+  if(castle)frame.rook=castle.rook;
+ }
+ return frame;
+}
 function prepare(result,opt,point,home){
+ if(opt.ultra){
+  result.ultra=ultraSequence(result.game,opt,point,home);
+  for(const p of result.plans)p.end=result.ultra.park;
+  return result;
+ }
  let end=home();
  for(let i=0;i<result.plans.length;i++){
   const p=result.plans[i],m=p.m,own=m.c===opt.side;
@@ -528,6 +614,7 @@ function rawScene(result,i,t,opt,point,home){
 const kernel=Array.from({length:17},(_,j)=>Math.exp(-.5*((j-8)/3.1)**2));
 const totalWeight=kernel.reduce((a,b)=>a+b,0);
 function scene(result,i,t,opt,point,home){
+ if(result?.ultra&&result.plans[i])return ultraFrame(result,i,t,opt,point);
  const frame=rawScene(result,i,t,opt,point,home);
  if(!result?.plans[i])return frame;
  const ds=result.durations,step=4.8*Math.min(1,1.3*scale(opt)/cursorSpeed(opt));
@@ -548,5 +635,5 @@ function scene(result,i,t,opt,point,home){
  frame.cursor=cursor;
  return frame;
 }
-return {annotate,timing,selectPremoves,analyse,prepare,scene,curve,cursorCurve,cursorSpeed,fen};
+return {annotate,timing,ultraSequence,selectPremoves,analyse,prepare,scene,curve,cursorCurve,cursorSpeed,fen};
 })();

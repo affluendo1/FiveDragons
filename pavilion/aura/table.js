@@ -88,8 +88,8 @@ function player(g,c,y,name,game,i){
  }
  if(diff>0)label(g,'+'+diff,x,y+31,14,'#a29f9d');
 }
-function panel(g,game,i,sheet,names){
- label(g,sheet.names[i],1319,150,13,'#dbd9da',400,'left',440);
+function panel(g,game,i,sheet,names,ultra){
+ label(g,sheet.names[i],1319,150,13,'#dbd9da',400,'left',ultra?298:440);
  const done=i===game.moves.length&&['1-0','0-1','1/2-1/2'].includes(sheet.result);
  const rows=Math.ceil(i/2),visible=done?24:25,start=Math.max(0,rows-visible),overflow=rows>=visible;
  g.save();g.beginPath();g.rect(1303,169,500,742);g.clip();
@@ -123,7 +123,7 @@ function panel(g,game,i,sheet,names){
  }
  g.restore();
 }
-function surround(g,game,side,names,i,sheet){
+function surround(g,game,side,names,i,sheet,ultra){
  const bg=AuraThemes.current().background,table=AuraThemes.table;
  g.fillStyle=bg.base;g.fillRect(0,0,1920,1080);
  if(table&&bg.id==='table')g.drawImage(table,0,0);
@@ -140,7 +140,7 @@ function surround(g,game,side,names,i,sheet){
  avatar(g,16,996,24,side);label(g,names[side],52,1009,14,'#dedcdd',700,'left',108);
  player(g,opposite(side),16,names[opposite(side)],game,i);
  player(g,side,1020,names[side],game,i);
- panel(g,game,i,sheet,names);
+ panel(g,game,i,sheet,names,ultra);
 }
 let pointer,palm,fist;
 function prepareCursor(){
@@ -172,6 +172,7 @@ function board(g,state,m,prev,side,scene,point){
   if(n===last?.f||n===last?.t||n===selection)
    tint(n,theme.id==='sand'?(dark?'#bfd453':'#d9fa9b'):colors[2]+'80');
   if(n===queued?.f||n===queued?.t||scene.marks?.includes(n))tint(n,'#ef303080');
+  else if(scene.trail?.has(n)&&n!==selection)tint(n,'rgba(239,48,48,'+scene.trail.get(n)+')');
   if(x===BX)label(g,alg(n)[1],x+7,y+24,24,colors[1-dark],600);
   if(y===BY+7*S)label(g,alg(n)[0],x+S-16,y+S-16,24,colors[1-dark],600,'center');
  }
@@ -331,6 +332,40 @@ function resultCard(g,game,sheet,side,ms){
  text('New '+clock,-94,206,17,'#eee',800,152);text('Rematch',94,206,17,'#eee',800);
  g.restore();
 }
+// During setup this occupies the otherwise empty moves list. Once the
+// clocks run, leave the scoresheet intact and count down in its header.
+function premovePanel(g,scene){
+ const {entries,pending,phase,reset}=scene;
+ if(!entries?.length)return;
+ const preview=phase!=null;
+ if(!preview&&!pending)return;
+ g.save();
+ if(preview)g.globalAlpha=clamp((phase-260)/200);
+ const right=1781;
+ box(g,right-148,136,148,28,6,'#492728');
+ label(g,preview?pending+' / '+entries.length+' queued':pending+' queued',right-74,151,15,'#ffb8b1',700,'center',134);
+ if(preview){
+  g.globalAlpha*=1-reset;
+  const start=Math.max(0,pending-13);
+  box(g,1320,192,464,3,1,'#ffffff1c');
+  if(pending)box(g,1320,192,464*pending/entries.length,3,1,'#e6786e');
+  for(let k=start;k<pending;k++){
+   const {m,board}=entries[k],y=228+(k-start)*46,latest=k===pending-1;
+   if(latest)box(g,1318,y-21,468,42,5,'#df615923');
+   label(g,(k+1)+'.',1333,y,15,'#a59f99',600);
+   const p=board[m.f];
+   if(p){
+    if(color(p)==='b')box(g,1389,y-18,36,36,5,'#c5bfb7');
+    AuraThemes.piece(g,color(p)+p.toLowerCase(),1407,y,36);
+   }
+   label(g,alg(m.f),1454,y,18,'#ece9e4',700);
+   label(g,'→',1507,y,22,'#b4afab',500);
+   label(g,alg(m.t)+(m.pr?' = '+m.pr.toUpperCase():''),1552,y,18,'#ece9e4',700);
+   label(g,m.castle?(m.castle===1?'O-O':'O-O-O'):'Queued',1765,y,15,latest?'#ffb8b1':'#aba6a1',600,'right');
+  }
+ }
+ g.restore();
+}
 export function createRenderer(ctx){
  // Redraw the detailed desktop and scoresheet once per move. Only the
  // pieces, hand, clocks and highlights need to be sampled at 60 fps.
@@ -340,21 +375,27 @@ export function createRenderer(ctx){
  let sheet,lastGame,lastTimes,lastKey;
  return function render({game,i,t,scene,opt,names,timings,endMs=0,introMs=0}){
   const {side}=opt,state=game.states[i],m=game.moves[i],point=n=>squarePoint(n,side);
-  const key=JSON.stringify([i,side,names.w,names.b,AuraThemes.state.background,AuraThemes.ready,opt.clocks]);
+  const key=JSON.stringify([i,side,names.w,names.b,AuraThemes.state.background,AuraThemes.ready,opt.clocks,opt.ultra]);
   if(lastGame!==game||lastTimes!==timings){
    lastGame=game;lastTimes=timings;sheet=scoresheet(game,timings,opt);lastKey=null;
   }
-  if(key!==lastKey){surround(bg,game,side,names,i,sheet);lastKey=key;}
+  if(key!==lastKey){surround(bg,game,side,names,i,sheet,opt.ultra);lastKey=key;}
   ctx.drawImage(backdrop,0,0);
   for(const c of ['w','b']){
-   const active=m?.c===c,elapsed=active?Math.max(0,t)*sheet.spent[i]:0;
+   const active=scene.phase==null&&m?.c===c,elapsed=active?Math.max(0,t)*sheet.spent[i]:0;
    face(ctx,c,c===side?1020:16,Math.max(0,sheet.times[i][c]-elapsed),active);
   }
-  board(ctx,state,m,game.moves[i-1],side,scene,point);
-  const opening=i===0&&(opt.reference||opt.frequent);
+  const visible=scene.preview?{...state,b:scene.preview}:state;
+  board(ctx,visible,m,game.moves[i-1],side,scene,point);
+  if(scene.reset>0){
+   ctx.save();ctx.globalAlpha=smooth(scene.reset);
+   board(ctx,state,m,null,side,{},point);ctx.restore();
+  }
+  premovePanel(ctx,scene);
+  const opening=i===0&&(opt.reference||opt.frequent||scene.phase!=null);
   if(opening){
    // Start sound is time zero. The cards hold through both notes.
-   const phase=introMs>0?-introMs:Math.max(t*timings[0],t*650);
+   const phase=scene.phase??(introMs>0?-introMs:Math.max(t*timings[0],t*650));
    wipe(ctx,state,point,.5*(1-(1-clamp((phase+1140)/305))**2)*(1-smooth((phase-155)/365)),1);
    intro(ctx,side,names,phase,game);
    if(phase< -600){
@@ -373,6 +414,6 @@ export function createRenderer(ctx){
    const from=scene.cursor,x=from.x+(cx+76-from.x)*settle,y=from.y+(cy+325-from.y)*settle;
    scene={...scene,cursor:{x:x+(cx+184-x)*u,y:y+(cy+184-y)*u+Math.sin(u*Math.PI)*24}};
   }
-  mouse(ctx,scene,done?[]:state.b,side);
+  mouse(ctx,scene,done?[]:visible.b,side);
  };
 }
