@@ -345,9 +345,9 @@ export function createRenderer(ctx){
  // pieces, hand, clocks and highlights need to be sampled at 60 fps.
  const backdrop=document.createElement('canvas');
  backdrop.width=1920;backdrop.height=1080;
- const bg=backdrop.getContext('2d');
+ const bg=backdrop.getContext('2d',{willReadFrequently:true});
  let sheet,lastGame,lastTimes,lastKey,staticKey;
- return function render({game,i,t,scene,opt,names,timings,endMs=0,introMs=0}){
+ function render({game,i,t,scene,opt,names,timings,endMs=0,introMs=0}){
   const {side}=opt,state=game.states[i],m=game.moves[i],point=n=>squarePoint(n,side);
   // Rasterise once at the actual output size, so copying a static
   // position to each video frame needs no extra scaling pass.
@@ -368,6 +368,7 @@ export function createRenderer(ctx){
    const id=JSON.stringify([AuraThemes.state.board,AuraThemes.state.pieces,scene.preview,scene.marks,scene.queued?.f,scene.queued?.t]);
    if(staticKey!==id){board(bg,state,m,game.moves[i-1],side,scene,point);staticKey=id;}
   }
+  ctx.clearRect(0,0,1920,1080);
   ctx.drawImage(backdrop,0,0,1920,1080);
   for(const c of ['w','b']){
    const active=scene.phase==null&&m?.c===c,elapsed=active?Math.max(0,t)*sheet.spent[i]:0;
@@ -404,5 +405,29 @@ export function createRenderer(ctx){
   }
   mouse(ctx,scene,done?[]:(scene.preview||state.b),side);
  };
-}
 
+ // The upper pawn portrait uses the same sheet as the board pieces.
+ // Its centre strip must contain both pawn and background, even during
+ // a drag. Check the composited pixels before handing them to WebCodecs.
+ return function draw(args,verify=false){
+  if(verify)AuraThemes.checkPieces();
+  for(let attempt=0;attempt<2;attempt++){
+   render(args);
+   if(!verify)return;
+   const scale=ctx.canvas.width/1920;
+   const strip=ctx.getImageData(Math.round(251*scale),Math.round(110*scale),1,Math.round(70*scale)).data;
+   if(portraitVisible(strip)&&!ctx.isContextLost?.()&&!bg.isContextLost?.())return;
+   lastKey=staticKey=null;
+   AuraThemes.restorePieces();
+  }
+  throw Error('The browser lost the chessboard while drawing. Close other tabs and try again.');
+ };
+}
+export function portraitVisible(strip){
+ let min=255,max=0;
+ for(let j=0;j<strip.length;j+=4){
+  if(strip[j+3]!==255)return false;
+  min=Math.min(min,strip[j]);max=Math.max(max,strip[j]);
+ }
+ return max-min>=5;
+}

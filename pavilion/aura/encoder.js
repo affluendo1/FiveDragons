@@ -80,15 +80,20 @@ function muxMP4(frames,w,h,fps,description,audio){
  const stsd=full('stsd',0,0,u32(1),avc1),stts=full('stts',0,0,u32(1),u32(frames.length),u32(step));
  const stsc=full('stsc',0,0,u32(1),u32(1),u32(frames.length),u32(1));
  const stsz=full('stsz',0,0,u32(0),u32(frames.length),...frames.map(f=>u32(f.data.length)));
- const stco=full('stco',0,0,u32(1),u32(ftyp.length+mdatHeader.length));
- const keys=frames.flatMap((f,i)=>f.key?[u32(i+1)]:[]);
- const stss=full('stss',0,0,u32(keys.length),...keys);
- const stbl=box('stbl',stsd,stts,stsc,stsz,stco,stss);
- const dinf=box('dinf',full('dref',0,0,u32(1),full('url ',0,1)));
- const minf=box('minf',full('vmhd',0,1,zero(8)),dinf,stbl);
- const sound=audio?aacTrack(audio,ftyp.length+8+payload,duration,dinf):zero(0);
- const moov=box('moov',mvhd,box('trak',tkhd,box('mdia',mdhd,hdlr,minf)),sound);
- return new Blob([ftyp,mdatHeader,...frames.map(f=>f.data),...samples,moov],{type:'video/mp4'});
+ // Place the index before the media so file previews can start without
+ // fetching the entire video. stco entries are fixed-width byte offsets.
+ function index(offset){
+  const stco=full('stco',0,0,u32(1),u32(offset));
+  const keys=frames.flatMap((f,i)=>f.key?[u32(i+1)]:[]);
+  const stss=full('stss',0,0,u32(keys.length),...keys);
+  const stbl=box('stbl',stsd,stts,stsc,stsz,stco,stss);
+  const dinf=box('dinf',full('dref',0,0,u32(1),full('url ',0,1)));
+  const minf=box('minf',full('vmhd',0,1,zero(8)),dinf,stbl);
+  const sound=audio?aacTrack(audio,offset+payload,duration,dinf):zero(0);
+  return box('moov',mvhd,box('trak',tkhd,box('mdia',mdhd,hdlr,minf)),sound);
+ }
+ const moov=index(ftyp.length+index(0).length+mdatHeader.length);
+ return new Blob([ftyp,moov,mdatHeader,...frames.map(f=>f.data),...samples],{type:'video/mp4'});
 }
 async function preflight(canvas,config,signal,sound=false){
  if(!window.VideoEncoder||!window.VideoFrame)return [];

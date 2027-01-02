@@ -417,3 +417,26 @@ test('Only resolution and sampling rate change between render presets',()=>{
   assert.deepEqual(spec,{profile:name,width:w,height:h,fps,bitrate:normal.bitrate});
  }
 });
+
+import {portraitVisible} from '../pavilion/aura/table.js';
+import {AuraEncoder} from '../pavilion/aura/encoder.js';
+test('AURA detects a cleared backdrop or a blank player portrait',()=>{
+ const blank=new Uint8ClampedArray(70*4);
+ assert.equal(portraitVisible(blank),false);
+ for(let i=0;i<blank.length;i+=4)blank.set([232,230,228,255],i);
+ assert.equal(portraitVisible(blank),false);
+ blank.set([90,82,72,255],100);
+ assert.equal(portraitVisible(blank),true);
+});
+
+test('MP4 previews can read the index first and locate both media tracks',async()=>{
+ const data=Uint8Array.of(17,18,19);
+ const blob=AuraEncoder.muxMP4([{key:true,data}],1280,720,60,Uint8Array.of(1,2,3,4),
+  {packets:[{data:Uint8Array.of(21,22)}]});
+ const file=Buffer.from(await blob.arrayBuffer());
+ assert.ok(file.indexOf('moov')<file.indexOf('mdat'));
+ const video=file.indexOf('stco'),sound=file.indexOf('stco',video+4);
+ assert.equal(file.readUInt32BE(video+12),file.indexOf('mdat')+4);
+ assert.equal(file.readUInt32BE(sound+12),file.indexOf('mdat')+7);
+ assert.deepEqual([...file.subarray(-5)],[17,18,19,21,22]);
+});

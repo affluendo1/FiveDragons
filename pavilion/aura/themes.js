@@ -57,7 +57,49 @@ let resultArt;
 async function init(){let errors=[];await Promise.all([loadImage('aura/result.webp').then(img=>resultArt=img).catch(e=>errors.push(e)),loadImage('aura/table.webp').then(img=>table=img).catch(e=>errors.push(e)),...sets.map(s=>loadSet(s.id).catch(e=>errors.push(e))),...boards.filter(b=>b.file).map(async b=>{try{boardImages[b.id]=await loadImage(BASE+'boards/'+b.file);}catch(e){errors.push(e);}})]);if(!pieces[state.pieces])state.pieces=sets.find(s=>pieces[s.id])?.id||'main';ready=true;notify();return errors;}
 function current(){return {set:byId(sets,state.pieces),board:byId(boards,state.board),background:byId(backgrounds,state.background)};}
 function board(g,x,y,size,id=state.board){let b=byId(boards,id);if(boardImages[b.id])g.drawImage(boardImages[b.id],x,y,size,size);else{let step=size/8;for(let row=0;row<8;row++)for(let col=0;col<8;col++){g.fillStyle=b.colors[(row+col)%2];g.fillRect(x+col*step,y+row*step,step,step);}}}
-function piece(g,key,x,y,size,id=state.pieces){const atlas=pieces[id]?.atlas;
+// Keep a small, recoverable raster of just the selected pieces. Mobile
+// browsers can discard decoded images or clear a canvas during a long export.
+let pinned;
+function pinPieces(){
+ const id=state.pieces,src=pieces[id];
+ if(!src)throw Error('Chess pieces are unavailable. Reload and try again.');
+ const cell=src.atlas?118:160;
+ const canvas=document.createElement('canvas');
+ canvas.width=6*cell;canvas.height=2*cell;
+ const g=canvas.getContext('2d',{willReadFrequently:true});
+ if(!g)throw Error('Could not allocate the piece sheet.');
+ if(src.atlas)g.drawImage(src.atlas,0,0);
+ else for(const [row,c] of [...'wb'].entries())for(const [col,p] of [...'kqrbnp'].entries())
+  g.drawImage(src[c+p],col*cell,row*cell,cell,cell);
+ const pixels=g.getImageData(0,0,canvas.width,canvas.height);
+ for(let row=0;row<2;row++)for(let col=0;col<6;col++){
+  let visible=0;
+  for(let y=row*cell;y<(row+1)*cell;y+=4)for(let x=col*cell;x<(col+1)*cell;x+=4)
+   if(pixels.data[4*(y*canvas.width+x)+3]>64)visible++;
+  if(visible<10)throw Error('A piece failed to load. Reload and try again.');
+ }
+ const sheet={id,canvas,cell,pixels,g};
+ pinned=sheet;
+ return ()=>{if(pinned===sheet){pinned=null;canvas.width=canvas.height=0;}};
+}
+function checkPieces(){
+ if(!pinned)return;
+ const {g,cell}=pinned;
+ const strip=g.getImageData(cell>>1,0,1,cell).data;
+ for(let i=3;i<strip.length;i+=4)if(strip[i]>64)return;
+ restorePieces();
+ if(g.isContextLost?.())throw Error('The browser lost the chess pieces. Close other tabs and try again.');
+}
+function restorePieces(){
+ if(pinned)pinned.g.putImageData(pinned.pixels,0,0);
+}
+function piece(g,key,x,y,size,id=state.pieces){
+ if(pinned?.id===id){
+  const {canvas,cell}=pinned,dim=id==='recording'?size:size*.96;
+  g.drawImage(canvas,cell*'kqrbnp'.indexOf(key[1]),key[0]==='w'?0:cell,cell,cell,x-dim/2,y-dim/2,dim,dim);
+  return true;
+ }
+ const atlas=pieces[id]?.atlas;
  if(atlas){
   const col='kqrbnp'.indexOf(key[1]),row=key[0]==='w'?0:1;
   g.drawImage(atlas,118*col,118*row,118,118,x-size/2,y-size/2,size,size);return true;
@@ -66,5 +108,6 @@ function piece(g,key,x,y,size,id=state.pieces){const atlas=pieces[id]?.atlas;
 function reset(){state={...defaults};save();}
 function save(){try{localStorage.setItem('aura.visual-themes.v1',JSON.stringify(state));}catch{}notify();}
 function select(key,id){const list={pieces:sets,board:boards,background:backgrounds}[key];if(!list?.some(x=>x.id===id))return;state[key]=id;save();}
-return {sets,boards,backgrounds,init,reset,get resultArt(){return resultArt;},get table(){return table;},current,select,board,piece,onChange(cb){listeners.add(cb);},get ready(){return ready;},get state(){return {...state}}};
+return {sets,boards,backgrounds,init,reset,pinPieces,checkPieces,restorePieces,get resultArt(){return resultArt;},get table(){return table;},current,select,board,piece,onChange(cb){listeners.add(cb);},get ready(){return ready;},get state(){return {...state}}};
 })();
+

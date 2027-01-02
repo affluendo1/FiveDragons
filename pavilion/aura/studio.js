@@ -18,7 +18,7 @@ export function mount(host){
  let identity;
  try{identity=loadLocalIdentity(localStorage);}catch{identity={};}
 'use strict';
-const $=id=>root.getElementById(id), canvas=$('screen'), ctx=canvas.getContext('2d');
+const $=id=>root.getElementById(id), canvas=$('screen'), ctx=canvas.getContext('2d',{willReadFrequently:true});
 const demo='1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Ng5 h6 6. Nxf7 Kxf7 7. Bc4+ Ke8 8. Nf3 Bg4 9. O-O Nbd7 10. Bg5 hxg5 11. Ne5 Bxd1 12. Bf7# 1-0';
 let game, choreography=null, timings=[], analysisAbort=null, index=0, playing=false, videoURL=null, videoBlob=null, generationToken=0, overlayTimer=0;
 const drawTable=createRenderer(ctx);
@@ -32,7 +32,7 @@ function render(i=index,t=0,endMs=0,introMs=0,opt=options()){
  if(!game)return;
  const names={[opt.side]:$('name').value||'You',[opposite(opt.side)]:$('opponent').value||'Opponent'};
  const scene=playing?AuraChoreo.scene(choreography,i,t,opt,n=>squarePoint(n,opt.side),home):{cursor:choreography?.plans[i-1]?.end||home()};
- drawTable({game,i,t,scene,opt,names,timings,endMs,introMs});
+ drawTable({game,i,t,scene,opt,names,timings,endMs,introMs},!!analysisAbort);
 }
 // Setup and generation are completely separate from the finished video.
 const fullIntro=()=>['reference','premove','ultra'].includes($('pace').value);
@@ -135,7 +135,8 @@ function showStage(which){
 const shareBox=document.createElement('section');
 shareBox.style.cssText='width:100%;display:grid;gap:12px;justify-items:center;min-width:0';
 shareBox.innerHTML=`
-<button class="secondary" id="showShare">Share video</button>
+<button class="secondary" id="sendFile" hidden>Share video file</button>
+<button class="secondary" id="showShare">Create share link</button>
 <div id="linkPanel" hidden>
  <p style="font-size:14px;margin:0 0 12px">Upload this recording, including visible names, to Filebin for about five days. Anyone with the link can download or delete it.</p>
  <button id="uploadClip" class="primary">Upload and create link</button>
@@ -205,6 +206,14 @@ $('sendClip').onclick=async()=>{
 function clearVideo(){resetSharing();const v=$('replayVideo');v.pause();v.removeAttribute('src');v.load();if(videoURL)URL.revokeObjectURL(videoURL);videoURL=null;videoBlob=null;}
 function resetGeneration(){generationToken++;analysisAbort?.abort();analysisAbort=null;playing=false;}
 function returnToSetup(){upload?.abort();resetGeneration();$('replayVideo').pause();if(root.fullscreenElement=== $('videoStage'))document.exitFullscreen().catch(()=>{});showStage('setup');$('exportStatus').textContent='Ready to generate a new video.';}
+function replayFile(){
+ return new File([videoBlob],videoBlob.type==='video/mp4'?'aura-replay.mp4':'aura-replay.webm',{type:videoBlob.type});
+}
+$('sendFile').onclick=async()=>{
+ if(!videoBlob)return;
+ try{await navigator.share({files:[replayFile()]});}
+ catch(e){if(e.name!=='AbortError')$('generationMessage').textContent='File sharing failed. Download the video or create a link.';}
+};
 function download(){if(!videoBlob||!videoURL)return;let a=document.createElement('a');a.href=videoURL;a.download='aura-replay.'+(videoBlob.type.includes('mp4')?'mp4':'webm');a.click();}
 function setProgress(value){
  const pct=Math.max(Number($('generationProgress').value),Math.min(99,Math.floor(value)));
@@ -213,6 +222,8 @@ function setProgress(value){
 function videoConfig(){return renderConfig($('renderMode').value);}
 function setupVideoCanvas(){const c=videoConfig();canvas.width=c.width;canvas.height=c.height;ctx.setTransform(c.width/1920,0,0,c.height/1080,0,0);return c;}
 function ready(){
+ $('sendFile').hidden=true;
+ try{if(navigator.share&&navigator.canShare?.({files:[replayFile()]}))$('sendFile').hidden=false;}catch{}
  playing=false;$('generationTitle').textContent='Your video is ready';const queued=choreography?.plans.filter(p=>p.prem).length||0,cues=choreography?.plans.filter(p=>p.arrow||p.highlightOnly).length||0;$('generationMessage').textContent=choreography?.ultra?
   'Open or download your recording.':
   (choreography?.engineOK?'BestMove · '+choreography.plans.length+' positions reviewed · ':options().engine?'Analysis unavailable · ':'')+cues+' on-board cues · '+queued+' premoves played · '+(choreography?.plans.filter(p=>p.failed&&(p.queue||p.stack?.miss)).length||0)+' cancelled. Open or download your recording.';$('generationProgress').value=100;$('generationPercent').textContent='100%';$('generationMoves').textContent=game.moves.length+' / '+game.moves.length+' moves';
@@ -261,12 +272,14 @@ async function generate(){
     else{index=game.moves.length;playing=false;render(index,0,(moveTime-timeline.at(-1))/rate,0,opt);}
    };
    $('generationMessage').textContent='Encoding video…';
-   const blob=await AuraEncoder.encode(canvas,config,total,draw,(elapsed,length)=>{
+   const release=AuraThemes.pinPieces();
+   let blob;
+   try{blob=await AuraEncoder.encode(canvas,config,total,draw,(elapsed,length)=>{
     if(token!==generationToken)return;
     setProgress(20+79*elapsed/length);
     $('generationMoves').textContent=index+' / '+game.moves.length+' moves encoded';
     if(elapsed>=length)$('generationMessage').textContent='Finishing your video…';
-   },controller.signal,track,available);
+   },controller.signal,track,available);}finally{release();}
    if(token!==generationToken)return;
    if(!blob?.size)throw Error('No supported audio/video combination. Try turning off sound effects.');
    videoBlob=blob;videoURL=URL.createObjectURL(blob);$('replayVideo').src=videoURL;ready();
