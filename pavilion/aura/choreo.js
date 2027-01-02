@@ -440,6 +440,25 @@ function solvedEnding({game,plans},side){
  }
  return first<last?first-1:Infinity;
 }
+// A recorded conversion can be predictable even when a shallow engine
+// search cannot prove the mate yet. Start at the first uninterrupted
+// pawn run to a queen against a bare king, on either side.
+function promotionFinish(game,side){
+ const {moves,states}=game,last=moves.length-1;
+ if(moves[last]?.c!==side||!savesMate(game,last))return Infinity;
+ const pawn=side==='w'?'P':'p';
+ let first=Infinity,nextSquare=null;
+ for(let j=last;j>=1;j-=2){
+  const board=states[j-1].b,men=board.filter(Boolean);
+  if(men.length>8||men.filter(p=>color(p)!==side).length!==1)break;
+  const m=moves[j];
+  if(board[m.f]===pawn&&m.f%8===m.t%8&&!board[m.t]&&
+     (m.pr==='q'||m.t===nextSquare)){
+   first=j-1;nextSquare=m.f;
+  }else nextSquare=null;
+ }
+ return first;
+}
 // Each drag has a deadline on the game timeline. Later drags may cross
 // several ply boundaries while earlier premoves execute underneath them.
 function planStack(result,i,opt,point,origin){
@@ -447,7 +466,8 @@ function planStack(result,i,opt,point,origin){
  if(!opt.premove||!opt.anticipate||!plans[i+1])return;
  const left=Math.floor((plans.length-i)/2);
  const simple=game.states[i].b.filter(Boolean).length<=8;
- const ending=i>=result.solvedFrom;
+ const conversion=i>=result.promotionFrom;
+ const ending=conversion||i>=result.solvedFrom;
  const finish=ending&&(opt.frequent||opt.hyper);
  const obvious=j=>{
   const turn=plans[j],reply=plans[j+1],m=reply.m;
@@ -460,7 +480,7 @@ function planStack(result,i,opt,point,origin){
  const miss=!finish&&p.failed&&p.follow;
  if(!finish&&!miss&&(p.failed||p.arrow||p.trap||(!simple&&!obvious(i))))return;
  // In hyperbullet leave one hand-played reply in each group of five.
- if(opt.hyper&&!opt.frequent&&ending&&left%5===2&&plans[i-1]?.stack){
+ if(!conversion&&opt.hyper&&!opt.frequent&&ending&&left%5===2&&plans[i-1]?.stack){
   p.queued=null;p.failed=false;return;
  }
  // Outside solved sequences keep a hand-played turn between bursts.
@@ -476,7 +496,8 @@ function planStack(result,i,opt,point,origin){
    if(j>=result.solvedFrom)break;
    if(turn.trap||turn.arrow||turn.failed||(!simple&&!obvious(j)))break;
   }
-  if(k&&finish&&opt.hyper&&!opt.frequent&&(left-k)%5===2)break;
+  if(k&&i<result.promotionFrom&&j>=result.promotionFrom)break;
+  if(k&&!conversion&&finish&&opt.hyper&&!opt.frequent&&(left-k)%5===2)break;
   const m=miss?(k?p.follow:p.queued):reply.m;
   const source=offset(point(m.f),reply.seed,scale(opt)*.53);
   const target=offset(point(m.t),1-reply.seed,scale(opt)*.52);
@@ -629,6 +650,8 @@ function prepare(result,opt,point,home){
   return result;
  }
  result.solvedFrom=opt.premove&&opt.anticipate?solvedEnding(result,opt.side):Infinity;
+ result.promotionFrom=opt.premove&&opt.anticipate&&(opt.hyper||opt.frequent)?
+  promotionFinish(result.game,opt.side):Infinity;
  let end=home();
  for(let i=0;i<result.plans.length;i++){
   const p=result.plans[i],m=p.m,own=m.c===opt.side;

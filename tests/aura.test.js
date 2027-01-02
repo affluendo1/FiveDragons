@@ -440,3 +440,26 @@ test('MP4 previews can read the index first and locate both media tracks',async(
  assert.equal(file.readUInt32BE(sound+12),file.indexOf('mdat')+7);
  assert.deepEqual([...file.subarray(-5)],[17,18,19,21,22]);
 });
+
+test('Hyperbullet and Premove queue both promotions through ladder mate against a bare king',async()=>{
+ const moves=('e4 e5 f4 Nc6 fxe5 Nxe5 Nf3 f6 Nxe5 fxe5 g4 Bc5 g5 h6 Bh3 hxg5 Bxd7+ Bxd7 d4 Bxd4 Nc3 Bxc3+ bxc3 Bb5 Qxd8+ Kxd8 Bf4 exf4 h4 gxh4 Rf1 g5 Rf2 f3 Rxf3 Kc8 Rf8+ Kd7 Rxa8 Nf6 Rxh8 Nxe4 Rxh4 gxh4 Rb1 Nxc3 Rxb5 Nxb5 c3 Nxc3 a4 Na2 a5 b6 axb6 axb6 Ke2 c5 Kf3 c4 Kg2 c3 Kf2 c2 Ke1 c1=Q+ Ke2 b5 Kf3 b4 Kg4 b3 Kxh4 b2 Kh5 b1=Q Kg4 Qc6 Kf4 Qbb5 Ke3 Qcc4 Kd2 Qbb3 Ke1 Qcc2 Kf1 Qbb1#').split(' ');
+ const clocks=[59.5,59.3,58.2,59.1,57,58.4,54.8,57.2,53.4,56.4,51.6,55.6,50.5,54.5,49.2,52.7,48.1,51.7,46.2,48.9,45,47.4,44.2,45.7,41.6,44.5,39.4,43.4,38.2,42.5,36.8,40.9,34.7,38.5,33.8,36,32.3,34.4,29.6,31.6,27.9,30.1,26.4,28.9,24.4,27.8,23.2,25.8,22.1,25,21,24.9,19.5,24.1,18.7,24,17.5,23.8,16.6,23.2,15.5,22.9,14.3,22.6,13.3,21.5,11.9,21,10,20.9,7.9,20.8,7.5,20.2,7.4,19.4,5.8,19,4.6,18.9,3.7,18.1,2.5,17.4,1.1,16.8,.5,16.7];
+ const pgn='[TimeControl "60"]\n\n'+moves.map((m,i)=>Math.ceil((i+1)/2)+(i%2?'... ':'. ')+m+' {[%clk 0:00:'+clocks[i]+']}').join(' ')+' 0-1';
+ const game=AuraChoreo.annotate(pgn,parse(pgn));
+ const point=n=>squarePoint(n,'b'),home=()=>point(44);
+ for(const hyper of [true,false]){
+  const opt={side:'b',hyper,frequent:!hyper,clocks:true,premove:true,anticipate:true,think:hyper?650:1650,reaction:hyper?170:320,square:S,glide:180};
+  const r=AuraChoreo.prepare(await AuraChoreo.analyse(game,opt),opt,point,home);
+  assert.equal(r.promotionFrom,56);
+  const entries=r.plans[56].stack.entries;
+  assert.deepEqual(entries.map(e=>e.m.san),moves.slice(57).filter((_,i)=>i%2===0));
+  for(const e of entries){
+   const p=r.plans[e.ply];
+   assert.ok(p.prem&&p.stack.entries===entries&&e.finish<p.stack.elapsed);
+   assert.equal(r.durations[e.ply],100);
+   assert.equal(r.durations[e.ply-1],game.clock.rows[e.ply-1].elapsed);
+  }
+  const final=AuraChoreo.scene(r,87,.99,opt,point,home);
+  assert.deepEqual(final.preview,game.states[88].b);
+ }
+});
