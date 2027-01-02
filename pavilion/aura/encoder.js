@@ -1,5 +1,12 @@
 import {bounded,encodeAudio} from './sound.js';
 'use strict';
+// All presets sample the same timeline at the same resolution.
+export function renderConfig(mode,mobile){
+ const profile=['fast','quality'].includes(mode)?mode:'default';
+ const bitrate=mobile?{fast:5000000,default:5000000,quality:8500000}:
+                      {fast:10000000,default:10000000,quality:16000000};
+ return {profile,mobile,width:mobile?1280:1920,height:mobile?720:1080,fps:60,bitrate:bitrate[profile]};
+}
 // Lightweight, seekable WebM container for browser-encoded VP8 frames.
 // MediaRecorder remains the compatibility fallback if WebCodecs is unavailable.
 export const AuraEncoder=(()=>{
@@ -85,10 +92,11 @@ function muxMP4(frames,w,h,fps,description,audio){
 async function encode(canvas,config,total,draw,progress,signal,track){
  if(!window.VideoEncoder||!window.VideoFrame)return null;
  const video=document.createElement('video'),avc=config.height<=720?'avc1.420020':'avc1.42002a';
- const base={width:config.width,height:config.height,bitrate:Math.min(config.bitrate,5000000),framerate:config.fps,latencyMode:'realtime'};
+ const base={width:config.width,height:config.height,bitrate:config.bitrate,framerate:config.fps,latencyMode:'realtime'};
  const vp8={...base,codec:'vp8'},h264={...base,codec:avc,avc:{format:'avc'}};
  let settings=null,audio=null;
- for(const candidate of [h264,vp8]){
+ const candidates=config.profile==='fast'?[{...h264,hardwareAcceleration:'prefer-hardware'},h264,vp8]:[h264,vp8];
+ for(const candidate of candidates){
   const mime=candidate.codec==='vp8'?'video/webm; codecs="vp8"':'video/mp4; codecs="'+candidate.codec+'"';
   if(!video.canPlayType(mime))continue;
   try{const support=await bounded(VideoEncoder.isConfigSupported(candidate),3000,'Video support');if(support.supported){
@@ -101,7 +109,18 @@ async function encode(canvas,config,total,draw,progress,signal,track){
  }
  if(!settings)return null;
  let failure=null,frames=[],space,description=null,encoder=new VideoEncoder({output:(chunk,metadata)=>{space??=metadata?.decoderConfig?.colorSpace;let data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);if(metadata?.decoderConfig?.description)description=new Uint8Array(metadata.decoderConfig.description);frames.push({time:chunk.timestamp,key:chunk.type==='key',data});},error:e=>{failure=e;}});
- const yieldTask=()=>new Promise(r=>setTimeout(r,0));
+ // Wait for actual queue movement instead of repeatedly polling a timer.
+ const drain=()=>new Promise((resolve,reject)=>{
+  const done=()=>{
+   clearTimeout(timer);encoder.removeEventListener('dequeue',done);
+   signal.removeEventListener('abort',done);
+   if(failure)reject(failure);else resolve();
+  };
+  const timer=setTimeout(done,250);
+  encoder.addEventListener('dequeue',done,{once:true});
+  signal.addEventListener('abort',done,{once:true});
+ });
+ let lastYield=performance.now();
  try{
   encoder.configure(settings);const count=Math.ceil(total*config.fps/1000),step=1000/config.fps;
   for(let i=0;i<count;i++){
@@ -109,10 +128,14 @@ async function encode(canvas,config,total,draw,progress,signal,track){
    const since=performance.now();
    while(encoder.encodeQueueSize>8){
     if(performance.now()-since>5000)throw Error('Video encoder stalled');
-    if(failure)throw failure;if(signal.aborted)throw new DOMException('Cancelled','AbortError');await yieldTask();}
+    if(failure)throw failure;if(signal.aborted)throw new DOMException('Cancelled','AbortError');await drain();}
    const ms=i*step;draw(ms);const f=new VideoFrame(canvas,{timestamp:Math.round(ms*1000),duration:Math.round(step*1000)});
    try{encoder.encode(f,{keyFrame:i%Math.round(config.fps*2)===0});}finally{f.close();}
-   if(i%8===0){progress(ms,total);await yieldTask();}
+   if(performance.now()-lastYield>80){
+    progress(ms,total);
+    await new Promise(resolve=>setTimeout(resolve,0));
+    lastYield=performance.now();
+   }
   }
   await bounded(encoder.flush(),8000,'Video encoder');if(failure)throw failure;if(signal.aborted)throw new DOMException('Cancelled','AbortError');if(frames.length!==count)throw Error('Encoder dropped frames');
   return settings.codec==='vp8'?mux(frames,config.width,config.height,config.fps,count*step,space,audio):muxMP4(frames,config.width,config.height,config.fps,description,audio);

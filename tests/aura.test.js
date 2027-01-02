@@ -426,3 +426,18 @@ test('Quiet king moves stack more often with only the kings remaining',async()=>
  assert.equal(r.solvedFrom,Infinity);
  assert.equal(r.plans[0].stack.entries.length,3);
 });
+
+import {renderConfig} from '../pavilion/aura/encoder.js';
+test('Render presets preserve the device resolution and 60 fps',()=>{
+ for(const mobile of [true,false]){
+  const normal=renderConfig('default',mobile);
+  assert.equal(normal.fps,60);
+  assert.deepEqual([normal.width,normal.height],mobile?[1280,720]:[1920,1080]);
+  for(const name of ['fast','quality']){
+   const spec=renderConfig(name,mobile);
+   for(const key of ['width','height','fps'])assert.equal(spec[key],normal[key]);
+   assert.ok(spec.bitrate>=normal.bitrate);
+  }
+  assert.equal(renderConfig(undefined,mobile).profile,'default');
+ }
+});

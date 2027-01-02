@@ -3,7 +3,7 @@ import { loadOpenings } from '../openings.js';
 import { AuraChoreo } from './choreo.js';
 import { AuraThemes } from './themes.js';
 import { soundtrack,connectAudio } from './sound.js';
-import { AuraEncoder } from './encoder.js';
+import { AuraEncoder, renderConfig } from './encoder.js';
 import { alg, color, opposite, initial, normalizePGN, parse } from './rules.js';
 import { pgnGames } from '../review-import.js';
 import { chesscomGames, lichessGames } from './providers.js';
@@ -24,7 +24,7 @@ let game, choreography=null, timings=[], analysisAbort=null, index=0, playing=fa
 const drawTable=createRenderer(ctx);
 const point=n=>squarePoint(n,$('side').value);
 const home=()=>({x:774,y:847});
-function options(){const ultra=$('pace').value==='ultra';return{ultra,mobile:!!videoConfig().mobile,square:S,side:$('side').value,frequent:$('pace').value==='premove',reference:$('pace').value==='reference',relaxed:$('pace').value==='relaxed',hyper:$('pace').value==='hyper',reaction:+$('reaction').value,think:+$('think').value,glide:+$('glide').value,anticipate:$('anticipate').checked,drag:$('drag').checked,engine:!ultra&&$('engine').checked,arrows:$('arrows').checked,premove:$('premove').checked,declined:$('declined').checked,clocks:$('clocks').checked};}
+function options(){const ultra=$('pace').value==='ultra';return{ultra,profile:$('renderMode').value,mobile:!!videoConfig().mobile,square:S,side:$('side').value,frequent:$('pace').value==='premove',reference:$('pace').value==='reference',relaxed:$('pace').value==='relaxed',hyper:$('pace').value==='hyper',reaction:+$('reaction').value,think:+$('think').value,glide:+$('glide').value,anticipate:$('anticipate').checked,drag:$('drag').checked,engine:!ultra&&$('engine').checked,arrows:$('arrows').checked,premove:$('premove').checked,declined:$('declined').checked,clocks:$('clocks').checked};}
 function timing(i){return timings[i]??(game.moves[i].c===$('side').value?+$('reaction').value:+$('think').value);}
 function duration(i){let total=0;for(let j=0;j<i;j++)total+=timing(j);return total;}
 function timeString(ms){let s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
@@ -206,7 +206,7 @@ function download(){if(!videoBlob||!videoURL)return;let a=document.createElement
 function showProgress(ms,total){const pct=Math.min(99,Math.max(0,Math.round(ms/total*100)));$('generationProgress').value=pct;$('generationPercent').textContent=pct+'%';$('generationMoves').textContent=index+' / '+game.moves.length+' moves · '+Math.ceil(Math.max(0,total-ms)/1000)+'s remaining';}
 function videoConfig(){
  const mobile=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- return mobile?{width:1280,height:720,fps:30,bitrate:3600000,mobile:true}:{width:1920,height:1080,fps:60,bitrate:10000000};
+ return renderConfig($('renderMode').value,mobile);
 }
 function setupVideoCanvas(){const c=videoConfig();canvas.width=c.width;canvas.height=c.height;ctx.setTransform(c.width/1920,0,0,c.height/1080,0,0);return c;}
 function ready(){
@@ -284,7 +284,9 @@ async function generate(){
     const elapsed=play?(audioContext.currentTime-startTime)*1000:now-startTime;
     if(play&&elapsed>lastAudio){lastAudio=elapsed;lastTick=now;}
     if(play&&now-lastTick>5000)throw Error('Audio was suspended. Resume audio or disable sound and retry.');
-    if(elapsed-lastDraw>=1000/config.fps-1||elapsed>=total){draw(elapsed);lastDraw=elapsed;}
+    if(elapsed-lastDraw>=1000/config.fps-1||elapsed>=total){
+     draw(elapsed);lastDraw=Math.floor(elapsed*config.fps/1000)*1000/config.fps;
+    }
     else{animationFrame=requestAnimationFrame(frame);return;}
     showProgress(elapsed,total);
     if(elapsed>=total){playing=false;$('generationMessage').textContent='Finalising video file…';finishTimer=setTimeout(()=>{if(token===generationToken)fail('The recorder could not finish the file. Please retry.');},12000);
@@ -339,7 +341,17 @@ buildThemes();AuraThemes.onChange(refreshThemes);refreshThemes();
 function openThemes(){$('themesDialog').showModal();refreshThemes();}
 $('themesOpen').onclick=openThemes;$('themesClose').onclick=()=> $('themesDialog').close();$('themesDone').onclick=()=> $('themesDialog').close();
 $('themesDialog').addEventListener('click',e=>{if(e.target===$('themesDialog'))$('themesDialog').close();});
-const spec=videoConfig();$('videoSpec').textContent=spec.width+' × '+spec.height+' · '+spec.fps+' fps target';
+function updateRenderMode(){
+ const spec=videoConfig();
+ $('videoSpec').textContent=spec.width+' × '+spec.height+' · '+spec.fps+' fps · '+spec.bitrate/1e6+' Mbps';
+ $('renderHint').textContent={
+  fast:'Short tactical searches and hardware encoding where available.',
+  default:'Balanced analysis and encoding for everyday replays.',
+  quality:'Deeper tactical searches and a higher bitrate for cleaner detail. Larger files.'
+ }[spec.profile];
+}
+$('renderMode').onchange=updateRenderMode;
+updateRenderMode();
 $('export').disabled=true;
 $('useRecording').onclick=AuraThemes.reset;
 loadOpenings().catch(()=>{});

@@ -344,6 +344,13 @@ export function createRenderer(ctx){
  let sheet,lastGame,lastTimes,lastKey,staticKey;
  return function render({game,i,t,scene,opt,names,timings,endMs=0,introMs=0}){
   const {side}=opt,state=game.states[i],m=game.moves[i],point=n=>squarePoint(n,side);
+  // Rasterise once at the actual output size, so copying a static
+  // position to each video frame needs no extra scaling pass.
+  if(backdrop.width!==ctx.canvas.width||backdrop.height!==ctx.canvas.height){
+   backdrop.width=ctx.canvas.width;backdrop.height=ctx.canvas.height;
+   bg.setTransform(backdrop.width/1920,0,0,backdrop.height/1080,0,0);
+   lastKey=null;
+  }
   const key=JSON.stringify([i,side,names.w,names.b,AuraThemes.state.background,AuraThemes.ready,opt.clocks]);
   if(lastGame!==game||lastTimes!==timings){
    lastGame=game;lastTimes=timings;sheet=scoresheet(game,timings,opt);lastKey=null;
@@ -356,7 +363,7 @@ export function createRenderer(ctx){
    const id=JSON.stringify([AuraThemes.state.board,AuraThemes.state.pieces,scene.preview,scene.marks,scene.queued?.f,scene.queued?.t]);
    if(staticKey!==id){board(bg,state,m,game.moves[i-1],side,scene,point);staticKey=id;}
   }
-  ctx.drawImage(backdrop,0,0);
+  ctx.drawImage(backdrop,0,0,1920,1080);
   for(const c of ['w','b']){
    const active=scene.phase==null&&m?.c===c,elapsed=active?Math.max(0,t)*sheet.spent[i]:0;
    face(ctx,c,c===side?550:484,Math.max(0,sheet.times[i][c]-elapsed),active);

@@ -178,7 +178,7 @@ async function analyse(g,opt,signal,onProgress){
  if(opt.engine){
   try{
    const {study}=await import('./analysis.js');
-   rows=await study(fen(g.states[0],0),g.moves.map(uci),[+g.tags.WhiteElo||0,+g.tags.BlackElo||0],signal,onProgress,opt.mobile,opt.fullReview);
+   rows=await study(fen(g.states[0],0),g.moves.map(uci),[+g.tags.WhiteElo||0,+g.tags.BlackElo||0],signal,onProgress,opt.mobile,opt.fullReview,opt.profile);
    engineOK=true;
   }catch(e){if(signal?.aborted)throw e;engineError=e.message;rows=e.completed||[];console.warn(e);}
  }

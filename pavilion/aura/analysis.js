@@ -1,9 +1,14 @@
 import { Jade } from '../jade.js';
 let cache;
-export async function study(root,codes,ratings,signal,progress=()=>{},mobile=false,full=false){
+export async function study(root,codes,ratings,signal,progress=()=>{},mobile=false,full=false,profile='default'){
+ const fast=!full&&profile==='fast',quality=full||profile==='quality';
+ const rank=quality?2:fast?0:1;
  const key=JSON.stringify([root,codes,ratings]);
- if(cache?.key===key&&(!full||cache.full))return cache.rows;
- if(full)mobile=false;
+ if(cache?.key===key&&cache.rank>=rank)return cache.rows;
+ const depth=quality?13:fast?10:mobile?11:13;
+ const firstMs=quality?115:fast?35:mobile?55:85;
+ const deeperMs=quality?230:fast?95:mobile?130:185;
+ const playedMs=quality?145:fast?60:mobile?85:120;
  const engine=new Jade('jade/stockfish-18-lite-single.js');
  let proof,timer,stopped=false;
  try{
@@ -31,17 +36,19 @@ export async function study(root,codes,ratings,signal,progress=()=>{},mobile=fal
     if(stopped)return;
     signal.throwIfAborted();
     const position={root,tiles:codes.slice(0,i)},opts={position,hash:mobile?12:24,signal};
-    let lines=await engine.search({...opts,count:3,depth:mobile?11:13,time:full?115:mobile?55:85});
+    let lines=await engine.search({...opts,count:3,depth,time:firstMs});
     if(!lines.length)throw Error('Stockfish returned no candidates.');
     const strong=lines.some(l=>l.score.type==='mate')||!lines.some(l=>l.pv[0]===codes[i])||
      Math.abs(lines[0].score.value-lines[1]?.score.value)>100;
-    if(strong&&lines[0].depth<(mobile?11:13)){
-     const deeper=await engine.search({...opts,count:3,depth:mobile?13:15,time:full?230:mobile?130:185});
+    // Spend Fast's second search only on mating lines and the finish.
+    const critical=i>=split||lines.some(l=>l.score.type==='mate');
+    if(strong&&(!fast||critical)&&lines[0].depth<depth){
+     const deeper=await engine.search({...opts,count:3,depth:quality?15:depth+2,time:deeperMs});
      if(deeper[0]?.depth>=lines[0].depth)lines=deeper;
     }
     let playedLine;
     if(!lines.some(l=>l.pv[0]===codes[i])){
-     [playedLine]=await engine.search({...opts,roots:[codes[i]],count:1,depth:14,time:full?145:mobile?85:120});
+     [playedLine]=await engine.search({...opts,roots:[codes[i]],count:1,depth:14,time:playedMs});
     }
     rows[i]={lines,playedLine};
     proof.postMessage({i,lines,playedLine,rating:ratings[i%2]});
@@ -53,10 +60,10 @@ export async function study(root,codes,ratings,signal,progress=()=>{},mobile=fal
     const err=Error('Analysis time limit reached');
     err.completed=rows.map(r=>r?.evidence?r:undefined);
     reject(err);
-   },full?Math.max(35000,codes.length*900):mobile?18000:35000);
+   },quality?Math.max(35000,codes.length*700):fast?12000:mobile?18000:35000);
   });
   await Promise.race([Promise.all([complete,search()]),deadline]);
-  cache={key,rows,full};return rows;
+  cache={key,rows,rank};return rows;
  }finally{stopped=true;clearTimeout(timer);engine.worker.terminate();proof?.terminate();}
 }
 
