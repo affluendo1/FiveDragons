@@ -1,4 +1,4 @@
-import {encodeAudio} from './sound.js';
+import {bounded,encodeAudio} from './sound.js';
 'use strict';
 // Lightweight, seekable WebM container for browser-encoded VP8 frames.
 // MediaRecorder remains the compatibility fallback if WebCodecs is unavailable.
@@ -88,16 +88,16 @@ async function encode(canvas,config,total,draw,progress,signal,track){
  const base={width:config.width,height:config.height,bitrate:Math.min(config.bitrate,5000000),framerate:config.fps,latencyMode:'realtime'};
  const vp8={...base,codec:'vp8'},h264={...base,codec:avc,avc:{format:'avc'}};
  let settings=null,audio=null;
- for(const candidate of (config.height<=720?[h264,vp8]:[vp8,h264])){
+ for(const candidate of [h264,vp8]){
   const mime=candidate.codec==='vp8'?'video/webm; codecs="vp8"':'video/mp4; codecs="'+candidate.codec+'"';
   if(!video.canPlayType(mime))continue;
-  try{const support=await VideoEncoder.isConfigSupported(candidate);if(support.supported){
+  try{const support=await bounded(VideoEncoder.isConfigSupported(candidate),3000,'Video support');if(support.supported){
    if(track){
     audio=await encodeAudio(track,total,candidate===vp8,signal);
     if(!audio)continue;
    }
    settings=candidate;break;
-  }}catch{}
+  }}catch{signal.throwIfAborted();}
  }
  if(!settings)return null;
  let failure=null,frames=[],space,description=null,encoder=new VideoEncoder({output:(chunk,metadata)=>{space??=metadata?.decoderConfig?.colorSpace;let data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);if(metadata?.decoderConfig?.description)description=new Uint8Array(metadata.decoderConfig.description);frames.push({time:chunk.timestamp,key:chunk.type==='key',data});},error:e=>{failure=e;}});
@@ -106,14 +106,18 @@ async function encode(canvas,config,total,draw,progress,signal,track){
   encoder.configure(settings);const count=Math.ceil(total*config.fps/1000),step=1000/config.fps;
   for(let i=0;i<count;i++){
    if(signal.aborted)throw new DOMException('Cancelled','AbortError');if(failure)throw failure;
-   while(encoder.encodeQueueSize>8){if(failure)throw failure;if(signal.aborted)throw new DOMException('Cancelled','AbortError');await yieldTask();}
+   const since=performance.now();
+   while(encoder.encodeQueueSize>8){
+    if(performance.now()-since>5000)throw Error('Video encoder stalled');
+    if(failure)throw failure;if(signal.aborted)throw new DOMException('Cancelled','AbortError');await yieldTask();}
    const ms=i*step;draw(ms);const f=new VideoFrame(canvas,{timestamp:Math.round(ms*1000),duration:Math.round(step*1000)});
    try{encoder.encode(f,{keyFrame:i%Math.round(config.fps*2)===0});}finally{f.close();}
    if(i%8===0){progress(ms,total);await yieldTask();}
   }
-  await encoder.flush();if(failure)throw failure;if(signal.aborted)throw new DOMException('Cancelled','AbortError');if(frames.length!==count)throw Error('Encoder dropped frames');
+  await bounded(encoder.flush(),8000,'Video encoder');if(failure)throw failure;if(signal.aborted)throw new DOMException('Cancelled','AbortError');if(frames.length!==count)throw Error('Encoder dropped frames');
   return settings.codec==='vp8'?mux(frames,config.width,config.height,config.fps,count*step,space,audio):muxMP4(frames,config.width,config.height,config.fps,description,audio);
  }finally{if(encoder.state!=='closed')encoder.close();}
 }
 return {encode,mux,muxMP4};
 })();
+

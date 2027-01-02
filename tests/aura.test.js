@@ -165,7 +165,7 @@ async function replayTrap(extra={},pgn=queenTrap){
 }
 
 test('AURA traces the bishop capture, marks the queen and queues the mating bishop in one turn',async()=>{
- for(const extra of [{}]){
+ for(const extra of [{},{reference:false,frequent:true,reaction:320,think:1650},{reference:false,hyper:true,think:650}]){
   const {game,plans,durations,at}=await replayTrap(extra);
   const move=plans[21],a=move.annotation,q=move.queue;
   assert.equal(move.trap,true);
@@ -344,22 +344,25 @@ test('ULTRA cues line up with drops, then game audio and recorded clocks start i
 });
 
 
-test('Live chains play through the ending and release individual highlights',async()=>{
+import {legal,apply,alg} from '../pavilion/aura/rules.js';
+test('Only a proven low-material mate triggers the full finishing run',async()=>{
+ const b=Array(64).fill(null);b[0]='k';b[18]='K';b[11]='Q';
+ const game={states:[{b,turn:'b',rights:'',ep:-1}],moves:[],tags:{}};
+ for(const code of 'a8b8 d7e8 b8a7 e8f8 a7a6 f8a3'.split(' ')){
+  const s=game.states.at(-1);
+  const m=legal(s).find(m=>alg(m.f)+alg(m.t)===code);
+  game.moves.push({...m,c:s.turn,san:code});
+  game.states.push(apply(s,m));
+ }
  for(const hyper of [false,true]){
-  const r=await replayTrap({frequent:!hyper,hyper,reference:false,think:hyper?650:1650});
-  const tail=r.plans.slice(-10).filter(p=>p.m.c==='w');
-  assert.equal(tail.filter(p=>p.prem).length,hyper?4:5);
-  const start=r.plans.length-10,stack=r.plans[start].stack;
-  assert.equal(stack.entries.length,hyper?3:5);
-  const first=stack.entries[0];
-  assert.ok(r.at(start,first.finish+1).marks.includes(first.m.f));
-  for(let i=start;i<r.plans.length;i++){
-   for(const t of [0,.25,.55,.95]){
-    const f=r.at(i,t*r.durations[i]);
-    assert.ok(Number.isFinite(f.cursor.x+f.cursor.y));
-    if(f.held)assert.ok((f.preview||r.game.states[i].b)[f.held.f]);
-   }
-  }
+  const opt={side:'w',frequent:!hyper,hyper,anticipate:true,premove:true,square:S,glide:180,think:650,reaction:150};
+  const point=n=>squarePoint(n,'w'),home=()=>point(44);
+  const r=AuraChoreo.prepare(await AuraChoreo.analyse(game,opt),opt,point,home);
+  assert.equal(r.solvedFrom,0);
+  assert.equal(r.plans.filter(p=>p.prem).length,hyper?2:3);
+  const opening=await replayTrap(opt);
+  assert.equal(opening.solvedFrom,Infinity);
+  assert.ok(opening.plans.slice(-10).some(p=>p.m.c==='w'&&!p.prem));
  }
 });
 
@@ -420,5 +423,6 @@ test('Quiet king moves stack more often with only the kings remaining',async()=>
  const opt={side:'b',anticipate:true,premove:true,drag:true,glide:180,square:S,think:1500,reaction:300};
  const point=n=>squarePoint(n,'b');
  const r=AuraChoreo.prepare(await AuraChoreo.analyse(game,opt),opt,point,()=>point(44));
- assert.equal(r.plans[0].stack.entries.length,4);
+ assert.equal(r.solvedFrom,Infinity);
+ assert.equal(r.plans[0].stack.entries.length,3);
 });

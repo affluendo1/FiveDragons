@@ -24,14 +24,14 @@ let game, choreography=null, timings=[], analysisAbort=null, index=0, playing=fa
 const drawTable=createRenderer(ctx);
 const point=n=>squarePoint(n,$('side').value);
 const home=()=>({x:774,y:847});
-function options(){const ultra=$('pace').value==='ultra';return{ultra,square:S,side:$('side').value,frequent:$('pace').value==='premove',reference:$('pace').value==='reference',relaxed:$('pace').value==='relaxed',hyper:$('pace').value==='hyper',reaction:+$('reaction').value,think:+$('think').value,glide:+$('glide').value,anticipate:$('anticipate').checked,drag:$('drag').checked,engine:!ultra&&$('engine').checked,arrows:$('arrows').checked,premove:$('premove').checked,declined:$('declined').checked,clocks:$('clocks').checked};}
+function options(){const ultra=$('pace').value==='ultra';return{ultra,mobile:!!videoConfig().mobile,square:S,side:$('side').value,frequent:$('pace').value==='premove',reference:$('pace').value==='reference',relaxed:$('pace').value==='relaxed',hyper:$('pace').value==='hyper',reaction:+$('reaction').value,think:+$('think').value,glide:+$('glide').value,anticipate:$('anticipate').checked,drag:$('drag').checked,engine:!ultra&&$('engine').checked,arrows:$('arrows').checked,premove:$('premove').checked,declined:$('declined').checked,clocks:$('clocks').checked};}
 function timing(i){return timings[i]??(game.moves[i].c===$('side').value?+$('reaction').value:+$('think').value);}
 function duration(i){let total=0;for(let j=0;j<i;j++)total+=timing(j);return total;}
 function timeString(ms){let s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
-function render(i=index,t=0,endMs=0,introMs=0){
+function render(i=index,t=0,endMs=0,introMs=0,opt=options()){
  if(!game)return;
- const opt=options(),names={[opt.side]:$('name').value||'You',[opposite(opt.side)]:$('opponent').value||'Opponent'};
- const scene=playing?AuraChoreo.scene(choreography,i,t,opt,point,home):{cursor:choreography?.plans[i-1]?.end||home()};
+ const names={[opt.side]:$('name').value||'You',[opposite(opt.side)]:$('opponent').value||'Opponent'};
+ const scene=playing?AuraChoreo.scene(choreography,i,t,opt,n=>squarePoint(n,opt.side),home):{cursor:choreography?.plans[i-1]?.end||home()};
  drawTable({game,i,t,scene,opt,names,timings,endMs,introMs});
 }
 // Setup and generation are completely separate from the finished video.
@@ -206,13 +206,14 @@ function download(){if(!videoBlob||!videoURL)return;let a=document.createElement
 function showProgress(ms,total){const pct=Math.min(99,Math.max(0,Math.round(ms/total*100)));$('generationProgress').value=pct;$('generationPercent').textContent=pct+'%';$('generationMoves').textContent=index+' / '+game.moves.length+' moves · '+Math.ceil(Math.max(0,total-ms)/1000)+'s remaining';}
 function videoConfig(){
  const mobile=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- return mobile?{width:1280,height:720,fps:60,bitrate:5000000}:{width:1920,height:1080,fps:60,bitrate:10000000};
+ return mobile?{width:1280,height:720,fps:30,bitrate:3600000,mobile:true}:{width:1920,height:1080,fps:60,bitrate:10000000};
 }
 function setupVideoCanvas(){const c=videoConfig();canvas.width=c.width;canvas.height=c.height;ctx.setTransform(c.width/1920,0,0,c.height/1080,0,0);return c;}
 function ready(){
  playing=false;$('generationTitle').textContent='Your video is ready';const queued=choreography?.plans.filter(p=>p.prem).length||0,cues=choreography?.plans.filter(p=>p.arrow||p.highlightOnly).length||0;$('generationMessage').textContent=choreography?.ultra?
   'Open or download your recording.':
-  (choreography?.engineOK?'BestMove · '+choreography.plans.length+' positions reviewed · ':options().engine?'Analysis unavailable · ':'')+cues+' on-board cues · '+queued+' premoves played · '+(choreography?.plans.filter(p=>p.failed&&p.queue).length||0)+' cancelled. Open or download your recording.';$('generationProgress').value=100;$('generationPercent').textContent='100%';$('generationMoves').textContent=game.moves.length+' / '+game.moves.length+' moves';
+  (choreography?.engineOK?'BestMove · '+choreography.plans.length+' positions reviewed · ':options().engine?'Analysis unavailable · ':'')+cues+' on-board cues · '+queued+' premoves played · '+(choreography?.plans.filter(p=>p.failed&&(p.queue||p.stack?.miss)).length||0)+' cancelled. Open or download your recording.';$('generationProgress').value=100;$('generationPercent').textContent='100%';$('generationMoves').textContent=game.moves.length+' / '+game.moves.length+' moves';
+ if(choreography?.silent)$('generationMessage').textContent='Sound could not load. This recording is silent.';
  $('cancelGeneration').hidden=true;$('readyActions').hidden=false;$('generationStage').classList.add('is-ready');$('openVideo').focus();
 }
 function fail(message){resetGeneration();showStage('setup');$('exportStatus').textContent=message;$('exportStatus').scrollIntoView({block:'nearest'});}
@@ -236,13 +237,20 @@ async function generate(){
    let timeline=[0];for(let j=0;j<game.moves.length;j++)timeline.push(timeline[j]+timing(j));
    const lead=choreography.ultra?.lead??leadTime();
    let total=videoLength(timeline.at(-1),rate,lead),startTime=null;
-   const track=sound?await soundtrack(game,opt,timings,timeline,lead,rate,controller.signal,choreography.ultra,choreography.plans):null;
+   let track=null;
+   if(sound){
+    try{track=await soundtrack(game,opt,timings,timeline,lead,rate,controller.signal,choreography.ultra,choreography.plans);}
+    catch(e){
+     if(controller.signal.aborted)return;
+     choreography.silent=true;console.warn('Sound unavailable',e);
+    }
+   }
    if(token!==generationToken)return;
    const draw=elapsed=>{
     const moveTime=elapsed*rate-lead;
-    if(moveTime<0){index=0;playing=opt.ultra||game.moves[0].c===opt.side&&opt.anticipate;render(0,playing?moveTime/timing(0):0,0,-moveTime);}
-    else if(moveTime<timeline.at(-1)){while(index<game.moves.length&&moveTime>=timeline[index+1])index++;playing=true;render(index,(moveTime-timeline[index])/(timeline[index+1]-timeline[index]),0,index===0?-moveTime:0);}
-    else{index=game.moves.length;playing=false;render(index,0,(moveTime-timeline.at(-1))/rate);}
+    if(moveTime<0){index=0;playing=opt.ultra||game.moves[0].c===opt.side&&opt.anticipate;render(0,playing?moveTime/timing(0):0,0,-moveTime,opt);}
+    else if(moveTime<timeline.at(-1)){while(index<game.moves.length&&moveTime>=timeline[index+1])index++;playing=true;render(index,(moveTime-timeline[index])/(timeline[index+1]-timeline[index]),0,index===0?-moveTime:0,opt);}
+    else{index=game.moves.length;playing=false;render(index,0,(moveTime-timeline.at(-1))/rate,0,opt);}
    };
    const accept=blob=>{if(token!==generationToken)return;stopStream();videoBlob=blob;videoURL=URL.createObjectURL(blob);$('replayVideo').src=videoURL;ready();};
    // Render at exact video timestamps, as fast as the encoder allows.
@@ -267,14 +275,20 @@ async function generate(){
    if(!rec)throw lastError||Error('No supported video encoder found.');recording=rec;
    rec.ondataavailable=e=>{if(token===generationToken&&e.data.size)chunks.push(e.data);};
    rec.onerror=e=>{if(token===generationToken)fail('Video encoder error: '+(e.error?.message||'Try opening AURA in Safari or Chrome directly.'));};
-   rec.onstop=()=>{if(token!==generationToken)return;stopStream();recording=null;let mime=rec.mimeType||type||'video/webm';videoBlob=new Blob(chunks,{type:mime});if(!videoBlob.size){fail('The browser returned an empty recording. Please try again.');return;}videoURL=URL.createObjectURL(videoBlob);$('replayVideo').src=videoURL;ready();};
-   rec.start(250);
+   rec.onstop=()=>{if(token!==generationToken)return;clearTimeout(finishTimer);stopStream();recording=null;let mime=rec.mimeType||type||'video/webm';videoBlob=new Blob(chunks,{type:mime});if(!videoBlob.size){fail('The browser returned an empty recording. Please try again.');return;}videoURL=URL.createObjectURL(videoBlob);$('replayVideo').src=videoURL;ready();};
+   let lastDraw=-Infinity,lastAudio=0,lastTick=performance.now();
+   rec.start(1000);
    const frame=now=>{
     if(token!==generationToken)return;
     try{if(startTime===null){play?.();startTime=play?audioContext.currentTime:now;}
-    const elapsed=play?(audioContext.currentTime-startTime)*1000:now-startTime;draw(elapsed);
+    const elapsed=play?(audioContext.currentTime-startTime)*1000:now-startTime;
+    if(play&&elapsed>lastAudio){lastAudio=elapsed;lastTick=now;}
+    if(play&&now-lastTick>5000)throw Error('Audio was suspended. Resume audio or disable sound and retry.');
+    if(elapsed-lastDraw>=1000/config.fps-1||elapsed>=total){draw(elapsed);lastDraw=elapsed;}
+    else{animationFrame=requestAnimationFrame(frame);return;}
     showProgress(elapsed,total);
-    if(elapsed>=total){playing=false;$('generationMessage').textContent='Finalising video file…';if(rec.state==='recording')rec.stop();return;}
+    if(elapsed>=total){playing=false;$('generationMessage').textContent='Finalising video file…';finishTimer=setTimeout(()=>{if(token===generationToken)fail('The recorder could not finish the file. Please retry.');},12000);
+     if(rec.state==='recording')rec.stop();return;}
     animationFrame=requestAnimationFrame(frame);
     }catch(e){if(token===generationToken)fail('Rendering stopped at move '+(index+1)+': '+e.message);}
    };animationFrame=requestAnimationFrame(frame);
@@ -466,7 +480,7 @@ el('scout').onclick=async()=>{
  const c=review=new AbortController();lock();
  el('scout').textContent='Cancel review';el('scoutStatus').textContent='Starting Stockfish…';
  try{
-  const r=await AuraChoreo.analyse(game,{...options(),engine:true},c.signal,(n,total)=>{
+  const r=await AuraChoreo.analyse(game,{...options(),engine:true,fullReview:true},c.signal,(n,total)=>{
    if(!c.signal.aborted)el('scoutStatus').textContent='Checking tactics · '+n+' / '+total;
   });
   if(!r.engineOK)throw Error(r.engineError||'Review unavailable.');

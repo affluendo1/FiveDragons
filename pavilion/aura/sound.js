@@ -44,10 +44,20 @@ export function cueList(game,opt,durations,timeline,lead,rate,ultra,plans){
  if(['1-0','0-1','1/2-1/2'].includes(sheet.result))at((lead+timeline.at(-1))/rate+75,'end');
  return cues.sort((a,b)=>a.ms-b.ms);
 }
+// Guard asynchronous browser operations that can remain pending after
+// a hardware codec or network failure.
+export async function bounded(work,ms,label){
+ let id;
+ try{
+  return await Promise.race([work,new Promise((_,reject)=>{
+   id=setTimeout(()=>reject(Error(label+' timed out')),ms);
+  })]);
+ }finally{clearTimeout(id);}
+}
 export async function soundtrack(game,opt,durations,timeline,lead,rate,signal,ultra,plans){
- const response=await fetch('aura/game-sounds.pcm',{signal});
+ const response=await bounded(fetch('aura/game-sounds.pcm',{signal}),10000,'Loading sounds');
  if(!response.ok)throw Error('Could not load game sounds. Reload AURA or turn off game sounds.');
- const bank=unpack(await response.arrayBuffer());
+ const bank=unpack(await bounded(response.arrayBuffer(),10000,'Reading sounds'));
  bank.queue=bank.self.map(sample=>sample*.42);
  return cueList(game,opt,durations,timeline,lead,rate,ultra,plans).map(({ms,name})=>({start:Math.round(ms*48),clip:bank[name]}));
 }
@@ -56,7 +66,7 @@ export async function soundtrack(game,opt,durations,timeline,lead,rate,signal,ul
 export async function encodeAudio(track,total,webm,signal){
  if(!window.AudioEncoder||!window.AudioData)return null;
  const config={codec:webm?'opus':'mp4a.40.2',sampleRate:hz,numberOfChannels:1,bitrate:96000};
- if(!(await AudioEncoder.isConfigSupported(config)).supported)return null;
+ if(!(await bounded(AudioEncoder.isConfigSupported(config),3000,'Audio support')).supported)return null;
  const size=webm?960:1024,packets=[];
  let description,failure;
  const encoder=new AudioEncoder({output(chunk,meta){
@@ -81,13 +91,15 @@ export async function encodeAudio(track,total,webm,signal){
    const block=new AudioData({format:'f32',sampleRate:hz,numberOfChannels:1,numberOfFrames:size,timestamp:Math.round(start*1e6/hz),data});
    try{encoder.encode(block);}finally{block.close();}
    // A mid-stream flush inserts encoder padding and shifts every later cue.
+   const since=performance.now();
    while(encoder.encodeQueueSize>=96){
+    if(performance.now()-since>4000)throw Error('Audio encoder stalled');
     signal.throwIfAborted();
     if(failure)throw failure;
     await new Promise(resolve=>setTimeout(resolve,0));
    }
   }
-  await encoder.flush();
+  await bounded(encoder.flush(),6000,'Audio encoder');
   if(failure)throw failure;
   if(!packets.length)return null;
   return {packets,description};

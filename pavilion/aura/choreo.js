@@ -178,9 +178,9 @@ async function analyse(g,opt,signal,onProgress){
  if(opt.engine){
   try{
    const {study}=await import('./analysis.js');
-   rows=await study(fen(g.states[0],0),g.moves.map(uci),[+g.tags.WhiteElo||0,+g.tags.BlackElo||0],signal,onProgress);
+   rows=await study(fen(g.states[0],0),g.moves.map(uci),[+g.tags.WhiteElo||0,+g.tags.BlackElo||0],signal,onProgress,opt.mobile,opt.fullReview);
    engineOK=true;
-  }catch(e){if(signal.aborted)throw e;engineError=e.message;console.warn(e);}
+  }catch(e){if(signal?.aborted)throw e;engineError=e.message;rows=e.completed||[];console.warn(e);}
  }
  const random=rng(seedFor(g,opt.side)^0xA57C2);
  for(let i=0;i<plans.length;i++){
@@ -424,6 +424,22 @@ function planTrap(p,next,d,opt,point){
  p.arrow=null;p.queued=null;
  return {anchor:p.start,reserve:0,queue:null,duration:d};
 }
+// Walk backwards from actual mate. Every attacking move must keep a
+// proven mate, or leave a single forced defence into the proven suffix.
+function solvedEnding({game,plans},side){
+ const last=plans.length-1;
+ if(plans[last]?.m.c!==side||!savesMate(game,last))return Infinity;
+ let first=last;
+ for(let j=last-2;j>=1;j-=2){
+  if(game.states[j-1].b.filter(Boolean).length>8)break;
+  const p=plans[j],code=uci(p.m);
+  const line=p.lines.find(l=>l.pv[0]===code)||p.playedLine;
+  const proven=line?.pv[0]===code&&line.score?.type==='mate'&&line.score.value>0;
+  if(!proven&&legal(game.states[j+1]).length!==1)break;
+  first=j;
+ }
+ return first<last?first-1:Infinity;
+}
 // Each drag has a deadline on the game timeline. Later drags may cross
 // several ply boundaries while earlier premoves execute underneath them.
 function planStack(result,i,opt,point,origin){
@@ -431,7 +447,7 @@ function planStack(result,i,opt,point,origin){
  if(!opt.premove||!opt.anticipate||!plans[i+1])return;
  const left=Math.floor((plans.length-i)/2);
  const simple=game.states[i].b.filter(Boolean).length<=8;
- const ending=simple||left<=5;
+ const ending=i>=result.solvedFrom;
  const finish=ending&&(opt.frequent||opt.hyper);
  const obvious=j=>{
   const turn=plans[j],reply=plans[j+1],m=reply.m;
@@ -447,13 +463,17 @@ function planStack(result,i,opt,point,origin){
  if(opt.hyper&&!opt.frequent&&ending&&left%5===2&&plans[i-1]?.stack){
   p.queued=null;p.failed=false;return;
  }
- const limit=miss?2:finish?left:simple?4:2;
+ // Outside solved sequences keep a hand-played turn between bursts.
+ if(!finish&&plans[i-1]?.stack){
+  p.queued=null;p.failed=false;return;
+ }
+ const limit=miss?2:finish?left:simple?3:2;
  const entries=[];
  let at=0,deadline=0,cursor=origin;
  for(let k=0;k<Math.min(left,limit);k++){
   const j=i+2*k,turn=plans[j],reply=plans[j+1];
   if(k&&!miss&&!finish){
-   if((opt.hyper||opt.frequent)&&left-k<=5)break;
+   if(j>=result.solvedFrom)break;
    if(turn.trap||turn.arrow||turn.failed||(!simple&&!obvious(j)))break;
   }
   if(k&&finish&&opt.hyper&&!opt.frequent&&(left-k)%5===2)break;
@@ -485,7 +505,7 @@ function planStack(result,i,opt,point,origin){
  }
  return last;
 }
-function stackFrame(result,i,t,opt,point){
+function stackFrame(result,i,t,opt,point,cursorOnly){
  const p=result.plans[i],{entries,elapsed,miss}=p.stack,d=result.durations[i];
  const ms=elapsed+t*d,frame={cursor:entries.at(-1).target};
  const pending=[];
@@ -503,6 +523,7 @@ function stackFrame(result,i,t,opt,point){
   }
   break;
  }
+ if(cursorOnly)return frame;
  if(miss&&t>=1)pending.length=0;
  frame.preview=projectBoard(result.game.states[i].b,pending,0,opt.side);
  frame.marks=premoveMarks(pending,0,pending.length);
@@ -610,6 +631,7 @@ function prepare(result,opt,point,home){
   for(const p of result.plans)p.end=p.finale?point(p.m.t):result.ultra.park;
   return result;
  }
+ result.solvedFrom=opt.premove&&opt.anticipate?solvedEnding(result,opt.side):Infinity;
  let end=home();
  for(let i=0;i<result.plans.length;i++){
   const p=result.plans[i],m=p.m,own=m.c===opt.side;
@@ -678,10 +700,10 @@ function prepare(result,opt,point,home){
 function slideTime(m,opt,d){
  return Math.min(d,m.castle?300:opt.relaxed?184:opt.reference?127:108);
 }
-function rawScene(result,i,t,opt,point,home){
+function rawScene(result,i,t,opt,point,home,cursorOnly=false){
  const p=result?.plans[i],previous=result?.plans[i-1],fallback=previous?.end||home();if(!p)return{cursor:fallback};
  const m=p.m,d=result.durations[i],ms=t*d,own=m.c===opt.side;
- if(p.stack)return stackFrame(result,i,t,opt,point);
+ if(p.stack)return stackFrame(result,i,t,opt,point,cursorOnly);
  let cp=p.start,selection=null,dots=[],arrows=[],marks=[],queued=null,movepos=null,held=null;
  if(own){
   if(p.prem){queued=m;}
@@ -735,22 +757,23 @@ function rawScene(result,i,t,opt,point,home){
 // Symmetric shutter around the requested time. Sample across turns so
 // a change of direction rounds off without lagging behind the click.
 const kernel=Array.from({length:17},(_,j)=>Math.exp(-.5*((j-8)/3.1)**2));
-const totalWeight=kernel.reduce((a,b)=>a+b,0);
+
 function scene(result,i,t,opt,point,home){
  if(result?.ultra&&result.plans[i])return ultraFrame(result,i,t,opt,point);
  const frame=rawScene(result,i,t,opt,point,home);
  if(!result?.plans[i])return frame;
  const ds=result.durations,step=4.8*Math.min(1,1.3*scale(opt)/cursorSpeed(opt));
- let x=0,y=0;
- for(let j=0;j<kernel.length;j++){
+ let x=0,y=0,weight=0;
+ for(let j=0;j<kernel.length;j+=opt.mobile?2:1){
+  weight+=kernel[j];
   let k=i,ms=t*ds[i]+(j-8)*step;
   while(ms<0&&k>0)ms+=ds[--k];
   while(ms>ds[k]&&k+1<ds.length)ms-=ds[k++];
   if(k===0&&!(opt.anticipate&&result.plans[0].m.c===opt.side))ms=Math.max(0,ms);
-  const pos=j===8?frame.cursor:rawScene(result,k,Math.min(1,ms/ds[k]),opt,point,home).cursor;
+  const pos=j===8?frame.cursor:rawScene(result,k,Math.min(1,ms/ds[k]),opt,point,home,true).cursor;
   x+=kernel[j]*pos.x;y+=kernel[j]*pos.y;
  }
- const cursor={x:x/totalWeight,y:y/totalWeight};
+ const cursor={x:x/weight,y:y/weight};
  if(frame.held){
   frame.held.pos.x+=cursor.x-frame.cursor.x;
   frame.held.pos.y+=cursor.y-frame.cursor.y;

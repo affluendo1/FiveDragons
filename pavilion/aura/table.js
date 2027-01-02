@@ -341,20 +341,27 @@ export function createRenderer(ctx){
  const backdrop=document.createElement('canvas');
  backdrop.width=1920;backdrop.height=1080;
  const bg=backdrop.getContext('2d');
- let sheet,lastGame,lastTimes,lastKey;
+ let sheet,lastGame,lastTimes,lastKey,staticKey;
  return function render({game,i,t,scene,opt,names,timings,endMs=0,introMs=0}){
   const {side}=opt,state=game.states[i],m=game.moves[i],point=n=>squarePoint(n,side);
   const key=JSON.stringify([i,side,names.w,names.b,AuraThemes.state.background,AuraThemes.ready,opt.clocks]);
   if(lastGame!==game||lastTimes!==timings){
    lastGame=game;lastTimes=timings;sheet=scoresheet(game,timings,opt);lastKey=null;
   }
-  if(key!==lastKey){surround(bg,game,side,names,i,sheet);lastKey=key;}
+  if(key!==lastKey){surround(bg,game,side,names,i,sheet);lastKey=key;staticKey=null;}
+  // Bake stationary pieces into the existing backdrop. During a drag
+  // the opaque board covers the cached position with the live scene.
+  const moving=scene.held||scene.movepos||scene.rook||scene.arrows?.length||scene.selection!=null||scene.dots?.length;
+  if(!moving){
+   const id=JSON.stringify([AuraThemes.state.board,AuraThemes.state.pieces,scene.preview,scene.marks,scene.queued?.f,scene.queued?.t]);
+   if(staticKey!==id){board(bg,state,m,game.moves[i-1],side,scene,point);staticKey=id;}
+  }
   ctx.drawImage(backdrop,0,0);
   for(const c of ['w','b']){
    const active=scene.phase==null&&m?.c===c,elapsed=active?Math.max(0,t)*sheet.spent[i]:0;
    face(ctx,c,c===side?550:484,Math.max(0,sheet.times[i][c]-elapsed),active);
   }
-  board(ctx,state,m,game.moves[i-1],side,scene,point);
+  if(moving)board(ctx,state,m,game.moves[i-1],side,scene,point);
   const opening=i===0&&(opt.reference||opt.frequent||scene.phase!=null);
   if(opening){
    // Start sound is time zero. The cards hold through both notes.
