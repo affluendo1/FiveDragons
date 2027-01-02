@@ -30,7 +30,7 @@ function referenceTime(g,i,opt,rand){
  return Math.max(65,Math.round(seconds*1000*scale));
 }
 function timing(g,opt){let rand=rng(seedFor(g,opt.side));return g.moves.map((m,i)=>{
- if(opt.ultra&&m.c===opt.side)return savesMate(g,i)?1450:100;
+ if(opt.ultra&&m.c===opt.side)return savesMate(g,i)?1450:i===0?840:100;
  if(opt.reference&&m.c===opt.side)return referenceTime(g,i,opt,rand);
  if(m.c===opt.side){
   const roll=rand(),v=rand(),forced=legal(g.states[i]).length===1;
@@ -199,7 +199,7 @@ async function analyse(g,opt,signal,onProgress){
    p.played=played;
    if(p.m.c===opt.side){
     if(savesMate(g,ply))p.finale=true;
-    else{p.prem=true;played++;}
+    else{p.prem=ply!==0;played++;}
    }
   }
   return {plans,durations,engineOK,engineError,game:g};
@@ -542,28 +542,31 @@ function savesMate(game,i){
  const s=game.states.at(-1);
  return attacked(s,s.b.indexOf(s.turn==='w'?'K':'k'),s.turn==='w'?'b':'w')&&!legal(s).length;
 }
-function ultraSequence(game,opt,point,home){
- const start=1480,entries=[],speed=cursorSpeed(opt)*1.62;
- let at=start+485,cursor=home(),board=game.states[0].b;
+// The hand and both clocks share one timeline. A future drag may span
+// any number of actual moves but must finish before its own turn starts.
+function ultraSequence(game,opt,point,home,durations=timing(game,opt)){
+ const start=1480,entries=[],speed=cursorSpeed(opt)*1.62,timeline=[start];
+ for(const d of durations)timeline.push(timeline.at(-1)+d);
+ let at=start,cursor=home();
  const rand=rng(seedFor(game,opt.side)^0x53b19);
  for(const [ply,m] of game.moves.entries()){
   if(m.c!==opt.side||savesMate(game,ply))continue;
   const seed=rand(),source=offset(point(m.f),seed,scale(opt)*.56);
   const target=offset(point(m.t),rand(),scale(opt)*.54);
-  const pickup=at+Math.max(70,travelTime(cursor,source,speed));
-  const drag=pickup+28+rand()*20;
-  const drop=drag+Math.max(m.castle?185:116,travelTime(source,target,speed*.86));
-  // Only the local pieces are advanced. apply also handles the rook,
-  // en passant and the new piece after a promotion.
-  const after=apply({b:board,turn:opt.side,rights:'',ep:-1},m).b;
-  entries.push({m,ply,seed,source,target,from:cursor,at,pickup,drag,drop,board,after});
-  cursor=target;board=after;at=drop+34+rand()*35;
+  const approach=Math.max(70,travelTime(cursor,source,speed));
+  const grip=28+rand()*20;
+  const carry=Math.max(m.castle?185:116,travelTime(source,target,speed*.86));
+  const natural=approach+grip+carry;
+  const drop=ply===0?timeline[1]:Math.min(at+natural,timeline[ply]-Math.min(45,durations[ply-1]*.12));
+  const ratio=(drop-at)/natural;
+  const pickup=at+approach*ratio,drag=pickup+grip*ratio;
+  entries.push({m,ply,seed,source,target,from:cursor,at,pickup,drag,drop});
+  cursor=target;at=drop+Math.min(25+rand()*28,(durations[ply+1]||100)*.1);
  }
- const right=point(opt.side==='w'?7:56).x;
  const square=opt.square||80;
- const park={x:right+square*.66,y:home().y-1.5*square};
- const clear=Math.max(280,travelTime(cursor,park,speed));
- return {start,entries,park,clear,lead:Math.ceil(at+clear+200),last:cursor};
+ const clear=Math.max(0,Math.min(420,(timeline.at(-1)-(savesMate(game,game.moves.length-1)&&game.moves.at(-1).c===opt.side?1450:0))-at));
+ const park=clear<240?cursor:{x:point(opt.side==='w'?7:56).x+square*.66,y:home().y-1.5*square};
+ return {start,entries,park,clear:Math.max(1,clear),lead:start,last:cursor,timeline,at};
 }
 function premoveMarks(entries,from,to){
  const squares=new Set();
@@ -583,35 +586,30 @@ function projectBoard(startBoard,entries,from,side){
  return board;
 }
 function ultraFrame(result,i,t,opt,point){
- const {entries,boards,lead,start,park,clear,last}=result.ultra;
- const count=entries.length;
- if(i===0&&t<0){
-  const ms=lead+t*result.durations[0];
-  const index=entries.findIndex(e=>ms<e.drop);
-  const e=entries[index],queued=index<0?count:index,prev=entries[queued-1];
-  const frame={cursor:last,preview:e?.board||prev?.after,phase:ms-start,
-   marks:premoveMarks(entries,0,queued)};
-  if(!e){
-   frame.cursor=stroke(last,park,(ms-(prev?.drop??start+485)-60)/clear,.75);
-   return frame;
-  }
-  if(ms<e.pickup){
-   frame.cursor=stroke(e.from,e.source,(ms-e.at)/(e.pickup-e.at),e.seed);
-  }else{
-   const phase=unit((ms-e.drag)/(e.drop-e.drag));
-   frame.selection=e.m.f;
-   frame.dots=result.plans[e.ply].legal;
+ const {entries,timeline,start,park,clear,last,at}=result.ultra;
+ const p=result.plans[i],m=p.m,d=result.durations[i],ms=t*d,now=timeline[i]+ms;
+ let n=p.played;
+ while(n<entries.length&&entries[n].drop<=now)n++;
+ const e=entries[n];
+ // Cache the projection until the next drop or real ply.
+ if(p.visibleCount!==n){
+  const pending=entries.slice(p.played,n);
+  p.visibleCount=n;
+  p.visibleBoard=projectBoard(result.game.states[i].b,pending,0,opt.side);
+  p.visibleMarks=premoveMarks(pending,0,pending.length);
+ }
+ const frame={cursor:park,preview:p.visibleBoard,marks:p.visibleMarks};
+ if(i===0&&now<start)frame.phase=now-start;
+ if(e){
+  if(now<e.pickup)frame.cursor=stroke(e.from,e.source,(now-e.at)/(e.pickup-e.at),e.seed);
+  else{
+   const phase=unit((now-e.drag)/(e.drop-e.drag));
+   frame.selection=e.m.f;frame.dots=result.plans[e.ply].legal;
    frame.cursor=stroke(e.source,e.target,phase,e.seed,knight);
    frame.held={f:e.m.f,pos:frame.cursor};
    if(e.m.castle)frame.rook=castleFrame(e.m,phase,point).rook;
   }
-  return frame;
- }
- // Keep dropped pieces on their premoved squares and clear each premove's
- // red squares only when that premove plays.
- const p=result.plans[i],m=p.m,d=result.durations[i],ms=t*d;
- const index=p.played;
- const frame={cursor:park,preview:boards[i],marks:premoveMarks(entries,index,count)};
+ }else frame.cursor=stroke(last,park,(now-at)/clear,.75);
  if(p.finale){
   if(ms<1000)return frame;
   const u=(ms-1000)/(d-1000),source=point(m.f);
@@ -621,13 +619,12 @@ function ultraFrame(result,i,t,opt,point){
    frame.selection=m.f;frame.dots=p.legal;frame.held={f:m.f,pos:frame.cursor};
    if(m.castle)frame.rook=castleFrame(m,(u-.53)/.47,point).rook;
   }
- }else if(!p.prem)remoteSlide(frame,m,t,d,opt,point);
+ }else if(m.c!==opt.side)remoteSlide(frame,m,t,d,opt,point);
  return frame;
 }
 function prepare(result,opt,point,home){
  if(opt.ultra){
-  result.ultra=ultraSequence(result.game,opt,point,home);
-  result.ultra.boards=result.plans.map((p,i)=>projectBoard(result.game.states[i].b,result.ultra.entries,p.played,opt.side));
+  result.ultra=ultraSequence(result.game,opt,point,home,result.durations);
   for(const p of result.plans)p.end=p.finale?point(p.m.t):result.ultra.park;
   return result;
  }

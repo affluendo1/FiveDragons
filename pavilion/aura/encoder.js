@@ -1,4 +1,4 @@
-import {bounded,encodeAudio} from './sound.js';
+import {bounded,encodeAudio,audioConfig} from './sound.js';
 'use strict';
 // Render profiles change only spatial and temporal sampling.
 export function renderConfig(mode){
@@ -9,7 +9,7 @@ export function renderConfig(mode){
  return {profile,width,height,fps,bitrate:16000000};
 }
 // Lightweight, seekable WebM container for browser-encoded VP8 frames.
-// MediaRecorder remains the compatibility fallback if WebCodecs is unavailable.
+// Offline export only. Each segment starts with an independent keyframe.
 export const AuraEncoder=(()=>{
 const cat=(...parts)=>{const n=parts.reduce((sum,p)=>sum+p.length,0),out=new Uint8Array(n);let i=0;for(const p of parts){out.set(p,i);i+=p.length;}return out;};
 const id=n=>{const a=[];do{a.unshift(n&255);n=Math.floor(n/256);}while(n);return Uint8Array.from(a);};
@@ -90,23 +90,44 @@ function muxMP4(frames,w,h,fps,description,audio){
  const moov=box('moov',mvhd,box('trak',tkhd,box('mdia',mdhd,hdlr,minf)),sound);
  return new Blob([ftyp,mdatHeader,...frames.map(f=>f.data),...samples,moov],{type:'video/mp4'});
 }
-async function encode(canvas,config,total,draw,progress,signal,track){
- if(!window.VideoEncoder||!window.VideoFrame)return null;
+async function preflight(canvas,config,signal,sound=false){
+ if(!window.VideoEncoder||!window.VideoFrame)return [];
  const video=document.createElement('video'),avc=config.height<=720?'avc1.420020':config.height<=1080?'avc1.42002a':'avc1.420034';
  const base={width:config.width,height:config.height,bitrate:config.bitrate,framerate:config.fps,latencyMode:'quality'};
  const vp8={...base,codec:'vp8'},h264={...base,codec:avc,avc:{format:'avc'}};
- let settings=null,audio=null;
+ const supported=[];
  const candidates=[h264,vp8];
  for(const candidate of candidates){
   const mime=candidate.codec==='vp8'?'video/webm; codecs="vp8"':'video/mp4; codecs="'+candidate.codec+'"';
   if(!video.canPlayType(mime))continue;
-  try{const support=await bounded(VideoEncoder.isConfigSupported(candidate),3000,'Video support');if(support.supported){
-   if(track){
-    audio=await encodeAudio(track,total,candidate===vp8,signal);
-    if(!audio)continue;
-   }
-   settings=candidate;break;
-  }}catch{signal.throwIfAborted();}
+  let probe;
+  try{
+   const support=await bounded(VideoEncoder.isConfigSupported(candidate),3000,'Video support');
+   if(!support.supported)continue;
+   if(sound&&!await audioConfig(candidate===vp8))continue;
+   let output=false;
+   probe=new VideoEncoder({output:(_,meta)=>{output=candidate===vp8||!!meta?.decoderConfig?.description;},error:()=>{}});
+   probe.configure(candidate);
+   const frame=new VideoFrame(canvas,{timestamp:0});
+   try{probe.encode(frame,{keyFrame:true});}finally{frame.close();}
+   await bounded(probe.flush(),3500,'Encoder test');
+   if(output)supported.push(candidate);
+  }catch{signal.throwIfAborted();}
+  finally{if(probe&&probe.state!=='closed')probe.close();}
+  signal.throwIfAborted();
+ }
+ return supported;
+}
+async function encode(canvas,config,total,draw,progress,signal,track,available){
+ const candidates=available??await preflight(canvas,config,signal,!!track);
+ let settings=null,audio=null;
+ for(const candidate of candidates){
+  if(track){
+   try{audio=await encodeAudio(track,total,candidate.codec==='vp8',signal);}
+   catch{signal.throwIfAborted();continue;}
+   if(!audio)continue;
+  }
+  settings=candidate;break;
  }
  if(!settings)return null;
  let failure=null,frames=[],space,description=null,encoder=new VideoEncoder({output:(chunk,metadata)=>{space??=metadata?.decoderConfig?.colorSpace;let data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);if(metadata?.decoderConfig?.description)description=new Uint8Array(metadata.decoderConfig.description);frames.push({time:chunk.timestamp,key:chunk.type==='key',data});},error:e=>{failure=e;}});
@@ -124,25 +145,45 @@ async function encode(canvas,config,total,draw,progress,signal,track){
  let lastYield=performance.now();
  try{
   encoder.configure(settings);const count=Math.ceil(total*config.fps/1000),step=1000/config.fps;
-  for(let i=0;i<count;i++){
-   if(signal.aborted)throw new DOMException('Cancelled','AbortError');if(failure)throw failure;
-   const since=performance.now();
-   while(encoder.encodeQueueSize>8){
-    if(performance.now()-since>5000)throw Error('Video encoder stalled');
-    if(failure)throw failure;if(signal.aborted)throw new DOMException('Cancelled','AbortError');await drain();}
-   const ms=i*step;draw(ms);const f=new VideoFrame(canvas,{timestamp:Math.round(ms*1000),duration:Math.round(step*1000)});
-   try{encoder.encode(f,{keyFrame:i%Math.round(config.fps*2)===0});}finally{f.close();}
-   if(performance.now()-lastYield>80){
-    progress(ms,total);
-    await new Promise(resolve=>setTimeout(resolve,0));
-    lastYield=performance.now();
+  // Only retry the damaged two-second keyframe group. Keep all prior
+  // output, with a smaller queue during recovery on memory-limited devices.
+  const group=config.fps*2;
+  for(let start=0;start<count;start+=group){
+   const end=Math.min(count,start+group);
+   for(let attempt=0;attempt<2;attempt++){
+    frames.length=start;
+    for(let i=start;i<end;i++){
+     signal.throwIfAborted();
+     if(failure)throw failure;
+     const since=performance.now();
+     while(encoder.encodeQueueSize>(attempt?1:8)){
+      if(performance.now()-since>5000)throw Error('Video encoder stalled');
+      if(failure)throw failure;
+      signal.throwIfAborted();
+      await drain();
+     }
+     const ms=i*step;
+     draw(ms);
+     const f=new VideoFrame(canvas,{timestamp:Math.round(ms*1000),duration:Math.round(step*1000)});
+     try{encoder.encode(f,{keyFrame:i===start});}finally{f.close();}
+     if(performance.now()-lastYield>80){
+      if(!attempt)progress(ms,total);
+      await new Promise(resolve=>setTimeout(resolve,0));
+      lastYield=performance.now();
+     }
+    }
+    await bounded(encoder.flush(),8000,'Video encoder');
+    signal.throwIfAborted();
+    if(failure)throw failure;
+    if(frames.length===end&&frames[start].key&&frames.slice(start).every((f,j)=>
+       Math.abs(f.time-Math.round((start+j)*step*1000))<=2))break;
+    if(attempt)throw Error('The encoder repeatedly dropped frames. Try Fast or another browser.');
    }
   }
-  await bounded(encoder.flush(),8000,'Video encoder');if(failure)throw failure;if(signal.aborted)throw new DOMException('Cancelled','AbortError');if(frames.length!==count)throw Error('Encoder dropped frames');
-  if(frames.some((f,i)=>i&&f.time<=frames[i-1].time))throw Error('Video frames arrived out of order');
+  progress(total,total);
   return settings.codec==='vp8'?mux(frames,config.width,config.height,config.fps,count*step,space,audio):muxMP4(frames,config.width,config.height,config.fps,description,audio);
  }finally{if(encoder.state!=='closed')encoder.close();}
 }
-return {encode,mux,muxMP4};
+return {preflight,encode,mux,muxMP4};
 })();
 

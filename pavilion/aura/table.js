@@ -35,8 +35,13 @@ export function scoresheet(game,durations,opt){
  });
  const final=game.states.at(-1),noMoves=legal(final).length===0;
  const mate=noMoves&&attacked(final,final.b.indexOf(final.turn==='w'?'K':'k'),opposite(final.turn));
- const result=mate?(final.turn==='w'?'0-1':'1-0'):noMoves?'1/2-1/2':game.tags.Result;
- return {times,names,spent,mate,stalemate:noMoves&&!mate,result};
+ const termination=game.tags.Termination||'';
+ const resigned=/resign/i.test(termination);
+ const participant=['White','Black'].find(c=>[c,game.tags[c]].some(name=>name&&termination.toLowerCase().startsWith(name.toLowerCase()+' ')));
+ const loser=participant&&/won/i.test(termination)?(participant==='White'?'Black':'White'):participant;
+ const inferred=resigned&&loser?(loser==='White'?'0-1':'1-0'):null;
+ const result=mate?(final.turn==='w'?'0-1':'1-0'):noMoves?'1/2-1/2':['1-0','0-1','1/2-1/2'].includes(game.tags.Result)?game.tags.Result:inferred;
+ return {times,names,spent,mate,resigned:resigned&&!noMoves,stalemate:noMoves&&!mate,result};
 }
 const icon={w:'♔♕♖♗♘♙',b:'♚♛♜♝♞♟'};
 const symbol=(c,p)=>icon[c]['kqrbnp'.indexOf(p.toLowerCase())];
@@ -264,7 +269,7 @@ function kingBadges(g,sheet,board,point,ms){
  for(const king of ['K','k']){
   const win=(king==='K')===(sheet.result==='1-0'),p=point(board.indexOf(king));
   const ink=draw?'#858381':win?'#85b74e':'#e62121';
-  const title=draw?'Draw':win?'Winner':sheet.mate?'Checkmate':'Defeat';
+  const title=draw?'Draw':win?'Winner':sheet.mate?'Checkmate':sheet.resigned?'Resigned':'Defeat';
   const w=draw?100:win?130:174;
   const x=Math.min(BX+BS-w/2,p.x+55),y=Math.max(BY+22,p.y-50);
   g.save();g.globalAlpha=enter*(1-exit);
@@ -293,7 +298,7 @@ function resultCard(g,game,sheet,side,ms){
  const draw=sheet.result==='1/2-1/2',white=sheet.result==='1-0';
  const title=draw?'Draw':(white?'White':'Black')+' Won';
  const reason=sheet.mate?'By Checkmate':sheet.stalemate?'By Stalemate':
-  /resign/i.test(game.tags.Termination)?'By Resignation':/time/i.test(game.tags.Termination)?'On Time':sheet.result;
+  sheet.resigned?(white?'Black':'White')+' resigned':/time/i.test(game.tags.Termination)?'On Time':sheet.result;
  const enter=1-(1-clamp((ms-385)/110))**3;
  const moves=game.moves.filter(m=>m.c===side),elo=game.tags[side==='w'?'WhiteElo':'BlackElo'];
  const captures=game.moves.filter((m,i)=>m.c===side&&(m.ep||game.states[i].b[m.t])).length;
@@ -303,7 +308,7 @@ function resultCard(g,game,sheet,side,ms){
  g.save();g.shadowBlur=32;g.shadowOffsetY=10;g.shadowColor='#0009';
  box(g,-200,-245,400,490,10,'#24211f');g.restore();
  const text=(str,x,y,size=14,ink='#fff',weight=700,max=354)=>label(g,str,x,y,size,ink,weight,'center',max);
- text('×',180,-224,24,'#807e7a');text(title,0,-213,29,'#fff',900);text(reason,0,-178,14,'#d2d0ce');
+ text('×',180,-224,24,'#807e7a');text(title,0,-213,29,'#fff',900);text(reason,0,-178,sheet.resigned?19:14,'#d2d0ce');
  art(g,1,-157,-154,46,46,42);art(g,2,30,-154,52,46,50);
  const rated=/^\d+$/.test(elo);
  text(rated?elo:side==='w'?'White':'Black',-75,-136,26,'#fff',900,80);
@@ -369,7 +374,7 @@ export function createRenderer(ctx){
    face(ctx,c,c===side?550:484,Math.max(0,sheet.times[i][c]-elapsed),active);
   }
   if(moving)board(ctx,state,m,game.moves[i-1],side,scene,point);
-  const opening=i===0&&(opt.reference||opt.frequent||scene.phase!=null);
+  const opening=i===0&&(opt.reference||opt.frequent||opt.ultra||scene.phase!=null);
   if(opening){
    // Start sound is time zero. The cards hold through both notes.
    const phase=scene.phase??(introMs>0?-introMs:Math.max(t*timings[0],t*650));
@@ -390,6 +395,12 @@ export function createRenderer(ctx){
    const settle=smooth((endMs-1410)/1100),u=smooth((endMs-2470)/890);
    const from=scene.cursor,x=from.x+(cx+76-from.x)*settle,y=from.y+(cy+325-from.y)*settle;
    scene={...scene,cursor:{x:x+(cx+184-x)*u,y:y+(cy+184-y)*u+Math.sin(u*Math.PI)*24}};
+  }
+  if(!m&&!done&&endMs>200){
+   ctx.save();ctx.globalAlpha=smooth((endMs-200)/230);
+   box(ctx,cx-158,cy-38,316,76,10,'#24211f');
+   label(ctx,sheet.resigned?'Game ended by resignation':'Replay complete',cx,cy,20,'white',700,'center',290);
+   ctx.restore();
   }
   mouse(ctx,scene,done?[]:(scene.preview||state.b),side);
  };

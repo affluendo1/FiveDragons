@@ -2,7 +2,7 @@ import { createRenderer, squarePoint, S } from './table.js';
 import { loadOpenings } from '../openings.js';
 import { AuraChoreo } from './choreo.js';
 import { AuraThemes } from './themes.js';
-import { soundtrack,connectAudio } from './sound.js';
+import { soundtrack } from './sound.js';
 import { AuraEncoder, renderConfig } from './encoder.js';
 import { alg, color, opposite, initial, normalizePGN, parse } from './rules.js';
 import { pgnGames } from '../review-import.js';
@@ -20,7 +20,7 @@ export function mount(host){
 'use strict';
 const $=id=>root.getElementById(id), canvas=$('screen'), ctx=canvas.getContext('2d');
 const demo='1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Ng5 h6 6. Nxf7 Kxf7 7. Bc4+ Ke8 8. Nf3 Bg4 9. O-O Nbd7 10. Bg5 hxg5 11. Ne5 Bxd1 12. Bf7# 1-0';
-let game, choreography=null, timings=[], analysisAbort=null, index=0, playing=false, recording=null, chunks=[], animationFrame=0, videoURL=null, videoBlob=null, stream=null, generationToken=0, finishTimer=0, overlayTimer=0;
+let game, choreography=null, timings=[], analysisAbort=null, index=0, playing=false, videoURL=null, videoBlob=null, generationToken=0, overlayTimer=0;
 const drawTable=createRenderer(ctx);
 const point=n=>squarePoint(n,$('side').value);
 const home=()=>({x:774,y:847});
@@ -37,7 +37,7 @@ function render(i=index,t=0,endMs=0,introMs=0,opt=options()){
 // Setup and generation are completely separate from the finished video.
 const fullIntro=()=>['reference','premove','ultra'].includes($('pace').value);
 const leadTime=()=>fullIntro()?1480:600;
-let audioContext;
+
 // Keep the chess timeline in game milliseconds. Both encoders sample it
 // at the requested rate, so slower exports still have full frame density.
 function videoRate(){return Number($('videoSpeed').value)/100;}
@@ -64,7 +64,11 @@ function load(){
   if(matched)$('side').value=matched;
   selectedSide=$('side').value;setPlayerChoices(g.tags);
   if(names.w||names.b){$('name').value=names[selectedSide]||'You';$('opponent').value=names[opposite(selectedSide)]||'Opponent';}
-  loadedPGN=raw;
+  $('ending').value='auto';loadedPGN=raw;
+ }
+ if($('ending').value!=='auto'){
+  const white=$('ending').value==='w';
+  g.tags.Result=white?'0-1':'1-0';g.tags.Termination=(white?'White':'Black')+' resigned';
  }
  game=g;choreography=null;index=0;
  $('error').textContent=g.moves.length+' half-moves validated';$('error').classList.add('valid');estimate();return true;
@@ -199,11 +203,13 @@ $('sendClip').onclick=async()=>{
 };
 
 function clearVideo(){resetSharing();const v=$('replayVideo');v.pause();v.removeAttribute('src');v.load();if(videoURL)URL.revokeObjectURL(videoURL);videoURL=null;videoBlob=null;}
-function stopStream(){audioContext?.close().catch(()=>{});audioContext=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
-function resetGeneration(){generationToken++;analysisAbort?.abort();analysisAbort=null;cancelAnimationFrame(animationFrame);clearTimeout(finishTimer);playing=false;if(recording&&recording.state!=='inactive'){try{recording.stop();}catch{}}recording=null;stopStream();}
+function resetGeneration(){generationToken++;analysisAbort?.abort();analysisAbort=null;playing=false;}
 function returnToSetup(){upload?.abort();resetGeneration();$('replayVideo').pause();if(root.fullscreenElement=== $('videoStage'))document.exitFullscreen().catch(()=>{});showStage('setup');$('exportStatus').textContent='Ready to generate a new video.';}
 function download(){if(!videoBlob||!videoURL)return;let a=document.createElement('a');a.href=videoURL;a.download='aura-replay.'+(videoBlob.type.includes('mp4')?'mp4':'webm');a.click();}
-function showProgress(ms,total){const pct=Math.min(99,Math.max(0,Math.round(ms/total*100)));$('generationProgress').value=pct;$('generationPercent').textContent=pct+'%';$('generationMoves').textContent=index+' / '+game.moves.length+' moves · '+Math.ceil(Math.max(0,total-ms)/1000)+'s remaining';}
+function setProgress(value){
+ const pct=Math.max(Number($('generationProgress').value),Math.min(99,Math.floor(value)));
+ $('generationProgress').value=pct;$('generationPercent').textContent=pct+'%';
+}
 function videoConfig(){return renderConfig($('renderMode').value);}
 function setupVideoCanvas(){const c=videoConfig();canvas.width=c.width;canvas.height=c.height;ctx.setTransform(c.width/1920,0,0,c.height/1080,0,0);return c;}
 function ready(){
@@ -216,27 +222,28 @@ function ready(){
 function fail(message){resetGeneration();showStage('setup');$('exportStatus').textContent=message;$('exportStatus').scrollIntoView({block:'nearest'});}
 async function generate(){
  clearTimeout(pgnTimer);if(!AuraThemes.ready)return;if(!load()){$('exportStatus').textContent='PGN could not be validated: '+$('error').textContent;$('error').scrollIntoView({block:'center'});return;}
- if((!canvas.captureStream||!window.MediaRecorder)&&(!window.VideoEncoder||!window.VideoFrame)){$('exportStatus').textContent='This browser cannot generate video files. Try a recent desktop Chrome, Edge, Firefox or Safari browser.';return;}
- if(videoConfig().fps>60&&(!window.VideoEncoder||!window.VideoFrame)){
-  $('exportStatus').textContent='Quality needs a WebCodecs video encoder. Choose Default or Fast on this device.';return;
+ if(!window.VideoEncoder||!window.VideoFrame){
+  $('exportStatus').textContent='Video export requires WebCodecs. Try a current Safari or Chrome browser.';return;
  }
- resetGeneration();clearVideo();const token=generationToken;index=0;chunks=[];
+ resetGeneration();clearVideo();const token=generationToken;index=0;
  $('generationStage').classList.remove('is-ready');$('generationTitle').textContent='Generating your video';$('generationMessage').textContent='Rendering your fullscreen recording. Keep this tab open.';$('generationProgress').value=0;$('generationPercent').textContent='0%';$('generationMoves').textContent='0 / '+game.moves.length+' moves';$('cancelGeneration').hidden=false;$('readyActions').hidden=true;showStage('generation');
  try{
-   const opt=options(), rate=videoRate(), controller=new AbortController();analysisAbort=controller;$('generationTitle').textContent='Analysing your game';$('generationMessage').textContent=opt.engine?'Starting BestMove’s Stockfish engine…':'Planning legal moves and cursor choreography…';
-   const sound=$('sounds').checked;
-   // Reserve audio on the user gesture for browsers that require real-time capture.
-   if(sound&&window.AudioContext){
-    try{audioContext=new AudioContext();audioContext.resume().catch(()=>{});}catch{}
-   }
-   choreography=await AuraChoreo.analyse(game,opt,controller.signal,(done,total,engineOK)=>{if(token!==generationToken)return;$('generationMoves').textContent=done+' / '+total+' positions';$('generationProgress').value=Math.round(done/total*100);$('generationPercent').textContent=Math.round(done/total*100)+'%';$('generationMessage').textContent=engineOK?'BestMove · checking tactical lines for both sides…':'Planning legal movement and timing…';});
+   const opt=options(), rate=videoRate(), controller=new AbortController();analysisAbort=controller;
+   const sound=$('sounds').checked,config=setupVideoCanvas();
+   $('generationMessage').textContent='Checking video support…';
+   const available=await AuraEncoder.preflight(canvas,config,controller.signal,sound);
+   if(token!==generationToken)return;
+   if(!available.length)throw Error(sound?'This format with sound is unsupported. Try Fast or turn off game sounds.':'This device cannot encode the selected format. Try Fast or another browser.');
+   setProgress(2);
+   $('generationMessage').textContent=opt.engine?'Starting BestMove’s Stockfish engine…':'Planning legal moves and cursor choreography…';
+   choreography=await AuraChoreo.analyse(game,opt,controller.signal,(done,total,engineOK)=>{if(token!==generationToken)return;$('generationMoves').textContent=done+' / '+total+' positions';setProgress(2+18*done/total);$('generationMessage').textContent=engineOK?'BestMove · checking tactical lines for both sides…':'Planning legal movement and timing…';});
    if(token!==generationToken)return;
    if(opt.engine&&choreography.engineOK)root.dispatchEvent(new CustomEvent('reviewed',{detail:choreography}));
-   timings=choreography.durations;AuraChoreo.prepare(choreography,opt,point,home);$('generationProgress').value=0;$('generationPercent').textContent='0%';$('generationTitle').textContent='Generating your video';$('generationMessage').textContent=opt.engine&&!choreography.engineOK?'Stockfish was unavailable; rendering legal moves without engine cues.':'Rendering your fullscreen recording. Keep this tab open.';
-   const config=setupVideoCanvas();
+   timings=choreography.durations;AuraChoreo.prepare(choreography,opt,point,home);setProgress(20);$('generationTitle').textContent='Generating your video';$('generationMessage').textContent=opt.engine&&!choreography.engineOK?'Stockfish was unavailable; rendering legal moves without engine cues.':'Rendering your fullscreen recording. Keep this tab open.';
+
    let timeline=[0];for(let j=0;j<game.moves.length;j++)timeline.push(timeline[j]+timing(j));
    const lead=choreography.ultra?.lead??leadTime();
-   let total=videoLength(timeline.at(-1),rate,lead),startTime=null;
+   const total=videoLength(timeline.at(-1),rate,lead);
    let track=null;
    if(sound){
     try{track=await soundtrack(game,opt,timings,timeline,lead,rate,controller.signal,choreography.ultra,choreography.plans);}
@@ -248,53 +255,21 @@ async function generate(){
    if(token!==generationToken)return;
    const draw=elapsed=>{
     const moveTime=elapsed*rate-lead;
+    while(index>0&&moveTime<timeline[index])index--;
     if(moveTime<0){index=0;playing=opt.ultra||game.moves[0].c===opt.side&&opt.anticipate;render(0,playing?moveTime/timing(0):0,0,-moveTime,opt);}
     else if(moveTime<timeline.at(-1)){while(index<game.moves.length&&moveTime>=timeline[index+1])index++;playing=true;render(index,(moveTime-timeline[index])/(timeline[index+1]-timeline[index]),0,index===0?-moveTime:0,opt);}
     else{index=game.moves.length;playing=false;render(index,0,(moveTime-timeline.at(-1))/rate,0,opt);}
    };
-   const accept=blob=>{if(token!==generationToken)return;stopStream();videoBlob=blob;videoURL=URL.createObjectURL(blob);$('replayVideo').src=videoURL;ready();};
-   // Render at exact video timestamps, as fast as the encoder allows.
-   if(window.VideoEncoder&&window.VideoFrame){
-    try{$('generationMessage').textContent='Accelerated video encoding · processing frames directly…';
-      const blob=await AuraEncoder.encode(canvas,config,total,draw,(elapsed,total)=>{if(token!==generationToken)return;showProgress(elapsed,total);$('generationMoves').textContent=index+' / '+game.moves.length+' moves encoded';},controller.signal,track);
-      if(token!==generationToken)return;if(blob){accept(blob);return;}
-    }catch(e){if(token!==generationToken||controller.signal.aborted)return;console.warn('Accelerated encoding unavailable',e);}
-   }
-   if(config.fps>60)throw Error('This device could not encode 1440p at 120 fps. Try Default for 1080p at 60 fps.');
-   if(!canvas.captureStream||!window.MediaRecorder)throw Error('This browser has no compatible video encoder.');
-   index=0;draw(0);$('generationMessage').textContent='Compatibility recording · keep this tab open.';stream=canvas.captureStream(config.fps);
-   if(track&&audioContext?.state!=='running')throw Error('Enable browser audio or disable game sound effects.');
-   const play=track?connectAudio(audioContext,stream,track):null;
-   const types=['video/mp4','video/webm;codecs=vp8'+(track?',opus':''),'video/webm;codecs=vp9'+(track?',opus':''),'video/webm',''];
-   let rec=null,type='',lastError;
-   for(const candidate of types){
-    try{if(candidate&&typeof MediaRecorder.isTypeSupported==='function'&&!MediaRecorder.isTypeSupported(candidate))continue;
-     const opts={videoBitsPerSecond:config.bitrate};if(candidate)opts.mimeType=candidate;
-     rec=new MediaRecorder(stream,opts);type=candidate;break;
-    }catch(e){lastError=e;}
-   }
-   if(!rec)throw lastError||Error('No supported video encoder found.');recording=rec;
-   rec.ondataavailable=e=>{if(token===generationToken&&e.data.size)chunks.push(e.data);};
-   rec.onerror=e=>{if(token===generationToken)fail('Video encoder error: '+(e.error?.message||'Try opening AURA in Safari or Chrome directly.'));};
-   rec.onstop=()=>{if(token!==generationToken)return;clearTimeout(finishTimer);stopStream();recording=null;let mime=rec.mimeType||type||'video/webm';videoBlob=new Blob(chunks,{type:mime});if(!videoBlob.size){fail('The browser returned an empty recording. Please try again.');return;}videoURL=URL.createObjectURL(videoBlob);$('replayVideo').src=videoURL;ready();};
-   let lastDraw=-Infinity,lastAudio=0,lastTick=performance.now();
-   rec.start(1000);
-   const frame=now=>{
+   $('generationMessage').textContent='Encoding video…';
+   const blob=await AuraEncoder.encode(canvas,config,total,draw,(elapsed,length)=>{
     if(token!==generationToken)return;
-    try{if(startTime===null){play?.();startTime=play?audioContext.currentTime:now;}
-    const elapsed=play?(audioContext.currentTime-startTime)*1000:now-startTime;
-    if(play&&elapsed>lastAudio){lastAudio=elapsed;lastTick=now;}
-    if(play&&now-lastTick>5000)throw Error('Audio was suspended. Resume audio or disable sound and retry.');
-    if(elapsed-lastDraw>=1000/config.fps-1||elapsed>=total){
-     draw(elapsed);lastDraw=Math.floor(elapsed*config.fps/1000)*1000/config.fps;
-    }
-    else{animationFrame=requestAnimationFrame(frame);return;}
-    showProgress(elapsed,total);
-    if(elapsed>=total){playing=false;$('generationMessage').textContent='Finalising video file…';finishTimer=setTimeout(()=>{if(token===generationToken)fail('The recorder could not finish the file. Please retry.');},12000);
-     if(rec.state==='recording')rec.stop();return;}
-    animationFrame=requestAnimationFrame(frame);
-    }catch(e){if(token===generationToken)fail('Rendering stopped at move '+(index+1)+': '+e.message);}
-   };animationFrame=requestAnimationFrame(frame);
+    setProgress(20+79*elapsed/length);
+    $('generationMoves').textContent=index+' / '+game.moves.length+' moves encoded';
+    if(elapsed>=length)$('generationMessage').textContent='Finishing your video…';
+   },controller.signal,track,available);
+   if(token!==generationToken)return;
+   if(!blob?.size)throw Error('No supported audio/video combination. Try turning off sound effects.');
+   videoBlob=blob;videoURL=URL.createObjectURL(blob);$('replayVideo').src=videoURL;ready();
  }catch(e){if(token===generationToken)fail('Video generation unavailable: '+e.message);}
 }
 $('export').onclick=generate;$('cancelGeneration').onclick=returnToSetup;$('editSetup').onclick=returnToSetup;$('backToSetup').onclick=returnToSetup;

@@ -231,86 +231,66 @@ async function ultraReplay(side,pgn=queenTrap){
  const point=n=>squarePoint(n,side),home=()=>({x:774,y:847});
  const result=AuraChoreo.prepare(await AuraChoreo.analyse(game,opt),opt,point,home);
  const frame=(i,t)=>AuraChoreo.scene(result,i,t,opt,point,home);
- const preview=ms=>frame(0,(ms-result.ultra.lead)/result.durations[0]);
+ const preview=ms=>{
+  const timeline=result.ultra.timeline;
+  let i=0;
+  while(i+1<game.moves.length&&ms>=timeline[i+1])i++;
+  return frame(i,(ms-timeline[i])/result.durations[i]);
+ };
  return {...result,game,opt,frame,preview,snapshot};
 }
 
-test('ULTRA queues the entire selected side before the game and plays without further input',async()=>{
- const expectedMarks=list=>[...new Set(list.flatMap(({m})=>m.castle?
-   [m.f,m.t,(m.f&~7)+(m.castle===1?7:0),m.f+m.castle]:[m.f,m.t]))];
+test('ULTRA stacks during live turns, clearing marks as the opponent plays',async()=>{
  for(const side of ['w','b']){
   const {game,plans,durations,ultra,frame,preview,snapshot}=await ultraReplay(side);
-  const own=game.moves.filter(m=>m.c===side&&!m.san.includes("#"));
-  assert.deepEqual(ultra.entries.map(e=>e.m),own);
+  assert.equal(ultra.lead,1480);
   assert.deepEqual(preview(0).marks,[]);
-  assert.equal(preview(0).trail,undefined);
-  assert.equal(preview(0).reset,undefined);
-  assert.equal(preview(0).pending,undefined);
-  for(const [n,e] of ultra.entries.entries()){
+  assert.equal(preview(0).held,undefined);
+  assert.deepEqual(ultra.entries.map(e=>e.m),game.moves.filter(m=>m.c===side&&!m.san.includes('#')));
+  const firstRemote=side==='w'?1:0;
+  assert.ok(ultra.entries.at(-1).drop>ultra.timeline[firstRemote+1]);
+  assert.ok(frame(firstRemote,.99).movepos);
+  for(const e of ultra.entries){
+   assert.ok(e.at>=ultra.lead);
    const carrying=preview((e.drag+e.drop)/2);
-   assert.deepEqual(carrying.marks,expectedMarks(ultra.entries.slice(0,n)));
    assert.equal(carrying.held.f,e.m.f);
-   assert.equal(carrying.preview[e.m.f],game.states[e.ply].b[e.m.f]);
    assert.deepEqual(carrying.cursor,carrying.held.pos);
-   const dropped=preview(e.drop+1);
-   assert.deepEqual(dropped.marks,expectedMarks(ultra.entries.slice(0,n+1)));
-   assert.equal(dropped.preview[e.m.t],game.states[e.ply+1].b[e.m.t]);
-   assert.ok(e.drop<ultra.lead);
-  }
-  const endPreview=preview(ultra.lead-1);
-  assert.deepEqual(endPreview.cursor,ultra.park);
-  assert.equal(endPreview.reset,undefined);
-  assert.equal(endPreview.trail,undefined);
-  assert.deepEqual(endPreview.preview,ultra.entries.at(-1).after);
-  assert.deepEqual(endPreview.marks,expectedMarks(ultra.entries));
-  assert.deepEqual(frame(0,0).preview,endPreview.preview);
-  assert.deepEqual(frame(0,0).marks,endPreview.marks);
-  let remaining=own.length;
-  for(const [i,p] of plans.entries()){
-   if(p.finale){
-    assert.equal(i,plans.length-1);
-    assert.equal(p.prem,false);
-    assert.deepEqual(frame(i,999/durations[i]).cursor,ultra.park);
-    assert.equal(frame(i,.98).held.f,p.m.f);
+   assert.equal(carrying.preview[e.m.f],game.states[e.ply].b[e.m.f]);
+   if(!e.ply){
+    assert.equal(e.drop,ultra.timeline[1]);
+    assert.equal(plans[0].prem,false);
     continue;
    }
-   assert.equal(p.prem,p.m.c===side);
-   const activeMarks=expectedMarks(ultra.entries.slice(p.played));
-   for(const t of [0,.5,.99]){
-    const scene=frame(i,t);
-    assert.deepEqual(scene.cursor,ultra.park);
-    assert.ok(!scene.held&&!scene.queued&&!scene.trail&&!scene.reset&&!scene.pending);
-    assert.deepEqual(scene.marks,activeMarks);
-    if(p.prem){
-     assert.equal(scene.movepos,undefined);
-     assert.equal(scene.rook,undefined);
-    }else if(t===.99){
-     assert.ok(scene.movepos);
-    }
-   }
-   if(p.prem){
-    assert.equal(durations[i],100);
-    if(i+1<plans.length)assert.deepEqual(frame(i,.5).preview,frame(i+1,0).preview);
-    remaining--;
+   assert.ok(e.drop<ultra.timeline[e.ply]);
+   assert.equal(durations[e.ply],100);
+   assert.ok(preview(e.drop+.01).marks.includes(e.m.t));
+   assert.ok(frame(e.ply,.5).marks.includes(e.m.t));
+  }
+  for(const [i,p] of plans.entries()){
+   const f=frame(i,.5);
+   assert.ok(!f.pending&&!f.reset&&!f.trail);
+   if(p.prem)assert.ok(!f.movepos);
+   if(p.finale){
+    assert.deepEqual(frame(i,999/durations[i]).cursor,ultra.park);
+    assert.equal(frame(i,.98).held.f,p.m.f);
    }
   }
-  assert.equal(remaining,0);
   assert.equal(JSON.stringify(game),snapshot);
  }
- const white=await ultraReplay('w');
- assert.ok(!white.frame(1,0).marks.includes(52));
- assert.ok(white.frame(1,0).marks.includes(36));
- assert.equal(white.frame(13,.99).preview[13],'k');
- assert.equal(white.game.states[13].b[13],'k');
- assert.ok(white.frame(13,.99).movepos);
+});
+
+test('Resignation is reflected in the scoresheet even with incomplete tags',()=>{
+ for(const [input,result] of [['[Termination "Black resigned"]','1-0'],['[White "Jay"]\n[Termination "Jay won by resignation"]','1-0'],['[Termination "resignation"]\n[Result "0-1"]','0-1']]){
+  const sheet=scoresheet(parse(input+'\n\n1. e4 e5'),[500,500],{side:'w'});
+  assert.equal(sheet.result,result);
+  assert.ok(sheet.resigned);
+ }
 });
 
 test('ULTRA accounts for castling, en passant, and promotion in the separate queue board',async()=>{
  const replay=await ultraReplay('w');
  const castle=replay.ultra.entries.find(e=>e.m.castle);
- assert.equal(castle.after[61],'R');
- assert.equal(castle.after[62],'K');
- assert.equal(castle.after[63],null);
+ assert.ok(replay.preview(castle.drop+1).marks.includes(61));
  assert.ok(replay.preview((castle.drag+castle.drop)/2).rook);
  assert.equal(replay.frame(castle.ply,.5).rook,undefined);
  assert.equal(replay.frame(castle.ply,.5).preview[62],'K');
@@ -319,9 +299,9 @@ test('ULTRA accounts for castling, en passant, and promotion in the separate que
  assert.ok(blackReplay.frame(castle.ply,.99).rook);
  const ep=await ultraReplay('w','1. e4 a6 2. e5 d5 3. exd6');
  assert.ok(ep.ultra.entries.at(-1).m.ep);
- assert.equal(ep.ultra.entries.at(-1).after[19],'P');
+ assert.equal(ep.frame(4,.5).preview[19],'P');
  const promoted=await ultraReplay('w','1. a4 h5 2. a5 h4 3. a6 h3 4. axb7 hxg2 5. bxa8=N');
- assert.equal(promoted.ultra.entries.at(-1).after[0],'N');
+ assert.equal(promoted.frame(8,.5).preview[0],'N');
  const empty=await ultraReplay('b','1. e4');
  assert.equal(empty.ultra.entries.length,0);
  assert.deepEqual(empty.preview(30).marks,[]);
@@ -331,15 +311,15 @@ test('ULTRA cues line up with drops, then game audio and recorded clocks start i
  const {game,opt,durations,ultra}=await ultraReplay('w',raw);
  assert.equal(durations[1],2000);
  const sheet=scoresheet(game,durations,opt);
- assert.deepEqual(sheet.times[2],{w:179900,b:178000});
- assert.equal(sheet.times[4].w,179800);
+ assert.deepEqual(sheet.times[2],{w:179160,b:178000});
+ assert.equal(sheet.times[4].w,179060);
  const timeline=[0];
  for(const ms of durations)timeline.push(timeline.at(-1)+ms);
  for(const rate of [1,.5]){
   const cues=cueList(game,opt,durations,timeline,ultra.lead,rate,ultra);
   assert.equal(cues[0].ms,ultra.start/rate);
-  assert.deepEqual(cues.filter(c=>c.name==='queue').map(c=>c.ms),ultra.entries.map(e=>e.drop/rate));
-  assert.equal(cues.find(c=>c.name==='self').ms,(ultra.lead+100)/rate);
+  assert.deepEqual(cues.filter(c=>c.name==='queue').map(c=>c.ms),ultra.entries.filter(e=>e.ply).map(e=>e.drop/rate));
+  assert.equal(cues.find(c=>c.name==='self').ms,(ultra.lead+840)/rate);
  }
 });
 

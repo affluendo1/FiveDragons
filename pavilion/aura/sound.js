@@ -21,7 +21,7 @@ export function cueList(game,opt,durations,timeline,lead,rate,ultra,plans){
  const sheet=scoresheet(game,durations,opt),cues=[];
  const at=(ms,name)=>cues.push({ms:Math.max(0,ms),name});
  at((ultra?.start??lead)/rate,'start');
- if(ultra)for(const entry of ultra.entries)at(entry.drop/rate,'queue');
+ if(ultra)for(const entry of ultra.entries)if(entry.ply>0)at(entry.drop/rate,'queue');
  let warned=false;
  game.moves.forEach((m,i)=>{
   const stack=plans?.[i].stack;
@@ -41,7 +41,7 @@ export function cueList(game,opt,durations,timeline,lead,rate,ultra,plans){
    warned=true;
   }
  });
- if(['1-0','0-1','1/2-1/2'].includes(sheet.result))at((lead+timeline.at(-1))/rate+75,'end');
+ if(sheet.resigned||['1-0','0-1','1/2-1/2'].includes(sheet.result))at((lead+timeline.at(-1))/rate+75,'end');
  return cues.sort((a,b)=>a.ms-b.ms);
 }
 // Guard asynchronous browser operations that can remain pending after
@@ -62,11 +62,16 @@ export async function soundtrack(game,opt,durations,timeline,lead,rate,signal,ul
  return cueList(game,opt,durations,timeline,lead,rate,ultra,plans).map(({ms,name})=>({start:Math.round(ms*48),clip:bank[name]}));
 }
 
-// Encode small batches so a long game never needs a full-length PCM buffer.
-export async function encodeAudio(track,total,webm,signal){
+export async function audioConfig(webm){
  if(!window.AudioEncoder||!window.AudioData)return null;
  const config={codec:webm?'opus':'mp4a.40.2',sampleRate:hz,numberOfChannels:1,bitrate:96000};
  if(!(await bounded(AudioEncoder.isConfigSupported(config),3000,'Audio support')).supported)return null;
+ return config;
+}
+// Encode small batches so a long game never needs a full-length PCM buffer.
+export async function encodeAudio(track,total,webm,signal){
+ const config=await audioConfig(webm);
+ if(!config)return null;
  const size=webm?960:1024,packets=[];
  let description,failure;
  const encoder=new AudioEncoder({output(chunk,meta){
@@ -104,27 +109,5 @@ export async function encodeAudio(track,total,webm,signal){
   if(!packets.length)return null;
   return {packets,description};
  }finally{if(encoder.state!=='closed')encoder.close();}
-}
-
-// Real-time recording uses the same cue list, routed only into the file.
-export function connectAudio(context,stream,track){
- const destination=context.createMediaStreamDestination();
- stream.addTrack(destination.stream.getAudioTracks()[0]);
- const buffers=new Map();
- const sources=track.map(({start,clip})=>{
-  if(!buffers.has(clip)){
-   const buffer=context.createBuffer(1,clip.length,hz);
-   buffer.copyToChannel(clip,0);
-   buffers.set(clip,buffer);
-  }
-  const source=context.createBufferSource();
-  source.buffer=buffers.get(clip);
-  source.connect(destination);
-  return {source,offset:start/hz};
- });
- return ()=>{
-  const now=context.currentTime;
-  for(const {source,offset} of sources)source.start(now+offset);
- };
 }
 
