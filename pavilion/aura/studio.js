@@ -211,7 +211,7 @@ function videoConfig(){
 function setupVideoCanvas(){const c=videoConfig();canvas.width=c.width;canvas.height=c.height;ctx.setTransform(c.width/1920,0,0,c.height/1080,0,0);return c;}
 function ready(){
  playing=false;$('generationTitle').textContent='Your video is ready';const queued=choreography?.plans.filter(p=>p.prem).length||0,cues=choreography?.plans.filter(p=>p.arrow||p.highlightOnly).length||0;$('generationMessage').textContent=choreography?.ultra?
-  queued+' moves queued before the first turn. Open or download your recording.':
+  'Open or download your recording.':
   (choreography?.engineOK?'BestMove · '+choreography.plans.length+' positions reviewed · ':options().engine?'Analysis unavailable · ':'')+cues+' on-board cues · '+queued+' premoves played · '+(choreography?.plans.filter(p=>p.failed&&p.queue).length||0)+' cancelled. Open or download your recording.';$('generationProgress').value=100;$('generationPercent').textContent='100%';$('generationMoves').textContent=game.moves.length+' / '+game.moves.length+' moves';
  $('cancelGeneration').hidden=true;$('readyActions').hidden=false;$('generationStage').classList.add('is-ready');$('openVideo').focus();
 }
@@ -236,7 +236,7 @@ async function generate(){
    let timeline=[0];for(let j=0;j<game.moves.length;j++)timeline.push(timeline[j]+timing(j));
    const lead=choreography.ultra?.lead??leadTime();
    let total=videoLength(timeline.at(-1),rate,lead),startTime=null;
-   const track=sound?await soundtrack(game,opt,timings,timeline,lead,rate,controller.signal,choreography.ultra):null;
+   const track=sound?await soundtrack(game,opt,timings,timeline,lead,rate,controller.signal,choreography.ultra,choreography.plans):null;
    if(token!==generationToken)return;
    const draw=elapsed=>{
     const moveTime=elapsed*rate-lead;
@@ -528,3 +528,4 @@ root.addEventListener('assetsready',lock);
   }
  };
 }
+

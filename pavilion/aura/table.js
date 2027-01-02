@@ -3,7 +3,7 @@ import { AuraChoreo } from './choreo.js';
 import { alg, color, opposite, legal, attacked } from './rules.js';
 import { currentOpenings } from '../openings.js';
 
-export const BX=327, BY=66, S=118, BS=S*8;
+export const BX=380, BY=98, S=110, BS=S*8;
 export function squarePoint(n,side){
  const j=side==='b'?63-n:n;
  return {x:BX+S*(j%8+.5),y:BY+S*((j>>3)+.5)};
@@ -51,25 +51,25 @@ function label(g,str,x,y,size=14,fill='#ccc',weight=500,align='left',max=1000){
 function face(g,c,y,ms,active){
  const low=ms<10000&&active,white=c==='w';
  const ink=low?'#fff':active?(white?'#252123':'#fff'):(white?'#555354':'#807e7e');
- box(g,1131,y,140,40,3,low?'#b32629':white?(active?'#fff':'#8a8889'):(active?'#25221f':'#1f1d1e'));
+ box(g,181,y,140,46,3,low?'#b32629':white?(active?'#fff':'#8a8889'):(active?'#25221f':'#1f1d1e'));
  if(active){
   const angle=ms/10000*Math.PI*2;
-  g.beginPath();g.arc(1151,y+20,9,0,2*Math.PI);
-  g.moveTo(1151,y+20);g.lineTo(1151+Math.sin(angle)*6,y+20-Math.cos(angle)*6);
+  g.beginPath();g.arc(201,y+23,9,0,2*Math.PI);
+  g.moveTo(201,y+23);g.lineTo(201+Math.sin(angle)*6,y+23-Math.cos(angle)*6);
   g.lineWidth=2.2;g.strokeStyle=ink;g.stroke();
  }
- label(g,clockLabel(ms),1263,y+21,25,ink,600,'right',98);
+ label(g,clockLabel(ms),313,y+23,29,ink,600,'right',98);
 }
 function avatar(g,x,y,size,c){
  box(g,x,y,size,size,3,c==='w'?'#e8e6e4':'#373533');
  g.save();g.globalAlpha*=.64;AuraThemes.piece(g,c+'p',x+size/2,y+size/2,size*.95);g.restore();
 }
 function player(g,c,y,name,game,i){
- avatar(g,BX,y,40,c);
+ avatar(g,212,y,78,c);
  const rating=game.tags[c==='w'?'WhiteElo':'BlackElo'];
- let x=BX+50+label(g,name,BX+50,y+11,14,'#fff',700,'left',460);
- if(/^\d+$/.test(rating))x+=label(g,' ('+rating+')',x,y+11,14,'#ccc');
- for(let k=0;k<4;k++)box(g,x+9+k*6,y+5,4,10,1.5,'#cdcbcc');
+ label(g,name,251,y+93,16,'#fff',700,'center',156);
+ if(/^\d+$/.test(rating))label(g,'('+rating+')',251,y+112,14,'#ccc',500,'center');
+ let x=182;
  const counts={w:{},b:{}},values={p:1,b:3,n:3,r:5,q:9};
  let diff=0;
  for(const p of game.states[i].b){
@@ -77,16 +77,16 @@ function player(g,c,y,name,game,i){
   const type=p.toLowerCase(),list=counts[color(p)];
   list[type]=(list[type]||0)+1;diff+=(color(p)===c?1:-1)*(values[type]||0);
  }
- x=BX+50;
+
  for(const p of 'pbnrq'){
   const n=(counts[c][p]||0)-(counts[opposite(c)][p]||0);
   if(n<=0)continue;
   for(let j=0;j<n;j++){
-   label(g,symbol(c,p)+'︎',x,y+31,19,c==='w'?'#9a9897':'#f5f3f1',500);x+=p==='p'?7:11;
+   label(g,symbol(c,p)+'︎',x,y+136,19,c==='w'?'#9a9897':'#f5f3f1',500);x+=p==='p'?7:11;
   }
   x+=8;
  }
- if(diff>0)label(g,'+'+diff,x,y+31,14,'#a29f9d');
+ if(diff>0)label(g,'+'+diff,x,y+136,14,'#a29f9d');
 }
 function panel(g,game,i,sheet,names){
  label(g,sheet.names[i],1319,150,13,'#dbd9da',400,'left',440);
@@ -138,8 +138,8 @@ function surround(g,game,side,names,i,sheet){
  label(g,'AURA',46,33,24,'#fff',800);
  label(g,'Simulated replay',17,932,13,'#ccc',600);
  avatar(g,16,996,24,side);label(g,names[side],52,1009,14,'#dedcdd',700,'left',108);
- player(g,opposite(side),16,names[opposite(side)],game,i);
- player(g,side,1020,names[side],game,i);
+ player(g,opposite(side),106,names[opposite(side)],game,i);
+ player(g,side,833,names[side],game,i);
  panel(g,game,i,sheet,names);
 }
 let pointer,palm,fist;
@@ -179,7 +179,7 @@ function board(g,state,m,prev,side,scene,point){
   const n=squareAt(scene.cursor,side);
   if(n>=0){
    const {x,y}=point(n);g.lineWidth=6;g.strokeStyle='#ffffff9c';
-   g.strokeRect(x-56,y-56,112,112);
+   g.strokeRect(x-52,y-52,104,104);
   }
  }
  const movingPiece=movepos?real[m.f]:null;
@@ -195,7 +195,7 @@ function board(g,state,m,prev,side,scene,point){
  if(queued)piece(b[queued.f],point(queued.t));
  for(const dest of scene.dots||[]){
   const {x,y}=point(dest.t),capture=b[dest.t]||dest.ep;
-  g.beginPath();g.arc(x,y,capture?53:19,0,Math.PI*2);
+  g.beginPath();g.arc(x,y,capture?50:18,0,Math.PI*2);
   g.fillStyle=g.strokeStyle='#00000024';g.lineWidth=11;
   if(capture)g.stroke();else g.fill();
  }
@@ -352,7 +352,7 @@ export function createRenderer(ctx){
   ctx.drawImage(backdrop,0,0);
   for(const c of ['w','b']){
    const active=scene.phase==null&&m?.c===c,elapsed=active?Math.max(0,t)*sheet.spent[i]:0;
-   face(ctx,c,c===side?1020:16,Math.max(0,sheet.times[i][c]-elapsed),active);
+   face(ctx,c,c===side?550:484,Math.max(0,sheet.times[i][c]-elapsed),active);
   }
   board(ctx,state,m,game.moves[i-1],side,scene,point);
   const opening=i===0&&(opt.reference||opt.frequent||scene.phase!=null);
@@ -380,3 +380,4 @@ export function createRenderer(ctx){
   mouse(ctx,scene,done?[]:(scene.preview||state.b),side);
  };
 }
+

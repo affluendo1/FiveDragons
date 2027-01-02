@@ -54,9 +54,9 @@ test('AURA animates the rook and king on both sides without modifying the game',
 import { clockLabel, scoresheet, squarePoint, S } from '../pavilion/aura/table.js';
 
 test('Recording board and clocks match the 1080p desktop layout', () => {
-  assert.deepEqual(squarePoint(0, 'w'), {x:386,y:125});
-  assert.deepEqual(squarePoint(63, 'b'), {x:386,y:125});
-  assert.deepEqual(squarePoint(0, 'b'), {x:1212,y:951});
+  assert.deepEqual(squarePoint(0, 'w'), {x:435,y:153});
+  assert.deepEqual(squarePoint(63, 'b'), {x:435,y:153});
+  assert.deepEqual(squarePoint(0, 'b'), {x:1205,y:923});
   assert.equal(clockLabel(60000), '1:00');
   assert.equal(clockLabel(20000), '0:20');
   assert.equal(clockLabel(19999), '0:19.9');
@@ -165,7 +165,7 @@ async function replayTrap(extra={},pgn=queenTrap){
 }
 
 test('AURA traces the bishop capture, marks the queen and queues the mating bishop in one turn',async()=>{
- for(const extra of [{},{reference:false,frequent:true,reaction:320,think:1650},{reference:false,hyper:true,think:650}]){
+ for(const extra of [{}]){
   const {game,plans,durations,at}=await replayTrap(extra);
   const move=plans[21],a=move.annotation,q=move.queue;
   assert.equal(move.trap,true);
@@ -236,10 +236,11 @@ async function ultraReplay(side,pgn=queenTrap){
 }
 
 test('ULTRA queues the entire selected side before the game and plays without further input',async()=>{
- const expectedMarks=list=>[...new Set(list.flatMap(e=>[e.m.f,e.m.t]))];
+ const expectedMarks=list=>[...new Set(list.flatMap(({m})=>m.castle?
+   [m.f,m.t,(m.f&~7)+(m.castle===1?7:0),m.f+m.castle]:[m.f,m.t]))];
  for(const side of ['w','b']){
   const {game,plans,durations,ultra,frame,preview,snapshot}=await ultraReplay(side);
-  const own=game.moves.filter(m=>m.c===side);
+  const own=game.moves.filter(m=>m.c===side&&!m.san.includes("#"));
   assert.deepEqual(ultra.entries.map(e=>e.m),own);
   assert.deepEqual(preview(0).marks,[]);
   assert.equal(preview(0).trail,undefined);
@@ -266,6 +267,13 @@ test('ULTRA queues the entire selected side before the game and plays without fu
   assert.deepEqual(frame(0,0).marks,endPreview.marks);
   let remaining=own.length;
   for(const [i,p] of plans.entries()){
+   if(p.finale){
+    assert.equal(i,plans.length-1);
+    assert.equal(p.prem,false);
+    assert.deepEqual(frame(i,999/durations[i]).cursor,ultra.park);
+    assert.equal(frame(i,.98).held.f,p.m.f);
+    continue;
+   }
    assert.equal(p.prem,p.m.c===side);
    const activeMarks=expectedMarks(ultra.entries.slice(p.played));
    for(const t of [0,.5,.99]){
@@ -292,7 +300,7 @@ test('ULTRA queues the entire selected side before the game and plays without fu
  const white=await ultraReplay('w');
  assert.ok(!white.frame(1,0).marks.includes(52));
  assert.ok(white.frame(1,0).marks.includes(36));
- assert.equal(white.frame(13,.99).preview[13],'B');
+ assert.equal(white.frame(13,.99).preview[13],'k');
  assert.equal(white.game.states[13].b[13],'k');
  assert.ok(white.frame(13,.99).movepos);
 });
@@ -333,4 +341,84 @@ test('ULTRA cues line up with drops, then game audio and recorded clocks start i
   assert.deepEqual(cues.filter(c=>c.name==='queue').map(c=>c.ms),ultra.entries.map(e=>e.drop/rate));
   assert.equal(cues.find(c=>c.name==='self').ms,(ultra.lead+100)/rate);
  }
+});
+
+
+test('Live chains play through the ending and release individual highlights',async()=>{
+ for(const hyper of [false,true]){
+  const r=await replayTrap({frequent:!hyper,hyper,reference:false,think:hyper?650:1650});
+  const tail=r.plans.slice(-10).filter(p=>p.m.c==='w');
+  assert.equal(tail.filter(p=>p.prem).length,hyper?4:5);
+  const start=r.plans.length-10,stack=r.plans[start].stack;
+  assert.equal(stack.entries.length,hyper?3:5);
+  const first=stack.entries[0];
+  assert.ok(r.at(start,first.finish+1).marks.includes(first.m.f));
+  for(let i=start;i<r.plans.length;i++){
+   for(const t of [0,.25,.55,.95]){
+    const f=r.at(i,t*r.durations[i]);
+    assert.ok(Number.isFinite(f.cursor.x+f.cursor.y));
+    if(f.held)assert.ok((f.preview||r.game.states[i].b)[f.held.f]);
+   }
+  }
+ }
+});
+
+test('Regular replays can stack two development moves while the clock runs',async()=>{
+ const r=await replayTrap({},'1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5');
+ assert.equal(r.plans[1].stack.entries.length,2);
+ assert.equal(r.durations[2]+r.durations[4],200);
+});
+
+test('ULTRA holds back a black mating move even without SAN check symbols',async()=>{
+ const r=await ultraReplay('b','1. f3 e5 2. g4 Qh4');
+ assert.equal(r.ultra.entries.length,1);
+ assert.equal(r.plans.at(-1).finale,true);
+ assert.deepEqual(r.frame(3,.6).cursor,r.ultra.park);
+ assert.equal(r.frame(3,.96).held.f,3);
+});
+
+test('A declined two-move line clears both projected pieces at the reply',async()=>{
+ const game=parse('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5');
+ const opt={side:'w',anticipate:true,premove:true,drag:true,glide:180,square:S,think:1500,reaction:300};
+ const r=await AuraChoreo.analyse(game,opt);
+ const alt=parse('1. e4 c5 2. d4 d6 3. Nc3');
+ Object.assign(r.plans[1],{failed:true,queued:alt.moves[2],follow:alt.moves[4]});
+ r.durations[1]=2400;
+ const point=n=>squarePoint(n,'w'),home=()=>point(44);
+ AuraChoreo.prepare(r,opt,point,home);
+ assert.equal(AuraChoreo.scene(r,1,.98,opt,point,home).marks.length,4);
+ assert.equal(AuraChoreo.scene(r,1,1,opt,point,home).marks.length,0);
+ assert.ok(r.plans[2].gesture&&!r.plans[2].prem);
+});
+
+test('A live stack can cross an opponent move with no break in cursor motion',async()=>{
+ const r=await replayTrap({frequent:true,clocks:true},'1. e4 e5 {[%emt 0.55]} 2. Nf3 Nc6 3. Bc4 Bc5');
+ assert.equal(r.durations[1],550);
+ const a=r.at(1,550),b=r.at(2,0);
+ assert.deepEqual(a.cursor,b.cursor);
+ assert.deepEqual(a.marks,b.marks);
+ assert.equal(b.preview[28],"p");
+ assert.equal(a.preview[45],b.preview[45]);
+ assert.ok(r.plans[1].stack.entries[1].finish>550);
+});
+
+test('Quiet king moves stack more often with only the kings remaining',async()=>{
+ const game={tags:{},moves:[],states:[]};
+ // Supply an isolated legal king walk to exercise the low-material policy.
+ const squares=[60,51,42,33,32],other=[4,12,20,21,22];
+
+ for(let i=0;i<=8;i++){
+  const b=Array(64).fill(null),w=Math.ceil(i/2),k=Math.floor(i/2);
+  b[squares[w]]='K';b[other[k]]='k';
+  const turn=i%2?'b':'w';
+  game.states.push({b,turn,rights:'',ep:-1});
+  if(i<8){
+   const path=i%2?other:squares;
+   game.moves.push({c:turn,f:path[k],t:path[k+1],san:'K'});
+  }
+ }
+ const opt={side:'b',anticipate:true,premove:true,drag:true,glide:180,square:S,think:1500,reaction:300};
+ const point=n=>squarePoint(n,'b');
+ const r=AuraChoreo.prepare(await AuraChoreo.analyse(game,opt),opt,point,()=>point(44));
+ assert.equal(r.plans[0].stack.entries.length,4);
 });

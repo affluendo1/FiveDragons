@@ -30,7 +30,7 @@ function referenceTime(g,i,opt,rand){
  return Math.max(65,Math.round(seconds*1000*scale));
 }
 function timing(g,opt){let rand=rng(seedFor(g,opt.side));return g.moves.map((m,i)=>{
- if(opt.ultra&&m.c===opt.side)return 100;
+ if(opt.ultra&&m.c===opt.side)return savesMate(g,i)?1450:100;
  if(opt.reference&&m.c===opt.side)return referenceTime(g,i,opt,rand);
  if(m.c===opt.side){
   const roll=rand(),v=rand(),forced=legal(g.states[i]).length===1;
@@ -195,9 +195,12 @@ async function analyse(g,opt,signal,onProgress){
  }
  if(opt.ultra){
   let played=0;
-  for(const p of plans){
+  for(const [ply,p] of plans.entries()){
    p.played=played;
-   if(p.m.c===opt.side){p.prem=true;played++;}
+   if(p.m.c===opt.side){
+    if(savesMate(g,ply))p.finale=true;
+    else{p.prem=true;played++;}
+   }
   }
   return {plans,durations,engineOK,engineError,game:g};
  }
@@ -221,13 +224,22 @@ async function analyse(g,opt,signal,onProgress){
     else if(prior&&opt.declined&&!recapture&&i-lastMiss>=6){
      const branches=p.lines.filter(l=>score(p.lines[0])-score(l)<=110).map(l=>l.pv);
      if(priorLine)branches.push(priorLine.pv.slice(1));
-     for(const [capture,reply] of branches){
+     for(const [capture,reply,response,continuation] of branches){
       if(!reply||capture===uci(m))continue;
       const take=fromUci(s,capture);
       if(!take||!s.b[take.t]||g.states[i+1].b[take.t]!==s.b[take.t])continue;
       if(take.t!==prior.m.t&&value(s.b[take.t])<3)continue;
       const back=fromUci(apply(s,take),reply);
       if(!back||back.t!==take.t||!s.b[back.f]||back.pr||same(back,lastGuess))continue;
+      if(response&&continuation){
+       const afterBack=apply(apply(s,take),back),answer=fromUci(afterBack,response);
+       if(answer){
+        const position=apply(afterBack,answer),follow=fromUci(position,continuation);
+        if(follow&&afterBack.b[follow.f]===position.b[follow.f]){
+         p.follow=follow;p.followDots=legal(position).filter(x=>x.f===follow.f);
+        }
+       }
+      }
       lastGuess=back;p.queued=back;p.failed=true;lastMiss=i;break;
      }
     }
@@ -273,7 +285,7 @@ async function analyse(g,opt,signal,onProgress){
    if(!historical&&!opt.reference)durations[i]=Math.max(durations[i],opt.hyper?440:650);
   }
  }
- return {plans,durations,engineOK,engineError};
+ return {plans,durations,engineOK,engineError,game:g};
 }
 function curve(a,b,t,seed=0){t=Math.max(0,Math.min(1,t));const u=t*t*(3-2*t),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,bend=Math.min(36,d*.17)*(seed<.5?-1:1)*Math.sin(Math.PI*u),wobble=Math.sin(u*Math.PI*3)*Math.sin(Math.PI*u)*Math.min(3,d*.02);return{x:a.x+dx*u-dy/d*bend+dx/d*wobble,y:a.y+dy*u+dx/d*bend+dy/d*wobble};}
 const distance=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y);
@@ -314,7 +326,7 @@ function progress(samples,t){
  return samples[i]+u*(a+u*(3*d-2*a-b+u*(a+b-2*d)));
 }
 function stroke(a,b,t,seed,profile=reach){
- const u=progress(profile,t),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+ const u=.88*progress(profile,t)+.12*unit(t),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
  // Give held pieces a single shallow sweep. Keep small aiming corrections
  // and the cursor's empty-handed travel on their original paths.
  const carrying=profile!==reach;
@@ -412,14 +424,109 @@ function planTrap(p,next,d,opt,point){
  p.arrow=null;p.queued=null;
  return {anchor:p.start,reserve:0,queue:null,duration:d};
 }
-// Build a second, speculative board for the pre-game drags. Never advance
-// the game, reveal an opponent move or debit either clock while queueing.
+// Each drag has a deadline on the game timeline. Later drags may cross
+// several ply boundaries while earlier premoves execute underneath them.
+function planStack(result,i,opt,point,origin){
+ const {game,plans,durations}=result,p=plans[i];
+ if(!opt.premove||!opt.anticipate||!plans[i+1])return;
+ const left=Math.floor((plans.length-i)/2);
+ const simple=game.states[i].b.filter(Boolean).length<=8;
+ const ending=simple||left<=5;
+ const finish=ending&&(opt.frequent||opt.hyper);
+ const obvious=j=>{
+  const turn=plans[j],reply=plans[j+1],m=reply.m;
+  if((reply.review?.playedLoss??0)>100)return false;
+  return (!turn.failed&&turn.queued)||legal(game.states[j+1]).length===1||
+   (m.t===turn.m.t&&game.states[j].b[m.t])||turn.lines.some(l=>
+    l.pv[0]===uci(turn.m)&&l.pv[1]===uci(m))||
+   (j<14&&!game.states[j+1].b[m.t]&&/^[NB]/.test(m.san)&&!attacked(game.states[j+1],m.t,turn.m.c));
+ };
+ const miss=!finish&&p.failed&&p.follow;
+ if(!finish&&!miss&&(p.failed||p.arrow||p.trap||(!simple&&!obvious(i))))return;
+ // In hyperbullet leave one hand-played reply in each group of five.
+ if(opt.hyper&&!opt.frequent&&ending&&left%5===2&&plans[i-1]?.stack){
+  p.queued=null;p.failed=false;return;
+ }
+ const limit=miss?2:finish?left:simple?4:2;
+ const entries=[];
+ let at=0,deadline=0,cursor=origin;
+ for(let k=0;k<Math.min(left,limit);k++){
+  const j=i+2*k,turn=plans[j],reply=plans[j+1];
+  if(k&&!miss&&!finish){
+   if((opt.hyper||opt.frequent)&&left-k<=5)break;
+   if(turn.trap||turn.arrow||turn.failed||(!simple&&!obvious(j)))break;
+  }
+  if(k&&finish&&opt.hyper&&!opt.frequent&&(left-k)%5===2)break;
+  const m=miss?(k?p.follow:p.queued):reply.m;
+  const source=offset(point(m.f),reply.seed,scale(opt)*.53);
+  const target=offset(point(m.t),1-reply.seed,scale(opt)*.52);
+  if(!miss||!k)deadline+=durations[j]+(k?100:0);
+  const motion=queueMotion(cursor,at,source,target,cursorSpeed(opt)*(opt.hyper?1.35:1.18)*(.93+.14*reply.seed));
+  // Preserve recorded clock intervals, even when they leave too little
+  // room for a natural drag in an ordinary replay.
+  const budget=deadline-at-Math.min(55,durations[j]*.12);
+  if(!finish&&budget<185)break;
+  const ratio=Math.min(1,budget/(motion.finish-at));
+  if(ratio<=0)break;
+  for(const key of ['approach','pickup','finish'])motion[key]=at+(motion[key]-at)*ratio;
+  entries.push({...motion,m,ply:j+1,seed:reply.seed,dots:miss?(k?p.followDots:p.queueDots):reply.legal});
+  cursor=target;at=motion.finish+Math.min(15+25*reply.seed,durations[j]*.06);
+ }
+ if(!entries.length||(entries.length<2&&!finish&&(miss||!simple)))return;
+ const last=miss?i:entries.at(-1).ply;
+ let elapsed=0;
+ for(let j=i;j<=last;j++){
+  const plan=plans[j];
+  plan.stack={entries,elapsed,miss:!!miss};
+  plan.arrow=null;plan.queued=null;plan.failed=!!miss;
+  if(plan.m.c===opt.side){plan.prem=true;durations[j]=100;}
+  elapsed+=durations[j];
+  plan.end=cursor;
+ }
+ return last;
+}
+function stackFrame(result,i,t,opt,point){
+ const p=result.plans[i],{entries,elapsed,miss}=p.stack,d=result.durations[i];
+ const ms=elapsed+t*d,frame={cursor:entries.at(-1).target};
+ const pending=[];
+ for(const e of entries){
+  if(e.ply<i)continue;
+  if(ms>=e.finish){pending.push(e);continue;}
+  if(ms<e.approach){
+   frame.cursor=stroke(e.origin,e.source,(ms-e.begin)/(e.approach-e.begin),e.seed);
+  }else{
+   const u=unit((ms-e.pickup)/(e.finish-e.pickup));
+   frame.cursor=stroke(e.source,e.target,u,e.seed,knight);
+   frame.selection=e.m.f;frame.dots=e.dots;
+   frame.held={f:e.m.f,pos:frame.cursor};
+   if(e.m.castle)frame.rook=castleFrame(e.m,u,point).rook;
+  }
+  break;
+ }
+ if(miss&&t>=1)pending.length=0;
+ frame.preview=projectBoard(result.game.states[i].b,pending,0,opt.side);
+ frame.marks=premoveMarks(pending,0,pending.length);
+ if(!p.prem)remoteSlide(frame,p.m,t,d,opt,point);
+ return frame;
+}
+function remoteSlide(frame,m,t,d,opt,point){
+ const phase=1+(t-1)*d/slideTime(m,opt,d);
+ if(phase<0)return;
+ const castle=m.castle&&castleFrame(m,phase,point);
+ frame.movepos=linear(point(m.f),point(m.t),castle?castle.king:glideOut(phase));
+ if(castle)frame.rook=castle.rook;
+}
+function savesMate(game,i){
+ if(i!==game.moves.length-1)return false;
+ const s=game.states.at(-1);
+ return attacked(s,s.b.indexOf(s.turn==='w'?'K':'k'),s.turn==='w'?'b':'w')&&!legal(s).length;
+}
 function ultraSequence(game,opt,point,home){
  const start=1480,entries=[],speed=cursorSpeed(opt)*1.62;
  let at=start+485,cursor=home(),board=game.states[0].b;
  const rand=rng(seedFor(game,opt.side)^0x53b19);
  for(const [ply,m] of game.moves.entries()){
-  if(m.c!==opt.side)continue;
+  if(m.c!==opt.side||savesMate(game,ply))continue;
   const seed=rand(),source=offset(point(m.f),seed,scale(opt)*.56);
   const target=offset(point(m.t),rand(),scale(opt)*.54);
   const pickup=at+Math.max(70,travelTime(cursor,source,speed));
@@ -441,7 +548,9 @@ function premoveMarks(entries,from,to){
  const squares=new Set();
  for(let k=from;k<to;k++){
   squares.add(entries[k].m.f);
-  squares.add(entries[k].m.t);
+  const m=entries[k].m;
+  squares.add(m.t);
+  if(m.castle){squares.add((m.f&~7)+(m.castle===1?7:0));squares.add(m.f+m.castle);}
  }
  return [...squares];
 }
@@ -482,21 +591,23 @@ function ultraFrame(result,i,t,opt,point){
  const p=result.plans[i],m=p.m,d=result.durations[i],ms=t*d;
  const index=p.played;
  const frame={cursor:park,preview:boards[i],marks:premoveMarks(entries,index,count)};
- if(!p.prem){
-  const phase=1+(ms-d)/slideTime(m,opt,d);
-  if(phase>=0){
-   const castle=m.castle&&castleFrame(m,phase,point);
-   frame.movepos=linear(point(m.f),point(m.t),castle?castle.king:glideOut(phase));
-   if(castle)frame.rook=castle.rook;
+ if(p.finale){
+  if(ms<1000)return frame;
+  const u=(ms-1000)/(d-1000),source=point(m.f);
+  if(u<.53)frame.cursor=stroke(park,source,u/.53,p.seed);
+  else{
+   frame.cursor=stroke(source,point(m.t),(u-.53)/.47,p.seed,knight);
+   frame.selection=m.f;frame.dots=p.legal;frame.held={f:m.f,pos:frame.cursor};
+   if(m.castle)frame.rook=castleFrame(m,(u-.53)/.47,point).rook;
   }
- }
+ }else if(!p.prem)remoteSlide(frame,m,t,d,opt,point);
  return frame;
 }
 function prepare(result,opt,point,home){
  if(opt.ultra){
   result.ultra=ultraSequence(result.game,opt,point,home);
   result.ultra.boards=result.plans.map((p,i)=>projectBoard(result.game.states[i].b,result.ultra.entries,p.played,opt.side));
-  for(const p of result.plans)p.end=result.ultra.park;
+  for(const p of result.plans)p.end=p.finale?point(p.m.t):result.ultra.park;
   return result;
  }
  let end=home();
@@ -511,6 +622,8 @@ function prepare(result,opt,point,home){
     result.durations[i]=p.gesture.dropAt;
    }p.end=p.gesture.target;}
   }else{
+   const last=planStack(result,i,opt,point,end);
+   if(last!=null){i=last;end=result.plans[last].end;continue;}
    let anchor=end,reserve=0;const next=result.plans[i+1];p.end=end;
    let motion;
    if(p.trap&&(p.arrow||p.queued)){
@@ -568,6 +681,7 @@ function slideTime(m,opt,d){
 function rawScene(result,i,t,opt,point,home){
  const p=result?.plans[i],previous=result?.plans[i-1],fallback=previous?.end||home();if(!p)return{cursor:fallback};
  const m=p.m,d=result.durations[i],ms=t*d,own=m.c===opt.side;
+ if(p.stack)return stackFrame(result,i,t,opt,point);
  let cp=p.start,selection=null,dots=[],arrows=[],marks=[],queued=null,movepos=null,held=null;
  if(own){
   if(p.prem){queued=m;}
@@ -646,3 +760,4 @@ function scene(result,i,t,opt,point,home){
 }
 return {annotate,timing,ultraSequence,selectPremoves,analyse,prepare,scene,curve,cursorCurve,cursorSpeed,fen};
 })();
+
