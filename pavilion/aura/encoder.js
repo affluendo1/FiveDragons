@@ -1,11 +1,12 @@
 import {bounded,encodeAudio} from './sound.js';
 'use strict';
-// All presets sample the same timeline at the same resolution.
-export function renderConfig(mode,mobile){
+// Render profiles change only spatial and temporal sampling.
+export function renderConfig(mode){
  const profile=['fast','quality'].includes(mode)?mode:'default';
- const bitrate=mobile?{fast:5000000,default:5000000,quality:8500000}:
-                      {fast:10000000,default:10000000,quality:16000000};
- return {profile,mobile,width:mobile?1280:1920,height:mobile?720:1080,fps:60,bitrate:bitrate[profile]};
+ const [width,height,fps]={
+  fast:[1280,720,60],default:[1920,1080,60],quality:[2560,1440,120]
+ }[profile];
+ return {profile,width,height,fps,bitrate:16000000};
 }
 // Lightweight, seekable WebM container for browser-encoded VP8 frames.
 // MediaRecorder remains the compatibility fallback if WebCodecs is unavailable.
@@ -91,11 +92,11 @@ function muxMP4(frames,w,h,fps,description,audio){
 }
 async function encode(canvas,config,total,draw,progress,signal,track){
  if(!window.VideoEncoder||!window.VideoFrame)return null;
- const video=document.createElement('video'),avc=config.height<=720?'avc1.420020':'avc1.42002a';
- const base={width:config.width,height:config.height,bitrate:config.bitrate,framerate:config.fps,latencyMode:'realtime'};
+ const video=document.createElement('video'),avc=config.height<=720?'avc1.420020':config.height<=1080?'avc1.42002a':'avc1.420034';
+ const base={width:config.width,height:config.height,bitrate:config.bitrate,framerate:config.fps,latencyMode:'quality'};
  const vp8={...base,codec:'vp8'},h264={...base,codec:avc,avc:{format:'avc'}};
  let settings=null,audio=null;
- const candidates=config.profile==='fast'?[{...h264,hardwareAcceleration:'prefer-hardware'},h264,vp8]:[h264,vp8];
+ const candidates=[h264,vp8];
  for(const candidate of candidates){
   const mime=candidate.codec==='vp8'?'video/webm; codecs="vp8"':'video/mp4; codecs="'+candidate.codec+'"';
   if(!video.canPlayType(mime))continue;
@@ -138,6 +139,7 @@ async function encode(canvas,config,total,draw,progress,signal,track){
    }
   }
   await bounded(encoder.flush(),8000,'Video encoder');if(failure)throw failure;if(signal.aborted)throw new DOMException('Cancelled','AbortError');if(frames.length!==count)throw Error('Encoder dropped frames');
+  if(frames.some((f,i)=>i&&f.time<=frames[i-1].time))throw Error('Video frames arrived out of order');
   return settings.codec==='vp8'?mux(frames,config.width,config.height,config.fps,count*step,space,audio):muxMP4(frames,config.width,config.height,config.fps,description,audio);
  }finally{if(encoder.state!=='closed')encoder.close();}
 }

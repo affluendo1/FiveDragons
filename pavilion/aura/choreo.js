@@ -178,7 +178,7 @@ async function analyse(g,opt,signal,onProgress){
  if(opt.engine){
   try{
    const {study}=await import('./analysis.js');
-   rows=await study(fen(g.states[0],0),g.moves.map(uci),[+g.tags.WhiteElo||0,+g.tags.BlackElo||0],signal,onProgress,opt.mobile,opt.fullReview,opt.profile);
+   rows=await study(fen(g.states[0],0),g.moves.map(uci),[+g.tags.WhiteElo||0,+g.tags.BlackElo||0],signal,onProgress);
    engineOK=true;
   }catch(e){if(signal?.aborted)throw e;engineError=e.message;rows=e.completed||[];console.warn(e);}
  }
@@ -764,7 +764,7 @@ function scene(result,i,t,opt,point,home){
  if(!result?.plans[i])return frame;
  const ds=result.durations,step=4.8*Math.min(1,1.3*scale(opt)/cursorSpeed(opt));
  let x=0,y=0,weight=0;
- for(let j=0;j<kernel.length;j+=opt.mobile?2:1){
+ for(let j=0;j<kernel.length;j++){
   weight+=kernel[j];
   let k=i,ms=t*ds[i]+(j-8)*step;
   while(ms<0&&k>0)ms+=ds[--k];

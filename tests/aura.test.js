@@ -428,16 +428,12 @@ test('Quiet king moves stack more often with only the kings remaining',async()=>
 });
 
 import {renderConfig} from '../pavilion/aura/encoder.js';
-test('Render presets preserve the device resolution and 60 fps',()=>{
- for(const mobile of [true,false]){
-  const normal=renderConfig('default',mobile);
-  assert.equal(normal.fps,60);
-  assert.deepEqual([normal.width,normal.height],mobile?[1280,720]:[1920,1080]);
-  for(const name of ['fast','quality']){
-   const spec=renderConfig(name,mobile);
-   for(const key of ['width','height','fps'])assert.equal(spec[key],normal[key]);
-   assert.ok(spec.bitrate>=normal.bitrate);
-  }
-  assert.equal(renderConfig(undefined,mobile).profile,'default');
+test('Only resolution and sampling rate change between render presets',()=>{
+ const normal=renderConfig();
+ assert.equal(normal.profile,'default');
+ assert.equal(normal.bitrate,16000000);
+ for(const [name,w,h,fps] of [['fast',1280,720,60],['default',1920,1080,60],['quality',2560,1440,120]]){
+  const spec=renderConfig(name);
+  assert.deepEqual(spec,{profile:name,width:w,height:h,fps,bitrate:normal.bitrate});
  }
 });

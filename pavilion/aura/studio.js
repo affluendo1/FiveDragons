@@ -24,7 +24,7 @@ let game, choreography=null, timings=[], analysisAbort=null, index=0, playing=fa
 const drawTable=createRenderer(ctx);
 const point=n=>squarePoint(n,$('side').value);
 const home=()=>({x:774,y:847});
-function options(){const ultra=$('pace').value==='ultra';return{ultra,profile:$('renderMode').value,mobile:!!videoConfig().mobile,square:S,side:$('side').value,frequent:$('pace').value==='premove',reference:$('pace').value==='reference',relaxed:$('pace').value==='relaxed',hyper:$('pace').value==='hyper',reaction:+$('reaction').value,think:+$('think').value,glide:+$('glide').value,anticipate:$('anticipate').checked,drag:$('drag').checked,engine:!ultra&&$('engine').checked,arrows:$('arrows').checked,premove:$('premove').checked,declined:$('declined').checked,clocks:$('clocks').checked};}
+function options(){const ultra=$('pace').value==='ultra';return{ultra,square:S,side:$('side').value,frequent:$('pace').value==='premove',reference:$('pace').value==='reference',relaxed:$('pace').value==='relaxed',hyper:$('pace').value==='hyper',reaction:+$('reaction').value,think:+$('think').value,glide:+$('glide').value,anticipate:$('anticipate').checked,drag:$('drag').checked,engine:!ultra&&$('engine').checked,arrows:$('arrows').checked,premove:$('premove').checked,declined:$('declined').checked,clocks:$('clocks').checked};}
 function timing(i){return timings[i]??(game.moves[i].c===$('side').value?+$('reaction').value:+$('think').value);}
 function duration(i){let total=0;for(let j=0;j<i;j++)total+=timing(j);return total;}
 function timeString(ms){let s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
@@ -204,10 +204,7 @@ function resetGeneration(){generationToken++;analysisAbort?.abort();analysisAbor
 function returnToSetup(){upload?.abort();resetGeneration();$('replayVideo').pause();if(root.fullscreenElement=== $('videoStage'))document.exitFullscreen().catch(()=>{});showStage('setup');$('exportStatus').textContent='Ready to generate a new video.';}
 function download(){if(!videoBlob||!videoURL)return;let a=document.createElement('a');a.href=videoURL;a.download='aura-replay.'+(videoBlob.type.includes('mp4')?'mp4':'webm');a.click();}
 function showProgress(ms,total){const pct=Math.min(99,Math.max(0,Math.round(ms/total*100)));$('generationProgress').value=pct;$('generationPercent').textContent=pct+'%';$('generationMoves').textContent=index+' / '+game.moves.length+' moves · '+Math.ceil(Math.max(0,total-ms)/1000)+'s remaining';}
-function videoConfig(){
- const mobile=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- return renderConfig($('renderMode').value,mobile);
-}
+function videoConfig(){return renderConfig($('renderMode').value);}
 function setupVideoCanvas(){const c=videoConfig();canvas.width=c.width;canvas.height=c.height;ctx.setTransform(c.width/1920,0,0,c.height/1080,0,0);return c;}
 function ready(){
  playing=false;$('generationTitle').textContent='Your video is ready';const queued=choreography?.plans.filter(p=>p.prem).length||0,cues=choreography?.plans.filter(p=>p.arrow||p.highlightOnly).length||0;$('generationMessage').textContent=choreography?.ultra?
@@ -220,6 +217,9 @@ function fail(message){resetGeneration();showStage('setup');$('exportStatus').te
 async function generate(){
  clearTimeout(pgnTimer);if(!AuraThemes.ready)return;if(!load()){$('exportStatus').textContent='PGN could not be validated: '+$('error').textContent;$('error').scrollIntoView({block:'center'});return;}
  if((!canvas.captureStream||!window.MediaRecorder)&&(!window.VideoEncoder||!window.VideoFrame)){$('exportStatus').textContent='This browser cannot generate video files. Try a recent desktop Chrome, Edge, Firefox or Safari browser.';return;}
+ if(videoConfig().fps>60&&(!window.VideoEncoder||!window.VideoFrame)){
+  $('exportStatus').textContent='Quality needs a WebCodecs video encoder. Choose Default or Fast on this device.';return;
+ }
  resetGeneration();clearVideo();const token=generationToken;index=0;chunks=[];
  $('generationStage').classList.remove('is-ready');$('generationTitle').textContent='Generating your video';$('generationMessage').textContent='Rendering your fullscreen recording. Keep this tab open.';$('generationProgress').value=0;$('generationPercent').textContent='0%';$('generationMoves').textContent='0 / '+game.moves.length+' moves';$('cancelGeneration').hidden=false;$('readyActions').hidden=true;showStage('generation');
  try{
@@ -260,6 +260,7 @@ async function generate(){
       if(token!==generationToken)return;if(blob){accept(blob);return;}
     }catch(e){if(token!==generationToken||controller.signal.aborted)return;console.warn('Accelerated encoding unavailable',e);}
    }
+   if(config.fps>60)throw Error('This device could not encode 1440p at 120 fps. Try Default for 1080p at 60 fps.');
    if(!canvas.captureStream||!window.MediaRecorder)throw Error('This browser has no compatible video encoder.');
    index=0;draw(0);$('generationMessage').textContent='Compatibility recording · keep this tab open.';stream=canvas.captureStream(config.fps);
    if(track&&audioContext?.state!=='running')throw Error('Enable browser audio or disable game sound effects.');
@@ -345,9 +346,9 @@ function updateRenderMode(){
  const spec=videoConfig();
  $('videoSpec').textContent=spec.width+' × '+spec.height+' · '+spec.fps+' fps · '+spec.bitrate/1e6+' Mbps';
  $('renderHint').textContent={
-  fast:'Short tactical searches and hardware encoding where available.',
-  default:'Balanced analysis and encoding for everyday replays.',
-  quality:'Deeper tactical searches and a higher bitrate for cleaner detail. Larger files.'
+  fast:'720p at 60 fps. Fewer pixels to render, with the full tactical review.',
+  default:'1080p at 60 fps. Full HD for everyday replays.',
+  quality:'1440p at 120 fps. Takes longer and requires a compatible video encoder.'
  }[spec.profile];
 }
 $('renderMode').onchange=updateRenderMode;
@@ -492,7 +493,7 @@ el('scout').onclick=async()=>{
  const c=review=new AbortController();lock();
  el('scout').textContent='Cancel review';el('scoutStatus').textContent='Starting Stockfish…';
  try{
-  const r=await AuraChoreo.analyse(game,{...options(),engine:true,fullReview:true},c.signal,(n,total)=>{
+  const r=await AuraChoreo.analyse(game,{...options(),engine:true},c.signal,(n,total)=>{
    if(!c.signal.aborted)el('scoutStatus').textContent='Checking tactics · '+n+' / '+total;
   });
   if(!r.engineOK)throw Error(r.engineError||'Review unavailable.');
